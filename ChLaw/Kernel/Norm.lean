@@ -53,7 +53,7 @@ def applyBill (ops : List BillOp) (arts : List Art) : List Art :=
   ops.foldl (fun acc op =>
     match op with
     | .insertArt sr num subs =>
-        acc ++ [{ id := s!"SR {sr} Art. {num}", sr := sr, num := num, status := .inForce, subs := subs }]
+        acc ++ [{ id := s!"SR {sr} Art. {num}", sr := sr, num := num, lang := .de, status := .inForce, parsedSubs := true, subs := subs }]
     | _ => acc.map (applyOpToArt op)
   ) arts
 

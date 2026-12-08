@@ -12,18 +12,18 @@ Transparency about what Lean 4 proves vs. what source validation establishes:
 
 - **What Lean 4's kernel proves (`by decide`, 0 `sorry`, 0 `native_decide`, 0 custom axioms)**: Internal consistency against the **extracted structural model** built from Fedlex Akoma Ntoso XML:
   - [`Ref.all_sound`](ChLaw/Kernel/Basic.lean): every verified cross-reference points to an article (and subdivision, if specified) that exists and is in force in the extracted model.
-  - [`Fault.all_ok`](ChLaw/Kernel/Fault.lean): every proved fault certificate satisfies **three** kernel predicates simultaneously — `Evidence.check` (against explicit `Art.lang`, `Art.part`, `Art.parsedSubs`, `ActIndex`, `SrCatalog` with `otherKnown`, strict `+1` gap ordering respecting Swiss GTR Rz. 84 skipping `'j'`, and character-level parenthesis balance), `Evidence.matchesKind` (binding `Fault.kind` to the `Evidence` constructor), and `Evidence.matchesSite` (binding `Fault.sr`, `Fault.dstSr`, and `Fault.site` to the certificate).
+  - [`Fault.all_ok`](ChLaw/Kernel/Fault.lean): every proved fault certificate satisfies **three** kernel predicates simultaneously — `Evidence.check` (against required `Art.lang` and `Art.parsedSubs`, `Art.part`, `ActIndex`, `SrCatalog` with `otherKnown`, strict `+1` numeric/lowercase-letter gap ordering, and character-level parenthesis balance), `Evidence.matchesKind` (binding `Fault.kind` to the `Evidence` constructor), and `Evidence.matchesSite` (binding `Fault.sr`, `Fault.dstSr`, and `Fault.site` — including exact `"SR <sr> Art. <num>"` matching on single-act certificates).
   - Non-structural heuristics (`mechanical`, `reading`, and Python-extracted text comparisons `langRefMismatch` / `langNumMismatch`) are **explicitly rejected by `Evidence.check`** (`false`) and reported separately as `extracted` or `mechanical`.
 - **What requires separate source validation**: Checking whether a finding in Fedlex XML matches the legally authoritative **Official Compilation (`AS / RO / RU`)** and PDF-A layout (distinguishing drafting errors enacted in `AS/RO/RU` from Fedlex SR consolidation or XML markup defects). All **31** showcase cases in [`results/featured.json`](results/featured.json) were manually audited against official Fedlex XML, PDF-A, and `AS/RO/RU`.
 
 ## Highlights (Fedlex Snapshot `2026-12-08`)
 
-- **Federal Corpus**: **2,127 / 2,137** active federal enactments with full trilingual XML (**6,381** live XML files + **640** upcoming XML files, **0** parse errors; 26 cantonal constitutions `SR 131.2xx` excluded; 9,080 total Fedlex SR notations tracked in `ChLaw/Catalog.lean`) — **74,310** articles (zero duplicate `(sr, part, num)` keys) and **274,979** subdivisions per language.
-- **Pure Lean 4 Kernel Verification**: **372 / 372** Lake build jobs pass with **0 `sorry`**, **0 `admit`**, **0 custom axioms**, and **0 `native_decide`**:
-  - **47,413** valid cross-references proved via [`Ref.all_sound`](ChLaw/Kernel/Basic.lean) across 81 Ref shards.
-  - **2,894** structural & trilingual-structure faults proved via [`Fault.all_ok`](ChLaw/Kernel/Fault.lean) across 35 Fault shards, plus **164** extracted trilingual text-parity divergences (`trilingualRefMismatch`, `trilingualNumMismatch`) and **183** mechanical checks (`brokenIngress`, unannotated `staleName`, non-transitional `expired`) = **3,241** total findings.
-- **Pre-Enactment Upcoming Consolidation Linter**: Swaps all **214** scheduled future Fedlex consolidations (`212` trilingual DE/FR/IT) into the live 2,127-enactment corpus before entry into force (automatically excluding sunsetting acts scheduled for repeal before the target effective date, such as 1977 `PatV SR 232.141`) — detecting **58** newly introduced faults (including **3** cross-act breakages in unchanged implementing ordinances plus copy-paste/regression bugs in 2027–2028 consolidations) and **67** resolved faults. [`ChLaw/BillLint/Upcoming.lean`](ChLaw/BillLint/Upcoming.lean) formally verifies **9 real upcoming consolidations** (all 3 cross-act breakages, 2 intra-act breakages, and 4 non-vacuous clean passes verified against live baseline references).
-- **Proof Mutation Suite**: [`tools/mutate_test.py`](tools/mutate_test.py) runs **52** Lean 4 checks (**12/12** unmutated controls pass, **5/5** neutral edits pass, **35/35** mutants rejected = **100%** kill rate) across sampled Ref shards, Fault shards (evidence + `kind`/`sr`/`dstSr`/`site`/gap-order mutations), `ChLaw/BillLint/Upcoming.lean`, and standalone kernel invariant probes (`mechanical`, `parsedSubs := false`, `Art.lang` relabeling, `Art.part` mismatch, Swiss GTR `'j'`).
+- **Federal Corpus**: **2,127 / 2,137** active federal enactments with full trilingual XML (**6,381** live XML files + **640** upcoming XML files, **0** parse errors; 26 cantonal constitutions `SR 131.2xx` excluded; 9,080 total Fedlex SR notations tracked in `ChLaw/Catalog.lean`) — **74,310** articles (zero duplicate `(sr, part, num, lang)` keys across `Acts/Sr*.lean` and `ParityLangs.lean`) and **274,662** subdivisions per language.
+- **Pure Lean 4 Kernel Verification**: **344 / 344** Lake build jobs pass with **0 `sorry`**, **0 `admit`**, **0 custom axioms**, and **0 `native_decide`**:
+  - **50,924** valid cross-references proved via [`Ref.all_sound`](ChLaw/Kernel/Basic.lean) across 83 Ref shards.
+  - **1,363** structural & trilingual-structure faults proved via [`Fault.all_ok`](ChLaw/Kernel/Fault.lean) across 19 Fault shards, plus **165** extracted trilingual text-parity divergences (`trilingualRefMismatch`, `trilingualNumMismatch`) and **151** mechanical checks (`brokenIngress`, unannotated `staleName`, non-transitional `expired`) = **1,679** total findings.
+- **Pre-Enactment Upcoming Consolidation Linter**: Swaps all **214** scheduled future Fedlex consolidations (`212` trilingual DE/FR/IT) into the live 2,127-enactment corpus before entry into force (automatically excluding sunsetting acts scheduled for repeal before the target effective date, such as 1977 `PatV SR 232.141`) — detecting **53** newly introduced faults (including **5** cross-act breakages in unchanged implementing ordinances plus copy-paste/regression bugs in 2027–2028 consolidations) and **56** resolved faults. [`ChLaw/BillLint/Upcoming.lean`](ChLaw/BillLint/Upcoming.lean) formally verifies **10 real upcoming consolidations** (6 breaking — including `MinöStG`, `RTVG`, `EnV`, `EnG`, `BPV` cross-act & renumbering breakages, and `SR 641.71` — plus 4 non-vacuous clean passes verified against live baseline references).
+- **Proof Mutation Suite**: [`tools/mutate_test.py`](tools/mutate_test.py) runs **58** Lean 4 checks (**12/12** unmutated controls pass, **5/5** neutral edits pass, **41/41** mutants rejected = **100%** kill rate) across sampled Ref shards, Fault shards (evidence + `kind`/`sr`/`dstSr`/`site`/gap-order mutations), `ChLaw/BillLint/Upcoming.lean`, and 8 standalone kernel invariant probes (`mechanical`, `parsedSubs := false` on `missingSub`/`duplicate`/`inactiveSub`, `Art.lang` relabeling & missing required `lang`, `Art.part` mismatch, and wrong-article `site` binding).
 
 ### Selected Audited Findings (with `AS / RO / RU` & Ingress Provenance)
 
@@ -33,9 +33,9 @@ Every showcase finding in [`results/featured.json`](results/featured.json) has b
 |---|---|---|---|---|
 | **CH-02** | `SVG (SR 741.01) Art. 68a` | `extracted` | `RO 2012 6291` | Claims-history certificate deadline is **14 days** in DE/IT vs. **15 days** (*quinze jours*) in FR. |
 | **CH-03** | `StGB (SR 311.0) Art. 349g` | `extracted` | **Fedlex SR bug** (`RU 2022 491` clean) | DE & FR cite 2020/2023 DPA (`Art. 19, 20, 25, 26`); Italian SR consolidation still cites repealed 1992 DPA & 2018 `LPDS` despite `RU 2022 491`. |
-| **CH-04** | `IVG (SR 831.20) Art. 64a Abs. 1 Bst. a` | `extracted` | `AS 2007 5129` | FR & IT cite `Art. 54a`; DE still cites **repealed `Art. 59 Abs. 2bis`**. |
+| **CH-04** | `IVG (SR 831.20) Art. 64a Abs. 1 Bst. a` | `extracted` | **Fedlex SR consolidation** (`AS 2021 705` + FR/IT-only adaptation) | FR & IT cite `Art. 54a`; DE still cites **repealed `Art. 59 Abs. 2bis`**. |
 | **CH-05** | `URG (SR 231.1) Art. 69a Abs. 1 Bst. c` | `extracted` | `RU 2008 2497` | Criminal penalty in IT cites `art. 39b cpv. 2` instead of `art. 39c cpv. 2`. |
-| **CH-06** | `DBG (SR 642.11) Art. 33 Abs. 1 Bst. a` | `extracted` | `RU 1999 2374` | IT omits `art. 20a` from the private debt interest-deduction cap. |
+| **CH-06** | `DBG (SR 642.11) Art. 33 Abs. 1 Bst. a` | `extracted` | **Fedlex SR bug** (`RU 2008 2893` clean) | Italian SR consolidation dropped `art. 20a` from the private debt interest-deduction cap. |
 | **CH-08** | `KAG (SR 951.31) Art. 118` | `extracted` | `RO 2006 5379` | FR cites `art. 125 ss` (jurisdiction) instead of `art. 126 ss` (audit firms). |
 | **CH-09** | `StG (SR 641.10) Art. 4 Abs. 2` | `extracted` | `RU 2006 5379` | IT cites `art. 109 LICol` (partnership dissolution) instead of `art. 110 LICol` (SICAF). |
 | **CH-13** | `ISG (SR 128) Art. 46 Abs. 2 Bst. b Ziff. 2` | `proved` | Enacted (all 3 langs) | 2024 Information Security Act cites repealed `Art. 18 & 19 MIG` across DE, FR & IT. |
@@ -46,26 +46,26 @@ Every showcase finding in [`results/featured.json`](results/featured.json) has b
 | **CH-29** | `VGG (SR 173.32) Art. 23` *[2027-01-01]* | `extracted` | **Fedlex 2027 SR bug** | Pre-enactment catch: 2027 Italian consolidation overwrote Intelligence Act `lett. bbis` (`Art. 29, 31, 41 NDG`) with a copy of `Abs. 1 Bst. b`. |
 | **CH-30** | `ZDV (SR 824.01) Art. 56` *[2027-01-01]* | `extracted` | `RO 2026 614` | Pre-enactment catch: 2027 French consolidation drops `'c'`, citing `art. 8ter` instead of `Art. 8cter`. |
 | **CH-31** | `GSchV (SR 814.201) Art. 58` *[2028-01-01]* | `extracted` | **Fedlex 2028 SR regression** | Pre-enactment catch: 2028 French consolidation reverts to 2011 text, dropping `RO 2025 450` (already live in current FR). |
-| **CH-32** | `MinöStV / SR 784.401.11 / EnFV` *[2027]* | `proved` | `Upcoming.lean` | **3 genuine 2027 cross-act breakages**: scheduled repeals/edits in `MinöStG`, `RTVG`, and `EnV` break unchanged implementing ordinances. |
-| **CH-33** | `SR 172.220.111.331 & 332` | `mechanical` | Ingress audit | Two active VBS/EDA ordinances cite **repealed `Art. 34a Abs. 2 BPV`** as their sole enabling basis. |
-| **CH-34** | `SR 672.951.4` | `mechanical` | Ingress audit | Active EFD tax ordinance cites **repealed `Art. 35 Abs. 3 StADG`** as its sole enabling basis. |
-| **CH-35** | `UEV (SR 954.195.1)` | `mechanical` | Ingress audit | Takeover Ordinance preamble cites FinfraG (`SR 958.1`) in text, but footnotes **`SR 954.1` (FINIG)**. |
+| **CH-32** | `MinöStV / RTVV & 784.401.11 / EnFV` *[2027]* | `proved` | `Upcoming.lean` | **2027 cross-act breakages**: scheduled repeals/moves in `MinöStG`, `RTVG`, and `EnV` break implementing ordinances (including 2027 `RTVV Art. 49`). |
+| **CH-34** | `SR 672.951.4` | `mechanical` | Ingress audit | Active EFD tax ordinance cites **repealed `Art. 35 Abs. 3 StADG` (`SR 672.2`)** as its sole enabling basis. |
+| **CH-35** | `UEV (SR 954.195.1)` | `mechanical` | `AS 2015 5319 fn. 2` | Takeover Ordinance preamble cites FinfraG (`SR 958.1`) in text, but footnotes **`SR 954.1` (then BEHG, now FINIG)**. |
+| **CH-36** | `EHSM-V (SR 415.012) Art. 10` | `proved` | Enacted (all 3 langs) | Duplicate **`Abs. 2` / `al. 2` / `cpv. 2`** (and duplicate XML `art_10/para_2`) across DE, FR & IT. |
 
-Browse all **31** audited showcase cases and all **3,241** detected findings in the [Interactive Explorer](https://swissspidy.github.io/lean-ch-law/).
+Browse all **31** audited showcase cases and all **1,679** detected findings in the [Interactive Explorer](https://swissspidy.github.io/lean-ch-law/).
 
 ## Architecture
 
 1. **Lean 4 Kernel (`ChLaw/Kernel/`)**:
-   - `Basic.lean`: `Lang`, `Status`, `Art` (with explicit `lang`, `part`, `parsedSubs`), `Loc`, `Ref`, and soundness theorems `Ref.ok_sound`, `Ref.all_sound`.
+   - `Basic.lean`: `Lang`, `Status`, `Art` (with required `lang`, `parsedSubs`, and `part`), `Loc`, `Ref`, and soundness theorems `Ref.ok_sound`, `Ref.all_sound`.
    - `Index.lean`: `ActIndex` (main-body article index) and `SrCatalog` (2-digit partitioned Fedlex `active`, `repealed`, and `otherKnown` SR catalog).
-   - `Fault.lean`: Six fault families with hardened `Evidence.check`, `Evidence.matchesKind`, `Evidence.matchesSite`, strict `isGapSuccessor` (with GTR Rz. 84 `'j'` skip), and `Fault.all_ok`.
+   - `Fault.lean`: Six fault families with hardened `Evidence.check` (requiring `parsedSubs` on all subdivision certificates), `Evidence.matchesKind`, `Evidence.matchesSite` (binding exact `SR <sr> Art. <num>` on single-act certificates), strict `+1` `isGapSuccessor`, and `Fault.all_ok`.
    - `Norm.lean`: Typed `Norm` definitions and executable pre-enactment **Swiss Bill Linter** (`applyBill`, `lintBill`) for *Änderungserlasse*.
 2. **Generated Formal Corpus**:
    - `ChLaw/Catalog.lean`: 2-digit SR buckets covering all 5,364 active, 3,609 repealed-only, and 107 pending/other known SR numbers (9,080 total).
-   - `ChLaw/Acts/Sr*.lean` + `ParityLangs.lean`: 60 sharded 2-digit SR buckets modeling all 2,127 federal enactments (zero duplicate `(sr, part, num)` keys).
-   - `ChLaw/Refs/Sr*.lean`: 81 Ref shards proving all 47,413 valid cross-references.
-   - `ChLaw/Faults/*.lean`: 35 Fault shards proving all 2,894 structural & trilingual-structure faults.
-   - `ChLaw/BillLint/Upcoming.lean`: Pre-enactment formal verification of 9 real scheduled Fedlex consolidations (5 breaking + 4 non-vacuous clean passes).
+   - `ChLaw/Acts/Sr*.lean` + `ParityLangs.lean`: 60 sharded 2-digit SR buckets modeling all 2,127 federal enactments (zero duplicate `(sr, part, num, lang)` keys).
+   - `ChLaw/Refs/Sr*.lean`: 83 Ref shards proving all 50,924 valid cross-references.
+   - `ChLaw/Faults/*.lean`: 19 Fault shards proving all 1,363 structural & trilingual-structure faults.
+   - `ChLaw/BillLint/Upcoming.lean`: Pre-enactment formal verification of 10 real scheduled Fedlex consolidations (6 breaking + 4 non-vacuous clean passes).
    - `ChLaw/BillLint/Demo.lean`: Self-contained **illustrative toy model** demonstrating `lintBill` on a 4-article slice inspired by OR, KAG, and StG.
 3. **Ingestion, Detection & Explorer Pipeline (`tools/`)**:
    - `fetch_fedlex.py`: Fedlex SPARQL (with date-based status fallback for acts omitting `jolux:inForceStatus` & cantonal constitution tagging) + `curl --http2` parallel downloader (live + future DE/FR/IT XML).

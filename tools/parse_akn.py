@@ -94,12 +94,15 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
     s = norm_ws(raw_num)
     # Remove leading Art. / Artikel / Article / Articolo / § / Ziff.
     s = re.sub(r"^(?:Art\.?|Artikel|Article|Articolo|§)\s*", "", s, flags=re.IGNORECASE).strip()
-    s = s.rstrip(".")
+    s = s.strip(".: ")
+    # Normalize French/Italian/German range conjunctions between numbers ("93 à 96", "93 a 96", "93 bis 96" -> "93-96")
+    s = re.sub(r"(\d+[a-z]?)\s+(?:à|a|bis)\s+(\d+[a-z]?)", r"\1-\2", s, flags=re.IGNORECASE)
     # Remove spaces between number and letter/latin suffix: "10 a" -> "10a", "10 bis" -> "10bis"
     s = re.sub(r"(\d+)\s+([a-z]{1,2}|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
-    # Normalize dashes
-    s = s.replace("–", "-").replace("—", "-").replace(" - ", "-")
+    # Normalize dashes (including Unicode minus U+2212)
+    s = s.replace("–", "-").replace("—", "-").replace("\u2212", "-").replace(" - ", "-")
     s = re.sub(r"\s+", "", s)
+    s = s.strip(".:")
     if not s and eid:
         # Fallback to eId like art_10_a
         s = re.sub(r"^art_", "", eid).replace("_", "")
@@ -118,11 +121,19 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
     return s, [s] if s else []
 
 
+VALID_SUB_NUM_RE = re.compile(
+    r"^(?:\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|"
+    r"bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|"
+    r"[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)$"
+)
+
+
 def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
     """Normalize paragraph/item designation; expands ranges & joint repeals ('1. und 2.', '3-5'),
-    strips French/Italian ordinals ('1er'/'2e' -> '1'/'2'), and maps 'para_u1' -> '1'."""
+    strips French/Italian ordinals ('1er'/'2e' -> '1'/'2'), maps 'para_u1' -> '1', and rejects
+    non-statutory formula/table labels ('P=', 'Kolonne1', 'Note6.00', 'KategorieA'; fixes #12)."""
     s = norm_ws(raw_num).strip(" .):–—-")
-    if s in ("[tab]", "–", "—", "-", "•", "*"):
+    if s in ("[tab]", "–", "—", "-", "•", "*") or "=" in s:
         s = ""
     # Strip French/Italian ordinals: 1er, 1ère, 1re, 1o, 1°, 2e, 2ème, 3e -> 1, 2, 3 (fixes #3)
     s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
@@ -144,7 +155,8 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
             # Map para_u1 -> 1 (fixes #3)
             s = eid_part[6:].replace("_", "")
         elif eid_part.startswith("para_"):
-            s = eid_part[5:].replace("_", "-")
+            body = eid_part[5:]
+            s = re.sub(r"(\d)_(\d)", r"\1-\2", body).replace("_", "")
         elif eid_part.startswith("lbl_"):
             s = eid_part[4:].replace("_", "")
     # Re-check numeric range after whitespace/eId normalization
@@ -155,7 +167,10 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
             return [str(i) for i in range(a, b + 1)]
     # Normalize ordinals again if came from eId (e.g. para_1er)
     s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
-    return [s] if s else []
+    # Only accept genuine Swiss numeric / lowercase-letter designations (rejects Kolonne*, Note*, Kategorie*, P=, PB)
+    if s and VALID_SUB_NUM_RE.fullmatch(s):
+        return [s]
+    return []
 
 
 def parse_blocklist_items(
@@ -283,22 +298,22 @@ SELF_SUB_PATTERNS = {
     "it": re.compile(r"\b(?:cpv\.|capoverso)\s+(\d+(?:bis|ter|quater)?)\b(?:\s*(?:lett\.|lettera)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.|numero)\s+(\d+)\b)?", re.IGNORECASE),
 }
 
-# Context indicators that an Art. reference points to ANOTHER law (linear-time regex, broad enough to fix #4)
-_TOK_DE = r"(?:Abs\.|Absatz|Absätze|Bst\.|Buchstabe|Buchstaben|Ziff\.|Ziffer|Ziffern|Satz|Sätze|und|oder|sowie|[,–-]|\d+[a-z]*)"
-_TOK_FR = r"(?:al\.|alinéa|alinéas|let\.|lettre|lettres|ch\.|chiffre|chiffres|phr\.|et|ou|[,–-]|\d+[a-z]*)"
-_TOK_IT = r"(?:cpv\.|capoverso|capoversi|lett\.|lettera|lettere|n\.|numero|numeri|e|o|[,–-]|\d+[a-z]*)"
+# Context indicators that an Art. reference points to ANOTHER law (linear-time regex, fixes #4 & #11)
+_WTOK_DE = rf"(?:Art\.|Artikel|Artikeln|Abs\.|Absatz|Absätze|Bst\.|Buchstabe|Buchstaben|lit\.|Ziff\.|Ziffer|Ziffern|Satz|Sätze|und|oder|sowie|bis|in|Verbindung|mit|i\.V\.m\.|Anhang|Anhänge|\d+(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+_WTOK_FR = rf"(?:art\.|article|articles|al\.|alinéa|alinéas|let\.|lettre|lettres|ch\.|chiffre|chiffres|phr\.|et|ou|à|en|relation|avec|annexe|\d+(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+_WTOK_IT = rf"(?:art\.|articolo|articoli|cpv\.|capoverso|capoversi|lett\.|lettera|lettere|n\.|numero|numeri|e|ed|o|a|in|combinato|disposto|con|allegato|\d+(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+_EXT_MOD_DE = r"(?:(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]+-?|und|für|über|zur|zum|vom|der|des|im|in)\s+){0,5}"
 _EXT_NOUN_DE = (
-    r"(?:Bundesgesetzes|Gesetzes|Verordnung|Bundesverfassung|Zivilgesetzbuches|Zivilgesetzbuchs|"
+    r"(?:Bundesgesetzes?|Gesetzes?|Verordnung|Bundesverfassung|Zivilgesetzbuches|Zivilgesetzbuchs|"
     r"Obligationenrechts|Strafgesetzbuches|Strafgesetzbuchs|Strafprozessordnung|Zivilprozessordnung|"
-    r"Übereinkommens|Abkommens|Vertrags|Vertrages|Statuts|Konvention|Protokolls|Richtlinie|"
-    r"Beschlusses|Bundesbeschlusses|Reglements|Dekrets|Erlasses|Kodex|Zolltarifs|Tarifs|"
-    r"Regierungs-|DNA-|Finanz|Steuer|Sozial|Strassen|Eisenbahn|Militär|Verwaltungs|"
-    r"[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]+(?:gesetzes|gesetzbuchs|gesetzbuches|verordnung|ordnung|abkommens|übereinkommens|beschlusses|reglements|tarifs|rechts|statuts|kodex))"
+    r"Übereinkommens?|Abkommens?|Vertrags|Vertrages|Statuts|Konvention|Protokolls|Richtlinie|"
+    r"Beschlusses|Bundesbeschlusses|Reglements|Dekrets|Erlasses|Kodex|Zolltarifs|Tarifs|Charta|Pakts|"
+    r"[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]+(?:gesetzes?|gesetzbuchs?|gesetzbuches|verordnung|ordnung|abkommens?|übereinkommens?|beschlusses|reglements?|tarifs?|rechts?|statuts?|kodex|richtlinie|protokolls?|konvention|vertrags|vertrages|verfassung))"
 )
 EXTERNAL_CUE_RE = {
-    "de": re.compile(rf"^(?:\s+{_TOK_DE}){{0,8}}\s+(?:des|der)\s+{_EXT_NOUN_DE}", re.IGNORECASE),
-    "fr": re.compile(rf"^(?:\s+{_TOK_FR}){{0,8}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit)|de\s+l'(?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
-    "it": re.compile(rf"^(?:\s+{_TOK_IT}){{0,8}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto)|dell'(?:ordinanza|accordo|atto))", re.IGNORECASE),
+    "de": re.compile(rf"^(?:[\s,–-]+{_WTOK_DE}){{0,24}}\s+(?:des|der)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}", re.IGNORECASE),
+    "fr": re.compile(rf"^(?:[\s,–-]+{_WTOK_FR}){{0,24}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision|charte)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit|pacte)|de\s+l'(?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
+    "it": re.compile(rf"^(?:[\s,–-]+{_WTOK_IT}){{0,24}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione|carta)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto|patto)|dell'(?:ordinanza|accordo|atto))", re.IGNORECASE),
 }
 
 # Same-act explicit phrases ("dieses Gesetzes", "de la présente loi", "della presente legge")
@@ -307,6 +322,35 @@ SAME_ACT_CUE_RE = {
     "fr": re.compile(r"\b(?:de la présente loi|de la présente ordonnance|de la présente Constitution|du présent code|du présent arrêté|du présent règlement)\b", re.IGNORECASE),
     "it": re.compile(r"\b(?:della presente legge|della presente ordinanza|della presente Costituzione|del presente codice|del presente decreto|del presente regolamento)\b", re.IGNORECASE),
 }
+
+# Non-sentence-ending tokens before '.' (abbreviations like Abs., Bst., Ziff., Art., al., cpv., dates like 18.)
+_NON_SENT_DOT_RE = re.compile(
+    r"(?:\d|\b(?:Abs|Bst|Ziff|Art|Nr|lit|al|let|ch|cpv|lett|n|phr|f|ff|s|ss|seg|segg|Cst|Cost|SchlT|bzw|etc|usw|insb|inkl|exkl|Fr|Mio|Mrd|St|[A-Za-z]))$"
+)
+
+
+def extract_clause_tail(s: str) -> str:
+    """Extract the remainder of the current sentence/parenthetical clause starting at `s` without
+    chopping at periods inside legal abbreviations ('Abs.', 'Bst.', 'Ziff.', 'al.', 'cpv.', '18.').
+    Stops at ';', '!', '?', an unmatched closing ')', or a genuine sentence-ending period (fixes #4)."""
+    depth = 0
+    n = len(s)
+    for i, ch in enumerate(s):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            if depth == 0:
+                return s[:i]
+            depth -= 1
+        elif ch in ";!?":
+            return s[:i]
+        elif ch == ".":
+            nxt = s[i + 1: i + 3]
+            if not nxt or (nxt[0].isspace() and (len(nxt) == 1 or nxt[1].isupper())):
+                if not _NON_SENT_DOT_RE.search(s[:i]):
+                    return s[:i]
+    return s
+
 
 # Words that are capitalized in prose but are NOT abbreviations of external acts
 NON_ACT_CAP_WORDS = {
@@ -421,9 +465,10 @@ def extract_citations_from_text(
     own_abbr: str = "",
 ) -> list[dict]:
     """Extract structured cross-references from a single paragraph/item text.
-    Never falls back to own_sr when an external law cue or unknown external abbreviation is present (fixes #4)."""
+    Never falls back to own_sr when an external law cue or unknown external abbreviation is present (fixes #4 & #11)."""
     cits: list[dict] = []
-    # Strip trailing Swiss "f." / "ff." markers from article numbers so "285 f." -> "285"
+    # Normalize Unicode minus (U+2212) to en-dash and strip trailing Swiss "f." / "ff." markers
+    text = text.replace("\u2212", "–")
     text = re.sub(r"(\d+[a-z]?)\s+ff?\.", r"\1", text)
     text = re.sub(r"(\d+)ff?\.", r"\1", text)
 
@@ -434,6 +479,14 @@ def extract_citations_from_text(
     pat = CIT_PATTERNS[lang]
     ext_cue = EXTERNAL_CUE_RE[lang]
     same_cue = SAME_ACT_CUE_RE[lang]
+    tok_lang = _WTOK_DE if lang == "de" else (_WTOK_FR if lang == "fr" else _WTOK_IT)
+    chain_abbr_re = re.compile(
+        rf"^(?:[\s,–-]+{tok_lang}){{0,24}}\s+(?:(?:des|der|du|de\s+la|de\s+l'|del|della|dell')\s+)?([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{{1,14}})\b"
+    )
+    list_cont_re = re.compile(
+        rf"^(?:Art\.|Artikel|Artikeln|Article|Articles|Articolo|Articoli)(?:[\s,–-]+{tok_lang})*[\s,–-]*$",
+        re.IGNORECASE,
+    )
 
     for m in pat.finditer(text):
         art_raw = re.sub(r"\s+", "", m.group(1)).lower()
@@ -454,11 +507,13 @@ def extract_citations_from_text(
         dst_sub = "/".join(sub_parts)
 
         after_art_start = m.start() + len(re.match(r"^(?:Art\.|Artikel|Artikeln|Article|Articles|Articolo|Articoli)\s+" + ART_NUM_PAT, matched_span, re.IGNORECASE).group(0))
-        after_art = text[after_art_start: after_art_start + 200]
-        after_art_sent = re.split(r"[.;!?]", after_art, maxsplit=1)[0]
+        after_art = text[after_art_start: after_art_start + 320]
+        after_art_sent = extract_clause_tail(after_art)
+        # For ext_cue matching only, strip short inline article-heading parentheticals like "Art. 1b (Die versicherten Personen) des Bundesgesetzes"
+        after_art_no_paren = re.sub(r"\s*\([^()]{1,45}\)", "", after_art_sent, count=1)
 
         # Skip citations to Schlusstitel / Schlussbestimmungen / Anhänge (separate numbering — fixes #2)
-        if re.search(r"^(?:\s*" + (_TOK_DE if lang == "de" else _TOK_FR if lang == "fr" else _TOK_IT) + r"){0,6}\s*(?:SchlT|Schlusstitel|Übergangsbestimm|Anhang|titre final|dispositions transitoires|annexe|titolo finale|allegato)", after_art_sent[:90], re.IGNORECASE):
+        if re.search(rf"^(?:[\s,–-]+{tok_lang}){{0,8}}\s*(?:(?:des|der|du|de\s+l'|del|dell')\s+)?(?:SchlT|Schlusstitel|Übergangsbestimm|Anhang|Anhänge|Anlage|titre final|dispositions transitoires|annexe|titolo finale|allegato)", after_art_sent[:110], re.IGNORECASE):
             continue
 
         dst_sr = None
@@ -471,43 +526,63 @@ def extract_citations_from_text(
             # Explicitly names an external statute/treaty abbreviation not in local_abbrs -> UNRESOLVED (fixes #4!)
             continue
         else:
-            # Only bind [[SR:...]] when it directly belongs to an external law noun phrase right after this citation
-            ext_m = ext_cue.match(after_art_sent)
-            sr_m = re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", after_art_sent[:110])
+            ext_m = ext_cue.match(after_art_sent) or ext_cue.match(after_art_no_paren)
+            sr_m = re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", after_art_sent[:160])
+            # Only let same_cue bind if it appears before any separate Art. and before any ext_m
+            before_next_art = re.split(r"\b(?:Art\.|Artikel|Article|Articolo)\b", after_art_sent[:80], maxsplit=1, flags=re.IGNORECASE)[0]
+            same_m = same_cue.search(before_next_art)
 
-            if same_cue.search(after_art_sent[:70]):
+            if same_m and (ext_m is None or same_m.start() < ext_m.start()):
                 dst_sr = own_sr
                 kind = "internal_art"
             elif ext_m:
-                if sr_m and sr_m.start() <= ext_m.end() + 70:
+                if sr_m and sr_m.start() <= ext_m.end() + 110:
                     dst_sr = sr_m.group(1)
                     kind = "external_art" if dst_sr != own_sr else "internal_art"
                 else:
                     # External law named without resolvable SR -> UNRESOLVED, NEVER own_sr (fixes #4!)
                     continue
             else:
-                # Look ahead across chained article numbers ("Art. 66a oder 66abis StGB", "Art. 11c und 12 AsylV")
-                chain_m = re.match(
-                    rf"^(?:\s*(?:und|oder|sowie|et|ou|e|o|,|–|-)\s+(?:(?:Art\.|Artikel|art\.|article|articolo)\s+)?{ART_NUM_PAT}(?:\s+(?:Abs\.|Absatz|al\.|cpv\.)\s+\d+[a-z]?)?){{0,6}}\s+(?:(?:des|der|du|de\s+la|de\s+l'|del|della|dell')\s+)?([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{{1,14}})\b",
-                    after_art_sent,
-                )
+                # Look ahead across chained article/subdivision lists ("Art. 2 Abs. 1 Bst. a und Abs. 3 SVG",
+                # "Die Artikel 9–14, 15 Absatz 5, 16 Absatz 3 ... MSG", "Art. 11c und 12 AsylV")
+                chain_m = chain_abbr_re.match(after_art_sent)
                 if chain_m and chain_m.group(1) in local_abbrs:
                     dst_sr = local_abbrs[chain_m.group(1)]
                     kind = "external_art" if dst_sr != own_sr else "internal_art"
                 elif chain_m and looks_like_external_abbr(chain_m.group(1), own_abbr):
                     # Chained external abbreviation (e.g. "Artikel 11c und 12 AsylV") -> UNRESOLVED (fixes #4!)
                     continue
-                elif re.search(rf"\b(?:des|der)\s+{_EXT_NOUN_DE}", after_art_sent[:120], re.IGNORECASE):
-                    # External law named after chained articles -> UNRESOLVED (fixes #4!)
-                    continue
-                elif re.search(r"\b(?:de\s+la\s+(?:loi|convention|Constitution|directive)|du\s+(?:code|règlement|statut|traité)|de\s+l'(?:ordonnance|accord)|della\s+(?:legge|convenzione|Costituzione)|del\s+(?:codice|regolamento|statuto)|dell'(?:ordinanza|accordo))\b", after_art_sent[:120], re.IGNORECASE):
-                    continue
                 else:
-                    dst_sr = own_sr
-                    kind = "internal_art"
+                    # Check if this citation is a parenthetical/exception reference to a law named immediately BEFORE it
+                    # e.g. "Anwendung des Visakodex (Art. 51)", "des Bundesgesetzes vom ... [[SR:172.021]] (Art. 1 Abs. 2 Bst. b)",
+                    # "Zivilstandsverordnung vom 1. Juni 1953 mit Ausnahme der Artikel 130–132"
+                    pre_law_ctx = text[max(0, m.start() - 120): m.start()]
+                    pre_trimmed = pre_law_ctx.rstrip()
+                    if (pre_trimmed.endswith("(") or re.search(r"\b(?:mit\s+Ausnahme\s+der|ausgenommen\s+(?:die\s+)?|insbesondere)\s*$", pre_trimmed, re.IGNORECASE)):
+                        if not same_cue.search(pre_law_ctx[-80:]):
+                            pre_srs = list(re.finditer(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", pre_law_ctx))
+                            if pre_srs and pre_srs[-1].end() >= len(pre_law_ctx) - 35:
+                                dst_sr = pre_srs[-1].group(1)
+                                kind = "external_art" if dst_sr != own_sr else "internal_art"
+                            elif re.search(rf"\b(?:(?:des|der)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]+(?:verordnung|gesetz(?:es)?|übereinkommen|abkommen|kodex)\s*(?:vom\s+\d|$))", pre_law_ctx, re.IGNORECASE):
+                                continue
+                            else:
+                                dst_sr = own_sr
+                                kind = "internal_art"
+                        else:
+                            dst_sr = own_sr
+                            kind = "internal_art"
+                    else:
+                        dst_sr = own_sr
+                        kind = "internal_art"
 
         # Skip EU / international convention / treaty citations
-        if re.search(r"\b(?:EMRK|CEDH|CEDU|EPÜ|CBE|PCT|TRIPS|EU|EG|EWG|UN|UNO|WTO|GATT|Verordnung\s*\(E[UG]|Richtlinie|Reglement|Übereinkommen|Abkommen|Statut|Konvention|Charta|Schengen|Dublin|Eurodac|Visakodex|FZA|SDÜ)\b", after_art_sent[:120]):
+        if re.search(
+            r"\b(?:EMRK|CEDH|CEDU|EPÜ|CBE|PCT|TRIPS|EU|EG|EWG|EFTA|EWR|UN|UNO|WTO|GATT|OECD|ICAO|IMO|"
+            r"Verordnung\s*\(E[UG]|Richtlinie|Reglement|Übereinkommen|Patentübereinkomm|Abkommen|Statut|"
+            r"Konvention|Charta|Schengen|Dublin|Eurodac|Visakodex|Grenzkodex|Zollkodex|DSGVO|GDPR|FZA|SDÜ)\w*\b",
+            after_art_sent[:180],
+        ):
             if dst_sr == own_sr:
                 continue
         prefix_ctx = text[max(0, m.start() - 40): m.start()]
@@ -525,25 +600,57 @@ def extract_citations_from_text(
         })
 
     # 2. Same-article subdivision citations ("Abs. 2", "Absatz 3 Bst. a") — only when NOT preceded by "Art. X"
+    # or continuing an article/subdivision list ("Artikel 34 Absatz 1 Buchstabe a und Absatz 2", "16 Absatz 3"; fixes #11)
     art_spans = [(m.start(), m.end()) for m in pat.finditer(text)]
+    subdiv_pref_m = re.match(r"^(s\d+)/", src_path)
+    subdiv_pref = subdiv_pref_m.group(1) if subdiv_pref_m else ""
     for m in SELF_SUB_PATTERNS[lang].finditer(text):
         if any(s <= m.start() <= e + 2 for s, e in art_spans):
             continue
-        pre = text[max(0, m.start() - 45): m.start()]
-        if re.search(r"(?:Art\.|Artikel|Article|Articolo)\s*\d+[a-z]?(?:\s*(?:und|oder|,|–|-|et|ou|e|o)\s*\d+[a-z]?)*\s*$", pre, re.IGNORECASE):
+        pre_short = text[max(0, m.start() - 35): m.start()]
+        # Skip if immediately preceded by a bare article number (e.g. "15 Absatz 5, 16 Absatz 3", "30 Absatz 2")
+        if re.search(rf"(?:^|[\s,(;/–-])\d+(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?\s*$", pre_short, re.IGNORECASE):
             continue
-        if re.search(r"\b(?:bisherig|vorherig|nachfolgend|vorangehend|ancien|précédent|suivant|precedente|seguente)\w*\s*$", pre, re.IGNORECASE):
+        if re.search(r"\b(?:bisherig|vorherig|nachfolgend|vorangehend|ancien|précédent|suivant|precedente|seguente)\w*\s*$", pre_short, re.IGNORECASE):
             continue
+        # Skip if continuing an earlier Art./Artikel citation joined purely by list tokens in the same clause
+        pre_clause = text[max(0, m.start() - 220): m.start()]
+        last_art_m = None
+        for am in re.finditer(r"\b(?:Art\.|Artikel|Artikeln|Article|Articles|Articolo|Articoli)\b", pre_clause, re.IGNORECASE):
+            last_art_m = am
+        if last_art_m is not None:
+            between = pre_clause[last_art_m.start():]
+            if list_cont_re.fullmatch(between):
+                continue
+        # Skip if followed by explicit reference to another article or external law ("Absatz 2 des vorstehenden Artikels", "Abs. 3 SVG")
+        post_tail = extract_clause_tail(text[m.end(): m.end() + 140])
+        if re.match(
+            r"^\s+(?:des\s+(?:vorstehenden|vorhergehenden|vorangehenden|folgenden|nachfolgenden|genannten|gleichen)\s+Artikels|"
+            r"de\s+l'article\s+(?:précédent|suivant|précité)|dell'articolo\s+(?:precedente|seguente|summenzionato))",
+            post_tail,
+            re.IGNORECASE,
+        ):
+            continue
+        if ext_cue.match(post_tail):
+            continue
+        cm_post = chain_abbr_re.match(post_tail)
+        if cm_post and (cm_post.group(1) in local_abbrs or looks_like_external_abbr(cm_post.group(1), own_abbr)):
+            if local_abbrs.get(cm_post.group(1)) != own_sr:
+                continue
+
         parts = [m.group(1).lower()]
         if m.group(2):
             parts.append(m.group(2).lower())
         if m.group(3):
             parts.append(m.group(3).lower())
+        dst_sub_self = "/".join(parts)
+        if subdiv_pref:
+            dst_sub_self = f"{subdiv_pref}/{dst_sub_self}"
         cits.append({
             "src_path": src_path,
             "dst_sr": own_sr,
             "dst_art": own_art,
-            "dst_sub": "/".join(parts),
+            "dst_sub": dst_sub_self,
             "raw": m.group(0).strip(),
             "kind": "internal_sub",
             "is_range": False,
@@ -794,14 +901,12 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             if body_text_parts:
                 para_texts[""] = " ".join(body_text_parts)
 
-        # Determine whether this article's subdivision structure was actually parsed (fixes #5!)
-        # If the article has non-empty body text (e.g. multiple paras or > 100 chars) but zero parsed subs,
-        # mark parsed_subs = False so neither detector nor Lean kernel falsely proves missingSub against it.
+        # Determine whether this article's subdivision structure was actually parsed (fixes #5 & #13 C):
+        # Only articles with at least one parsed subdivision carry parsed_subs = True; empty/flat/repealed
+        # stubs carry parsed_subs = False (whole-article inactiveSub still checks via path == "").
         raw_full_with_markers = "\n".join(t for t in para_texts.values() if t)
         full_text = norm_ws(re.sub(r"\[\[SR:[^\]]+\]\]", "", raw_full_with_markers))
-        has_unparsed_nested_paras = (len(paras) > 0 and len(subs) == 0 and len(full_text) > 0 and len(direct_paras) == 0)
-        has_flat_unparsed_body = (len(paras) == 0 and len(subs) == 0 and len(full_text) > 100)
-        parsed_subs = not (has_unparsed_nested_paras or has_flat_unparsed_body)
+        parsed_subs = len(subs) > 0
 
         # Determine overall article status
         has_live_content = any(

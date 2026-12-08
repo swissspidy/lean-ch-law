@@ -21,8 +21,8 @@ Kernel guarantees (`Fault.ok` / `Fault.all_ok`):
 2. `Evidence.matchesKind` binds `Fault.kind` to the exact `Evidence` constructor.
 3. `Evidence.matchesSite` binds `Fault.sr`, `Fault.dstSr`, and `Fault.site` to the evidence's
    actual SR / target SR so a certificate for one act cannot be attached to a claim about another.
-4. `isGapSuccessor` enforces identical parent prefix and strict `+1` numeric or alphabetical
-   ordering (respecting Swiss GTR Rz. 84 skipping `'j'`) for `Evidence.gap`.
+4. `isGapSuccessor` enforces identical parent prefix and strict `+1` numeric or lowercase
+   alphabetical ordering for `Evidence.gap`.
 -/
 
 namespace ChLaw
@@ -99,8 +99,8 @@ def parseLowerLetterChars : List Char → Option Nat
   | _ => none
 
 /-- Verify that `before`, `skipped`, `after` share the exact same parent path and form a strict
-`+1` numeric (`n, n+1, n+2`) or lowercase-letter (`c, c+1, c+2`, skipping `'j'` per Swiss GTR Rz. 84)
-sequence. Rejects empty paths and unordered triples. -/
+`+1` numeric (`n, n+1, n+2`) or lowercase-letter (`c, c+1, c+2`) sequence.
+Rejects empty paths and unordered triples. -/
 def isGapSuccessor (before skipped after : String) : Bool :=
   if before.isEmpty || skipped.isEmpty || after.isEmpty then false
   else
@@ -113,9 +113,20 @@ def isGapSuccessor (before skipped after : String) : Bool :=
       | some nb, some ns, some na => ns == nb + 1 && na == ns + 1
       | _, _, _ =>
         match parseLowerLetterChars lb, parseLowerLetterChars ls, parseLowerLetterChars la with
-        | some cb, some cs, some ca =>
-            cs != 'j'.toNat && cs == cb + 1 && ca == cs + 1
+        | some cb, some cs, some ca => cs == cb + 1 && ca == cs + 1
         | _, _, _ => false
+
+/-- Check that `site` starts with `"SR <sr> Art. <artNum>"` followed by end-of-string or `' '`
+so `"Art. 1"` cannot falsely match `"Art. 10"`. -/
+def siteMatchesArt (sr artNum site : String) : Bool :=
+  let pref := ("SR " ++ sr ++ " Art. " ++ artNum).toList
+  let s := site.toList
+  if !listHasPrefix pref s then false
+  else
+    match s.drop pref.length with
+    | [] => true
+    | ' ' :: _ => true
+    | _ => false
 
 /-- Proof certificate or provenance record for a fault. -/
 inductive Evidence where
@@ -155,11 +166,11 @@ inductive Evidence where
 `reading`, `langRefMismatch`, `langNumMismatch`) so only genuine structural proofs pass `Fault.all_ok`. -/
 def Evidence.check : Evidence → Bool
   | .missingSub a p => a.parsedSubs && !p.isEmpty && !a.has p
-  | .inactiveSub a p => a.has p && !a.live p
+  | .inactiveSub a p => (p.isEmpty || a.parsedSubs) && a.has p && !a.live p
   | .missingArt num idx => !num.isEmpty && idx.lacks num
   | .repealedSr sr cat => !sr.isEmpty && cat.isRepealed sr
   | .missingSr sr cat => !sr.isEmpty && cat.lacks sr
-  | .duplicate a p => !p.isEmpty && a.count p >= 2
+  | .duplicate a p => a.parsedSubs && !p.isEmpty && a.count p >= 2
   | .gap a b s af => a.parsedSubs && isGapSuccessor b s af && a.has b && a.has af && !a.has s
   | .parens cs => parensUnbalanced cs none 0
   | .langArtMismatch l1 l2 a1 a2 =>
@@ -190,7 +201,9 @@ def Evidence.matchesKind : Evidence → FaultKind → Bool
   | .langSubMismatch _ _ _ _ _, .trilingualSubMismatch => true
   | _, _ => false
 
-/-- Check that `Fault.sr`, `Fault.dstSr`, and `Fault.site` are consistent with the attached evidence. -/
+/-- Check that `Fault.sr`, `Fault.dstSr`, and `Fault.site` are consistent with the attached evidence.
+For single-act evidence (`duplicate`, `gap`, `langArtMismatch`, `langSubMismatch`), `site` must also
+bind the exact article number (`"SR <sr> Art. <num>"`). -/
 def Evidence.matchesSite (ev : Evidence) (sr dstSr site : String) : Bool :=
   let expectedPref := ("SR " ++ sr ++ " ").toList
   let siteOk := !sr.isEmpty && listHasPrefix expectedPref site.toList
@@ -202,11 +215,11 @@ def Evidence.matchesSite (ev : Evidence) (sr dstSr site : String) : Bool :=
     | .missingArt _ idx => idx.sr == dstSr
     | .repealedSr citedSr _ => citedSr == dstSr
     | .missingSr citedSr _ => citedSr == dstSr
-    | .duplicate a _ => a.sr == sr
-    | .gap a _ _ _ => a.sr == sr
+    | .duplicate a _ => a.sr == sr && siteMatchesArt sr a.num site
+    | .gap a _ _ _ => a.sr == sr && siteMatchesArt sr a.num site
     | .parens _ => true
-    | .langArtMismatch _ _ a1 a2 => a1.sr == sr && a2.sr == sr
-    | .langSubMismatch _ _ a1 a2 _ => a1.sr == sr && a2.sr == sr
+    | .langArtMismatch _ _ a1 a2 => a1.sr == sr && a2.sr == sr && siteMatchesArt sr a1.num site
+    | .langSubMismatch _ _ a1 a2 _ => a1.sr == sr && a2.sr == sr && siteMatchesArt sr a1.num site
     | _ => false
 
 def Evidence.isProved : Evidence → Bool

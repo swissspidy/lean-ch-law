@@ -125,7 +125,7 @@ def main():
             if n > 0:
                 add_job("BillLint/Upcoming.lean", "mut-upcoming-count", "reject", "mut_Upcoming.lean", mut_up)
 
-        # 4. Standalone kernel invariant rejection probes (Issues #1, #2, #5)
+        # 4. Standalone kernel invariant rejection probes (Issues #1, #2, #5, #13)
         kernel_probes = [
             (
                 "mut-kernel-mechanical",
@@ -136,32 +136,51 @@ def main():
             (
                 "mut-kernel-unparsed-sub",
                 'import ChLaw.Kernel.Fault\nopen ChLaw\n'
-                'def a : Art := { id := "SR 281.1 Art. 219", sr := "281.1", num := "219", status := .inForce, subs := [], parsedSubs := false }\n'
+                'def a : Art := { id := "SR 281.1 Art. 219", sr := "281.1", num := "219", lang := .de, status := .inForce, parsedSubs := false, subs := [] }\n'
                 'def f : Fault := { kind := .danglingRef, sr := "220", dstSr := "281.1", site := "SR 220 Art. 1", quote := "", detail := "", evidence := .missingSub a "4" }\n'
                 'theorem bad : f.ok = true := by decide\n',
             ),
             (
                 "mut-kernel-lang-relabel",
                 'import ChLaw.Kernel.Fault\nopen ChLaw\n'
-                'def a1 : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .de }\n'
-                'def a2 : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [], lang := .de }\n'
+                'def a1 : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce)] }\n'
+                'def a2 : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [] }\n'
                 'def f : Fault := { kind := .trilingualSubMismatch, sr := "220", dstSr := "220", site := "SR 220 Art. 1", quote := "", detail := "", evidence := .langSubMismatch .de .fr a1 a2 "1" }\n'
                 'theorem bad : f.ok = true := by decide\n',
             ),
             (
                 "mut-kernel-part-mismatch",
                 'import ChLaw.Kernel.Fault\nopen ChLaw\n'
-                'def a1 : Art := { id := "SR 210 Art. 52", sr := "210", num := "52", status := .inForce, subs := [("1", .inForce)], lang := .de, part := "" }\n'
-                'def a2 : Art := { id := "SR 210 [SchlT] Art. 52", sr := "210", num := "52", status := .inForce, subs := [], lang := .fr, part := "SchlT" }\n'
+                'def a1 : Art := { id := "SR 210 Art. 52", sr := "210", part := "", num := "52", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce)] }\n'
+                'def a2 : Art := { id := "SR 210 [SchlT] Art. 52", sr := "210", part := "SchlT", num := "52", lang := .fr, status := .inForce, parsedSubs := true, subs := [] }\n'
                 'def f : Fault := { kind := .trilingualSubMismatch, sr := "210", dstSr := "210", site := "SR 210 Art. 52", quote := "", detail := "", evidence := .langSubMismatch .de .fr a1 a2 "1" }\n'
                 'theorem bad : f.ok = true := by decide\n',
             ),
             (
-                "mut-kernel-gtr-j",
+                "mut-kernel-site-wrong-art",
                 'import ChLaw.Kernel.Fault\nopen ChLaw\n'
-                'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [("i", .inForce), ("k", .inForce)] }\n'
-                'def f : Fault := { kind := .designationGap, sr := "220", dstSr := "220", site := "SR 220 Art. 1", quote := "", detail := "", evidence := .gap a "i" "j" "k" }\n'
+                'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1", .inForce)] }\n'
+                'def f : Fault := { kind := .duplicateDesignation, sr := "220", dstSr := "220", site := "SR 220 Art. 999 (1)", quote := "", detail := "", evidence := .duplicate a "1" }\n'
                 'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-dup-unparsed",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", lang := .de, status := .inForce, parsedSubs := false, subs := [("1", .inForce), ("1", .inForce)] }\n'
+                'def f : Fault := { kind := .duplicateDesignation, sr := "220", dstSr := "220", site := "SR 220 Art. 1 (1)", quote := "", detail := "", evidence := .duplicate a "1" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-inact-unparsed",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", lang := .de, status := .inForce, parsedSubs := false, subs := [("1", .repealed)] }\n'
+                'def f : Fault := { kind := .refToInactive, sr := "210", dstSr := "220", site := "SR 210 Art. 1", quote := "", detail := "", evidence := .inactiveSub a "1" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-missing-lang",
+                'import ChLaw.Kernel.Basic\nopen ChLaw\n'
+                'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, parsedSubs := true, subs := [] }\n',
             ),
         ]
         for label, code in kernel_probes:

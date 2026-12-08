@@ -19,19 +19,19 @@ namespace ChLaw.BillLint.Demo
 
 def artOR644 : Art :=
   { id := "SR 220 Art. 644", sr := "220", num := "644", status := .inForce,
-    subs := [("1", .inForce), ("2", .inForce)] }
+    subs := [("1", .inForce), ("2", .inForce)], lang := .de, parsedSubs := true }
 
 def artOR753 : Art :=
   { id := "SR 220 Art. 753", sr := "220", num := "753", status := .inForce,
-    subs := [("1", .inForce), ("2", .inForce)] }
+    subs := [("1", .inForce), ("2", .inForce)], lang := .de, parsedSubs := true }
 
 def artKAG110 : Art :=
   { id := "SR 951.31 Art. 110", sr := "951.31", num := "110", status := .inForce,
-    subs := [("1", .inForce), ("2", .inForce)] }
+    subs := [("1", .inForce), ("2", .inForce)], lang := .de, parsedSubs := true }
 
 def artStG4 : Art :=
   { id := "SR 641.10 Art. 4", sr := "641.10", num := "4", status := .inForce,
-    subs := [("1", .inForce), ("1bis", .inForce), ("2", .inForce)] }
+    subs := [("1", .inForce), ("1bis", .inForce), ("2", .inForce)], lang := .de, parsedSubs := true }
 
 def baseArts : List Art := [artOR644, artOR753, artKAG110, artStG4]
 

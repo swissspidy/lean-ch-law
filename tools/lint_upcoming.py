@@ -244,7 +244,7 @@ def emit_upcoming_lean(
             subs_l = ", ".join(f"({lean_str(p)}, {status_lean(st)})" for p, st in a["subs"])
             art_strs.append(
                 f"  {{ id := {lean_str(f'SR {asr} Art. {anum}')}, sr := {lean_str(asr)}, "
-                f"num := {lean_str(anum)}, status := .inForce, subs := [{subs_l}] }}"
+                f"num := {lean_str(anum)}, lang := .de, status := .inForce, parsedSubs := true, subs := [{subs_l}] }}"
             )
         lines.append(",\n".join(art_strs))
         lines.append("]")
@@ -338,7 +338,7 @@ def emit_upcoming_lean(
             subs_l = ", ".join(f"({lean_str(p)}, {status_lean(st)})" for p, st in subs_dedup)
             art_strs.append(
                 f"  {{ id := {lean_str(f'SR {asr} Art. {anum}')}, sr := {lean_str(asr)}, "
-                f"num := {lean_str(anum)}, status := .inForce, subs := [{subs_l}] }}"
+                f"num := {lean_str(anum)}, lang := .de, status := .inForce, parsedSubs := true, subs := [{subs_l}] }}"
             )
         lines.append(",\n".join(art_strs))
         lines.append("]")

@@ -86,7 +86,13 @@ REPEAL_CLAUSE_RE = re.compile(
 )
 
 TRANSITIONAL_TEXT_RE = re.compile(
-    r"\b(?:Übergangsbestimm\w*|Schlussbestimm\w*|bisherige[mnrs]?\s+Recht\w*|vor\s+dem\s+Inkrafttreten|Inkrafttreten\s+dieser\s+Änderung)\b",
+    r"\b(?:Übergangsbestimm\w*|Übergangsfrist\w*|Übergangszeit\w*|Übergangsregelung\w*|Schlussbestimm\w*|"
+    r"bisherige[mnrs]?\s+(?:Recht\w*|Fassung\w*|Bestimmung\w*|Regelung\w*|Bewilligung\w*|Konzession\w*)|"
+    r"neue[mnrs]?\s+Recht\w*|altrechtlich\w*|"
+    r"vor\s+dem\s+Inkrafttreten|Inkrafttreten\s+dieser|Inkrafttreten\s+dieses|"
+    r"vor\s+dem\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:19\d\d|20\d\d)|"
+    r"bleiben\s+(?:bis\s+[^.;]{0,40}\s+)?in\s+Kraft|anzupassen|"
+    r"bestehenden\s+(?:Konzessionen|Bewilligungen|Verträge|Verträgen|Ansprüche|Ansprüchen|Rechte|Rechten|Anlagen|Einrichtungen|Vereinbarungen))\b",
     re.IGNORECASE,
 )
 
@@ -143,6 +149,9 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
     for a in doc["articles"]:
         if a["status"] != "inForce":
             continue
+        # Kernel requires a.parsedSubs = true for both duplicate and gap certificates (fixes #5 & #13 D).
+        if not a.get("parsed_subs", False):
+            continue
         part = a.get("part", "")
         subs = a["subs"]
         # 1. Duplicate subdivision designations (valid Swiss numeric/lowercase letter designations only;
@@ -172,9 +181,6 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
                 })
 
         # 2. Skipped paragraph numbers (1..N) or letter designations (a..z) within same parent
-        # Kernel requires a.parsedSubs = true for gap certificates (fixes Issue #5).
-        if not a.get("parsed_subs", True):
-            continue
         by_parent: dict[str, list[str]] = defaultdict(list)
         for p, _ in subs:
             if "/" in p:
@@ -212,7 +218,7 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
                                 "evidence": {"type": "gap", "sr": sr, "part": part, "art_num": a["num"], "before": p_b, "skipped": p_s, "after": p_a},
                             })
             # Letter sequence check (pure single lowercase letters a..z)
-            # Note: Swiss Gesetzestechnische Richtlinien (GTR Rz. 84) intentionally omit 'j' between 'i' and 'k'
+            # Detector filter: ~41 older Swiss acts historically omit 'j' between 'i' and 'k' to avoid visual confusion with 'i'/'l'.
             lets = sorted({x for x in leaves if len(x) == 1 and "a" <= x <= "z"})
             if len(lets) >= 2:
                 for i in range(len(lets) - 1):
@@ -554,7 +560,7 @@ def _equiv_single_para_sub(sp: str, other_subs: set[str]) -> bool:
 
 
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
-    """Compare DE, FR, and IT versions of every act by canonical (part, Akoma Ntoso eId)."""
+    """Compare DE, FR, and IT versions of every act by canonical (part, normalized article number)."""
     de_docs = docs_by_lang.get("de", {})
     fr_docs = docs_by_lang.get("fr", {})
     it_docs = docs_by_lang.get("it", {})
@@ -567,17 +573,19 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
             m = {}
             for a in docs[lang]["articles"]:
                 part = a.get("part", "")
-                k = (part, a["eid"])
-                if a["eid"] and k not in m:
+                num_l = a["num"].lower()
+                k = (part, num_l)
+                if num_l and k not in m:
                     m[k] = a
             by_key[lang] = m
         all_keys = sorted(set(by_key["de"]) | set(by_key["fr"]) | set(by_key["it"]))
 
         for key in all_keys:
-            part, eid = key
+            part, _num_l = key
             a_de = by_key["de"].get(key)
             a_fr = by_key["fr"].get(key)
             a_it = by_key["it"].get(key)
+            eid = (a_de or a_fr or a_it)["eid"]
 
             # 1. Article status / existence mismatch across DE, FR, IT (kernel-proved)
             statuses = {
@@ -603,8 +611,8 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     "sr": sr,
                     "dst_sr": sr,
                     "abbr": docs["de"]["abbr"],
-                    "site": format_site(sr, ref_art["num"], part, f"({eid})"),
-                    "art_eid": eid,
+                    "site": format_site(sr, ref_art["num"], part, f"({ref_art['eid']})"),
+                    "art_eid": ref_art["eid"],
                     "art_num": ref_art["num"],
                     "part": part,
                     "quote": f"[{l1.upper()}]: {ref_art['full_text'][:180]} | [{l2.upper()}]: {statuses[l2]}",
@@ -615,7 +623,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         "langB": l2,
                         "sr": sr,
                         "part": part,
-                        "eid": eid,
+                        "eid": ref_art["eid"],
                         "art_num": ref_art["num"],
                         "statusA": statuses[l1],
                         "statusB": "repealed" if statuses[l2] == "missing" else statuses[l2],
@@ -630,7 +638,12 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 continue
 
             # 2. Subdivision structural parity (live clean alphanumeric paths in DE vs FR vs IT; kernel-proved)
-            if all(by_key[l][key].get("parsed_subs", True) for l in ("de", "fr", "it")):
+            # Skip XML layout divergence where one language uses multiple top-level sibling <blockList>s (_l2, _l3)
+            # under an unnumbered paragraph while other languages use numbered paragraphs (e.g. SR 958.11 Art. 99; #12).
+            has_top_sibling_bl = any(
+                p.startswith("_l") for l in ("de", "fr", "it") for p, _ in by_key[l][key]["subs"]
+            )
+            if not has_top_sibling_bl and all(by_key[l][key].get("parsed_subs", False) for l in ("de", "fr", "it")):
                 live_subs = {
                     lang: {
                         p for p, st in by_key[lang][key]["subs"]
@@ -990,8 +1003,8 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                             "evidence": {"type": "mechanical", "rule": f"stale_body:{body_name}"},
                         })
 
-            # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT provisions; fixes Issue #7)
-            if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:200]):
+            # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT/intertemporal provisions; fixes Issue #7)
+            if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:350]):
                 for m in DEADLINE_RE_DE.finditer(txt):
                     year = int(m.group(4))
                     ctx = txt[max(0, m.start() - 80): min(len(txt), m.end() + 100)]

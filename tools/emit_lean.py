@@ -93,20 +93,14 @@ def emit_art_def(ident: str, sr: str, art: dict, lang: str = "de") -> str:
     subs_str = ", ".join(f"({lean_str(p)}, {status_lean(st)})" for p, st in art["subs"])
     anum = art["num"]
     part = art.get("part", "")
-    parsed_subs = "true" if art.get("parsed_subs", True) else "false"
+    parsed_subs = "true" if art.get("parsed_subs", False) else "false"
     full_id = f"SR {sr} [{part}] Art. {anum}" if part else f"SR {sr} Art. {anum}"
-    extra = []
-    if lang != "de":
-        extra.append(f"lang := .{lang}")
-    if part:
-        extra.append(f"part := {lean_str(part)}")
-    if parsed_subs == "false":
-        extra.append("parsedSubs := false")
-    extra_str = (", " + ", ".join(extra)) if extra else ""
+    part_str = f", part := {lean_str(part)}" if part else ""
     return (
         f"def {ident} : Art :=\n"
-        f"  {{ id := {lean_str(full_id)}, sr := {lean_str(sr)}, "
-        f"num := {lean_str(anum)}, status := {status_lean(art['status'])}, subs := [{subs_str}]{extra_str} }}\n"
+        f"  {{ id := {lean_str(full_id)}, sr := {lean_str(sr)}{part_str}, "
+        f"num := {lean_str(anum)}, lang := .{lang}, status := {status_lean(art['status'])}, "
+        f"parsedSubs := {parsed_subs}, subs := [{subs_str}] }}\n"
     )
 
 
@@ -241,30 +235,41 @@ def main():
             f"Duplicate (sr, part, num) articles found ({len(duplicate_key_violations)}): {duplicate_key_violations[:10]}"
         )
 
-    # 2b. Emit ChLaw/Acts/ParityLangs.lean with explicit lang, part, and parsedSubs (#1/#2/#5)
-    parity_needed: set[tuple[str, str, str, str, str]] = set()
+    # 2b. Emit ChLaw/Acts/ParityLangs.lean keyed uniquely by (sr, part, num, lang) with explicit lang & parsedSubs (#1/#2/#5/#12/#13)
+    global_art_keys: set[tuple[str, str, str, str]] = {
+        (sr, part, num_l, lang) for (sr, part, num_l, lang) in num_id_map.keys() if lang == "de"
+    }
+    parity_needed: dict[tuple[str, str, str, str], tuple[str, str]] = {}
     for f in proved_faults:
         ev = f["evidence"]
         if ev["type"] in ("langArtMismatch", "langSubMismatch"):
             eid = ev.get("eid") or f.get("art_eid", "")
             part = ev.get("part", f.get("part", ""))
+            art_num = ev["art_num"]
             for lk in ("langA", "langB"):
                 lang = ev[lk]
-                if lang != "de" or (ev["sr"], part, eid, "de") not in eid_id_map:
-                    parity_needed.add((ev["sr"], part, eid, ev["art_num"], lang))
+                pkey = (ev["sr"], part, art_num.lower(), lang)
+                if lang == "de" and pkey in num_id_map:
+                    continue
+                if pkey not in parity_needed:
+                    parity_needed[pkey] = (art_num, eid)
 
     pl_lines = ["import ChLaw.Kernel.Basic", "", "namespace ChLaw.Acts.ParityLangs", ""]
     pl_emitted: set[str] = set()
-    for sr, part, eid, art_num, lang in sorted(parity_needed):
+    for (sr, part, num_l, lang), (art_num, eid) in sorted(parity_needed.items()):
+        if (sr, part, num_l, lang) in global_art_keys:
+            raise RuntimeError(f"Global duplicate (sr, part, num, lang) across Acts + ParityLangs: {(sr, part, num_l, lang)}")
+        global_art_keys.add((sr, part, num_l, lang))
+
         doc_l = docs_by_lang.get(lang, {}).get(sr)
         found_art = None
-        if doc_l and eid:
-            found_art = next((a for a in doc_l["articles"] if a.get("part", "") == part and a["eid"] == eid), None)
+        if doc_l:
+            found_art = next((a for a in doc_l["articles"] if a.get("part", "") == part and a["num"].lower() == num_l), None)
         if found_art is None:
-            found_art = {"num": art_num, "part": part, "status": "repealed", "subs": [], "parsed_subs": True}
+            found_art = {"num": art_num, "part": part, "status": "repealed", "subs": [], "parsed_subs": False}
         else:
             found_art = dict(found_art, num=art_num, part=part)
-        ident = art_ident(sr, f"{eid}_{art_num}", lang, part)
+        ident = art_ident(sr, art_num, lang, part)
         base = ident
         k = 2
         while ident in pl_emitted:
@@ -272,7 +277,10 @@ def main():
             k += 1
         pl_emitted.add(ident)
         pl_lines.append(emit_art_def(ident, sr, found_art, lang))
-        eid_id_map[(sr, part, eid, lang)] = f"ChLaw.Acts.ParityLangs.{ident}"
+        fq = f"ChLaw.Acts.ParityLangs.{ident}"
+        num_id_map[(sr, part, num_l, lang)] = fq
+        if eid:
+            eid_id_map[(sr, part, eid, lang)] = fq
     pl_lines += ["", "end ChLaw.Acts.ParityLangs"]
     write_if_changed(acts_dir / "ParityLangs.lean", "\n".join(pl_lines) + "\n")
     clean_stale_lean(acts_dir, act_files_kept)
@@ -295,9 +303,11 @@ def main():
                 else:
                     return fq
             return cands[-1][0]
+        if (sr, part, art_num.lower(), lang) in num_id_map:
+            return num_id_map[(sr, part, art_num.lower(), lang)]
         if eid and (sr, part, eid, lang) in eid_id_map:
             return eid_id_map[(sr, part, eid, lang)]
-        return num_id_map.get((sr, part, art_num.lower(), lang))
+        return None
 
     # 3. Emit ChLaw/Refs/Sr{bucket}.lean (sharded cleanly by 2-digit bucket, max 1200 refs/file)
     refs_dir = root / "ChLaw/Refs"

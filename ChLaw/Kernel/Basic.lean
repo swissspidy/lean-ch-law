@@ -35,16 +35,17 @@ inductive Status where
 * `part`: separately numbered section/part identifier (`""` for the main body; e.g. `"SchlT"`
   or `"disp_u1"` for final/transitional parts with independent article numbering).
 * `parsedSubs`: `true` iff the article's subdivision structure was parsed from XML/markup;
-  when `false`, `Evidence.missingSub` and `Evidence.langSubMismatch` are rejected by the kernel. -/
+  when `false`, `Evidence.missingSub`, non-empty `Evidence.inactiveSub`, `Evidence.duplicate`,
+  `Evidence.gap`, and `Evidence.langSubMismatch` are rejected by the kernel. -/
 structure Art where
   id : String
   sr : String
   num : String
   status : Status
   subs : List (String × Status)
-  lang : Lang := .de
+  lang : Lang
   part : String := ""
-  parsedSubs : Bool := true
+  parsedSubs : Bool
   deriving DecidableEq, Repr, Inhabited
 
 namespace Art
