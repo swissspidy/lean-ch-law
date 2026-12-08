@@ -1916,7 +1916,7 @@ def a_784_101_1_87 : Art :=
   { id := "SR 784.101.1 Art. 87", sr := "784.101.1", num := "87", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_784_101_1_88 : Art :=
-  { id := "SR 784.101.1 Art. 88", sr := "784.101.1", num := "88", status := .inForce, subs := [("1", .inForce), ("2und3", .repealed), ("4", .inForce)] }
+  { id := "SR 784.101.1 Art. 88", sr := "784.101.1", num := "88", status := .inForce, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed), ("4", .inForce)] }
 
 def a_784_101_1_89 : Art :=
   { id := "SR 784.101.1 Art. 89", sr := "784.101.1", num := "89", status := .inForce, subs := [] }
@@ -2269,7 +2269,7 @@ def a_784_101_2_42 : Art :=
   { id := "SR 784.101.2 Art. 42", sr := "784.101.2", num := "42", status := .inForce, subs := [] }
 
 def a_784_101_2_43 : Art :=
-  { id := "SR 784.101.2 Art. 43", sr := "784.101.2", num := "43", status := .repealed, subs := [("1und2", .repealed)] }
+  { id := "SR 784.101.2 Art. 43", sr := "784.101.2", num := "43", status := .repealed, subs := [("1", .repealed), ("2", .repealed)] }
 
 def a_784_101_2_44 : Art :=
   { id := "SR 784.101.2 Art. 44", sr := "784.101.2", num := "44", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/b/1", .inForce), ("2/b/2", .inForce)] }
@@ -3745,7 +3745,7 @@ def a_784_40_105 : Art :=
   { id := "SR 784.40 Art. 105", sr := "784.40", num := "105", status := .inForce, subs := [] }
 
 def a_784_40_106 : Art :=
-  { id := "SR 784.40 Art. 106", sr := "784.40", num := "106", status := .inForce, subs := [] }
+  { id := "SR 784.40 Art. 106", sr := "784.40", num := "106", status := .inForce, subs := [("1", .inForce), ("1", .repealed), ("2", .inForce)] }
 
 def a_784_40_107 : Art :=
   { id := "SR 784.40 Art. 107", sr := "784.40", num := "107", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }

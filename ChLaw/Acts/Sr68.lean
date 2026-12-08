@@ -127,7 +127,7 @@ def a_680_39a : Art :=
   { id := "SR 680 Art. 39a", sr := "680", num := "39a", status := .repealed, subs := [] }
 
 def a_680_40 : Art :=
-  { id := "SR 680 Art. 40", sr := "680", num := "40", status := .repealed, subs := [("1", .repealed), ("2", .repealed), ("3", .repealed), ("3bis", .repealed), ("4und5", .repealed)] }
+  { id := "SR 680 Art. 40", sr := "680", num := "40", status := .repealed, subs := [("1", .repealed), ("2", .repealed), ("3", .repealed), ("3bis", .repealed), ("4", .repealed), ("5", .repealed)] }
 
 def a_680_40a : Art :=
   { id := "SR 680 Art. 40a", sr := "680", num := "40a", status := .repealed, subs := [] }
@@ -565,5 +565,19 @@ def a_681_41_9 : Art :=
   { id := "SR 681.41 Art. 9", sr := "681.41", num := "9", status := .inForce, subs := [] }
 
 def idx_sr_681_41 : ActIndex := { sr := "681.41", articles := ["1", "2", "3", "4", "5", "6", "7", "8", "9"] }
+
+def a_689_3_1 : Art :=
+  { id := "SR 689.3 Art. 1", sr := "689.3", num := "1", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_689_3_2 : Art :=
+  { id := "SR 689.3 Art. 2", sr := "689.3", num := "2", status := .inForce, subs := [] }
+
+def a_689_3_3 : Art :=
+  { id := "SR 689.3 Art. 3", sr := "689.3", num := "3", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_689_3_4 : Art :=
+  { id := "SR 689.3 Art. 4", sr := "689.3", num := "4", status := .inForce, subs := [] }
+
+def idx_sr_689_3 : ActIndex := { sr := "689.3", articles := ["1", "2", "3", "4"] }
 
 end ChLaw.Acts.Sr68

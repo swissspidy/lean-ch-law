@@ -238,6 +238,23 @@ def a_431_011_49 : Art :=
 
 def idx_sr_431_011 : ActIndex := { sr := "431.011", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "3", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "4", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "5", "6", "7", "8", "9"] }
 
+def a_431_012_13_1 : Art :=
+  { id := "SR 431.012.13 Art. 1", sr := "431.012.13", num := "1", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+
+def a_431_012_13_2 : Art :=
+  { id := "SR 431.012.13 Art. 2", sr := "431.012.13", num := "2", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+
+def a_431_012_13_3 : Art :=
+  { id := "SR 431.012.13 Art. 3", sr := "431.012.13", num := "3", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+
+def a_431_012_13_4 : Art :=
+  { id := "SR 431.012.13 Art. 4", sr := "431.012.13", num := "4", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce)] }
+
+def a_431_012_13_5 : Art :=
+  { id := "SR 431.012.13 Art. 5", sr := "431.012.13", num := "5", status := .inForce, subs := [] }
+
+def idx_sr_431_012_13 : ActIndex := { sr := "431.012.13", articles := ["1", "2", "3", "4", "5"] }
+
 def a_431_02_1 : Art :=
   { id := "SR 431.02 Art. 1", sr := "431.02", num := "1", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce)] }
 
@@ -570,6 +587,44 @@ def a_431_031_27 : Art :=
 
 def idx_sr_431_031 : ActIndex := { sr := "431.031", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "21", "22", "23", "24", "25", "26", "27", "3", "4", "5", "6", "7", "8", "8a", "8b", "8c", "9"] }
 
+def a_431_09_1 : Art :=
+  { id := "SR 431.09 Art. 1", sr := "431.09", num := "1", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce)] }
+
+def a_431_09_2 : Art :=
+  { id := "SR 431.09 Art. 2", sr := "431.09", num := "2", status := .inForce, subs := [] }
+
+def a_431_09_3 : Art :=
+  { id := "SR 431.09 Art. 3", sr := "431.09", num := "3", status := .inForce, subs := [] }
+
+def a_431_09_4 : Art :=
+  { id := "SR 431.09 Art. 4", sr := "431.09", num := "4", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+
+def a_431_09_5 : Art :=
+  { id := "SR 431.09 Art. 5", sr := "431.09", num := "5", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce)] }
+
+def a_431_09_6 : Art :=
+  { id := "SR 431.09 Art. 6", sr := "431.09", num := "6", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+
+def a_431_09_7 : Art :=
+  { id := "SR 431.09 Art. 7", sr := "431.09", num := "7", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_431_09_8 : Art :=
+  { id := "SR 431.09 Art. 8", sr := "431.09", num := "8", status := .inForce, subs := [] }
+
+def a_431_09_9 : Art :=
+  { id := "SR 431.09 Art. 9", sr := "431.09", num := "9", status := .inForce, subs := [] }
+
+def a_431_09_10 : Art :=
+  { id := "SR 431.09 Art. 10", sr := "431.09", num := "10", status := .inForce, subs := [] }
+
+def a_431_09_11 : Art :=
+  { id := "SR 431.09 Art. 11", sr := "431.09", num := "11", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_431_09_12 : Art :=
+  { id := "SR 431.09 Art. 12", sr := "431.09", num := "12", status := .inForce, subs := [] }
+
+def idx_sr_431_09 : ActIndex := { sr := "431.09", articles := ["1", "10", "11", "12", "2", "3", "4", "5", "6", "7", "8", "9"] }
+
 def a_431_112_1 : Art :=
   { id := "SR 431.112 Art. 1", sr := "431.112", num := "1", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .inForce), ("2/i", .inForce), ("3", .inForce), ("4", .inForce)] }
 
@@ -894,7 +949,7 @@ def a_431_903_8 : Art :=
   { id := "SR 431.903 Art. 8", sr := "431.903", num := "8", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_431_903_9 : Art :=
-  { id := "SR 431.903 Art. 9", sr := "431.903", num := "9", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4und5", .repealed)] }
+  { id := "SR 431.903 Art. 9", sr := "431.903", num := "9", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .repealed), ("5", .repealed)] }
 
 def a_431_903_9a : Art :=
   { id := "SR 431.903 Art. 9a", sr := "431.903", num := "9a", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }

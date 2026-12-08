@@ -514,7 +514,7 @@ def a_922_0_6 : Art :=
   { id := "SR 922.0 Art. 6", sr := "922.0", num := "6", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_922_0_7 : Art :=
-  { id := "SR 922.0 Art. 7", sr := "922.0", num := "7", status := .inForce, subs := [("1", .inForce), ("2und3", .repealed), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }
+  { id := "SR 922.0 Art. 7", sr := "922.0", num := "7", status := .inForce, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }
 
 def a_922_0_7a : Art :=
   { id := "SR 922.0 Art. 7a", sr := "922.0", num := "7a", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce)] }

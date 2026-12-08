@@ -12,7 +12,6 @@ def refs_0 : List Ref := [
   { src := { art := ChLaw.Acts.Sr90.a_901_0_11, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr90.a_901_0_4, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr90.a_901_0_14, path := "1/b", idx := some 2 }, dst := { art := ChLaw.Acts.Sr90.a_901_0_13, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr90.a_901_0_21, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr90.a_901_0_7, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr90.a_901_0_25, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr90.a_901_0_14, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr90.a_901_0_26, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr90.a_901_0_14, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr90.a_901_021_1, path := "2", idx := some 3 }, dst := { art := ChLaw.Acts.Sr90.a_901_021_1, path := "1/a", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr90.a_901_021_1, path := "2", idx := some 3 }, dst := { art := ChLaw.Acts.Sr90.a_901_021_1, path := "1/b", idx := some 2 } },
@@ -33,7 +32,7 @@ def refs_0 : List Ref := [
   { src := { art := ChLaw.Acts.Sr90.a_901_022_19, path := "4", idx := some 6 }, dst := { art := ChLaw.Acts.Sr90.a_901_022_19, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr90.a_901_022_22, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr90.a_901_022_22, path := "3", idx := some 2 } },
   { src := { art := ChLaw.Acts.Sr90.a_901_022_22, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr90.a_901_022_6, path := "3", idx := some 6 } },
-  { src := { art := ChLaw.Acts.Sr90.a_901_022_22, path := "4", idx := some 3 }, dst := { art := ChLaw.Acts.Sr22.a_220_17, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr90.a_901_022_22, path := "4", idx := some 3 }, dst := { art := ChLaw.Acts.Sr90.a_901_022_17, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr90.a_901_022_23, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr90.a_901_022_22, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide

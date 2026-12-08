@@ -79,7 +79,7 @@ def a_651_1_21 : Art :=
   { id := "SR 651.1 Art. 21", sr := "651.1", num := "21", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_651_1_21a : Art :=
-  { id := "SR 651.1 Art. 21a", sr := "651.1", num := "21a", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4und5", .repealed)] }
+  { id := "SR 651.1 Art. 21a", sr := "651.1", num := "21a", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .repealed), ("5", .repealed)] }
 
 def a_651_1_22 : Art :=
   { id := "SR 651.1 Art. 22", sr := "651.1", num := "22", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5bis", .inForce), ("6", .inForce), ("7", .inForce)] }
@@ -293,7 +293,7 @@ def a_653_1_23 : Art :=
   { id := "SR 653.1 Art. 23", sr := "653.1", num := "23", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_653_1_24 : Art :=
-  { id := "SR 653.1 Art. 24", sr := "653.1", num := "24", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/[tab]", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("3/g", .inForce), ("3/h", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("5", .inForce)] }
+  { id := "SR 653.1 Art. 24", sr := "653.1", num := "24", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("3/g", .inForce), ("3/h", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("5", .inForce)] }
 
 def a_653_1_25 : Art :=
   { id := "SR 653.1 Art. 25", sr := "653.1", num := "25", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }

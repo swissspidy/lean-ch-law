@@ -115,6 +115,7 @@ def main():
     ]
 
     proved_total = summary["by_basis"].get("proved", 0)
+    extracted_total = summary["by_basis"].get("extracted", 0)
     mech_total = summary["by_basis"].get("mechanical", 0)
     total_faults = summary["total_faults"]
     valid_refs = g.get("valid_refs", len(valid_refs_list))
@@ -174,7 +175,7 @@ def main():
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>lean-ch-law — Formal Verification of Swiss Federal Law in Lean 4</title>
-  <meta name="description" content="Formally detecting logical, structural, and trilingual (DE/FR/IT) errors across all {acts_de:,} Swiss federal enactments in pure Lean 4." />
+  <meta name="description" content="Formally detecting logical, structural, and trilingual (DE/FR/IT) errors across {acts_de:,} Swiss federal enactments in pure Lean 4." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {{
@@ -242,7 +243,7 @@ def main():
             Formally Detecting Logical &amp; Structural Errors in Swiss Federal Law
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-            Official Fedlex Akoma Ntoso 3.0 XML (DE · FR · IT) verified in pure Lean 4.36.0 — {acts_de:,} Federal Enactments, {arts_de:,} articles, {subs_de:,} subdivisions
+            Official Fedlex Akoma Ntoso 3.0 XML (DE · FR · IT) modeled &amp; checked in Lean 4.36.0 — {acts_de:,} Federal Enactments ({summary.get("cantonal_constitutions_excluded", 26)} cantonal constitutions excluded), {arts_de:,} articles, {subs_de:,} subdivisions
           </p>
         </div>
       </div>
@@ -271,9 +272,9 @@ def main():
         <div class="text-xs text-[var(--muted-foreground)] mt-1">Checked via <code class="font-mono">Ref.all_sound</code></div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Proved Structural &amp; Parity Faults</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Lean 4 Proved Structural Faults</div>
         <div class="text-2xl font-semibold tabular-nums mt-1">{proved_total:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">+ {mech_total:,} mechanical ({total_faults:,} total)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">+ {extracted_total:,} extracted · {mech_total:,} mechanical ({total_faults:,} total)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Upcoming Consolidations Linted</div>
@@ -290,7 +291,7 @@ def main():
     <!-- Navigation Tabs -->
     <nav class="flex items-center gap-1 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-sm" role="tablist">
       <button data-tab="featured" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">
-        Verified Showcase ({len(featured)})
+        Audited Showcase ({len(featured)})
       </button>
       <button data-tab="allfaults" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
         All Faults ({total_faults:,})
@@ -314,15 +315,15 @@ def main():
           <button data-fam="parity" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Trilingual Parity ({fam_counts["parity"]})</button>
           <button data-fam="reference" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Repealed Refs ({fam_counts["reference"]})</button>
           <button data-fam="numbering" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Numbering &amp; Wording ({fam_counts["numbering"]})</button>
-          <button data-fam="outdated" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Outdated ({fam_counts["outdated"]})</button>
+          <button data-fam="outdated" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Outdated &amp; Ingress ({fam_counts["outdated"]})</button>
         </div>
-        <input id="search-input" type="search" placeholder="Search SR, act, article, or quote..."
+        <input id="search-input" type="search" placeholder="Search SR, act, article, or provenance..."
                class="w-full sm:w-64 px-3 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
       </div>
       <div id="findings-list" class="space-y-3"></div>
     </section>
 
-    <!-- TAB 2: All Proved & Mechanical Faults Browser -->
+    <!-- TAB 2: All Proved, Extracted & Mechanical Faults Browser -->
     <section id="tab-allfaults" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -339,9 +340,10 @@ def main():
               <option value="all">All kinds</option>
             </select>
             <select id="all-basis-select" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
-              <option value="all">Proved + Mechanical</option>
-              <option value="proved">Lean 4 Proved only ({proved_total:,})</option>
-              <option value="mechanical">Mechanical only ({mech_total:,})</option>
+              <option value="all">All bases ({total_faults:,})</option>
+              <option value="proved">Lean 4 Proved ({proved_total:,})</option>
+              <option value="extracted">Extracted Parity ({extracted_total:,})</option>
+              <option value="mechanical">Mechanical ({mech_total:,})</option>
             </select>
           </div>
           <input id="all-search-input" type="search" placeholder="Filter by SR (e.g. 220, 831.20), abbr, or detail..."
@@ -371,14 +373,14 @@ def main():
       </div>
     </section>
 
-    <!-- TAB 3: Swiss Bill Linter & 205 Upcoming Fedlex Consolidations -->
+    <!-- TAB 3: Swiss Bill Linter & Upcoming Fedlex Consolidations -->
     <section id="tab-linter" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
           <div>
-            <h2 class="text-base font-semibold">Pre-Enactment Swiss Bill Linter (<code class="font-mono text-xs">ChLaw/BillLint/Demo.lean</code>)</h2>
+            <h2 class="text-base font-semibold">Illustrative Bill Linter Demo (<code class="font-mono text-xs">ChLaw/BillLint/Demo.lean</code>)</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              Applies a draft <em>Änderungserlass</em> directly in Lean 4 against live OR (SR 220), KAG (SR 951.31), and StG (SR 641.10) articles.
+              Self-contained toy model illustrating <code class="font-mono">lintBill</code> on a 4-article slice inspired by OR, KAG &amp; StG. Real upcoming consolidations verified in <code class="font-mono">ChLaw/BillLint/Upcoming.lean</code> appear below.
             </p>
           </div>
           <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs shrink-0">
@@ -693,7 +695,7 @@ def main():
         const famOk = activeFam === "all" || f.family === activeFam || (activeFam === "numbering" && f.family === "wording");
         if (!famOk) return false;
         if (!q) return true;
-        return [f.id, f.sr, f.abbr, f.act, f.site, f.title, f.summary, f.de, f.fr, f.it].join(" ").toLowerCase().includes(q);
+        return [f.id, f.sr, f.abbr, f.act, f.site, f.title, f.summary, f.provenance, f.de, f.fr, f.it].join(" ").toLowerCase().includes(q);
       }});
       const list = document.getElementById("findings-list");
       if (!filtered.length) {{
@@ -703,10 +705,20 @@ def main():
       list.innerHTML = filtered.map(f => {{
         const badgeColor = f.basis === "proved"
           ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
-          : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30";
+          : f.basis === "extracted"
+            ? "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30"
+            : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30";
+        const badgeLabel = f.basis === "proved"
+          ? "Lean 4 Proved"
+          : f.basis === "extracted"
+            ? "Extracted + Audited"
+            : "Mechanical";
         const sevColor = f.severity === "high"
           ? "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30"
           : "bg-slate-500/10 text-[var(--muted-foreground)] border-[var(--border)]";
+        const provPill = f.provenance
+          ? `<span class="px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30 font-mono">${{esc(f.provenance)}}</span>`
+          : "";
         const hasTri = f.fr || f.it;
         const quotesHtml = hasTri ? `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-3 text-xs">
@@ -732,9 +744,10 @@ def main():
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                 <span class="font-mono font-semibold text-[var(--muted-foreground)]">${{esc(f.id)}}</span>
-                <span class="px-2 py-0.5 rounded-full border font-mono ${{badgeColor}}">${{f.basis === "proved" ? "Lean 4 Proved" : "Mechanical"}}</span>
+                <span class="px-2 py-0.5 rounded-full border font-mono ${{badgeColor}}">${{badgeLabel}}</span>
                 <span class="px-2 py-0.5 rounded-full border font-mono ${{sevColor}}">${{esc(f.kind)}}</span>
                 <span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono">${{esc(f.site)}}</span>
+                ${{provPill}}
               </div>
               <a href="${{esc(f.fedlex)}}" target="_blank" rel="noopener"
                  class="text-xs font-medium text-[var(--primary)] hover:underline">Official Fedlex ↗</a>
@@ -801,12 +814,15 @@ def main():
       document.getElementById("all-faults-body").innerHTML = slice.map(f => {{
         const bCls = f.b === "proved"
           ? "text-emerald-600 dark:text-emerald-400"
-          : "text-amber-600 dark:text-amber-400";
+          : f.b === "extracted"
+            ? "text-sky-600 dark:text-sky-400"
+            : "text-amber-600 dark:text-amber-400";
+        const bTxt = f.b === "proved" ? "Proved" : (f.b === "extracted" ? "Extracted" : "Mech");
         const siteHtml = f.u
           ? `<a href="${{esc(f.u)}}" target="_blank" rel="noopener" class="font-mono hover:underline text-[var(--primary)]">${{esc(f.s)}}</a>`
           : `<span class="font-mono">${{esc(f.s)}}</span>`;
         return `<tr>
-          <td class="py-2 pr-3 font-mono font-medium ${{bCls}}">${{f.b === "proved" ? "Proved" : "Mech"}}</td>
+          <td class="py-2 pr-3 font-mono font-medium ${{bCls}}">${{bTxt}}</td>
           <td class="py-2 pr-3 font-mono">${{esc(f.k)}}</td>
           <td class="py-2 pr-3 whitespace-nowrap">${{siteHtml}}</td>
           <td class="py-2 text-[var(--muted-foreground)]">${{esc(f.d)}}</td>

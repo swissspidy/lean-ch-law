@@ -1,21 +1,25 @@
 /-!
 # ChLaw Kernel: Provisions, Places, and Cross-References for Swiss Federal Law
 
-Models Swiss federal acts from the Classified Compilation (Systematische Sammlung des
-Bundesrechts — SR / RS / CC) directly from official Fedlex Akoma Ntoso XML (DE, FR, IT).
+Models Swiss federal enactments from the Classified Compilation (Systematische Sammlung des
+Bundesrechts — SR / RS / CC) extracted from Fedlex Akoma Ntoso XML (DE, FR, IT).
 
-What theorems checked by Lean's kernel establish here:
-* `Ref.all_sound`: every cross-reference in a verified list cites an article (and subdivision,
-  if specified) that exists and is in force in the official Fedlex structure.
-* `Fault` certificates (`Evidence.check`): prove structural defects (missing article or
-  subdivision, citation to a repealed article/act, duplicate designation, skipped designation,
-  unbalanced parentheses) and trilingual DE/FR/IT structural/reference/numeric parity
-  divergences directly from the official XML data.
+What theorems checked by Lean's kernel establish:
+* `Ref.all_sound`: every cross-reference in a verified list points to an article (and
+  subdivision, if specified) that exists and is in force **in the extracted structural model**.
+* `Fault.all_ok`: every structural or trilingual-structure fault certificate satisfies
+  `Evidence.check`, `Evidence.matchesKind`, and `Evidence.matchesSite` **against the extracted
+  model** (including explicit language tags `Art.lang`, distinct `Art.part` namespaces,
+  `Art.parsedSubs` guards, and strict successor ordering for designation gaps).
+
+Note: Lean's kernel verifies internal consistency against the extracted model generated from
+Fedlex XML; verifying that the extracted model matches the legally authoritative Official
+Compilation (AS / RO / RU) and PDF-A layout is a separate source-validation step.
 -/
 
 namespace ChLaw
 
-/-- Official legal language of Swiss federal legislation (equally authoritative under ParlG/PublG). -/
+/-- Official legal language of Swiss federal legislation (equally authoritative under Art. 14 PublG). -/
 inductive Lang where
   | de | fr | it
   deriving DecidableEq, Repr, Inhabited
@@ -25,15 +29,22 @@ inductive Status where
   | inForce | repealed | vacant | notYetInForce | unknown
   deriving DecidableEq, Repr, Inhabited
 
-/-- A single article of a Swiss federal act (e.g., SR 220 Art. 41) in one official language:
-its canonical identifier, SR number, normalized article number, status, and all subdivisions
-below it as paths ("1" = Abs. 1, "1/a" = Abs. 1 Bst. a, "1/a/2" = Abs. 1 Bst. a Ziff. 2). -/
+/-- A single article of a Swiss federal enactment in one official language:
+* `lang`: official language (`.de`, `.fr`, `.it`) — bound inside `Art` so parity proofs
+  cannot relabel an article's language.
+* `part`: separately numbered section/part identifier (`""` for the main body; e.g. `"SchlT"`
+  or `"disp_u1"` for final/transitional parts with independent article numbering).
+* `parsedSubs`: `true` iff the article's subdivision structure was parsed from XML/markup;
+  when `false`, `Evidence.missingSub` and `Evidence.langSubMismatch` are rejected by the kernel. -/
 structure Art where
   id : String
   sr : String
   num : String
   status : Status
   subs : List (String × Status)
+  lang : Lang := .de
+  part : String := ""
+  parsedSubs : Bool := true
   deriving DecidableEq, Repr, Inhabited
 
 namespace Art
@@ -86,7 +97,7 @@ structure Loc where
 
 namespace Loc
 
-/-- The referenced place exists in the official structure. -/
+/-- The referenced place exists in the extracted structure. -/
 def valid (l : Loc) : Bool :=
   match l.idx with
   | none => l.path == ""

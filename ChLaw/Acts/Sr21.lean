@@ -124,7 +124,7 @@ def a_210_28k : Art :=
   { id := "SR 210 Art. 28k", sr := "210", num := "28k", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_210_28l : Art :=
-  { id := "SR 210 Art. 28l", sr := "210", num := "28l", status := .inForce, subs := [("1", .inForce), ("2", .repealed), ("3und4", .repealed)] }
+  { id := "SR 210 Art. 28l", sr := "210", num := "28l", status := .inForce, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed), ("4", .repealed)] }
 
 def a_210_29 : Art :=
   { id := "SR 210 Art. 29", sr := "210", num := "29", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
@@ -3300,541 +3300,541 @@ def a_210_976c : Art :=
 def a_210_977 : Art :=
   { id := "SR 210 Art. 977", sr := "210", num := "977", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
-def a_210_1_2 : Art :=
-  { id := "SR 210 Art. 1", sr := "210", num := "1", status := .inForce, subs := [] }
+def a_210_disp_u1_1 : Art :=
+  { id := "SR 210 [disp_u1] Art. 1", sr := "210", num := "1", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_2_2 : Art :=
-  { id := "SR 210 Art. 2", sr := "210", num := "2", status := .inForce, subs := [] }
+def a_210_disp_u1_2 : Art :=
+  { id := "SR 210 [disp_u1] Art. 2", sr := "210", num := "2", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_3_2 : Art :=
-  { id := "SR 210 Art. 3", sr := "210", num := "3", status := .inForce, subs := [] }
+def a_210_disp_u1_3 : Art :=
+  { id := "SR 210 [disp_u1] Art. 3", sr := "210", num := "3", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_4_2 : Art :=
-  { id := "SR 210 Art. 4", sr := "210", num := "4", status := .inForce, subs := [] }
+def a_210_disp_u1_4 : Art :=
+  { id := "SR 210 [disp_u1] Art. 4", sr := "210", num := "4", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_5_2 : Art :=
-  { id := "SR 210 Art. 5", sr := "210", num := "5", status := .inForce, subs := [] }
+def a_210_disp_u1_5 : Art :=
+  { id := "SR 210 [disp_u1] Art. 5", sr := "210", num := "5", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6_2 : Art :=
-  { id := "SR 210 Art. 6", sr := "210", num := "6", status := .inForce, subs := [] }
+def a_210_disp_u1_6 : Art :=
+  { id := "SR 210 [disp_u1] Art. 6", sr := "210", num := "6", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6a : Art :=
-  { id := "SR 210 Art. 6a", sr := "210", num := "6a", status := .inForce, subs := [] }
+def a_210_disp_u1_6a : Art :=
+  { id := "SR 210 [disp_u1] Art. 6a", sr := "210", num := "6a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6b : Art :=
-  { id := "SR 210 Art. 6b", sr := "210", num := "6b", status := .inForce, subs := [] }
+def a_210_disp_u1_6b : Art :=
+  { id := "SR 210 [disp_u1] Art. 6b", sr := "210", num := "6b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6bbis : Art :=
-  { id := "SR 210 Art. 6bbis", sr := "210", num := "6bbis", status := .inForce, subs := [] }
+def a_210_disp_u1_6bbis : Art :=
+  { id := "SR 210 [disp_u1] Art. 6bbis", sr := "210", num := "6bbis", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6c : Art :=
-  { id := "SR 210 Art. 6c", sr := "210", num := "6c", status := .inForce, subs := [] }
+def a_210_disp_u1_6c : Art :=
+  { id := "SR 210 [disp_u1] Art. 6c", sr := "210", num := "6c", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6cbis : Art :=
-  { id := "SR 210 Art. 6cbis", sr := "210", num := "6cbis", status := .inForce, subs := [] }
+def a_210_disp_u1_6cbis : Art :=
+  { id := "SR 210 [disp_u1] Art. 6cbis", sr := "210", num := "6cbis", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_6d : Art :=
-  { id := "SR 210 Art. 6d", sr := "210", num := "6d", status := .inForce, subs := [] }
+def a_210_disp_u1_6d : Art :=
+  { id := "SR 210 [disp_u1] Art. 6d", sr := "210", num := "6d", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7_2 : Art :=
-  { id := "SR 210 Art. 7", sr := "210", num := "7", status := .inForce, subs := [] }
+def a_210_disp_u1_7 : Art :=
+  { id := "SR 210 [disp_u1] Art. 7", sr := "210", num := "7", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7a : Art :=
-  { id := "SR 210 Art. 7a", sr := "210", num := "7a", status := .inForce, subs := [] }
+def a_210_disp_u1_7a : Art :=
+  { id := "SR 210 [disp_u1] Art. 7a", sr := "210", num := "7a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7abis : Art :=
-  { id := "SR 210 Art. 7abis", sr := "210", num := "7abis", status := .inForce, subs := [] }
+def a_210_disp_u1_7abis : Art :=
+  { id := "SR 210 [disp_u1] Art. 7abis", sr := "210", num := "7abis", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7b : Art :=
-  { id := "SR 210 Art. 7b", sr := "210", num := "7b", status := .inForce, subs := [] }
+def a_210_disp_u1_7b : Art :=
+  { id := "SR 210 [disp_u1] Art. 7b", sr := "210", num := "7b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7c : Art :=
-  { id := "SR 210 Art. 7c", sr := "210", num := "7c", status := .inForce, subs := [] }
+def a_210_disp_u1_7c : Art :=
+  { id := "SR 210 [disp_u1] Art. 7c", sr := "210", num := "7c", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7d : Art :=
-  { id := "SR 210 Art. 7d", sr := "210", num := "7d", status := .inForce, subs := [] }
+def a_210_disp_u1_7d : Art :=
+  { id := "SR 210 [disp_u1] Art. 7d", sr := "210", num := "7d", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_7e : Art :=
-  { id := "SR 210 Art. 7e", sr := "210", num := "7e", status := .inForce, subs := [] }
+def a_210_disp_u1_7e : Art :=
+  { id := "SR 210 [disp_u1] Art. 7e", sr := "210", num := "7e", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_8_2 : Art :=
-  { id := "SR 210 Art. 8", sr := "210", num := "8", status := .inForce, subs := [] }
+def a_210_disp_u1_8 : Art :=
+  { id := "SR 210 [disp_u1] Art. 8", sr := "210", num := "8", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_8a : Art :=
-  { id := "SR 210 Art. 8a", sr := "210", num := "8a", status := .inForce, subs := [] }
+def a_210_disp_u1_8a : Art :=
+  { id := "SR 210 [disp_u1] Art. 8a", sr := "210", num := "8a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_8b : Art :=
-  { id := "SR 210 Art. 8b", sr := "210", num := "8b", status := .inForce, subs := [] }
+def a_210_disp_u1_8b : Art :=
+  { id := "SR 210 [disp_u1] Art. 8b", sr := "210", num := "8b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9_2 : Art :=
-  { id := "SR 210 Art. 9", sr := "210", num := "9", status := .inForce, subs := [] }
+def a_210_disp_u1_9 : Art :=
+  { id := "SR 210 [disp_u1] Art. 9", sr := "210", num := "9", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9a : Art :=
-  { id := "SR 210 Art. 9a", sr := "210", num := "9a", status := .inForce, subs := [] }
+def a_210_disp_u1_9a : Art :=
+  { id := "SR 210 [disp_u1] Art. 9a", sr := "210", num := "9a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9b : Art :=
-  { id := "SR 210 Art. 9b", sr := "210", num := "9b", status := .inForce, subs := [] }
+def a_210_disp_u1_9b : Art :=
+  { id := "SR 210 [disp_u1] Art. 9b", sr := "210", num := "9b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9c : Art :=
-  { id := "SR 210 Art. 9c", sr := "210", num := "9c", status := .inForce, subs := [] }
+def a_210_disp_u1_9c : Art :=
+  { id := "SR 210 [disp_u1] Art. 9c", sr := "210", num := "9c", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9d : Art :=
-  { id := "SR 210 Art. 9d", sr := "210", num := "9d", status := .inForce, subs := [] }
+def a_210_disp_u1_9d : Art :=
+  { id := "SR 210 [disp_u1] Art. 9d", sr := "210", num := "9d", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9e : Art :=
-  { id := "SR 210 Art. 9e", sr := "210", num := "9e", status := .inForce, subs := [] }
+def a_210_disp_u1_9e : Art :=
+  { id := "SR 210 [disp_u1] Art. 9e", sr := "210", num := "9e", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9f : Art :=
-  { id := "SR 210 Art. 9f", sr := "210", num := "9f", status := .inForce, subs := [] }
+def a_210_disp_u1_9f : Art :=
+  { id := "SR 210 [disp_u1] Art. 9f", sr := "210", num := "9f", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_9g : Art :=
-  { id := "SR 210 Art. 9g", sr := "210", num := "9g", status := .inForce, subs := [] }
+def a_210_disp_u1_9g : Art :=
+  { id := "SR 210 [disp_u1] Art. 9g", sr := "210", num := "9g", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_10_2 : Art :=
-  { id := "SR 210 Art. 10", sr := "210", num := "10", status := .inForce, subs := [] }
+def a_210_disp_u1_10 : Art :=
+  { id := "SR 210 [disp_u1] Art. 10", sr := "210", num := "10", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_10a : Art :=
-  { id := "SR 210 Art. 10a", sr := "210", num := "10a", status := .inForce, subs := [] }
+def a_210_disp_u1_10a : Art :=
+  { id := "SR 210 [disp_u1] Art. 10a", sr := "210", num := "10a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_10b : Art :=
-  { id := "SR 210 Art. 10b", sr := "210", num := "10b", status := .inForce, subs := [] }
+def a_210_disp_u1_10b : Art :=
+  { id := "SR 210 [disp_u1] Art. 10b", sr := "210", num := "10b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_10c : Art :=
-  { id := "SR 210 Art. 10c", sr := "210", num := "10c", status := .inForce, subs := [] }
+def a_210_disp_u1_10c : Art :=
+  { id := "SR 210 [disp_u1] Art. 10c", sr := "210", num := "10c", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_10d : Art :=
-  { id := "SR 210 Art. 10d", sr := "210", num := "10d", status := .inForce, subs := [] }
+def a_210_disp_u1_10d : Art :=
+  { id := "SR 210 [disp_u1] Art. 10d", sr := "210", num := "10d", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_10e : Art :=
-  { id := "SR 210 Art. 10e", sr := "210", num := "10e", status := .inForce, subs := [] }
+def a_210_disp_u1_10e : Art :=
+  { id := "SR 210 [disp_u1] Art. 10e", sr := "210", num := "10e", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_11_2 : Art :=
-  { id := "SR 210 Art. 11", sr := "210", num := "11", status := .inForce, subs := [] }
+def a_210_disp_u1_11 : Art :=
+  { id := "SR 210 [disp_u1] Art. 11", sr := "210", num := "11", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_11a : Art :=
-  { id := "SR 210 Art. 11a", sr := "210", num := "11a", status := .inForce, subs := [] }
+def a_210_disp_u1_11a : Art :=
+  { id := "SR 210 [disp_u1] Art. 11a", sr := "210", num := "11a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_12_2 : Art :=
-  { id := "SR 210 Art. 12", sr := "210", num := "12", status := .inForce, subs := [] }
+def a_210_disp_u1_12 : Art :=
+  { id := "SR 210 [disp_u1] Art. 12", sr := "210", num := "12", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_12a : Art :=
-  { id := "SR 210 Art. 12a", sr := "210", num := "12a", status := .inForce, subs := [] }
+def a_210_disp_u1_12a : Art :=
+  { id := "SR 210 [disp_u1] Art. 12a", sr := "210", num := "12a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_12b : Art :=
-  { id := "SR 210 Art. 12b", sr := "210", num := "12b", status := .inForce, subs := [] }
+def a_210_disp_u1_12b : Art :=
+  { id := "SR 210 [disp_u1] Art. 12b", sr := "210", num := "12b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_12c : Art :=
-  { id := "SR 210 Art. 12c", sr := "210", num := "12c", status := .inForce, subs := [] }
+def a_210_disp_u1_12c : Art :=
+  { id := "SR 210 [disp_u1] Art. 12c", sr := "210", num := "12c", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_12cbis : Art :=
-  { id := "SR 210 Art. 12cbis", sr := "210", num := "12cbis", status := .repealed, subs := [] }
+def a_210_disp_u1_12cbis : Art :=
+  { id := "SR 210 [disp_u1] Art. 12cbis", sr := "210", num := "12cbis", status := .repealed, subs := [], part := "disp_u1" }
 
-def a_210_12d : Art :=
-  { id := "SR 210 Art. 12d", sr := "210", num := "12d", status := .inForce, subs := [] }
+def a_210_disp_u1_12d : Art :=
+  { id := "SR 210 [disp_u1] Art. 12d", sr := "210", num := "12d", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_13_2 : Art :=
-  { id := "SR 210 Art. 13", sr := "210", num := "13", status := .inForce, subs := [] }
+def a_210_disp_u1_13 : Art :=
+  { id := "SR 210 [disp_u1] Art. 13", sr := "210", num := "13", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_13a : Art :=
-  { id := "SR 210 Art. 13a", sr := "210", num := "13a", status := .inForce, subs := [] }
+def a_210_disp_u1_13a : Art :=
+  { id := "SR 210 [disp_u1] Art. 13a", sr := "210", num := "13a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_13b : Art :=
-  { id := "SR 210 Art. 13b", sr := "210", num := "13b", status := .inForce, subs := [] }
+def a_210_disp_u1_13b : Art :=
+  { id := "SR 210 [disp_u1] Art. 13b", sr := "210", num := "13b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_13c : Art :=
-  { id := "SR 210 Art. 13c", sr := "210", num := "13c", status := .inForce, subs := [] }
+def a_210_disp_u1_13c : Art :=
+  { id := "SR 210 [disp_u1] Art. 13c", sr := "210", num := "13c", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_13cbis : Art :=
-  { id := "SR 210 Art. 13cbis", sr := "210", num := "13cbis", status := .inForce, subs := [] }
+def a_210_disp_u1_13cbis : Art :=
+  { id := "SR 210 [disp_u1] Art. 13cbis", sr := "210", num := "13cbis", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_13d : Art :=
-  { id := "SR 210 Art. 13d", sr := "210", num := "13d", status := .inForce, subs := [] }
+def a_210_disp_u1_13d : Art :=
+  { id := "SR 210 [disp_u1] Art. 13d", sr := "210", num := "13d", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_14_2 : Art :=
-  { id := "SR 210 Art. 14", sr := "210", num := "14", status := .inForce, subs := [] }
+def a_210_disp_u1_14 : Art :=
+  { id := "SR 210 [disp_u1] Art. 14", sr := "210", num := "14", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_14a : Art :=
-  { id := "SR 210 Art. 14a", sr := "210", num := "14a", status := .inForce, subs := [] }
+def a_210_disp_u1_14a : Art :=
+  { id := "SR 210 [disp_u1] Art. 14a", sr := "210", num := "14a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_15_2 : Art :=
-  { id := "SR 210 Art. 15", sr := "210", num := "15", status := .inForce, subs := [] }
+def a_210_disp_u1_15 : Art :=
+  { id := "SR 210 [disp_u1] Art. 15", sr := "210", num := "15", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_16_2 : Art :=
-  { id := "SR 210 Art. 16", sr := "210", num := "16", status := .inForce, subs := [] }
+def a_210_disp_u1_16 : Art :=
+  { id := "SR 210 [disp_u1] Art. 16", sr := "210", num := "16", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_17_2 : Art :=
-  { id := "SR 210 Art. 17", sr := "210", num := "17", status := .inForce, subs := [] }
+def a_210_disp_u1_17 : Art :=
+  { id := "SR 210 [disp_u1] Art. 17", sr := "210", num := "17", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_18_2 : Art :=
-  { id := "SR 210 Art. 18", sr := "210", num := "18", status := .inForce, subs := [] }
+def a_210_disp_u1_18 : Art :=
+  { id := "SR 210 [disp_u1] Art. 18", sr := "210", num := "18", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_19_2 : Art :=
-  { id := "SR 210 Art. 19", sr := "210", num := "19", status := .inForce, subs := [] }
+def a_210_disp_u1_19 : Art :=
+  { id := "SR 210 [disp_u1] Art. 19", sr := "210", num := "19", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_20_2 : Art :=
-  { id := "SR 210 Art. 20", sr := "210", num := "20", status := .inForce, subs := [] }
+def a_210_disp_u1_20 : Art :=
+  { id := "SR 210 [disp_u1] Art. 20", sr := "210", num := "20", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_20bis : Art :=
-  { id := "SR 210 Art. 20bis", sr := "210", num := "20bis", status := .inForce, subs := [] }
+def a_210_disp_u1_20bis : Art :=
+  { id := "SR 210 [disp_u1] Art. 20bis", sr := "210", num := "20bis", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_20ter : Art :=
-  { id := "SR 210 Art. 20ter", sr := "210", num := "20ter", status := .inForce, subs := [] }
+def a_210_disp_u1_20ter : Art :=
+  { id := "SR 210 [disp_u1] Art. 20ter", sr := "210", num := "20ter", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_20quater : Art :=
-  { id := "SR 210 Art. 20quater", sr := "210", num := "20quater", status := .inForce, subs := [] }
+def a_210_disp_u1_20quater : Art :=
+  { id := "SR 210 [disp_u1] Art. 20quater", sr := "210", num := "20quater", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_21_2 : Art :=
-  { id := "SR 210 Art. 21", sr := "210", num := "21", status := .inForce, subs := [] }
+def a_210_disp_u1_21 : Art :=
+  { id := "SR 210 [disp_u1] Art. 21", sr := "210", num := "21", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_22_2 : Art :=
-  { id := "SR 210 Art. 22", sr := "210", num := "22", status := .inForce, subs := [] }
+def a_210_disp_u1_22 : Art :=
+  { id := "SR 210 [disp_u1] Art. 22", sr := "210", num := "22", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_23_2 : Art :=
-  { id := "SR 210 Art. 23", sr := "210", num := "23", status := .inForce, subs := [] }
+def a_210_disp_u1_23 : Art :=
+  { id := "SR 210 [disp_u1] Art. 23", sr := "210", num := "23", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_24_2 : Art :=
-  { id := "SR 210 Art. 24", sr := "210", num := "24", status := .inForce, subs := [] }
+def a_210_disp_u1_24 : Art :=
+  { id := "SR 210 [disp_u1] Art. 24", sr := "210", num := "24", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_25_2 : Art :=
-  { id := "SR 210 Art. 25", sr := "210", num := "25", status := .inForce, subs := [] }
+def a_210_disp_u1_25 : Art :=
+  { id := "SR 210 [disp_u1] Art. 25", sr := "210", num := "25", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_26_2 : Art :=
-  { id := "SR 210 Art. 26", sr := "210", num := "26", status := .inForce, subs := [] }
+def a_210_disp_u1_26 : Art :=
+  { id := "SR 210 [disp_u1] Art. 26", sr := "210", num := "26", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_27_2 : Art :=
-  { id := "SR 210 Art. 27", sr := "210", num := "27", status := .inForce, subs := [] }
+def a_210_disp_u1_27 : Art :=
+  { id := "SR 210 [disp_u1] Art. 27", sr := "210", num := "27", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_28_2 : Art :=
-  { id := "SR 210 Art. 28", sr := "210", num := "28", status := .inForce, subs := [] }
+def a_210_disp_u1_28 : Art :=
+  { id := "SR 210 [disp_u1] Art. 28", sr := "210", num := "28", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_29_2 : Art :=
-  { id := "SR 210 Art. 29", sr := "210", num := "29", status := .inForce, subs := [] }
+def a_210_disp_u1_29 : Art :=
+  { id := "SR 210 [disp_u1] Art. 29", sr := "210", num := "29", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_30_2 : Art :=
-  { id := "SR 210 Art. 30", sr := "210", num := "30", status := .inForce, subs := [] }
+def a_210_disp_u1_30 : Art :=
+  { id := "SR 210 [disp_u1] Art. 30", sr := "210", num := "30", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_31und32 : Art :=
-  { id := "SR 210 Art. 31und32", sr := "210", num := "31und32", status := .repealed, subs := [] }
+def a_210_disp_u1_31und32 : Art :=
+  { id := "SR 210 [disp_u1] Art. 31und32", sr := "210", num := "31und32", status := .repealed, subs := [], part := "disp_u1" }
 
-def a_210_33_2 : Art :=
-  { id := "SR 210 Art. 33", sr := "210", num := "33", status := .inForce, subs := [] }
+def a_210_disp_u1_33 : Art :=
+  { id := "SR 210 [disp_u1] Art. 33", sr := "210", num := "33", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_33a : Art :=
-  { id := "SR 210 Art. 33a", sr := "210", num := "33a", status := .inForce, subs := [] }
+def a_210_disp_u1_33a : Art :=
+  { id := "SR 210 [disp_u1] Art. 33a", sr := "210", num := "33a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_33b : Art :=
-  { id := "SR 210 Art. 33b", sr := "210", num := "33b", status := .inForce, subs := [] }
+def a_210_disp_u1_33b : Art :=
+  { id := "SR 210 [disp_u1] Art. 33b", sr := "210", num := "33b", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_34_2 : Art :=
-  { id := "SR 210 Art. 34", sr := "210", num := "34", status := .inForce, subs := [] }
+def a_210_disp_u1_34 : Art :=
+  { id := "SR 210 [disp_u1] Art. 34", sr := "210", num := "34", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_35_2 : Art :=
-  { id := "SR 210 Art. 35", sr := "210", num := "35", status := .inForce, subs := [] }
+def a_210_disp_u1_35 : Art :=
+  { id := "SR 210 [disp_u1] Art. 35", sr := "210", num := "35", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_36_2 : Art :=
-  { id := "SR 210 Art. 36", sr := "210", num := "36", status := .inForce, subs := [] }
+def a_210_disp_u1_36 : Art :=
+  { id := "SR 210 [disp_u1] Art. 36", sr := "210", num := "36", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_37_2 : Art :=
-  { id := "SR 210 Art. 37", sr := "210", num := "37", status := .inForce, subs := [] }
+def a_210_disp_u1_37 : Art :=
+  { id := "SR 210 [disp_u1] Art. 37", sr := "210", num := "37", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_38_2 : Art :=
-  { id := "SR 210 Art. 38", sr := "210", num := "38", status := .inForce, subs := [] }
+def a_210_disp_u1_38 : Art :=
+  { id := "SR 210 [disp_u1] Art. 38", sr := "210", num := "38", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_39_2 : Art :=
-  { id := "SR 210 Art. 39", sr := "210", num := "39", status := .repealed, subs := [] }
+def a_210_disp_u1_39 : Art :=
+  { id := "SR 210 [disp_u1] Art. 39", sr := "210", num := "39", status := .repealed, subs := [], part := "disp_u1" }
 
-def a_210_40_2 : Art :=
-  { id := "SR 210 Art. 40", sr := "210", num := "40", status := .inForce, subs := [] }
+def a_210_disp_u1_40 : Art :=
+  { id := "SR 210 [disp_u1] Art. 40", sr := "210", num := "40", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_41_2 : Art :=
-  { id := "SR 210 Art. 41", sr := "210", num := "41", status := .inForce, subs := [] }
+def a_210_disp_u1_41 : Art :=
+  { id := "SR 210 [disp_u1] Art. 41", sr := "210", num := "41", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_42_2 : Art :=
-  { id := "SR 210 Art. 42", sr := "210", num := "42", status := .repealed, subs := [] }
+def a_210_disp_u1_42 : Art :=
+  { id := "SR 210 [disp_u1] Art. 42", sr := "210", num := "42", status := .repealed, subs := [], part := "disp_u1" }
 
-def a_210_43_2 : Art :=
-  { id := "SR 210 Art. 43", sr := "210", num := "43", status := .inForce, subs := [] }
+def a_210_disp_u1_43 : Art :=
+  { id := "SR 210 [disp_u1] Art. 43", sr := "210", num := "43", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_44_2 : Art :=
-  { id := "SR 210 Art. 44", sr := "210", num := "44", status := .inForce, subs := [] }
+def a_210_disp_u1_44 : Art :=
+  { id := "SR 210 [disp_u1] Art. 44", sr := "210", num := "44", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_45_2 : Art :=
-  { id := "SR 210 Art. 45", sr := "210", num := "45", status := .inForce, subs := [] }
+def a_210_disp_u1_45 : Art :=
+  { id := "SR 210 [disp_u1] Art. 45", sr := "210", num := "45", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_46_2 : Art :=
-  { id := "SR 210 Art. 46", sr := "210", num := "46", status := .inForce, subs := [] }
+def a_210_disp_u1_46 : Art :=
+  { id := "SR 210 [disp_u1] Art. 46", sr := "210", num := "46", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_47_2 : Art :=
-  { id := "SR 210 Art. 47", sr := "210", num := "47", status := .inForce, subs := [] }
+def a_210_disp_u1_47 : Art :=
+  { id := "SR 210 [disp_u1] Art. 47", sr := "210", num := "47", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_48_2 : Art :=
-  { id := "SR 210 Art. 48", sr := "210", num := "48", status := .inForce, subs := [] }
+def a_210_disp_u1_48 : Art :=
+  { id := "SR 210 [disp_u1] Art. 48", sr := "210", num := "48", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_49_2 : Art :=
-  { id := "SR 210 Art. 49", sr := "210", num := "49", status := .inForce, subs := [] }
+def a_210_disp_u1_49 : Art :=
+  { id := "SR 210 [disp_u1] Art. 49", sr := "210", num := "49", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_50 : Art :=
-  { id := "SR 210 Art. 50", sr := "210", num := "50", status := .inForce, subs := [] }
+def a_210_disp_u1_50 : Art :=
+  { id := "SR 210 [disp_u1] Art. 50", sr := "210", num := "50", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_51 : Art :=
-  { id := "SR 210 Art. 51", sr := "210", num := "51", status := .inForce, subs := [] }
+def a_210_disp_u1_51 : Art :=
+  { id := "SR 210 [disp_u1] Art. 51", sr := "210", num := "51", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_52_2 : Art :=
-  { id := "SR 210 Art. 52", sr := "210", num := "52", status := .inForce, subs := [] }
+def a_210_disp_u1_52 : Art :=
+  { id := "SR 210 [disp_u1] Art. 52", sr := "210", num := "52", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_53_2 : Art :=
-  { id := "SR 210 Art. 53", sr := "210", num := "53", status := .inForce, subs := [] }
+def a_210_disp_u1_53 : Art :=
+  { id := "SR 210 [disp_u1] Art. 53", sr := "210", num := "53", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_54_2 : Art :=
-  { id := "SR 210 Art. 54", sr := "210", num := "54", status := .inForce, subs := [] }
+def a_210_disp_u1_54 : Art :=
+  { id := "SR 210 [disp_u1] Art. 54", sr := "210", num := "54", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_55_2 : Art :=
-  { id := "SR 210 Art. 55", sr := "210", num := "55", status := .inForce, subs := [] }
+def a_210_disp_u1_55 : Art :=
+  { id := "SR 210 [disp_u1] Art. 55", sr := "210", num := "55", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_55a : Art :=
-  { id := "SR 210 Art. 55a", sr := "210", num := "55a", status := .inForce, subs := [] }
+def a_210_disp_u1_55a : Art :=
+  { id := "SR 210 [disp_u1] Art. 55a", sr := "210", num := "55a", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_56_2 : Art :=
-  { id := "SR 210 Art. 56", sr := "210", num := "56", status := .inForce, subs := [] }
+def a_210_disp_u1_56 : Art :=
+  { id := "SR 210 [disp_u1] Art. 56", sr := "210", num := "56", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_57_2 : Art :=
-  { id := "SR 210 Art. 57", sr := "210", num := "57", status := .repealed, subs := [] }
+def a_210_disp_u1_57 : Art :=
+  { id := "SR 210 [disp_u1] Art. 57", sr := "210", num := "57", status := .repealed, subs := [], part := "disp_u1" }
 
-def a_210_58_2 : Art :=
-  { id := "SR 210 Art. 58", sr := "210", num := "58", status := .inForce, subs := [] }
+def a_210_disp_u1_58 : Art :=
+  { id := "SR 210 [disp_u1] Art. 58", sr := "210", num := "58", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_59_2 : Art :=
-  { id := "SR 210 Art. 59", sr := "210", num := "59", status := .inForce, subs := [] }
+def a_210_disp_u1_59 : Art :=
+  { id := "SR 210 [disp_u1] Art. 59", sr := "210", num := "59", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_60_2 : Art :=
-  { id := "SR 210 Art. 60", sr := "210", num := "60", status := .inForce, subs := [] }
+def a_210_disp_u1_60 : Art :=
+  { id := "SR 210 [disp_u1] Art. 60", sr := "210", num := "60", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_61_2 : Art :=
-  { id := "SR 210 Art. 61", sr := "210", num := "61", status := .inForce, subs := [] }
+def a_210_disp_u1_61 : Art :=
+  { id := "SR 210 [disp_u1] Art. 61", sr := "210", num := "61", status := .inForce, subs := [], part := "disp_u1", parsedSubs := false }
 
-def a_210_178_2 : Art :=
-  { id := "SR 210 Art. 178", sr := "210", num := "178", status := .inForce, subs := [] }
+def a_210_disp_u2_178 : Art :=
+  { id := "SR 210 [disp_u2] Art. 178", sr := "210", num := "178", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_179_2 : Art :=
-  { id := "SR 210 Art. 179", sr := "210", num := "179", status := .inForce, subs := [] }
+def a_210_disp_u2_179 : Art :=
+  { id := "SR 210 [disp_u2] Art. 179", sr := "210", num := "179", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_180_2 : Art :=
-  { id := "SR 210 Art. 180", sr := "210", num := "180", status := .inForce, subs := [] }
+def a_210_disp_u2_180 : Art :=
+  { id := "SR 210 [disp_u2] Art. 180", sr := "210", num := "180", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_181_2 : Art :=
-  { id := "SR 210 Art. 181", sr := "210", num := "181", status := .inForce, subs := [] }
+def a_210_disp_u2_181 : Art :=
+  { id := "SR 210 [disp_u2] Art. 181", sr := "210", num := "181", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_182_2 : Art :=
-  { id := "SR 210 Art. 182", sr := "210", num := "182", status := .inForce, subs := [] }
+def a_210_disp_u2_182 : Art :=
+  { id := "SR 210 [disp_u2] Art. 182", sr := "210", num := "182", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_183_2 : Art :=
-  { id := "SR 210 Art. 183", sr := "210", num := "183", status := .inForce, subs := [] }
+def a_210_disp_u2_183 : Art :=
+  { id := "SR 210 [disp_u2] Art. 183", sr := "210", num := "183", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_184_2 : Art :=
-  { id := "SR 210 Art. 184", sr := "210", num := "184", status := .inForce, subs := [] }
+def a_210_disp_u2_184 : Art :=
+  { id := "SR 210 [disp_u2] Art. 184", sr := "210", num := "184", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_185_2 : Art :=
-  { id := "SR 210 Art. 185", sr := "210", num := "185", status := .inForce, subs := [] }
+def a_210_disp_u2_185 : Art :=
+  { id := "SR 210 [disp_u2] Art. 185", sr := "210", num := "185", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_186_2 : Art :=
-  { id := "SR 210 Art. 186", sr := "210", num := "186", status := .inForce, subs := [] }
+def a_210_disp_u2_186 : Art :=
+  { id := "SR 210 [disp_u2] Art. 186", sr := "210", num := "186", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_187_2 : Art :=
-  { id := "SR 210 Art. 187", sr := "210", num := "187", status := .inForce, subs := [] }
+def a_210_disp_u2_187 : Art :=
+  { id := "SR 210 [disp_u2] Art. 187", sr := "210", num := "187", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_188_2 : Art :=
-  { id := "SR 210 Art. 188", sr := "210", num := "188", status := .inForce, subs := [] }
+def a_210_disp_u2_188 : Art :=
+  { id := "SR 210 [disp_u2] Art. 188", sr := "210", num := "188", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_189_2 : Art :=
-  { id := "SR 210 Art. 189", sr := "210", num := "189", status := .inForce, subs := [] }
+def a_210_disp_u2_189 : Art :=
+  { id := "SR 210 [disp_u2] Art. 189", sr := "210", num := "189", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_190_2 : Art :=
-  { id := "SR 210 Art. 190", sr := "210", num := "190", status := .inForce, subs := [] }
+def a_210_disp_u2_190 : Art :=
+  { id := "SR 210 [disp_u2] Art. 190", sr := "210", num := "190", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_191_2 : Art :=
-  { id := "SR 210 Art. 191", sr := "210", num := "191", status := .inForce, subs := [] }
+def a_210_disp_u2_191 : Art :=
+  { id := "SR 210 [disp_u2] Art. 191", sr := "210", num := "191", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_192_2 : Art :=
-  { id := "SR 210 Art. 192", sr := "210", num := "192", status := .inForce, subs := [] }
+def a_210_disp_u2_192 : Art :=
+  { id := "SR 210 [disp_u2] Art. 192", sr := "210", num := "192", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_193_2 : Art :=
-  { id := "SR 210 Art. 193", sr := "210", num := "193", status := .inForce, subs := [] }
+def a_210_disp_u2_193 : Art :=
+  { id := "SR 210 [disp_u2] Art. 193", sr := "210", num := "193", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_194_2 : Art :=
-  { id := "SR 210 Art. 194", sr := "210", num := "194", status := .inForce, subs := [] }
+def a_210_disp_u2_194 : Art :=
+  { id := "SR 210 [disp_u2] Art. 194", sr := "210", num := "194", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_195_2 : Art :=
-  { id := "SR 210 Art. 195", sr := "210", num := "195", status := .inForce, subs := [] }
+def a_210_disp_u2_195 : Art :=
+  { id := "SR 210 [disp_u2] Art. 195", sr := "210", num := "195", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_196_2 : Art :=
-  { id := "SR 210 Art. 196", sr := "210", num := "196", status := .inForce, subs := [] }
+def a_210_disp_u2_196 : Art :=
+  { id := "SR 210 [disp_u2] Art. 196", sr := "210", num := "196", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_197_2 : Art :=
-  { id := "SR 210 Art. 197", sr := "210", num := "197", status := .inForce, subs := [] }
+def a_210_disp_u2_197 : Art :=
+  { id := "SR 210 [disp_u2] Art. 197", sr := "210", num := "197", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_198_2 : Art :=
-  { id := "SR 210 Art. 198", sr := "210", num := "198", status := .inForce, subs := [] }
+def a_210_disp_u2_198 : Art :=
+  { id := "SR 210 [disp_u2] Art. 198", sr := "210", num := "198", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_199_2 : Art :=
-  { id := "SR 210 Art. 199", sr := "210", num := "199", status := .inForce, subs := [] }
+def a_210_disp_u2_199 : Art :=
+  { id := "SR 210 [disp_u2] Art. 199", sr := "210", num := "199", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_200_2 : Art :=
-  { id := "SR 210 Art. 200", sr := "210", num := "200", status := .inForce, subs := [] }
+def a_210_disp_u2_200 : Art :=
+  { id := "SR 210 [disp_u2] Art. 200", sr := "210", num := "200", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_201_2 : Art :=
-  { id := "SR 210 Art. 201", sr := "210", num := "201", status := .inForce, subs := [] }
+def a_210_disp_u2_201 : Art :=
+  { id := "SR 210 [disp_u2] Art. 201", sr := "210", num := "201", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_202_2 : Art :=
-  { id := "SR 210 Art. 202", sr := "210", num := "202", status := .inForce, subs := [] }
+def a_210_disp_u2_202 : Art :=
+  { id := "SR 210 [disp_u2] Art. 202", sr := "210", num := "202", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_203_2 : Art :=
-  { id := "SR 210 Art. 203", sr := "210", num := "203", status := .inForce, subs := [] }
+def a_210_disp_u2_203 : Art :=
+  { id := "SR 210 [disp_u2] Art. 203", sr := "210", num := "203", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_204_2 : Art :=
-  { id := "SR 210 Art. 204", sr := "210", num := "204", status := .inForce, subs := [] }
+def a_210_disp_u2_204 : Art :=
+  { id := "SR 210 [disp_u2] Art. 204", sr := "210", num := "204", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_205_2 : Art :=
-  { id := "SR 210 Art. 205", sr := "210", num := "205", status := .inForce, subs := [] }
+def a_210_disp_u2_205 : Art :=
+  { id := "SR 210 [disp_u2] Art. 205", sr := "210", num := "205", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_206_2 : Art :=
-  { id := "SR 210 Art. 206", sr := "210", num := "206", status := .inForce, subs := [] }
+def a_210_disp_u2_206 : Art :=
+  { id := "SR 210 [disp_u2] Art. 206", sr := "210", num := "206", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_207_2 : Art :=
-  { id := "SR 210 Art. 207", sr := "210", num := "207", status := .inForce, subs := [] }
+def a_210_disp_u2_207 : Art :=
+  { id := "SR 210 [disp_u2] Art. 207", sr := "210", num := "207", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_208_2 : Art :=
-  { id := "SR 210 Art. 208", sr := "210", num := "208", status := .inForce, subs := [] }
+def a_210_disp_u2_208 : Art :=
+  { id := "SR 210 [disp_u2] Art. 208", sr := "210", num := "208", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_209_2 : Art :=
-  { id := "SR 210 Art. 209", sr := "210", num := "209", status := .inForce, subs := [] }
+def a_210_disp_u2_209 : Art :=
+  { id := "SR 210 [disp_u2] Art. 209", sr := "210", num := "209", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_210_2 : Art :=
-  { id := "SR 210 Art. 210", sr := "210", num := "210", status := .inForce, subs := [] }
+def a_210_disp_u2_210 : Art :=
+  { id := "SR 210 [disp_u2] Art. 210", sr := "210", num := "210", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_211_2 : Art :=
-  { id := "SR 210 Art. 211", sr := "210", num := "211", status := .inForce, subs := [] }
+def a_210_disp_u2_211 : Art :=
+  { id := "SR 210 [disp_u2] Art. 211", sr := "210", num := "211", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_212_2 : Art :=
-  { id := "SR 210 Art. 212", sr := "210", num := "212", status := .inForce, subs := [] }
+def a_210_disp_u2_212 : Art :=
+  { id := "SR 210 [disp_u2] Art. 212", sr := "210", num := "212", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_213_2 : Art :=
-  { id := "SR 210 Art. 213", sr := "210", num := "213", status := .inForce, subs := [] }
+def a_210_disp_u2_213 : Art :=
+  { id := "SR 210 [disp_u2] Art. 213", sr := "210", num := "213", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_214_2 : Art :=
-  { id := "SR 210 Art. 214", sr := "210", num := "214", status := .inForce, subs := [] }
+def a_210_disp_u2_214 : Art :=
+  { id := "SR 210 [disp_u2] Art. 214", sr := "210", num := "214", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_215_2 : Art :=
-  { id := "SR 210 Art. 215", sr := "210", num := "215", status := .inForce, subs := [] }
+def a_210_disp_u2_215 : Art :=
+  { id := "SR 210 [disp_u2] Art. 215", sr := "210", num := "215", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_216_2 : Art :=
-  { id := "SR 210 Art. 216", sr := "210", num := "216", status := .inForce, subs := [] }
+def a_210_disp_u2_216 : Art :=
+  { id := "SR 210 [disp_u2] Art. 216", sr := "210", num := "216", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_217_2 : Art :=
-  { id := "SR 210 Art. 217", sr := "210", num := "217", status := .inForce, subs := [] }
+def a_210_disp_u2_217 : Art :=
+  { id := "SR 210 [disp_u2] Art. 217", sr := "210", num := "217", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_218_2 : Art :=
-  { id := "SR 210 Art. 218", sr := "210", num := "218", status := .inForce, subs := [] }
+def a_210_disp_u2_218 : Art :=
+  { id := "SR 210 [disp_u2] Art. 218", sr := "210", num := "218", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_219_2 : Art :=
-  { id := "SR 210 Art. 219", sr := "210", num := "219", status := .inForce, subs := [] }
+def a_210_disp_u2_219 : Art :=
+  { id := "SR 210 [disp_u2] Art. 219", sr := "210", num := "219", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_220_2 : Art :=
-  { id := "SR 210 Art. 220", sr := "210", num := "220", status := .inForce, subs := [] }
+def a_210_disp_u2_220 : Art :=
+  { id := "SR 210 [disp_u2] Art. 220", sr := "210", num := "220", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_221_2 : Art :=
-  { id := "SR 210 Art. 221", sr := "210", num := "221", status := .inForce, subs := [] }
+def a_210_disp_u2_221 : Art :=
+  { id := "SR 210 [disp_u2] Art. 221", sr := "210", num := "221", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_222_2 : Art :=
-  { id := "SR 210 Art. 222", sr := "210", num := "222", status := .inForce, subs := [] }
+def a_210_disp_u2_222 : Art :=
+  { id := "SR 210 [disp_u2] Art. 222", sr := "210", num := "222", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_223_2 : Art :=
-  { id := "SR 210 Art. 223", sr := "210", num := "223", status := .inForce, subs := [] }
+def a_210_disp_u2_223 : Art :=
+  { id := "SR 210 [disp_u2] Art. 223", sr := "210", num := "223", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_224_2 : Art :=
-  { id := "SR 210 Art. 224", sr := "210", num := "224", status := .inForce, subs := [] }
+def a_210_disp_u2_224 : Art :=
+  { id := "SR 210 [disp_u2] Art. 224", sr := "210", num := "224", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_225_2 : Art :=
-  { id := "SR 210 Art. 225", sr := "210", num := "225", status := .inForce, subs := [] }
+def a_210_disp_u2_225 : Art :=
+  { id := "SR 210 [disp_u2] Art. 225", sr := "210", num := "225", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_226_2 : Art :=
-  { id := "SR 210 Art. 226", sr := "210", num := "226", status := .inForce, subs := [] }
+def a_210_disp_u2_226 : Art :=
+  { id := "SR 210 [disp_u2] Art. 226", sr := "210", num := "226", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_227_2 : Art :=
-  { id := "SR 210 Art. 227", sr := "210", num := "227", status := .inForce, subs := [] }
+def a_210_disp_u2_227 : Art :=
+  { id := "SR 210 [disp_u2] Art. 227", sr := "210", num := "227", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_228_2 : Art :=
-  { id := "SR 210 Art. 228", sr := "210", num := "228", status := .inForce, subs := [] }
+def a_210_disp_u2_228 : Art :=
+  { id := "SR 210 [disp_u2] Art. 228", sr := "210", num := "228", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_229_2 : Art :=
-  { id := "SR 210 Art. 229", sr := "210", num := "229", status := .inForce, subs := [] }
+def a_210_disp_u2_229 : Art :=
+  { id := "SR 210 [disp_u2] Art. 229", sr := "210", num := "229", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_230_2 : Art :=
-  { id := "SR 210 Art. 230", sr := "210", num := "230", status := .inForce, subs := [] }
+def a_210_disp_u2_230 : Art :=
+  { id := "SR 210 [disp_u2] Art. 230", sr := "210", num := "230", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_231_2 : Art :=
-  { id := "SR 210 Art. 231", sr := "210", num := "231", status := .inForce, subs := [] }
+def a_210_disp_u2_231 : Art :=
+  { id := "SR 210 [disp_u2] Art. 231", sr := "210", num := "231", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_232_2 : Art :=
-  { id := "SR 210 Art. 232", sr := "210", num := "232", status := .inForce, subs := [] }
+def a_210_disp_u2_232 : Art :=
+  { id := "SR 210 [disp_u2] Art. 232", sr := "210", num := "232", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_233_2 : Art :=
-  { id := "SR 210 Art. 233", sr := "210", num := "233", status := .inForce, subs := [] }
+def a_210_disp_u2_233 : Art :=
+  { id := "SR 210 [disp_u2] Art. 233", sr := "210", num := "233", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_234_2 : Art :=
-  { id := "SR 210 Art. 234", sr := "210", num := "234", status := .inForce, subs := [] }
+def a_210_disp_u2_234 : Art :=
+  { id := "SR 210 [disp_u2] Art. 234", sr := "210", num := "234", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_235_2 : Art :=
-  { id := "SR 210 Art. 235", sr := "210", num := "235", status := .inForce, subs := [] }
+def a_210_disp_u2_235 : Art :=
+  { id := "SR 210 [disp_u2] Art. 235", sr := "210", num := "235", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_236_2 : Art :=
-  { id := "SR 210 Art. 236", sr := "210", num := "236", status := .inForce, subs := [] }
+def a_210_disp_u2_236 : Art :=
+  { id := "SR 210 [disp_u2] Art. 236", sr := "210", num := "236", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_237_2 : Art :=
-  { id := "SR 210 Art. 237", sr := "210", num := "237", status := .inForce, subs := [] }
+def a_210_disp_u2_237 : Art :=
+  { id := "SR 210 [disp_u2] Art. 237", sr := "210", num := "237", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_238_2 : Art :=
-  { id := "SR 210 Art. 238", sr := "210", num := "238", status := .inForce, subs := [] }
+def a_210_disp_u2_238 : Art :=
+  { id := "SR 210 [disp_u2] Art. 238", sr := "210", num := "238", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_239_2 : Art :=
-  { id := "SR 210 Art. 239", sr := "210", num := "239", status := .inForce, subs := [] }
+def a_210_disp_u2_239 : Art :=
+  { id := "SR 210 [disp_u2] Art. 239", sr := "210", num := "239", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_240_2 : Art :=
-  { id := "SR 210 Art. 240", sr := "210", num := "240", status := .inForce, subs := [] }
+def a_210_disp_u2_240 : Art :=
+  { id := "SR 210 [disp_u2] Art. 240", sr := "210", num := "240", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_241_2 : Art :=
-  { id := "SR 210 Art. 241", sr := "210", num := "241", status := .inForce, subs := [] }
+def a_210_disp_u2_241 : Art :=
+  { id := "SR 210 [disp_u2] Art. 241", sr := "210", num := "241", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_242_2 : Art :=
-  { id := "SR 210 Art. 242", sr := "210", num := "242", status := .inForce, subs := [] }
+def a_210_disp_u2_242 : Art :=
+  { id := "SR 210 [disp_u2] Art. 242", sr := "210", num := "242", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_243_2 : Art :=
-  { id := "SR 210 Art. 243", sr := "210", num := "243", status := .inForce, subs := [] }
+def a_210_disp_u2_243 : Art :=
+  { id := "SR 210 [disp_u2] Art. 243", sr := "210", num := "243", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_244_2 : Art :=
-  { id := "SR 210 Art. 244", sr := "210", num := "244", status := .inForce, subs := [] }
+def a_210_disp_u2_244 : Art :=
+  { id := "SR 210 [disp_u2] Art. 244", sr := "210", num := "244", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_245_2 : Art :=
-  { id := "SR 210 Art. 245", sr := "210", num := "245", status := .inForce, subs := [] }
+def a_210_disp_u2_245 : Art :=
+  { id := "SR 210 [disp_u2] Art. 245", sr := "210", num := "245", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_246_2 : Art :=
-  { id := "SR 210 Art. 246", sr := "210", num := "246", status := .inForce, subs := [] }
+def a_210_disp_u2_246 : Art :=
+  { id := "SR 210 [disp_u2] Art. 246", sr := "210", num := "246", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_247_2 : Art :=
-  { id := "SR 210 Art. 247", sr := "210", num := "247", status := .inForce, subs := [] }
+def a_210_disp_u2_247 : Art :=
+  { id := "SR 210 [disp_u2] Art. 247", sr := "210", num := "247", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_248_2 : Art :=
-  { id := "SR 210 Art. 248", sr := "210", num := "248", status := .inForce, subs := [] }
+def a_210_disp_u2_248 : Art :=
+  { id := "SR 210 [disp_u2] Art. 248", sr := "210", num := "248", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_249_2 : Art :=
-  { id := "SR 210 Art. 249", sr := "210", num := "249", status := .inForce, subs := [] }
+def a_210_disp_u2_249 : Art :=
+  { id := "SR 210 [disp_u2] Art. 249", sr := "210", num := "249", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_250_2 : Art :=
-  { id := "SR 210 Art. 250", sr := "210", num := "250", status := .inForce, subs := [] }
+def a_210_disp_u2_250 : Art :=
+  { id := "SR 210 [disp_u2] Art. 250", sr := "210", num := "250", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_210_251_2 : Art :=
-  { id := "SR 210 Art. 251", sr := "210", num := "251", status := .inForce, subs := [] }
+def a_210_disp_u2_251 : Art :=
+  { id := "SR 210 [disp_u2] Art. 251", sr := "210", num := "251", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def idx_sr_210 : ActIndex := { sr := "210", articles := ["1", "10", "100", "101", "102", "103", "104", "105", "105a", "106", "107", "108", "109", "10a", "10b", "10c", "10d", "10e", "11", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "11a", "12", "120", "121", "122", "123", "124", "124a", "124b", "124c", "124d", "124e", "125", "126", "127", "128", "129", "12a", "12b", "12c", "12cbis", "12d", "13", "130", "131", "131a", "132", "133", "134", "135", "135-149", "136", "137", "138", "139", "13a", "13b", "13c", "13cbis", "13d", "14", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "14a", "15", "150", "150-158", "151", "152", "153", "154", "155", "156", "157", "158", "159", "16", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "17", "170", "171", "172", "173", "174", "175", "176", "176a", "177", "178", "179", "18", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "19", "190", "191", "192", "193", "194", "195", "195a", "196", "197", "198", "199", "19a", "19b", "19c", "19d", "2", "20", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "20bis", "20quater", "20ter", "21", "210", "211", "212", "213", "214", "215", "216", "217", "218", "219", "22", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "23", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "24", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "25", "250", "251", "252", "253", "254", "255", "255a", "256", "256a", "256b", "256c", "257", "258", "259", "26", "260", "260a", "260b", "260c", "261", "262", "263", "264", "264a", "264b", "264c", "264d", "265", "265a", "265b", "265c", "265d", "266", "267", "267a", "267b", "268", "268a", "268abis", "268aquater", "268ater", "268b", "268c", "268d", "268e", "269", "269a", "269b", "269c", "27", "270", "270a", "270b", "271", "272", "273", "274", "274a", "275", "275a", "276", "276a", "277", "278", "279", "28", "280", "280-284", "281", "282", "283", "284", "285", "285a", "286", "286a", "287", "287a", "288", "289", "28a", "28b", "28c", "28d", "28d-28f", "28e", "28f", "28g", "28h", "28i", "28k", "28l", "29", "290", "291", "292", "293", "294", "295", "296", "297", "298", "298a", "298b", "298c", "298d", "298e", "299", "3", "30", "300", "301", "301a", "302", "303", "304", "305", "306", "307", "308", "309", "30a", "30b", "31", "310", "311", "312", "313", "314", "314a", "314abis", "314b", "314c", "314d", "314e", "315", "315a", "315b", "316", "317", "318", "319", "31und32", "32", "320", "321", "322", "323", "324", "325", "326", "327", "327a", "327b", "327c", "328", "329", "33", "330", "331", "332", "333", "334", "334bis", "335", "336", "337", "338", "339", "33a", "33b", "34", "340", "341", "342", "343", "344", "345", "346", "347", "348", "349", "349-358", "35", "350", "351", "352", "353", "354", "355", "356", "357", "358", "359", "36", "360", "361", "362", "363", "364", "365", "366", "367", "368", "369", "37", "370", "371", "372", "373", "374", "375", "376", "377", "378", "379", "38", "380", "381", "382", "383", "384", "385", "386", "387", "388", "389", "39", "390", "391", "392", "393", "394", "395", "396", "397", "398", "399", "4", "40", "400", "401", "402", "403", "404", "405", "406", "407", "408", "409", "41", "410", "411", "412", "413", "414", "415", "416", "417", "418", "419", "42", "420", "421", "422", "423", "424", "425", "426", "427", "428", "429", "43", "430", "431", "432", "433", "434", "435", "436", "437", "438", "439", "43a", "44", "440", "441", "442", "443", "444", "445", "446", "447", "448", "449", "449a", "449b", "449c", "45", "450", "450a", "450b", "450c", "450d", "450e", "450f", "450g", "451", "452", "453", "454", "455", "456", "457", "458", "459", "45a", "46", "460", "461", "462", "463", "463-464", "464", "465", "466", "467", "468", "469", "47", "470", "471", "472", "473", "474", "475", "476", "477", "478", "479", "48", "480", "481", "482", "483", "484", "485", "486", "487", "488", "489", "49", "490", "491", "492", "492a", "493", "494", "495", "496", "497", "498", "499", "5", "50", "500", "501", "502", "503", "504", "505", "506", "507", "508", "509", "50und51", "51", "510", "511", "512", "513", "514", "515", "516", "517", "518", "519", "52", "520", "520a", "521", "522", "523", "524", "525", "526", "527", "528", "529", "53", "530", "531", "532", "533", "534", "535", "536", "537", "538", "539", "54", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549", "55", "550", "551", "552", "553", "554", "555", "556", "557", "558", "559", "55a", "56", "560", "561", "562", "563", "564", "565", "566", "567", "568", "569", "57", "570", "571", "572", "573", "574", "575", "576", "577", "578", "579", "58", "580", "581", "582", "583", "584", "585", "586", "587", "588", "589", "59", "590", "591", "592", "593", "594", "595", "596", "597", "598", "599", "6", "60", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "61", "610", "611", "612", "612a", "613", "613a", "614", "615", "616", "617", "618", "619", "61a", "62", "620", "620-625", "621", "622", "623", "624", "625", "626", "627", "628", "629", "63", "630", "631", "632", "633", "634", "635", "636", "637", "638", "639", "64", "640", "641", "641a", "642", "643", "644", "645", "646", "647", "647a", "647b", "647c", "647d", "647e", "648", "649", "649a", "649b", "649c", "65", "650", "651", "651a", "652", "653", "654", "654a", "655", "655a", "656", "657", "658", "659", "66", "660", "660a", "660b", "661", "662", "663", "664", "665", "666", "666a", "666b", "667", "668", "669", "67", "670", "671", "672", "673", "674", "675", "676", "677", "678", "679", "679a", "68", "680", "681", "681a", "681b", "682", "682a", "683", "684", "685", "686", "687", "688", "689", "69", "690", "691", "692", "693", "694", "695", "696", "697", "698", "699", "69a", "69b", "69c", "69d", "6a", "6b", "6bbis", "6c", "6cbis", "6d", "7", "70", "700", "701", "702", "703", "704", "705", "706", "707", "708", "709", "71", "710", "711", "712", "712a", "712b", "712c", "712d", "712e", "712f", "712g", "712h", "712i", "712k", "712l", "712m", "712n", "712o", "712p", "712q", "712r", "712s", "712t", "713", "714", "715", "716", "717", "718", "719", "72", "720", "720a", "721", "722", "723", "724", "725", "726", "727", "728", "729", "73", "730", "731", "732", "733", "734", "735", "736", "737", "738", "739", "74", "740", "740a", "741", "742", "743", "744", "745", "746", "747", "748", "749", "75", "750", "751", "752", "753", "754", "755", "756", "757", "758", "759", "75a", "76", "760", "761", "762", "763", "764", "765", "766", "767", "768", "769", "77", "770", "771", "772", "773", "774", "775", "776", "777", "778", "779", "779a", "779b", "779c", "779d", "779e", "779f", "779g", "779h", "779i", "779k", "779l", "78", "780", "781", "781a", "782", "783", "784", "785", "786", "787", "788", "789", "79", "790", "791", "792", "793", "794", "795", "796", "797", "798", "798a", "799", "7a", "7abis", "7b", "7c", "7d", "7e", "8", "80", "800", "801", "802", "803", "804", "805", "806", "807", "808", "809", "81", "810", "811", "812", "813", "814", "815", "816", "817", "818", "819", "82", "820", "821", "822", "823", "824", "825", "826", "827", "828", "829", "83", "830", "831", "832", "833", "834", "835", "836", "837", "838", "839", "83a", "83b", "83c", "83d", "84", "840", "841", "842", "843", "844", "845", "846", "847", "848", "849", "84a", "84b", "85", "850", "851", "852", "853", "854", "855", "856", "857", "858", "859", "86", "860", "861", "862", "863", "864", "865", "866", "866-874", "867", "868", "869", "86a", "86b", "86c", "87", "870", "871", "872", "873", "874", "875", "876", "876-883", "877", "878", "879", "88", "880", "881", "882", "883", "884", "885", "886", "887", "888", "889", "89", "890", "891", "892", "893", "894", "895", "896", "897", "898", "899", "89a", "89b", "89c", "8a", "8b", "9", "90", "900", "901", "902", "903", "904", "905", "906", "907", "908", "909", "91", "910", "911", "912", "913", "914", "915", "916", "916-918", "917", "918", "919", "92", "920", "921", "922", "923", "924", "925", "926", "927", "928", "929", "93", "930", "931", "932", "933", "934", "935", "936", "937", "938", "939", "94", "940", "941", "942", "943", "944", "945", "946", "947", "948", "949", "949a", "949b", "949c", "949d", "95", "950", "951", "952", "953", "954", "955", "956", "956a", "956b", "957", "958", "959", "96", "960", "961", "961a", "962", "962a", "963", "964", "965", "966", "967", "968", "969", "97", "970", "970a", "971", "972", "973", "974", "974a", "974b", "975", "976", "976a", "976b", "976c", "977", "97a", "98", "99", "9a", "9b", "9c", "9d", "9e", "9f", "9g"] }
+def idx_sr_210 : ActIndex := { sr := "210", articles := ["1", "10", "100", "101", "102", "103", "104", "105", "105a", "106", "107", "108", "109", "11", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "12", "120", "121", "122", "123", "124", "124a", "124b", "124c", "124d", "124e", "125", "126", "127", "128", "129", "13", "130", "131", "131a", "132", "133", "134", "135", "135-149", "136", "137", "138", "139", "14", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "15", "150", "150-158", "151", "152", "153", "154", "155", "156", "157", "158", "159", "16", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "17", "170", "171", "172", "173", "174", "175", "176", "176a", "177", "178", "179", "18", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "19", "190", "191", "192", "193", "194", "195", "195a", "196", "197", "198", "199", "19a", "19b", "19c", "19d", "2", "20", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "21", "210", "211", "212", "213", "214", "215", "216", "217", "218", "219", "22", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "23", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "24", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "25", "250", "251", "252", "253", "254", "255", "255a", "256", "256a", "256b", "256c", "257", "258", "259", "26", "260", "260a", "260b", "260c", "261", "262", "263", "264", "264a", "264b", "264c", "264d", "265", "265a", "265b", "265c", "265d", "266", "267", "267a", "267b", "268", "268a", "268abis", "268aquater", "268ater", "268b", "268c", "268d", "268e", "269", "269a", "269b", "269c", "27", "270", "270a", "270b", "271", "272", "273", "274", "274a", "275", "275a", "276", "276a", "277", "278", "279", "28", "280", "280-284", "281", "282", "283", "284", "285", "285a", "286", "286a", "287", "287a", "288", "289", "28a", "28b", "28c", "28d", "28d-28f", "28e", "28f", "28g", "28h", "28i", "28k", "28l", "29", "290", "291", "292", "293", "294", "295", "296", "297", "298", "298a", "298b", "298c", "298d", "298e", "299", "3", "30", "300", "301", "301a", "302", "303", "304", "305", "306", "307", "308", "309", "30a", "30b", "31", "310", "311", "312", "313", "314", "314a", "314abis", "314b", "314c", "314d", "314e", "315", "315a", "315b", "316", "317", "318", "319", "32", "320", "321", "322", "323", "324", "325", "326", "327", "327a", "327b", "327c", "328", "329", "33", "330", "331", "332", "333", "334", "334bis", "335", "336", "337", "338", "339", "34", "340", "341", "342", "343", "344", "345", "346", "347", "348", "349", "349-358", "35", "350", "351", "352", "353", "354", "355", "356", "357", "358", "359", "36", "360", "361", "362", "363", "364", "365", "366", "367", "368", "369", "37", "370", "371", "372", "373", "374", "375", "376", "377", "378", "379", "38", "380", "381", "382", "383", "384", "385", "386", "387", "388", "389", "39", "390", "391", "392", "393", "394", "395", "396", "397", "398", "399", "4", "40", "400", "401", "402", "403", "404", "405", "406", "407", "408", "409", "41", "410", "411", "412", "413", "414", "415", "416", "417", "418", "419", "42", "420", "421", "422", "423", "424", "425", "426", "427", "428", "429", "43", "430", "431", "432", "433", "434", "435", "436", "437", "438", "439", "43a", "44", "440", "441", "442", "443", "444", "445", "446", "447", "448", "449", "449a", "449b", "449c", "45", "450", "450a", "450b", "450c", "450d", "450e", "450f", "450g", "451", "452", "453", "454", "455", "456", "457", "458", "459", "45a", "46", "460", "461", "462", "463", "463-464", "464", "465", "466", "467", "468", "469", "47", "470", "471", "472", "473", "474", "475", "476", "477", "478", "479", "48", "480", "481", "482", "483", "484", "485", "486", "487", "488", "489", "49", "490", "491", "492", "492a", "493", "494", "495", "496", "497", "498", "499", "5", "500", "501", "502", "503", "504", "505", "506", "507", "508", "509", "50und51", "510", "511", "512", "513", "514", "515", "516", "517", "518", "519", "52", "520", "520a", "521", "522", "523", "524", "525", "526", "527", "528", "529", "53", "530", "531", "532", "533", "534", "535", "536", "537", "538", "539", "54", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549", "55", "550", "551", "552", "553", "554", "555", "556", "557", "558", "559", "56", "560", "561", "562", "563", "564", "565", "566", "567", "568", "569", "57", "570", "571", "572", "573", "574", "575", "576", "577", "578", "579", "58", "580", "581", "582", "583", "584", "585", "586", "587", "588", "589", "59", "590", "591", "592", "593", "594", "595", "596", "597", "598", "599", "6", "60", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "61", "610", "611", "612", "612a", "613", "613a", "614", "615", "616", "617", "618", "619", "61a", "62", "620", "620-625", "621", "622", "623", "624", "625", "626", "627", "628", "629", "63", "630", "631", "632", "633", "634", "635", "636", "637", "638", "639", "64", "640", "641", "641a", "642", "643", "644", "645", "646", "647", "647a", "647b", "647c", "647d", "647e", "648", "649", "649a", "649b", "649c", "65", "650", "651", "651a", "652", "653", "654", "654a", "655", "655a", "656", "657", "658", "659", "66", "660", "660a", "660b", "661", "662", "663", "664", "665", "666", "666a", "666b", "667", "668", "669", "67", "670", "671", "672", "673", "674", "675", "676", "677", "678", "679", "679a", "68", "680", "681", "681a", "681b", "682", "682a", "683", "684", "685", "686", "687", "688", "689", "69", "690", "691", "692", "693", "694", "695", "696", "697", "698", "699", "69a", "69b", "69c", "69d", "7", "70", "700", "701", "702", "703", "704", "705", "706", "707", "708", "709", "71", "710", "711", "712", "712a", "712b", "712c", "712d", "712e", "712f", "712g", "712h", "712i", "712k", "712l", "712m", "712n", "712o", "712p", "712q", "712r", "712s", "712t", "713", "714", "715", "716", "717", "718", "719", "72", "720", "720a", "721", "722", "723", "724", "725", "726", "727", "728", "729", "73", "730", "731", "732", "733", "734", "735", "736", "737", "738", "739", "74", "740", "740a", "741", "742", "743", "744", "745", "746", "747", "748", "749", "75", "750", "751", "752", "753", "754", "755", "756", "757", "758", "759", "75a", "76", "760", "761", "762", "763", "764", "765", "766", "767", "768", "769", "77", "770", "771", "772", "773", "774", "775", "776", "777", "778", "779", "779a", "779b", "779c", "779d", "779e", "779f", "779g", "779h", "779i", "779k", "779l", "78", "780", "781", "781a", "782", "783", "784", "785", "786", "787", "788", "789", "79", "790", "791", "792", "793", "794", "795", "796", "797", "798", "798a", "799", "8", "80", "800", "801", "802", "803", "804", "805", "806", "807", "808", "809", "81", "810", "811", "812", "813", "814", "815", "816", "817", "818", "819", "82", "820", "821", "822", "823", "824", "825", "826", "827", "828", "829", "83", "830", "831", "832", "833", "834", "835", "836", "837", "838", "839", "83a", "83b", "83c", "83d", "84", "840", "841", "842", "843", "844", "845", "846", "847", "848", "849", "84a", "84b", "85", "850", "851", "852", "853", "854", "855", "856", "857", "858", "859", "86", "860", "861", "862", "863", "864", "865", "866", "866-874", "867", "868", "869", "86a", "86b", "86c", "87", "870", "871", "872", "873", "874", "875", "876", "876-883", "877", "878", "879", "88", "880", "881", "882", "883", "884", "885", "886", "887", "888", "889", "89", "890", "891", "892", "893", "894", "895", "896", "897", "898", "899", "89a", "89b", "89c", "9", "90", "900", "901", "902", "903", "904", "905", "906", "907", "908", "909", "91", "910", "911", "912", "913", "914", "915", "916", "916-918", "917", "918", "919", "92", "920", "921", "922", "923", "924", "925", "926", "927", "928", "929", "93", "930", "931", "932", "933", "934", "935", "936", "937", "938", "939", "94", "940", "941", "942", "943", "944", "945", "946", "947", "948", "949", "949a", "949b", "949c", "949d", "95", "950", "951", "952", "953", "954", "955", "956", "956a", "956b", "957", "958", "959", "96", "960", "961", "961a", "962", "962a", "963", "964", "965", "966", "967", "968", "969", "97", "970", "970a", "971", "972", "973", "974", "974a", "974b", "975", "976", "976a", "976b", "976c", "977", "97a", "98", "99"] }
 
 def a_211_111_1_1 : Art :=
   { id := "SR 211.111.1 Art. 1", sr := "211.111.1", num := "1", status := .inForce, subs := [] }
@@ -5945,7 +5945,7 @@ def a_211_423_4_45 : Art :=
   { id := "SR 211.423.4 Art. 45", sr := "211.423.4", num := "45", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_211_423_4_46 : Art :=
-  { id := "SR 211.423.4 Art. 46", sr := "211.423.4", num := "46", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/[tab]", .inForce), ("2", .inForce)] }
+  { id := "SR 211.423.4 Art. 46", sr := "211.423.4", num := "46", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce)] }
 
 def a_211_423_4_47 : Art :=
   { id := "SR 211.423.4 Art. 47", sr := "211.423.4", num := "47", status := .repealed, subs := [] }
@@ -7058,7 +7058,7 @@ def a_211_432_261_4 : Art :=
   { id := "SR 211.432.261 Art. 4", sr := "211.432.261", num := "4", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/a/1", .inForce), ("1/a/2", .inForce), ("1/b", .inForce), ("1/b/1", .inForce), ("1/b/2", .inForce), ("1/b/3", .inForce), ("1/c", .inForce), ("1/c/1", .inForce), ("1/c/2", .inForce), ("1/d", .inForce), ("1/d/1", .inForce), ("1/d/2", .inForce), ("1/e", .inForce), ("1/e/1", .inForce), ("1/e/2", .inForce), ("1/e/3", .inForce), ("1/f", .inForce), ("1/f/1", .inForce), ("1/f/2", .inForce), ("1/f/3", .inForce), ("1/f/4", .inForce), ("1/f/5", .inForce), ("1/g", .inForce), ("1/g/1", .inForce), ("1/g/2", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("3", .inForce)] }
 
 def a_211_432_261_5 : Art :=
-  { id := "SR 211.432.261 Art. 5", sr := "211.432.261", num := "5", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/[tab]", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("5", .inForce), ("6", .inForce)] }
+  { id := "SR 211.432.261 Art. 5", sr := "211.432.261", num := "5", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("5", .inForce), ("6", .inForce)] }
 
 def a_211_432_261_6 : Art :=
   { id := "SR 211.432.261 Art. 6", sr := "211.432.261", num := "6", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }

@@ -2,18 +2,27 @@ import ChLaw.Kernel.Basic
 import ChLaw.Kernel.Index
 
 /-!
-# ChLaw Kernel: Fault Taxonomy & Proof Certificates
+# ChLaw Kernel: Fault Taxonomy & Kernel-Checked Proof Certificates
 
 Covers six fault families for Swiss federal law:
 * `reference`: broken, repealed, or mis-aimed cross-references
 * `numbering`: duplicate or skipped article/subdivision designations
 * `wording`: unbalanced parentheses, figure/count slips, typos
-* `outdated`: expired deadlines worded as live, defunct federal offices/departments
-* `parity`: Swiss-unique DE / FR / IT trilingual discrepancies (structure, references, numbers, modals)
+* `outdated`: expired deadlines, defunct federal bodies, broken preambles (mechanical)
+* `parity`: Swiss-unique DE / FR / IT trilingual discrepancies
 * `logic`: contradictions, gaps, impossible rules, circular or conflicting definitions
 
-For structural and trilingual parity faults, `Evidence.check` is a computable Boolean decision
-procedure verified directly by the Lean 4 kernel (`decide`, no `sorry`, no `native_decide`).
+Kernel guarantees (`Fault.ok` / `Fault.all_ok`):
+1. `Evidence.check` returns `true` ONLY for structural/parity certificates checked directly
+   against `Art` (with explicit `lang`, `part`, and `parsedSubs`), `ActIndex`, `SrCatalog`,
+   or character streams (`parensUnbalanced`). Mechanical rules, readings, and Python-extracted
+   string-set comparisons (`langRefMismatch`, `langNumMismatch`) return `false` so they can
+   never sneak into a Lean-proved theorem list.
+2. `Evidence.matchesKind` binds `Fault.kind` to the exact `Evidence` constructor.
+3. `Evidence.matchesSite` binds `Fault.sr`, `Fault.dstSr`, and `Fault.site` to the evidence's
+   actual SR / target SR so a certificate for one act cannot be attached to a claim about another.
+4. `isGapSuccessor` enforces identical parent prefix and strict `+1` numeric or alphabetical
+   ordering (respecting Swiss GTR Rz. 84 skipping `'j'`) for `Evidence.gap`.
 -/
 
 namespace ChLaw
@@ -61,81 +70,172 @@ def parensUnbalanced : List Char → Option Char → Nat → Bool
     else if c == ')' then (match d with | 0 => true | d + 1 => parensUnbalanced cs none d)
     else parensUnbalanced cs none d
 
-/-- Canonical string-list set difference: true iff `xs` and `ys` do not have the same elements. -/
-def listSetDiffers (xs ys : List String) : Bool :=
-  xs.any (fun x => !ys.any (fun y => y == x)) ||
-  ys.any (fun y => !xs.any (fun x => x == y))
+/-- Structural split of a `List Char` at the last `'/'` into `(parentChars, leafChars)`. -/
+def splitLastSlashAux : List Char → List Char → List Char × List Char
+  | [], revLeaf => ([], revLeaf.reverse)
+  | '/' :: rest, revLeaf => (rest.reverse, revLeaf.reverse)
+  | c :: rest, revLeaf => splitLastSlashAux rest (c :: revLeaf)
+
+def splitPathParentLeaf (p : String) : List Char × List Char :=
+  splitLastSlashAux p.toList.reverse []
+
+/-- Structural prefix test on `List Char` (always kernel-reducible by `decide`). -/
+def listHasPrefix : List Char → List Char → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | p :: ps, c :: cs => p == c && listHasPrefix ps cs
+
+/-- Parse a pure positive ASCII decimal integer from `List Char`. -/
+def parsePosNatChars (cs : List Char) : Option Nat :=
+  if cs.isEmpty then none
+  else if cs.all (fun c => '0' ≤ c && c ≤ '9') then
+    let n := cs.foldl (fun acc c => acc * 10 + (c.toNat - '0'.toNat)) 0
+    if n >= 1 then some n else none
+  else none
+
+/-- Parse a single lowercase ASCII letter (`'a'`..`'z'`) from `List Char`. -/
+def parseLowerLetterChars : List Char → Option Nat
+  | [c] => if 'a' ≤ c && c ≤ 'z' then some c.toNat else none
+  | _ => none
+
+/-- Verify that `before`, `skipped`, `after` share the exact same parent path and form a strict
+`+1` numeric (`n, n+1, n+2`) or lowercase-letter (`c, c+1, c+2`, skipping `'j'` per Swiss GTR Rz. 84)
+sequence. Rejects empty paths and unordered triples. -/
+def isGapSuccessor (before skipped after : String) : Bool :=
+  if before.isEmpty || skipped.isEmpty || after.isEmpty then false
+  else
+    let (pb, lb) := splitPathParentLeaf before
+    let (ps, ls) := splitPathParentLeaf skipped
+    let (pa, la) := splitPathParentLeaf after
+    if pb != ps || ps != pa then false
+    else
+      match parsePosNatChars lb, parsePosNatChars ls, parsePosNatChars la with
+      | some nb, some ns, some na => ns == nb + 1 && na == ns + 1
+      | _, _, _ =>
+        match parseLowerLetterChars lb, parseLowerLetterChars ls, parseLowerLetterChars la with
+        | some cb, some cs, some ca =>
+            cs != 'j'.toNat && cs == cb + 1 && ca == cs + 1
+        | _, _, _ => false
 
 /-- Proof certificate or provenance record for a fault. -/
 inductive Evidence where
-  /-- Cited subdivision `path` does not exist in `art`. -/
+  /-- Cited subdivision `path` does not exist in parsed article `art`. -/
   | missingSub (art : Art) (path : String)
   /-- Cited article or subdivision exists in `art` but is not in force (repealed/vacant). -/
   | inactiveSub (art : Art) (path : String)
   /-- Cited article `artNum` does not exist anywhere in act `idx`. -/
   | missingArt (artNum : String) (idx : ActIndex)
-  /-- Cited SR act is officially repealed in Fedlex. -/
+  /-- Cited SR act is repealed-only in Fedlex (no active or pending act carries it). -/
   | repealedSr (sr : String) (cat : SrCatalog)
-  /-- Cited SR act does not exist in Fedlex (neither active nor repealed). -/
+  /-- Cited SR act does not exist anywhere in Fedlex taxonomy notations. -/
   | missingSr (sr : String) (cat : SrCatalog)
-  /-- Two subdivisions in `art` share the exact same designation path. -/
+  /-- Two subdivisions in `art` share the exact same non-empty designation path. -/
   | duplicate (art : Art) (path : String)
-  /-- Designation `skipped` is absent between existing designations `before` and `after` in `art`. -/
+  /-- Designation `skipped` is strictly between existing `before` and `after` in `art`, and absent. -/
   | gap (art : Art) (before skipped after : String)
   /-- Parentheses in the quoted provision text fail to balance. -/
   | parens (chars : List Char)
-  /-- Trilingual parity: article `artA` is in force in language `langA` while `artB` is repealed/absent in `langB`. -/
+  /-- Trilingual parity: article `artA` (with `artA.lang = langA`) is in force while `artB`
+  (with `artB.lang = langB`) is repealed/absent in the same `(sr, part, num)`. -/
   | langArtMismatch (langA langB : Lang) (artA artB : Art)
-  /-- Trilingual parity: subdivision `path` is live in `langA` (`artA`) but absent/inactive in `langB` (`artB`). -/
+  /-- Trilingual parity: subdivision `path` is live in `artA` (`langA`) and absent/inactive in
+  `artB` (`langB`), both parsed and matching `(sr, part, num)`. -/
   | langSubMismatch (langA langB : Lang) (artA artB : Art) (path : String)
-  /-- Trilingual parity: normalized citation targets extracted from the same article differ between `langA` and `langB`. -/
+  /-- Extracted reference-set divergence (non-kernel; checked in Python & verified against XML/OC). -/
   | langRefMismatch (langA langB : Lang) (refsA refsB : List String)
-  /-- Trilingual parity: normalized numeric figures extracted from the same provision differ between `langA` and `langB`. -/
+  /-- Extracted numeric-figure divergence (non-kernel; checked in Python & verified against XML/OC). -/
   | langNumMismatch (langA langB : Lang) (numsA numsB : List String)
-  /-- Mechanical check over official XML text (not a structural proof). -/
+  /-- Mechanical heuristic check over XML text (never kernel-proved). -/
   | mechanical (rule : String)
-  /-- Confirmed by two-pass reading against official Fedlex text. -/
+  /-- Confirmed by human/second-pass reading against official Fedlex text (never kernel-proved). -/
   | reading (note : String)
   deriving Repr, Inhabited
 
-/-- Kernel-decidable proof checker for structural and trilingual parity evidence. -/
+/-- Kernel-decidable proof checker. Returns `false` for non-structural evidence (`mechanical`,
+`reading`, `langRefMismatch`, `langNumMismatch`) so only genuine structural proofs pass `Fault.all_ok`. -/
 def Evidence.check : Evidence → Bool
-  | .missingSub a p => !a.has p
+  | .missingSub a p => a.parsedSubs && !p.isEmpty && !a.has p
   | .inactiveSub a p => a.has p && !a.live p
-  | .missingArt num idx => idx.lacks num
-  | .repealedSr sr cat => cat.isRepealed sr
-  | .missingSr sr cat => cat.lacks sr
-  | .duplicate a p => a.count p >= 2
-  | .gap a b s af => a.has b && a.has af && !a.has s
+  | .missingArt num idx => !num.isEmpty && idx.lacks num
+  | .repealedSr sr cat => !sr.isEmpty && cat.isRepealed sr
+  | .missingSr sr cat => !sr.isEmpty && cat.lacks sr
+  | .duplicate a p => !p.isEmpty && a.count p >= 2
+  | .gap a b s af => a.parsedSubs && isGapSuccessor b s af && a.has b && a.has af && !a.has s
   | .parens cs => parensUnbalanced cs none 0
-  | .langArtMismatch l1 l2 a1 a2 => l1 != l2 && a1.sr == a2.sr && a1.num == a2.num &&
+  | .langArtMismatch l1 l2 a1 a2 =>
+      l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
+      a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
       ((a1.status == .inForce && a2.status != .inForce) || (a2.status == .inForce && a1.status != .inForce))
-  | .langSubMismatch l1 l2 a1 a2 p => l1 != l2 && a1.sr == a2.sr && a1.num == a2.num &&
+  | .langSubMismatch l1 l2 a1 a2 p =>
+      l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
+      a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
+      a1.parsedSubs && a2.parsedSubs && !p.isEmpty &&
       ((a1.live p && !a2.live p) || (a2.live p && !a1.live p))
-  | .langRefMismatch l1 l2 r1 r2 => l1 != l2 && listSetDiffers r1 r2
-  | .langNumMismatch l1 l2 n1 n2 => l1 != l2 && listSetDiffers n1 n2
-  | .mechanical _ => true
-  | .reading _ => true
+  | .langRefMismatch _ _ _ _ => false
+  | .langNumMismatch _ _ _ _ => false
+  | .mechanical _ => false
+  | .reading _ => false
+
+/-- Check that `Fault.kind` matches the exact `Evidence` constructor. -/
+def Evidence.matchesKind : Evidence → FaultKind → Bool
+  | .missingSub _ _, .danglingRef => true
+  | .missingArt _ _, .danglingRef => true
+  | .missingSr _ _, .danglingRef => true
+  | .inactiveSub _ _, .refToInactive => true
+  | .repealedSr _ _, .refToInactive => true
+  | .duplicate _ _, .duplicateDesignation => true
+  | .gap _ _ _ _, .designationGap => true
+  | .parens _, .punctuation => true
+  | .langArtMismatch _ _ _ _, .trilingualArtMissing => true
+  | .langSubMismatch _ _ _ _ _, .trilingualSubMismatch => true
+  | _, _ => false
+
+/-- Check that `Fault.sr`, `Fault.dstSr`, and `Fault.site` are consistent with the attached evidence. -/
+def Evidence.matchesSite (ev : Evidence) (sr dstSr site : String) : Bool :=
+  let expectedPref := ("SR " ++ sr ++ " ").toList
+  let siteOk := !sr.isEmpty && listHasPrefix expectedPref site.toList
+  if !siteOk then false
+  else
+    match ev with
+    | .missingSub a _ => a.sr == dstSr
+    | .inactiveSub a _ => a.sr == dstSr
+    | .missingArt _ idx => idx.sr == dstSr
+    | .repealedSr citedSr _ => citedSr == dstSr
+    | .missingSr citedSr _ => citedSr == dstSr
+    | .duplicate a _ => a.sr == sr
+    | .gap a _ _ _ => a.sr == sr
+    | .parens _ => true
+    | .langArtMismatch _ _ a1 a2 => a1.sr == sr && a2.sr == sr
+    | .langSubMismatch _ _ a1 a2 _ => a1.sr == sr && a2.sr == sr
+    | _ => false
 
 def Evidence.isProved : Evidence → Bool
-  | .mechanical _ | .reading _ => false
+  | .langRefMismatch _ _ _ _ | .langNumMismatch _ _ _ _ | .mechanical _ | .reading _ => false
   | _ => true
 
-/-- A recorded fault with its exact Swiss legal site, quoted official words, and evidence. -/
+/-- A recorded fault with its exact Swiss legal site, target SR (for cross-references),
+quoted official words, and proof certificate. -/
 structure Fault where
   kind : FaultKind
   sr : String
+  dstSr : String := ""
   site : String
   quote : String
   detail : String
   evidence : Evidence
   deriving Repr, Inhabited
 
-def Fault.ok (f : Fault) : Bool := f.evidence.check
+/-- Full kernel validity check: evidence holds, kind matches evidence, and site/SR match evidence. -/
+def Fault.ok (f : Fault) : Bool :=
+  f.evidence.check && f.evidence.matchesKind f.kind && f.evidence.matchesSite f.sr f.dstSr f.site
 
 theorem Fault.all_ok {fs : List Fault} (h : fs.all Fault.ok = true) :
-    ∀ f ∈ fs, f.evidence.check = true := by
+    ∀ f ∈ fs, f.evidence.check = true ∧
+              f.evidence.matchesKind f.kind = true ∧
+              f.evidence.matchesSite f.sr f.dstSr f.site = true := by
   intro f hf
-  exact List.all_eq_true.1 h f hf
+  have hok : f.ok = true := List.all_eq_true.1 h f hf
+  simp only [Fault.ok, Bool.and_eq_true] at hok
+  exact ⟨hok.1.1, hok.1.2, hok.2⟩
 
 end ChLaw

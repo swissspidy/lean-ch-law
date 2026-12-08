@@ -2521,13 +2521,13 @@ def a_220_623 : Art :=
   { id := "SR 220 Art. 623", sr := "220", num := "623", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_220_624 : Art :=
-  { id := "SR 220 Art. 624", sr := "220", num := "624", status := .inForce, subs := [("1", .inForce), ("2und3", .repealed)] }
+  { id := "SR 220 Art. 624", sr := "220", num := "624", status := .inForce, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed)] }
 
 def a_220_625 : Art :=
   { id := "SR 220 Art. 625", sr := "220", num := "625", status := .repealed, subs := [] }
 
 def a_220_626 : Art :=
-  { id := "SR 220 Art. 626", sr := "220", num := "626", status := .inForce, subs := [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5.und6", .repealed), ("1/7", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce)] }
+  { id := "SR 220 Art. 626", sr := "220", num := "626", status := .inForce, subs := [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .repealed), ("1/6", .repealed), ("1/7", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce)] }
 
 def a_220_627und628 : Art :=
   { id := "SR 220 Art. 627und628", sr := "220", num := "627und628", status := .repealed, subs := [] }
@@ -3580,7 +3580,7 @@ def a_220_831 : Art :=
   { id := "SR 220 Art. 831", sr := "220", num := "831", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_220_832 : Art :=
-  { id := "SR 220 Art. 832", sr := "220", num := "832", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3.und4", .repealed), ("5", .inForce)] }
+  { id := "SR 220 Art. 832", sr := "220", num := "832", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .repealed), ("4", .repealed), ("5", .inForce)] }
 
 def a_220_833 : Art :=
   { id := "SR 220 Art. 833", sr := "220", num := "833", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .repealed), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce)] }
@@ -4809,256 +4809,256 @@ def a_220_1185 : Art :=
 def a_220_1186 : Art :=
   { id := "SR 220 Art. 1186", sr := "220", num := "1186", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
-def a_220_1_2 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .repealed, subs := [] }
+def a_220_disp_u2_1 : Art :=
+  { id := "SR 220 [disp_u2] Art. 1", sr := "220", num := "1", status := .repealed, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_220_2_2 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .repealed, subs := [] }
+def a_220_disp_u2_2 : Art :=
+  { id := "SR 220 [disp_u2] Art. 2", sr := "220", num := "2", status := .repealed, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_220_3_2 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u2_3 : Art :=
+  { id := "SR 220 [disp_u2] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_220_4_2 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .inForce, subs := [] }
+def a_220_disp_u2_4 : Art :=
+  { id := "SR 220 [disp_u2] Art. 4", sr := "220", num := "4", status := .inForce, subs := [], part := "disp_u2", parsedSubs := false }
 
-def a_220_1_3 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u3_1 : Art :=
+  { id := "SR 220 [disp_u3] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_2_3 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u3_2 : Art :=
+  { id := "SR 220 [disp_u3] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_3_3 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u3_3 : Art :=
+  { id := "SR 220 [disp_u3] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_4_3 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .inForce, subs := [] }
+def a_220_disp_u3_4 : Art :=
+  { id := "SR 220 [disp_u3] Art. 4", sr := "220", num := "4", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_5_2 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .inForce, subs := [] }
+def a_220_disp_u3_5 : Art :=
+  { id := "SR 220 [disp_u3] Art. 5", sr := "220", num := "5", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_6_2 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .inForce, subs := [] }
+def a_220_disp_u3_6 : Art :=
+  { id := "SR 220 [disp_u3] Art. 6", sr := "220", num := "6", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_7_2 : Art :=
-  { id := "SR 220 Art. 7", sr := "220", num := "7", status := .inForce, subs := [] }
+def a_220_disp_u3_7 : Art :=
+  { id := "SR 220 [disp_u3] Art. 7", sr := "220", num := "7", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_8_2 : Art :=
-  { id := "SR 220 Art. 8", sr := "220", num := "8", status := .inForce, subs := [] }
+def a_220_disp_u3_8 : Art :=
+  { id := "SR 220 [disp_u3] Art. 8", sr := "220", num := "8", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_9_2 : Art :=
-  { id := "SR 220 Art. 9", sr := "220", num := "9", status := .inForce, subs := [] }
+def a_220_disp_u3_9 : Art :=
+  { id := "SR 220 [disp_u3] Art. 9", sr := "220", num := "9", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_10_2 : Art :=
-  { id := "SR 220 Art. 10", sr := "220", num := "10", status := .inForce, subs := [] }
+def a_220_disp_u3_10 : Art :=
+  { id := "SR 220 [disp_u3] Art. 10", sr := "220", num := "10", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_11_2 : Art :=
-  { id := "SR 220 Art. 11", sr := "220", num := "11", status := .inForce, subs := [] }
+def a_220_disp_u3_11 : Art :=
+  { id := "SR 220 [disp_u3] Art. 11", sr := "220", num := "11", status := .inForce, subs := [], part := "disp_u3", parsedSubs := false }
 
-def a_220_1_4 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u5_1 : Art :=
+  { id := "SR 220 [disp_u5] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u5", parsedSubs := false }
 
-def a_220_2_4 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u5_2 : Art :=
+  { id := "SR 220 [disp_u5] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u5", parsedSubs := false }
 
-def a_220_1_5 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u6_1 : Art :=
+  { id := "SR 220 [disp_u6] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u6", parsedSubs := false }
 
-def a_220_2_5 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u6_2 : Art :=
+  { id := "SR 220 [disp_u6] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u6", parsedSubs := false }
 
-def a_220_3_4 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u6_3 : Art :=
+  { id := "SR 220 [disp_u6] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u6", parsedSubs := false }
 
-def a_220_1_6 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u7_1 : Art :=
+  { id := "SR 220 [disp_u7] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u7", parsedSubs := false }
 
-def a_220_2_6 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u7_2 : Art :=
+  { id := "SR 220 [disp_u7] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u7", parsedSubs := false }
 
-def a_220_3_5 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u7_3 : Art :=
+  { id := "SR 220 [disp_u7] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u7", parsedSubs := false }
 
-def a_220_1_7 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u8_1 : Art :=
+  { id := "SR 220 [disp_u8] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u8", parsedSubs := false }
 
-def a_220_2_7 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u8_2 : Art :=
+  { id := "SR 220 [disp_u8] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u8", parsedSubs := false }
 
-def a_220_1_8 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u9_1 : Art :=
+  { id := "SR 220 [disp_u9] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_2_8 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u9_2 : Art :=
+  { id := "SR 220 [disp_u9] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_3_6 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u9_3 : Art :=
+  { id := "SR 220 [disp_u9] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_4_4 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .inForce, subs := [] }
+def a_220_disp_u9_4 : Art :=
+  { id := "SR 220 [disp_u9] Art. 4", sr := "220", num := "4", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_5_3 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .inForce, subs := [] }
+def a_220_disp_u9_5 : Art :=
+  { id := "SR 220 [disp_u9] Art. 5", sr := "220", num := "5", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_6_3 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .inForce, subs := [] }
+def a_220_disp_u9_6 : Art :=
+  { id := "SR 220 [disp_u9] Art. 6", sr := "220", num := "6", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_7_3 : Art :=
-  { id := "SR 220 Art. 7", sr := "220", num := "7", status := .inForce, subs := [] }
+def a_220_disp_u9_7 : Art :=
+  { id := "SR 220 [disp_u9] Art. 7", sr := "220", num := "7", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_8_3 : Art :=
-  { id := "SR 220 Art. 8", sr := "220", num := "8", status := .inForce, subs := [] }
+def a_220_disp_u9_8 : Art :=
+  { id := "SR 220 [disp_u9] Art. 8", sr := "220", num := "8", status := .inForce, subs := [], part := "disp_u9", parsedSubs := false }
 
-def a_220_1_9 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u10_1 : Art :=
+  { id := "SR 220 [disp_u10] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_2_9 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u10_2 : Art :=
+  { id := "SR 220 [disp_u10] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_3_7 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u10_3 : Art :=
+  { id := "SR 220 [disp_u10] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_4_5 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .inForce, subs := [] }
+def a_220_disp_u10_4 : Art :=
+  { id := "SR 220 [disp_u10] Art. 4", sr := "220", num := "4", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_5_4 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .inForce, subs := [] }
+def a_220_disp_u10_5 : Art :=
+  { id := "SR 220 [disp_u10] Art. 5", sr := "220", num := "5", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_6_4 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .inForce, subs := [] }
+def a_220_disp_u10_6 : Art :=
+  { id := "SR 220 [disp_u10] Art. 6", sr := "220", num := "6", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_7_4 : Art :=
-  { id := "SR 220 Art. 7", sr := "220", num := "7", status := .inForce, subs := [] }
+def a_220_disp_u10_7 : Art :=
+  { id := "SR 220 [disp_u10] Art. 7", sr := "220", num := "7", status := .inForce, subs := [], part := "disp_u10", parsedSubs := false }
 
-def a_220_1_10 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u12_1 : Art :=
+  { id := "SR 220 [disp_u12] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u12", parsedSubs := false }
 
-def a_220_2_4_2 : Art :=
-  { id := "SR 220 Art. 2-4", sr := "220", num := "2-4", status := .repealed, subs := [] }
+def a_220_disp_u12_2_4 : Art :=
+  { id := "SR 220 [disp_u12] Art. 2-4", sr := "220", num := "2-4", status := .repealed, subs := [], part := "disp_u12", parsedSubs := false }
 
-def a_220_5_5 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .inForce, subs := [] }
+def a_220_disp_u12_5 : Art :=
+  { id := "SR 220 [disp_u12] Art. 5", sr := "220", num := "5", status := .inForce, subs := [], part := "disp_u12", parsedSubs := false }
 
-def a_220_6_5 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .inForce, subs := [] }
+def a_220_disp_u12_6 : Art :=
+  { id := "SR 220 [disp_u12] Art. 6", sr := "220", num := "6", status := .inForce, subs := [], part := "disp_u12", parsedSubs := false }
 
-def a_220_1_11 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .repealed, subs := [] }
+def a_220_disp_u13_1 : Art :=
+  { id := "SR 220 [disp_u13] Art. 1", sr := "220", num := "1", status := .repealed, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_2_10 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .repealed, subs := [] }
+def a_220_disp_u13_2 : Art :=
+  { id := "SR 220 [disp_u13] Art. 2", sr := "220", num := "2", status := .repealed, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_3_8 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .repealed, subs := [] }
+def a_220_disp_u13_3 : Art :=
+  { id := "SR 220 [disp_u13] Art. 3", sr := "220", num := "3", status := .repealed, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_4_6 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .repealed, subs := [] }
+def a_220_disp_u13_4 : Art :=
+  { id := "SR 220 [disp_u13] Art. 4", sr := "220", num := "4", status := .repealed, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_5_6 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .repealed, subs := [] }
+def a_220_disp_u13_5 : Art :=
+  { id := "SR 220 [disp_u13] Art. 5", sr := "220", num := "5", status := .repealed, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_6_6 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .inForce, subs := [] }
+def a_220_disp_u13_6 : Art :=
+  { id := "SR 220 [disp_u13] Art. 6", sr := "220", num := "6", status := .inForce, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_7_5 : Art :=
-  { id := "SR 220 Art. 7", sr := "220", num := "7", status := .inForce, subs := [] }
+def a_220_disp_u13_7 : Art :=
+  { id := "SR 220 [disp_u13] Art. 7", sr := "220", num := "7", status := .inForce, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_8_4 : Art :=
-  { id := "SR 220 Art. 8", sr := "220", num := "8", status := .inForce, subs := [] }
+def a_220_disp_u13_8 : Art :=
+  { id := "SR 220 [disp_u13] Art. 8", sr := "220", num := "8", status := .inForce, subs := [], part := "disp_u13", parsedSubs := false }
 
-def a_220_1_12 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u14_1 : Art :=
+  { id := "SR 220 [disp_u14] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u14", parsedSubs := false }
 
-def a_220_2_11 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .repealed, subs := [] }
+def a_220_disp_u14_2 : Art :=
+  { id := "SR 220 [disp_u14] Art. 2", sr := "220", num := "2", status := .repealed, subs := [], part := "disp_u14", parsedSubs := false }
 
-def a_220_3_9 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u14_3 : Art :=
+  { id := "SR 220 [disp_u14] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u14", parsedSubs := false }
 
-def a_220_1_13 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u16_1 : Art :=
+  { id := "SR 220 [disp_u16] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_2_12 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u16_2 : Art :=
+  { id := "SR 220 [disp_u16] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_3_10 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u16_3 : Art :=
+  { id := "SR 220 [disp_u16] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_4_7 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .repealed, subs := [] }
+def a_220_disp_u16_4 : Art :=
+  { id := "SR 220 [disp_u16] Art. 4", sr := "220", num := "4", status := .repealed, subs := [], part := "disp_u16" }
 
-def a_220_5_7 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .inForce, subs := [] }
+def a_220_disp_u16_5 : Art :=
+  { id := "SR 220 [disp_u16] Art. 5", sr := "220", num := "5", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_6_7 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .repealed, subs := [] }
+def a_220_disp_u16_6 : Art :=
+  { id := "SR 220 [disp_u16] Art. 6", sr := "220", num := "6", status := .repealed, subs := [], part := "disp_u16" }
 
-def a_220_7_6 : Art :=
-  { id := "SR 220 Art. 7", sr := "220", num := "7", status := .inForce, subs := [] }
+def a_220_disp_u16_7 : Art :=
+  { id := "SR 220 [disp_u16] Art. 7", sr := "220", num := "7", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_8_5 : Art :=
-  { id := "SR 220 Art. 8", sr := "220", num := "8", status := .inForce, subs := [] }
+def a_220_disp_u16_8 : Art :=
+  { id := "SR 220 [disp_u16] Art. 8", sr := "220", num := "8", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_9_3 : Art :=
-  { id := "SR 220 Art. 9", sr := "220", num := "9", status := .inForce, subs := [] }
+def a_220_disp_u16_9 : Art :=
+  { id := "SR 220 [disp_u16] Art. 9", sr := "220", num := "9", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_10_3 : Art :=
-  { id := "SR 220 Art. 10", sr := "220", num := "10", status := .inForce, subs := [] }
+def a_220_disp_u16_10 : Art :=
+  { id := "SR 220 [disp_u16] Art. 10", sr := "220", num := "10", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_11_3 : Art :=
-  { id := "SR 220 Art. 11", sr := "220", num := "11", status := .inForce, subs := [] }
+def a_220_disp_u16_11 : Art :=
+  { id := "SR 220 [disp_u16] Art. 11", sr := "220", num := "11", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_12_2 : Art :=
-  { id := "SR 220 Art. 12", sr := "220", num := "12", status := .inForce, subs := [] }
+def a_220_disp_u16_12 : Art :=
+  { id := "SR 220 [disp_u16] Art. 12", sr := "220", num := "12", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_13_2 : Art :=
-  { id := "SR 220 Art. 13", sr := "220", num := "13", status := .inForce, subs := [] }
+def a_220_disp_u16_13 : Art :=
+  { id := "SR 220 [disp_u16] Art. 13", sr := "220", num := "13", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_14_2 : Art :=
-  { id := "SR 220 Art. 14", sr := "220", num := "14", status := .repealed, subs := [] }
+def a_220_disp_u16_14 : Art :=
+  { id := "SR 220 [disp_u16] Art. 14", sr := "220", num := "14", status := .repealed, subs := [], part := "disp_u16" }
 
-def a_220_15_2 : Art :=
-  { id := "SR 220 Art. 15", sr := "220", num := "15", status := .repealed, subs := [] }
+def a_220_disp_u16_15 : Art :=
+  { id := "SR 220 [disp_u16] Art. 15", sr := "220", num := "15", status := .repealed, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_16_2 : Art :=
-  { id := "SR 220 Art. 16", sr := "220", num := "16", status := .inForce, subs := [] }
+def a_220_disp_u16_16 : Art :=
+  { id := "SR 220 [disp_u16] Art. 16", sr := "220", num := "16", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_17_2 : Art :=
-  { id := "SR 220 Art. 17", sr := "220", num := "17", status := .repealed, subs := [] }
+def a_220_disp_u16_17 : Art :=
+  { id := "SR 220 [disp_u16] Art. 17", sr := "220", num := "17", status := .repealed, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_18_2 : Art :=
-  { id := "SR 220 Art. 18", sr := "220", num := "18", status := .inForce, subs := [] }
+def a_220_disp_u16_18 : Art :=
+  { id := "SR 220 [disp_u16] Art. 18", sr := "220", num := "18", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_19_2 : Art :=
-  { id := "SR 220 Art. 19", sr := "220", num := "19", status := .inForce, subs := [] }
+def a_220_disp_u16_19 : Art :=
+  { id := "SR 220 [disp_u16] Art. 19", sr := "220", num := "19", status := .inForce, subs := [], part := "disp_u16", parsedSubs := false }
 
-def a_220_1_14 : Art :=
-  { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [] }
+def a_220_disp_u17_1 : Art :=
+  { id := "SR 220 [disp_u17] Art. 1", sr := "220", num := "1", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_2_13 : Art :=
-  { id := "SR 220 Art. 2", sr := "220", num := "2", status := .inForce, subs := [] }
+def a_220_disp_u17_2 : Art :=
+  { id := "SR 220 [disp_u17] Art. 2", sr := "220", num := "2", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_3_11 : Art :=
-  { id := "SR 220 Art. 3", sr := "220", num := "3", status := .inForce, subs := [] }
+def a_220_disp_u17_3 : Art :=
+  { id := "SR 220 [disp_u17] Art. 3", sr := "220", num := "3", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_4_8 : Art :=
-  { id := "SR 220 Art. 4", sr := "220", num := "4", status := .inForce, subs := [] }
+def a_220_disp_u17_4 : Art :=
+  { id := "SR 220 [disp_u17] Art. 4", sr := "220", num := "4", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_5_8 : Art :=
-  { id := "SR 220 Art. 5", sr := "220", num := "5", status := .inForce, subs := [] }
+def a_220_disp_u17_5 : Art :=
+  { id := "SR 220 [disp_u17] Art. 5", sr := "220", num := "5", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_6_8 : Art :=
-  { id := "SR 220 Art. 6", sr := "220", num := "6", status := .inForce, subs := [] }
+def a_220_disp_u17_6 : Art :=
+  { id := "SR 220 [disp_u17] Art. 6", sr := "220", num := "6", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_7_7 : Art :=
-  { id := "SR 220 Art. 7", sr := "220", num := "7", status := .repealed, subs := [] }
+def a_220_disp_u17_7 : Art :=
+  { id := "SR 220 [disp_u17] Art. 7", sr := "220", num := "7", status := .repealed, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_8_6 : Art :=
-  { id := "SR 220 Art. 8", sr := "220", num := "8", status := .inForce, subs := [] }
+def a_220_disp_u17_8 : Art :=
+  { id := "SR 220 [disp_u17] Art. 8", sr := "220", num := "8", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def a_220_9_4 : Art :=
-  { id := "SR 220 Art. 9", sr := "220", num := "9", status := .inForce, subs := [] }
+def a_220_disp_u17_9 : Art :=
+  { id := "SR 220 [disp_u17] Art. 9", sr := "220", num := "9", status := .inForce, subs := [], part := "disp_u17", parsedSubs := false }
 
-def idx_sr_220 : ActIndex := { sr := "220", articles := ["1", "10", "100", "1000", "1001", "1002", "1003", "1004", "1005", "1006", "1007", "1008", "1009", "101", "1010", "1011", "1012", "1013", "1014", "1015", "1016", "1017", "1018", "1019", "102", "1020", "1021", "1022", "1023", "1024", "1025", "1026", "1027", "1028", "1029", "103", "1030", "1031", "1032", "1033", "1034", "1035", "1036", "1037", "1038", "1039", "104", "1040", "1041", "1042", "1043", "1044", "1045", "1046", "1047", "1048", "1049", "105", "1050", "1051", "1052", "1053", "1054", "1055", "1056", "1057", "1058", "1059", "106", "1060", "1061", "1062", "1063", "1064", "1065", "1066", "1067", "1068", "1069", "107", "1070", "1071", "1072", "1073", "1074", "1075", "1076", "1077", "1078", "1079", "108", "1080", "1081", "1082", "1083", "1084", "1085", "1086", "1087", "1088", "1089", "109", "1090", "1091", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "11", "110", "1100", "1101", "1102", "1103", "1104", "1105", "1106", "1107", "1108", "1109", "111", "1110", "1111", "1112", "1113", "1114", "1115", "1116", "1117", "1118", "1119", "112", "1120", "1121", "1122", "1123", "1124", "1125", "1126", "1127", "1128", "1129", "113", "1130", "1131", "1132", "1133", "1134", "1135", "1136", "1137", "1138", "1139", "114", "1140", "1141", "1142", "1143", "1144", "1145", "1146", "1147", "1148", "1149", "115", "1150", "1151", "1152", "1153", "1153a", "1154", "1155", "1156", "1157", "1158", "1159", "116", "1160", "1161", "1162", "1163", "1164", "1165", "1166", "1167", "1168", "1169", "117", "1170", "1171", "1172", "1173", "1174", "1175", "1176", "1177", "1178", "1179", "118", "1180", "1181", "1182", "1183", "1184", "1185", "1186", "119", "12", "120", "121", "122", "123", "124", "125", "126", "127", "128", "128a", "129", "13", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "14", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "15", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "16", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "17", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179", "18", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "19", "190", "191", "192", "193", "194", "195", "196", "196a", "197", "198", "199", "2", "2-4", "20", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "21", "210", "211", "212", "213", "214", "215", "216", "216a", "216b", "216c", "216d", "216e", "217", "218", "219", "219a", "22", "220", "221", "222", "223", "224", "225", "226", "226a", "226a-226d", "226b", "226c", "226d", "226e", "226f", "226f-226k", "226g", "226h", "226i", "226j", "226k", "226l", "226m", "227", "227a", "227a-227i", "227b", "227c", "227d", "227e", "227f", "227g", "227h", "227i", "228", "229", "23", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "24", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "25", "250", "251", "252", "253", "253a", "253b", "254", "255", "256", "256a", "256b", "257", "257a", "257b", "257c", "257d", "257e", "257f", "257g", "257h", "258", "259", "259a", "259b", "259c", "259d", "259e", "259f", "259g", "259h", "259i", "26", "260", "260a", "261", "261a", "261b", "262", "263", "264", "265", "266", "266a", "266b", "266c", "266d", "266e", "266f", "266g", "266h", "266i", "266k", "266l", "266m", "266n", "266o", "267", "267a", "268", "268a", "268b", "269", "269a", "269b", "269c", "269d", "27", "270", "270a", "270b", "270c", "270d", "270e", "271", "271a", "272", "272a", "272b", "272c", "272d", "273", "273a", "273b", "273c", "274-274g", "275", "276", "276a", "277", "278", "279", "28", "280", "281", "282", "283", "284", "285", "286", "287", "288", "289", "289a", "29", "290", "291", "292", "293", "294", "295", "296", "297", "297a", "297b", "298", "299", "299a", "299b", "299c", "3", "30", "300", "301", "302", "303", "304", "305", "306", "307", "308", "309", "31", "310", "311", "312", "313", "314", "315", "316", "317", "318", "319", "32", "320", "321", "321a", "321b", "321c", "321d", "321e", "322", "322a", "322b", "322c", "322d", "323", "323a", "323b", "324", "324a", "324b", "325", "326", "326a", "327", "327a", "327b", "327c", "328", "328a", "328b", "329", "329a", "329b", "329c", "329d", "329e", "329f", "329g", "329gbis", "329h", "329i", "329j", "33", "330", "330a", "330b", "331", "331a", "331b", "331c", "331d", "331e", "331f", "332", "332a", "333", "333a", "333b", "334", "335", "335a", "335b", "335c", "335d", "335e", "335f", "335g", "335h", "335i", "335j", "335k", "336", "336a", "336b", "336c", "336d", "337", "337a", "337b", "337c", "337d", "338", "338a", "339", "339a", "339b", "339c", "339d", "34", "340", "340a", "340b", "340c", "341", "342", "343", "344", "344a", "345", "345a", "346", "346a", "347", "347a", "348", "348a", "348b", "349", "349a", "349b", "349c", "349d", "349e", "35", "350", "350a", "351", "351a", "352", "352a", "353", "353a", "353b", "354", "355", "356", "356a", "356b", "356c", "357", "357a", "357b", "358", "359", "359a", "36", "360", "360a", "360b", "360c", "360d", "360e", "360f", "361", "362", "363", "364", "365", "366", "367", "368", "369", "37", "370", "371", "372", "373", "374", "375", "376", "377", "378", "379", "38", "380", "381", "382", "383", "384", "385", "386", "387", "388", "389", "39", "390", "391", "392", "393", "394", "395", "396", "397", "397a", "398", "399", "4", "40", "400", "401", "402", "403", "404", "405", "406", "406a", "406b", "406c", "406d", "406e", "406f", "406g", "406h", "407", "408", "409", "40a", "40b", "40c", "40d", "40e", "40f", "40g", "41", "410", "411", "412", "413", "414", "415", "416", "417", "418", "418a", "418b", "418c", "418d", "418e", "418f", "418g", "418h", "418i", "418k", "418l", "418m", "418n", "418o", "418p", "418q", "418r", "418s", "418t", "418u", "418v", "419", "42", "420", "421", "422", "423", "424", "425", "426", "427", "428", "429", "43", "430", "431", "432", "433", "434", "435", "436", "437", "438", "439", "44", "440", "441", "442", "443", "444", "445", "446", "447", "448", "449", "45", "450", "451", "452", "453", "454", "455", "456", "457", "458", "459", "46", "460", "461", "462", "463", "464", "465", "466", "467", "468", "469", "47", "470", "471", "472", "473", "474", "475", "476", "477", "478", "479", "48", "480", "481", "482", "483", "484", "485", "486", "487", "488", "489", "49", "490", "491", "492", "493", "494", "495", "496", "497", "498", "499", "5", "50", "500", "501", "502", "503", "504", "505", "506", "507", "508", "509", "51", "510", "511", "512", "513", "514", "515", "515a", "516", "517", "518", "519", "52", "520", "521", "522", "523", "524", "525", "526", "527", "528", "529", "53", "530", "531", "532", "533", "534", "535", "536", "537", "538", "539", "54", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549", "55", "550", "551", "552", "553", "554", "555", "556", "557", "558", "559", "56", "560", "561", "562", "563", "564", "565", "566", "567", "568", "569", "57", "570", "571", "572", "573", "574", "575", "576", "577", "578", "579", "58", "580", "581", "581a", "582", "583", "584", "585", "586", "587", "588", "589", "59", "590", "591", "592", "593", "594", "595", "596", "597", "598", "599", "59a", "6", "60", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "61", "610", "611", "612", "613", "614", "615", "616", "617", "618", "619", "62", "620", "621", "622", "623", "624", "625", "626", "627und628", "629", "63", "630", "631", "632", "633", "634", "634a", "634b", "635", "635a", "636", "637", "637-639", "638", "639", "64", "640", "641", "642", "643", "644", "645", "646", "647", "648und649", "65", "650", "651", "651a", "652", "652a", "652b", "652c", "652d", "652e", "652f", "652g", "652h", "653", "653a", "653b", "653c", "653d", "653e", "653f", "653g", "653h", "653i", "653j", "653k", "653l", "653m", "653n", "653o", "653p", "653q", "653r", "653s", "653t", "653u", "653v", "654", "655", "656", "656a", "656b", "656c", "656d", "656e", "656f", "656g", "657", "658", "659", "659a", "659b", "66", "660", "661", "662", "662a", "663", "663aund663b", "663bbis", "663c", "663d", "663d-663h", "663e", "663f", "663g", "663h", "664und665", "665a", "666und667", "668", "669", "67", "670", "671", "671aund671b", "672", "673", "674", "675", "675a", "676", "677", "678", "678a", "679", "68", "680", "681", "682", "683", "684", "684a", "685", "685a", "685b", "685c", "685d", "685e", "685f", "685g", "686", "686a", "687", "688", "689", "689a", "689b", "689c", "689d", "689e", "689f", "69", "690", "691", "692", "693", "694", "695", "696", "697", "697a", "697b", "697c", "697d", "697e", "697f", "697g", "697h", "697hbis", "697i", "697j", "697k", "697lund697m", "697n", "698", "699", "699a", "699b", "6a", "7", "70", "700", "701", "701a", "701b", "701c", "701d", "701e", "701f", "702", "702a", "703", "704", "704a", "704b", "705", "706", "706a", "706b", "707", "708", "709", "71", "710", "711", "712", "713", "714", "715", "715a", "716", "716a", "716b", "717", "717a", "718", "718a", "718b", "719", "72", "720", "721", "722", "723", "723-724", "724", "725", "725a", "725b", "725c", "726", "727", "727a", "727b", "727c", "728", "728a", "728b", "728c", "729", "729a", "729b", "729c", "73", "730", "730a", "730b", "730c", "731", "731a", "731b", "732", "732a", "733", "734", "734a", "734b", "734c", "734d", "734e", "734f", "735", "735a", "735b", "735c", "735d", "736", "737", "738", "739", "74", "740", "741", "742", "743", "744", "745", "746", "747", "748", "748-750", "749", "75", "750", "751", "752", "753", "754", "755", "756", "757", "758", "759", "76", "760", "761", "762", "763", "764", "765", "766", "767", "768", "769", "77", "770", "771", "772", "773", "774", "774a", "775", "776", "776a", "777", "777a", "777b", "777c", "778", "778a", "779", "779a", "78", "780", "781", "782", "783", "784", "785", "786", "787", "787a", "788", "789", "789a", "789b", "79", "790", "790a", "791", "792", "793", "794", "795", "795a", "795b", "795c", "795d", "796", "797", "797a", "798", "798aund798b", "799", "8", "80", "800", "801", "801a", "802", "803", "804", "805", "806", "806a", "806b", "807", "808", "808a", "808b", "808c", "809", "81", "810", "811", "812", "813", "814", "815", "816", "817", "818", "819", "82", "820", "821", "821a", "822", "822a", "823", "824", "825", "825a", "826", "827", "828", "829", "83", "830", "831", "832", "833", "834", "835", "836", "837", "838", "838a", "839", "84", "840", "841", "842", "843", "844", "845", "846", "847", "848", "849", "85", "850", "851", "852", "853", "854", "855", "856", "857", "858", "859", "86", "860", "861", "862", "863", "864", "865", "866", "867", "868", "869", "87", "870", "871", "872", "873", "874", "875", "876", "877", "878", "879", "88", "880", "881", "882", "883", "884", "885", "886", "887", "888", "889", "89", "890", "891", "892", "893", "893a", "894", "895", "896", "897", "898", "899", "899a", "9", "90", "900", "901", "902", "902a", "903", "904", "905", "906", "907", "908", "909und910", "91", "911", "912", "913", "914", "915", "916", "917", "918", "919", "92", "920", "921", "922", "923", "924", "925", "926", "927", "928", "928a", "928b", "928c", "929", "93", "930", "931", "932", "933", "934", "934a", "935", "936", "936a", "936b", "937", "938", "939", "94", "940", "941", "942", "943", "944", "945", "946", "947und948", "949", "95", "950", "951", "952", "953", "954", "954a", "955", "955a", "956", "957", "957a", "958", "958a", "958b", "958c", "958d", "958e", "958f", "959", "959a", "959b", "959c", "96", "960", "960a", "960b", "960c", "960d", "960e", "960f", "961", "961a", "961b", "961c", "961d", "962", "962a", "963", "963a", "963b", "964", "964a", "964b", "964c", "964d", "964e", "964f", "964g", "964h", "964i", "964j", "964k", "964l", "965", "966", "967", "968", "969", "97", "970", "971", "972", "973", "973a", "973b", "973c", "973d", "973e", "973f", "973g", "973h", "973i", "974", "975", "976", "977", "978", "979", "98", "980", "981", "982", "983", "984", "985", "986", "987", "988", "989", "99", "990", "991", "992", "993", "994", "995", "996", "997", "998", "999"] }
+def idx_sr_220 : ActIndex := { sr := "220", articles := ["1", "10", "100", "1000", "1001", "1002", "1003", "1004", "1005", "1006", "1007", "1008", "1009", "101", "1010", "1011", "1012", "1013", "1014", "1015", "1016", "1017", "1018", "1019", "102", "1020", "1021", "1022", "1023", "1024", "1025", "1026", "1027", "1028", "1029", "103", "1030", "1031", "1032", "1033", "1034", "1035", "1036", "1037", "1038", "1039", "104", "1040", "1041", "1042", "1043", "1044", "1045", "1046", "1047", "1048", "1049", "105", "1050", "1051", "1052", "1053", "1054", "1055", "1056", "1057", "1058", "1059", "106", "1060", "1061", "1062", "1063", "1064", "1065", "1066", "1067", "1068", "1069", "107", "1070", "1071", "1072", "1073", "1074", "1075", "1076", "1077", "1078", "1079", "108", "1080", "1081", "1082", "1083", "1084", "1085", "1086", "1087", "1088", "1089", "109", "1090", "1091", "1092", "1093", "1094", "1095", "1096", "1097", "1098", "1099", "11", "110", "1100", "1101", "1102", "1103", "1104", "1105", "1106", "1107", "1108", "1109", "111", "1110", "1111", "1112", "1113", "1114", "1115", "1116", "1117", "1118", "1119", "112", "1120", "1121", "1122", "1123", "1124", "1125", "1126", "1127", "1128", "1129", "113", "1130", "1131", "1132", "1133", "1134", "1135", "1136", "1137", "1138", "1139", "114", "1140", "1141", "1142", "1143", "1144", "1145", "1146", "1147", "1148", "1149", "115", "1150", "1151", "1152", "1153", "1153a", "1154", "1155", "1156", "1157", "1158", "1159", "116", "1160", "1161", "1162", "1163", "1164", "1165", "1166", "1167", "1168", "1169", "117", "1170", "1171", "1172", "1173", "1174", "1175", "1176", "1177", "1178", "1179", "118", "1180", "1181", "1182", "1183", "1184", "1185", "1186", "119", "12", "120", "121", "122", "123", "124", "125", "126", "127", "128", "128a", "129", "13", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "14", "140", "141", "142", "143", "144", "145", "146", "147", "148", "149", "15", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "16", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "17", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179", "18", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "19", "190", "191", "192", "193", "194", "195", "196", "196a", "197", "198", "199", "2", "20", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "21", "210", "211", "212", "213", "214", "215", "216", "216a", "216b", "216c", "216d", "216e", "217", "218", "219", "219a", "22", "220", "221", "222", "223", "224", "225", "226", "226a", "226a-226d", "226b", "226c", "226d", "226e", "226f", "226f-226k", "226g", "226h", "226i", "226j", "226k", "226l", "226m", "227", "227a", "227a-227i", "227b", "227c", "227d", "227e", "227f", "227g", "227h", "227i", "228", "229", "23", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "24", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "25", "250", "251", "252", "253", "253a", "253b", "254", "255", "256", "256a", "256b", "257", "257a", "257b", "257c", "257d", "257e", "257f", "257g", "257h", "258", "259", "259a", "259b", "259c", "259d", "259e", "259f", "259g", "259h", "259i", "26", "260", "260a", "261", "261a", "261b", "262", "263", "264", "265", "266", "266a", "266b", "266c", "266d", "266e", "266f", "266g", "266h", "266i", "266k", "266l", "266m", "266n", "266o", "267", "267a", "268", "268a", "268b", "269", "269a", "269b", "269c", "269d", "27", "270", "270a", "270b", "270c", "270d", "270e", "271", "271a", "272", "272a", "272b", "272c", "272d", "273", "273a", "273b", "273c", "274-274g", "275", "276", "276a", "277", "278", "279", "28", "280", "281", "282", "283", "284", "285", "286", "287", "288", "289", "289a", "29", "290", "291", "292", "293", "294", "295", "296", "297", "297a", "297b", "298", "299", "299a", "299b", "299c", "3", "30", "300", "301", "302", "303", "304", "305", "306", "307", "308", "309", "31", "310", "311", "312", "313", "314", "315", "316", "317", "318", "319", "32", "320", "321", "321a", "321b", "321c", "321d", "321e", "322", "322a", "322b", "322c", "322d", "323", "323a", "323b", "324", "324a", "324b", "325", "326", "326a", "327", "327a", "327b", "327c", "328", "328a", "328b", "329", "329a", "329b", "329c", "329d", "329e", "329f", "329g", "329gbis", "329h", "329i", "329j", "33", "330", "330a", "330b", "331", "331a", "331b", "331c", "331d", "331e", "331f", "332", "332a", "333", "333a", "333b", "334", "335", "335a", "335b", "335c", "335d", "335e", "335f", "335g", "335h", "335i", "335j", "335k", "336", "336a", "336b", "336c", "336d", "337", "337a", "337b", "337c", "337d", "338", "338a", "339", "339a", "339b", "339c", "339d", "34", "340", "340a", "340b", "340c", "341", "342", "343", "344", "344a", "345", "345a", "346", "346a", "347", "347a", "348", "348a", "348b", "349", "349a", "349b", "349c", "349d", "349e", "35", "350", "350a", "351", "351a", "352", "352a", "353", "353a", "353b", "354", "355", "356", "356a", "356b", "356c", "357", "357a", "357b", "358", "359", "359a", "36", "360", "360a", "360b", "360c", "360d", "360e", "360f", "361", "362", "363", "364", "365", "366", "367", "368", "369", "37", "370", "371", "372", "373", "374", "375", "376", "377", "378", "379", "38", "380", "381", "382", "383", "384", "385", "386", "387", "388", "389", "39", "390", "391", "392", "393", "394", "395", "396", "397", "397a", "398", "399", "4", "40", "400", "401", "402", "403", "404", "405", "406", "406a", "406b", "406c", "406d", "406e", "406f", "406g", "406h", "407", "408", "409", "40a", "40b", "40c", "40d", "40e", "40f", "40g", "41", "410", "411", "412", "413", "414", "415", "416", "417", "418", "418a", "418b", "418c", "418d", "418e", "418f", "418g", "418h", "418i", "418k", "418l", "418m", "418n", "418o", "418p", "418q", "418r", "418s", "418t", "418u", "418v", "419", "42", "420", "421", "422", "423", "424", "425", "426", "427", "428", "429", "43", "430", "431", "432", "433", "434", "435", "436", "437", "438", "439", "44", "440", "441", "442", "443", "444", "445", "446", "447", "448", "449", "45", "450", "451", "452", "453", "454", "455", "456", "457", "458", "459", "46", "460", "461", "462", "463", "464", "465", "466", "467", "468", "469", "47", "470", "471", "472", "473", "474", "475", "476", "477", "478", "479", "48", "480", "481", "482", "483", "484", "485", "486", "487", "488", "489", "49", "490", "491", "492", "493", "494", "495", "496", "497", "498", "499", "5", "50", "500", "501", "502", "503", "504", "505", "506", "507", "508", "509", "51", "510", "511", "512", "513", "514", "515", "515a", "516", "517", "518", "519", "52", "520", "521", "522", "523", "524", "525", "526", "527", "528", "529", "53", "530", "531", "532", "533", "534", "535", "536", "537", "538", "539", "54", "540", "541", "542", "543", "544", "545", "546", "547", "548", "549", "55", "550", "551", "552", "553", "554", "555", "556", "557", "558", "559", "56", "560", "561", "562", "563", "564", "565", "566", "567", "568", "569", "57", "570", "571", "572", "573", "574", "575", "576", "577", "578", "579", "58", "580", "581", "581a", "582", "583", "584", "585", "586", "587", "588", "589", "59", "590", "591", "592", "593", "594", "595", "596", "597", "598", "599", "59a", "6", "60", "600", "601", "602", "603", "604", "605", "606", "607", "608", "609", "61", "610", "611", "612", "613", "614", "615", "616", "617", "618", "619", "62", "620", "621", "622", "623", "624", "625", "626", "627und628", "629", "63", "630", "631", "632", "633", "634", "634a", "634b", "635", "635a", "636", "637", "637-639", "638", "639", "64", "640", "641", "642", "643", "644", "645", "646", "647", "648und649", "65", "650", "651", "651a", "652", "652a", "652b", "652c", "652d", "652e", "652f", "652g", "652h", "653", "653a", "653b", "653c", "653d", "653e", "653f", "653g", "653h", "653i", "653j", "653k", "653l", "653m", "653n", "653o", "653p", "653q", "653r", "653s", "653t", "653u", "653v", "654", "655", "656", "656a", "656b", "656c", "656d", "656e", "656f", "656g", "657", "658", "659", "659a", "659b", "66", "660", "661", "662", "662a", "663", "663aund663b", "663bbis", "663c", "663d", "663d-663h", "663e", "663f", "663g", "663h", "664und665", "665a", "666und667", "668", "669", "67", "670", "671", "671aund671b", "672", "673", "674", "675", "675a", "676", "677", "678", "678a", "679", "68", "680", "681", "682", "683", "684", "684a", "685", "685a", "685b", "685c", "685d", "685e", "685f", "685g", "686", "686a", "687", "688", "689", "689a", "689b", "689c", "689d", "689e", "689f", "69", "690", "691", "692", "693", "694", "695", "696", "697", "697a", "697b", "697c", "697d", "697e", "697f", "697g", "697h", "697hbis", "697i", "697j", "697k", "697lund697m", "697n", "698", "699", "699a", "699b", "6a", "7", "70", "700", "701", "701a", "701b", "701c", "701d", "701e", "701f", "702", "702a", "703", "704", "704a", "704b", "705", "706", "706a", "706b", "707", "708", "709", "71", "710", "711", "712", "713", "714", "715", "715a", "716", "716a", "716b", "717", "717a", "718", "718a", "718b", "719", "72", "720", "721", "722", "723", "723-724", "724", "725", "725a", "725b", "725c", "726", "727", "727a", "727b", "727c", "728", "728a", "728b", "728c", "729", "729a", "729b", "729c", "73", "730", "730a", "730b", "730c", "731", "731a", "731b", "732", "732a", "733", "734", "734a", "734b", "734c", "734d", "734e", "734f", "735", "735a", "735b", "735c", "735d", "736", "737", "738", "739", "74", "740", "741", "742", "743", "744", "745", "746", "747", "748", "748-750", "749", "75", "750", "751", "752", "753", "754", "755", "756", "757", "758", "759", "76", "760", "761", "762", "763", "764", "765", "766", "767", "768", "769", "77", "770", "771", "772", "773", "774", "774a", "775", "776", "776a", "777", "777a", "777b", "777c", "778", "778a", "779", "779a", "78", "780", "781", "782", "783", "784", "785", "786", "787", "787a", "788", "789", "789a", "789b", "79", "790", "790a", "791", "792", "793", "794", "795", "795a", "795b", "795c", "795d", "796", "797", "797a", "798", "798aund798b", "799", "8", "80", "800", "801", "801a", "802", "803", "804", "805", "806", "806a", "806b", "807", "808", "808a", "808b", "808c", "809", "81", "810", "811", "812", "813", "814", "815", "816", "817", "818", "819", "82", "820", "821", "821a", "822", "822a", "823", "824", "825", "825a", "826", "827", "828", "829", "83", "830", "831", "832", "833", "834", "835", "836", "837", "838", "838a", "839", "84", "840", "841", "842", "843", "844", "845", "846", "847", "848", "849", "85", "850", "851", "852", "853", "854", "855", "856", "857", "858", "859", "86", "860", "861", "862", "863", "864", "865", "866", "867", "868", "869", "87", "870", "871", "872", "873", "874", "875", "876", "877", "878", "879", "88", "880", "881", "882", "883", "884", "885", "886", "887", "888", "889", "89", "890", "891", "892", "893", "893a", "894", "895", "896", "897", "898", "899", "899a", "9", "90", "900", "901", "902", "902a", "903", "904", "905", "906", "907", "908", "909und910", "91", "911", "912", "913", "914", "915", "916", "917", "918", "919", "92", "920", "921", "922", "923", "924", "925", "926", "927", "928", "928a", "928b", "928c", "929", "93", "930", "931", "932", "933", "934", "934a", "935", "936", "936a", "936b", "937", "938", "939", "94", "940", "941", "942", "943", "944", "945", "946", "947und948", "949", "95", "950", "951", "952", "953", "954", "954a", "955", "955a", "956", "957", "957a", "958", "958a", "958b", "958c", "958d", "958e", "958f", "959", "959a", "959b", "959c", "96", "960", "960a", "960b", "960c", "960d", "960e", "960f", "961", "961a", "961b", "961c", "961d", "962", "962a", "963", "963a", "963b", "964", "964a", "964b", "964c", "964d", "964e", "964f", "964g", "964h", "964i", "964j", "964k", "964l", "965", "966", "967", "968", "969", "97", "970", "971", "972", "973", "973a", "973b", "973c", "973d", "973e", "973f", "973g", "973h", "973i", "974", "975", "976", "977", "978", "979", "98", "980", "981", "982", "983", "984", "985", "986", "987", "988", "989", "99", "990", "991", "992", "993", "994", "995", "996", "997", "998", "999"] }
 
 def a_221_112_944_1 : Art :=
   { id := "SR 221.112.944 Art. 1", sr := "221.112.944", num := "1", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
@@ -5538,7 +5538,7 @@ def a_221_213_2_58 : Art :=
   { id := "SR 221.213.2 Art. 58", sr := "221.213.2", num := "58", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_221_213_2_59 : Art :=
-  { id := "SR 221.213.2 Art. 59", sr := "221.213.2", num := "59", status := .inForce, subs := [("u1", .inForce), ("4", .inForce)] }
+  { id := "SR 221.213.2 Art. 59", sr := "221.213.2", num := "59", status := .inForce, subs := [("1", .inForce), ("4", .inForce)] }
 
 def a_221_213_2_60 : Art :=
   { id := "SR 221.213.2 Art. 60", sr := "221.213.2", num := "60", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
@@ -8048,7 +8048,7 @@ def a_221_411_170 : Art :=
   { id := "SR 221.411 Art. 170", sr := "221.411", num := "170", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
 
 def a_221_411_171 : Art :=
-  { id := "SR 221.411 Art. 171", sr := "221.411", num := "171", status := .inForce, subs := [("[tab]", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce)] }
+  { id := "SR 221.411 Art. 171", sr := "221.411", num := "171", status := .inForce, subs := [("c", .inForce), ("d", .inForce), ("e", .inForce)] }
 
 def a_221_411_172 : Art :=
   { id := "SR 221.411 Art. 172", sr := "221.411", num := "172", status := .inForce, subs := [] }

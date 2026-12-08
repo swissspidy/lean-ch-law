@@ -119,27 +119,53 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
 
 
 def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
-    """Normalize paragraph/item designation; expands ranges like '3-5' -> ['3','4','5']."""
+    """Normalize paragraph/item designation; expands ranges & joint repeals ('1. und 2.', '3-5'),
+    strips French/Italian ordinals ('1er'/'2e' -> '1'/'2'), and maps 'para_u1' -> '1'."""
     s = norm_ws(raw_num).strip(" .):–—-")
-    # Normalize dotted Latin suffixes like "a.bis" or "1.bis" -> "abis", "1bis"
+    if s in ("[tab]", "–", "—", "-", "•", "*"):
+        s = ""
+    # Strip French/Italian ordinals: 1er, 1ère, 1re, 1o, 1°, 2e, 2ème, 3e -> 1, 2, 3 (fixes #3)
+    s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
+    # Normalize dotted/spaced Latin suffixes like "a.bis" or "1 bis" -> "abis", "1bis"
     s = re.sub(r"(\w)\.(bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
     s = re.sub(r"(\w)\s+(bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
+    # Expand joint-repeal / range labels like "1. und 2.", "2 und 3", "1 à 4", "2 et 3", "1 e 2" (fixes #3 & #9 CH-18)
+    m_joint = re.fullmatch(r"(\d+)\.?\s*(?:und|et|e|à|a|bis|–|—|-)\s*(\d+)\.?", s, flags=re.IGNORECASE)
+    if m_joint:
+        a, b = int(m_joint.group(1)), int(m_joint.group(2))
+        if a <= b and b - a <= 30:
+            return [str(i) for i in range(a, b + 1)]
     s = s.replace("–", "-").replace("—", "-")
     s = re.sub(r"\s+", "", s)
     if not s and eid_part:
-        if eid_part.startswith("para_"):
+        if eid_part == "lbl_tab" or eid_part.startswith("lbl_u"):
+            return []
+        if eid_part.startswith("para_u"):
+            # Map para_u1 -> 1 (fixes #3)
+            s = eid_part[6:].replace("_", "")
+        elif eid_part.startswith("para_"):
             s = eid_part[5:].replace("_", "-")
         elif eid_part.startswith("lbl_"):
             s = eid_part[4:].replace("_", "")
+    # Re-check numeric range after whitespace/eId normalization
     m = re.fullmatch(r"(\d+)-(\d+)", s)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
         if a <= b and b - a <= 30:
             return [str(i) for i in range(a, b + 1)]
+    # Normalize ordinals again if came from eId (e.g. para_1er)
+    s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
     return [s] if s else []
 
 
-def parse_blocklist_items(bl: ET.Element, parent_path: str, subs: list[tuple[str, str]], para_texts: dict[str, str], inline_srs_out: list[str]):
+def parse_blocklist_items(
+    bl: ET.Element,
+    parent_path: str,
+    subs: list[tuple[str, str]],
+    para_texts: dict[str, str],
+    inline_srs_out: list[str],
+    top_subs_out: list[tuple[str, str]] | None = None,
+):
     for it in bl.findall("akn:item", NS):
         eid = it.attrib.get("eId", "")
         last_part = eid.rsplit("/", 1)[-1] if eid else ""
@@ -148,9 +174,18 @@ def parse_blocklist_items(bl: ET.Element, parent_path: str, subs: list[tuple[str
         if num_el is not None:
             raw_num, _, _ = extract_text_and_inline_srs(num_el, keep_inline_sr_marker=False)
         nums = norm_sub_num(raw_num, last_part)
+
         # Extract item's direct text (p elements + nested blockLists)
         p_texts = []
+        leading_sup_num = ""
         for p in it.findall("akn:p", NS):
+            # Check for leading <sup>2</sup> inside [tab] items (e.g., BÜPF Art. 10 IT cpv. 2/2bis/2ter!)
+            if not nums and not leading_sup_num:
+                p_text0 = (p.text or "").strip()
+                if not p_text0 and len(p) > 0 and p[0].tag.split("}")[-1] == "sup":
+                    cand = norm_ws("".join(p[0].itertext())).strip()
+                    if re.fullmatch(r"\d+(?:bis|ter|quater|quinquies)?", cand, re.IGNORECASE):
+                        leading_sup_num = cand
             pt, srs, _ = extract_text_and_inline_srs(p, keep_inline_sr_marker=True)
             if pt:
                 p_texts.append(pt)
@@ -166,18 +201,41 @@ def parse_blocklist_items(bl: ET.Element, parent_path: str, subs: list[tuple[str
 
         item_txt = " ".join(p_texts)
         item_status = "repealed" if (is_empty_or_repealed_text(item_txt) and not nested_bls) else "inForce"
+
+        # Recover [tab] items that encode a real paragraph (<sup>2</sup>...) or numbered item ("15. Anordnung...")
+        if not nums:
+            if leading_sup_num and top_subs_out is not None:
+                # Encoded paragraph inside a [tab] item (fixes #3 & #9 CH-07 BÜPF 10 IT!)
+                top_subs_out.append((leading_sup_num, item_status))
+                para_texts[leading_sup_num] = item_txt
+                for nbl in nested_bls:
+                    parse_blocklist_items(nbl, leading_sup_num, subs, para_texts, inline_srs_out, top_subs_out)
+                continue
+            m_lead = re.match(r"^(\d{1,3})\.\s+\S", item_txt)
+            if m_lead:
+                # Encoded numbered list item inside [tab] (fixes #9 CH-18 ZPO 250 Ziff. 15!)
+                nums = [m_lead.group(1)]
+            else:
+                # Pure layout/bullet [tab] item: keep text for citations, skip designation
+                if item_txt:
+                    key = f"{parent_path}/_tab_{len(para_texts)}" if parent_path else f"_tab_{len(para_texts)}"
+                    para_texts[key] = item_txt
+                for nbl in nested_bls:
+                    parse_blocklist_items(nbl, parent_path, subs, para_texts, inline_srs_out, top_subs_out)
+                continue
+
         for nm in nums:
             path = f"{parent_path}/{nm}" if parent_path else nm
             subs.append((path, item_status))
             para_texts[path] = item_txt
             for nbl in nested_bls:
-                parse_blocklist_items(nbl, path, subs, para_texts, inline_srs_out)
+                parse_blocklist_items(nbl, path, subs, para_texts, inline_srs_out, top_subs_out)
 
 
 # Citation regexes (DE, FR, IT)
-# Support Swiss complex suffixes like 10a, 10bis, 66abis, 109lter, 80dnovies while NEVER eating following words
+# Support Swiss complex suffixes like 10a, 10bis, 66abis, 108dquater, 109lter, 80dnovies while NEVER eating following words
 LATIN_ORD = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)"
-ART_NUM_PAT = rf"(?:\d+(?:[a-z]{LATIN_ORD}\b|\s*{LATIN_ORD}\b|[a-z]\b)?)"
+ART_NUM_PAT = rf"(?:\d+(?:[a-z]\s*{LATIN_ORD}\b|\s*{LATIN_ORD}\b|[a-z]\b)?)"
 SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.|Absatz)\s+(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:Bst\.|Buchstabe|lit\.)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.|Ziffer)\s+(\d+)\b)?)"
 SUB_FR_PAT = r"(?:(?:\s*(?:al\.|alinéa)\s+(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:let\.|lettre)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.|chiffre)\s+(\d+)\b)?)"
 SUB_IT_PAT = r"(?:(?:\s*(?:cpv\.|capoverso)\s+(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:lett\.|lettera)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.|numero)\s+(\d+)\b)?)"
@@ -188,14 +246,14 @@ CIT_PATTERNS = {
         rf"(?:\s*(?:–|-|bis|und)\s*{ART_NUM_PAT})?"
         rf"{SUB_DE_PAT}"
         rf"(?:\s+(?:des|der|dieses|dieser|vom|in|gemäss|nach|laut))?"
-        rf"(?:\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9]{{1,12}}))?",
+        rf"(?:\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{{1,14}}))?",
     ),
     "fr": re.compile(
         rf"\b(?:art\.|article|articles)\s+({ART_NUM_PAT})"
         rf"(?:\s*(?:–|-|à|et)\s*{ART_NUM_PAT})?"
         rf"{SUB_FR_PAT}"
         rf"(?:\s+(?:de\s+la|du|des|de\s+l'|du\s+présent|de\s+la\s+présente))?"
-        rf"(?:\s+([A-ZÉÈÊÀÂÇ][A-Za-zÉÈÊÀÂÇéèêàâç0-9]{{1,12}}))?",
+        rf"(?:\s+([A-ZÉÈÊÀÂÇ][A-Za-zÉÈÊÀÂÇéèêàâç0-9-]{{1,14}}))?",
         re.IGNORECASE,
     ),
     "it": re.compile(
@@ -203,7 +261,7 @@ CIT_PATTERNS = {
         rf"(?:\s*(?:–|-|a|e)\s*{ART_NUM_PAT})?"
         rf"{SUB_IT_PAT}"
         rf"(?:\s+(?:della|del|dello|dell'|dei|delle))?"
-        rf"(?:\s+([A-ZÀÈÉÌÒÙ][A-Za-zÀÈÉÌÒÙàèéìòù0-9]{{1,12}}))?",
+        rf"(?:\s+([A-ZÀÈÉÌÒÙ][A-Za-zÀÈÉÌÒÙàèéìòù0-9-]{{1,14}}))?",
         re.IGNORECASE,
     ),
 }
@@ -215,22 +273,56 @@ SELF_SUB_PATTERNS = {
     "it": re.compile(r"\b(?:cpv\.|capoverso)\s+(\d+(?:bis|ter|quater)?)\b(?:\s*(?:lett\.|lettera)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.|numero)\s+(\d+)\b)?", re.IGNORECASE),
 }
 
-# Context indicators that an Art. reference points to ANOTHER law (linear-time regex, no nested quantifiers)
-_TOK_DE = r"(?:Abs\.|Absatz|Bst\.|Buchstabe|Ziff\.|Ziffer|Satz|und|oder|sowie|[,–-]|\d+[a-z]*)"
-_TOK_FR = r"(?:al\.|alinéa|let\.|lettre|ch\.|chiffre|phr\.|et|ou|[,–-]|\d+[a-z]*)"
-_TOK_IT = r"(?:cpv\.|capoverso|lett\.|lettera|n\.|numero|e|o|[,–-]|\d+[a-z]*)"
+# Context indicators that an Art. reference points to ANOTHER law (linear-time regex, broad enough to fix #4)
+_TOK_DE = r"(?:Abs\.|Absatz|Absätze|Bst\.|Buchstabe|Buchstaben|Ziff\.|Ziffer|Ziffern|Satz|Sätze|und|oder|sowie|[,–-]|\d+[a-z]*)"
+_TOK_FR = r"(?:al\.|alinéa|alinéas|let\.|lettre|lettres|ch\.|chiffre|chiffres|phr\.|et|ou|[,–-]|\d+[a-z]*)"
+_TOK_IT = r"(?:cpv\.|capoverso|capoversi|lett\.|lettera|lettere|n\.|numero|numeri|e|o|[,–-]|\d+[a-z]*)"
+_EXT_NOUN_DE = (
+    r"(?:Bundesgesetzes|Gesetzes|Verordnung|Bundesverfassung|Zivilgesetzbuches|Zivilgesetzbuchs|"
+    r"Obligationenrechts|Strafgesetzbuches|Strafgesetzbuchs|Strafprozessordnung|Zivilprozessordnung|"
+    r"Übereinkommens|Abkommens|Vertrags|Vertrages|Statuts|Konvention|Protokolls|Richtlinie|"
+    r"Beschlusses|Bundesbeschlusses|Reglements|Dekrets|Erlasses|Kodex|Zolltarifs|Tarifs|"
+    r"Regierungs-|DNA-|Finanz|Steuer|Sozial|Strassen|Eisenbahn|Militär|Verwaltungs|"
+    r"[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]+(?:gesetzes|gesetzbuchs|gesetzbuches|verordnung|ordnung|abkommens|übereinkommens|beschlusses|reglements|tarifs|rechts|statuts|kodex))"
+)
 EXTERNAL_CUE_RE = {
-    "de": re.compile(rf"^(?:\s+{_TOK_DE}){{0,8}}\s+(?:des|der)\s+(?:Bundesgesetzes|Gesetzes|Verordnung|Bundesverfassung|Zivilgesetzbuches|Obligationenrechts|Strafgesetzbuches|Strafprozessordnung|Zivilprozessordnung|Übereinkommens|Abkommens|Vertrags|Statuts|[A-ZÄÖÜ][a-zäöü]+gesetzes|[A-ZÄÖÜ][a-zäöü]+verordnung|[A-ZÄÖÜ][a-zäöü]+ordnung)", re.IGNORECASE),
-    "fr": re.compile(rf"^(?:\s+{_TOK_FR}){{0,8}}\s+(?:de\s+la\s+loi|du\s+code|de\s+l'ordonnance|de\s+la\s+Constitution|de\s+la\s+convention|de\s+l'accord)", re.IGNORECASE),
-    "it": re.compile(rf"^(?:\s+{_TOK_IT}){{0,8}}\s+(?:della\s+legge|del\s+codice|dell'ordinanza|della\s+Costituzione|della\s+convenzione|dell'accordo)", re.IGNORECASE),
+    "de": re.compile(rf"^(?:\s+{_TOK_DE}){{0,8}}\s+(?:des|der)\s+{_EXT_NOUN_DE}", re.IGNORECASE),
+    "fr": re.compile(rf"^(?:\s+{_TOK_FR}){{0,8}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit)|de\s+l'(?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
+    "it": re.compile(rf"^(?:\s+{_TOK_IT}){{0,8}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto)|dell'(?:ordinanza|accordo|atto))", re.IGNORECASE),
 }
 
 # Same-act explicit phrases ("dieses Gesetzes", "de la présente loi", "della presente legge")
 SAME_ACT_CUE_RE = {
-    "de": re.compile(r"\b(?:dieses Gesetzes|dieser Verordnung|dieser Verfassung|dieses Bundesgesetzes)\b", re.IGNORECASE),
-    "fr": re.compile(r"\b(?:de la présente loi|de la présente ordonnance|de la présente Constitution|du présent code)\b", re.IGNORECASE),
-    "it": re.compile(r"\b(?:della presente legge|della presente ordinanza|della presente Costituzione|del presente codice)\b", re.IGNORECASE),
+    "de": re.compile(r"\b(?:dieses Gesetzes|dieser Verordnung|dieser Verfassung|dieses Bundesgesetzes|dieses Beschlusses|dieses Reglements)\b", re.IGNORECASE),
+    "fr": re.compile(r"\b(?:de la présente loi|de la présente ordonnance|de la présente Constitution|du présent code|du présent arrêté|du présent règlement)\b", re.IGNORECASE),
+    "it": re.compile(r"\b(?:della presente legge|della presente ordinanza|della presente Costituzione|del presente codice|del presente decreto|del presente regolamento)\b", re.IGNORECASE),
 }
+
+# Words that are capitalized in prose but are NOT abbreviations of external acts
+NON_ACT_CAP_WORDS = {
+    "Art", "Abs", "Bst", "Ziff", "Lit", "Nr", "Satz", "Sätze", "Teil", "Titel", "Kapitel", "Abschnitt",
+    "Anhang", "Anhänge", "Beilage", "Tabelle", "Liste", "Ziffer", "Buchstabe", "Absatz", "Absätze",
+    "Bund", "Bundes", "Kanton", "Kantone", "Kantonen", "Gemeinde", "Gemeinden", "Schweiz", "Ausland",
+    "Person", "Personen", "Antrag", "Gesuch", "Verfahren", "Fall", "Fälle", "Fällen", "Sinn", "Sinne",
+    "Rahmen", "Grund", "Folge", "Massgabe", "Vorbehalt", "Ausnahme", "Regel", "Pflicht", "Recht",
+    "Tag", "Tage", "Tagen", "Woche", "Wochen", "Monat", "Monate", "Monaten", "Jahr", "Jahre", "Jahren",
+    "Franken", "Prozent", "CHF", "EUR", "USD", "SchlT", "Schlusstitel",
+    "Le", "La", "Les", "Un", "Une", "Des", "Du", "De", "Au", "Aux", "En", "Ou", "Et", "Si", "Il", "Elle",
+    "Il", "Lo", "La", "Gli", "Le", "Un", "Una", "Del", "Della", "Dei", "Delle", "Nel", "Nella", "Per", "Con",
+}
+
+
+def looks_like_external_abbr(tok: str, own_abbr: str) -> bool:
+    """True when `tok` looks like a Swiss/EU statute or treaty abbreviation (e.g. VStR, AsylV, ArGV, FZA, EMRK)
+    that is NOT the citing act's own abbreviation (fixes #4)."""
+    if not tok or tok == own_abbr or tok in NON_ACT_CAP_WORDS:
+        return False
+    # All-caps acronym of length 2..10 (FZA, SDÜ, EMRK, VStR, ECHR, etc.)
+    if len(tok) >= 2 and sum(1 for c in tok if c.isupper()) >= 2:
+        # Must not be a German capitalized noun (which has only 1 uppercase char at index 0)
+        return True
+    return False
+
 
 # Numeric quantity extraction for trilingual parity (CHF amounts, percentages, durations, counts)
 NUM_QTY_PATTERNS = [
@@ -291,7 +383,6 @@ WORD_NUM_RE = re.compile(
 def extract_quantities(text: str) -> list[str]:
     """Extract normalized numeric quantities like 'chf:10000', 'pct:5', 'days:30' from text."""
     clean = re.sub(r"\[\[SR:[^\]]+\]\]", "", text)
-    # Normalize French "16 fr. 88" -> "16.88 francs"
     clean = re.sub(r"\b(\d+)\s*fr\.\s*(\d{2})\b", r"\1.\2 francs", clean, flags=re.IGNORECASE)
     clean = WORD_NUM_RE.sub(lambda m: WORD_NUM_MAP.get(m.group(1).lower(), m.group(1)), clean)
     found: set[str] = set()
@@ -317,15 +408,17 @@ def extract_citations_from_text(
     own_art: str,
     src_path: str,
     abbr_to_sr: dict[str, str],
+    own_abbr: str = "",
 ) -> list[dict]:
-    """Extract structured cross-references from a single paragraph/item text."""
+    """Extract structured cross-references from a single paragraph/item text.
+    Never falls back to own_sr when an external law cue or unknown external abbreviation is present (fixes #4)."""
     cits: list[dict] = []
     # Strip trailing Swiss "f." / "ff." markers from article numbers so "285 f." -> "285"
     text = re.sub(r"(\d+[a-z]?)\s+ff?\.", r"\1", text)
     text = re.sub(r"(\d+)ff?\.", r"\1", text)
 
     local_abbrs = dict(abbr_to_sr)
-    for m in re.finditer(r"\[\[SR:([0-9.]+)(?:,[^\]]+)?\]\]\s*\(([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9]{1,12})\)", text):
+    for m in re.finditer(r"\[\[SR:([0-9.]+)(?:,[^\]]+)?\]\]\s*\(([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{1,14})\)", text):
         local_abbrs[m.group(2)] = m.group(1)
 
     pat = CIT_PATTERNS[lang]
@@ -338,7 +431,6 @@ def extract_citations_from_text(
         p_bst = m.group(3)
         p_ziff = m.group(4)
         maybe_abbr = m.group(5)
-        tail = text[m.end(): m.end() + 180]
         matched_span = m.group(0)
         is_range = bool(re.search(r"(?:–|-|\bbis\b|\bà\b|\ba\b)\s*\d+", matched_span))
 
@@ -355,46 +447,61 @@ def extract_citations_from_text(
         after_art = text[after_art_start: after_art_start + 200]
         after_art_sent = re.split(r"[.;!?]", after_art, maxsplit=1)[0]
 
+        # Skip citations to Schlusstitel / Schlussbestimmungen / Anhänge (separate numbering — fixes #2)
+        if re.search(r"^(?:\s*" + (_TOK_DE if lang == "de" else _TOK_FR if lang == "fr" else _TOK_IT) + r"){0,6}\s*(?:SchlT|Schlusstitel|Übergangsbestimm|Anhang|titre final|dispositions transitoires|annexe|titolo finale|allegato)", after_art_sent[:90], re.IGNORECASE):
+            continue
+
         dst_sr = None
         kind = "internal_art"
 
         if maybe_abbr and maybe_abbr in local_abbrs:
             dst_sr = local_abbrs[maybe_abbr]
             kind = "external_art" if dst_sr != own_sr else "internal_art"
+        elif maybe_abbr and looks_like_external_abbr(maybe_abbr, own_abbr):
+            # Explicitly names an external statute/treaty abbreviation not in local_abbrs -> UNRESOLVED (fixes #4!)
+            continue
         else:
-            sent_tail = re.split(r"[.;!?]", tail, maxsplit=1)[0]
-            sr_m = re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", after_art_sent)
+            # Only bind [[SR:...]] when it directly belongs to an external law noun phrase right after this citation
+            ext_m = ext_cue.match(after_art_sent)
+            sr_m = re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", after_art_sent[:110])
 
-            if same_cue.search(after_art_sent[:100]):
+            if same_cue.search(after_art_sent[:70]):
                 dst_sr = own_sr
                 kind = "internal_art"
-            elif sr_m and (ext_cue.match(after_art_sent) or re.search(r"\b(?:des|der|du|de la|de l'|del|della|dell')\b", after_art_sent[:90], re.IGNORECASE)):
-                dst_sr = sr_m.group(1)
-                kind = "external_art" if dst_sr != own_sr else "internal_art"
-            elif ext_cue.match(after_art_sent):
-                continue
+            elif ext_m:
+                if sr_m and sr_m.start() <= ext_m.end() + 70:
+                    dst_sr = sr_m.group(1)
+                    kind = "external_art" if dst_sr != own_sr else "internal_art"
+                else:
+                    # External law named without resolvable SR -> UNRESOLVED, NEVER own_sr (fixes #4!)
+                    continue
             else:
-                # Look ahead across chained article numbers ("Art. 66a oder 66abis StGB", "Art. 10, 11 und 12 OR")
+                # Look ahead across chained article numbers ("Art. 66a oder 66abis StGB", "Art. 11c und 12 AsylV")
                 chain_m = re.match(
-                    rf"^(?:\s*(?:und|oder|sowie|et|ou|e|o|,|–|-)\s+(?:(?:Art\.|Artikel|art\.|article|articolo)\s+)?{ART_NUM_PAT}(?:\s+(?:Abs\.|Absatz|al\.|cpv\.)\s+\d+[a-z]?)?){{0,6}}\s+(?:(?:des|der|du|de\s+la|del|della)\s+)?([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9]{{1,12}})\b",
+                    rf"^(?:\s*(?:und|oder|sowie|et|ou|e|o|,|–|-)\s+(?:(?:Art\.|Artikel|art\.|article|articolo)\s+)?{ART_NUM_PAT}(?:\s+(?:Abs\.|Absatz|al\.|cpv\.)\s+\d+[a-z]?)?){{0,6}}\s+(?:(?:des|der|du|de\s+la|de\s+l'|del|della|dell')\s+)?([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{{1,14}})\b",
                     after_art_sent,
                 )
                 if chain_m and chain_m.group(1) in local_abbrs:
                     dst_sr = local_abbrs[chain_m.group(1)]
                     kind = "external_art" if dst_sr != own_sr else "internal_art"
-                elif re.search(r"\b(?:des|der)\s+(?:Bundesgesetzes|Strafgesetzbuches|Zivilgesetzbuches|Obligationenrechts|Verwaltungsstrafrechts|Militärstrafgesetzes|Strassenverkehrsgesetzes|Ausländergesetzes|Asylgesetzes|Datenschutzgesetzes|Bankengesetzes|Steuergesetzes|[A-ZÄÖÜ][a-zäöü]{4,}(?:gesetzes|verordnung|ordnung))\b", after_art_sent[:120]):
-                    # External law named in same clause after chained articles — don't misattribute to own_sr!
+                elif chain_m and looks_like_external_abbr(chain_m.group(1), own_abbr):
+                    # Chained external abbreviation (e.g. "Artikel 11c und 12 AsylV") -> UNRESOLVED (fixes #4!)
+                    continue
+                elif re.search(rf"\b(?:des|der)\s+{_EXT_NOUN_DE}", after_art_sent[:120], re.IGNORECASE):
+                    # External law named after chained articles -> UNRESOLVED (fixes #4!)
+                    continue
+                elif re.search(r"\b(?:de\s+la\s+(?:loi|convention|Constitution|directive)|du\s+(?:code|règlement|statut|traité)|de\s+l'(?:ordonnance|accord)|della\s+(?:legge|convenzione|Costituzione)|del\s+(?:codice|regolamento|statuto)|dell'(?:ordinanza|accordo))\b", after_art_sent[:120], re.IGNORECASE):
                     continue
                 else:
                     dst_sr = own_sr
                     kind = "internal_art"
 
         # Skip EU / international convention / treaty citations
-        if re.search(r"\b(?:EMRK|CEDH|CEDU|EPÜ|CBE|PCT|TRIPS|EU|EG|EWG|UN|UNO|WTO|GATT|Verordnung\s*\(E[UG]|Richtlinie|Reglement|Übereinkommen|Abkommen|Statut|Charta|Schengen|Dublin|Eurodac)\b", after_art_sent[:100]):
+        if re.search(r"\b(?:EMRK|CEDH|CEDU|EPÜ|CBE|PCT|TRIPS|EU|EG|EWG|UN|UNO|WTO|GATT|Verordnung\s*\(E[UG]|Richtlinie|Reglement|Übereinkommen|Abkommen|Statut|Konvention|Charta|Schengen|Dublin|Eurodac|Visakodex|FZA|SDÜ)\b", after_art_sent[:120]):
             if dst_sr == own_sr:
                 continue
         prefix_ctx = text[max(0, m.start() - 40): m.start()]
-        if re.search(r"\b(?:bisherig|alt|früher|ancien|antérieur|precedente|previgente|aufgehoben|abrogé|abrogato|Fassung vom|teneur du)\w*\b", prefix_ctx + " " + after_art_sent[:60], re.IGNORECASE):
+        if re.search(r"\b(?:bisherig|alt|früher|ancien|antérieur|precedente|previgente|aufgehoben|abrogé|abrogato|Fassung vom|teneur du|testo del)\w*\b", prefix_ctx + " " + after_art_sent[:60], re.IGNORECASE):
             continue
 
         cits.append({
@@ -408,10 +515,8 @@ def extract_citations_from_text(
         })
 
     # 2. Same-article subdivision citations ("Abs. 2", "Absatz 3 Bst. a") — only when NOT preceded by "Art. X"
-    # Find spans already covered by CIT_PATTERNS so we don't double-count
     art_spans = [(m.start(), m.end()) for m in pat.finditer(text)]
     for m in SELF_SUB_PATTERNS[lang].finditer(text):
-        # Skip if inside an Art. citation span or right after "Art. X ..."
         if any(s <= m.start() <= e + 2 for s, e in art_spans):
             continue
         pre = text[max(0, m.start() - 45): m.start()]
@@ -437,8 +542,31 @@ def extract_citations_from_text(
     return cits
 
 
+def derive_art_part(art_el: ET.Element, parent_map: dict[ET.Element, ET.Element]) -> str:
+    """Derive a distinct `part` namespace for articles in separately numbered parts
+    (Schlusstitel, transitional disp_* blocks, annexes/contracts) so they never collide
+    with main-body articles (fixes #2 & #9 CH-23)."""
+    eid = art_el.attrib.get("eId", "")
+    # 1. Explicit eId prefix before /art_ (e.g. "tit_fin/art_52", "disp_u1/art_1", "annex_1/art_4")
+    if "/art_" in eid:
+        return eid.rsplit("/art_", 1)[0]
+    # 2. Walk XML ancestors for <annex>, <attachment>, <doc>, or transitional/final containers
+    cur = parent_map.get(art_el)
+    while cur is not None:
+        tag = cur.tag.split("}")[-1]
+        ceid = cur.attrib.get("eId", "")
+        if tag in ("annex", "attachment", "doc", "component"):
+            return ceid or tag
+        if ceid and (ceid.startswith(("disp_", "annex_", "tit_fin", "part_fin")) or "/disp_" in ceid or "/tit_fin" in ceid):
+            return ceid
+        cur = parent_map.get(cur)
+    return ""
+
+
 def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str], meta: dict) -> dict:
     root = ET.parse(xml_path).getroot()
+    parent_map = {c: p for p in root.iter() for c in p}
+    own_abbr = meta.get("abbrs", {}).get(lang, "").strip()
 
     # Preamble / Ingress
     preamble_el = root.find(".//akn:preamble", NS)
@@ -451,20 +579,30 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
     local_abbr_map = dict(abbr_to_sr)
     for p in root.findall(".//akn:p", NS):
         pt, _, _ = extract_text_and_inline_srs(p, keep_inline_sr_marker=True)
-        for m in re.finditer(r"\[\[SR:([0-9.]+)(?:,[^\]]+)?\]\]\s*\(([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9]{1,12})\)", pt):
+        for m in re.finditer(r"\[\[SR:([0-9.]+)(?:,[^\]]+)?\]\]\s*\(([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{1,14})\)", pt):
             local_abbr_map[m.group(2)] = m.group(1)
 
     articles = []
     all_inline_srs: set[str] = set(preamble_srs)
+    seen_part_num: dict[tuple[str, str], int] = {}
 
     for art_el in root.findall(".//akn:article", NS):
         eid = art_el.attrib.get("eId", "")
+        part = derive_art_part(art_el, parent_map)
         num_el = art_el.find("akn:num", NS)
         raw_num = ""
         num_notes: list[str] = []
         if num_el is not None:
             raw_num, _, num_notes = extract_text_and_inline_srs(num_el, keep_inline_sr_marker=False)
         art_num, expanded_nums = norm_art_num(raw_num, eid)
+
+        # Guarantee distinct (part, num) even if an act has multiple unnamed transitional blocks (fixes #2)
+        pk = (part, art_num.lower())
+        if pk in seen_part_num:
+            seen_part_num[pk] += 1
+            part = f"{part}#dup{seen_part_num[pk]}" if part else f"dup{seen_part_num[pk]}"
+        else:
+            seen_part_num[pk] = 1
 
         heading_el = art_el.find("akn:heading", NS)
         heading = ""
@@ -476,6 +614,13 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
         art_inline_srs: list[str] = []
         art_notes: list[str] = list(num_notes)
         paras = art_el.findall(".//akn:paragraph", NS)
+
+        # Top-level paragraphs include direct <paragraph> AND <subdivision>/<paragraph> (fixes #5 SchKG Art. 219!)
+        direct_paras: set[ET.Element] = set(art_el.findall("akn:paragraph", NS))
+        for subdiv in art_el.findall("akn:subdivision", NS):
+            # Only treat <subdivision> as transparent paragraph wrapper when it has NO <num> of its own (e.g. subdiv_u1 in SchKG 219)
+            if subdiv.find("akn:num", NS) is None:
+                direct_paras.update(subdiv.findall("akn:paragraph", NS))
 
         for pr in paras:
             pr_eid = pr.attrib.get("eId", "")
@@ -519,22 +664,56 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             pr_is_repealed = is_empty_or_repealed_text(pr_txt) and not bls
             pr_status = "repealed" if pr_is_repealed else "inForce"
 
-            # Only add top-level paragraph paths when direct child of article (nested sub-levels like Art. 197 Ziff. 1 shouldn't collide as duplicate para 1)
-            is_direct_para = pr in art_el.findall("akn:paragraph", NS)
+            is_top_para = pr in direct_paras
             for pnum in pr_nums:
-                if is_direct_para and pnum:
+                if is_top_para and pnum:
                     subs.append((pnum, pr_status))
                     para_texts[pnum] = pr_txt
                     for bl in bls:
-                        parse_blocklist_items(bl, pnum, subs, para_texts, art_inline_srs)
+                        parse_blocklist_items(bl, pnum, subs, para_texts, art_inline_srs, subs)
                 else:
                     key = pr_eid or pnum or ""
                     para_texts[key] = pr_txt
-                    if is_direct_para:
+                    if is_top_para:
                         for bl in bls:
-                            parse_blocklist_items(bl, "", subs, para_texts, art_inline_srs)
+                            parse_blocklist_items(bl, "", subs, para_texts, art_inline_srs, subs)
 
-        # Fallback: some articles (e.g., transitional sections or sub-levels without <paragraph>) hold direct <content>/<level>/<list>
+        # Sibling <level> recovery: Fedlex sometimes places a paragraph right after </article> as
+        # <level><num><sup>2</sup></num><heading>...</heading></level> (fixes #3 & #9 CH-01 OR 644 IT!)
+        parent_el = parent_map.get(art_el)
+        if parent_el is not None:
+            siblings = list(parent_el)
+            idx_in_p = siblings.index(art_el)
+            j = idx_in_p + 1
+            while j < len(siblings):
+                nxt = siblings[j]
+                if nxt.tag.split("}")[-1] != "level":
+                    break
+                if nxt.find(".//akn:article", NS) is not None:
+                    break
+                n_num = nxt.find("akn:num", NS)
+                if n_num is None or n_num.find("akn:sup", NS) is None:
+                    break
+                sup_txt, _, _ = extract_text_and_inline_srs(n_num, keep_inline_sr_marker=False)
+                sup_nums = norm_sub_num(sup_txt, "")
+                if not sup_nums or not re.fullmatch(r"\d+(?:bis|ter|quater)?", sup_nums[0], re.IGNORECASE):
+                    break
+                lvl_txt_parts = []
+                for ch in nxt:
+                    if ch.tag.split("}")[-1] != "num":
+                        lt, srs, lnotes = extract_text_and_inline_srs(ch, keep_inline_sr_marker=True)
+                        if lt:
+                            lvl_txt_parts.append(lt)
+                        art_inline_srs.extend(srs)
+                        art_notes.extend(lnotes)
+                lvl_txt = " ".join(lvl_txt_parts)
+                lvl_st = "repealed" if is_empty_or_repealed_text(lvl_txt) else "inForce"
+                for sn in sup_nums:
+                    subs.append((sn, lvl_st))
+                    para_texts[sn] = lvl_txt
+                j += 1
+
+        # Fallback: some articles without <paragraph> hold direct <content>/<level>/<list>
         if not paras:
             body_text_parts = []
             for ch in art_el:
@@ -549,6 +728,15 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             if body_text_parts:
                 para_texts[""] = " ".join(body_text_parts)
 
+        # Determine whether this article's subdivision structure was actually parsed (fixes #5!)
+        # If the article has non-empty body text (e.g. multiple paras or > 100 chars) but zero parsed subs,
+        # mark parsed_subs = False so neither detector nor Lean kernel falsely proves missingSub against it.
+        raw_full_with_markers = "\n".join(t for t in para_texts.values() if t)
+        full_text = norm_ws(re.sub(r"\[\[SR:[^\]]+\]\]", "", raw_full_with_markers))
+        has_unparsed_nested_paras = (len(paras) > 0 and len(subs) == 0 and len(full_text) > 0 and len(direct_paras) == 0)
+        has_flat_unparsed_body = (len(paras) == 0 and len(subs) == 0 and len(full_text) > 100)
+        parsed_subs = not (has_unparsed_nested_paras or has_flat_unparsed_body)
+
         # Determine overall article status
         has_live_content = any(
             (not is_empty_or_repealed_text(t)) for t in para_texts.values()
@@ -559,17 +747,13 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
         else:
             art_status = "inForce"
 
-        # Clean full text (without [[SR:...]] markers for display / quote checks)
-        raw_full_with_markers = "\n".join(t for t in para_texts.values() if t)
-        full_text = norm_ws(re.sub(r"\[\[SR:[^\]]+\]\]", "", raw_full_with_markers))
-
         # Extract citations from every live paragraph/item text
         citations: list[dict] = []
         if art_status == "inForce":
             for spath, txt in para_texts.items():
                 if not txt or is_empty_or_repealed_text(txt):
                     continue
-                citations.extend(extract_citations_from_text(txt, lang, sr, art_num, spath, local_abbr_map))
+                citations.extend(extract_citations_from_text(txt, lang, sr, art_num, spath, local_abbr_map, own_abbr))
 
         # Extract numeric quantities per paragraph/item for trilingual parity
         quantities = {}
@@ -582,13 +766,22 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
 
         all_inline_srs.update(art_inline_srs)
 
+        # Detect if this article is inside a transitional / final section (used by #7 outdated filter)
+        is_transitional = bool(
+            part
+            or re.search(r"\b(Übergangsbestimmung|Schlussbestimmung|Inkrafttreten|Aufhebung|Änderung bisherigen Rechts|Dispositions transitoires|Disposizioni transitorie)\b", heading, re.IGNORECASE)
+        )
+
         articles.append({
             "eid": eid,
+            "part": part,
             "num": art_num,
             "expanded_nums": expanded_nums,
             "raw_num": raw_num,
             "heading": heading,
             "status": art_status,
+            "parsed_subs": parsed_subs,
+            "is_transitional": is_transitional,
             "subs": subs,
             "para_texts": {k: norm_ws(re.sub(r"\[\[SR:[^\]]+\]\]", "", v)) for k, v in para_texts.items()},
             "full_text": full_text,
@@ -602,7 +795,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
         "sr": sr,
         "lang": lang,
         "title": meta.get("titles", {}).get(lang, ""),
-        "abbr": meta.get("abbrs", {}).get(lang, ""),
+        "abbr": own_abbr,
         "consolidation_date": meta.get("consolidation_date", ""),
         "eli": meta.get("eli", ""),
         "preamble_text": norm_ws(re.sub(r"\[\[SR:[^\]]+\]\]", "", preamble_text)),
@@ -684,9 +877,12 @@ def main():
         lang_xml_dir = xml_dir / lang
         if not lang_xml_dir.exists():
             continue
-        files = sorted(lang_xml_dir.glob("*.xml"))
+        files = [f for f in sorted(lang_xml_dir.glob("*.xml")) if not f.stem.startswith("131.2")]
         out_lang_dir = parsed_dir / lang
         out_lang_dir.mkdir(parents=True, exist_ok=True)
+        # Clean stale cantonal constitution JSONs (SR 131.2xx) if present (fixes #6)
+        for old_cc in out_lang_dir.glob("131.2*.json"):
+            old_cc.unlink()
 
         total_arts = 0
         total_subs = 0

@@ -74,10 +74,41 @@ def has_inline_list_paren(s: str) -> bool:
     return bool(re.search(r"(?:^|\s)[a-z0-9]{1,2}\)", s))
 
 
+ENACTMENT_TITLE_RE = re.compile(
+    r"(?:Verordnung|Beschluss|Bundesratsbeschluss|Verfügung|Reglement|Weisung|Regulativ|Abkommen|Vereinbarung)\s+"
+    r"(?:des|der)\s+[^.;]{0,120}\s+vom\s+\d{1,2}\.",
+    re.IGNORECASE,
+)
+
+REPEAL_CLAUSE_RE = re.compile(
+    r"\b(?:wird|werden)\s+(?:aufgehoben|geändert|ersetzt)\b|\bAufhebung\s+(?:bisherigen|anderen)\s+Rechts\b",
+    re.IGNORECASE,
+)
+
+TRANSITIONAL_TEXT_RE = re.compile(
+    r"\b(?:Übergangsbestimm\w*|Schlussbestimm\w*|bisherige[mnrs]?\s+Recht\w*|vor\s+dem\s+Inkrafttreten|Inkrafttreten\s+dieser\s+Änderung)\b",
+    re.IGNORECASE,
+)
+
+AMENDMENT_STUB_RE = re.compile(
+    r"werden wie folgt geändert|sont modifiées comme suit|è modificata come segue|sono modificate|"
+    r"betrifft nur den (?:französischen|italienischen|deutschen)|"
+    r"ne concerne que le texte|concerne uniquement le texte|riguarda soltanto il testo|"
+    r"modification du droit en vigueur|änderung bisherigen rechts|modifica del diritto vigente",
+    re.IGNORECASE,
+)
+
+
 def build_art_lookup(doc: dict) -> dict[str, dict]:
-    """Map normalized article number (including expanded ranges like 37,38,39) -> article dict."""
+    """Map normalized main-body article number (part == '') -> article dict.
+
+    Final/transitional parts (SchlT, disp_*, annex) carry independent numbering and
+    must NEVER shadow main-body articles (fixes Issue #2).
+    """
     m = {}
     for a in doc["articles"]:
+        if a.get("part", "") != "":
+            continue
         for num in a["expanded_nums"]:
             key = num.lower()
             # Prefer inForce if both exist
@@ -101,11 +132,18 @@ def sub_status(art: dict, path: str) -> tuple[bool, bool, int | None]:
     return (False, False, None)
 
 
+def format_site(sr: str, art_num: str, part: str = "", extra: str = "") -> str:
+    p_tag = f" [{part}]" if part else ""
+    ex = f" {extra}" if extra else ""
+    return f"SR {sr} Art. {art_num}{p_tag}{ex}"
+
+
 def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
     sr = doc["sr"]
     for a in doc["articles"]:
         if a["status"] != "inForce":
             continue
+        part = a.get("part", "")
         subs = a["subs"]
         # 1. Duplicate subdivision designations (ignoring XML layout placeholders like [tab] or bullet dashes)
         counts = defaultdict(int)
@@ -121,16 +159,21 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
                     "family": "numbering",
                     "basis": "proved",
                     "sr": sr,
+                    "dst_sr": sr,
                     "abbr": doc["abbr"],
-                    "site": f"SR {sr} Art. {a['num']} ({p})",
+                    "site": format_site(sr, a["num"], part, f"({p})"),
                     "art_eid": a["eid"],
                     "art_num": a["num"],
+                    "part": part,
                     "quote": a["full_text"][:260],
                     "detail": f"Subdivision '{p}' appears {c} times in SR {sr} Art. {a['num']}.",
-                    "evidence": {"type": "duplicate", "sr": sr, "art_num": a["num"], "path": p},
+                    "evidence": {"type": "duplicate", "sr": sr, "part": part, "art_num": a["num"], "path": p},
                 })
 
         # 2. Skipped paragraph numbers (1..N) or letter designations (a..z) within same parent
+        # Kernel requires a.parsedSubs = true for gap certificates (fixes Issue #5).
+        if not a.get("parsed_subs", True):
+            continue
         by_parent: dict[str, list[str]] = defaultdict(list)
         for p, _ in subs:
             if "/" in p:
@@ -145,27 +188,27 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
             if len(ints) >= 2:
                 for i in range(len(ints) - 1):
                     if ints[i + 1] - ints[i] == 2:
-                        # Exactly one skipped integer (avoids big intentional jumps)
                         skipped = str(ints[i] + 1)
                         before = str(ints[i])
                         after = str(ints[i + 1])
                         p_b = f"{par}/{before}" if par else before
                         p_s = f"{par}/{skipped}" if par else skipped
                         p_a = f"{par}/{after}" if par else after
-                        # Verify none of leaves start with skipped (e.g. "2bis" doesn't replace "2", wait — check!)
                         if not any(x.startswith(skipped) for x in leaves):
                             faults.append({
                                 "kind": "designationGap",
                                 "family": "numbering",
                                 "basis": "proved",
                                 "sr": sr,
+                                "dst_sr": sr,
                                 "abbr": doc["abbr"],
-                                "site": f"SR {sr} Art. {a['num']} ({p_b} .. {p_a})",
+                                "site": format_site(sr, a["num"], part, f"({p_b} .. {p_a})"),
                                 "art_eid": a["eid"],
                                 "art_num": a["num"],
+                                "part": part,
                                 "quote": a["full_text"][:260],
                                 "detail": f"Designation '{p_s}' is skipped between '{p_b}' and '{p_a}' (no repealed placeholder).",
-                                "evidence": {"type": "gap", "sr": sr, "art_num": a["num"], "before": p_b, "skipped": p_s, "after": p_a},
+                                "evidence": {"type": "gap", "sr": sr, "part": part, "art_num": a["num"], "before": p_b, "skipped": p_s, "after": p_a},
                             })
             # Letter sequence check (pure single lowercase letters a..z)
             # Note: Swiss Gesetzestechnische Richtlinien (GTR Rz. 84) intentionally omit 'j' between 'i' and 'k'
@@ -187,13 +230,15 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
                                 "family": "numbering",
                                 "basis": "proved",
                                 "sr": sr,
+                                "dst_sr": sr,
                                 "abbr": doc["abbr"],
-                                "site": f"SR {sr} Art. {a['num']} ({p_b} .. {p_a})",
+                                "site": format_site(sr, a["num"], part, f"({p_b} .. {p_a})"),
                                 "art_eid": a["eid"],
                                 "art_num": a["num"],
+                                "part": part,
                                 "quote": a["full_text"][:260],
                                 "detail": f"Letter designation '{p_s}' is skipped between '{p_b}' and '{p_a}' (no repealed placeholder).",
-                                "evidence": {"type": "gap", "sr": sr, "art_num": a["num"], "before": p_b, "skipped": p_s, "after": p_a},
+                                "evidence": {"type": "gap", "sr": sr, "part": part, "art_num": a["num"], "before": p_b, "skipped": p_s, "after": p_a},
                             })
 
 
@@ -202,10 +247,12 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
     active_srs = set(catalog["active_by_sr"].keys())
     repealed_srs = set(catalog["repealed_only_srs"])
     not_yet_srs = set(catalog.get("not_yet_in_force_srs", []))
+    other_known_srs = set(catalog.get("other_known_srs", []))
+    known_non_repealed = active_srs | not_yet_srs | other_known_srs
+    all_known_srs = set(catalog.get("all_known_srs", [])) | known_non_repealed | repealed_srs
 
     valid_refs: list[dict] = []
     seen_fault_keys: set[tuple] = set()
-    # Graph edges (act->act and art->art)
     art_edges: dict[str, set[str]] = defaultdict(set)
     broken_target_counts: dict[str, int] = defaultdict(int)
 
@@ -214,10 +261,11 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
         for a in doc["articles"]:
             if a["status"] != "inForce":
                 continue
+            part = a.get("part", "")
             for cited_sr in a["inline_srs"]:
-                if cited_sr in active_srs or cited_sr in not_yet_srs:
+                if cited_sr in known_non_repealed:
                     continue
-                fkey = ("sr", sr, a["num"], cited_sr)
+                fkey = ("sr", sr, part, a["num"], cited_sr)
                 if fkey in seen_fault_keys:
                     continue
                 seen_fault_keys.add(fkey)
@@ -228,15 +276,17 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                         "family": "reference",
                         "basis": "proved",
                         "sr": sr,
+                        "dst_sr": cited_sr,
                         "abbr": doc["abbr"],
-                        "site": f"SR {sr} Art. {a['num']}",
+                        "site": format_site(sr, a["num"], part),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
+                        "part": part,
                         "quote": a["full_text"][:280],
                         "detail": f"Inline footnote cites SR {cited_sr}, which is officially repealed in Fedlex.",
                         "evidence": {"type": "repealedSr", "cited_sr": cited_sr},
                     })
-                else:
+                elif cited_sr not in all_known_srs:
                     # Only flag if well-formed domestic SR (not historical AS/BS or partial range)
                     if re.fullmatch(r"[1-9]\d{2}(?:\.\d+)*", cited_sr):
                         broken_target_counts[f"SR {cited_sr} (missing)"] += 1
@@ -245,10 +295,12 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                             "family": "reference",
                             "basis": "proved",
                             "sr": sr,
+                            "dst_sr": cited_sr,
                             "abbr": doc["abbr"],
-                            "site": f"SR {sr} Art. {a['num']}",
+                            "site": format_site(sr, a["num"], part),
                             "art_eid": a["eid"],
                             "art_num": a["num"],
+                            "part": part,
                             "quote": a["full_text"][:280],
                             "detail": f"Inline footnote cites SR {cited_sr}, which does not exist in Fedlex.",
                             "evidence": {"type": "missingSr", "cited_sr": cited_sr},
@@ -258,7 +310,8 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
         for a in doc["articles"]:
             if a["status"] != "inForce":
                 continue
-            src_art_key = f"{sr}:{a['num']}"
+            src_part = a.get("part", "")
+            src_art_key = f"{sr}:{src_part}:{a['num']}" if src_part else f"{sr}:{a['num']}"
             for cit in a["citations"]:
                 dst_sr = cit["dst_sr"]
                 dst_art_num = cit["dst_art"]
@@ -271,13 +324,11 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                 target_lookup = lookups_de[dst_sr]
                 target_doc = docs_de[dst_sr]
 
-                # Check if target article exists in target act
+                # Check if target main-body article exists in target act
                 if dst_art_num not in target_lookup:
-                    # Guard against transitional-title / roman numeral / chapter-article edge cases
-                    # Only flag purely numeric or numeric+letter article numbers (e.g. "41", "10a", "264bis")
                     if not re.fullmatch(r"\d+(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                         continue
-                    fkey = ("missingArt", sr, a["num"], dst_sr, dst_art_num)
+                    fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
                     if fkey in seen_fault_keys:
                         continue
                     seen_fault_keys.add(fkey)
@@ -287,10 +338,12 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                         "family": "reference",
                         "basis": "proved",
                         "sr": sr,
+                        "dst_sr": dst_sr,
                         "abbr": doc["abbr"],
-                        "site": f"SR {sr} Art. {a['num']}" + (f" Abs. {src_path}" if src_path else ""),
+                        "site": format_site(sr, a["num"], src_part, f"Abs. {src_path}" if src_path else ""),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
+                        "part": src_part,
                         "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
                         "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art_num}, which does not exist in SR {dst_sr} ({target_doc['abbr'] or target_doc['title'][:40]}).",
                         "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num},
@@ -298,25 +351,29 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                     continue
 
                 dst_art = target_lookup[dst_art_num]
+                dst_part = dst_art.get("part", "")
                 # Check if target article itself is repealed
                 if dst_art["status"] != "inForce":
-                    fkey = ("inactiveArt", sr, a["num"], dst_sr, dst_art["num"])
+                    fkey = ("inactiveArt", sr, src_part, a["num"], dst_sr, dst_art["num"])
                     if fkey in seen_fault_keys:
                         continue
                     seen_fault_keys.add(fkey)
                     broken_target_counts[f"SR {dst_sr} Art. {dst_art['num']} (repealed)"] += 1
+                    range_note = " (stale range endpoint)" if cit.get("is_range") else ""
                     faults.append({
                         "kind": "refToInactive",
                         "family": "reference",
                         "basis": "proved",
                         "sr": sr,
+                        "dst_sr": dst_sr,
                         "abbr": doc["abbr"],
-                        "site": f"SR {sr} Art. {a['num']}" + (f" Abs. {src_path}" if src_path else ""),
+                        "site": format_site(sr, a["num"], src_part, f"Abs. {src_path}" if src_path else ""),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
+                        "part": src_part,
                         "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
-                        "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art['num']}, which is repealed.",
-                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": ""},
+                        "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art['num']}, which is repealed{range_note}.",
+                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": ""},
                     })
                     continue
 
@@ -326,8 +383,11 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                     if dst_sub == "1" and not any(p.isdigit() for p, _ in dst_art["subs"]):
                         exists, is_live, dst_idx = True, True, None
                         dst_sub = ""
+                    elif not dst_art.get("parsed_subs", True):
+                        # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
+                        continue
                     else:
-                        fkey = ("missingSub", sr, a["num"], dst_sr, dst_art["num"], dst_sub)
+                        fkey = ("missingSub", sr, src_part, a["num"], dst_sr, dst_art["num"], dst_sub)
                         if fkey in seen_fault_keys:
                             continue
                         seen_fault_keys.add(fkey)
@@ -337,19 +397,21 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                             "family": "reference",
                             "basis": "proved",
                             "sr": sr,
+                            "dst_sr": dst_sr,
                             "abbr": doc["abbr"],
-                            "site": f"SR {sr} Art. {a['num']}" + (f" Abs. {src_path}" if src_path else ""),
+                            "site": format_site(sr, a["num"], src_part, f"Abs. {src_path}" if src_path else ""),
                             "art_eid": a["eid"],
                             "art_num": a["num"],
+                            "part": src_part,
                             "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
                             "detail": f"Cites '{cit['raw']}' -> subdivision '{dst_sub}' does not exist in SR {dst_sr} Art. {dst_art['num']}.",
-                            "evidence": {"type": "missingSub", "dst_sr": dst_sr, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": dst_sub},
+                            "evidence": {"type": "missingSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": dst_sub},
                         })
                         continue
 
                 if not is_live:
                     exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
-                    fkey = ("inactiveSub", sr, a["num"], dst_sr, dst_art["num"], exact_dst_path)
+                    fkey = ("inactiveSub", sr, src_part, a["num"], dst_sr, dst_art["num"], exact_dst_path)
                     if fkey in seen_fault_keys:
                         continue
                     seen_fault_keys.add(fkey)
@@ -359,27 +421,31 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                         "family": "reference",
                         "basis": "proved",
                         "sr": sr,
+                        "dst_sr": dst_sr,
                         "abbr": doc["abbr"],
-                        "site": f"SR {sr} Art. {a['num']}" + (f" Abs. {src_path}" if src_path else ""),
+                        "site": format_site(sr, a["num"], src_part, f"Abs. {src_path}" if src_path else ""),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
+                        "part": src_part,
                         "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
                         "detail": f"Cites '{cit['raw']}' -> subdivision '{exact_dst_path}' in SR {dst_sr} Art. {dst_art['num']} is repealed.",
-                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": exact_dst_path},
+                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": exact_dst_path},
                     })
                     continue
 
-                # Valid reference! Record exact Lean-stored path strings and eIds
+                # Valid reference! Record exact Lean-stored path strings, parts, and eIds
                 _, _, src_idx = sub_status(a, src_path)
                 exact_src_path = a["subs"][src_idx][0] if src_idx is not None else ""
                 exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
                 valid_refs.append({
                     "src_sr": sr,
+                    "src_part": src_part,
                     "src_eid": a["eid"],
                     "src_art": a["num"],
                     "src_path": exact_src_path,
                     "src_idx": src_idx,
                     "dst_sr": dst_sr,
+                    "dst_part": dst_part,
                     "dst_eid": dst_art["eid"],
                     "dst_art": dst_art["num"],
                     "dst_path": exact_dst_path,
@@ -465,7 +531,6 @@ def extract_all_cited_art_nums(txt: str, lang: str) -> list[str]:
     else:
         lead = r"\b(?:art\.|articolo|articoli)\s+"
         conj = r"(?:,|e|o|ed|nonché)"
-    # Normalize "Art. 80 d" -> "Art. 80d" and strip "ff." / "f."
     clean = re.sub(r"(\d+[a-z]?)\s*ff?\.", r"\1", txt)
     clean = re.sub(r"\b(Art\.|Artikel|art\.|article|articolo)\s+(\d+)\s+([a-z])\b", r"\1 \2\3", clean, flags=re.IGNORECASE)
     anum = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?"
@@ -478,8 +543,17 @@ def extract_all_cited_art_nums(txt: str, lang: str) -> list[str]:
     return sorted(nums)
 
 
+def _equiv_single_para_sub(sp: str, other_subs: set[str]) -> bool:
+    """Return True if `sp` is merely a single-paragraph notation difference ('a' vs '1/a' or '1' vs unnumbered)."""
+    if "/" not in sp and f"1/{sp}" in other_subs:
+        return True
+    if sp.startswith("1/") and sp[2:] in other_subs and "1" not in other_subs:
+        return True
+    return False
+
+
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
-    """Compare DE, FR, and IT versions of every act by canonical Akoma Ntoso eId."""
+    """Compare DE, FR, and IT versions of every act by canonical (part, Akoma Ntoso eId)."""
     de_docs = docs_by_lang.get("de", {})
     fr_docs = docs_by_lang.get("fr", {})
     it_docs = docs_by_lang.get("it", {})
@@ -487,21 +561,24 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
     common_srs = sorted(set(de_docs) & set(fr_docs) & set(it_docs))
     for sr in common_srs:
         docs = {"de": de_docs[sr], "fr": fr_docs[sr], "it": it_docs[sr]}
-        by_eid: dict[str, dict[str, dict]] = {}
+        by_key: dict[str, dict[tuple[str, str], dict]] = {}
         for lang in ("de", "fr", "it"):
             m = {}
             for a in docs[lang]["articles"]:
-                if a["eid"] and a["eid"] not in m:
-                    m[a["eid"]] = a
-            by_eid[lang] = m
-        all_eids = sorted(set(by_eid["de"]) | set(by_eid["fr"]) | set(by_eid["it"]))
+                part = a.get("part", "")
+                k = (part, a["eid"])
+                if a["eid"] and k not in m:
+                    m[k] = a
+            by_key[lang] = m
+        all_keys = sorted(set(by_key["de"]) | set(by_key["fr"]) | set(by_key["it"]))
 
-        for eid in all_eids:
-            a_de = by_eid["de"].get(eid)
-            a_fr = by_eid["fr"].get(eid)
-            a_it = by_eid["it"].get(eid)
+        for key in all_keys:
+            part, eid = key
+            a_de = by_key["de"].get(key)
+            a_fr = by_key["fr"].get(key)
+            a_it = by_key["it"].get(key)
 
-            # 1. Article status / existence mismatch across DE, FR, IT
+            # 1. Article status / existence mismatch across DE, FR, IT (kernel-proved)
             statuses = {
                 "de": a_de["status"] if a_de else "missing",
                 "fr": a_fr["status"] if a_fr else "missing",
@@ -510,20 +587,25 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
             live_langs = [l for l, st in statuses.items() if st == "inForce"]
             dead_langs = [l for l, st in statuses.items() if st != "inForce"]
             if live_langs and dead_langs:
-                ref_art = by_eid[live_langs[0]][eid]
-                # Skip boilerplate "Die nachstehenden Bundesgesetze werden wie folgt geändert: …" amendment-stub articles
-                if re.search(r"werden wie folgt geändert|sont modifiées comme suit|è modificata come segue|sono modificate", ref_art["full_text"], re.IGNORECASE):
+                ref_art = by_key[live_langs[0]][key]
+                if AMENDMENT_STUB_RE.search(ref_art["full_text"]):
                     continue
                 l1, l2 = live_langs[0], dead_langs[0]
+                a2 = by_key[l2].get(key)
+                # Ensure matching article number if both exist (required by kernel Evidence.check)
+                if a2 is not None and a2["num"] != ref_art["num"]:
+                    continue
                 faults.append({
                     "kind": "trilingualArtMissing",
                     "family": "parity",
                     "basis": "proved",
                     "sr": sr,
+                    "dst_sr": sr,
                     "abbr": docs["de"]["abbr"],
-                    "site": f"SR {sr} Art. {ref_art['num']} ({eid})",
+                    "site": format_site(sr, ref_art["num"], part, f"({eid})"),
                     "art_eid": eid,
                     "art_num": ref_art["num"],
+                    "part": part,
                     "quote": f"[{l1.upper()}]: {ref_art['full_text'][:180]} | [{l2.upper()}]: {statuses[l2]}",
                     "detail": f"Article status differs across official languages: DE={statuses['de']}, FR={statuses['fr']}, IT={statuses['it']}.",
                     "evidence": {
@@ -531,6 +613,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         "langA": l1,
                         "langB": l2,
                         "sr": sr,
+                        "part": part,
                         "eid": eid,
                         "art_num": ref_art["num"],
                         "statusA": statuses[l1],
@@ -541,54 +624,84 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
 
             if not (a_de and a_fr and a_it and a_de["status"] == "inForce"):
                 continue
+            # Ensure identical article numbers across DE/FR/IT (required by kernel and guards misalignment)
+            if not (a_de["num"] == a_fr["num"] == a_it["num"]):
+                continue
 
-            # 2. Subdivision structural parity (live clean alphanumeric paths in DE vs FR vs IT)
-            live_subs = {
-                lang: {
-                    p for p, st in by_eid[lang][eid]["subs"]
-                    if st == "inForce" and all(re.fullmatch(r"[0-9a-zA-Z]+", seg) for seg in p.split("/"))
+            # 2. Subdivision structural parity (live clean alphanumeric paths in DE vs FR vs IT; kernel-proved)
+            if all(by_key[l][key].get("parsed_subs", True) for l in ("de", "fr", "it")):
+                live_subs = {
+                    lang: {
+                        p for p, st in by_key[lang][key]["subs"]
+                        if st == "inForce" and all(re.fullmatch(r"[0-9a-zA-Z]+", seg) for seg in p.split("/"))
+                    }
+                    for lang in ("de", "fr", "it")
                 }
-                for lang in ("de", "fr", "it")
-            }
-            union_subs = sorted(live_subs["de"] | live_subs["fr"] | live_subs["it"])
-            for sp in union_subs:
-                present = [l for l in ("de", "fr", "it") if sp in live_subs[l]]
-                absent = [l for l in ("de", "fr", "it") if sp not in live_subs[l]]
-                if present and absent:
-                    # Skip trivial single-para numbering ("1" vs unnumbered "") when all 3 languages have similar length text
-                    if sp == "1" and all(len(live_subs[l]) <= 1 for l in ("de", "fr", "it")):
+                union_subs = sorted(live_subs["de"] | live_subs["fr"] | live_subs["it"])
+                divergent_entries = []
+                for sp in union_subs:
+                    present = [l for l in ("de", "fr", "it") if sp in live_subs[l]]
+                    absent = [l for l in ("de", "fr", "it") if sp not in live_subs[l]]
+                    if not (present and absent):
                         continue
-                    l1, l2 = present[0], absent[0]
-                    # Skip boilerplate repeal-range text like "à 3. …"
-                    ptxt = by_eid[l1][eid]["para_texts"].get(sp, "")
+                    # Skip trivial single-para numbering ("1" vs unnumbered "")
+                    if sp == "1" and all(len({p.split("/")[0] for p in live_subs[l]}) <= 1 for l in ("de", "fr", "it")):
+                        continue
+                    # Skip single-paragraph letter prefix notation ("a" vs "1/a", Issue #3)
+                    if all(_equiv_single_para_sub(sp, live_subs[la]) for la in absent):
+                        continue
+                    l1 = present[0]
+                    # Pick an absent language where neither sp nor its single-para equivalent is live
+                    l2 = next((la for la in absent if not _equiv_single_para_sub(sp, live_subs[la])), absent[0])
+                    ptxt = by_key[l1][key]["para_texts"].get(sp, "")
                     if ptxt.strip(" .…") in ("", "à 3", "a 3"):
                         continue
+                    if AMENDMENT_STUB_RE.search(ptxt):
+                        continue
+                    divergent_entries.append((sp, present, absent, l1, l2, ptxt))
+
+                # Report at most 1 trilingualSubMismatch per article (fixes Issue #3 multi-sub blowup)
+                if divergent_entries:
+                    sp, present, absent, l1, l2, ptxt = divergent_entries[0]
+                    extra_note = ""
+                    if len(divergent_entries) > 1:
+                        others = ", ".join(x[0] for x in divergent_entries[1:6])
+                        more = f" (+{len(divergent_entries) - 6} more)" if len(divergent_entries) > 6 else ""
+                        extra_note = f" (and {len(divergent_entries) - 1} other diverging subdivisions: {others}{more})"
                     faults.append({
                         "kind": "trilingualSubMismatch",
                         "family": "parity",
                         "basis": "proved",
                         "sr": sr,
+                        "dst_sr": sr,
                         "abbr": docs["de"]["abbr"],
-                        "site": f"SR {sr} Art. {a_de['num']} ({sp})",
+                        "site": format_site(sr, a_de["num"], part, f"({sp})"),
                         "art_eid": eid,
                         "art_num": a_de["num"],
+                        "part": part,
                         "quote": f"[{l1.upper()}]: {ptxt[:200]}",
-                        "detail": f"Subdivision '{sp}' is live in {present} but absent/repealed in {absent}.",
+                        "detail": f"Subdivision '{sp}' is live in {present} but absent/repealed in {absent}{extra_note}.",
                         "evidence": {
                             "type": "langSubMismatch",
                             "langA": l1,
                             "langB": l2,
                             "sr": sr,
+                            "part": part,
                             "eid": eid,
                             "art_num": a_de["num"],
                             "path": sp,
                         },
                     })
 
-            # 3. Trilingual numeric quantity parity — pure substitution (2 languages agree on X, 1 has Y != X)
+            # Guard length alignment for text-level extracted comparisons (prevents SR 784.106 Art. 48 misalignment, Issue #3)
+            lens = [len(a_de["full_text"]), len(a_fr["full_text"]), len(a_it["full_text"])]
+            if max(lens) >= 80 and (min(lens) / max(lens)) < 0.35:
+                continue
+
+            # 3. Trilingual numeric quantity parity — extracted (NOT kernel-proved, Issue #1)
             for unit in ("chf", "pct", "days", "weeks", "months", "years"):
                 vals = {
-                    l: sorted({x.split(":")[1] for v in by_eid[l][eid]["quantities"].values() for x in v if x.startswith(unit + ":")})
+                    l: sorted({x.split(":")[1] for v in by_key[l][key]["quantities"].values() for x in v if x.startswith(unit + ":")})
                     for l in ("de", "fr", "it")
                 }
                 if not (vals["de"] and vals["fr"] and vals["it"]):
@@ -611,12 +724,14 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     faults.append({
                         "kind": "trilingualNumMismatch",
                         "family": "parity",
-                        "basis": "proved",
+                        "basis": "extracted",
                         "sr": sr,
+                        "dst_sr": sr,
                         "abbr": docs["de"]["abbr"],
-                        "site": f"SR {sr} Art. {a_de['num']}",
+                        "site": format_site(sr, a_de["num"], part),
                         "art_eid": eid,
                         "art_num": a_de["num"],
+                        "part": part,
                         "quote": f"[DE]: {a_de['full_text'][:140]} || [FR]: {a_fr['full_text'][:140]} || [IT]: {a_it['full_text'][:140]}",
                         "detail": f"Numeric mismatch ({unit}): {l_odd.upper()} has {mino} while other two languages have {maj}.",
                         "evidence": {
@@ -629,7 +744,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     })
                     break
 
-            # 4. Trilingual cross-reference parity (2 languages agree on cited article set, 1 swaps or omits an article!)
+            # 4. Trilingual cross-reference parity — extracted (NOT kernel-proved, Issue #1)
             r_de = extract_all_cited_art_nums(a_de["full_text"], "de")
             r_fr = extract_all_cited_art_nums(a_fr["full_text"], "fr")
             r_it = extract_all_cited_art_nums(a_it["full_text"], "it")
@@ -646,17 +761,18 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     arts_map = {"de": a_de, "fr": a_fr, "it": a_it}
                     minus = [x for x in set(maj) - set(mino) if not re.search(rf"\b{re.escape(x)}\b", arts_map[l_odd]["full_text"], re.IGNORECASE)]
                     plus = [x for x in set(mino) - set(maj) if not re.search(rf"\b{re.escape(x)}\b", arts_map[l_maj]["full_text"], re.IGNORECASE)]
-                    # Emit all swaps (minus & plus) and high-confidence omissions where majority cites >= 2 articles
                     if (minus and plus) or (minus and len(maj) >= 2):
                         faults.append({
                             "kind": "trilingualRefMismatch",
                             "family": "parity",
-                            "basis": "proved",
+                            "basis": "extracted",
                             "sr": sr,
+                            "dst_sr": sr,
                             "abbr": docs["de"]["abbr"],
-                            "site": f"SR {sr} Art. {a_de['num']}",
+                            "site": format_site(sr, a_de["num"], part),
                             "art_eid": eid,
                             "art_num": a_de["num"],
+                            "part": part,
                             "quote": f"[DE]: {a_de['full_text'][:140]} || [FR]: {a_fr['full_text'][:140]} || [IT]: {a_it['full_text'][:140]}",
                             "detail": f"Cross-references diverge ({note}): DE={r_de}, FR={r_fr}, IT={r_it} (missing={minus}, extra={plus}).",
                             "evidence": {
@@ -669,21 +785,35 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         })
 
 
+INGRESS_PARENT_CLAUSE_RE = re.compile(
+    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*([^.;]{1,180}?)\s+"
+    r"(?:des|der)\s+[^.;\[\]]{3,160}?\s*\[\[SR:([1-9]\d{2}(?:\.\d+)*)\]\]",
+    re.IGNORECASE,
+)
+
+
 def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, dict], catalog: dict, faults: list[dict]):
-    repealed_srs = set(catalog["repealed_only_srs"])
+    active_srs = set(catalog["active_by_sr"].keys())
+    not_yet_srs = set(catalog.get("not_yet_in_force_srs", []))
+    other_known_srs = set(catalog.get("other_known_srs", []))
+    known_non_repealed = active_srs | not_yet_srs | other_known_srs
+    repealed_srs = set(catalog["repealed_only_srs"]) - known_non_repealed
     bv_lookup = lookups_de.get("101", {})
 
     for sr, doc in docs_de.items():
-        # 1. Broken Ingress / Preamble (citing repealed SR or repealed/missing BV article!)
+        # 1. Broken Ingress / Preamble (citing repealed SR, repealed/missing BV article, or repealed parent enabling article)
         pre = doc.get("preamble_text", "")
         if pre:
+            seen_ingress: set[tuple] = set()
             for psr in doc.get("preamble_srs", []):
-                if psr in repealed_srs:
+                if psr in repealed_srs and ("sr", psr) not in seen_ingress:
+                    seen_ingress.add(("sr", psr))
                     faults.append({
                         "kind": "brokenIngress",
                         "family": "outdated",
                         "basis": "mechanical",
                         "sr": sr,
+                        "dst_sr": psr,
                         "abbr": doc["abbr"],
                         "site": f"SR {sr} Ingress",
                         "art_eid": "preamble",
@@ -692,9 +822,79 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         "detail": f"Preamble (Ingress) cites SR {psr}, which is officially repealed in Fedlex.",
                         "evidence": {"type": "mechanical", "rule": "ingress_repealed_sr"},
                     })
+            # Check explicit parent-act delegation basis in Ingress (e.g. "gestützt auf Art. 34a Abs. 2 BPG [[SR:172.220.1]]")
+            for m_par in INGRESS_PARENT_CLAUSE_RE.finditer(pre):
+                arts_chunk = m_par.group(1)
+                parent_sr = m_par.group(2)
+                if parent_sr not in lookups_de or parent_sr == "101":
+                    continue
+                p_lookup = lookups_de[parent_sr]
+                p_doc = docs_de[parent_sr]
+                # Parse individual "Art. X [Abs. Y]" targets from the delegation clause
+                for m_item in re.finditer(r"\b(\d+(?:[a-z]{1,2}|bis|ter|quater)?)(?:\s+(?:Abs\.|Absatz)\s*(\d+[a-z]?))?", arts_chunk):
+                    anum = m_item.group(1).lower()
+                    sub_num = (m_item.group(2) or "").lower()
+                    if anum not in p_lookup:
+                        key_i = ("parent_missing", parent_sr, anum)
+                        if key_i not in seen_ingress:
+                            seen_ingress.add(key_i)
+                            faults.append({
+                                "kind": "brokenIngress",
+                                "family": "outdated",
+                                "basis": "mechanical",
+                                "sr": sr,
+                                "dst_sr": parent_sr,
+                                "abbr": doc["abbr"],
+                                "site": f"SR {sr} Ingress",
+                                "art_eid": "preamble",
+                                "art_num": "Ingress",
+                                "quote": pre[:280],
+                                "detail": f"Ingress cites Art. {anum} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which does not exist in SR {parent_sr}.",
+                                "evidence": {"type": "mechanical", "rule": "ingress_missing_parent_art"},
+                            })
+                        continue
+                    part_obj = p_lookup[anum]
+                    if part_obj["status"] != "inForce":
+                        key_i = ("parent_rep_art", parent_sr, anum)
+                        if key_i not in seen_ingress:
+                            seen_ingress.add(key_i)
+                            faults.append({
+                                "kind": "brokenIngress",
+                                "family": "outdated",
+                                "basis": "mechanical",
+                                "sr": sr,
+                                "dst_sr": parent_sr,
+                                "abbr": doc["abbr"],
+                                "site": f"SR {sr} Ingress",
+                                "art_eid": "preamble",
+                                "art_num": "Ingress",
+                                "quote": pre[:280],
+                                "detail": f"Ingress cites enabling basis Art. {anum} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
+                                "evidence": {"type": "mechanical", "rule": "ingress_repealed_parent_art"},
+                            })
+                    elif sub_num and part_obj.get("parsed_subs", True):
+                        ex, live, _ = sub_status(part_obj, sub_num)
+                        if ex and not live:
+                            key_i = ("parent_rep_sub", parent_sr, anum, sub_num)
+                            if key_i not in seen_ingress:
+                                seen_ingress.add(key_i)
+                                faults.append({
+                                    "kind": "brokenIngress",
+                                    "family": "outdated",
+                                    "basis": "mechanical",
+                                    "sr": sr,
+                                    "dst_sr": parent_sr,
+                                    "abbr": doc["abbr"],
+                                    "site": f"SR {sr} Ingress",
+                                    "art_eid": "preamble",
+                                    "art_num": "Ingress",
+                                    "quote": pre[:280],
+                                    "detail": f"Ingress cites enabling basis Art. {anum} Abs. {sub_num} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
+                                    "evidence": {"type": "mechanical", "rule": "ingress_repealed_parent_sub"},
+                                })
+
             # Check "gestützt auf die Artikel X und Y der Bundesverfassung" (1999 BV)
             if bv_lookup and re.search(r"Bundesverfassung", pre) and not re.search(r"1874", pre):
-                # Extract BV articles mentioned before "der Bundesverfassung"
                 m_bv = re.search(r"gestützt auf (?:die )?(?:Art\.|Artikel)\s*([^,.;]+?)\s+der Bundesverfassung", pre, re.IGNORECASE)
                 if m_bv:
                     nums = re.findall(r"\b(\d+[a-z]?)\b", m_bv.group(1))
@@ -706,6 +906,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 "family": "outdated",
                                 "basis": "mechanical",
                                 "sr": sr,
+                                "dst_sr": "101",
                                 "abbr": doc["abbr"],
                                 "site": f"SR {sr} Ingress",
                                 "art_eid": "preamble",
@@ -720,6 +921,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 "family": "outdated",
                                 "basis": "mechanical",
                                 "sr": sr,
+                                "dst_sr": "101",
                                 "abbr": doc["abbr"],
                                 "site": f"SR {sr} Ingress",
                                 "art_eid": "preamble",
@@ -735,6 +937,9 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
             txt = a["full_text"]
             if not txt:
                 continue
+            part = a.get("part", "")
+            is_trans = bool(a.get("is_transitional", False)) or part != ""
+            notes_joined = " ".join(a.get("notes", []))
 
             # 2. Unbalanced parentheses (Proved in Lean 4!)
             if "(" in txt or ")" in txt:
@@ -744,56 +949,70 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         "family": "wording",
                         "basis": "proved",
                         "sr": sr,
+                        "dst_sr": sr,
                         "abbr": doc["abbr"],
-                        "site": f"SR {sr} Art. {a['num']}",
+                        "site": format_site(sr, a["num"], part),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
+                        "part": part,
                         "quote": txt[:300],
                         "detail": "Unbalanced parentheses in official normative text.",
                         "evidence": {"type": "parens", "chars": txt},
                     })
 
-            # 3. Defunct Swiss federal bodies still named in force
-            for pat, body_name, reason in DEFUNCT_BODIES_DE:
-                m = re.search(pat, txt)
-                if m:
-                    ctx = txt[max(0, m.start() - 60): min(len(txt), m.end() + 60)]
-                    if HISTORICAL_CTX_RE.search(ctx):
+            # 3. Defunct Swiss federal bodies still named in force (unannotated, non-historical; fixes Issue #7)
+            if not is_trans and not REPEAL_CLAUSE_RE.search(txt):
+                has_heute_note = bool(re.search(r"\bHeute\s*:", notes_joined))
+                for pat, body_name, reason in DEFUNCT_BODIES_DE:
+                    m = re.search(pat, txt)
+                    if m:
+                        ctx = txt[max(0, m.start() - 80): min(len(txt), m.end() + 80)]
+                        if HISTORICAL_CTX_RE.search(ctx):
+                            continue
+                        if ENACTMENT_TITLE_RE.search(ctx):
+                            continue
+                        if has_heute_note:
+                            continue
+                        faults.append({
+                            "kind": "staleName",
+                            "family": "outdated",
+                            "basis": "mechanical",
+                            "sr": sr,
+                            "dst_sr": sr,
+                            "abbr": doc["abbr"],
+                            "site": format_site(sr, a["num"], part),
+                            "art_eid": a["eid"],
+                            "art_num": a["num"],
+                            "part": part,
+                            "quote": ctx,
+                            "detail": f"Names defunct/renamed body '{body_name}' ({reason}) without an official 'Heute:' footnote.",
+                            "evidence": {"type": "mechanical", "rule": f"stale_body:{body_name}"},
+                        })
+
+            # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT provisions; fixes Issue #7)
+            if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:200]):
+                for m in DEADLINE_RE_DE.finditer(txt):
+                    year = int(m.group(4))
+                    ctx = txt[max(0, m.start() - 80): min(len(txt), m.end() + 100)]
+                    if re.search(r"\b(wurde|wurden|gegolten|entstanden|abgeschlossen|begründet|geboren|eingetreten|erworben|eingeführt|aufgehoben)\b", ctx, re.IGNORECASE):
+                        continue
+                    if TRANSITIONAL_TEXT_RE.search(ctx):
                         continue
                     faults.append({
-                        "kind": "staleName",
+                        "kind": "expired",
                         "family": "outdated",
                         "basis": "mechanical",
                         "sr": sr,
+                        "dst_sr": sr,
                         "abbr": doc["abbr"],
-                        "site": f"SR {sr} Art. {a['num']}",
+                        "site": format_site(sr, a["num"], part),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
+                        "part": part,
                         "quote": ctx,
-                        "detail": f"Names defunct/renamed body '{body_name}' ({reason}).",
-                        "evidence": {"type": "mechanical", "rule": f"stale_body:{body_name}"},
+                        "detail": f"Live-worded deadline '{m.group(0)}' passed in {year}.",
+                        "evidence": {"type": "mechanical", "rule": f"expired_deadline:{year}"},
                     })
-
-            # 4. Expired dated deadlines worded as live obligations
-            for m in DEADLINE_RE_DE.finditer(txt):
-                year = int(m.group(4))
-                ctx = txt[max(0, m.start() - 80): min(len(txt), m.end() + 100)]
-                # Skip historical reference clauses ("Inkrafttreten", "gegolten", "wurde", "entstanden")
-                if re.search(r"\b(wurde|wurden|gegolten|entstanden|abgeschlossen|begründet|geboren|eingetreten|erworben)\b", ctx, re.IGNORECASE):
-                    continue
-                faults.append({
-                    "kind": "expired",
-                    "family": "outdated",
-                    "basis": "mechanical",
-                    "sr": sr,
-                    "abbr": doc["abbr"],
-                    "site": f"SR {sr} Art. {a['num']}",
-                    "art_eid": a["eid"],
-                    "art_num": a["num"],
-                    "quote": ctx,
-                    "detail": f"Live-worded deadline '{m.group(0)}' passed in {year}.",
-                    "evidence": {"type": "mechanical", "rule": f"expired_deadline:{year}"},
-                })
 
 
 def main():

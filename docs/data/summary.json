@@ -1,39 +1,40 @@
 {
-  "acts_de": 2001,
-  "acts_trilingual": 2001,
-  "articles_de": 74568,
-  "subdivisions_de": 270342,
-  "total_faults": 6131,
+  "acts_de": 2127,
+  "acts_trilingual": 2127,
+  "articles_de": 74310,
+  "subdivisions_de": 274992,
+  "total_faults": 3308,
   "by_basis": {
-    "mechanical": 795,
-    "proved": 5336
+    "extracted": 164,
+    "mechanical": 183,
+    "proved": 2961
   },
   "by_family": {
-    "numbering": 80,
-    "outdated": 795,
-    "parity": 1398,
-    "reference": 3846,
+    "numbering": 97,
+    "outdated": 183,
+    "parity": 475,
+    "reference": 2541,
     "wording": 12
   },
   "by_kind": {
-    "brokenIngress": 15,
-    "danglingRef": 3085,
-    "designationGap": 24,
-    "duplicateDesignation": 56,
-    "expired": 705,
+    "brokenIngress": 10,
+    "danglingRef": 2223,
+    "designationGap": 18,
+    "duplicateDesignation": 79,
+    "expired": 131,
     "punctuation": 12,
-    "refToInactive": 761,
-    "staleName": 75,
-    "trilingualArtMissing": 50,
-    "trilingualNumMismatch": 42,
-    "trilingualRefMismatch": 132,
-    "trilingualSubMismatch": 1174
+    "refToInactive": 318,
+    "staleName": 42,
+    "trilingualArtMissing": 52,
+    "trilingualNumMismatch": 39,
+    "trilingualRefMismatch": 125,
+    "trilingualSubMismatch": 259
   },
   "graph_stats": {
-    "valid_refs": 46644,
-    "unique_art_edges": 33074,
-    "cycle_scc_count": 366,
-    "largest_cycle_size": 22,
+    "valid_refs": 47403,
+    "unique_art_edges": 33463,
+    "cycle_scc_count": 360,
+    "largest_cycle_size": 21,
     "largest_cycle_sample": [
       "330:16",
       "330:18",
@@ -53,24 +54,12 @@
     ],
     "top_broken_targets": [
       {
-        "target": "SR 412.101.241 (repealed)",
-        "count": 355
-      },
-      {
         "target": "SR 172.31 (repealed)",
         "count": 19
       },
       {
-        "target": "SR 281.1 Art. 219 (4) (missing)",
-        "count": 12
-      },
-      {
         "target": "SR 747.223.1 Art. 6 (missing)",
         "count": 11
-      },
-      {
-        "target": "SR 362.2 (repealed)",
-        "count": 10
       },
       {
         "target": "SR 747.223.1 Art. 12 (missing)",
@@ -79,22 +68,6 @@
       {
         "target": "SR 747.223.1 Art. 3 (missing)",
         "count": 9
-      },
-      {
-        "target": "SR 172.019.1 (repealed)",
-        "count": 8
-      },
-      {
-        "target": "SR 172.056.15 (repealed)",
-        "count": 8
-      },
-      {
-        "target": "SR 833.11 Art. 1a (missing)",
-        "count": 8
-      },
-      {
-        "target": "SR 142.204 Art. 46-53 (repealed)",
-        "count": 7
       },
       {
         "target": "SR 747.223.1 Art. 14 (missing)",
@@ -113,20 +86,8 @@
         "count": 7
       },
       {
-        "target": "SR 641.711 Art. 4 (repealed)",
+        "target": "SR 142.204 Art. 46-53 (repealed)",
         "count": 6
-      },
-      {
-        "target": "SR 832.202 Art. 1a (1/c) (missing)",
-        "count": 6
-      },
-      {
-        "target": "SR 172.220.111.310.2 (repealed)",
-        "count": 5
-      },
-      {
-        "target": "SR 220 Art. 752 (repealed)",
-        "count": 5
       },
       {
         "target": "SR 281.42 Art. 142a (missing)",
@@ -134,10 +95,6 @@
       },
       {
         "target": "SR 641.101 Art. 13-15 (repealed)",
-        "count": 5
-      },
-      {
-        "target": "SR 818.32 (missing)",
         "count": 5
       },
       {
@@ -151,19 +108,66 @@
       {
         "target": "SR 834.11 Art. 16b (missing)",
         "count": 5
+      },
+      {
+        "target": "SR 952.05 Art. 260 (missing)",
+        "count": 5
+      },
+      {
+        "target": "SR 958.11 Art. 73a (missing)",
+        "count": 5
+      },
+      {
+        "target": "SR 142.31 Art. 21a (1bis) (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 172.220.111.3 Art. 33 (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 311.0 Art. 91a (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 330 Art. 50 (2) (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 412.101.221.53 Art. 4bis (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 653.11 Art. 9-11 (repealed)",
+        "count": 4
+      },
+      {
+        "target": "SR 734.732.1 Art. 14bis (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 834.11 Art. 16n (missing)",
+        "count": 4
+      },
+      {
+        "target": "SR 951.31 Art. 3-6 (repealed)",
+        "count": 4
       }
     ]
   },
-  "elapsed_sec": 64.79,
-  "featured_verified_count": 32,
+  "elapsed_sec": 72.17,
+  "ref_date": "2026-12-08",
+  "active_federal_total": 2127,
+  "cantonal_constitutions_excluded": 26,
+  "featured_verified_count": 31,
   "mutation_test": {
-    "total_runs": 50,
+    "total_runs": 52,
     "controls_passed": 12,
     "controls_total": 12,
     "neutrals_passed": 5,
     "neutrals_total": 5,
-    "mutants_rejected": 33,
-    "mutants_total": 33,
+    "mutants_rejected": 35,
+    "mutants_total": 35,
     "kill_rate_pct": 100.0
   }
 }

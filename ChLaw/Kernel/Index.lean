@@ -3,15 +3,16 @@ import ChLaw.Kernel.Basic
 /-!
 # ChLaw Kernel: Act & SR Catalog Indexes
 
-Enables kernel-checked non-existence proofs:
-* `ActIndex.lacks num`: proves that an act's official Fedlex article list contains no article `num`.
-* `SrCatalog.isRepealed sr` / `SrCatalog.lacks sr`: proves that a cited SR number is officially
-  repealed or absent from the Fedlex Classified Compilation.
+Enables kernel-checked non-existence proofs against the extracted Fedlex catalog:
+* `ActIndex.lacks num`: proves that an act's extracted article list contains no article `num`.
+* `SrCatalog.isRepealed sr` / `SrCatalog.lacks sr`: proves that a cited SR number is
+  repealed-only (no active or pending act carries it) or absent from all known Fedlex
+  taxonomy notations (`active`, `repealed`, and `otherKnown`).
 -/
 
 namespace ChLaw
 
-/-- Complete list of article numbers present in a single Swiss federal act (from Fedlex XML). -/
+/-- Complete list of normalized main-body article numbers present in a single Swiss enactment. -/
 structure ActIndex where
   sr : String
   articles : List String
@@ -34,10 +35,13 @@ theorem lacks_sound {idx : ActIndex} {num : String} (h : idx.lacks num = true) :
 
 end ActIndex
 
-/-- Official Fedlex SR catalog summary: active SR numbers and repealed-only SR numbers. -/
+/-- Partitioned Fedlex SR catalog: active SR numbers, repealed-only SR numbers, and other known
+Fedlex taxonomy notations (not-yet-in-force or undated acts) so `lacks` never falsely flags an
+existing Fedlex SR. -/
 structure SrCatalog where
   active : List String
   repealed : List String
+  otherKnown : List String := []
   deriving DecidableEq, Repr, Inhabited
 
 namespace SrCatalog
@@ -45,11 +49,14 @@ namespace SrCatalog
 def isActive (cat : SrCatalog) (sr : String) : Bool :=
   cat.active.any (fun x => x == sr)
 
+def isOtherKnown (cat : SrCatalog) (sr : String) : Bool :=
+  cat.otherKnown.any (fun x => x == sr)
+
 def isRepealed (cat : SrCatalog) (sr : String) : Bool :=
-  !cat.isActive sr && cat.repealed.any (fun x => x == sr)
+  !cat.isActive sr && !cat.isOtherKnown sr && cat.repealed.any (fun x => x == sr)
 
 def lacks (cat : SrCatalog) (sr : String) : Bool :=
-  !cat.isActive sr && !cat.repealed.any (fun x => x == sr)
+  !cat.isActive sr && !cat.isOtherKnown sr && !cat.repealed.any (fun x => x == sr)
 
 end SrCatalog
 

@@ -1242,4 +1242,18 @@ def a_844_1_33 : Art :=
 
 def idx_sr_844_1 : ActIndex := { sr := "844.1", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "17a", "18", "19", "2", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "3", "30", "31", "32", "33", "4", "5", "6", "7", "8", "9"] }
 
+def a_844_12_1 : Art :=
+  { id := "SR 844.12 Art. 1", sr := "844.12", num := "1", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_844_12_2 : Art :=
+  { id := "SR 844.12 Art. 2", sr := "844.12", num := "2", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_844_12_3 : Art :=
+  { id := "SR 844.12 Art. 3", sr := "844.12", num := "3", status := .inForce, subs := [] }
+
+def a_844_12_4 : Art :=
+  { id := "SR 844.12 Art. 4", sr := "844.12", num := "4", status := .inForce, subs := [] }
+
+def idx_sr_844_12 : ActIndex := { sr := "844.12", articles := ["1", "2", "3", "4"] }
+
 end ChLaw.Acts.Sr84

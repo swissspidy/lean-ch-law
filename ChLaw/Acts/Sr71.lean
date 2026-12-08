@@ -58,7 +58,7 @@ def a_711_18 : Art :=
   { id := "SR 711 Art. 18", sr := "711", num := "18", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_711_19 : Art :=
-  { id := "SR 711 Art. 19", sr := "711", num := "19", status := .inForce, subs := [("a", .inForce), ("[tab]", .inForce), ("b", .inForce), ("c", .inForce)] }
+  { id := "SR 711 Art. 19", sr := "711", num := "19", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
 
 def a_711_19bis : Art :=
   { id := "SR 711 Art. 19bis", sr := "711", num := "19bis", status := .inForce, subs := [] }

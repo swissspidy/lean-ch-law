@@ -1,13 +1,14 @@
 import ChLaw.Kernel.Norm
 
 /-!
-# Swiss Bill Linter Demo (Änderungserlass-Linter in Lean 4)
+# Illustrative Swiss Bill Linter Demo (Änderungserlass-Linter in Lean 4)
 
-Demonstrates pre-enactment linting of a draft Swiss federal amendment bill (*Änderungserlass*)
-against live articles of the Swiss Code of Obligations (OR, SR 220), Collective Investment
-Schemes Act (KAG, SR 951.31), and Federal Stamp Duty Act (StG, SR 641.10).
+Self-contained **illustrative toy model** demonstrating `ChLaw.Kernel.Norm.lintBill` on a
+hand-authored 4-article slice inspired by OR (SR 220), KAG (SR 951.31), and StG (SR 641.10).
+For formal verification of **real** scheduled Fedlex consolidations extracted from Fedlex XML,
+see `ChLaw.BillLint.Upcoming`.
 
-* `draftBillOps`: introduces 4 real drafting faults (repealing a cited provision without
+* `draftBillOps`: introduces 4 classic drafting faults (repealing a cited provision without
   updating its caller, repealing a cited subdivision, adding a duplicate paragraph number,
   and inserting a duplicate article number). Lean proves all 4 faults are caught (`decide`).
 * `revisedBillOps`: applies clean Swiss GTR-compliant fixes (`2bis`, updated reference,

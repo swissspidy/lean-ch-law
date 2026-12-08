@@ -16,7 +16,7 @@ def a_161_1_4 : Art :=
   { id := "SR 161.1 Art. 4", sr := "161.1", num := "4", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_161_1_5 : Art :=
-  { id := "SR 161.1 Art. 5", sr := "161.1", num := "5", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4und5", .repealed), ("6", .inForce), ("7", .inForce)] }
+  { id := "SR 161.1 Art. 5", sr := "161.1", num := "5", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .repealed), ("5", .repealed), ("6", .inForce), ("7", .inForce)] }
 
 def a_161_1_6 : Art :=
   { id := "SR 161.1 Art. 6", sr := "161.1", num := "6", status := .inForce, subs := [] }
@@ -599,6 +599,17 @@ def a_161_116_18 : Art :=
   { id := "SR 161.116 Art. 18", sr := "161.116", num := "18", status := .inForce, subs := [] }
 
 def idx_sr_161_116 : ActIndex := { sr := "161.116", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "2", "3", "4", "5", "6", "7", "8", "9"] }
+
+def a_161_12_1 : Art :=
+  { id := "SR 161.12 Art. 1", sr := "161.12", num := "1", status := .inForce, subs := [] }
+
+def a_161_12_2 : Art :=
+  { id := "SR 161.12 Art. 2", sr := "161.12", num := "2", status := .inForce, subs := [] }
+
+def a_161_12_3 : Art :=
+  { id := "SR 161.12 Art. 3", sr := "161.12", num := "3", status := .inForce, subs := [] }
+
+def idx_sr_161_12 : ActIndex := { sr := "161.12", articles := ["1", "2", "3"] }
 
 def a_161_13_1 : Art :=
   { id := "SR 161.13 Art. 1", sr := "161.13", num := "1", status := .inForce, subs := [] }

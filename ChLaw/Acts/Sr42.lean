@@ -1247,4 +1247,66 @@ def a_429_1_9 : Art :=
 
 def idx_sr_429_1 : ActIndex := { sr := "429.1", articles := ["1", "2", "3", "4", "5", "5a", "6", "7", "8", "9"] }
 
+def a_429_11_1 : Art :=
+  { id := "SR 429.11 Art. 1", sr := "429.11", num := "1", status := .inForce, subs := [] }
+
+def a_429_11_2 : Art :=
+  { id := "SR 429.11 Art. 2", sr := "429.11", num := "2", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce)] }
+
+def a_429_11_3 : Art :=
+  { id := "SR 429.11 Art. 3", sr := "429.11", num := "3", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce)] }
+
+def a_429_11_4 : Art :=
+  { id := "SR 429.11 Art. 4", sr := "429.11", num := "4", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_429_11_5 : Art :=
+  { id := "SR 429.11 Art. 5", sr := "429.11", num := "5", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/d/1", .inForce), ("1/d/2", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce)] }
+
+def a_429_11_6 : Art :=
+  { id := "SR 429.11 Art. 6", sr := "429.11", num := "6", status := .inForce, subs := [] }
+
+def a_429_11_7 : Art :=
+  { id := "SR 429.11 Art. 7", sr := "429.11", num := "7", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_429_11_8 : Art :=
+  { id := "SR 429.11 Art. 8", sr := "429.11", num := "8", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_429_11_9 : Art :=
+  { id := "SR 429.11 Art. 9", sr := "429.11", num := "9", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_429_11_10 : Art :=
+  { id := "SR 429.11 Art. 10", sr := "429.11", num := "10", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
+
+def a_429_11_11 : Art :=
+  { id := "SR 429.11 Art. 11", sr := "429.11", num := "11", status := .inForce, subs := [] }
+
+def a_429_11_12 : Art :=
+  { id := "SR 429.11 Art. 12", sr := "429.11", num := "12", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
+
+def a_429_11_13 : Art :=
+  { id := "SR 429.11 Art. 13", sr := "429.11", num := "13", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce)] }
+
+def a_429_11_14 : Art :=
+  { id := "SR 429.11 Art. 14", sr := "429.11", num := "14", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_429_11_15 : Art :=
+  { id := "SR 429.11 Art. 15", sr := "429.11", num := "15", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce)] }
+
+def a_429_11_16 : Art :=
+  { id := "SR 429.11 Art. 16", sr := "429.11", num := "16", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("3", .inForce)] }
+
+def a_429_11_17 : Art :=
+  { id := "SR 429.11 Art. 17", sr := "429.11", num := "17", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce)] }
+
+def a_429_11_18 : Art :=
+  { id := "SR 429.11 Art. 18", sr := "429.11", num := "18", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_429_11_19 : Art :=
+  { id := "SR 429.11 Art. 19", sr := "429.11", num := "19", status := .inForce, subs := [] }
+
+def a_429_11_20 : Art :=
+  { id := "SR 429.11 Art. 20", sr := "429.11", num := "20", status := .inForce, subs := [] }
+
+def idx_sr_429_11 : ActIndex := { sr := "429.11", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "3", "4", "5", "6", "7", "8", "9"] }
+
 end ChLaw.Acts.Sr42

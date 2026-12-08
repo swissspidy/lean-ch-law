@@ -803,6 +803,43 @@ def a_672_934_90_2 : Art :=
 
 def idx_sr_672_934_90 : ActIndex := { sr := "672.934.90", articles := ["1", "2"] }
 
+def a_672_934_91_1 : Art :=
+  { id := "SR 672.934.91 Art. 1", sr := "672.934.91", num := "1", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_672_934_91_2 : Art :=
+  { id := "SR 672.934.91 Art. 2", sr := "672.934.91", num := "2", status := .inForce, subs := [] }
+
+def a_672_934_91_3 : Art :=
+  { id := "SR 672.934.91 Art. 3", sr := "672.934.91", num := "3", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
+
+def a_672_934_91_4 : Art :=
+  { id := "SR 672.934.91 Art. 4", sr := "672.934.91", num := "4", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def idx_sr_672_934_91 : ActIndex := { sr := "672.934.91", articles := ["1", "2", "3", "4"] }
+
+def a_672_934_911_1 : Art :=
+  { id := "SR 672.934.911 Art. 1", sr := "672.934.911", num := "1", status := .inForce, subs := [] }
+
+def a_672_934_911_2 : Art :=
+  { id := "SR 672.934.911 Art. 2", sr := "672.934.911", num := "2", status := .inForce, subs := [] }
+
+def a_672_934_911_3 : Art :=
+  { id := "SR 672.934.911 Art. 3", sr := "672.934.911", num := "3", status := .inForce, subs := [] }
+
+def a_672_934_911_4 : Art :=
+  { id := "SR 672.934.911 Art. 4", sr := "672.934.911", num := "4", status := .inForce, subs := [] }
+
+def a_672_934_911_5 : Art :=
+  { id := "SR 672.934.911 Art. 5", sr := "672.934.911", num := "5", status := .inForce, subs := [] }
+
+def a_672_934_911_6 : Art :=
+  { id := "SR 672.934.911 Art. 6", sr := "672.934.911", num := "6", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_672_934_911_7 : Art :=
+  { id := "SR 672.934.911 Art. 7", sr := "672.934.911", num := "7", status := .inForce, subs := [] }
+
+def idx_sr_672_934_911 : ActIndex := { sr := "672.934.911", articles := ["1", "2", "3", "4", "5", "6", "7"] }
+
 def a_672_936_7_1 : Art :=
   { id := "SR 672.936.7 Art. 1", sr := "672.936.7", num := "1", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 

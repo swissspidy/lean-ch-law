@@ -62,8 +62,8 @@ def status_lean(st: str) -> str:
 
 
 def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
-    cur_arts = {a["num"]: a for a in cur_doc["articles"]}
-    fut_arts = {a["num"]: a for a in fut_doc["articles"]}
+    cur_arts = {a["num"]: a for a in cur_doc["articles"] if a.get("part", "") == ""}
+    fut_arts = {a["num"]: a for a in fut_doc["articles"] if a.get("part", "") == ""}
 
     added_arts = []
     repealed_arts = []
@@ -109,17 +109,33 @@ def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
     }
 
 
+def _dedup_subs(subs: list[list[str]]) -> list[tuple[str, str]]:
+    out = []
+    seen = set()
+    for p, st in subs:
+        if p not in seen:
+            seen.add(p)
+            out.append((p, st))
+    return out
+
+
 def emit_upcoming_lean(
     out_path: Path,
     diffs_by_sr: dict[str, dict],
     docs_cur_de: dict[str, dict],
     docs_fut_de: dict[str, dict],
     introduced_refs: list[dict],
+    valid_refs: list[dict],
     catalog: dict,
 ):
-    """Emit ChLaw/BillLint/Upcoming.lean formally proving real upcoming Fedlex bill lint results."""
-    # Pick up to 6 real upcoming consolidations that cause cross-act / intra-act ref breakage
-    # PLUS up to 4 clean real upcoming consolidations (zero breakage) to verify both sides!
+    """Emit ChLaw/BillLint/Upcoming.lean formally proving real upcoming Fedlex bill lint results.
+
+    Verifies BOTH:
+    * Real upcoming consolidations that break live cross-act or intra-act references (prioritizing
+      unmodified cross-act callers), AND
+    * Real clean upcoming consolidations checked against non-empty live cross-references so
+      `lintBill = []` is non-vacuous (fixes Issue #10).
+    """
     broken_by_target: dict[str, list[dict]] = defaultdict(list)
     for f in introduced_refs:
         ev = f.get("evidence", {})
@@ -136,21 +152,28 @@ def emit_upcoming_lean(
         "",
         "Mechanically extracted from scheduled future Fedlex consolidations (2027–2029+)",
         "and verified by Lean 4's kernel using `ChLaw.Kernel.Norm.lintBill` (`by decide`,",
-        "zero `sorry`, zero `native_decide`).",
+        "zero `sorry`, zero `native_decide`). Both breaking amendments and clean amendments",
+        "are verified against live baseline cross-references.",
         "-/",
         "",
         "namespace ChLaw.BillLint.Upcoming",
         "",
     ]
 
-    case_idx = 0
     verified_cases = []
 
-    # Case set A: real upcoming consolidations that break live references
-    for dst_sr in sorted(broken_by_target.keys())[:6]:
+    # Prioritize targets with unmodified cross-act caller breakages first
+    def _target_priority(dst_sr: str):
         flist = broken_by_target[dst_sr]
-        # Build minimal focused slice: target articles being repealed/modified + citing articles + real BillOps
-        diff = diffs_by_sr[dst_sr]
+        has_cross = any(f.get("impact_type") == "cross_act_unmodified_caller" for f in flist)
+        return (0 if has_cross else 1, dst_sr)
+
+    # Case set A: real upcoming consolidations that break live references
+    for dst_sr in sorted(broken_by_target.keys(), key=_target_priority)[:8]:
+        flist = sorted(
+            broken_by_target[dst_sr],
+            key=lambda f: (0 if f.get("impact_type") == "cross_act_unmodified_caller" else 1, f["sr"], f["art_num"]),
+        )
         cur_target = docs_cur_de.get(dst_sr)
         if not cur_target:
             continue
@@ -161,7 +184,7 @@ def emit_upcoming_lean(
         ops: list[str] = []
         op_seen: set[tuple] = set()
 
-        for f in flist[:4]:
+        for f in flist[:6]:
             ev = f["evidence"]
             src_sr = f["sr"]
             src_art_num = f["art_num"]
@@ -171,18 +194,18 @@ def emit_upcoming_lean(
             src_doc = docs_fut_de.get(src_sr) or docs_cur_de.get(src_sr)
             if not src_doc:
                 continue
-            src_art = next((a for a in src_doc["articles"] if a["num"] == src_art_num), None)
+            src_art = next((a for a in src_doc["articles"] if a.get("part", "") == "" and a["num"] == src_art_num), None)
             dst_art = cur_t_lookup.get(dst_art_num.lower())
             if not src_art or not dst_art:
                 continue
 
-            # Only model clean `inactiveSub` (repealed art or repealed sub) where baseline is live!
-            if ev["type"] != "inactiveSub":
+            if ev["type"] not in ("inactiveSub", "missingSub", "missingArt"):
                 continue
             if dst_art["status"] != "inForce":
                 continue
             if not dst_path and (src_sr, src_art["num"]) == (dst_sr, dst_art["num"]):
                 continue
+
             if dst_path:
                 sub_live = any(p == dst_path and st == "inForce" for p, st in dst_art["subs"])
                 if not sub_live:
@@ -197,25 +220,11 @@ def emit_upcoming_lean(
                     op_seen.add(op_key)
                     ops.append(f"  .repealArt {lean_str(dst_sr)} {lean_str(dst_art['num'])}")
 
-            # Ensure source article has no duplicate subs that would confuse baseline_clean
-            src_subs_dedup = []
-            seen_sp = set()
-            for p, st in src_art["subs"]:
-                if p not in seen_sp:
-                    seen_sp.add(p)
-                    src_subs_dedup.append((p, st))
-            dst_subs_dedup = []
-            seen_dp = set()
-            for p, st in dst_art["subs"]:
-                if p not in seen_dp:
-                    seen_dp.add(p)
-                    dst_subs_dedup.append((p, st))
-
             slice_arts[(src_sr, src_art["num"])] = {
-                "sr": src_sr, "num": src_art["num"], "status": "inForce", "subs": src_subs_dedup
+                "sr": src_sr, "num": src_art["num"], "status": "inForce", "subs": _dedup_subs(src_art["subs"])
             }
             slice_arts[(dst_sr, dst_art["num"])] = {
-                "sr": dst_sr, "num": dst_art["num"], "status": "inForce", "subs": dst_subs_dedup
+                "sr": dst_sr, "num": dst_art["num"], "status": "inForce", "subs": _dedup_subs(dst_art["subs"])
             }
             ref_tuple = (src_sr, src_art["num"], "", dst_sr, dst_art["num"], dst_path)
             if ref_tuple not in slice_refs:
@@ -224,11 +233,11 @@ def emit_upcoming_lean(
         if not ops or not slice_refs:
             continue
 
-        case_idx += 1
         cname = f"upcoming_{re.sub(r'[^0-9A-Za-z]', '_', dst_sr)}"
         fdate = catalog["active_by_sr"].get(dst_sr, {}).get("future_date", "")
         abbr = catalog["active_by_sr"].get(dst_sr, {}).get("abbrs", {}).get("de", f"SR {dst_sr}")
-        lines.append(f"/-- Real scheduled consolidation of SR {dst_sr} ({abbr}, effective {fdate}). -/")
+        cross_n = sum(1 for r in slice_refs if r[0] != r[3])
+        lines.append(f"/-- Real scheduled consolidation of SR {dst_sr} ({abbr}, effective {fdate}; {cross_n} cross-act, {len(slice_refs) - cross_n} intra-act). -/")
         lines.append(f"def {cname}_arts : List Art := [")
         art_strs = []
         for (asr, anum), a in sorted(slice_arts.items()):
@@ -251,59 +260,104 @@ def emit_upcoming_lean(
         lines.append(f"theorem {cname}_baseline_clean : lintBill [] {cname}_arts {cname}_refs = [] := by decide")
         lines.append(f"theorem {cname}_catches_breakage : (lintBill {cname}_ops {cname}_arts {cname}_refs).length = {len(slice_refs)} := by decide")
         lines.append("")
-        verified_cases.append({"sr": dst_sr, "abbr": abbr, "effective": fdate, "kind": "catches_breakage", "count": len(slice_refs)})
+        verified_cases.append({
+            "sr": dst_sr, "abbr": abbr, "effective": fdate, "kind": "catches_breakage",
+            "count": len(slice_refs), "cross_act_count": cross_n,
+        })
 
-    # Case set B: real clean upcoming consolidations (adds new articles/subs without breaking anything)
+    # Case set B: real clean upcoming consolidations WITH non-empty live references!
+    refs_to_sr: dict[str, list[dict]] = defaultdict(list)
+    for r in valid_refs:
+        if r.get("src_part", "") == "" and r.get("dst_part", "") == "":
+            refs_to_sr[r["dst_sr"]].append(r)
+
     clean_candidates = [
         sr for sr, d in sorted(diffs_by_sr.items())
-        if sr not in broken_by_target and (d["added_arts"] or d["added_subs"]) and not d["repealed_arts"]
-    ][:4]
+        if sr not in broken_by_target and (d["added_arts"] or d["added_subs"]) and not d["repealed_arts"] and refs_to_sr.get(sr)
+    ]
+    clean_emitted = 0
     for sr in clean_candidates:
+        if clean_emitted >= 4:
+            break
         d = diffs_by_sr[sr]
         cur_doc = docs_cur_de.get(sr)
         if not cur_doc:
             continue
-        cur_arts_map = {a["num"]: a for a in cur_doc["articles"]}
+        cur_arts_map = {a["num"]: a for a in cur_doc["articles"] if a.get("part", "") == ""}
         ops = []
-        slice_arts = {}
-        for anum in d["added_arts"][:3]:
+        slice_arts: dict[tuple[str, str], list[tuple[str, str]]] = {}
+        for anum in d["added_arts"][:2]:
             if anum not in cur_arts_map:
                 ops.append(f"  .insertArt {lean_str(sr)} {lean_str(anum)} [(\"1\", .inForce)]")
-        for anum, p in d["added_subs"][:3]:
+        for anum, p in d["added_subs"][:2]:
             ca = cur_arts_map.get(anum)
             if ca and ca["status"] == "inForce":
-                # Check no duplicate subs in baseline and p not already in subs
-                subs_dedup = []
-                seen_p = set()
-                for sp, st in ca["subs"]:
-                    if sp not in seen_p:
-                        seen_p.add(sp)
-                        subs_dedup.append((sp, st))
-                if p not in seen_p:
-                    slice_arts[anum] = subs_dedup
+                subs_dedup = _dedup_subs(ca["subs"])
+                if all(sp != p for sp, _ in subs_dedup):
+                    slice_arts[(sr, anum)] = subs_dedup
                     ops.append(f"  .addSub {lean_str(sr)} {lean_str(anum)} {lean_str(p)}")
         if not ops:
             continue
+
+        # Attach up to 3 real live references targeting `sr` (preferring cross-act refs) to prove non-vacuous preservation
+        live_refs_slice: list[tuple[str, str, str, str, str, str]] = []
+        cand_refs = sorted(refs_to_sr[sr], key=lambda r: (0 if r["src_sr"] != sr else 1, r["src_sr"], r["src_art"]))
+        for r in cand_refs:
+            if len(live_refs_slice) >= 3:
+                break
+            src_doc = docs_cur_de.get(r["src_sr"])
+            if not src_doc:
+                continue
+            sa = next((a for a in src_doc["articles"] if a.get("part", "") == "" and a["num"] == r["src_art"] and a["status"] == "inForce"), None)
+            da = cur_arts_map.get(r["dst_art"])
+            if not sa or not da or da["status"] != "inForce":
+                continue
+            s_subs = _dedup_subs(sa["subs"])
+            d_subs = _dedup_subs(da["subs"])
+            if r["src_path"] and not any(sp == r["src_path"] for sp, _ in s_subs):
+                continue
+            if r["dst_path"] and not any(sp == r["dst_path"] and st == "inForce" for sp, st in d_subs):
+                continue
+            slice_arts[(r["src_sr"], r["src_art"])] = s_subs
+            slice_arts[(sr, r["dst_art"])] = d_subs
+            rt = (r["src_sr"], r["src_art"], r["src_path"], sr, r["dst_art"], r["dst_path"])
+            if rt not in live_refs_slice:
+                live_refs_slice.append(rt)
+
+        if not live_refs_slice:
+            continue
+
+        clean_emitted += 1
         cname = f"clean_{re.sub(r'[^0-9A-Za-z]', '_', sr)}"
         fdate = catalog["active_by_sr"].get(sr, {}).get("future_date", "")
         abbr = catalog["active_by_sr"].get(sr, {}).get("abbrs", {}).get("de", f"SR {sr}")
-        lines.append(f"/-- Real clean scheduled consolidation of SR {sr} ({abbr}, effective {fdate}). -/")
+        lines.append(f"/-- Real clean scheduled consolidation of SR {sr} ({abbr}, effective {fdate}; verified with {len(live_refs_slice)} live references). -/")
         lines.append(f"def {cname}_arts : List Art := [")
         art_strs = []
-        for anum, subs_dedup in sorted(slice_arts.items()):
+        for (asr, anum), subs_dedup in sorted(slice_arts.items()):
             subs_l = ", ".join(f"({lean_str(p)}, {status_lean(st)})" for p, st in subs_dedup)
             art_strs.append(
-                f"  {{ id := {lean_str(f'SR {sr} Art. {anum}')}, sr := {lean_str(sr)}, "
+                f"  {{ id := {lean_str(f'SR {asr} Art. {anum}')}, sr := {lean_str(asr)}, "
                 f"num := {lean_str(anum)}, status := .inForce, subs := [{subs_l}] }}"
             )
         lines.append(",\n".join(art_strs))
         lines.append("]")
+        lines.append(f"def {cname}_refs : List (String × String × String × String × String × String) := [")
+        lines.append(",\n".join(
+            f"  ({lean_str(r[0])}, {lean_str(r[1])}, {lean_str(r[2])}, {lean_str(r[3])}, {lean_str(r[4])}, {lean_str(r[5])})"
+            for r in live_refs_slice
+        ))
+        lines.append("]")
         lines.append(f"def {cname}_ops : List BillOp := [")
         lines.append(",\n".join(ops))
         lines.append("]")
-        lines.append(f"theorem {cname}_passes : lintBill {cname}_ops {cname}_arts [] = [] := by decide")
+        lines.append(f"theorem {cname}_baseline_clean : lintBill [] {cname}_arts {cname}_refs = [] := by decide")
+        lines.append(f"theorem {cname}_passes : lintBill {cname}_ops {cname}_arts {cname}_refs = [] := by decide")
         lines.append("")
-        verified_cases.append({"sr": sr, "abbr": abbr, "effective": fdate, "kind": "clean_pass", "count": len(ops)})
+        verified_cases.append({
+            "sr": sr, "abbr": abbr, "effective": fdate, "kind": "clean_pass",
+            "count": len(ops), "live_refs_checked": len(live_refs_slice),
+        })
 
     lines.append("end ChLaw.BillLint.Upcoming")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -362,8 +416,9 @@ def main():
             "fedlex": meta.get("eli", ""),
         })
 
-    # 3. Baseline faults (from already-computed results/faults_raw.json)
+    # 3. Baseline faults and valid refs
     base_faults = json.loads((results_dir / "faults_raw.json").read_text(encoding="utf-8"))
+    valid_refs = json.loads((results_dir / "valid_refs.json").read_text(encoding="utf-8"))
     base_keys = {fault_key(f) for f in base_faults}
 
     # 4. Build post-consolidation world (swap all future docs in for DE, FR, IT)
@@ -383,19 +438,31 @@ def main():
 
     post_keys = {fault_key(f) for f in post_faults}
 
-    introduced = [f for f in post_faults if fault_key(f) not in base_keys]
+    raw_introduced = [f for f in post_faults if fault_key(f) not in base_keys]
     resolved = [f for f in base_faults if fault_key(f) not in post_keys]
 
-    # Tag whether introduced fault is cross-act impact (citing act wasn't even modified!) vs intra-act
-    for f in introduced:
+    # Filter out false cross-act breakages where the citing act itself is scheduled to sunset/repeal
+    # BEFORE the target amendment's effective date (e.g. old PatV SR 232.141 ending 2026-12-31 vs PatG 2027-01-01; Issue #9).
+    introduced = []
+    excluded_sunsetting_callers = 0
+    for f in raw_introduced:
         ev = f.get("evidence", {})
         dst_sr = ev.get("dst_sr", "")
+        src_meta = catalog["active_by_sr"].get(f["sr"], {})
+        dst_meta = catalog["active_by_sr"].get(dst_sr or f["sr"], {})
+        src_end = src_meta.get("date_end", "") or ""
+        dst_fdate = dst_meta.get("future_date", "") or ""
+        if f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and f["sr"] not in future_srs and src_end and dst_fdate and src_end < dst_fdate:
+            excluded_sunsetting_callers += 1
+            continue
         if f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs and f["sr"] not in future_srs:
             f["impact_type"] = "cross_act_unmodified_caller"
         elif f["sr"] in future_srs:
             f["impact_type"] = "modified_act"
         else:
             f["impact_type"] = "other"
+        f["src_date_end"] = src_end
+        introduced.append(f)
 
     intro_by_kind = defaultdict(int)
     res_by_kind = defaultdict(int)
@@ -412,6 +479,7 @@ def main():
         cur_by_lang["de"],
         fut_by_lang["de"],
         intro_refs,
+        valid_refs,
         catalog,
     )
 
@@ -423,6 +491,7 @@ def main():
         "total_repealed_arts": sum(a["repealed_arts"] for a in act_diffs),
         "total_modified_arts": sum(a["modified_arts"] for a in act_diffs),
         "introduced_faults_count": len(introduced),
+        "excluded_sunsetting_callers": excluded_sunsetting_callers,
         "resolved_faults_count": len(resolved),
         "introduced_by_kind": dict(sorted(intro_by_kind.items())),
         "resolved_by_kind": dict(sorted(res_by_kind.items())),
@@ -439,6 +508,7 @@ def main():
                 "detail": f["detail"],
                 "quote": f.get("quote", "")[:220],
                 "impact_type": f.get("impact_type", ""),
+                "src_date_end": f.get("src_date_end", ""),
                 "future_date": catalog["active_by_sr"].get(
                     f.get("evidence", {}).get("dst_sr") or f["sr"], {}
                 ).get("future_date", ""),

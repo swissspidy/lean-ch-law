@@ -7,10 +7,12 @@ mutants while ACCEPTING 100% of unmutated controls and neutral edits.
 """
 
 import json
+import os
 import re
 import subprocess
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,65 +33,60 @@ def run_lean(path: Path) -> tuple[bool, float, str]:
 
 
 def main():
-    runs = []
+    jobs: list[tuple[int, str, str, str, Path]] = []
     with tempfile.TemporaryDirectory(prefix="chlaw_mut_") as td:
         tmp = Path(td)
 
-        # 1. Ref modules: test control + path mutation + status mutation
+        def add_job(module: str, cls: str, expected: str, fname: str, code: str):
+            p = tmp / fname
+            p.write_text(code, encoding="utf-8")
+            jobs.append((len(jobs), module, cls, expected, p))
+
+        # 1. Ref modules: test control + path mutation + index mutation + neutral edit
         ref_files = sorted((ROOT / "ChLaw/Refs").glob("Sr*.lean"))[:5]
         for rf in ref_files:
             src = rf.read_text(encoding="utf-8")
-            # Control (unmutated)
-            ctrl = tmp / f"ctrl_{rf.name}"
-            ctrl.write_text(src, encoding="utf-8")
-            ok, dt, _ = run_lean(ctrl)
-            runs.append({"module": f"Refs/{rf.name}", "class": "control", "expected": "pass", "passed": ok, "sec": round(dt, 2)})
+            add_job(f"Refs/{rf.name}", "control", "pass", f"ctrl_{rf.name}", src)
 
-            # Mutant A: corrupt a dst path to nonexistent "zz99"
             m_path = re.sub(r'dst := \{ art := ([^,]+), path := "([^"]*)", idx := ([^}]+) \}',
                             r'dst := { art := \1, path := "zz99", idx := \3 }', src, count=1)
             if m_path != src:
-                mp = tmp / f"mut_path_{rf.name}"
-                mp.write_text(m_path, encoding="utf-8")
-                ok, dt, _ = run_lean(mp)
-                runs.append({"module": f"Refs/{rf.name}", "class": "mut-ref-path", "expected": "reject", "passed": not ok, "sec": round(dt, 2)})
+                add_job(f"Refs/{rf.name}", "mut-ref-path", "reject", f"mut_path_{rf.name}", m_path)
 
-            # Mutant B: corrupt a dst idx to out-of-bounds `some 9999`
             m_idx = re.sub(r'dst := \{ art := ([^,]+), path := "([^"]*)", idx := ([^}]+) \}',
                            r'dst := { art := \1, path := "\2", idx := some 9999 }', src, count=1)
             if m_idx != src:
-                mi = tmp / f"mut_idx_{rf.name}"
-                mi.write_text(m_idx, encoding="utf-8")
-                ok, dt, _ = run_lean(mi)
-                runs.append({"module": f"Refs/{rf.name}", "class": "mut-ref-idx", "expected": "reject", "passed": not ok, "sec": round(dt, 2)})
+                add_job(f"Refs/{rf.name}", "mut-ref-idx", "reject", f"mut_idx_{rf.name}", m_idx)
 
-            # Neutral edit: add a comment & harmless extra theorem-independent def
             m_neut = src + "\n-- neutral edit\ndef neutralMarker : Nat := 42\n"
-            mn = tmp / f"neut_{rf.name}"
-            mn.write_text(m_neut, encoding="utf-8")
-            ok, dt, _ = run_lean(mn)
-            runs.append({"module": f"Refs/{rf.name}", "class": "neutral", "expected": "pass", "passed": ok, "sec": round(dt, 2)})
+            add_job(f"Refs/{rf.name}", "neutral", "pass", f"neut_{rf.name}", m_neut)
 
-        # 2. Fault modules: test control + evidence corruption for every fault family
+        # 2. Fault modules: pick smallest representative shard per family so every evidence & binding
+        # mutation class is exercised cleanly without redundant multi-minute runs on 100-fault shards.
         faults_dir = ROOT / "ChLaw/Faults"
         fault_files = []
         for pattern, limit in [
             ("Numbering*.lean", 1),
             ("Wording*.lean", 1),
-            ("Parity*.lean", 2),
-            ("RefSr*.lean", 3),
+            ("Parity*.lean", 1),
+            ("RefSr*.lean", 2),
         ]:
-            fault_files.extend(sorted(faults_dir.glob(pattern))[:limit])
+            cands = sorted(faults_dir.glob(pattern), key=lambda p: p.stat().st_size)
+            fault_files.extend(cands[:limit])
+        # Also include a RefSr shard containing repealedSr / missingSr if not already selected
+        for extra in sorted(faults_dir.glob("RefSr*.lean"), key=lambda p: p.stat().st_size):
+            if extra not in fault_files and (".repealedSr" in extra.read_text(encoding="utf-8") or ".missingSr" in extra.read_text(encoding="utf-8")):
+                fault_files.append(extra)
+                break
+
+        meta_mutated_once = False
+        dstsr_mutated_once = False
         for ff in fault_files:
             if not ff.exists():
                 continue
             src = ff.read_text(encoding="utf-8")
-            ctrl = tmp / f"ctrl_f_{ff.name}"
-            ctrl.write_text(src, encoding="utf-8")
-            ok, dt, _ = run_lean(ctrl)
-            runs.append({"module": f"Faults/{ff.name}", "class": "control", "expected": "pass", "passed": ok, "sec": round(dt, 2)})
+            add_job(f"Faults/{ff.name}", "control", "pass", f"ctrl_f_{ff.name}", src)
 
-            # Targeted evidence mutations per fault kind
             mutations = [
                 ("mut-missing-sub", r'\.missingSub (\S+) "([^"]+)"', r'.missingSub \1 ""'),
                 ("mut-inactive-sub", r'\.inactiveSub (\S+) "([^"]*)"', r'.inactiveSub \1 "zz99"'),
@@ -97,20 +94,92 @@ def main():
                 ("mut-repealed-sr", r'\.repealedSr "([^"]+)" \S+', r'.repealedSr "101" ChLaw.Catalog.srCat_10'),
                 ("mut-missing-sr", r'\.missingSr "([^"]+)" \S+', r'.missingSr "101" ChLaw.Catalog.srCat_10'),
                 ("mut-duplicate", r'\.duplicate (\S+) "([^"]+)"', r'.duplicate \1 "zz99"'),
-                ("mut-gap", r'\.gap (\S+) "([^"]+)" "([^"]+)" "([^"]+)"', r'.gap \1 "zz98" "\3" "zz99"'),
+                ("mut-gap-order", r'\.gap (\S+) "([^"]+)" "([^"]+)" "([^"]+)"', r'.gap \1 "\4" "\3" "\2"'),
                 ("mut-parens", r'\.parens \[[^\]]+\]', r".parens ['(', ')']"),
                 ("mut-lang-art", r'\.langArtMismatch \.(\w+) \.(\w+)', r'.langArtMismatch .\1 .\1'),
                 ("mut-lang-sub", r'\.langSubMismatch \.(\w+) \.(\w+)', r'.langSubMismatch .\1 .\1'),
-                ("mut-lang-ref", r'\.langRefMismatch \.(\w+) \.(\w+) \[[^\]]*\] \[[^\]]*\]', r'.langRefMismatch .\1 .\2 ["art:1"] ["art:1"]'),
-                ("mut-lang-num", r'\.langNumMismatch \.(\w+) \.(\w+) \[[^\]]*\] \[[^\]]*\]', r'.langNumMismatch .\1 .\2 ["days:14"] ["days:14"]'),
             ]
+            # Run metadata/binding mutations on the first fast Parity / RefSr shard
+            if not meta_mutated_once and (ff.name.startswith("RefSr") or ff.name.startswith("Parity")):
+                meta_mutated_once = True
+                mutations += [
+                    ("mut-kind-mismatch", r'kind := \.(danglingRef|refToInactive|duplicateDesignation|designationGap|punctuation|trilingualArtMissing|trilingualSubMismatch)', r'kind := .wordingSlip'),
+                    ("mut-sr-mismatch", r'sr := "([^"]+)"', r'sr := "999.999"'),
+                    ("mut-site-mismatch", r'site := "SR ([^"]+)"', r'site := "SR 999.999 Art. 1"'),
+                ]
+            # dstSr is checked by Evidence.matchesSite on reference faults (missingSub/inactiveSub/missingArt/repealedSr/missingSr)
+            if not dstsr_mutated_once and ff.name.startswith("RefSr"):
+                dstsr_mutated_once = True
+                mutations.append(("mut-dstsr-mismatch", r'dstSr := "([^"]+)"', r'dstSr := "999.999"'))
             for label, pat, repl in mutations:
                 mut_src, n = re.subn(pat, repl, src, count=1)
-                if n > 0:
-                    mf = tmp / f"{label}_{ff.name}"
-                    mf.write_text(mut_src, encoding="utf-8")
-                    ok, dt, _ = run_lean(mf)
-                    runs.append({"module": f"Faults/{ff.name}", "class": label, "expected": "reject", "passed": not ok, "sec": round(dt, 2)})
+                if n > 0 and mut_src != src:
+                    add_job(f"Faults/{ff.name}", label, "reject", f"{label}_{ff.name}", mut_src)
+
+        # 3. Pre-enactment BillLint/Upcoming.lean control + mutation
+        up_file = ROOT / "ChLaw/BillLint/Upcoming.lean"
+        if up_file.exists():
+            src = up_file.read_text(encoding="utf-8")
+            add_job("BillLint/Upcoming.lean", "control", "pass", "ctrl_Upcoming.lean", src)
+            mut_up, n = re.subn(r'catches_breakage : \(([^)]+)\)\.length = (\d+)', r'catches_breakage : (\1).length = 999', src, count=1)
+            if n > 0:
+                add_job("BillLint/Upcoming.lean", "mut-upcoming-count", "reject", "mut_Upcoming.lean", mut_up)
+
+        # 4. Standalone kernel invariant rejection probes (Issues #1, #2, #5)
+        kernel_probes = [
+            (
+                "mut-kernel-mechanical",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def f : Fault := { kind := .staleName, sr := "642.11", dstSr := "642.11", site := "SR 642.11 Art. 133", quote := "", detail := "", evidence := .mechanical "stale" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-unparsed-sub",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def a : Art := { id := "SR 281.1 Art. 219", sr := "281.1", num := "219", status := .inForce, subs := [], parsedSubs := false }\n'
+                'def f : Fault := { kind := .danglingRef, sr := "220", dstSr := "281.1", site := "SR 220 Art. 1", quote := "", detail := "", evidence := .missingSub a "4" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-lang-relabel",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def a1 : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .de }\n'
+                'def a2 : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [], lang := .de }\n'
+                'def f : Fault := { kind := .trilingualSubMismatch, sr := "220", dstSr := "220", site := "SR 220 Art. 1", quote := "", detail := "", evidence := .langSubMismatch .de .fr a1 a2 "1" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-part-mismatch",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def a1 : Art := { id := "SR 210 Art. 52", sr := "210", num := "52", status := .inForce, subs := [("1", .inForce)], lang := .de, part := "" }\n'
+                'def a2 : Art := { id := "SR 210 [SchlT] Art. 52", sr := "210", num := "52", status := .inForce, subs := [], lang := .fr, part := "SchlT" }\n'
+                'def f : Fault := { kind := .trilingualSubMismatch, sr := "210", dstSr := "210", site := "SR 210 Art. 52", quote := "", detail := "", evidence := .langSubMismatch .de .fr a1 a2 "1" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+            (
+                "mut-kernel-gtr-j",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, subs := [("i", .inForce), ("k", .inForce)] }\n'
+                'def f : Fault := { kind := .designationGap, sr := "220", dstSr := "220", site := "SR 220 Art. 1", quote := "", detail := "", evidence := .gap a "i" "j" "k" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
+        ]
+        for label, code in kernel_probes:
+            add_job("Kernel/Fault.lean", label, "reject", f"{label}.lean", code)
+
+        workers = min(8, os.cpu_count() or 4)
+        print(f"Running {len(jobs)} Lean 4 mutation tests across {workers} workers...", flush=True)
+        results_by_idx: dict[int, dict] = {}
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            fut_map = {ex.submit(run_lean, p): (idx, mod, cls, exp) for idx, mod, cls, exp, p in jobs}
+            for fut in as_completed(fut_map):
+                idx, mod, cls, exp = fut_map[fut]
+                ok, dt, _ = fut.result()
+                passed = ok if exp == "pass" else (not ok)
+                results_by_idx[idx] = {
+                    "module": mod, "class": cls, "expected": exp, "passed": passed, "sec": round(dt, 2),
+                }
+        runs = [results_by_idx[i] for i in range(len(jobs))]
 
     controls = [r for r in runs if r["class"] == "control"]
     neutrals = [r for r in runs if r["class"] == "neutral"]
@@ -131,7 +200,7 @@ def main():
     print(json.dumps({k: v for k, v in summary.items() if k != "runs"}, indent=2))
     for r in runs:
         status = "OK" if r["passed"] else "FAIL"
-        print(f"  [{status}] {r['module']:24s} {r['class']:18s} expected={r['expected']:6s} ({r['sec']}s)")
+        print(f"  [{status}] {r['module']:24s} {r['class']:24s} expected={r['expected']:6s} ({r['sec']}s)")
 
 
 if __name__ == "__main__":

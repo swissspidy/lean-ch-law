@@ -63,11 +63,12 @@ def sr_safe(sr: str) -> str:
     return "sr_" + re.sub(r"[^0-9A-Za-z]", "_", sr)
 
 
-def art_ident(sr: str, art_num: str, lang: str = "de") -> str:
+def art_ident(sr: str, art_num: str, lang: str = "de", part: str = "") -> str:
     suf = "" if lang == "de" else f"_{lang}"
     s_part = re.sub(r"[^0-9A-Za-z]", "_", sr)
+    p_part = ("_" + re.sub(r"[^0-9A-Za-z]", "_", part)) if part else ""
     a_part = re.sub(r"[^0-9A-Za-z]", "_", art_num)
-    return f"a_{s_part}_{a_part}{suf}"
+    return f"a_{s_part}{p_part}_{a_part}{suf}"
 
 
 def sr_domain(sr: str) -> str:
@@ -88,14 +89,24 @@ def status_lean(st: str) -> str:
     }.get(st, ".unknown")
 
 
-def emit_art_def(ident: str, sr: str, art: dict) -> str:
+def emit_art_def(ident: str, sr: str, art: dict, lang: str = "de") -> str:
     subs_str = ", ".join(f"({lean_str(p)}, {status_lean(st)})" for p, st in art["subs"])
     anum = art["num"]
-    full_id = f"SR {sr} Art. {anum}"
+    part = art.get("part", "")
+    parsed_subs = "true" if art.get("parsed_subs", True) else "false"
+    full_id = f"SR {sr} [{part}] Art. {anum}" if part else f"SR {sr} Art. {anum}"
+    extra = []
+    if lang != "de":
+        extra.append(f"lang := .{lang}")
+    if part:
+        extra.append(f"part := {lean_str(part)}")
+    if parsed_subs == "false":
+        extra.append("parsedSubs := false")
+    extra_str = (", " + ", ".join(extra)) if extra else ""
     return (
         f"def {ident} : Art :=\n"
         f"  {{ id := {lean_str(full_id)}, sr := {lean_str(sr)}, "
-        f"num := {lean_str(anum)}, status := {status_lean(art['status'])}, subs := [{subs_str}] }}\n"
+        f"num := {lean_str(anum)}, status := {status_lean(art['status'])}, subs := [{subs_str}]{extra_str} }}\n"
     )
 
 
@@ -126,33 +137,45 @@ def main():
     for sr in sorted(docs_de.keys()):
         by_bucket[sr_bucket(sr)].append(sr)
 
+    # Only structurally kernel-checkable faults (basis == "proved") enter Lean proof modules (#1).
     proved_faults = [f for f in faults if f.get("basis") == "proved"]
 
-    # 1. Emit ChLaw/Catalog.lean (partitioned by 2-digit SR prefix for instant kernel decide)
+    # 1. Emit ChLaw/Catalog.lean (partitioned by 2-digit SR prefix with otherKnown, fixes #6/#8)
     cat_lines = ["import ChLaw.Kernel.Index", "", "namespace ChLaw.Catalog", ""]
     active_by_b: dict[str, list[str]] = defaultdict(list)
     repealed_by_b: dict[str, list[str]] = defaultdict(list)
+    other_by_b: dict[str, list[str]] = defaultdict(list)
     for sr in sorted(catalog["active_by_sr"].keys()):
         active_by_b[sr_bucket(sr)].append(sr)
     for sr in sorted(catalog["repealed_only_srs"]):
         repealed_by_b[sr_bucket(sr)].append(sr)
-    all_buckets = sorted(set(active_by_b) | set(repealed_by_b))
+    other_known_all = sorted(
+        set(catalog.get("not_yet_in_force_srs", [])) | set(catalog.get("other_known_srs", []))
+    )
+    for sr in other_known_all:
+        other_by_b[sr_bucket(sr)].append(sr)
+
+    all_buckets = sorted(set(active_by_b) | set(repealed_by_b) | set(other_by_b))
     for b in all_buckets:
         act_l = ", ".join(lean_str(x) for x in active_by_b[b])
         rep_l = ", ".join(lean_str(x) for x in repealed_by_b[b])
-        cat_lines.append(f"def srCat_{b} : SrCatalog := {{ active := [{act_l}], repealed := [{rep_l}] }}")
+        oth_l = ", ".join(lean_str(x) for x in other_by_b[b])
+        cat_lines.append(
+            f"def srCat_{b} : SrCatalog := {{ active := [{act_l}], repealed := [{rep_l}], otherKnown := [{oth_l}] }}"
+        )
     cat_lines += ["", "end ChLaw.Catalog"]
     write_if_changed(root / "ChLaw/Catalog.lean", "\n".join(cat_lines) + "\n")
 
-    # 2. Emit ChLaw/Acts/Sr{bucket}.lean (2-digit SR buckets for fast parallel compilation across all 2,001 acts)
+    # 2. Emit ChLaw/Acts/Sr{bucket}.lean (2-digit SR buckets, zero duplicate (sr, part, num) keys; fixes #2)
     acts_dir = root / "ChLaw/Acts"
     acts_dir.mkdir(parents=True, exist_ok=True)
-    eid_num_cands: dict[tuple[str, str, str, str], list[tuple[str, dict]]] = defaultdict(list)
-    eid_id_map: dict[tuple[str, str, str], str] = {}
-    num_id_map: dict[tuple[str, str, str], str] = {}
+    eid_part_cands: dict[tuple[str, str, str, str, str], list[tuple[str, dict]]] = defaultdict(list)
+    eid_id_map: dict[tuple[str, str, str, str], str] = {}
+    num_id_map: dict[tuple[str, str, str, str], str] = {}
     act_idx_map: dict[str, str] = {}
     act_modules: list[str] = []
     act_files_kept: set[str] = {"ParityLangs.lean"}
+    duplicate_key_violations: list[tuple[str, str, str]] = []
 
     for b in sorted(by_bucket.keys()):
         mod = f"Sr{b}"
@@ -168,9 +191,16 @@ def main():
         emitted_idents: set[str] = set()
         for sr in by_bucket[b]:
             doc = docs_de[sr]
-            all_nums = []
+            all_main_nums = []
+            seen_part_num: set[tuple[str, str]] = set()
             for a in doc["articles"]:
-                ident = art_ident(sr, a["num"], "de")
+                part = a.get("part", "")
+                pk = (part, a["num"].lower())
+                if pk in seen_part_num:
+                    duplicate_key_violations.append((sr, part, a["num"]))
+                seen_part_num.add(pk)
+
+                ident = art_ident(sr, a["num"], "de", part)
                 base_ident = ident
                 k = 2
                 while ident in emitted_idents:
@@ -178,24 +208,26 @@ def main():
                     k += 1
                 emitted_idents.add(ident)
                 fq = f"ChLaw.Acts.{mod}.{ident}"
-                lines.append(emit_art_def(ident, sr, a))
+                lines.append(emit_art_def(ident, sr, a, "de"))
                 if a["eid"]:
-                    eid_num_cands[(sr, a["eid"], a["num"].lower(), "de")].append((fq, a))
-                    ek = (sr, a["eid"], "de")
+                    eid_part_cands[(sr, part, a["eid"], a["num"].lower(), "de")].append((fq, a))
+                    ek = (sr, part, a["eid"], "de")
                     if ek not in eid_id_map or a["status"] == "inForce":
                         eid_id_map[ek] = fq
                 for en in a["expanded_nums"]:
-                    key = (sr, en.lower(), "de")
+                    key = (sr, part, en.lower(), "de")
                     if key not in num_id_map or a["status"] == "inForce":
                         num_id_map[key] = fq
-                    all_nums.append(en.lower())
-                key_main = (sr, a["num"].lower(), "de")
+                    if part == "":
+                        all_main_nums.append(en.lower())
+                key_main = (sr, part, a["num"].lower(), "de")
                 if key_main not in num_id_map or a["status"] == "inForce":
                     num_id_map[key_main] = fq
-                all_nums.append(a["num"].lower())
+                if part == "":
+                    all_main_nums.append(a["num"].lower())
 
             idx_name = f"idx_{sr_safe(sr)}"
-            uniq_nums = sorted(set(all_nums))
+            uniq_nums = sorted(set(all_main_nums))
             nums_l = ", ".join(lean_str(x) for x in uniq_nums)
             lines.append(f"def {idx_name} : ActIndex := {{ sr := {lean_str(sr)}, articles := [{nums_l}] }}")
             lines.append("")
@@ -204,44 +236,53 @@ def main():
         lines.append(f"end ChLaw.Acts.{mod}")
         write_if_changed(acts_dir / f"{mod}.lean", "\n".join(lines) + "\n")
 
-    # 2b. Emit ChLaw/Acts/ParityLangs.lean
-    parity_needed: set[tuple[str, str, str, str]] = set()
+    if duplicate_key_violations:
+        raise RuntimeError(
+            f"Duplicate (sr, part, num) articles found ({len(duplicate_key_violations)}): {duplicate_key_violations[:10]}"
+        )
+
+    # 2b. Emit ChLaw/Acts/ParityLangs.lean with explicit lang, part, and parsedSubs (#1/#2/#5)
+    parity_needed: set[tuple[str, str, str, str, str]] = set()
     for f in proved_faults:
         ev = f["evidence"]
         if ev["type"] in ("langArtMismatch", "langSubMismatch"):
             eid = ev.get("eid") or f.get("art_eid", "")
+            part = ev.get("part", f.get("part", ""))
             for lk in ("langA", "langB"):
                 lang = ev[lk]
-                if lang != "de" or (ev["sr"], eid, "de") not in eid_id_map:
-                    parity_needed.add((ev["sr"], eid, ev["art_num"], lang))
+                if lang != "de" or (ev["sr"], part, eid, "de") not in eid_id_map:
+                    parity_needed.add((ev["sr"], part, eid, ev["art_num"], lang))
 
     pl_lines = ["import ChLaw.Kernel.Basic", "", "namespace ChLaw.Acts.ParityLangs", ""]
     pl_emitted: set[str] = set()
-    for sr, eid, art_num, lang in sorted(parity_needed):
+    for sr, part, eid, art_num, lang in sorted(parity_needed):
         doc_l = docs_by_lang.get(lang, {}).get(sr)
         found_art = None
         if doc_l and eid:
-            found_art = next((a for a in doc_l["articles"] if a["eid"] == eid), None)
+            found_art = next((a for a in doc_l["articles"] if a.get("part", "") == part and a["eid"] == eid), None)
         if found_art is None:
-            found_art = {"num": art_num, "status": "repealed", "subs": []}
+            found_art = {"num": art_num, "part": part, "status": "repealed", "subs": [], "parsed_subs": True}
         else:
-            found_art = dict(found_art, num=art_num)
-        ident = art_ident(sr, f"{eid}_{art_num}", lang)
+            found_art = dict(found_art, num=art_num, part=part)
+        ident = art_ident(sr, f"{eid}_{art_num}", lang, part)
         base = ident
         k = 2
         while ident in pl_emitted:
             ident = f"{base}_{k}"
             k += 1
         pl_emitted.add(ident)
-        pl_lines.append(emit_art_def(ident, sr, found_art))
-        eid_id_map[(sr, eid, lang)] = f"ChLaw.Acts.ParityLangs.{ident}"
+        pl_lines.append(emit_art_def(ident, sr, found_art, lang))
+        eid_id_map[(sr, part, eid, lang)] = f"ChLaw.Acts.ParityLangs.{ident}"
     pl_lines += ["", "end ChLaw.Acts.ParityLangs"]
     write_if_changed(acts_dir / "ParityLangs.lean", "\n".join(pl_lines) + "\n")
     clean_stale_lean(acts_dir, act_files_kept)
 
-    def resolve_art(sr: str, eid: str, art_num: str, lang: str = "de", path: str = "", idx: int | None = None, require_live: bool = False) -> str | None:
-        if eid and (sr, eid, art_num.lower(), lang) in eid_num_cands:
-            cands = eid_num_cands[(sr, eid, art_num.lower(), lang)]
+    def resolve_art(
+        sr: str, part: str, eid: str, art_num: str, lang: str = "de",
+        path: str = "", idx: int | None = None, require_live: bool = False,
+    ) -> str | None:
+        if eid and (sr, part, eid, art_num.lower(), lang) in eid_part_cands:
+            cands = eid_part_cands[(sr, part, eid, art_num.lower(), lang)]
             if len(cands) == 1:
                 return cands[0][0]
             for fq, a in cands:
@@ -254,9 +295,9 @@ def main():
                 else:
                     return fq
             return cands[-1][0]
-        if eid and (sr, eid, lang) in eid_id_map:
-            return eid_id_map[(sr, eid, lang)]
-        return num_id_map.get((sr, art_num.lower(), lang))
+        if eid and (sr, part, eid, lang) in eid_id_map:
+            return eid_id_map[(sr, part, eid, lang)]
+        return num_id_map.get((sr, part, art_num.lower(), lang))
 
     # 3. Emit ChLaw/Refs/Sr{bucket}.lean (sharded cleanly by 2-digit bucket, max 1200 refs/file)
     refs_dir = root / "ChLaw/Refs"
@@ -272,11 +313,16 @@ def main():
 
     for b in sorted(refs_by_b.keys()):
         b_refs = refs_by_b[b]
-        # Pre-resolve entries with their needed buckets
         resolved_all: list[tuple[str, str, str]] = []
         for r in b_refs:
-            src_id = resolve_art(r["src_sr"], r.get("src_eid", ""), r["src_art"], "de", r["src_path"], r["src_idx"], False)
-            dst_id = resolve_art(r["dst_sr"], r.get("dst_eid", ""), r["dst_art"], "de", r["dst_path"], r["dst_idx"], True)
+            src_id = resolve_art(
+                r["src_sr"], r.get("src_part", ""), r.get("src_eid", ""),
+                r["src_art"], "de", r["src_path"], r["src_idx"], False,
+            )
+            dst_id = resolve_art(
+                r["dst_sr"], r.get("dst_part", ""), r.get("dst_eid", ""),
+                r["dst_art"], "de", r["dst_path"], r["dst_idx"], True,
+            )
             if not src_id or not dst_id:
                 continue
             s_idx = f"some {r['src_idx']}" if r["src_idx"] is not None else "none"
@@ -292,15 +338,15 @@ def main():
 
         num_parts = (len(resolved_all) + max_refs_per_file - 1) // max_refs_per_file
         for pi in range(num_parts):
-            part = resolved_all[pi * max_refs_per_file: (pi + 1) * max_refs_per_file]
+            part_slice = resolved_all[pi * max_refs_per_file: (pi + 1) * max_refs_per_file]
             mod = f"Sr{b}" if num_parts == 1 else f"Sr{b}_{pi}"
-            needed_bs = sorted({sb for sb, _, _ in part} | {db for _, db, _ in part})
+            needed_bs = sorted({sb for sb, _, _ in part_slice} | {db for _, db, _ in part_slice})
             lines = ["import ChLaw.Kernel.Basic"] + [f"import ChLaw.Acts.Sr{nb}" for nb in needed_bs]
             lines += ["", f"namespace ChLaw.Refs.{mod}", ""]
 
             chunk_size = 200
-            for ci in range(0, len(part), chunk_size):
-                chunk = [e for _, _, e in part[ci: ci + chunk_size]]
+            for ci in range(0, len(part_slice), chunk_size):
+                chunk = [e for _, _, e in part_slice[ci: ci + chunk_size]]
                 cid = ci // chunk_size
                 lines.append(f"def refs_{cid} : List Ref := [")
                 lines.append(",\n".join(chunk))
@@ -346,76 +392,83 @@ def main():
             f_buckets: set[str] = set()
             f_cat = False
             f_pl = False
+            dst_sr = f.get("dst_sr", f["sr"])
 
             if et == "missingSub":
-                aid = resolve_art(ev["dst_sr"], ev.get("dst_eid", ""), ev["dst_art"], "de")
+                aid = resolve_art(ev["dst_sr"], ev.get("dst_part", ""), ev.get("dst_eid", ""), ev["dst_art"], "de")
                 if aid:
                     f_buckets.add(sr_bucket(ev["dst_sr"]))
                     ev_lean = f".missingSub {aid} {lean_str(ev['path'])}"
+                    dst_sr = ev["dst_sr"]
             elif et == "inactiveSub":
-                aid = resolve_art(ev["dst_sr"], ev.get("dst_eid", ""), ev["dst_art"], "de")
+                aid = resolve_art(ev["dst_sr"], ev.get("dst_part", ""), ev.get("dst_eid", ""), ev["dst_art"], "de")
                 if aid:
                     f_buckets.add(sr_bucket(ev["dst_sr"]))
                     ev_lean = f".inactiveSub {aid} {lean_str(ev['path'])}"
+                    dst_sr = ev["dst_sr"]
             elif et == "missingArt":
                 idx_id = act_idx_map.get(ev["dst_sr"])
                 if idx_id:
                     f_buckets.add(sr_bucket(ev["dst_sr"]))
                     ev_lean = f".missingArt {lean_str(ev['dst_art'].lower())} {idx_id}"
+                    dst_sr = ev["dst_sr"]
             elif et == "repealedSr":
                 f_cat = True
                 b = sr_bucket(ev["cited_sr"])
                 ev_lean = f".repealedSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
+                dst_sr = ev["cited_sr"]
             elif et == "missingSr":
                 f_cat = True
                 b = sr_bucket(ev["cited_sr"])
                 ev_lean = f".missingSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
+                dst_sr = ev["cited_sr"]
             elif et == "duplicate":
-                aid = resolve_art(ev["sr"], f.get("art_eid", ""), ev["art_num"], "de")
+                part = ev.get("part", f.get("part", ""))
+                aid = resolve_art(ev["sr"], part, f.get("art_eid", ""), ev["art_num"], "de")
                 if aid:
                     f_buckets.add(sr_bucket(ev["sr"]))
                     ev_lean = f".duplicate {aid} {lean_str(ev['path'])}"
+                    dst_sr = ev["sr"]
             elif et == "gap":
-                aid = resolve_art(ev["sr"], f.get("art_eid", ""), ev["art_num"], "de")
+                part = ev.get("part", f.get("part", ""))
+                aid = resolve_art(ev["sr"], part, f.get("art_eid", ""), ev["art_num"], "de")
                 if aid:
                     f_buckets.add(sr_bucket(ev["sr"]))
                     ev_lean = f".gap {aid} {lean_str(ev['before'])} {lean_str(ev['skipped'])} {lean_str(ev['after'])}"
+                    dst_sr = ev["sr"]
             elif et == "parens":
                 ev_lean = f".parens {lean_char_list(ev['chars'])}"
+                dst_sr = f["sr"]
             elif et == "langArtMismatch":
                 eid = ev.get("eid") or f.get("art_eid", "")
-                a1 = resolve_art(ev["sr"], eid, ev["art_num"], ev["langA"])
-                a2 = resolve_art(ev["sr"], eid, ev["art_num"], ev["langB"])
+                part = ev.get("part", f.get("part", ""))
+                a1 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langA"])
+                a2 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langB"])
                 if a1 and a2:
                     if ".Acts.Sr" in a1 or ".Acts.Sr" in a2:
                         f_buckets.add(sr_bucket(ev["sr"]))
                     f_pl = True
                     ev_lean = f".langArtMismatch .{ev['langA']} .{ev['langB']} {a1} {a2}"
+                    dst_sr = ev["sr"]
             elif et == "langSubMismatch":
                 eid = ev.get("eid") or f.get("art_eid", "")
-                a1 = resolve_art(ev["sr"], eid, ev["art_num"], ev["langA"])
-                a2 = resolve_art(ev["sr"], eid, ev["art_num"], ev["langB"])
+                part = ev.get("part", f.get("part", ""))
+                a1 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langA"])
+                a2 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langB"])
                 if a1 and a2:
                     if ".Acts.Sr" in a1 or ".Acts.Sr" in a2:
                         f_buckets.add(sr_bucket(ev["sr"]))
                     f_pl = True
                     ev_lean = f".langSubMismatch .{ev['langA']} .{ev['langB']} {a1} {a2} {lean_str(ev['path'])}"
-            elif et == "langRefMismatch":
-                r1 = ", ".join(lean_str(x) for x in ev["refsA"])
-                r2 = ", ".join(lean_str(x) for x in ev["refsB"])
-                ev_lean = f".langRefMismatch .{ev['langA']} .{ev['langB']} [{r1}] [{r2}]"
-            elif et == "langNumMismatch":
-                n1 = ", ".join(lean_str(x) for x in ev["numsA"])
-                n2 = ", ".join(lean_str(x) for x in ev["numsB"])
-                ev_lean = f".langNumMismatch .{ev['langA']} .{ev['langB']} [{n1}] [{n2}]"
+                    dst_sr = ev["sr"]
 
             if ev_lean is None:
                 continue
 
             entry = (
-                f"  {{ kind := .{f['kind']}, sr := {lean_str(f['sr'])}, site := {lean_str(f['site'])}, "
-                f"quote := {lean_str(f['quote'][:200])}, detail := {lean_str(f['detail'][:200])}, "
-                f"evidence := {ev_lean} }}"
+                f"  {{ kind := .{f['kind']}, sr := {lean_str(f['sr'])}, dstSr := {lean_str(dst_sr)}, "
+                f"site := {lean_str(f['site'])}, quote := {lean_str(f['quote'][:200])}, "
+                f"detail := {lean_str(f['detail'][:200])}, evidence := {ev_lean} }}"
             )
             prepared.append((f_buckets, f_cat, f_pl, entry))
 
@@ -424,11 +477,11 @@ def main():
 
         num_parts = (len(prepared) + max_faults_per_file - 1) // max_faults_per_file
         for pi in range(num_parts):
-            part = prepared[pi * max_faults_per_file: (pi + 1) * max_faults_per_file]
+            part_slice = prepared[pi * max_faults_per_file: (pi + 1) * max_faults_per_file]
             mod_name = base_mod if num_parts == 1 else f"{base_mod}_{pi}"
-            needed_bs = sorted({b for bs, _, _, _ in part for b in bs})
-            needs_cat = any(c for _, c, _, _ in part)
-            needs_pl = any(pl for _, _, pl, _ in part)
+            needed_bs = sorted({b for bs, _, _, _ in part_slice for b in bs})
+            needs_cat = any(c for _, c, _, _ in part_slice)
+            needs_pl = any(pl for _, _, pl, _ in part_slice)
 
             lines = ["import ChLaw.Kernel.Fault"]
             if needs_cat:
@@ -443,15 +496,16 @@ def main():
                 lines += ["", "set_option maxRecDepth 8192", "", f"namespace ChLaw.Faults.{mod_name}", ""]
 
             chunk_size = 1 if base_mod == "Wording" else 20
-            for ci in range(0, len(part), chunk_size):
-                chunk = [e for _, _, _, e in part[ci: ci + chunk_size]]
+            for ci in range(0, len(part_slice), chunk_size):
+                chunk = [e for _, _, _, e in part_slice[ci: ci + chunk_size]]
                 cid = ci // chunk_size
                 lines.append(f"def faults_{cid} : List Fault := [")
                 lines.append(",\n".join(chunk))
                 lines.append("]")
                 lines.append(f"theorem faults_{cid}_ok : faults_{cid}.all Fault.ok = true := by decide")
                 lines.append(
-                    f"theorem faults_{cid}_proved : ∀ f ∈ faults_{cid}, f.evidence.check = true :="
+                    f"theorem faults_{cid}_proved : ∀ f ∈ faults_{cid}, "
+                    f"f.evidence.check = true ∧ f.evidence.matchesKind f.kind = true ∧ f.evidence.matchesSite f.sr f.dstSr f.site = true :="
                 )
                 lines.append(f"  Fault.all_ok faults_{cid}_ok")
                 lines.append("")
@@ -486,7 +540,7 @@ def main():
 
     write_if_changed(root / "ChLaw.lean", "\n".join(root_imports) + "\n")
     print(
-        f"Emitted Lean 4 modules: {len(act_modules)} Act buckets + ParityLangs, "
+        f"Emitted Lean 4 modules: {len(act_modules)} Act buckets + ParityLangs (0 duplicate (sr,part,num) keys), "
         f"{len(ref_modules)} Ref shards ({emitted_ref_count:,} verified Refs), "
         f"{len(fault_modules)} Fault shards ({emitted_fault_count:,} proved Faults)"
     )

@@ -90,12 +90,17 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
     print(f"    -> {len(rows)} act rows")
 
     acts: dict[str, dict] = {}
+    all_known_srs: set[str] = set()
     for r in rows:
         uri = r["act"]
         sr = r["sr"].strip()
+        all_known_srs.add(sr)
         status_uri = r.get("status", "")
         status_code = status_uri.rsplit("/", 1)[-1] if status_uri else ""
-        # 0 = in force, 1 = partially/not yet, 3 = repealed/no longer in force, 4 = other
+        date_entry = r.get("dateEntry", "")[:10]
+        date_end = r.get("dateEnd", "")[:10]
+
+        # Derive status: explicit enforcement-status first, then date fallback (fixes #6 & #8)
         if status_code == "0":
             status = "inForce"
         elif status_code == "3":
@@ -103,7 +108,14 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
         elif status_code == "1":
             status = "notYetInForce"
         else:
-            status = f"other_{status_code}" if status_code else "unknown"
+            if date_end and date_end < ref_date:
+                status = "repealed"
+            elif date_entry and date_entry > ref_date:
+                status = "notYetInForce"
+            elif date_entry and date_entry <= ref_date:
+                status = "inForce"
+            else:
+                status = f"other_{status_code}" if status_code else "unknown"
 
         entry = acts.setdefault(
             uri,
@@ -111,10 +123,11 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
                 "eli": uri,
                 "sr": sr,
                 "domestic": not sr.startswith("0."),
+                "is_cantonal_constitution": sr.startswith("131.2"),
                 "status": status,
                 "status_code": status_code,
-                "date_entry": r.get("dateEntry", ""),
-                "date_end": r.get("dateEnd", ""),
+                "date_entry": date_entry,
+                "date_end": date_end,
                 "titles": {},
                 "abbrs": {},
                 "xml": {},
@@ -123,17 +136,19 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
                 "future_date": "",
             },
         )
-        # Prefer inForce if multiple rows exist
+        # Prefer inForce if multiple rows exist; preserve earliest scheduled date_end
         if status == "inForce":
             entry["status"] = "inForce"
-            entry["status_code"] = "0"
+        if date_end and (not entry["date_end"] or date_end < entry["date_end"]):
+            entry["date_end"] = date_end
 
-    print("[2/4] Fetching titles & abbreviations (DE/FR/IT) for active acts...")
+    print("[2/4] Fetching titles & abbreviations (DE/FR/IT) for active acts (including missing inForceStatus)...")
     q_titles = """
 PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
 SELECT DISTINCT ?act ?lang ?title ?abbr WHERE {
   ?act a jolux:ConsolidationAbstract .
-  ?act jolux:inForceStatus <https://fedlex.data.admin.ch/vocabulary/enforcement-status/0> .
+  OPTIONAL { ?act jolux:inForceStatus ?status }
+  FILTER(!BOUND(?status) || ?status = <https://fedlex.data.admin.ch/vocabulary/enforcement-status/0>)
   ?act jolux:isRealizedBy ?expr .
   ?expr jolux:language ?lang .
   FILTER(?lang IN (
@@ -169,9 +184,10 @@ SELECT DISTINCT ?act ?lang ?title ?abbr WHERE {
 PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
+SELECT DISTINCT ?act ?dateApp ?dateEnd ?xmlUrl WHERE {{
   ?act a jolux:ConsolidationAbstract .
-  ?act jolux:inForceStatus <https://fedlex.data.admin.ch/vocabulary/enforcement-status/0> .
+  OPTIONAL {{ ?act jolux:inForceStatus ?status }}
+  FILTER(!BOUND(?status) || ?status = <https://fedlex.data.admin.ch/vocabulary/enforcement-status/0>)
   ?act jolux:classifiedByTaxonomyEntry ?tax .
   ?tax skos:notation ?sr .
   FILTER(!STRSTARTS(STR(?sr), "0."))
@@ -189,21 +205,27 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
 """
         xrows = sparql(q_cur, timeout=90)
         print(f"    -> {lang_code} current: {len(xrows)} XML rows", flush=True)
-        best_cur: dict[str, tuple[str, int, str]] = {}
+        best_cur: dict[str, tuple[str, int, str, str]] = {}
         for r in xrows:
             uri = r["act"]
             d = r["dateApp"][:10]
+            dend = r.get("dateEnd", "")[:10]
             url = r["xmlUrl"]
             rv = rev_num(url)
             prev = best_cur.get(uri)
             if prev is None or (d, rv) > (prev[0], prev[1]):
-                best_cur[uri] = (d, rv, url)
-        for uri, (d, _, url) in best_cur.items():
+                best_cur[uri] = (d, rv, url, dend)
+        for uri, (d, _, url, dend) in best_cur.items():
             act = acts.get(uri)
             if act:
+                # If a consolidation is applicable on ref_date and status wasn't repealed, mark inForce!
+                if act["status"] in ("unknown", "other_"):
+                    act["status"] = "inForce"
                 act["xml"][lang_code] = url
                 if d > act["consolidation_date"]:
                     act["consolidation_date"] = d
+                if dend and (not act["date_end"] or dend < act["date_end"]):
+                    act["date_end"] = dend
 
     # Also query future scheduled consolidations (DE/FR/IT) for real pre-enactment bill linting
     for lang_uri, lang_code in LANG_MAP.items():
@@ -213,7 +235,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
   ?act a jolux:ConsolidationAbstract .
-  ?act jolux:inForceStatus <https://fedlex.data.admin.ch/vocabulary/enforcement-status/0> .
+  OPTIONAL {{ ?act jolux:inForceStatus ?status }}
+  FILTER(!BOUND(?status) || ?status = <https://fedlex.data.admin.ch/vocabulary/enforcement-status/0>)
   ?act jolux:classifiedByTaxonomyEntry ?tax .
   ?tax skos:notation ?sr .
   FILTER(!STRSTARTS(STR(?sr), "0."))
@@ -245,28 +268,38 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
                 if not act["future_date"] or d < act["future_date"]:
                     act["future_date"] = d
 
-    # Build SR lookup indexes
-    active_by_sr = {}
-    repealed_srs = set()
-    not_yet_srs = set()
+    # Build SR lookup indexes (per-act ELI aware: an SR is only repealed if NO act with it is active/notYetInForce!)
+    active_by_sr: dict[str, dict] = {}
+    repealed_srs: set[str] = set()
+    not_yet_srs: set[str] = set()
+    other_srs: set[str] = set()
     for act in acts.values():
         sr = act["sr"]
         if act["status"] == "inForce":
-            # Keep the entry with XML if duplicate SR URI exists
             prev = active_by_sr.get(sr)
-            if prev is None or len(act["xml"]) > len(prev["xml"]):
+            # Prefer newer date_entry, then more XML languages
+            if prev is None or (len(act["xml"]), act["date_entry"]) > (len(prev["xml"]), prev["date_entry"]):
                 active_by_sr[sr] = act
         elif act["status"] == "repealed":
             repealed_srs.add(sr)
         elif act["status"] == "notYetInForce":
             not_yet_srs.add(sr)
+        else:
+            other_srs.add(sr)
 
-    # Remove any SR from repealed if an active replacement carries the same SR
-    repealed_only_srs = sorted(repealed_srs - set(active_by_sr.keys()))
+    # An SR is repealed-only iff no active or notYetInForce act carries it (fixes #8!)
+    live_or_pending = set(active_by_sr.keys()) | not_yet_srs
+    repealed_only_srs = sorted(repealed_srs - live_or_pending)
+    not_yet_only_srs = sorted(not_yet_srs - set(active_by_sr.keys()))
+    # Keep track of ALL known Fedlex SRs so missingSr never flags an existing Fedlex act (fixes #6!)
+    other_known_srs = sorted(all_known_srs - set(active_by_sr.keys()) - set(repealed_only_srs) - set(not_yet_only_srs))
+
     domestic_active = [a for a in active_by_sr.values() if a["domestic"]]
-    with_de = sum(1 for a in domestic_active if "de" in a["xml"])
-    with_all3 = sum(1 for a in domestic_active if all(l in a["xml"] for l in ("de", "fr", "it")))
-    with_future = sum(1 for a in domestic_active if a["future_xml"])
+    federal_active = [a for a in domestic_active if not a["is_cantonal_constitution"]]
+    cantonal_const = [a for a in domestic_active if a["is_cantonal_constitution"]]
+    with_de = sum(1 for a in federal_active if "de" in a["xml"])
+    with_all3 = sum(1 for a in federal_active if all(l in a["xml"] for l in ("de", "fr", "it")))
+    with_future = sum(1 for a in federal_active if a["future_xml"])
 
     catalog = {
         "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -274,15 +307,20 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
         "stats": {
             "active_total": len(active_by_sr),
             "active_domestic": len(domestic_active),
-            "active_domestic_with_de_xml": with_de,
-            "active_domestic_with_all3_xml": with_all3,
-            "active_domestic_with_future_xml": with_future,
+            "active_federal": len(federal_active),
+            "active_cantonal_constitutions": len(cantonal_const),
+            "active_federal_with_de_xml": with_de,
+            "active_federal_with_all3_xml": with_all3,
+            "active_federal_with_future_xml": with_future,
             "repealed_only_srs": len(repealed_only_srs),
-            "not_yet_in_force_srs": len(not_yet_srs),
+            "not_yet_in_force_srs": len(not_yet_only_srs),
+            "other_known_srs": len(other_known_srs),
+            "all_known_srs": len(all_known_srs),
         },
         "active_by_sr": active_by_sr,
         "repealed_only_srs": repealed_only_srs,
-        "not_yet_in_force_srs": sorted(not_yet_srs - set(active_by_sr.keys())),
+        "not_yet_in_force_srs": not_yet_only_srs,
+        "other_known_srs": other_known_srs,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")

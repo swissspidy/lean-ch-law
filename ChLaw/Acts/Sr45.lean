@@ -276,7 +276,7 @@ def a_451_1_16 : Art :=
   { id := "SR 451.1 Art. 16", sr := "451.1", num := "16", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_451_1_17 : Art :=
-  { id := "SR 451.1 Art. 17", sr := "451.1", num := "17", status := .inForce, subs := [("1", .inForce), ("2und3", .repealed)] }
+  { id := "SR 451.1 Art. 17", sr := "451.1", num := "17", status := .inForce, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed)] }
 
 def a_451_1_18 : Art :=
   { id := "SR 451.1 Art. 18", sr := "451.1", num := "18", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("2", .inForce), ("3", .inForce)] }
@@ -2268,7 +2268,7 @@ def a_455_1_208 : Art :=
   { id := "SR 455.1 Art. 208", sr := "455.1", num := "208", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_455_1_209 : Art :=
-  { id := "SR 455.1 Art. 209", sr := "455.1", num := "209", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3und4", .repealed), ("5", .repealed)] }
+  { id := "SR 455.1 Art. 209", sr := "455.1", num := "209", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .repealed), ("4", .repealed), ("5", .repealed)] }
 
 def a_455_1_209a : Art :=
   { id := "SR 455.1 Art. 209a", sr := "455.1", num := "209a", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce)] }
@@ -2289,7 +2289,7 @@ def a_455_1_212b : Art :=
   { id := "SR 455.1 Art. 212b", sr := "455.1", num := "212b", status := .inForce, subs := [] }
 
 def a_455_1_213 : Art :=
-  { id := "SR 455.1 Art. 213", sr := "455.1", num := "213", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4und5", .repealed)] }
+  { id := "SR 455.1 Art. 213", sr := "455.1", num := "213", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .repealed), ("5", .repealed)] }
 
 def a_455_1_214 : Art :=
   { id := "SR 455.1 Art. 214", sr := "455.1", num := "214", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
