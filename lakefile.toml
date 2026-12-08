@@ -1,0 +1,6 @@
+name = "ChLaw"
+version = "0.1.0"
+defaultTargets = ["ChLaw"]
+
+[[lean_lib]]
+name = "ChLaw"

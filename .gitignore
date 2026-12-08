@@ -1,0 +1,10 @@
+.lake/
+data/xml/
+data/xml_future/
+data/parsed/
+data/parsed_future/
+results/faults_raw.json
+results/summary_raw.json
+results/valid_refs.json
+tools/__pycache__/
+*.tmp
