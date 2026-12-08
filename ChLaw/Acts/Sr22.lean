@@ -5538,7 +5538,7 @@ def a_221_213_2_58 : Art :=
   { id := "SR 221.213.2 Art. 58", sr := "221.213.2", num := "58", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_221_213_2_59 : Art :=
-  { id := "SR 221.213.2 Art. 59", sr := "221.213.2", num := "59", status := .inForce, subs := [("1", .inForce), ("4", .inForce)] }
+  { id := "SR 221.213.2 Art. 59", sr := "221.213.2", num := "59", status := .inForce, subs := [("4", .inForce)] }
 
 def a_221_213_2_60 : Art :=
   { id := "SR 221.213.2 Art. 60", sr := "221.213.2", num := "60", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }

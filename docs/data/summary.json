@@ -2,37 +2,37 @@
   "acts_de": 2127,
   "acts_trilingual": 2127,
   "articles_de": 74310,
-  "subdivisions_de": 274992,
-  "total_faults": 3308,
+  "subdivisions_de": 274979,
+  "total_faults": 3241,
   "by_basis": {
     "extracted": 164,
     "mechanical": 183,
-    "proved": 2961
+    "proved": 2894
   },
   "by_family": {
-    "numbering": 97,
+    "numbering": 20,
     "outdated": 183,
-    "parity": 475,
-    "reference": 2541,
+    "parity": 476,
+    "reference": 2550,
     "wording": 12
   },
   "by_kind": {
     "brokenIngress": 10,
-    "danglingRef": 2223,
-    "designationGap": 18,
-    "duplicateDesignation": 79,
+    "danglingRef": 2235,
+    "designationGap": 16,
+    "duplicateDesignation": 4,
     "expired": 131,
     "punctuation": 12,
-    "refToInactive": 318,
+    "refToInactive": 315,
     "staleName": 42,
     "trilingualArtMissing": 52,
     "trilingualNumMismatch": 39,
     "trilingualRefMismatch": 125,
-    "trilingualSubMismatch": 259
+    "trilingualSubMismatch": 260
   },
   "graph_stats": {
-    "valid_refs": 47403,
-    "unique_art_edges": 33463,
+    "valid_refs": 47413,
+    "unique_art_edges": 33468,
     "cycle_scc_count": 360,
     "largest_cycle_size": 21,
     "largest_cycle_sample": [
@@ -155,7 +155,7 @@
       }
     ]
   },
-  "elapsed_sec": 72.17,
+  "elapsed_sec": 65.76,
   "ref_date": "2026-12-08",
   "active_federal_total": 2127,
   "cantonal_constitutions_excluded": 26,

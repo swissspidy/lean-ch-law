@@ -370,7 +370,7 @@ def a_631_0_111 : Art :=
   { id := "SR 631.0 Art. 111", sr := "631.0", num := "111", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_631_0_112 : Art :=
-  { id := "SR 631.0 Art. 112", sr := "631.0", num := "112", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("3", .inForce), ("4", .inForce), ("2/a", .inForce), ("2/b", .repealed), ("2/c", .inForce), ("5", .inForce), ("6", .inForce)] }
+  { id := "SR 631.0 Art. 112", sr := "631.0", num := "112", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .repealed), ("4/c", .inForce), ("5", .inForce), ("6", .inForce)] }
 
 def a_631_0_113 : Art :=
   { id := "SR 631.0 Art. 113", sr := "631.0", num := "113", status := .inForce, subs := [] }

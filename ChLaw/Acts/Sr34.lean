@@ -242,7 +242,7 @@ def a_341_14_13 : Art :=
   { id := "SR 341.14 Art. 13", sr := "341.14", num := "13", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_341_14_14 : Art :=
-  { id := "SR 341.14 Art. 14", sr := "341.14", num := "14", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
+  { id := "SR 341.14 Art. 14", sr := "341.14", num := "14", status := .inForce, subs := [("a", .inForce), ("_l2/b", .inForce), ("_l3/c", .inForce)] }
 
 def a_341_14_15 : Art :=
   { id := "SR 341.14 Art. 15", sr := "341.14", num := "15", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }

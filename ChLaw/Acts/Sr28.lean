@@ -736,7 +736,7 @@ def a_281_1_218 : Art :=
   { id := "SR 281.1 Art. 218", sr := "281.1", num := "218", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_281_1_219 : Art :=
-  { id := "SR 281.1 Art. 219", sr := "281.1", num := "219", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("a", .inForce), ("abis", .inForce), ("ater", .inForce), ("b", .inForce), ("c", .inForce), ("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .repealed), ("f", .inForce), ("1", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce)] }
+  { id := "SR 281.1 Art. 219", sr := "281.1", num := "219", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("s2/a", .inForce), ("s2/abis", .inForce), ("s2/ater", .inForce), ("s2/b", .inForce), ("s2/c", .inForce), ("s3/a", .inForce), ("s3/b", .inForce), ("s3/c", .inForce), ("s3/d", .inForce), ("s3/e", .repealed), ("s3/f", .inForce), ("s4/5", .inForce), ("s4/5/1", .inForce), ("s4/5/2", .inForce), ("s4/5/3", .inForce)] }
 
 def a_281_1_220 : Art :=
   { id := "SR 281.1 Art. 220", sr := "281.1", num := "220", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }

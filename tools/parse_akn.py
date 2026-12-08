@@ -166,6 +166,8 @@ def parse_blocklist_items(
     inline_srs_out: list[str],
     top_subs_out: list[tuple[str, str]] | None = None,
 ):
+    cur_parent = parent_path
+    bullet_idx = 0
     for it in bl.findall("akn:item", NS):
         eid = it.attrib.get("eId", "")
         last_part = eid.rsplit("/", 1)[-1] if eid else ""
@@ -179,7 +181,7 @@ def parse_blocklist_items(
         p_texts = []
         leading_sup_num = ""
         for p in it.findall("akn:p", NS):
-            # Check for leading <sup>2</sup> inside [tab] items (e.g., BÜPF Art. 10 IT cpv. 2/2bis/2ter!)
+            # Check for leading <sup>2</sup> inside [tab] items (e.g., BÜPF Art. 10 IT cpv. 2, SR 446.11 Art. 18 Abs. 2)
             if not nums and not leading_sup_num:
                 p_text0 = (p.text or "").strip()
                 if not p_text0 and len(p) > 0 and p[0].tag.split("}")[-1] == "sup":
@@ -205,31 +207,39 @@ def parse_blocklist_items(
         # Recover [tab] items that encode a real paragraph (<sup>2</sup>...) or numbered item ("15. Anordnung...")
         if not nums:
             if leading_sup_num and top_subs_out is not None:
-                # Encoded paragraph inside a [tab] item (fixes #3 & #9 CH-07 BÜPF 10 IT!)
+                # Encoded paragraph inside a [tab] item (e.g. BÜPF 10 IT, SR 446.11 Art. 18, SR 631.0 Art. 112):
+                # Switch cur_parent so subsequent a., b., c. sibling items attach to this recovered paragraph!
                 top_subs_out.append((leading_sup_num, item_status))
                 para_texts[leading_sup_num] = item_txt
-                for nbl in nested_bls:
-                    parse_blocklist_items(nbl, leading_sup_num, subs, para_texts, inline_srs_out, top_subs_out)
+                cur_parent = leading_sup_num
+                for bi, nbl in enumerate(nested_bls):
+                    np = leading_sup_num if bi == 0 else f"{leading_sup_num}/_l{bi+1}"
+                    parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
                 continue
             m_lead = re.match(r"^(\d{1,3})\.\s+\S", item_txt)
             if m_lead:
-                # Encoded numbered list item inside [tab] (fixes #9 CH-18 ZPO 250 Ziff. 15!)
+                # Encoded numbered list item inside [tab] (fixes ZPO 250 Ziff. 15!)
                 nums = [m_lead.group(1)]
             else:
-                # Pure layout/bullet [tab] item: keep text for citations, skip designation
+                # Pure layout/bullet [tab] or bull_u* item: keep text for citations; namespace nested blockLists
                 if item_txt:
-                    key = f"{parent_path}/_tab_{len(para_texts)}" if parent_path else f"_tab_{len(para_texts)}"
+                    key = f"{cur_parent}/_tab_{len(para_texts)}" if cur_parent else f"_tab_{len(para_texts)}"
                     para_texts[key] = item_txt
-                for nbl in nested_bls:
-                    parse_blocklist_items(nbl, parent_path, subs, para_texts, inline_srs_out, top_subs_out)
+                if nested_bls:
+                    bullet_idx += 1
+                    b_prefix = f"{cur_parent}/_b{bullet_idx}" if cur_parent else f"_b{bullet_idx}"
+                    for bi, nbl in enumerate(nested_bls):
+                        np = b_prefix if bi == 0 else f"{b_prefix}/_l{bi+1}"
+                        parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
                 continue
 
         for nm in nums:
-            path = f"{parent_path}/{nm}" if parent_path else nm
+            path = f"{cur_parent}/{nm}" if cur_parent else nm
             subs.append((path, item_status))
             para_texts[path] = item_txt
-            for nbl in nested_bls:
-                parse_blocklist_items(nbl, path, subs, para_texts, inline_srs_out, top_subs_out)
+            for bi, nbl in enumerate(nested_bls):
+                np = path if bi == 0 else f"{path}/_l{bi+1}"
+                parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
 
 
 # Citation regexes (DE, FR, IT)
@@ -616,11 +626,26 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
         paras = art_el.findall(".//akn:paragraph", NS)
 
         # Top-level paragraphs include direct <paragraph> AND <subdivision>/<paragraph> (fixes #5 SchKG Art. 219!)
+        # When an article contains multiple labeled <subdivision> blocks (e.g. BV Art. 196/197 transitional clauses,
+        # SchKG Art. 219 bankruptcy classes), prefix each labeled subdivision's children with `s{k}` so independent
+        # 1, 2, 3 sequences never falsely collide as duplicate designations!
         direct_paras: set[ET.Element] = set(art_el.findall("akn:paragraph", NS))
-        for subdiv in art_el.findall("akn:subdivision", NS):
-            # Only treat <subdivision> as transparent paragraph wrapper when it has NO <num> of its own (e.g. subdiv_u1 in SchKG 219)
-            if subdiv.find("akn:num", NS) is None:
-                direct_paras.update(subdiv.findall("akn:paragraph", NS))
+        para_prefix_map: dict[ET.Element, str] = {p: "" for p in direct_paras}
+        para_container_count: dict[ET.Element, int] = {p: len(direct_paras) for p in direct_paras}
+        subdivs = art_el.findall("akn:subdivision", NS)
+        for s_idx, subdiv in enumerate(subdivs, 1):
+            sub_paras = subdiv.findall("akn:paragraph", NS)
+            has_label = (subdiv.find("akn:heading", NS) is not None or subdiv.find("akn:num", NS) is not None)
+            s_pref = f"s{s_idx}" if (len(subdivs) > 1 and has_label) else ""
+            for sp in sub_paras:
+                direct_paras.add(sp)
+                para_prefix_map[sp] = s_pref
+                para_container_count[sp] = len(sub_paras)
+
+        # Legacy multi-§ articles (e.g. SR 742.141.3 Art. IV with § 38..§ 47 each numbering 1., 2., ...)
+        legacy_sec_idx = 0
+        seen_in_sec: set[tuple[str, str]] = set()
+        prev_had_sec_hdr = False
 
         for pr in paras:
             pr_eid = pr.attrib.get("eId", "")
@@ -630,9 +655,32 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             if pr_num_el is not None:
                 raw_pr_num, _, pnotes = extract_text_and_inline_srs(pr_num_el, keep_inline_sr_marker=False)
                 art_notes.extend(pnotes)
-            pr_nums = norm_sub_num(raw_pr_num, last_part) if (raw_pr_num or (last_part and last_part != "para")) else [""]
 
             content_el = pr.find("akn:content", NS)
+            # Recover spilled <sup>bis</sup> / <sup>a</sup> sitting as first child of <content><p> or <listIntroduction>
+            # (possibly wrapped in <i>/<b>) right after <num>2</num> (e.g. SR 747.201.1 Art. 16/79, 812.121 Art. 9, 814.018 Art. 21)
+            if content_el is not None and re.fullmatch(r"\d+", raw_pr_num.strip()):
+                lead_el = content_el.find("akn:p", NS)
+                if lead_el is None:
+                    first_bl = content_el.find("akn:blockList", NS)
+                    if first_bl is not None:
+                        lead_el = first_bl.find("akn:listIntroduction", NS)
+                if lead_el is not None and not (lead_el.text or "").strip() and len(lead_el) > 0:
+                    ch0 = lead_el[0]
+                    if ch0.tag.split("}")[-1] in ("i", "b") and not (ch0.text or "").strip() and len(ch0) > 0:
+                        ch0 = ch0[0]
+                    if ch0.tag.split("}")[-1] == "sup":
+                        sup_s = norm_ws("".join(ch0.itertext())).strip()
+                        if re.fullmatch(r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])", sup_s, re.IGNORECASE):
+                            raw_pr_num = f"{raw_pr_num.strip()}{sup_s.lower()}"
+
+            # Only map unnumbered para_u1 -> "1" when it is the SOLE paragraph in its container
+            # (fixes false duplicate "1" in StGB Art. 323/324 where para_u1 is an unnumbered chapeau before para_1..para_5!)
+            if not raw_pr_num and last_part == "para_u1" and para_container_count.get(pr, 1) > 1:
+                pr_nums = [""]
+            else:
+                pr_nums = norm_sub_num(raw_pr_num, last_part) if (raw_pr_num or (last_part and last_part != "para")) else [""]
+
             p_chunks = []
             bls = []
             if content_el is not None:
@@ -665,18 +713,36 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             pr_status = "repealed" if pr_is_repealed else "inForce"
 
             is_top_para = pr in direct_paras
+            base_pref = para_prefix_map.get(pr, "")
+
+            # Detect legacy § restarts inside a single article (e.g. SR 742.141.3 Art. III-VI)
+            if is_top_para and not base_pref and pr_nums == ["1"] and (prev_had_sec_hdr or (legacy_sec_idx > 0 and ("", "1") in seen_in_sec)):
+                if prev_had_sec_hdr or re.search(r"§\s*\d+", raw_pr_num + " " + pr_txt):
+                    legacy_sec_idx += 1
+                    seen_in_sec.clear()
+            if legacy_sec_idx > 0 and not base_pref:
+                base_pref = f"_sec{legacy_sec_idx}"
+            if re.search(r"§\s*\d+", pr_txt):
+                prev_had_sec_hdr = True
+            elif pr_nums and pr_nums[0]:
+                prev_had_sec_hdr = False
+
             for pnum in pr_nums:
-                if is_top_para and pnum:
-                    subs.append((pnum, pr_status))
-                    para_texts[pnum] = pr_txt
-                    for bl in bls:
-                        parse_blocklist_items(bl, pnum, subs, para_texts, art_inline_srs, subs)
+                full_pnum = f"{base_pref}/{pnum}" if (base_pref and pnum) else pnum
+                if is_top_para and full_pnum:
+                    seen_in_sec.add((base_pref, pnum))
+                    subs.append((full_pnum, pr_status))
+                    para_texts[full_pnum] = pr_txt
+                    for bi, bl in enumerate(bls):
+                        bp = full_pnum if bi == 0 else f"{full_pnum}/_l{bi+1}"
+                        parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs)
                 else:
-                    key = pr_eid or pnum or ""
+                    key = pr_eid or full_pnum or ""
                     para_texts[key] = pr_txt
                     if is_top_para:
-                        for bl in bls:
-                            parse_blocklist_items(bl, "", subs, para_texts, art_inline_srs, subs)
+                        for bi, bl in enumerate(bls):
+                            bp = base_pref if bi == 0 else (f"{base_pref}/_l{bi+1}" if base_pref else f"_l{bi+1}")
+                            parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs)
 
         # Sibling <level> recovery: Fedlex sometimes places a paragraph right after </article> as
         # <level><num><sup>2</sup></num><heading>...</heading></level> (fixes #3 & #9 CH-01 OR 644 IT!)

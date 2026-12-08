@@ -1194,7 +1194,7 @@ def a_822_114_40 : Art :=
   { id := "SR 822.114 Art. 40", sr := "822.114", num := "40", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_822_114_41 : Art :=
-  { id := "SR 822.114 Art. 41", sr := "822.114", num := "41", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 822.114 Art. 41", sr := "822.114", num := "41", status := .inForce, subs := [("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_822_114_42 : Art :=
   { id := "SR 822.114 Art. 42", sr := "822.114", num := "42", status := .inForce, subs := [] }

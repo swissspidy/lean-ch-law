@@ -1,278 +1,5 @@
 [
   {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 196 (1)",
-    "art_eid": "art_196",
-    "art_num": "196",
-    "part": "",
-    "quote": "Die Verlagerung des Gütertransitverkehrs auf die Schiene muss zehn Jahre nach der Annahme der Volksinitiative zum Schutz des Alpengebietes vor dem Transitverkehr abgeschlossen sein. Die Befugnis zur Erhebung der Mehrwertsteuer ist bis Ende 2035 befristet. Zur ",
-    "detail": "Subdivision '1' appears 5 times in SR 101 Art. 196.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "196",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 196 (2)",
-    "art_eid": "art_196",
-    "art_num": "196",
-    "part": "",
-    "quote": "Die Verlagerung des Gütertransitverkehrs auf die Schiene muss zehn Jahre nach der Annahme der Volksinitiative zum Schutz des Alpengebietes vor dem Transitverkehr abgeschlossen sein. Die Befugnis zur Erhebung der Mehrwertsteuer ist bis Ende 2035 befristet. Zur ",
-    "detail": "Subdivision '2' appears 5 times in SR 101 Art. 196.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "196",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 196 (3)",
-    "art_eid": "art_196",
-    "art_num": "196",
-    "part": "",
-    "quote": "Die Verlagerung des Gütertransitverkehrs auf die Schiene muss zehn Jahre nach der Annahme der Volksinitiative zum Schutz des Alpengebietes vor dem Transitverkehr abgeschlossen sein. Die Befugnis zur Erhebung der Mehrwertsteuer ist bis Ende 2035 befristet. Zur ",
-    "detail": "Subdivision '3' appears 3 times in SR 101 Art. 196.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "196",
-      "path": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 196 (4)",
-    "art_eid": "art_196",
-    "art_num": "196",
-    "part": "",
-    "quote": "Die Verlagerung des Gütertransitverkehrs auf die Schiene muss zehn Jahre nach der Annahme der Volksinitiative zum Schutz des Alpengebietes vor dem Transitverkehr abgeschlossen sein. Die Befugnis zur Erhebung der Mehrwertsteuer ist bis Ende 2035 befristet. Zur ",
-    "detail": "Subdivision '4' appears 3 times in SR 101 Art. 196.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "196",
-      "path": "4"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 196 (5)",
-    "art_eid": "art_196",
-    "art_num": "196",
-    "part": "",
-    "quote": "Die Verlagerung des Gütertransitverkehrs auf die Schiene muss zehn Jahre nach der Annahme der Volksinitiative zum Schutz des Alpengebietes vor dem Transitverkehr abgeschlossen sein. Die Befugnis zur Erhebung der Mehrwertsteuer ist bis Ende 2035 befristet. Zur ",
-    "detail": "Subdivision '5' appears 3 times in SR 101 Art. 196.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "196",
-      "path": "5"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 197 (1)",
-    "art_eid": "art_197",
-    "art_num": "197",
-    "part": "",
-    "quote": "Bezügerinnen und Bezüger einer Altersrente haben Anspruch auf einen jährlichen Zuschlag in der Höhe eines Zwölftels ihrer jährlichen Rente. Der Anspruch auf den jährlichen Zuschlag entsteht spätestens mit Beginn des zweiten Kalenderjahres, das der Annahme dies",
-    "detail": "Subdivision '1' appears 6 times in SR 101 Art. 197.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "197",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 197 (2)",
-    "art_eid": "art_197",
-    "art_num": "197",
-    "part": "",
-    "quote": "Bezügerinnen und Bezüger einer Altersrente haben Anspruch auf einen jährlichen Zuschlag in der Höhe eines Zwölftels ihrer jährlichen Rente. Der Anspruch auf den jährlichen Zuschlag entsteht spätestens mit Beginn des zweiten Kalenderjahres, das der Annahme dies",
-    "detail": "Subdivision '2' appears 6 times in SR 101 Art. 197.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "197",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "101",
-    "dst_sr": "101",
-    "abbr": "BV",
-    "site": "SR 101 Art. 197 (3)",
-    "art_eid": "art_197",
-    "art_num": "197",
-    "part": "",
-    "quote": "Bezügerinnen und Bezüger einer Altersrente haben Anspruch auf einen jährlichen Zuschlag in der Höhe eines Zwölftels ihrer jährlichen Rente. Der Anspruch auf den jährlichen Zuschlag entsteht spätestens mit Beginn des zweiten Kalenderjahres, das der Annahme dies",
-    "detail": "Subdivision '3' appears 2 times in SR 101 Art. 197.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "101",
-      "part": "",
-      "art_num": "197",
-      "path": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "142.312",
-    "dst_sr": "142.312",
-    "abbr": "AsylV 2",
-    "site": "SR 142.312 Art. 23 (5/BETVA)",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "Der vom Bund pro Kanton und Monat für die Ausrichtung von Sozialhilfe an Asylsuchende geschuldete Gesamtbetrag (BAS) in Franken basiert auf den in den Datensystemen des SEM erfassten Daten. Er berechnet sich nach der folgenden Formel: = Anzahl am ersten Tag de",
-    "detail": "Subdivision '5/BETVA' appears 2 times in SR 142.312 Art. 23.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "142.312",
-      "part": "",
-      "art_num": "23",
-      "path": "5/BETVA"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "142.312",
-    "dst_sr": "142.312",
-    "abbr": "AsylV 2",
-    "site": "SR 142.312 Art. 27 (2/BETF)",
-    "art_eid": "art_27",
-    "art_num": "27",
-    "part": "",
-    "quote": "Der vom Bund pro Kanton und Monat geschuldete Gesamtbetrag (BF) in Franken basiert auf den in den Datensystemen des SEM erfassten Daten. Er berechnet sich nach der folgenden Formel: = Anzahl am ersten Tag des Monats Sozialhilfe beziehende Personen × kantonal a",
-    "detail": "Subdivision '2/BETF' appears 2 times in SR 142.312 Art. 27.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "142.312",
-      "part": "",
-      "art_num": "27",
-      "path": "2/BETF"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "142.312",
-    "dst_sr": "142.312",
-    "abbr": "AsylV 2",
-    "site": "SR 142.312 Art. 41 (2/PB)",
-    "art_eid": "art_41",
-    "art_num": "41",
-    "part": "",
-    "quote": "Der Pauschalbeitrag des Bundes an die Sicherheitskosten bemisst sich nach der Grösse der Unterkünfte des Bundes. Der Jahresansatz von 107 981,65 Franken wird pro 100 Unterbringungsplätze in Zentren des Bundes oder pro 25 Unterbringungsplätze in einem besondere",
-    "detail": "Subdivision '2/PB' appears 2 times in SR 142.312 Art. 41.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "142.312",
-      "part": "",
-      "art_num": "41",
-      "path": "2/PB"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "171.10",
-    "dst_sr": "171.10",
-    "abbr": "ParlG",
-    "site": "SR 171.10 Art. 173 (1)",
-    "art_eid": "art_173",
-    "art_num": "173",
-    "part": "",
-    "quote": "Artikel 13 findet Anwendung auf Verstösse, die nach Inkrafttreten dieses Gesetzes begangen werden. Die Gerichtskommission ist zuständig für die erstmalige Bestellung der Abteilungen des Bundesverwaltungsgerichts. Bei der Bestellung sind die fachlichen Kenntnis",
-    "detail": "Subdivision '1' appears 2 times in SR 171.10 Art. 173.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "171.10",
-      "part": "",
-      "art_num": "173",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "171.10",
-    "dst_sr": "171.10",
-    "abbr": "ParlG",
-    "site": "SR 171.10 Art. 173 (2)",
-    "art_eid": "art_173",
-    "art_num": "173",
-    "part": "",
-    "quote": "Artikel 13 findet Anwendung auf Verstösse, die nach Inkrafttreten dieses Gesetzes begangen werden. Die Gerichtskommission ist zuständig für die erstmalige Bestellung der Abteilungen des Bundesverwaltungsgerichts. Bei der Bestellung sind die fachlichen Kenntnis",
-    "detail": "Subdivision '2' appears 2 times in SR 171.10 Art. 173.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "171.10",
-      "part": "",
-      "art_num": "173",
-      "path": "2"
-    }
-  },
-  {
     "kind": "designationGap",
     "family": "numbering",
     "basis": "proved",
@@ -316,27 +43,6 @@
       "before": "5/d",
       "skipped": "5/e",
       "after": "5/f"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "172.220.111.31",
-    "dst_sr": "172.220.111.31",
-    "abbr": "VBPV",
-    "site": "SR 172.220.111.31 Art. 3 (1)",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "Die Vorgesetzten können mit ihren Mitarbeitenden Leistungs-, Verhaltens- und Entwicklungsziele vereinbaren. Die Verhaltensziele beziehen sich auf die erforderlichen Kompetenzen und auf die Anforderungen gemäss dem Verhaltenskodex für das Personal der Bundesver",
-    "detail": "Subdivision '1' appears 2 times in SR 172.220.111.31 Art. 3.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "172.220.111.31",
-      "part": "",
-      "art_num": "3",
-      "path": "1"
     }
   },
   {
@@ -386,90 +92,6 @@
     }
   },
   {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "281.1",
-    "dst_sr": "281.1",
-    "abbr": "SchKG",
-    "site": "SR 281.1 Art. 219 (1)",
-    "art_eid": "art_219",
-    "art_num": "219",
-    "part": "",
-    "quote": "Alle übrigen Forderungen. Hafteten mehrere Pfänder für die nämliche Forderung, so werden die daraus erlösten Beträge im Verhältnisse ihrer Höhe zur Deckung der Forderung verwendet. Der Rang der Grundpfandgläubiger und der Umfang der pfandrechtlichen Sicherung ",
-    "detail": "Subdivision '1' appears 2 times in SR 281.1 Art. 219.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "281.1",
-      "part": "",
-      "art_num": "219",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "281.1",
-    "dst_sr": "281.1",
-    "abbr": "SchKG",
-    "site": "SR 281.1 Art. 219 (a)",
-    "art_eid": "art_219",
-    "art_num": "219",
-    "part": "",
-    "quote": "Alle übrigen Forderungen. Hafteten mehrere Pfänder für die nämliche Forderung, so werden die daraus erlösten Beträge im Verhältnisse ihrer Höhe zur Deckung der Forderung verwendet. Der Rang der Grundpfandgläubiger und der Umfang der pfandrechtlichen Sicherung ",
-    "detail": "Subdivision 'a' appears 2 times in SR 281.1 Art. 219.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "281.1",
-      "part": "",
-      "art_num": "219",
-      "path": "a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "281.1",
-    "dst_sr": "281.1",
-    "abbr": "SchKG",
-    "site": "SR 281.1 Art. 219 (b)",
-    "art_eid": "art_219",
-    "art_num": "219",
-    "part": "",
-    "quote": "Alle übrigen Forderungen. Hafteten mehrere Pfänder für die nämliche Forderung, so werden die daraus erlösten Beträge im Verhältnisse ihrer Höhe zur Deckung der Forderung verwendet. Der Rang der Grundpfandgläubiger und der Umfang der pfandrechtlichen Sicherung ",
-    "detail": "Subdivision 'b' appears 2 times in SR 281.1 Art. 219.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "281.1",
-      "part": "",
-      "art_num": "219",
-      "path": "b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "281.1",
-    "dst_sr": "281.1",
-    "abbr": "SchKG",
-    "site": "SR 281.1 Art. 219 (c)",
-    "art_eid": "art_219",
-    "art_num": "219",
-    "part": "",
-    "quote": "Alle übrigen Forderungen. Hafteten mehrere Pfänder für die nämliche Forderung, so werden die daraus erlösten Beträge im Verhältnisse ihrer Höhe zur Deckung der Forderung verwendet. Der Rang der Grundpfandgläubiger und der Umfang der pfandrechtlichen Sicherung ",
-    "detail": "Subdivision 'c' appears 2 times in SR 281.1 Art. 219.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "281.1",
-      "part": "",
-      "art_num": "219",
-      "path": "c"
-    }
-  },
-  {
     "kind": "designationGap",
     "family": "numbering",
     "basis": "proved",
@@ -490,48 +112,6 @@
       "before": "5",
       "skipped": "6",
       "after": "7"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "311.0",
-    "dst_sr": "311.0",
-    "abbr": "StGB",
-    "site": "SR 311.0 Art. 323 (1)",
-    "art_eid": "art_323",
-    "art_num": "323",
-    "part": "",
-    "quote": "der Schuldner, der einer Pfändung oder der Aufnahme eines Güter-verzeichnisses, die ihm gemäss Gesetz angekündigt worden sind, weder selbst beiwohnt noch sich dabei vertreten lässt (Art. 91 Abs. 1 Ziff. 1, 163 Abs. 2 und 341 Abs. 1 SchKG ); der Schuldner, der ",
-    "detail": "Subdivision '1' appears 2 times in SR 311.0 Art. 323.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "311.0",
-      "part": "",
-      "art_num": "323",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "311.0",
-    "dst_sr": "311.0",
-    "abbr": "StGB",
-    "site": "SR 311.0 Art. 324 (1)",
-    "art_eid": "art_324",
-    "art_num": "324",
-    "part": "",
-    "quote": "die erwachsene Person, die dem Konkursamt nicht alle Vermögensstücke eines gestorbenen oder flüchtigen Schuldners, mit dem sie in gemeinsamem Haushalt gelebt hat, angibt und zur Verfügung stellt (Art. 222 Abs. 2 SchKG ); wer sich binnen der Eingabefrist nicht ",
-    "detail": "Subdivision '1' appears 2 times in SR 311.0 Art. 324.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "311.0",
-      "part": "",
-      "art_num": "324",
-      "path": "1"
     }
   },
   {
@@ -584,134 +164,6 @@
     "kind": "duplicateDesignation",
     "family": "numbering",
     "basis": "proved",
-    "sr": "412.101.221.15",
-    "dst_sr": "412.101.221.15",
-    "abbr": "",
-    "site": "SR 412.101.221.15 Art. 17 (1/1)",
-    "art_eid": "art_17",
-    "art_num": "17",
-    "part": "",
-    "quote": "Im Qualifikationsverfahren mit Abschlussprüfung werden die Handlungskompetenzen in den nachstehenden Qualifikationsbereichen wie folgt geprüft: Fachrichtung Prüfungsart Dauer/Stunden Innenarchitektur IPA 40–100 Architektur VPA 16 Ingenieurbau VPA 20 Landschaft",
-    "detail": "Subdivision '1/1' appears 2 times in SR 412.101.221.15 Art. 17.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "412.101.221.15",
-      "part": "",
-      "art_num": "17",
-      "path": "1/1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "412.101.221.15",
-    "dst_sr": "412.101.221.15",
-    "abbr": "",
-    "site": "SR 412.101.221.15 Art. 17 (1/2)",
-    "art_eid": "art_17",
-    "art_num": "17",
-    "part": "",
-    "quote": "Im Qualifikationsverfahren mit Abschlussprüfung werden die Handlungskompetenzen in den nachstehenden Qualifikationsbereichen wie folgt geprüft: Fachrichtung Prüfungsart Dauer/Stunden Innenarchitektur IPA 40–100 Architektur VPA 16 Ingenieurbau VPA 20 Landschaft",
-    "detail": "Subdivision '1/2' appears 2 times in SR 412.101.221.15 Art. 17.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "412.101.221.15",
-      "part": "",
-      "art_num": "17",
-      "path": "1/2"
-    }
-  },
-  {
-    "kind": "designationGap",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "412.101.221.15",
-    "dst_sr": "412.101.221.15",
-    "abbr": "",
-    "site": "SR 412.101.221.15 Art. 17 (1/a .. 1/c)",
-    "art_eid": "art_17",
-    "art_num": "17",
-    "part": "",
-    "quote": "Im Qualifikationsverfahren mit Abschlussprüfung werden die Handlungskompetenzen in den nachstehenden Qualifikationsbereichen wie folgt geprüft: Fachrichtung Prüfungsart Dauer/Stunden Innenarchitektur IPA 40–100 Architektur VPA 16 Ingenieurbau VPA 20 Landschaft",
-    "detail": "Letter designation '1/b' is skipped between '1/a' and '1/c' (no repealed placeholder).",
-    "evidence": {
-      "type": "gap",
-      "sr": "412.101.221.15",
-      "part": "",
-      "art_num": "17",
-      "before": "1/a",
-      "skipped": "1/b",
-      "after": "1/c"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "412.101.221.17",
-    "dst_sr": "412.101.221.17",
-    "abbr": "",
-    "site": "SR 412.101.221.17 Art. 1 (1)",
-    "art_eid": "art_1",
-    "art_num": "1",
-    "part": "",
-    "quote": "Die berufliche Grundbildung dauert 3 Jahre. Sie verfügen über die grundlegenden Kenntnisse und Fähigkeiten zur selbstständigen Ausführung von Rückbauarbeiten an Bauteilen; Sie berücksichtigen die Vorschriften über die Arbeitssicherheit, den Gesundheits- und Um",
-    "detail": "Subdivision '1' appears 2 times in SR 412.101.221.17 Art. 1.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "412.101.221.17",
-      "part": "",
-      "art_num": "1",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "412.101.221.93",
-    "dst_sr": "412.101.221.93",
-    "abbr": "",
-    "site": "SR 412.101.221.93 Art. 6 (1/a)",
-    "art_eid": "art_6",
-    "art_num": "6",
-    "part": "",
-    "quote": "Die Bildung in beruflicher Praxis erfolgt über die ganze Dauer der beruflichen Grundbildung: Um Einblick in die jeweils anderen Fachrichtungen zu erhalten, werden bis Ende des dritten Ausbildungsjahres zwei Praktika absolviert. Fachrichtung Giessereimodellbau ",
-    "detail": "Subdivision '1/a' appears 2 times in SR 412.101.221.93 Art. 6.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "412.101.221.93",
-      "part": "",
-      "art_num": "6",
-      "path": "1/a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "412.101.221.93",
-    "dst_sr": "412.101.221.93",
-    "abbr": "",
-    "site": "SR 412.101.221.93 Art. 6 (1/b)",
-    "art_eid": "art_6",
-    "art_num": "6",
-    "part": "",
-    "quote": "Die Bildung in beruflicher Praxis erfolgt über die ganze Dauer der beruflichen Grundbildung: Um Einblick in die jeweils anderen Fachrichtungen zu erhalten, werden bis Ende des dritten Ausbildungsjahres zwei Praktika absolviert. Fachrichtung Giessereimodellbau ",
-    "detail": "Subdivision '1/b' appears 2 times in SR 412.101.221.93 Art. 6.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "412.101.221.93",
-      "part": "",
-      "art_num": "6",
-      "path": "1/b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
     "sr": "415.012",
     "dst_sr": "415.012",
     "abbr": "EHSM-V",
@@ -727,344 +179,6 @@
       "part": "",
       "art_num": "10",
       "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/a)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "Es gelten die folgenden qualitativen Kriterien zur Bemessung der Finanzhilfen: geografische Verbreitung und Reichweite; Struktur der Trägerschaft; für Dachverbände: Anzahl und Typologie der stimmberechtigten Mitgliedsorganisationen; für Koordinationsplattforme",
-    "detail": "Subdivision '1/a' appears 2 times in SR 446.11 Art. 18.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "446.11",
-      "part": "",
-      "art_num": "18",
-      "path": "1/a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/b)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "Es gelten die folgenden qualitativen Kriterien zur Bemessung der Finanzhilfen: geografische Verbreitung und Reichweite; Struktur der Trägerschaft; für Dachverbände: Anzahl und Typologie der stimmberechtigten Mitgliedsorganisationen; für Koordinationsplattforme",
-    "detail": "Subdivision '1/b' appears 2 times in SR 446.11 Art. 18.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "446.11",
-      "part": "",
-      "art_num": "18",
-      "path": "1/b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/c)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "Es gelten die folgenden qualitativen Kriterien zur Bemessung der Finanzhilfen: geografische Verbreitung und Reichweite; Struktur der Trägerschaft; für Dachverbände: Anzahl und Typologie der stimmberechtigten Mitgliedsorganisationen; für Koordinationsplattforme",
-    "detail": "Subdivision '1/c' appears 2 times in SR 446.11 Art. 18.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "446.11",
-      "part": "",
-      "art_num": "18",
-      "path": "1/c"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/d)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "Es gelten die folgenden qualitativen Kriterien zur Bemessung der Finanzhilfen: geografische Verbreitung und Reichweite; Struktur der Trägerschaft; für Dachverbände: Anzahl und Typologie der stimmberechtigten Mitgliedsorganisationen; für Koordinationsplattforme",
-    "detail": "Subdivision '1/d' appears 2 times in SR 446.11 Art. 18.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "446.11",
-      "part": "",
-      "art_num": "18",
-      "path": "1/d"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/e)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "Es gelten die folgenden qualitativen Kriterien zur Bemessung der Finanzhilfen: geografische Verbreitung und Reichweite; Struktur der Trägerschaft; für Dachverbände: Anzahl und Typologie der stimmberechtigten Mitgliedsorganisationen; für Koordinationsplattforme",
-    "detail": "Subdivision '1/e' appears 2 times in SR 446.11 Art. 18.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "446.11",
-      "part": "",
-      "art_num": "18",
-      "path": "1/e"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/f)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "Es gelten die folgenden qualitativen Kriterien zur Bemessung der Finanzhilfen: geografische Verbreitung und Reichweite; Struktur der Trägerschaft; für Dachverbände: Anzahl und Typologie der stimmberechtigten Mitgliedsorganisationen; für Koordinationsplattforme",
-    "detail": "Subdivision '1/f' appears 2 times in SR 446.11 Art. 18.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "446.11",
-      "part": "",
-      "art_num": "18",
-      "path": "1/f"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "510.518.1",
-    "dst_sr": "510.518.1",
-    "abbr": "",
-    "site": "SR 510.518.1 Art. 3 (2/1)",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "Der Chef der Armee teilt die Anlagen in eine oder mehrere Schutzzonen ein. Es werden die folgenden Schutzzonen mit den dazugehörenden Schutzmassnahmen unterschieden: Schutzzone 1 Anlagen, Anlagenteile und Areale, die in der Regel von aussen her wahrnehmbar und",
-    "detail": "Subdivision '2/1' appears 3 times in SR 510.518.1 Art. 3.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "510.518.1",
-      "part": "",
-      "art_num": "3",
-      "path": "2/1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "510.518.1",
-    "dst_sr": "510.518.1",
-    "abbr": "",
-    "site": "SR 510.518.1 Art. 3 (2/2)",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "Der Chef der Armee teilt die Anlagen in eine oder mehrere Schutzzonen ein. Es werden die folgenden Schutzzonen mit den dazugehörenden Schutzmassnahmen unterschieden: Schutzzone 1 Anlagen, Anlagenteile und Areale, die in der Regel von aussen her wahrnehmbar und",
-    "detail": "Subdivision '2/2' appears 3 times in SR 510.518.1 Art. 3.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "510.518.1",
-      "part": "",
-      "art_num": "3",
-      "path": "2/2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "510.518.1",
-    "dst_sr": "510.518.1",
-    "abbr": "",
-    "site": "SR 510.518.1 Art. 3 (2/3)",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "Der Chef der Armee teilt die Anlagen in eine oder mehrere Schutzzonen ein. Es werden die folgenden Schutzzonen mit den dazugehörenden Schutzmassnahmen unterschieden: Schutzzone 1 Anlagen, Anlagenteile und Areale, die in der Regel von aussen her wahrnehmbar und",
-    "detail": "Subdivision '2/3' appears 3 times in SR 510.518.1 Art. 3.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "510.518.1",
-      "part": "",
-      "art_num": "3",
-      "path": "2/3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "510.518.1",
-    "dst_sr": "510.518.1",
-    "abbr": "",
-    "site": "SR 510.518.1 Art. 3 (2/4)",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "Der Chef der Armee teilt die Anlagen in eine oder mehrere Schutzzonen ein. Es werden die folgenden Schutzzonen mit den dazugehörenden Schutzmassnahmen unterschieden: Schutzzone 1 Anlagen, Anlagenteile und Areale, die in der Regel von aussen her wahrnehmbar und",
-    "detail": "Subdivision '2/4' appears 2 times in SR 510.518.1 Art. 3.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "510.518.1",
-      "part": "",
-      "art_num": "3",
-      "path": "2/4"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "631.0",
-    "dst_sr": "631.0",
-    "abbr": "ZG",
-    "site": "SR 631.0 Art. 112 (2/a)",
-    "art_eid": "art_112",
-    "art_num": "112",
-    "part": "",
-    "quote": "Das BAZG darf den Behörden von Bund, Kantonen und Gemeinden sowie mit öffentlich-rechtlichen Aufgaben des Bundes betrauten Organisationen oder Personen des öffentlichen oder des privaten Rechts (inländische Behörden) Daten sowie Feststellungen, die das Zollper",
-    "detail": "Subdivision '2/a' appears 2 times in SR 631.0 Art. 112.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "631.0",
-      "part": "",
-      "art_num": "112",
-      "path": "2/a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "631.0",
-    "dst_sr": "631.0",
-    "abbr": "ZG",
-    "site": "SR 631.0 Art. 112 (2/b)",
-    "art_eid": "art_112",
-    "art_num": "112",
-    "part": "",
-    "quote": "Das BAZG darf den Behörden von Bund, Kantonen und Gemeinden sowie mit öffentlich-rechtlichen Aufgaben des Bundes betrauten Organisationen oder Personen des öffentlichen oder des privaten Rechts (inländische Behörden) Daten sowie Feststellungen, die das Zollper",
-    "detail": "Subdivision '2/b' appears 2 times in SR 631.0 Art. 112.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "631.0",
-      "part": "",
-      "art_num": "112",
-      "path": "2/b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "631.0",
-    "dst_sr": "631.0",
-    "abbr": "ZG",
-    "site": "SR 631.0 Art. 112 (2/c)",
-    "art_eid": "art_112",
-    "art_num": "112",
-    "part": "",
-    "quote": "Das BAZG darf den Behörden von Bund, Kantonen und Gemeinden sowie mit öffentlich-rechtlichen Aufgaben des Bundes betrauten Organisationen oder Personen des öffentlichen oder des privaten Rechts (inländische Behörden) Daten sowie Feststellungen, die das Zollper",
-    "detail": "Subdivision '2/c' appears 2 times in SR 631.0 Art. 112.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "631.0",
-      "part": "",
-      "art_num": "112",
-      "path": "2/c"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "642.11",
-    "dst_sr": "642.11",
-    "abbr": "DBG",
-    "site": "SR 642.11 Art. 22 (3/2)",
-    "art_eid": "art_22",
-    "art_num": "22",
-    "part": "",
-    "quote": "Steuerbar sind alle Einkünfte aus der Alters-, Hinterlassenen- und Invalidenversicherung, aus Einrichtungen der beruflichen Vorsorge und aus anerkannten Formen der gebundenen Selbstvorsorge, mit Einschluss der Kapitalabfindungen und Rückzahlungen von Einlagen,",
-    "detail": "Subdivision '3/2' appears 2 times in SR 642.11 Art. 22.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "642.11",
-      "part": "",
-      "art_num": "22",
-      "path": "3/2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "642.14",
-    "dst_sr": "642.14",
-    "abbr": "StHG",
-    "site": "SR 642.14 Art. 7 (2/2)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Der Einkommenssteuer unterliegen alle wiederkehrenden und einmaligen Einkünfte, insbesondere solche aus unselbständiger und selbständiger Erwerbstätigkeit, aus Vermögensertrag, eingeschlossen die Eigennutzung von Grundstücken, aus Vorsorgeeinrichtungen sowie a",
-    "detail": "Subdivision '2/2' appears 2 times in SR 642.14 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "642.14",
-      "part": "",
-      "art_num": "7",
-      "path": "2/2"
-    }
-  },
-  {
-    "kind": "designationGap",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "741.51",
-    "dst_sr": "741.51",
-    "abbr": "VZV",
-    "site": "SR 741.51 Art. 145 (1 .. 3)",
-    "art_eid": "art_145",
-    "art_num": "145",
-    "part": "",
-    "quote": "1.–2. … Wer ohne den erforderlichen Fahrzeugausweis oder das Kontrollschild ein Motorfahrrad führt, wer ein Motorfahrrad ohne Fahrzeugausweis oder Kontrollschild einem andern überlässt, wer ein Motorfahrrad verwendet, das unrechtmässig mit einem Fahrzeugauswei",
-    "detail": "Designation '2' is skipped between '1' and '3' (no repealed placeholder).",
-    "evidence": {
-      "type": "gap",
-      "sr": "741.51",
-      "part": "",
-      "art_num": "145",
-      "before": "1",
-      "skipped": "2",
-      "after": "3"
     }
   },
   {
@@ -1091,384 +205,6 @@
     }
   },
   {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. III: (1)",
-    "art_eid": "art_III",
-    "art_num": "III:",
-    "part": "",
-    "quote": "Nach aussen aufschlagende Einsteigetüren in den Seitenwänden neu zu bauender Personenwagen müssen Verschlusseinrichtungen haben, bei denen durch Zuschlagen der Tür ein doppelter Verschluss selbsttätig herbeigeführt wird. Der doppelte Verschluss muss durch zwei",
-    "detail": "Subdivision '1' appears 5 times in SR 742.141.3 Art. III:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "III:",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. III: (2)",
-    "art_eid": "art_III",
-    "art_num": "III:",
-    "part": "",
-    "quote": "Nach aussen aufschlagende Einsteigetüren in den Seitenwänden neu zu bauender Personenwagen müssen Verschlusseinrichtungen haben, bei denen durch Zuschlagen der Tür ein doppelter Verschluss selbsttätig herbeigeführt wird. Der doppelte Verschluss muss durch zwei",
-    "detail": "Subdivision '2' appears 4 times in SR 742.141.3 Art. III:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "III:",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (1)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '1' appears 9 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (2)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '2' appears 8 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (3)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '3' appears 6 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (4)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '4' appears 6 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "4"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (5)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '5' appears 4 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "5"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (6)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '6' appears 3 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "6"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (7)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '7' appears 2 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "7"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (8)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '8' appears 2 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "8"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. IV: (9)",
-    "art_eid": "art_IV",
-    "art_num": "IV:",
-    "part": "",
-    "quote": "Personenwagen mit schadhafter durchgehender Bremse, die in Züge zur Beförderung von Reisenden eingestellt werden sollen. Güterwagen mit schadhaften oder ausser Betrieb gesetzten Bremsen dürfen nicht zurückgewiesen werden, müssen jedoch mit auffälligen Beklebez",
-    "detail": "Subdivision '9' appears 2 times in SR 742.141.3 Art. IV:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "IV:",
-      "path": "9"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. V: (1)",
-    "art_eid": "art_V",
-    "art_num": "V:",
-    "part": "",
-    "quote": "Decken auf Ladungen müssen sicher befestigt sein. Ladungen aus leicht feuerfangenden Gegenständen müssen durch Decken gesichert sein. Es darf nur ein Zwischenwagen verwendet werden. Während der Beförderung bis zum Bestimmungsort dürfen die Kupplungen zwischen ",
-    "detail": "Subdivision '1' appears 5 times in SR 742.141.3 Art. V:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "V:",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. V: (2)",
-    "art_eid": "art_V",
-    "art_num": "V:",
-    "part": "",
-    "quote": "Decken auf Ladungen müssen sicher befestigt sein. Ladungen aus leicht feuerfangenden Gegenständen müssen durch Decken gesichert sein. Es darf nur ein Zwischenwagen verwendet werden. Während der Beförderung bis zum Bestimmungsort dürfen die Kupplungen zwischen ",
-    "detail": "Subdivision '2' appears 4 times in SR 742.141.3 Art. V:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "V:",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. V: (3)",
-    "art_eid": "art_V",
-    "art_num": "V:",
-    "part": "",
-    "quote": "Decken auf Ladungen müssen sicher befestigt sein. Ladungen aus leicht feuerfangenden Gegenständen müssen durch Decken gesichert sein. Es darf nur ein Zwischenwagen verwendet werden. Während der Beförderung bis zum Bestimmungsort dürfen die Kupplungen zwischen ",
-    "detail": "Subdivision '3' appears 2 times in SR 742.141.3 Art. V:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "V:",
-      "path": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. VI: (1)",
-    "art_eid": "art_VI",
-    "art_num": "VI:",
-    "part": "",
-    "quote": "Zur Befestigung der Decken müssen an den Wagen geschlossen zusammengeschweisste Ringe angebracht sein. Die Ringhalter müssen an dem Wagen in einem Abstand von höchstens 1150 mm so befestigt sein, dass sie von aussen ohne Anwendung von Gewalt und ohne Hinterlas",
-    "detail": "Subdivision '1' appears 4 times in SR 742.141.3 Art. VI:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "VI:",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. VI: (2)",
-    "art_eid": "art_VI",
-    "art_num": "VI:",
-    "part": "",
-    "quote": "Zur Befestigung der Decken müssen an den Wagen geschlossen zusammengeschweisste Ringe angebracht sein. Die Ringhalter müssen an dem Wagen in einem Abstand von höchstens 1150 mm so befestigt sein, dass sie von aussen ohne Anwendung von Gewalt und ohne Hinterlas",
-    "detail": "Subdivision '2' appears 3 times in SR 742.141.3 Art. VI:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "VI:",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. VI: (3)",
-    "art_eid": "art_VI",
-    "art_num": "VI:",
-    "part": "",
-    "quote": "Zur Befestigung der Decken müssen an den Wagen geschlossen zusammengeschweisste Ringe angebracht sein. Die Ringhalter müssen an dem Wagen in einem Abstand von höchstens 1150 mm so befestigt sein, dass sie von aussen ohne Anwendung von Gewalt und ohne Hinterlas",
-    "detail": "Subdivision '3' appears 3 times in SR 742.141.3 Art. VI:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "VI:",
-      "path": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "742.141.3",
-    "dst_sr": "742.141.3",
-    "abbr": "",
-    "site": "SR 742.141.3 Art. VI: (4)",
-    "art_eid": "art_VI",
-    "art_num": "VI:",
-    "part": "",
-    "quote": "Zur Befestigung der Decken müssen an den Wagen geschlossen zusammengeschweisste Ringe angebracht sein. Die Ringhalter müssen an dem Wagen in einem Abstand von höchstens 1150 mm so befestigt sein, dass sie von aussen ohne Anwendung von Gewalt und ohne Hinterlas",
-    "detail": "Subdivision '4' appears 2 times in SR 742.141.3 Art. VI:.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "742.141.3",
-      "part": "",
-      "art_num": "VI:",
-      "path": "4"
-    }
-  },
-  {
     "kind": "designationGap",
     "family": "numbering",
     "basis": "proved",
@@ -1489,174 +225,6 @@
       "before": "1",
       "skipped": "2",
       "after": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 16 (2)",
-    "art_eid": "art_16",
-    "art_num": "16",
-    "part": "",
-    "quote": "Schiffe, die auf oder über einer Wasserfläche stationiert oder auf einem öffentlichen Gewässer eingesetzt werden, sind mit den von der zuständigen Behörde zugeteilten Kennzeichen nach Anhang 1a zu versehen. bis Von der Kennzeichnungspflicht ebenfalls ausgenomm",
-    "detail": "Subdivision '2' appears 2 times in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "16",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 16 (2/a)",
-    "art_eid": "art_16",
-    "art_num": "16",
-    "part": "",
-    "quote": "Schiffe, die auf oder über einer Wasserfläche stationiert oder auf einem öffentlichen Gewässer eingesetzt werden, sind mit den von der zuständigen Behörde zugeteilten Kennzeichen nach Anhang 1a zu versehen. bis Von der Kennzeichnungspflicht ebenfalls ausgenomm",
-    "detail": "Subdivision '2/a' appears 2 times in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "16",
-      "path": "2/a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 16 (2/b)",
-    "art_eid": "art_16",
-    "art_num": "16",
-    "part": "",
-    "quote": "Schiffe, die auf oder über einer Wasserfläche stationiert oder auf einem öffentlichen Gewässer eingesetzt werden, sind mit den von der zuständigen Behörde zugeteilten Kennzeichen nach Anhang 1a zu versehen. bis Von der Kennzeichnungspflicht ebenfalls ausgenomm",
-    "detail": "Subdivision '2/b' appears 2 times in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "16",
-      "path": "2/b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 16 (2/c)",
-    "art_eid": "art_16",
-    "art_num": "16",
-    "part": "",
-    "quote": "Schiffe, die auf oder über einer Wasserfläche stationiert oder auf einem öffentlichen Gewässer eingesetzt werden, sind mit den von der zuständigen Behörde zugeteilten Kennzeichen nach Anhang 1a zu versehen. bis Von der Kennzeichnungspflicht ebenfalls ausgenomm",
-    "detail": "Subdivision '2/c' appears 2 times in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "16",
-      "path": "2/c"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 16 (2/d)",
-    "art_eid": "art_16",
-    "art_num": "16",
-    "part": "",
-    "quote": "Schiffe, die auf oder über einer Wasserfläche stationiert oder auf einem öffentlichen Gewässer eingesetzt werden, sind mit den von der zuständigen Behörde zugeteilten Kennzeichen nach Anhang 1a zu versehen. bis Von der Kennzeichnungspflicht ebenfalls ausgenomm",
-    "detail": "Subdivision '2/d' appears 2 times in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "16",
-      "path": "2/d"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 40abis (1/a)",
-    "art_eid": "art_40_a_bis",
-    "art_num": "40abis",
-    "part": "",
-    "quote": "Für eine Person, die an der Führung eines für den gewerbsmässigen Einsatz bestimmten Schiffs beteiligt ist, ist das Fahren unter Alkoholeinfluss verboten, wenn die Person: Angehörige der Milizfeuerwehr oder anderer Milizrettungsdienste während dringlichen Dien",
-    "detail": "Subdivision '1/a' appears 2 times in SR 747.201.1 Art. 40abis.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "40abis",
-      "path": "1/a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 40abis (1/b)",
-    "art_eid": "art_40_a_bis",
-    "art_num": "40abis",
-    "part": "",
-    "quote": "Für eine Person, die an der Führung eines für den gewerbsmässigen Einsatz bestimmten Schiffs beteiligt ist, ist das Fahren unter Alkoholeinfluss verboten, wenn die Person: Angehörige der Milizfeuerwehr oder anderer Milizrettungsdienste während dringlichen Dien",
-    "detail": "Subdivision '1/b' appears 2 times in SR 747.201.1 Art. 40abis.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "40abis",
-      "path": "1/b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 79 (1)",
-    "art_eid": "art_79",
-    "art_num": "79",
-    "part": "",
-    "quote": "bis Die Ausweise der Kategorie B sind in Unterkategorien aufgeteilt. Diese richten sich nach den Bestimmungen des Artikels 45 der Schiffbauverordnung vom 14. März 1994 und den dazugehörenden Ausführungsbestimmungen des Departementes. Schiffe mit Maschinenantri",
-    "detail": "Subdivision '1' appears 2 times in SR 747.201.1 Art. 79.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "747.201.1",
-      "part": "",
-      "art_num": "79",
-      "path": "1"
     }
   },
   {
@@ -1727,69 +295,6 @@
     }
   },
   {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "784.40",
-    "dst_sr": "784.40",
-    "abbr": "RTVG",
-    "site": "SR 784.40 Art. 106 (1)",
-    "art_eid": "art_106",
-    "art_num": "106",
-    "part": "",
-    "quote": "… und 3. …",
-    "detail": "Subdivision '1' appears 2 times in SR 784.40 Art. 106.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "784.40",
-      "part": "",
-      "art_num": "106",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "812.121",
-    "dst_sr": "812.121",
-    "abbr": "BetmG",
-    "site": "SR 812.121 Art. 9 (2)",
-    "art_eid": "art_9",
-    "art_num": "9",
-    "part": "",
-    "quote": "Medizinalpersonen im Sinne der Heilmittelgesetzgebung, die ihre Tätigkeit gemäss dem Medizinalberufegesetz vom 23. Juni 2006 privatwirtschaftlich in eigener fachlicher Verantwortung ausüben oder fachlich eigenverantwortlich im Dienst von Kantonen oder Gemeinde",
-    "detail": "Subdivision '2' appears 2 times in SR 812.121 Art. 9.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "812.121",
-      "part": "",
-      "art_num": "9",
-      "path": "2"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "814.018",
-    "dst_sr": "814.018",
-    "abbr": "VOCV",
-    "site": "SR 814.018 Art. 21 (1)",
-    "art_eid": "art_21",
-    "art_num": "21",
-    "part": "",
-    "quote": "a … so zu verwenden oder so zu behandeln, dass sie nicht in die Umwelt gelangen können; zu exportieren; zu Gemischen und Gegenständen zu verarbeiten, in denen der VOC-Anteil höchstens 3 Prozent (% Masse) beträgt; oder zu Gemischen und Gegenständen zu verarbeit",
-    "detail": "Subdivision '1' appears 2 times in SR 814.018 Art. 21.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "814.018",
-      "part": "",
-      "art_num": "21",
-      "path": "1"
-    }
-  },
-  {
     "kind": "designationGap",
     "family": "numbering",
     "basis": "proved",
@@ -1810,132 +315,6 @@
       "before": "1",
       "skipped": "2",
       "after": "3"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (3/a)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Die intensive Frühintervention darf nur von Leistungserbringern durchgeführt werden, die vom BSV anerkannt sind. Der Leistungserbringer stellt beim BSV ein Gesuch um Anerkennung. Die Anerkennung wird erteilt, wenn der Leistungserbringer eine Methode zur intens",
-    "detail": "Subdivision '3/a' appears 2 times in SR 831.201.74 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "831.201.74",
-      "part": "",
-      "art_num": "7",
-      "path": "3/a"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (3/b)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Die intensive Frühintervention darf nur von Leistungserbringern durchgeführt werden, die vom BSV anerkannt sind. Der Leistungserbringer stellt beim BSV ein Gesuch um Anerkennung. Die Anerkennung wird erteilt, wenn der Leistungserbringer eine Methode zur intens",
-    "detail": "Subdivision '3/b' appears 2 times in SR 831.201.74 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "831.201.74",
-      "part": "",
-      "art_num": "7",
-      "path": "3/b"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (3/c)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Die intensive Frühintervention darf nur von Leistungserbringern durchgeführt werden, die vom BSV anerkannt sind. Der Leistungserbringer stellt beim BSV ein Gesuch um Anerkennung. Die Anerkennung wird erteilt, wenn der Leistungserbringer eine Methode zur intens",
-    "detail": "Subdivision '3/c' appears 2 times in SR 831.201.74 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "831.201.74",
-      "part": "",
-      "art_num": "7",
-      "path": "3/c"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (3/d)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Die intensive Frühintervention darf nur von Leistungserbringern durchgeführt werden, die vom BSV anerkannt sind. Der Leistungserbringer stellt beim BSV ein Gesuch um Anerkennung. Die Anerkennung wird erteilt, wenn der Leistungserbringer eine Methode zur intens",
-    "detail": "Subdivision '3/d' appears 2 times in SR 831.201.74 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "831.201.74",
-      "part": "",
-      "art_num": "7",
-      "path": "3/d"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (3/e)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Die intensive Frühintervention darf nur von Leistungserbringern durchgeführt werden, die vom BSV anerkannt sind. Der Leistungserbringer stellt beim BSV ein Gesuch um Anerkennung. Die Anerkennung wird erteilt, wenn der Leistungserbringer eine Methode zur intens",
-    "detail": "Subdivision '3/e' appears 2 times in SR 831.201.74 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "831.201.74",
-      "part": "",
-      "art_num": "7",
-      "path": "3/e"
-    }
-  },
-  {
-    "kind": "duplicateDesignation",
-    "family": "numbering",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (3/f)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "Die intensive Frühintervention darf nur von Leistungserbringern durchgeführt werden, die vom BSV anerkannt sind. Der Leistungserbringer stellt beim BSV ein Gesuch um Anerkennung. Die Anerkennung wird erteilt, wenn der Leistungserbringer eine Methode zur intens",
-    "detail": "Subdivision '3/f' appears 2 times in SR 831.201.74 Art. 7.",
-    "evidence": {
-      "type": "duplicate",
-      "sr": "831.201.74",
-      "part": "",
-      "art_num": "7",
-      "path": "3/f"
     }
   },
   {
@@ -2083,11 +462,77 @@
     "art_eid": "art_197",
     "art_num": "197",
     "part": "",
-    "quote": "Bezügerinnen und Bezüger einer Altersrente haben Anspruch auf einen jährlichen Zuschlag in der Höhe eines Zwölftels ihrer jährlichen Rente. Der Anspruch auf den jährlichen Zuschlag entsteht spätestens mit Beginn des zweiten Kalenderjahres, das der Annahme dieser Bestimmung durch ",
+    "quote": "Die Schweiz tritt der Organisation der Vereinten Nationen bei. Der Bundesrat wird ermächtigt, an den Generalsekretär der Organisation der Vereinten Nationen (UNO) ein Gesuch der Schweiz um Aufnahme in diese Organisation und eine Erklärung zur Erfüllung der in der UN-Charta enthal",
     "detail": "Inline footnote cites SR 725.113.11, which is officially repealed in Fedlex.",
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "725.113.11"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "101",
+    "dst_sr": "101",
+    "abbr": "BV",
+    "site": "SR 101 Art. 196 Abs. s2/4",
+    "art_eid": "art_196",
+    "art_num": "196",
+    "part": "",
+    "quote": "Ausserdem kann der Bundesrat die Tarifkategorie ab 12 t nach Absatz 2 auf dem Verordnungsweg an allfällige Änderungen der Gewichtskategorien im Strassenverkehrsgesetz vom 19. Dezember 1958 anpassen.",
+    "detail": "Cites 'Absatz 2' -> subdivision '2' does not exist in SR 101 Art. 196.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "101",
+      "dst_part": "",
+      "dst_eid": "art_196",
+      "dst_art": "196",
+      "path": "2"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "101",
+    "dst_sr": "101",
+    "abbr": "BV",
+    "site": "SR 101 Art. 196 Abs. s14/5",
+    "art_eid": "art_196",
+    "art_num": "196",
+    "part": "",
+    "quote": "Der Ertrag aus der Anhebung nach Absatz 4 wird vollumfänglich dem Fonds nach Artikel 87a zugewiesen.",
+    "detail": "Cites 'Absatz 4' -> subdivision '4' does not exist in SR 101 Art. 196.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "101",
+      "dst_part": "",
+      "dst_eid": "art_196",
+      "dst_art": "196",
+      "path": "4"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "101",
+    "dst_sr": "101",
+    "abbr": "BV",
+    "site": "SR 101 Art. 197 Abs. s15/4",
+    "art_eid": "art_197",
+    "art_num": "197",
+    "part": "",
+    "quote": "Sofern der Bundesrat es für die Umsetzung der Mindestbesteuerung als erforderlich erachtet, kann er von den Grundsätzen nach Absatz 2 abweichen. Er kann internationale Mustervorschriften und zugehörige Regelwerke für anwendbar erklären. Er kann diese Kompetenzen auf das Eidgenöss",
+    "detail": "Cites 'Absatz 2' -> subdivision '2' does not exist in SR 101 Art. 197.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "101",
+      "dst_part": "",
+      "dst_eid": "art_197",
+      "dst_art": "197",
+      "path": "2"
     }
   },
   {
@@ -7646,6 +6091,28 @@
       "dst_eid": "art_13_a",
       "dst_art": "13a",
       "path": "3"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "171.10",
+    "dst_sr": "171.10",
+    "abbr": "ParlG",
+    "site": "SR 171.10 Art. 173 Abs. art_173/subdiv_u6/para",
+    "art_eid": "art_173",
+    "art_num": "173",
+    "part": "",
+    "quote": "Die Änderungen der Artikel 86 Absatz 4, 97 Absatz 2 und 101 Absätze 2 und 3 gelten für Volksinitiativen, zu welchen der Bundesrat zum Zeitpunkt des Inkrafttretens der Änderung vom 3. Oktober 2008 dieses Gesetzes der Bundesversammlung noch keinen Entwurf eines Bundesbeschlusses üb",
+    "detail": "Cites 'Absatz 2' -> subdivision '2' does not exist in SR 171.10 Art. 173.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "171.10",
+      "dst_part": "",
+      "dst_eid": "art_173",
+      "dst_art": "173",
+      "path": "2"
     }
   },
   {
@@ -22102,7 +20569,51 @@
     }
   },
   {
-    "kind": "refToInactive",
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "412.101.220.02",
+    "dst_sr": "412.101.220.02",
+    "abbr": "",
+    "site": "SR 412.101.220.02 Art. 23 Abs. 1/a",
+    "art_eid": "art_23",
+    "art_num": "23",
+    "part": "",
+    "quote": "die Erfahrungsnote Allgemeinbildung nach Artikel 20 Absatz 1 Buchstabe c Ziffer 2 erster Strich;",
+    "detail": "Cites 'Artikel 20 Absatz 1 Buchstabe c Ziffer 2' -> subdivision '1/c/2' does not exist in SR 412.101.220.02 Art. 20.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "412.101.220.02",
+      "dst_part": "",
+      "dst_eid": "art_20",
+      "dst_art": "20",
+      "path": "1/c/2"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "412.101.220.03",
+    "dst_sr": "412.101.220.03",
+    "abbr": "",
+    "site": "SR 412.101.220.03 Art. 23 Abs. 1/a",
+    "art_eid": "art_23",
+    "art_num": "23",
+    "part": "",
+    "quote": "die Erfahrungsnote Allgemeinbildung nach Artikel 20 Absatz 1 Buchstabe c Ziffer 2 erster Strich;",
+    "detail": "Cites 'Artikel 20 Absatz 1 Buchstabe c Ziffer 2' -> subdivision '1/c/2' does not exist in SR 412.101.220.03 Art. 20.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "412.101.220.03",
+      "dst_part": "",
+      "dst_eid": "art_20",
+      "dst_art": "20",
+      "path": "1/c/2"
+    }
+  },
+  {
+    "kind": "danglingRef",
     "family": "reference",
     "basis": "proved",
     "sr": "412.101.220.06",
@@ -22113,9 +20624,9 @@
     "art_num": "26",
     "part": "",
     "quote": "Die Artikel 18 Absatz 1 Buchstabe b, 19 Absatz 2 und 21 Absatz 2 der Änderung vom 7. November 2025 kommen ab dem 1. Januar 2029 zur Anwendung.",
-    "detail": "Cites 'Artikel 18 Absatz 1 Buchstabe b' -> subdivision '1/b' in SR 412.101.220.06 Art. 18 is repealed.",
+    "detail": "Cites 'Artikel 18 Absatz 1 Buchstabe b' -> subdivision '1/b' does not exist in SR 412.101.220.06 Art. 18.",
     "evidence": {
-      "type": "inactiveSub",
+      "type": "missingSub",
       "dst_sr": "412.101.220.06",
       "dst_part": "",
       "dst_eid": "art_18",
@@ -22124,7 +20635,7 @@
     }
   },
   {
-    "kind": "refToInactive",
+    "kind": "danglingRef",
     "family": "reference",
     "basis": "proved",
     "sr": "412.101.220.08",
@@ -22135,9 +20646,9 @@
     "art_num": "26",
     "part": "",
     "quote": "Die Artikel 18 Absatz 1 Buchstabe b, 19 Absatz 2 und 21 Absatz 2 der Änderung vom 7. November 2025 kommen ab dem 1. Januar 2028 zur Anwendung.",
-    "detail": "Cites 'Artikel 18 Absatz 1 Buchstabe b' -> subdivision '1/b' in SR 412.101.220.08 Art. 18 is repealed.",
+    "detail": "Cites 'Artikel 18 Absatz 1 Buchstabe b' -> subdivision '1/b' does not exist in SR 412.101.220.08 Art. 18.",
     "evidence": {
-      "type": "inactiveSub",
+      "type": "missingSub",
       "dst_sr": "412.101.220.08",
       "dst_part": "",
       "dst_eid": "art_18",
@@ -22943,6 +21454,25 @@
       "type": "missingArt",
       "dst_sr": "412.101.221.14",
       "dst_art": "44"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "412.101.221.17",
+    "dst_sr": "412.101.221.17",
+    "abbr": "",
+    "site": "SR 412.101.221.17 Art. 1 Abs. art_1/para_u1",
+    "art_eid": "art_1",
+    "art_num": "1",
+    "part": "",
+    "quote": "Bauwerktrennerinnen auf Stufe EFZ und Bauwerktrenner auf Stufe EFZ beherrschen namentlich folgende Tätigkeiten und zeichnen sich durch folgende Haltungen aus: Art. 2 Dauer und Beginn",
+    "detail": "Cites 'Art. 2 Dauer' -> SR 412.101.221.17 Art. 2, which does not exist in SR 412.101.221.17 (Verordnung des SBFI vom 16. Oktober 2009).",
+    "evidence": {
+      "type": "missingArt",
+      "dst_sr": "412.101.221.17",
+      "dst_art": "2"
     }
   },
   {
@@ -23994,7 +22524,7 @@
     }
   },
   {
-    "kind": "refToInactive",
+    "kind": "danglingRef",
     "family": "reference",
     "basis": "proved",
     "sr": "412.101.222.23",
@@ -24005,9 +22535,9 @@
     "art_num": "24a",
     "part": "",
     "quote": "Die Artikel 18 Absatz 1 Buchstabe b, 19 Absatz 4 und 21 Absatz 2 der Änderung vom 7. November 2025 kommen ab dem 1. Januar 2029 zur Anwendung.",
-    "detail": "Cites 'Artikel 18 Absatz 1 Buchstabe b' -> subdivision '1/b' in SR 412.101.222.23 Art. 18 is repealed.",
+    "detail": "Cites 'Artikel 18 Absatz 1 Buchstabe b' -> subdivision '1/b' does not exist in SR 412.101.222.23 Art. 18.",
     "evidence": {
-      "type": "inactiveSub",
+      "type": "missingSub",
       "dst_sr": "412.101.222.23",
       "dst_part": "",
       "dst_eid": "art_18",
@@ -26293,7 +24823,7 @@
     "sr": "512.26",
     "dst_sr": "512.26",
     "abbr": "VATPE",
-    "site": "SR 512.26 Art. 2 Abs. 2",
+    "site": "SR 512.26 Art. 2 Abs. _b1/2",
     "art_eid": "art_2",
     "art_num": "2",
     "part": "",
@@ -28699,6 +27229,28 @@
     "sr": "642.11",
     "dst_sr": "642.11",
     "abbr": "DBG",
+    "site": "SR 642.11 Art. 33 Abs. 1/b",
+    "art_eid": "art_33",
+    "art_num": "33",
+    "part": "",
+    "quote": "die dauernden Lasten sowie der Ertragsanteil nach Artikel 22 Absatz 3 Buchstabe c der Leistungen aus Leibrenten- und aus Verpfründungsverträgen;",
+    "detail": "Cites 'Artikel 22 Absatz 3 Buchstabe c der Leistungen' -> subdivision '3/c' does not exist in SR 642.11 Art. 22.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "642.11",
+      "dst_part": "",
+      "dst_eid": "art_22",
+      "dst_art": "22",
+      "path": "3/c"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "642.11",
+    "dst_sr": "642.11",
+    "abbr": "DBG",
     "site": "SR 642.11 Art. 70 Abs. 6",
     "art_eid": "art_70",
     "art_num": "70",
@@ -28712,6 +27264,28 @@
       "dst_eid": "art_11",
       "dst_art": "11",
       "path": "4"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "642.11",
+    "dst_sr": "642.11",
+    "abbr": "DBG",
+    "site": "SR 642.11 Art. 127 Abs. 1/c",
+    "art_eid": "art_127",
+    "art_num": "127",
+    "part": "",
+    "quote": "Versicherer über den Rückkaufswert von Versicherungen und über die aus dem Versicherungsverhältnis ausbezahlten oder geschuldeten Leistungen; bei Leibrentenversicherungen, die dem VVG unterstehen, müssen sie zusätzlich das Abschlussjahr, die Höhe der garantierten Leibrente, den g",
+    "detail": "Cites 'Artikel 22 Absatz 3 Buchstabe b' -> subdivision '3/b' does not exist in SR 642.11 Art. 22.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "642.11",
+      "dst_part": "",
+      "dst_eid": "art_22",
+      "dst_art": "22",
+      "path": "3/b"
     }
   },
   {
@@ -28974,6 +27548,28 @@
       "dst_eid": "art_7_b",
       "dst_art": "7b",
       "path": "3quater"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "642.14",
+    "dst_sr": "642.14",
+    "abbr": "StHG",
+    "site": "SR 642.14 Art. 9 Abs. 2/b",
+    "art_eid": "art_9",
+    "art_num": "9",
+    "part": "",
+    "quote": "die dauernden Lasten sowie der Ertragsanteil nach Artikel 7 Absatz 2 Buchstabe c der Leistungen aus Leibrenten- und aus Verpfründungsverträgen;",
+    "detail": "Cites 'Artikel 7 Absatz 2 Buchstabe c der Leistungen' -> subdivision '2/c' does not exist in SR 642.14 Art. 7.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "642.14",
+      "dst_part": "",
+      "dst_eid": "art_7",
+      "dst_art": "7",
+      "path": "2/c"
     }
   },
   {
@@ -34248,28 +32844,6 @@
     "sr": "747.201.1",
     "dst_sr": "747.201.1",
     "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 40a Abs. 5/b",
-    "art_eid": "art_40_a",
-    "art_num": "40a",
-    "part": "",
-    "quote": "nicht motorisierten Schiffen, deren Rumpflänge 4 m nicht übersteigt und deren Eigenschaften den Anforderungen von Artikel 16 Absatz 2bis Buchstaben a–d entsprechen.",
-    "detail": "Cites 'Artikel 16 Absatz 2bis Buchstaben' -> subdivision '2bis' does not exist in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "missingSub",
-      "dst_sr": "747.201.1",
-      "dst_part": "",
-      "dst_eid": "art_16",
-      "dst_art": "16",
-      "path": "2bis"
-    }
-  },
-  {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
     "site": "SR 747.201.1 Art. 40e Abs. 2",
     "art_eid": "art_40_e",
     "art_num": "40e",
@@ -34302,28 +32876,6 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "a/11"
-    }
-  },
-  {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 134 Abs. 4bis/a",
-    "art_eid": "art_134",
-    "art_num": "134",
-    "part": "",
-    "quote": "für Ruderboote (Art. 2 Bst. a Ziff. 11), für Schiffe, welche die Anforderungen in Artikel 16 Absatz 2bis erfüllen, sowie für wettkampftaugliche Wassersportgeräte (Art. 134a Abs. 1), sofern sie auf Seen in der inneren und äusseren Uferzone verkehren;",
-    "detail": "Cites 'Artikel 16 Absatz 2bis' -> subdivision '2bis' does not exist in SR 747.201.1 Art. 16.",
-    "evidence": {
-      "type": "missingSub",
-      "dst_sr": "747.201.1",
-      "dst_part": "",
-      "dst_eid": "art_16",
-      "dst_art": "16",
-      "path": "2bis"
     }
   },
   {
@@ -35278,7 +33830,7 @@
     "sr": "747.223.1",
     "dst_sr": "747.223.1",
     "abbr": "BSO",
-    "site": "SR 747.223.1 Art. 12.03 Abs. 1/c",
+    "site": "SR 747.223.1 Art. 12.03 Abs. 1/_l2/c",
     "art_eid": "art_12_03",
     "art_num": "12.03",
     "part": "",
@@ -35288,6 +33840,28 @@
       "type": "missingArt",
       "dst_sr": "747.223.1",
       "dst_art": "12"
+    }
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "747.223.1",
+    "dst_sr": "747.223.1",
+    "abbr": "BSO",
+    "site": "SR 747.223.1 Art. 12.03 Abs. 2",
+    "art_eid": "art_12_03",
+    "art_num": "12.03",
+    "part": "",
+    "quote": "Die Eignung nach Absatz 1 Buchstabe b ist gegeben, wenn jemand über ausreichende geistige und körperliche Eignung verfügt und nach seinem bisherigen Verhalten erwarten lässt, dass er als Schiffsführer die Vorschriften beachten und auf andere Rücksicht nehmen wird. Bestehen Zweife",
+    "detail": "Cites 'Absatz 1 Buchstabe b' -> subdivision '1/b' does not exist in SR 747.223.1 Art. 12.03.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "747.223.1",
+      "dst_part": "",
+      "dst_eid": "art_12_03",
+      "dst_art": "12.03",
+      "path": "1/b"
     }
   },
   {
@@ -54374,7 +52948,7 @@
     "art_num": "34e",
     "part": "",
     "quote": "[DE]: Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommissi || [FR]: Le SEM est compétent pour conclure des traités internationaux en vue de la reprise d’actes d’exécution de la Commission européenne relatifs  || [IT]: La SEM ha la competenza di concludere trattati internazionali in vista del recepimento di atti di esecuzione della Commissione europea relat",
-    "detail": "Cross-references diverge (DE differs from FR+IT): DE=['29', '29a', '45', '45c', '45d', '50', '5a', '6', '7a', '7b', '9', '9h', '9j'], FR=['29', '29b', '45', '45q', '50', '5b', '6', '7a', '7t', '9', '9n', '9u'], IT=['29', '29b', '45', '45q', '50', '5b', '6', '7a', '7t', '9', '9n', '9u'] (missing=['9n', '5b', '29b', '7t', '45q', '9u'], extra=['9j', '45d', '45c', '9h', '7b', '29a', '5a']).",
+    "detail": "Cross-references diverge (DE differs from FR+IT): DE=['29', '29a', '45', '45c', '45d', '50', '5a', '6', '7a', '7b', '9', '9h', '9j'], FR=['29', '29b', '45', '45q', '50', '5b', '6', '7a', '7t', '9', '9n', '9u'], IT=['29', '29b', '45', '45q', '50', '5b', '6', '7a', '7t', '9', '9n', '9u'] (missing=['45q', '7t', '9u', '29b', '9n', '5b'], extra=['45c', '9j', '5a', '7b', '45d', '9h', '29a']).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "fr",
@@ -54457,30 +53031,6 @@
       "eid": "art_31",
       "art_num": "31",
       "path": "2/G"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "142.312",
-    "dst_sr": "142.312",
-    "abbr": "AsylV 2",
-    "site": "SR 142.312 Art. 41 (2/DB)",
-    "art_eid": "art_41",
-    "art_num": "41",
-    "part": "",
-    "quote": "[DE]: = Betriebsdauer pro besonderes Zentrum des Bundes in Tagen",
-    "detail": "Subdivision '2/DB' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 7 other diverging subdivisions: 2/DE, 2/FB, 2/FE, 2/JA, 2/JT (+2 more)).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "142.312",
-      "part": "",
-      "eid": "art_41",
-      "art_num": "41",
-      "path": "2/DB"
     }
   },
   {
@@ -54817,6 +53367,30 @@
       "eid": "art_116",
       "art_num": "116",
       "path": "2/a/1bis"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "172.220.111.31",
+    "dst_sr": "172.220.111.31",
+    "abbr": "VBPV",
+    "site": "SR 172.220.111.31 Art. 19 (3/b)",
+    "art_eid": "art_19",
+    "art_num": "19",
+    "part": "",
+    "quote": "[DE]: 13,04 Prozent bei sechs Wochen Ferien;",
+    "detail": "Subdivision '3/b' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 3/c).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "172.220.111.31",
+      "part": "",
+      "eid": "art_19",
+      "art_num": "19",
+      "path": "3/b"
     }
   },
   {
@@ -55654,30 +54228,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "211.432.261",
-    "dst_sr": "211.432.261",
-    "abbr": "GeomV",
-    "site": "SR 211.432.261 Art. 4 (2/a)",
-    "art_eid": "art_4",
-    "art_num": "4",
-    "part": "",
-    "quote": "[DE]: erste Landessprache;",
-    "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 3 other diverging subdivisions: 2/b, 2/c, 2/d).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "211.432.261",
-      "part": "",
-      "eid": "art_4",
-      "art_num": "4",
-      "path": "2/a"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "220",
     "dst_sr": "220",
     "abbr": "OR",
@@ -55876,6 +54426,30 @@
       "eid": "art_29",
       "art_num": "29",
       "path": "c"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "221.302.3",
+    "dst_sr": "221.302.3",
+    "abbr": "RAV",
+    "site": "SR 221.302.3 Art. 11b (1)",
+    "art_eid": "art_11_b",
+    "art_num": "11b",
+    "part": "",
+    "quote": "[DE]: Ein Revisionsunternehmen ist zur Prüfung nach den Finanzmarktgesetzen ausreichend organisiert (Art. 9a Abs. 1 Bst. b RAG), wenn es:",
+    "detail": "Subdivision '1' is live in ['de', 'it'] but absent/repealed in ['fr'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "sr": "221.302.3",
+      "part": "",
+      "eid": "art_11_b",
+      "art_num": "11b",
+      "path": "1"
     }
   },
   {
@@ -56232,12 +54806,12 @@
     "sr": "281.1",
     "dst_sr": "281.1",
     "abbr": "SchKG",
-    "site": "SR 281.1 Art. 219 (ater)",
+    "site": "SR 281.1 Art. 219 (s2/a)",
     "art_eid": "art_219",
     "art_num": "219",
     "part": "",
-    "quote": "[DE]: Die Forderungen von Arbeitnehmern aus Sozialplänen, die nicht früher als sechs Monate vor der Konkurseröffnung entstanden oder fällig geworden sind.",
-    "detail": "Subdivision 'ater' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+    "quote": "[DE]: Die Forderungen von Arbeitnehmern aus dem Arbeitsverhältnis, die nicht früher als sechs Monate vor der Konkurseröffnung entstanden oder fällig geworden sind, höchstens jedoch bis zum Betrag des gemäss",
+    "detail": "Subdivision 's2/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 2 other diverging subdivisions: s2/ater, s2/c).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -56246,7 +54820,7 @@
       "part": "",
       "eid": "art_219",
       "art_num": "219",
-      "path": "ater"
+      "path": "s2/a"
     }
   },
   {
@@ -56261,7 +54835,7 @@
     "art_num": "10",
     "part": "",
     "quote": "[FR]: poursuite pour effets de change.",
-    "detail": "Subdivision 'C' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 12 other diverging subdivisions: E, G, H, I, P (+7 more)).",
+    "detail": "Subdivision 'C' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 6 other diverging subdivisions: F, G, H, I, P (+1 more)).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -56947,7 +55521,7 @@
     "art_num": "349g",
     "part": "",
     "quote": "[DE]: Die betroffene Person kann vom EDÖB verlangen, dass er prüft, ob allfällige Daten über sie rechtmässig bearbeitet werden, wenn: ihr Recht au || [FR]: La personne concernée peut requérir du PFPDT qu’il vérifie si les éventuelles données la concernant sont traitées licitement dans les cas su || [IT]: L’interessato può chiedere all’IFPDT di verificare se gli eventuali dati che lo concernono sono trattati in modo lecito qualora: il suo diri",
-    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['19', '20', '25', '26', '41', '49'], FR=['19', '20', '25', '26', '41', '49'], IT=['17e', '18a', '18b', '41', '49'] (missing=['26', '25', '20'], extra=['18a', '18b', '17e']).",
+    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['19', '20', '25', '26', '41', '49'], FR=['19', '20', '25', '26', '41', '49'], IT=['17e', '18a', '18b', '41', '49'] (missing=['20', '25', '26'], extra=['18b', '17e', '18a']).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "de",
@@ -57061,6 +55635,30 @@
       "eid": "art_29",
       "art_num": "29",
       "path": "1/bbis"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "313.0",
+    "dst_sr": "313.0",
+    "abbr": "VStrR",
+    "site": "SR 313.0 Art. 31a (1)",
+    "art_eid": "art_31_a",
+    "art_num": "31a",
+    "part": "",
+    "quote": "[DE]: Mitteilungen erfolgen in Schriftform, soweit dieses Gesetz nichts Abweichendes bestimmt.",
+    "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "313.0",
+      "part": "",
+      "eid": "art_31_a",
+      "art_num": "31a",
+      "path": "1"
     }
   },
   {
@@ -57641,24 +56239,96 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "412.101.220.37",
-    "dst_sr": "412.101.220.37",
+    "sr": "412.101.220.20",
+    "dst_sr": "412.101.220.20",
     "abbr": "",
-    "site": "SR 412.101.220.37 Art. 4 (2/1)",
+    "site": "SR 412.101.220.20 Art. 4 (h)",
     "art_eid": "art_4",
     "art_num": "4",
     "part": "",
-    "quote": "[DE]: Hausdienst: Handlungskompetenzen b6, b7 und c3,",
-    "detail": "Subdivision '2/1' is live in ['de'] but absent/repealed in ['fr', 'it'] (and 7 other diverging subdivisions: 2/2, 2/3, 2/a, 2/b, 2/b/1 (+2 more)).",
+    "quote": "[DE]: Formen und Frisieren (Stylen) von Haaren:",
+    "detail": "Subdivision 'h' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: h/1, h/2, h/3).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
-      "langB": "fr",
+      "langB": "it",
+      "sr": "412.101.220.20",
+      "part": "",
+      "eid": "art_4",
+      "art_num": "4",
+      "path": "h"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "412.101.220.30",
+    "dst_sr": "412.101.220.30",
+    "abbr": "",
+    "site": "SR 412.101.220.30 Art. 1 (d)",
+    "art_eid": "art_1",
+    "art_num": "1",
+    "part": "",
+    "quote": "[DE]: Sie kommissionieren Güter und stellen sie bereit, verladen sie und sichern sie für den Transport; sie übergeben oder liefern die Güter an interne Stellen oder an die Kundin und den Kunden.",
+    "detail": "Subdivision 'd' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "412.101.220.30",
+      "part": "",
+      "eid": "art_1",
+      "art_num": "1",
+      "path": "d"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "412.101.220.30",
+    "dst_sr": "412.101.220.30",
+    "abbr": "",
+    "site": "SR 412.101.220.30 Art. 4 (d)",
+    "art_eid": "art_4",
+    "art_num": "4",
+    "part": "",
+    "quote": "[DE]: Verteilen von Gütern:",
+    "detail": "Subdivision 'd' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: d/1, d/2, d/3).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "412.101.220.30",
+      "part": "",
+      "eid": "art_4",
+      "art_num": "4",
+      "path": "d"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "412.101.220.37",
+    "dst_sr": "412.101.220.37",
+    "abbr": "",
+    "site": "SR 412.101.220.37 Art. 4 (2/a)",
+    "art_eid": "art_4",
+    "art_num": "4",
+    "part": "",
+    "quote": "[FR]: dans les domaines de compétences opérationnelles a, e et f, ainsi que les compétences opérationnelles b1 à b5, c1 et c2: pour toutes les personnes en formation;",
+    "detail": "Subdivision '2/a' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 4 other diverging subdivisions: 2/b, 2/b/1, 2/b/2, 2/b/3).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "fr",
+      "langB": "de",
       "sr": "412.101.220.37",
       "part": "",
       "eid": "art_4",
       "art_num": "4",
-      "path": "2/1"
+      "path": "2/a"
     }
   },
   {
@@ -57764,45 +56434,21 @@
     "sr": "412.101.220.38",
     "dst_sr": "412.101.220.38",
     "abbr": "",
-    "site": "SR 412.101.220.38 Art. 9 (2/1)",
+    "site": "SR 412.101.220.38 Art. 9 (2/a)",
     "art_eid": "art_9",
     "art_num": "9",
     "part": "",
-    "quote": "[FR]: le profil de la profession,",
-    "detail": "Subdivision '2/1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 8 other diverging subdivisions: 2/2, 2/3, 2/a, 2/a/1, 2/a/2 (+3 more)).",
+    "quote": "[DE]: Er enthält das Qualifikationsprofil; dieses besteht aus:",
+    "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 5 other diverging subdivisions: 2/a/1, 2/a/2, 2/a/3, 2/b, 2/c).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
+      "langA": "de",
+      "langB": "fr",
       "sr": "412.101.220.38",
       "part": "",
       "eid": "art_9",
       "art_num": "9",
-      "path": "2/1"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "412.101.220.48",
-    "dst_sr": "412.101.220.48",
-    "abbr": "",
-    "site": "SR 412.101.220.48 Art. 19 (1/5)",
-    "art_eid": "art_19",
-    "art_num": "19",
-    "part": "",
-    "quote": "[IT]: la presentazione e il colloquio professionale durano complessivamente al massimo un’ora.",
-    "detail": "Subdivision '1/5' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "412.101.220.48",
-      "part": "",
-      "eid": "art_19",
-      "art_num": "19",
-      "path": "1/5"
+      "path": "2/a"
     }
   },
   {
@@ -58123,30 +56769,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "412.101.221.15",
-    "dst_sr": "412.101.221.15",
-    "abbr": "",
-    "site": "SR 412.101.221.15 Art. 17 (1/b)",
-    "art_eid": "art_17",
-    "art_num": "17",
-    "part": "",
-    "quote": "[FR]: connaissances professionnelles d’une durée de 4 heures; les règles suivantes s’appliquent:",
-    "detail": "Subdivision '1/b' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 2 other diverging subdivisions: 1/b/1, 1/b/2).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "412.101.221.15",
-      "part": "",
-      "eid": "art_17",
-      "art_num": "17",
-      "path": "1/b"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "412.101.221.22",
     "dst_sr": "412.101.221.22",
     "abbr": "",
@@ -58413,6 +57035,78 @@
     }
   },
   {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "412.101.221.71",
+    "dst_sr": "412.101.221.71",
+    "abbr": "",
+    "site": "SR 412.101.221.71 Art. 4 (d)",
+    "art_eid": "art_4",
+    "art_num": "4",
+    "part": "",
+    "quote": "[DE]: warten und reparieren von elektrischen und elektronischen Anlagen:",
+    "detail": "Subdivision 'd' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 23 other diverging subdivisions: d/1, d/2, d/3, d/4, d/5 (+18 more)).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "sr": "412.101.221.71",
+      "part": "",
+      "eid": "art_4",
+      "art_num": "4",
+      "path": "d"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "412.101.221.73",
+    "dst_sr": "412.101.221.73",
+    "abbr": "",
+    "site": "SR 412.101.221.73 Art. 8 (2/c)",
+    "art_eid": "art_8",
+    "art_num": "8",
+    "part": "",
+    "quote": "[DE]: Handlungskompetenz d.6: für die Option Kommunikation in der Fremdsprache;",
+    "detail": "Subdivision '2/c' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 2/d).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "412.101.221.73",
+      "part": "",
+      "eid": "art_8",
+      "art_num": "8",
+      "path": "2/c"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "412.101.221.76",
+    "dst_sr": "412.101.221.76",
+    "abbr": "",
+    "site": "SR 412.101.221.76 Art. 4 (1/j)",
+    "art_eid": "art_4",
+    "art_num": "4",
+    "part": "",
+    "quote": "[DE]: Erstellen und Unterhalten von Gartenbauten und -anlagen:",
+    "detail": "Subdivision '1/j' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 10 other diverging subdivisions: 1/j/1, 1/j/2, 1/j/3, 1/j/4, 1/j/5 (+5 more)).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "412.101.221.76",
+      "part": "",
+      "eid": "art_4",
+      "art_num": "4",
+      "path": "1/j"
+    }
+  },
+  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -58571,21 +57265,21 @@
     "sr": "412.101.222.07",
     "dst_sr": "412.101.222.07",
     "abbr": "",
-    "site": "SR 412.101.222.07 Art. 4 (1)",
+    "site": "SR 412.101.222.07 Art. 4 (a)",
     "art_eid": "art_4",
     "art_num": "4",
     "part": "",
-    "quote": "[FR]: assurer la sécurité au travail et la protection de la santé,",
-    "detail": "Subdivision '1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 18 other diverging subdivisions: 2, 3, 4, a, a/1 (+13 more)).",
+    "quote": "[DE]: Planen, Vorbereiten und Rapportieren der Arbeiten:",
+    "detail": "Subdivision 'a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 14 other diverging subdivisions: a/1, a/2, a/3, a/4, b (+9 more)).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
+      "langA": "de",
+      "langB": "fr",
       "sr": "412.101.222.07",
       "part": "",
       "eid": "art_4",
       "art_num": "4",
-      "path": "1"
+      "path": "a"
     }
   },
   {
@@ -59098,30 +57792,6 @@
     "sr": "446.11",
     "dst_sr": "446.11",
     "abbr": "KJFV",
-    "site": "SR 446.11 Art. 18 (1/g)",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "[DE]: Finanzierungskonzept;",
-    "detail": "Subdivision '1/g' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 9 other diverging subdivisions: 1/h, 2/a, 2/b, 2/c, 2/d (+4 more)).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "446.11",
-      "part": "",
-      "eid": "art_18",
-      "art_num": "18",
-      "path": "1/g"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "446.11",
-    "dst_sr": "446.11",
-    "abbr": "KJFV",
     "site": "SR 446.11 Art. 33 (1/a)",
     "art_eid": "art_33",
     "art_num": "33",
@@ -59341,6 +58011,30 @@
       "eid": "art_13",
       "art_num": "13",
       "path": "1/a"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "510.755",
+    "dst_sr": "510.755",
+    "abbr": "VMSch",
+    "site": "SR 510.755 Art. 9 (2/d)",
+    "art_eid": "art_9",
+    "art_num": "9",
+    "part": "",
+    "quote": "[DE]: aus anderen dienstlichen oder militärischen Gründen mitfahren müssen;",
+    "detail": "Subdivision '2/d' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 2/e).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "510.755",
+      "part": "",
+      "eid": "art_9",
+      "art_num": "9",
+      "path": "2/d"
     }
   },
   {
@@ -59593,30 +58287,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "631.0",
-    "dst_sr": "631.0",
-    "abbr": "ZG",
-    "site": "SR 631.0 Art. 112 (4/a)",
-    "art_eid": "art_112",
-    "art_num": "112",
-    "part": "",
-    "quote": "[FR]: données des déclarations en douane, aux autorités suisses;",
-    "detail": "Subdivision '4/a' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 1 other diverging subdivisions: 4/c).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "631.0",
-      "part": "",
-      "eid": "art_112",
-      "art_num": "112",
-      "path": "4/a"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "631.011",
     "dst_sr": "631.011",
     "abbr": "ZV-EFD",
@@ -59665,6 +58335,30 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
+    "sr": "631.253.4",
+    "dst_sr": "631.253.4",
+    "abbr": "",
+    "site": "SR 631.253.4 Art. 10 [annex_2/lvl_u1] (3/c)",
+    "art_eid": "annex_2/lvl_u1/art_10",
+    "art_num": "10",
+    "part": "annex_2/lvl_u1",
+    "quote": "[DE]: Der Lukenrahmen ist an geeigneten Stellen mit angenieteten Krampen in T‑Form von mindestens 8 mm Stärke zu versehen, denen sich die Öffnungen der Winkelprofile genau anpassen.",
+    "detail": "Subdivision '3/c' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 1 other diverging subdivisions: 3/d).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "sr": "631.253.4",
+      "part": "annex_2/lvl_u1",
+      "eid": "annex_2/lvl_u1/art_10",
+      "art_num": "10",
+      "path": "3/c"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
     "sr": "641.10",
     "dst_sr": "641.10",
     "abbr": "StG",
@@ -59683,30 +58377,6 @@
       "eid": "art_10",
       "art_num": "10",
       "path": "4"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "641.10",
-    "dst_sr": "641.10",
-    "abbr": "StG",
-    "site": "SR 641.10 Art. 13 (3/c)",
-    "art_eid": "art_13",
-    "art_num": "13",
-    "part": "",
-    "quote": "[IT]: gli istituti che concludono assicurazioni e convenzioni di previdenza vincolata ai sensi dell’articolo 1 capoverso 1 lettera b dell’ordinanza del 13 novembre 1985 sulla legittimazione alle deduzioni f",
-    "detail": "Subdivision '3/c' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 4 other diverging subdivisions: 4/a, 4/b, 4/c, 4/d).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "641.10",
-      "part": "",
-      "eid": "art_13",
-      "art_num": "13",
-      "path": "3/c"
     }
   },
   {
@@ -60694,6 +59364,30 @@
     "sr": "741.31",
     "dst_sr": "741.31",
     "abbr": "VVV",
+    "site": "SR 741.31 Art. 49d (1)",
+    "art_eid": "art_49_d",
+    "art_num": "49d",
+    "part": "",
+    "quote": "[DE]: Die Auskunftsstelle erteilt geschädigten Personen und Sozialversicherungen folgende Auskünfte zum Fahrzeug, das den Unfall verursacht haben soll:",
+    "detail": "Subdivision '1' is live in ['de', 'it'] but absent/repealed in ['fr'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "sr": "741.31",
+      "part": "",
+      "eid": "art_49_d",
+      "art_num": "49d",
+      "path": "1"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "741.31",
+    "dst_sr": "741.31",
+    "abbr": "VVV",
     "site": "SR 741.31 Art. 60 (3)",
     "art_eid": "art_60",
     "art_num": "60",
@@ -60733,6 +59427,30 @@
       "eid": "art_9",
       "art_num": "9",
       "path": "4/c"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "741.51",
+    "dst_sr": "741.51",
+    "abbr": "VZV",
+    "site": "SR 741.51 Art. 145 (1)",
+    "art_eid": "art_145",
+    "art_num": "145",
+    "part": "",
+    "quote": "[FR]: et 2. …",
+    "detail": "Subdivision '1' is live in ['fr', 'it'] but absent/repealed in ['de'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "fr",
+      "langB": "de",
+      "sr": "741.51",
+      "part": "",
+      "eid": "art_145",
+      "art_num": "145",
+      "path": "1"
     }
   },
   {
@@ -60823,7 +59541,7 @@
     "art_num": "86a",
     "part": "",
     "quote": "[DE]: Mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe wird bestraft, wer vorsätzlich: ein Bauvorhaben ohne die nach Artikel 18 erforder || [FR]: Est puni d’une peine privative de liberté de trois ans au plus ou d’une peine pécuniaire quiconque, intentionnellement: exécute ou fait exéc || [IT]: È punito con una pena detentiva fino a tre anni o con una pena pecuniaria chiunque, intenzionalmente: esegue o fa eseguire un progetto di co",
-    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['16b', '18', '18w', '23c', '23d', '5', '8c'], FR=['16b', '18', '18w', '23c', '23d', '5', '8c'], IT=['16', '18o', '18w', '23c', '23d', '5o', '8c'] (missing=['16b'], extra=['18o', '5o', '16']).",
+    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['16b', '18', '18w', '23c', '23d', '5', '8c'], FR=['16b', '18', '18w', '23c', '23d', '5', '8c'], IT=['16', '18o', '18w', '23c', '23d', '5o', '8c'] (missing=['16b'], extra=['16', '18o', '5o']).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "de",
@@ -61180,7 +59898,7 @@
     "art_num": "138a",
     "part": "",
     "quote": "[DE]: Die zulässige Personenzahl von Vergnügungsschiffen mit nur einem Schiffsrumpf wird nach Anhang 18 bestimmt. || [FR]: Le nombre de personnes admis sur les bateaux de plaisance monocoques est déterminé selon l’annexe 18. Il doit en outre être conforme aux dis || [IT]: Il numero di persone ammesse sulle imbarcazioni monoscafo da diporto è determinato dall’allegato 18. Deve inoltre essere conforme alle dispo",
-    "detail": "Cross-references diverge (DE differs from FR+IT): DE=[], FR=['107', '110', '136', '137', '138'], IT=['107', '110', '136', '137', '138'] (missing=['110', '138', '137', '107', '136'], extra=[]).",
+    "detail": "Cross-references diverge (DE differs from FR+IT): DE=[], FR=['107', '110', '136', '137', '138'], IT=['107', '110', '136', '137', '138'] (missing=['136', '110', '138', '107', '137'], extra=[]).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "fr",
@@ -61193,30 +59911,6 @@
         "art:138"
       ],
       "refsB": []
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 143a (5/D)",
-    "art_eid": "art_143_a",
-    "art_num": "143a",
-    "part": "",
-    "quote": "[FR]: déplacement du bateau en pleine charge, en t;",
-    "detail": "Subdivision '5/D' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 5 other diverging subdivisions: 5/KG, 5/LCWL, 5/T, 5/c, 5/v).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "747.201.1",
-      "part": "",
-      "eid": "art_143_a",
-      "art_num": "143a",
-      "path": "5/D"
     }
   },
   {
@@ -61241,30 +59935,6 @@
       "eid": "art_147",
       "art_num": "147",
       "path": "4/B"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 16 (2bis)",
-    "art_eid": "art_16",
-    "art_num": "16",
-    "part": "",
-    "quote": "[FR]: Ne sont pas non plus soumis à cette disposition les bateaux non motorisés, non utilisés pour le transport professionnel, dont la longueur de la coque ne dépasse pas 4 m, s’ils naviguent en eaux couran",
-    "detail": "Subdivision '2bis' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 4 other diverging subdivisions: 2bis/a, 2bis/b, 2bis/c, 2bis/d).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "747.201.1",
-      "part": "",
-      "eid": "art_16",
-      "art_num": "16",
-      "path": "2bis"
     }
   },
   {
@@ -61322,36 +59992,12 @@
     "sr": "747.201.1",
     "dst_sr": "747.201.1",
     "abbr": "BSV",
-    "site": "SR 747.201.1 Art. 40abis (2/a)",
-    "art_eid": "art_40_a_bis",
-    "art_num": "40abis",
-    "part": "",
-    "quote": "[FR]: aux sapeurs-pompiers de milice ou aux autres services d’intervention de milice lors des interventions urgentes et des déplacements y relatifs;",
-    "detail": "Subdivision '2/a' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 1 other diverging subdivisions: 2/b).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "747.201.1",
-      "part": "",
-      "eid": "art_40_a_bis",
-      "art_num": "40abis",
-      "path": "2/a"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "747.201.1",
-    "dst_sr": "747.201.1",
-    "abbr": "BSV",
     "site": "SR 747.201.1 Art. 79 (1/CategoriaA)",
     "art_eid": "art_79",
     "art_num": "79",
     "part": "",
     "quote": "[IT]: natanti motorizzati che non fanno parte delle categorie B e C",
-    "detail": "Subdivision '1/CategoriaA' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 10 other diverging subdivisions: 1/CategoriaB, 1/CategoriaC, 1/CategoriaD, 1/CategoriaE, 1/KategorieA (+5 more)).",
+    "detail": "Subdivision '1/CategoriaA' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 9 other diverging subdivisions: 1/CategoriaB, 1/CategoriaC, 1/CategoriaD, 1/CategoriaE, 1/KategorieA (+4 more)).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "it",
@@ -61375,7 +60021,7 @@
     "art_num": "82",
     "part": "",
     "quote": "[DE]: für das Sehvermögen: Gruppe 1;",
-    "detail": "Subdivision '2bis/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 4 other diverging subdivisions: 4/a, 4/b, 4bis/a, 4bis/b).",
+    "detail": "Subdivision '2bis/a' is live in ['de', 'fr'] but absent/repealed in ['it'].",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -62004,54 +60650,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "748.411",
-    "dst_sr": "748.411",
-    "abbr": "LTrV",
-    "site": "SR 748.411 Art. 1 (3/a)",
-    "art_eid": "art_1",
-    "art_num": "1",
-    "part": "",
-    "quote": "[DE]: Beförderungen, die im Rahmen der Postgesetzgebung, internationaler Vereinbarungen über den Postverkehr oder besonderer Abmachungen zwischen der Schweizerischen Post und den Luftfahrtunternehmen ausgef",
-    "detail": "Subdivision '3/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 3/b).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "748.411",
-      "part": "",
-      "eid": "art_1",
-      "art_num": "1",
-      "path": "3/a"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "748.411",
-    "dst_sr": "748.411",
-    "abbr": "LTrV",
-    "site": "SR 748.411 Art. 6 (6/a)",
-    "art_eid": "art_6",
-    "art_num": "6",
-    "part": "",
-    "quote": "[DE]: Der Luftfrachtführer kann vom Absender verlangen, dass dieser für die einzelnen Frachtstücke separate Luftfrachtbriefe ausstellt.",
-    "detail": "Subdivision '6/a' is live in ['de'] but absent/repealed in ['fr', 'it'] (and 1 other diverging subdivisions: 6/b).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "748.411",
-      "part": "",
-      "eid": "art_6",
-      "art_num": "6",
-      "path": "6/a"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "748.941",
     "dst_sr": "748.941",
     "abbr": "VLK",
@@ -62480,41 +61078,17 @@
     "art_eid": "art_106",
     "art_num": "106",
     "part": "",
-    "quote": "[DE]: und 3. …",
-    "detail": "Subdivision '2' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+    "quote": "[FR]: et 3. …",
+    "detail": "Subdivision '2' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 1 other diverging subdivisions: s2/2).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
+      "langA": "fr",
+      "langB": "de",
       "sr": "784.40",
       "part": "",
       "eid": "art_106",
       "art_num": "106",
       "path": "2"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "810.122.1",
-    "dst_sr": "810.122.1",
-    "abbr": "GUMV",
-    "site": "SR 810.122.1 Art. 50 (2/a)",
-    "art_eid": "art_50",
-    "art_num": "50",
-    "part": "",
-    "quote": "[DE]: einer Gesundheitsfachperson, die einer in Artikel 40 genannten Berufsgruppe angehört;",
-    "detail": "Subdivision '2/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 2/b).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "810.122.1",
-      "part": "",
-      "eid": "art_50",
-      "art_num": "50",
-      "path": "2/a"
     }
   },
   {
@@ -62866,7 +61440,7 @@
     "art_num": "12",
     "part": "",
     "quote": "[DE]: Wer eine Bewilligung für den Grosshandel mit Arzneimitteln oder eine Bewilligung für die Einfuhr von Arzneimitteln beantragt und zudem als I || [FR]: Quiconque demande une autorisation de faire le commerce de gros de médicaments ou une autorisation d’importer des médicaments et veut de sur || [IT]: Chi richiede un’autorizzazione di commercio all’ingrosso o un’autorizzazione di importazione di medicamenti e vuole inoltre, in quanto titol",
-    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['11', '13', '61', '65'], FR=['11', '13', '61', '65'], IT=['11e', '13', '35', '39'] (missing=['65', '61'], extra=['39', '11e', '35']).",
+    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['11', '13', '61', '65'], FR=['11', '13', '61', '65'], IT=['11e', '13', '35', '39'] (missing=['65', '61'], extra=['35', '39', '11e']).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "de",
@@ -63090,21 +61664,21 @@
     "sr": "814.201",
     "dst_sr": "814.201",
     "abbr": "GSchV",
-    "site": "SR 814.201 Art. 41a (4/1)",
+    "site": "SR 814.201 Art. 41a (4/a)",
     "art_eid": "art_41_a",
     "art_num": "41a",
     "part": "",
-    "quote": "[IT]: in cui le acque riempiono quasi interamente il fondovalle, e",
-    "detail": "Subdivision '4/1' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 5 other diverging subdivisions: 4/2, 4/a, 4/b, 4/b/1, 4/b/2).",
+    "quote": "[DE]: den baulichen Gegebenheiten in dicht überbauten Gebieten;",
+    "detail": "Subdivision '4/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: 4/b, 4/b/1, 4/b/2).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
+      "langA": "de",
+      "langB": "it",
       "sr": "814.201",
       "part": "",
       "eid": "art_41_a",
       "art_num": "41a",
-      "path": "4/1"
+      "path": "4/a"
     }
   },
   {
@@ -63453,6 +62027,30 @@
     }
   },
   {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "817.022.42",
+    "dst_sr": "817.022.42",
+    "abbr": "VtVtH",
+    "site": "SR 817.022.42 Art. 1 (1)",
+    "art_eid": "art_1",
+    "art_num": "1",
+    "part": "",
+    "quote": "[DE]: Diese Verordnung regelt:",
+    "detail": "Subdivision '1' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 2 other diverging subdivisions: a/1, a/2).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "sr": "817.022.42",
+      "part": "",
+      "eid": "art_1",
+      "art_num": "1",
+      "path": "1"
+    }
+  },
+  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -63493,7 +62091,7 @@
     "art_num": "85",
     "part": "",
     "quote": "[DE]: Das SECO führt im Rahmen seiner Aufsichts- und Vollzugstätigkeiten ein automatisiertes Informations- und Dokumentationssystem für: die Arbei || [FR]: Le SECO exploite, dans le cadre de son activité de surveillance et d’exécution, un système d’information et de documentation automatisé pour || [IT]: La SECO, nell’ambito della sua attività di vigilanza e di esecuzione, gestisce un sistema automatizzato di informazione e di documentazione ",
-    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['24a', '27', '34', '48', '52', '7', '73'], FR=['24a', '27', '48', '52', '7'], IT=['24a', '27', '34', '48', '52', '7', '73'] (missing=['73', '34'], extra=[]).",
+    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['24a', '27', '34', '48', '52', '7', '73'], FR=['24a', '27', '48', '52', '7'], IT=['24a', '27', '34', '48', '52', '7', '73'] (missing=['34', '73'], extra=[]).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "de",
@@ -63541,6 +62139,30 @@
         "weeks:14",
         "weeks:6"
       ]
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "822.114",
+    "dst_sr": "822.114",
+    "abbr": "ArGV 4",
+    "site": "SR 822.114 Art. 41 (1)",
+    "art_eid": "art_41",
+    "art_num": "41",
+    "part": "",
+    "quote": "[FR]: La compétence de décider de la nécessité d’une approbation des plans conformément aux art. 7 et 8 de la loi revient à l’office fédéral, en tant qu’autorité concernée au sens de la procédure fédérale c",
+    "detail": "Subdivision '1' is live in ['fr', 'it'] but absent/repealed in ['de'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "fr",
+      "langB": "de",
+      "sr": "822.114",
+      "part": "",
+      "eid": "art_41",
+      "art_num": "41",
+      "path": "1"
     }
   },
   {
@@ -63645,30 +62267,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "823.20",
-    "dst_sr": "823.20",
-    "abbr": "EntsG",
-    "site": "SR 823.20 Art. 2 (2quater)",
-    "art_eid": "art_2",
-    "art_num": "2",
-    "part": "",
-    "quote": "[DE]: Sieht ein allgemein verbindlich erklärter Gesamtarbeitsvertrag die Möglichkeit der Verhängung einer Konventionalstrafe durch die mit der Durchsetzung des Vertrages betrauten paritätischen Organe vor, ",
-    "detail": "Subdivision '2quater' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "823.20",
-      "part": "",
-      "eid": "art_2",
-      "art_num": "2",
-      "path": "2quater"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "831.143.42",
     "dst_sr": "831.143.42",
     "abbr": "",
@@ -63744,30 +62342,6 @@
       "eid": "art_14",
       "art_num": "14",
       "path": "2"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "831.201.74",
-    "dst_sr": "831.201.74",
-    "abbr": "",
-    "site": "SR 831.201.74 Art. 7 (4/a)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "[FR]: être rattaché à une institution de droit public;",
-    "detail": "Subdivision '4/a' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 5 other diverging subdivisions: 4/b, 4/c, 4/d, 4/e, 4/f).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "831.201.74",
-      "part": "",
-      "eid": "art_7",
-      "art_num": "7",
-      "path": "4/a"
     }
   },
   {
@@ -64792,21 +63366,21 @@
     "sr": "916.151.1",
     "dst_sr": "916.151.1",
     "abbr": "",
-    "site": "SR 916.151.1 Art. 39a (1/1)",
+    "site": "SR 916.151.1 Art. 39a (1/a)",
     "art_eid": "art_39_a",
     "art_num": "39a",
     "part": "",
-    "quote": "[FR]: remplissent les exigences fixées à l’annexe 3, et",
-    "detail": "Subdivision '1/1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)).",
+    "quote": "[DE]: die Anforderungen an die Produktion und die Anerkennung nach Artikel 20 erfüllen, ausgenommen die in Anhang 4 festgelegten Sortierungsnormen;",
+    "detail": "Subdivision '1/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 5 other diverging subdivisions: 1/b, 1/b/1, 1/b/2, 1/c, 1/d).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
+      "langA": "de",
+      "langB": "fr",
       "sr": "916.151.1",
       "part": "",
       "eid": "art_39_a",
       "art_num": "39a",
-      "path": "1/1"
+      "path": "1/a"
     }
   },
   {
@@ -65726,30 +64300,6 @@
     "sr": "946.39",
     "dst_sr": "946.39",
     "abbr": "VUZPE",
-    "site": "SR 946.39 Art. 38 (4/a)",
-    "art_eid": "art_38",
-    "art_num": "38",
-    "part": "",
-    "quote": "[DE]: die Angaben zur Ersatz-Ursprungserklärung;",
-    "detail": "Subdivision '4/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 2 other diverging subdivisions: 4/b, 4/c).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "946.39",
-      "part": "",
-      "eid": "art_38",
-      "art_num": "38",
-      "path": "4/a"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "946.39",
-    "dst_sr": "946.39",
-    "abbr": "VUZPE",
     "site": "SR 946.39 Art. 5 (1)",
     "art_eid": "art_5",
     "art_num": "5",
@@ -66215,6 +64765,30 @@
     "sr": "958.11",
     "dst_sr": "958.11",
     "abbr": "FinfraV",
+    "site": "SR 958.11 Art. 75 (1)",
+    "art_eid": "art_75",
+    "art_num": "75",
+    "part": "",
+    "quote": "[DE]: Aufgeschoben werden können insbesondere:",
+    "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "it",
+      "sr": "958.11",
+      "part": "",
+      "eid": "art_75",
+      "art_num": "75",
+      "path": "1"
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "958.11",
+    "dst_sr": "958.11",
+    "abbr": "FinfraV",
     "site": "SR 958.11 Art. 95 (1)",
     "art_eid": "art_95",
     "art_num": "95",
@@ -66316,7 +64890,7 @@
     "art_num": "99",
     "part": "",
     "quote": "[DE]: Marktbedingungen, die keine Bewertung eines OTC-Derivatgeschäfts zu Marktpreisen zulassen, sind gegeben, wenn:",
-    "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 12 other diverging subdivisions: 2, 2/a, 2/b, 3, 3/a (+7 more)).",
+    "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 9 other diverging subdivisions: 2, 2/a, 2/b, 3, 3/a (+4 more)).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -66401,6 +64975,30 @@
       "numsB": [
         "days:14"
       ]
+    }
+  },
+  {
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
+    "basis": "proved",
+    "sr": "981",
+    "dst_sr": "981",
+    "abbr": "",
+    "site": "SR 981 Art. 12 (1)",
+    "art_eid": "art_12",
+    "art_num": "12",
+    "part": "",
+    "quote": "[FR]: La loi fédérale du 16 décembre 1943 d’organisation judiciaire est modifiée comme il suit:",
+    "detail": "Subdivision '1' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 6 other diverging subdivisions: 2, 2/a, 2/b, s2/2, s2/2/a (+1 more)).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "fr",
+      "langB": "de",
+      "sr": "981",
+      "part": "",
+      "eid": "art_12",
+      "art_num": "12",
+      "path": "1"
     }
   },
   {

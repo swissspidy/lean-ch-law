@@ -811,7 +811,7 @@ def a_843_1_24 : Art :=
   { id := "SR 843.1 Art. 24", sr := "843.1", num := "24", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_843_1_25 : Art :=
-  { id := "SR 843.1 Art. 25", sr := "843.1", num := "25", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("3", .inForce)] }
+  { id := "SR 843.1 Art. 25", sr := "843.1", num := "25", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/_l2/d", .inForce), ("2/_l2/e", .inForce), ("2/_l2/f", .inForce), ("3", .inForce)] }
 
 def a_843_1_26 : Art :=
   { id := "SR 843.1 Art. 26", sr := "843.1", num := "26", status := .inForce, subs := [] }

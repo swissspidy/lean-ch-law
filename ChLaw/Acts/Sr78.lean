@@ -3745,7 +3745,7 @@ def a_784_40_105 : Art :=
   { id := "SR 784.40 Art. 105", sr := "784.40", num := "105", status := .inForce, subs := [] }
 
 def a_784_40_106 : Art :=
-  { id := "SR 784.40 Art. 106", sr := "784.40", num := "106", status := .inForce, subs := [("1", .inForce), ("1", .repealed), ("2", .inForce)] }
+  { id := "SR 784.40 Art. 106", sr := "784.40", num := "106", status := .inForce, subs := [("1", .inForce), ("s2/2", .inForce)] }
 
 def a_784_40_107 : Art :=
   { id := "SR 784.40 Art. 107", sr := "784.40", num := "107", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }

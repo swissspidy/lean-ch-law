@@ -145,11 +145,12 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
             continue
         part = a.get("part", "")
         subs = a["subs"]
-        # 1. Duplicate subdivision designations (ignoring XML layout placeholders like [tab] or bullet dashes)
+        # 1. Duplicate subdivision designations (valid Swiss numeric/lowercase letter designations only;
+        # ignores XML layout placeholders like [tab], bullet dashes, and uppercase formula symbols like PB/BETVA)
         counts = defaultdict(int)
         for p, _ in subs:
             leaf = p.rsplit("/", 1)[-1]
-            if not re.fullmatch(r"[0-9a-zA-Z]+", leaf):
+            if not re.fullmatch(r"(?:\d+(?:[a-z](?:bis|ter|quater)?|bis|ter|quater)?|[a-z](?:bis|ter|quater)?)", leaf):
                 continue
             counts[p] += 1
         for p, c in counts.items():

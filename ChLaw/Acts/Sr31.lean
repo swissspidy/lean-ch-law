@@ -1207,10 +1207,10 @@ def a_311_0_322decies : Art :=
   { id := "SR 311.0 Art. 322decies", sr := "311.0", num := "322decies", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
 
 def a_311_0_323 : Art :=
-  { id := "SR 311.0 Art. 323", sr := "311.0", num := "323", status := .inForce, subs := [("1", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
+  { id := "SR 311.0 Art. 323", sr := "311.0", num := "323", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
 
 def a_311_0_324 : Art :=
-  { id := "SR 311.0 Art. 324", sr := "311.0", num := "324", status := .inForce, subs := [("1", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
+  { id := "SR 311.0 Art. 324", sr := "311.0", num := "324", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
 
 def a_311_0_325 : Art :=
   { id := "SR 311.0 Art. 325", sr := "311.0", num := "325", status := .inForce, subs := [] }

@@ -6097,7 +6097,7 @@ def a_916_351_021_1_7 : Art :=
   { id := "SR 916.351.021.1 Art. 7", sr := "916.351.021.1", num := "7", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_916_351_021_1_8 : Art :=
-  { id := "SR 916.351.021.1 Art. 8", sr := "916.351.021.1", num := "8", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce)] }
+  { id := "SR 916.351.021.1 Art. 8", sr := "916.351.021.1", num := "8", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/_l2/b", .inForce), ("3", .inForce)] }
 
 def a_916_351_021_1_9 : Art :=
   { id := "SR 916.351.021.1 Art. 9", sr := "916.351.021.1", num := "9", status := .inForce, subs := [] }

@@ -4,14 +4,14 @@
   "acts_with_future_trilingual": 212,
   "total_added_arts": 179,
   "total_repealed_arts": 38,
-  "total_modified_arts": 806,
-  "introduced_faults_count": 52,
-  "excluded_sunsetting_callers": 16,
-  "resolved_faults_count": 66,
+  "total_modified_arts": 808,
+  "introduced_faults_count": 58,
+  "excluded_sunsetting_callers": 10,
+  "resolved_faults_count": 67,
   "introduced_by_kind": {
-    "danglingRef": 19,
+    "danglingRef": 22,
     "designationGap": 1,
-    "refToInactive": 5,
+    "refToInactive": 8,
     "trilingualArtMissing": 11,
     "trilingualRefMismatch": 3,
     "trilingualSubMismatch": 13
@@ -19,12 +19,11 @@
   "resolved_by_kind": {
     "danglingRef": 18,
     "designationGap": 2,
-    "duplicateDesignation": 1,
     "expired": 1,
     "refToInactive": 19,
     "trilingualArtMissing": 2,
     "trilingualRefMismatch": 2,
-    "trilingualSubMismatch": 21
+    "trilingualSubMismatch": 23
   },
   "cross_act_breakages": 3,
   "lean_verified_cases": [
@@ -49,8 +48,8 @@
       "abbr": "RTVG",
       "effective": "2027-01-01",
       "kind": "catches_breakage",
-      "count": 1,
-      "cross_act_count": 1
+      "count": 2,
+      "cross_act_count": 2
     },
     {
       "sr": "172.220.111.3",
@@ -344,6 +343,20 @@
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
+      "sr": "730.01",
+      "abbr": "EnV",
+      "site": "SR 730.01 Art. 54d Abs. 1",
+      "detail": "Cites 'Artikel 50a Absatz 3 EnG' -> subdivision '3' does not exist in SR 730.0 Art. 50a.",
+      "quote": "Der Bund richtet die Sockelbeiträge nach Artikel 50a Absatz 3 EnG den Kantonen im Rahmen der Ausrichtung der Globalbeiträge nach Artikel 34 des CO2-Gesetzes vom 23. Dezember 2011 aus.",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "730.0"
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "proved",
       "sr": "730.03",
       "abbr": "EnFV",
       "site": "SR 730.03 Art. 30aquinquies Abs. 6",
@@ -353,6 +366,34 @@
       "src_date_end": "",
       "future_date": "2027-01-01",
       "dst_sr": "730.01"
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "741.013.1",
+      "abbr": "VSKV-ASTRA",
+      "site": "SR 741.013.1 Art. 37 Abs. 1",
+      "detail": "Cites 'Art. 47 Abs. 1 SKV' -> SR 741.013 Art. 47, which does not exist in SR 741.013 (SKV).",
+      "quote": "Die Kantone übermitteln an die zentrale Datenbank des ASTRA (Art. 47 Abs. 1 SKV):",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "741.013"
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "741.013.1",
+      "abbr": "VSKV-ASTRA",
+      "site": "SR 741.013.1 Art. 37 Abs. 1/b",
+      "detail": "Cites 'Artikel 44 Absatz 1 Buchstabe d SKV' -> subdivision '1/d' does not exist in SR 741.013 Art. 44.",
+      "quote": "die Meldungen nach Artikel 44 Absatz 1 Buchstabe d SKV jeweils bis zum 30. Juni des Folgejahres.",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "741.013"
     },
     {
       "kind": "refToInactive",
@@ -369,6 +410,20 @@
       "dst_sr": "784.40"
     },
     {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "784.401",
+      "abbr": "RTVV",
+      "site": "SR 784.401 Art. 49 Abs. 1",
+      "detail": "Cites 'Artikel 57 Absatz 1 RTVG' -> SR 784.40 Art. 57, which is repealed.",
+      "quote": "Ein Beitrag nach Artikel 57 Absatz 1 RTVG wird an Veranstalter von Radioprogrammen mit einem Abgabenanteil ausgerichtet, deren jährlicher Betriebsaufwand für die Verbreitung des Programms und die Zuführung des Sendesigna",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "784.40"
+    },
+    {
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
@@ -381,6 +436,34 @@
       "src_date_end": "2026-12-20",
       "future_date": "2026-12-21",
       "dst_sr": "812.212.22"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "824.01",
+      "abbr": "ZDV",
+      "site": "SR 824.01 Art. 98 Abs. 1",
+      "detail": "Cites 'Artikel 47 ZDG' -> SR 824.0 Art. 47, which is repealed.",
+      "quote": "Ist der Einsatzbetrieb eine Institution des Bundes, so findet Artikel 47 ZDG auf ihn keine Anwendung.",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "824.0"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "824.095",
+      "abbr": "",
+      "site": "SR 824.095 Art. 4 Abs. f/3",
+      "detail": "Cites 'Artikel 47 ZDG' -> SR 824.0 Art. 47, which is repealed.",
+      "quote": "Gewährung der Finanzhilfen nach Artikel 47 ZDG,",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "824.0"
     },
     {
       "kind": "danglingRef",
@@ -501,7 +584,7 @@
       "sr": "173.32",
       "abbr": "VGG",
       "site": "SR 173.32 Art. 23",
-      "detail": "Cross-references diverge (IT differs from DE+FR): DE=['108dbis', '111', '19', '29', '31', '41', '64abis'], FR=['108dbis', '111', '19', '29', '31', '41', '64abis'], IT=['108dbis', '111', '19', '64abis'] (missing=['31', '41', '29'], extra=[]).",
+      "detail": "Cross-references diverge (IT differs from DE+FR): DE=['108dbis', '111', '19', '29', '31', '41', '64abis'], FR=['108dbis', '111', '19', '29', '31', '41', '64abis'], IT=['108dbis', '111', '19', '64abis'] (missing=['41', '31', '29'], extra=[]).",
       "quote": "[DE]: Der Instruktionsrichter oder die Instruktionsrichterin entscheidet als Einzelrichter beziehungsweise Einzelrichterin über: die Abschreibung  || [FR]: Le juge instructeur statue en tant que juge unique sur: la radia",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -832,15 +915,6 @@
     }
   ],
   "resolved_faults": [
-    {
-      "kind": "duplicateDesignation",
-      "family": "numbering",
-      "sr": "172.220.111.31",
-      "abbr": "VBPV",
-      "site": "SR 172.220.111.31 Art. 3 (1)",
-      "detail": "Subdivision '1' appears 2 times in SR 172.220.111.31 Art. 3.",
-      "future_date": "2027-01-01"
-    },
     {
       "kind": "designationGap",
       "family": "numbering",
@@ -1195,6 +1269,15 @@
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
+      "sr": "172.220.111.31",
+      "abbr": "VBPV",
+      "site": "SR 172.220.111.31 Art. 19 (3/b)",
+      "detail": "Subdivision '3/b' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 3/c).",
+      "future_date": "2027-01-01"
+    },
+    {
+      "kind": "trilingualSubMismatch",
+      "family": "parity",
       "sr": "172.220.114",
       "abbr": "PVBger",
       "site": "SR 172.220.114 Art. 15 (2)",
@@ -1261,7 +1344,7 @@
       "sr": "784.40",
       "abbr": "RTVG",
       "site": "SR 784.40 Art. 106 (2)",
-      "detail": "Subdivision '2' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+      "detail": "Subdivision '2' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 1 other diverging subdivisions: s2/2).",
       "future_date": "2027-01-01"
     },
     {
@@ -1323,8 +1406,8 @@
       "family": "parity",
       "sr": "916.151.1",
       "abbr": "",
-      "site": "SR 916.151.1 Art. 39a (1/1)",
-      "detail": "Subdivision '1/1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)).",
+      "site": "SR 916.151.1 Art. 39a (1/a)",
+      "detail": "Subdivision '1/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 5 other diverging subdivisions: 1/b, 1/b/1, 1/b/2, 1/c, 1/d).",
       "future_date": "2027-01-01"
     },
     {
@@ -1377,6 +1460,15 @@
       "family": "parity",
       "sr": "958.11",
       "abbr": "FinfraV",
+      "site": "SR 958.11 Art. 75 (1)",
+      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+      "future_date": "2027-01-01"
+    },
+    {
+      "kind": "trilingualSubMismatch",
+      "family": "parity",
+      "sr": "958.11",
+      "abbr": "FinfraV",
       "site": "SR 958.11 Art. 95 (1)",
       "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: 2, 3, 4).",
       "future_date": "2027-01-01"
@@ -1414,7 +1506,7 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 99 (1)",
-      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 12 other diverging subdivisions: 2, 2/a, 2/b, 3, 3/a (+7 more)).",
+      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 9 other diverging subdivisions: 2, 2/a, 2/b, 3, 3/a (+4 more)).",
       "future_date": "2027-01-01"
     },
     {
@@ -1442,7 +1534,7 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 1,
+      "modified_arts": 2,
       "added_subs": 1,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
@@ -1829,7 +1921,7 @@
       "added_arts": 1,
       "repealed_arts": 1,
       "removed_arts": 0,
-      "modified_arts": 8,
+      "modified_arts": 9,
       "added_subs": 13,
       "repealed_subs": 4,
       "sample_repealed_arts": [
@@ -6213,5 +6305,5 @@
       "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/854"
     }
   ],
-  "elapsed_sec": 69.27
+  "elapsed_sec": 67.57
 }

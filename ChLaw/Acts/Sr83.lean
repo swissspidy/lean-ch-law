@@ -1456,7 +1456,7 @@ def a_831_101_56ter : Art :=
   { id := "SR 831.101 Art. 56ter", sr := "831.101", num := "56ter", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_831_101_56quater : Art :=
-  { id := "SR 831.101 Art. 56quater", sr := "831.101", num := "56quater", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce)] }
+  { id := "SR 831.101 Art. 56quater", sr := "831.101", num := "56quater", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/_l2/b", .inForce), ("1/_l3/c", .inForce), ("2", .inForce)] }
 
 def a_831_101_57 : Art :=
   { id := "SR 831.101 Art. 57", sr := "831.101", num := "57", status := .repealed, subs := [] }
@@ -3656,7 +3656,7 @@ def a_831_201_74_6 : Art :=
   { id := "SR 831.201.74 Art. 6", sr := "831.201.74", num := "6", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_831_201_74_7 : Art :=
-  { id := "SR 831.201.74 Art. 7", sr := "831.201.74", num := "7", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/dbis", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("4", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("5", .inForce), ("6", .inForce)] }
+  { id := "SR 831.201.74 Art. 7", sr := "831.201.74", num := "7", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/dbis", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("4/f", .inForce), ("5", .inForce), ("6", .inForce)] }
 
 def a_831_201_74_8 : Art :=
   { id := "SR 831.201.74 Art. 8", sr := "831.201.74", num := "8", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] }

@@ -39,19 +39,21 @@ def upcoming_730_01_ops : List BillOp := [
 theorem upcoming_730_01_baseline_clean : lintBill [] upcoming_730_01_arts upcoming_730_01_refs = [] := by decide
 theorem upcoming_730_01_catches_breakage : (lintBill upcoming_730_01_ops upcoming_730_01_arts upcoming_730_01_refs).length = 1 := by decide
 
-/-- Real scheduled consolidation of SR 784.40 (RTVG, effective 2027-01-01; 1 cross-act, 0 intra-act). -/
+/-- Real scheduled consolidation of SR 784.40 (RTVG, effective 2027-01-01; 2 cross-act, 0 intra-act). -/
 def upcoming_784_40_arts : List Art := [
   { id := "SR 784.40 Art. 57", sr := "784.40", num := "57", status := .inForce, subs := [("1", .inForce), ("2", .inForce)] },
+  { id := "SR 784.401 Art. 49", sr := "784.401", num := "49", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3bis", .inForce), ("4", .inForce), ("5", .inForce)] },
   { id := "SR 784.401.11 Art. 10", sr := "784.401.11", num := "10", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce)] }
 ]
 def upcoming_784_40_refs : List (String × String × String × String × String × String) := [
-  ("784.401.11", "10", "", "784.40", "57", "")
+  ("784.401.11", "10", "", "784.40", "57", ""),
+  ("784.401", "49", "", "784.40", "57", "")
 ]
 def upcoming_784_40_ops : List BillOp := [
   .repealArt "784.40" "57"
 ]
 theorem upcoming_784_40_baseline_clean : lintBill [] upcoming_784_40_arts upcoming_784_40_refs = [] := by decide
-theorem upcoming_784_40_catches_breakage : (lintBill upcoming_784_40_ops upcoming_784_40_arts upcoming_784_40_refs).length = 1 := by decide
+theorem upcoming_784_40_catches_breakage : (lintBill upcoming_784_40_ops upcoming_784_40_arts upcoming_784_40_refs).length = 2 := by decide
 
 /-- Real scheduled consolidation of SR 172.220.111.3 (BPV, effective 2027-01-01; 0 cross-act, 1 intra-act). -/
 def upcoming_172_220_111_3_arts : List Art := [

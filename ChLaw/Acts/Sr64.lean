@@ -4579,7 +4579,7 @@ def a_642_11_21 : Art :=
   { id := "SR 642.11 Art. 21", sr := "642.11", num := "21", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce)] }
 
 def a_642_11_22 : Art :=
-  { id := "SR 642.11 Art. 22", sr := "642.11", num := "22", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/a/1", .inForce), ("3/2", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/c/1", .inForce), ("3/2", .inForce), ("4", .inForce)] }
+  { id := "SR 642.11 Art. 22", sr := "642.11", num := "22", status := .inForce, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/a/1", .inForce), ("3/_l2/_b1/2", .inForce), ("3/_l2/b", .inForce), ("3/_l2/c", .inForce), ("3/_l2/c/1", .inForce), ("3/_l3/2", .inForce), ("4", .inForce)] }
 
 def a_642_11_23 : Art :=
   { id := "SR 642.11 Art. 23", sr := "642.11", num := "23", status := .inForce, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .repealed), ("f", .inForce)] }
@@ -5860,7 +5860,7 @@ def a_642_14_6 : Art :=
   { id := "SR 642.14 Art. 6", sr := "642.14", num := "6", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/a", .inForce), ("6/b", .inForce), ("6/c", .inForce), ("6/d", .inForce), ("6/e", .inForce), ("6/f", .inForce), ("7", .inForce)] }
 
 def a_642_14_7 : Art :=
-  { id := "SR 642.14 Art. 7", sr := "642.14", num := "7", status := .inForce, subs := [("1", .inForce), ("1bis", .inForce), ("1ter", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/a/1", .inForce), ("2/2", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/c/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("4/f", .inForce), ("4/g", .inForce), ("4/h", .inForce), ("4/hbis", .inForce), ("4/i", .inForce), ("4/k", .inForce), ("4/l", .inForce), ("4/lbis", .inForce), ("4/lter", .inForce), ("4/m", .inForce), ("4/n", .inForce)] }
+  { id := "SR 642.14 Art. 7", sr := "642.14", num := "7", status := .inForce, subs := [("1", .inForce), ("1bis", .inForce), ("1ter", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/a/1", .inForce), ("2/_l2/_b1/2", .inForce), ("2/_l2/b", .inForce), ("2/_l2/c", .inForce), ("2/_l2/c/1", .inForce), ("2/_l3/2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("4/f", .inForce), ("4/g", .inForce), ("4/h", .inForce), ("4/hbis", .inForce), ("4/i", .inForce), ("4/k", .inForce), ("4/l", .inForce), ("4/lbis", .inForce), ("4/lter", .inForce), ("4/m", .inForce), ("4/n", .inForce)] }
 
 def a_642_14_7a : Art :=
   { id := "SR 642.14 Art. 7a", sr := "642.14", num := "7a", status := .inForce, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
