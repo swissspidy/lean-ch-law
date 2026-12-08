@@ -4,16 +4,6 @@ import ChLaw.Acts.Sr91
 namespace ChLaw.Refs.Sr91_2
 
 def refs_0 : List Ref := [
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_5, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_4, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_5, path := "4", idx := some 8 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_4, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_6, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_3, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_7, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_4, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_7, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_3, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_7, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_6, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_8, path := "2/b/1", idx := some 4 }, dst := { art := ChLaw.Acts.Sr91.a_918_1_7, path := "4/b", idx := some 5 } },
-  { src := { art := ChLaw.Acts.Sr91.a_918_1_10, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr91.a_910_1_169, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_919_117_71_1, path := "1/a", idx := some 1 }, dst := { art := ChLaw.Acts.Sr91.a_910_1_165c, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr91.a_919_117_71_1, path := "1/b", idx := some 2 }, dst := { art := ChLaw.Acts.Sr91.a_910_1_165d, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr91.a_919_117_71_1, path := "1/c", idx := some 3 }, dst := { art := ChLaw.Acts.Sr91.a_910_1_165e, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr91.a_919_117_71_1, path := "1/d", idx := some 4 }, dst := { art := ChLaw.Acts.Sr91.a_910_1_164a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr91.a_919_117_71_1, path := "1/dbis", idx := some 5 }, dst := { art := ChLaw.Acts.Sr91.a_910_1_164b, path := "", idx := none } },

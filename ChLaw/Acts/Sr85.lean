@@ -70,7 +70,7 @@ def a_851_1_24 : Art :=
   { id := "SR 851.1 Art. 24", sr := "851.1", num := "24", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
 
 def a_851_1_25 : Art :=
-  { id := "SR 851.1 Art. 25", sr := "851.1", num := "25", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+  { id := "SR 851.1 Art. 25", sr := "851.1", num := "25", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed)] }
 
 def a_851_1_26 : Art :=
   { id := "SR 851.1 Art. 26", sr := "851.1", num := "26", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .inForce), ("4", .repealed)] }

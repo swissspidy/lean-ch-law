@@ -811,7 +811,7 @@ def a_843_1_24 : Art :=
   { id := "SR 843.1 Art. 24", sr := "843.1", num := "24", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_843_1_25 : Art :=
-  { id := "SR 843.1 Art. 25", sr := "843.1", num := "25", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/_l2/d", .inForce), ("2/_l2/e", .inForce), ("2/_l2/f", .inForce), ("3", .inForce)] }
+  { id := "SR 843.1 Art. 25", sr := "843.1", num := "25", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("3", .inForce)] }
 
 def a_843_1_26 : Art :=
   { id := "SR 843.1 Art. 26", sr := "843.1", num := "26", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
@@ -1008,7 +1008,7 @@ def a_843_1_78 : Art :=
 def idx_sr_843_1 : ActIndex := { sr := "843.1", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "17a", "18", "18a", "19", "19a", "19b", "19c", "1a", "1b", "2", "20", "21", "21a", "22", "23", "24", "25", "26", "27", "27a", "27b", "28", "29", "3", "30", "31", "31a", "32", "33", "34", "35", "36", "37", "38", "39", "4", "40", "41", "42", "43", "43a", "44", "44a", "45", "46", "47", "48", "49", "4a", "5", "50", "51", "52", "53", "54", "55", "56", "57", "58", "58a", "59", "59a", "6", "60", "60a", "61", "62", "63", "64", "65", "66", "67", "68", "69", "7", "70", "71", "72", "72a", "73", "74", "75", "75a", "75b", "76", "77", "78", "8", "9"] }
 
 def a_843_123_3_1 : Art :=
-  { id := "SR 843.123.3 Art. 1", sr := "843.123.3", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce)] }
+  { id := "SR 843.123.3 Art. 1", sr := "843.123.3", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .repealed), ("2", .repealed), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce)] }
 
 def a_843_123_3_2 : Art :=
   { id := "SR 843.123.3 Art. 2", sr := "843.123.3", num := "2", lang := .de, status := .repealed, parsedSubs := false, subs := [] }

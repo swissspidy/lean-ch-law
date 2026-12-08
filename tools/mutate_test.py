@@ -182,6 +182,14 @@ def main():
                 'import ChLaw.Kernel.Basic\nopen ChLaw\n'
                 'def a : Art := { id := "SR 220 Art. 1", sr := "220", num := "1", status := .inForce, parsedSubs := true, subs := [] }\n',
             ),
+            (
+                "mut-kernel-site-wrong-sub",
+                'import ChLaw.Kernel.Fault\nopen ChLaw\n'
+                'def de644 : Art := { id := "SR 220 Art. 644", sr := "220", num := "644", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }\n'
+                'def it644 : Art := { id := "SR 220 Art. 644", sr := "220", num := "644", lang := .it, status := .inForce, parsedSubs := true, subs := [("1", .inForce)] }\n'
+                'def f : Fault := { kind := .trilingualSubMismatch, sr := "220", dstSr := "220", site := "SR 220 Art. 644 (1)", quote := "", detail := "", evidence := .langSubMismatch .de .it de644 it644 "2" }\n'
+                'theorem bad : f.ok = true := by decide\n',
+            ),
         ]
         for label, code in kernel_probes:
             add_job("Kernel/Fault.lean", label, "reject", f"{label}.lean", code)

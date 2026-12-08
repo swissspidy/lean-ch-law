@@ -90,6 +90,9 @@ def status_lean(st: str) -> str:
 
 
 def emit_art_def(ident: str, sr: str, art: dict, lang: str = "de") -> str:
+    for p, _ in art["subs"]:
+        if "_" in p:
+            raise RuntimeError(f"Internal path prefix leaked into emitted Art.subs for SR {sr} Art. {art['num']}: {p!r}")
     subs_str = ", ".join(f"({lean_str(p)}, {status_lean(st)})" for p, st in art["subs"])
     anum = art["num"]
     part = art.get("part", "")

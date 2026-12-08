@@ -4332,7 +4332,7 @@ def a_313_0_28 : Art :=
   { id := "SR 313.0 Art. 28", sr := "313.0", num := "28", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
 
 def a_313_0_29 : Art :=
-  { id := "SR 313.0 Art. 29", sr := "313.0", num := "29", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("3", .inForce)] }
+  { id := "SR 313.0 Art. 29", sr := "313.0", num := "29", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/bbis", .inForce), ("1/c", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_313_0_30 : Art :=
   { id := "SR 313.0 Art. 30", sr := "313.0", num := "30", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }

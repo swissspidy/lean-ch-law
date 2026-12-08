@@ -108,7 +108,7 @@ def a_441_11_6 : Art :=
   { id := "SR 441.11 Art. 6", sr := "441.11", num := "6", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce)] }
 
 def a_441_11_7 : Art :=
-  { id := "SR 441.11 Art. 7", sr := "441.11", num := "7", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+  { id := "SR 441.11 Art. 7", sr := "441.11", num := "7", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_441_11_8 : Art :=
   { id := "SR 441.11 Art. 8", sr := "441.11", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
@@ -1859,7 +1859,7 @@ def a_443_122_8 : Art :=
   { id := "SR 443.122 Art. 8", sr := "443.122", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce), ("f", .inForce)] }
 
 def a_443_122_9 : Art :=
-  { id := "SR 443.122 Art. 9", sr := "443.122", num := "9", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("5", .inForce)] }
+  { id := "SR 443.122 Art. 9", sr := "443.122", num := "9", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("5", .inForce)] }
 
 def a_443_122_10 : Art :=
   { id := "SR 443.122 Art. 10", sr := "443.122", num := "10", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }

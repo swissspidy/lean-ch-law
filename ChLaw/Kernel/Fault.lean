@@ -128,6 +128,15 @@ def siteMatchesArt (sr artNum site : String) : Bool :=
     | ' ' :: _ => true
     | _ => false
 
+/-- Check that `site` matches `"SR <sr> Art. <artNum> (<subTag>)"` (or with ` [<part>]` when
+`part` is non-empty), binding the exact subdivision path in `duplicate`, `gap`, and
+`langSubMismatch` certificates (#15). -/
+def siteMatchesArtSub (sr part artNum subTag site : String) : Bool :=
+  let expected :=
+    if part.isEmpty then "SR " ++ sr ++ " Art. " ++ artNum ++ " (" ++ subTag ++ ")"
+    else "SR " ++ sr ++ " Art. " ++ artNum ++ " [" ++ part ++ "] (" ++ subTag ++ ")"
+  site == expected
+
 /-- Proof certificate or provenance record for a fault. -/
 inductive Evidence where
   /-- Cited subdivision `path` does not exist in parsed article `art`. -/
@@ -215,11 +224,11 @@ def Evidence.matchesSite (ev : Evidence) (sr dstSr site : String) : Bool :=
     | .missingArt _ idx => idx.sr == dstSr
     | .repealedSr citedSr _ => citedSr == dstSr
     | .missingSr citedSr _ => citedSr == dstSr
-    | .duplicate a _ => a.sr == sr && siteMatchesArt sr a.num site
-    | .gap a _ _ _ => a.sr == sr && siteMatchesArt sr a.num site
+    | .duplicate a p => a.sr == sr && siteMatchesArtSub sr a.part a.num p site
+    | .gap a b _ af => a.sr == sr && siteMatchesArtSub sr a.part a.num (b ++ " .. " ++ af) site
     | .parens _ => true
     | .langArtMismatch _ _ a1 a2 => a1.sr == sr && a2.sr == sr && siteMatchesArt sr a1.num site
-    | .langSubMismatch _ _ a1 a2 _ => a1.sr == sr && a2.sr == sr && siteMatchesArt sr a1.num site
+    | .langSubMismatch _ _ a1 a2 p => a1.sr == sr && a2.sr == sr && siteMatchesArtSub sr a1.part a1.num p site
     | _ => false
 
 def Evidence.isProved : Evidence → Bool

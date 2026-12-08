@@ -1326,7 +1326,7 @@ def a_961_011_215 : Art :=
   { id := "SR 961.011 Art. 215", sr := "961.011", num := "215", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
 
 def a_961_011_216 : Art :=
-  { id := "SR 961.011 Art. 216", sr := "961.011", num := "216", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .repealed), ("2", .repealed), ("3", .inForce), ("4", .inForce), ("4/d", .inForce), ("5", .repealed), ("6", .inForce), ("7", .repealed), ("8", .repealed), ("9", .repealed), ("10", .inForce), ("11", .repealed), ("12", .repealed), ("13", .repealed), ("14", .repealed), ("15", .repealed), ("16", .inForce)] }
+  { id := "SR 961.011 Art. 216", sr := "961.011", num := "216", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .repealed), ("2", .repealed), ("3", .inForce), ("4", .inForce), ("4/a", .repealed), ("4/b", .repealed), ("4/c", .repealed), ("4/d", .inForce), ("4/e", .repealed), ("4/f", .repealed), ("4/g", .repealed), ("4/h", .repealed), ("5", .repealed), ("6", .inForce), ("7", .repealed), ("8", .repealed), ("9", .repealed), ("10", .inForce), ("11", .repealed), ("12", .repealed), ("13", .repealed), ("14", .repealed), ("15", .repealed), ("16", .inForce)] }
 
 def a_961_011_216a : Art :=
   { id := "SR 961.011 Art. 216a", sr := "961.011", num := "216a", lang := .de, status := .repealed, parsedSubs := false, subs := [] }

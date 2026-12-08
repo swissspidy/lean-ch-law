@@ -6,6 +6,7 @@ import ChLaw.Acts.Sr97
 namespace ChLaw.Refs.Sr97
 
 def refs_0 : List Ref := [
+  { src := { art := ChLaw.Acts.Sr97.a_974_0_6, path := "1/d", idx := some 4 }, dst := { art := ChLaw.Acts.Sr97.a_974_0_5, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr97.a_974_0_6, path := "1/e", idx := some 5 }, dst := { art := ChLaw.Acts.Sr97.a_974_0_5, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr97.a_974_0_8, path := "1/d", idx := some 4 }, dst := { art := ChLaw.Acts.Sr97.a_974_0_7, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr97.a_974_01_7, path := "4", idx := some 3 }, dst := { art := ChLaw.Acts.Sr97.a_974_01_7, path := "1", idx := some 0 } },

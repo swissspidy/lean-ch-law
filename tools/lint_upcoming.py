@@ -441,13 +441,42 @@ def main():
     raw_introduced = [f for f in post_faults if fault_key(f) not in base_keys]
     resolved = [f for f in base_faults if fault_key(f) not in post_keys]
 
+    # Detect repealed/changed articles explicitly preserved in effect by a future consolidation's
+    # transitional "in der Fassung vom ..." rule (including <transitional> blocks outside <article>,
+    # e.g. 2027 CO2-G Art. 34 & EnG Art. 50a; #15 Section 5).
+    transitional_preserved: set[tuple[str, str]] = set()
+    xml_fut_de = data_dir / "xml_future" / "de"
+    for xf in sorted(xml_fut_de.glob("*.xml")) if xml_fut_de.exists() else []:
+        raw_x = xf.read_text(encoding="utf-8", errors="ignore")
+        if "in der Fassung vom" not in raw_x:
+            continue
+        sr_f = xf.stem
+        # Strip XML tags (and authorialNote bodies) to plain text
+        clean_x = re.sub(r"<authorialNote\b.*?</authorialNote>", " ", raw_x, flags=re.S)
+        clean_x = " ".join(re.sub(r"<[^>]+>", "", clean_x).replace("\xa0", " ").split())
+        for m_f in re.finditer(
+            r"(?:Artikel|Art\.)\s+(\d+\s*[a-z]?)(?:\s+Absatz\s+\d+[a-z]?)?(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,140}?in der Fassung vom\s+\d{1,2}\.",
+            clean_x,
+            re.IGNORECASE,
+        ):
+            anum_p = re.sub(r"\s+", "", m_f.group(1)).lower()
+            seg = m_f.group(0)
+            if re.search(r"\bEnergiegesetzes\b|\bEnG\b", seg):
+                transitional_preserved.add(("730.0", anum_p))
+            elif re.search(r"\bCO2-Gesetzes\b", seg):
+                transitional_preserved.add(("641.71", anum_p))
+            else:
+                transitional_preserved.add((sr_f, anum_p))
+
     # Filter out false cross-act breakages where the citing act itself is scheduled to sunset/repeal
-    # BEFORE the target amendment's effective date (e.g. old PatV SR 232.141 ending 2026-12-31 vs PatG 2027-01-01; Issue #9).
+    # BEFORE the target amendment's effective date (e.g. old PatV SR 232.141 ending 2026-12-31 vs PatG 2027-01-01; Issue #9),
+    # and downgrade references whose target is preserved by transitional "in der Fassung vom ..." law (#15 Section 5).
     introduced = []
     excluded_sunsetting_callers = 0
     for f in raw_introduced:
         ev = f.get("evidence", {})
         dst_sr = ev.get("dst_sr", "")
+        dst_art = (ev.get("dst_art", "") or "").lower()
         src_meta = catalog["active_by_sr"].get(f["sr"], {})
         dst_meta = catalog["active_by_sr"].get(dst_sr or f["sr"], {})
         src_end = src_meta.get("date_end", "") or ""
@@ -455,7 +484,10 @@ def main():
         if f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and f["sr"] not in future_srs and src_end and dst_fdate and src_end < dst_fdate:
             excluded_sunsetting_callers += 1
             continue
-        if f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs and f["sr"] not in future_srs:
+        if f["family"] == "reference" and (dst_sr, dst_art) in transitional_preserved:
+            f["impact_type"] = "stale_covered_by_transitional"
+            f["detail"] = f["detail"] + " [Stale reference — target kept in effect by 2027 transitional 'in der Fassung vom' rule.]"
+        elif f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs and f["sr"] not in future_srs:
             f["impact_type"] = "cross_act_unmodified_caller"
         elif f["sr"] in future_srs:
             f["impact_type"] = "modified_act"
@@ -471,8 +503,8 @@ def main():
     for f in resolved:
         res_by_kind[f["kind"]] += 1
 
-    # 5. Emit ChLaw/BillLint/Upcoming.lean
-    intro_refs = [f for f in introduced if f["family"] == "reference"]
+    # 5. Emit ChLaw/BillLint/Upcoming.lean (only genuine unmitigated breakages — exclude transitional-preserved hits)
+    intro_refs = [f for f in introduced if f["family"] == "reference" and f.get("impact_type") != "stale_covered_by_transitional"]
     verified_cases = emit_upcoming_lean(
         ROOT / "ChLaw/BillLint/Upcoming.lean",
         diffs_by_sr,

@@ -1281,7 +1281,7 @@ def a_725_111_12 : Art :=
   { id := "SR 725.111 Art. 12", sr := "725.111", num := "12", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/gbis", .inForce), ("1/h", .inForce), ("1/i", .inForce), ("1/j", .inForce), ("1/k", .inForce), ("1/l", .inForce), ("1/m", .inForce), ("1/n", .inForce), ("1/o", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_725_111_13 : Art :=
-  { id := "SR 725.111 Art. 13", sr := "725.111", num := "13", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 725.111 Art. 13", sr := "725.111", num := "13", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_725_111_13a : Art :=
   { id := "SR 725.111 Art. 13a", sr := "725.111", num := "13a", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
@@ -1599,7 +1599,7 @@ def a_725_116_2_33 : Art :=
   { id := "SR 725.116.2 Art. 33", sr := "725.116.2", num := "33", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
 
 def a_725_116_2_34 : Art :=
-  { id := "SR 725.116.2 Art. 34", sr := "725.116.2", num := "34", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 725.116.2 Art. 34", sr := "725.116.2", num := "34", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .repealed), ("1/d", .repealed), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_725_116_2_35 : Art :=
   { id := "SR 725.116.2 Art. 35", sr := "725.116.2", num := "35", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .repealed), ("2", .inForce), ("2bis", .inForce), ("3", .inForce), ("4", .inForce)] }

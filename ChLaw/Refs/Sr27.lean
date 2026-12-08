@@ -291,6 +291,7 @@ def refs_1 : List Ref := [
   { src := { art := ChLaw.Acts.Sr27.a_273_19, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr27.a_273_30, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr27.a_273_19, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr27.a_273_3, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr27.a_273_23, path := "d", idx := some 3 }, dst := { art := ChLaw.Acts.Sr27.a_273_19, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr27.a_273_26, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr27.a_273_19, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr27.a_273_27, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr27.a_273_73, path := "3", idx := some 2 } },
   { src := { art := ChLaw.Acts.Sr27.a_273_28, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr17.a_173_110_62, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr27.a_273_29, path := "c", idx := some 2 }, dst := { art := ChLaw.Acts.Sr27.a_273_31, path := "", idx := none } },

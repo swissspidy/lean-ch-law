@@ -25,7 +25,7 @@ def a_981_7 : Art :=
   { id := "SR 981 Art. 7", sr := "981", num := "7", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
 
 def a_981_8 : Art :=
-  { id := "SR 981 Art. 8", sr := "981", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 981 Art. 8", sr := "981", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .repealed), ("5", .repealed)] }
 
 def a_981_9 : Art :=
   { id := "SR 981 Art. 9", sr := "981", num := "9", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }

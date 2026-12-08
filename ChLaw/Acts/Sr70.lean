@@ -420,7 +420,7 @@ def a_700_1_42c : Art :=
   { id := "SR 700.1 Art. 42c", sr := "700.1", num := "42c", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
 
 def a_700_1_43 : Art :=
-  { id := "SR 700.1 Art. 43", sr := "700.1", num := "43", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/a", .inForce), ("6/b", .inForce), ("6/c", .inForce), ("7", .inForce), ("8", .inForce)] }
+  { id := "SR 700.1 Art. 43", sr := "700.1", num := "43", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .repealed), ("1/e", .repealed), ("1/f", .repealed), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/a", .inForce), ("6/b", .inForce), ("6/c", .inForce), ("7", .inForce), ("8", .inForce)] }
 
 def a_700_1_43a : Art :=
   { id := "SR 700.1 Art. 43a", sr := "700.1", num := "43a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("2", .inForce)] }

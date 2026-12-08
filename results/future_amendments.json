@@ -4,25 +4,24 @@
   "acts_with_future_trilingual": 212,
   "total_added_arts": 179,
   "total_repealed_arts": 38,
-  "total_modified_arts": 808,
-  "introduced_faults_count": 53,
+  "total_modified_arts": 809,
+  "introduced_faults_count": 49,
   "excluded_sunsetting_callers": 12,
-  "resolved_faults_count": 56,
+  "resolved_faults_count": 50,
   "introduced_by_kind": {
     "danglingRef": 10,
-    "designationGap": 1,
+    "duplicateDesignation": 1,
     "refToInactive": 8,
     "trilingualArtMissing": 18,
     "trilingualRefMismatch": 3,
-    "trilingualSubMismatch": 13
+    "trilingualSubMismatch": 9
   },
   "resolved_by_kind": {
     "danglingRef": 13,
-    "designationGap": 2,
     "refToInactive": 17,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 2,
-    "trilingualSubMismatch": 21
+    "trilingualSubMismatch": 17
   },
   "cross_act_breakages": 5,
   "lean_verified_cases": [
@@ -59,20 +58,20 @@
       "cross_act_count": 2
     },
     {
-      "sr": "641.71",
-      "abbr": "SR 641.71",
-      "effective": "2027-01-01",
-      "kind": "catches_breakage",
-      "count": 1,
-      "cross_act_count": 0
-    },
-    {
-      "sr": "730.0",
-      "abbr": "EnG",
+      "sr": "741.013",
+      "abbr": "SKV",
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 1,
       "cross_act_count": 1
+    },
+    {
+      "sr": "824.0",
+      "abbr": "ZDG",
+      "effective": "2027-01-01",
+      "kind": "catches_breakage",
+      "count": 2,
+      "cross_act_count": 2
     },
     {
       "sr": "101",
@@ -109,14 +108,14 @@
   ],
   "introduced_faults": [
     {
-      "kind": "designationGap",
+      "kind": "duplicateDesignation",
       "family": "numbering",
       "basis": "proved",
-      "sr": "910.1",
-      "abbr": "LwG",
-      "site": "SR 910.1 Art. 187b (6 .. 8)",
-      "detail": "Designation '7' is skipped between '6' and '8' (no repealed placeholder).",
-      "quote": "… … … … Artikel 138 tritt erst mit dem Inkrafttreten des neuen Berufsbildungsgesetzes vom 13. Dezember 2002 in Kraft. und 7 … …",
+      "sr": "916.404.1",
+      "abbr": "IdTVD-V",
+      "site": "SR 916.404.1 Art. 61 (1/b)",
+      "detail": "Subdivision '1/b' appears 2 times in SR 916.404.1 Art. 61.",
+      "quote": "Die folgenden Aufgaben der Identitas AG werden durch das BLW finanziert: … Support für das Hoduflu; Auszahlung der Entsorgungsbeiträge. Die folgenden Aufgaben der Identitas AG werden durch das BLV finanziert: Bereitstell",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
@@ -170,7 +169,7 @@
       "basis": "proved",
       "sr": "232.14",
       "abbr": "PatG",
-      "site": "SR 232.14 Art. 152 Abs. art_152/para",
+      "site": "SR 232.14 Art. 152",
       "detail": "Cites 'Art. 89 Abs. 2' -> SR 232.14 Art. 87-90, which is repealed.",
       "quote": "Ist die Frist für eine Beschwerde gegen die Erteilung eines Patentes bei Inkrafttreten der Änderung vom 15. März 2024 abgelaufen, ist Artikel 59c in seiner bisherigen Fassung anwendbar. Der Einspruchsentscheid unterliegt",
       "impact_type": "modified_act",
@@ -210,20 +209,6 @@
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
-      "sr": "641.71",
-      "abbr": "",
-      "site": "SR 641.71 Art. 49a Abs. 3",
-      "detail": "Cites 'Artikel 34' -> SR 641.71 Art. 34, which is repealed.",
-      "quote": "Der nach Artikel 34 gebundene Ertrag des Jahres 2017 kann bis zu einer Höhe von 100 Millionen Franken im Rahmen des Artikels 34 Absatz 3 Buchstabe a in der Fassung vom 23. Dezember 2011 verwendet werden. Zusätzlich könne",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": "641.71"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "basis": "proved",
       "sr": "641.811",
       "abbr": "SVAV",
       "site": "SR 641.811 Art. 78 Abs. 2",
@@ -241,12 +226,26 @@
       "sr": "730.01",
       "abbr": "EnV",
       "site": "SR 730.01 Art. 54d Abs. 1",
-      "detail": "Cites 'Artikel 50a Absatz 3 EnG' -> subdivision '3' does not exist in SR 730.0 Art. 50a.",
+      "detail": "Cites 'Artikel 50a Absatz 3 EnG' -> subdivision '3' does not exist in SR 730.0 Art. 50a. [Stale reference — target kept in effect by 2027 transitional 'in der Fassung vom' rule.]",
       "quote": "Der Bund richtet die Sockelbeiträge nach Artikel 50a Absatz 3 EnG den Kantonen im Rahmen der Ausrichtung der Globalbeiträge nach Artikel 34 des CO2-Gesetzes vom 23. Dezember 2011 aus.",
-      "impact_type": "modified_act",
+      "impact_type": "stale_covered_by_transitional",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "dst_sr": "730.0"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "730.01",
+      "abbr": "EnV",
+      "site": "SR 730.01 Art. 54d Abs. 1",
+      "detail": "Cites 'Artikel 34 des CO2-Gesetzes' -> SR 641.71 Art. 34, which is repealed. [Stale reference — target kept in effect by 2027 transitional 'in der Fassung vom' rule.]",
+      "quote": "Der Bund richtet die Sockelbeiträge nach Artikel 50a Absatz 3 EnG den Kantonen im Rahmen der Ausrichtung der Globalbeiträge nach Artikel 34 des CO2-Gesetzes vom 23. Dezember 2011 aus.",
+      "impact_type": "stale_covered_by_transitional",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "641.71"
     },
     {
       "kind": "danglingRef",
@@ -459,20 +458,6 @@
       "dst_sr": ""
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "220",
-      "abbr": "OR",
-      "site": "SR 220 Art. 862 (2)",
-      "detail": "Subdivision '2' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "quote": "[IT]: –4 …",
-      "impact_type": "modified_act",
-      "src_date_end": "2027-06-30",
-      "future_date": "2027-07-01",
-      "dst_sr": ""
-    },
-    {
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "proved",
@@ -509,20 +494,6 @@
       "site": "SR 414.205.7 Art. 12b [dup2] (art_12_b_quater)",
       "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
       "quote": "[FR]: Tous les quatre ans, le Conseil des hautes écoles remet au Département fédéral de l’économie, de la formation et de la recherche, à l’intention du Conseil fédéral, un rapport sur l | [DE]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "510.710",
-      "abbr": "VMSV",
-      "site": "SR 510.710 Art. 91 (2)",
-      "detail": "Subdivision '2' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "quote": "[IT]: I veicoli militari messi in circolazione prima del 1° gennaio 2000 non necessitano di alcun certificato di approvazione conformemente all’ADR per il trasporto in colli di merci pericolose.",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
@@ -784,34 +755,6 @@
       "kind": "trilingualSubMismatch",
       "family": "parity",
       "basis": "proved",
-      "sr": "910.1",
-      "abbr": "LwG",
-      "site": "SR 910.1 Art. 187 (11)",
-      "detail": "Subdivision '11' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 1 other diverging subdivisions: 2).",
-      "quote": "[FR]: à 13 …",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "910.1",
-      "abbr": "LwG",
-      "site": "SR 910.1 Art. 187b (1)",
-      "detail": "Subdivision '1' is live in ['fr', 'it'] but absent/repealed in ['de'].",
-      "quote": "[FR]: à 4 …",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "basis": "proved",
       "sr": "914.11",
       "abbr": "SBMV",
       "site": "SR 914.11 Art. 4 (4/a)",
@@ -852,24 +795,6 @@
     }
   ],
   "resolved_faults": [
-    {
-      "kind": "designationGap",
-      "family": "numbering",
-      "sr": "831.301",
-      "abbr": "ELV",
-      "site": "SR 831.301 Art. 17a (2 .. 4)",
-      "detail": "Designation '3' is skipped between '2' and '4' (no repealed placeholder).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "designationGap",
-      "family": "numbering",
-      "sr": "831.301",
-      "abbr": "ELV",
-      "site": "SR 831.301 Art. 53 (1 .. 3)",
-      "detail": "Designation '2' is skipped between '1' and '3' (no repealed placeholder).",
-      "future_date": "2027-01-01"
-    },
     {
       "kind": "refToInactive",
       "family": "reference",
@@ -1100,7 +1025,7 @@
       "family": "reference",
       "sr": "935.621.31",
       "abbr": "",
-      "site": "SR 935.621.31 Art. 3 Abs. art_3/para",
+      "site": "SR 935.621.31 Art. 3",
       "detail": "Cites 'Art. 14' -> SR 935.621.31 Art. 14, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
       "future_date": "2027-01-01"
     },
@@ -1109,7 +1034,7 @@
       "family": "reference",
       "sr": "935.621.31",
       "abbr": "",
-      "site": "SR 935.621.31 Art. 3 Abs. art_3/para",
+      "site": "SR 935.621.31 Art. 3",
       "detail": "Cites 'Art. 12 Abs' -> SR 935.621.31 Art. 12, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
       "future_date": "2027-01-01"
     },
@@ -1118,7 +1043,7 @@
       "family": "reference",
       "sr": "935.621.31",
       "abbr": "",
-      "site": "SR 935.621.31 Art. 3 Abs. art_3/para",
+      "site": "SR 935.621.31 Art. 3",
       "detail": "Cites 'Art. 23' -> SR 935.621.31 Art. 23, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
       "future_date": "2027-01-01"
     },
@@ -1127,7 +1052,7 @@
       "family": "reference",
       "sr": "935.621.31",
       "abbr": "",
-      "site": "SR 935.621.31 Art. 3 Abs. art_3/para",
+      "site": "SR 935.621.31 Art. 3",
       "detail": "Cites 'Art. 25 Abs' -> SR 935.621.31 Art. 25, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
       "future_date": "2027-01-01"
     },
@@ -1138,24 +1063,6 @@
       "abbr": "FINMA-GebV",
       "site": "SR 956.122 Art. 3 Abs. 1/a",
       "detail": "Cites 'Art. 15 Abs. 2 Bst. a FINMAG' -> subdivision '2/a' in SR 956.1 Art. 15 is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "172.220.111.31",
-      "abbr": "VBPV",
-      "site": "SR 172.220.111.31 Art. 19 (3/b)",
-      "detail": "Subdivision '3/b' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 3/c).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "172.220.114",
-      "abbr": "PVBger",
-      "site": "SR 172.220.114 Art. 15 (2)",
-      "detail": "Subdivision '2' is live in ['fr', 'it'] but absent/repealed in ['de'].",
       "future_date": "2027-01-01"
     },
     {
@@ -1179,15 +1086,6 @@
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "sr": "510.710",
-      "abbr": "VMSV",
-      "site": "SR 510.710 Art. 91 (2)",
-      "detail": "Subdivision '2' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 1 other diverging subdivisions: 3).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
       "sr": "641.71",
       "abbr": "",
       "site": "SR 641.71 Art. 28g (1/a)",
@@ -1206,15 +1104,6 @@
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "sr": "784.40",
-      "abbr": "RTVG",
-      "site": "SR 784.40 Art. 106 (2)",
-      "detail": "Subdivision '2' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 1 other diverging subdivisions: s2/2).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
       "sr": "814.201",
       "abbr": "GSchV",
       "site": "SR 814.201 Art. 58 (5/c)",
@@ -1224,10 +1113,10 @@
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "sr": "814.501.43",
-      "abbr": "DoV",
-      "site": "SR 814.501.43 Art. 40 (2)",
-      "detail": "Subdivision '2' is live in ['fr'] but absent/repealed in ['de', 'it'].",
+      "sr": "831.301",
+      "abbr": "ELV",
+      "site": "SR 831.301 Art. 53 (1)",
+      "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'].",
       "future_date": "2027-01-01"
     },
     {
@@ -1271,8 +1160,8 @@
       "family": "parity",
       "sr": "916.151.1",
       "abbr": "",
-      "site": "SR 916.151.1 Art. 39a (1/a)",
-      "detail": "Subdivision '1/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 5 other diverging subdivisions: 1/b, 1/b/1, 1/b/2, 1/c, 1/d).",
+      "site": "SR 916.151.1 Art. 39a (1/1)",
+      "detail": "Subdivision '1/1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)).",
       "future_date": "2027-01-01"
     },
     {
@@ -1885,7 +1774,7 @@
       "removed_arts": 0,
       "modified_arts": 6,
       "added_subs": 1,
-      "repealed_subs": 1,
+      "repealed_subs": 0,
       "sample_repealed_arts": [
         "28"
       ],
@@ -2063,7 +1952,7 @@
       "repealed_arts": 0,
       "removed_arts": 0,
       "modified_arts": 3,
-      "added_subs": 1,
+      "added_subs": 2,
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
@@ -3005,9 +2894,9 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 1,
+      "modified_arts": 2,
       "added_subs": 1,
-      "repealed_subs": 0,
+      "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/416"
@@ -4120,7 +4009,7 @@
       "removed_arts": 0,
       "modified_arts": 4,
       "added_subs": 9,
-      "repealed_subs": 0,
+      "repealed_subs": 2,
       "sample_repealed_arts": [
         "44a"
       ],
@@ -4461,7 +4350,7 @@
       "removed_arts": 2,
       "modified_arts": 36,
       "added_subs": 54,
-      "repealed_subs": 6,
+      "repealed_subs": 5,
       "sample_repealed_arts": [
         "97"
       ],
@@ -4770,7 +4659,7 @@
       "removed_arts": 0,
       "modified_arts": 7,
       "added_subs": 5,
-      "repealed_subs": 2,
+      "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [
         "16dbis"
@@ -5177,7 +5066,7 @@
       "repealed_arts": 0,
       "removed_arts": 0,
       "modified_arts": 4,
-      "added_subs": 7,
+      "added_subs": 5,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
@@ -6143,5 +6032,5 @@
       "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/854"
     }
   ],
-  "elapsed_sec": 70.64
+  "elapsed_sec": 233.84
 }

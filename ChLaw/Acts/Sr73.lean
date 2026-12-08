@@ -2943,7 +2943,7 @@ def a_732_17_29 : Art :=
   { id := "SR 732.17 Art. 29", sr := "732.17", num := "29", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
 
 def a_732_17_29a : Art :=
-  { id := "SR 732.17 Art. 29a", sr := "732.17", num := "29a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/d", .inForce), ("3", .inForce)] }
+  { id := "SR 732.17 Art. 29a", sr := "732.17", num := "29a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .repealed), ("2/c", .repealed), ("2/d", .inForce), ("3", .inForce)] }
 
 def a_732_17_30 : Art :=
   { id := "SR 732.17 Art. 30", sr := "732.17", num := "30", lang := .de, status := .inForce, parsedSubs := false, subs := [] }

@@ -472,7 +472,7 @@ def a_321_0_121 : Art :=
   { id := "SR 321.0 Art. 121", sr := "321.0", num := "121", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
 
 def a_321_0_122 : Art :=
-  { id := "SR 321.0 Art. 122", sr := "321.0", num := "122", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+  { id := "SR 321.0 Art. 122", sr := "321.0", num := "122", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed)] }
 
 def a_321_0_123 : Art :=
   { id := "SR 321.0 Art. 123", sr := "321.0", num := "123", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
@@ -496,7 +496,7 @@ def a_321_0_130 : Art :=
   { id := "SR 321.0 Art. 130", sr := "321.0", num := "130", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_321_0_131 : Art :=
-  { id := "SR 321.0 Art. 131", sr := "321.0", num := "131", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("5", .inForce)] }
+  { id := "SR 321.0 Art. 131", sr := "321.0", num := "131", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("5", .inForce)] }
 
 def a_321_0_132 : Art :=
   { id := "SR 321.0 Art. 132", sr := "321.0", num := "132", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
@@ -1490,7 +1490,7 @@ def a_322_1_118 : Art :=
   { id := "SR 322.1 Art. 118", sr := "322.1", num := "118", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .inForce)] }
 
 def a_322_1_119 : Art :=
-  { id := "SR 322.1 Art. 119", sr := "322.1", num := "119", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/a/1", .inForce), ("1/a/2", .inForce), ("1/a/3", .inForce), ("1/a/4", .inForce), ("1/a/5", .inForce), ("1/b", .inForce), ("1bis", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce)] }
+  { id := "SR 322.1 Art. 119", sr := "322.1", num := "119", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/a/1", .inForce), ("1/a/2", .inForce), ("1/a/3", .repealed), ("1/a/4", .inForce), ("1/a/5", .inForce), ("1/b", .inForce), ("1bis", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce)] }
 
 def a_322_1_120 : Art :=
   { id := "SR 322.1 Art. 120", sr := "322.1", num := "120", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce), ("f", .inForce), ("fbis", .inForce), ("g", .inForce), ("gbis", .inForce), ("h", .inForce), ("i", .inForce)] }

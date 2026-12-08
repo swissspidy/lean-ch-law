@@ -2,38 +2,38 @@
   "acts_de": 2127,
   "acts_trilingual": 2127,
   "articles_de": 74310,
-  "subdivisions_de": 274662,
-  "total_faults": 1679,
+  "subdivisions_de": 275991,
+  "total_faults": 1439,
   "by_basis": {
     "extracted": 165,
-    "mechanical": 151,
-    "proved": 1363
+    "mechanical": 78,
+    "proved": 1196
   },
   "by_family": {
-    "numbering": 23,
-    "outdated": 151,
-    "parity": 417,
-    "reference": 1076,
+    "numbering": 7,
+    "outdated": 78,
+    "parity": 375,
+    "reference": 967,
     "wording": 12
   },
   "by_kind": {
     "brokenIngress": 10,
-    "danglingRef": 776,
-    "designationGap": 18,
+    "danglingRef": 663,
+    "designationGap": 2,
     "duplicateDesignation": 5,
-    "expired": 99,
+    "expired": 43,
     "punctuation": 12,
-    "refToInactive": 300,
-    "staleName": 42,
+    "refToInactive": 304,
+    "staleName": 25,
     "trilingualArtMissing": 29,
     "trilingualNumMismatch": 39,
     "trilingualRefMismatch": 126,
-    "trilingualSubMismatch": 223
+    "trilingualSubMismatch": 181
   },
   "graph_stats": {
-    "valid_refs": 50924,
-    "unique_art_edges": 37507,
-    "cycle_scc_count": 369,
+    "valid_refs": 50700,
+    "unique_art_edges": 37680,
+    "cycle_scc_count": 375,
     "largest_cycle_size": 11,
     "largest_cycle_sample": [
       "641.20:10",
@@ -52,26 +52,6 @@
       {
         "target": "SR 172.31 (repealed)",
         "count": 19
-      },
-      {
-        "target": "SR 747.223.1 Art. 6 (missing)",
-        "count": 11
-      },
-      {
-        "target": "SR 747.223.1 Art. 12 (missing)",
-        "count": 9
-      },
-      {
-        "target": "SR 747.223.1 Art. 3 (missing)",
-        "count": 9
-      },
-      {
-        "target": "SR 747.223.1 Art. 13 (missing)",
-        "count": 7
-      },
-      {
-        "target": "SR 747.223.1 Art. 14 (missing)",
-        "count": 6
       },
       {
         "target": "SR 832.10 Art. 11-15 (repealed)",
@@ -146,24 +126,44 @@
         "count": 3
       },
       {
-        "target": "SR 747.223.1 Art. 1 (missing)",
+        "target": "SR 814.01 Art. 32ater (repealed)",
         "count": 3
+      },
+      {
+        "target": "SR 954.1 Art. 132 (missing)",
+        "count": 3
+      },
+      {
+        "target": "SR 983.1 (repealed)",
+        "count": 3
+      },
+      {
+        "target": "SR 120 Art. 11-13 (repealed)",
+        "count": 2
+      },
+      {
+        "target": "SR 142.204 Art. 45 (3) (missing)",
+        "count": 2
+      },
+      {
+        "target": "SR 142.281 Art. 3b (missing)",
+        "count": 2
       }
     ]
   },
-  "elapsed_sec": 66.49,
+  "elapsed_sec": 69.21,
   "ref_date": "2026-12-08",
   "active_federal_total": 2127,
   "cantonal_constitutions_excluded": 26,
   "featured_verified_count": 31,
   "mutation_test": {
-    "total_runs": 58,
+    "total_runs": 59,
     "controls_passed": 12,
     "controls_total": 12,
     "neutrals_passed": 5,
     "neutrals_total": 5,
-    "mutants_rejected": 41,
-    "mutants_total": 41,
+    "mutants_rejected": 42,
+    "mutants_total": 42,
     "kill_rate_pct": 100.0
   }
 }

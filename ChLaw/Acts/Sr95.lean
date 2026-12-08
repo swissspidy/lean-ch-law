@@ -1459,7 +1459,7 @@ def a_951_31_1 : Art :=
   { id := "SR 951.31 Art. 1", sr := "951.31", num := "1", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
 
 def a_951_31_2 : Art :=
-  { id := "SR 951.31 Art. 2", sr := "951.31", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/f", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .repealed), ("2bis", .repealed), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .repealed)] }
+  { id := "SR 951.31 Art. 2", sr := "951.31", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .repealed), ("1/d", .repealed), ("1/e", .repealed), ("1/f", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .repealed), ("2bis", .repealed), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .repealed)] }
 
 def a_951_31_3_6 : Art :=
   { id := "SR 951.31 Art. 3-6", sr := "951.31", num := "3-6", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
@@ -1483,7 +1483,7 @@ def a_951_31_12 : Art :=
   { id := "SR 951.31 Art. 12", sr := "951.31", num := "12", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_951_31_13 : Art :=
-  { id := "SR 951.31 Art. 13", sr := "951.31", num := "13", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .repealed), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/h", .inForce), ("2bis", .inForce), ("3", .inForce), ("4", .repealed), ("5", .inForce)] }
+  { id := "SR 951.31 Art. 13", sr := "951.31", num := "13", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .repealed), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .repealed), ("2/g", .repealed), ("2/h", .inForce), ("2bis", .inForce), ("3", .inForce), ("4", .repealed), ("5", .inForce)] }
 
 def a_951_31_14 : Art :=
   { id := "SR 951.31 Art. 14", sr := "951.31", num := "14", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/abis", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1bis", .inForce), ("1ter", .inForce), ("2", .repealed), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce)] }
@@ -5968,7 +5968,7 @@ def a_952_2_2 : Art :=
 def idx_sr_952_2 : ActIndex := { sr := "952.2", articles := ["1", "2"] }
 
 def a_952_3_1 : Art :=
-  { id := "SR 952.3 Art. 1", sr := "952.3", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .repealed), ("2", .inForce)] }
+  { id := "SR 952.3 Art. 1", sr := "952.3", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .repealed), ("1/c", .repealed), ("1/d", .repealed), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .repealed), ("2", .inForce)] }
 
 def a_952_3_2 : Art :=
   { id := "SR 952.3 Art. 2", sr := "952.3", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce)] }

@@ -58,7 +58,7 @@ def a_711_18 : Art :=
   { id := "SR 711 Art. 18", sr := "711", num := "18", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_711_19 : Art :=
-  { id := "SR 711 Art. 19", sr := "711", num := "19", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
+  { id := "SR 711 Art. 19", sr := "711", num := "19", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("abis", .inForce), ("b", .inForce), ("c", .inForce)] }
 
 def a_711_19bis : Art :=
   { id := "SR 711 Art. 19bis", sr := "711", num := "19bis", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
@@ -377,7 +377,7 @@ def a_711_3_1 : Art :=
   { id := "SR 711.3 Art. 1", sr := "711.3", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_711_3_2 : Art :=
-  { id := "SR 711.3 Art. 2", sr := "711.3", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+  { id := "SR 711.3 Art. 2", sr := "711.3", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce)] }
 
 def a_711_3_3 : Art :=
   { id := "SR 711.3 Art. 3", sr := "711.3", num := "3", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
@@ -400,7 +400,7 @@ def a_711_4_2 : Art :=
   { id := "SR 711.4 Art. 2", sr := "711.4", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
 
 def a_711_4_3 : Art :=
-  { id := "SR 711.4 Art. 3", sr := "711.4", num := "3", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
+  { id := "SR 711.4 Art. 3", sr := "711.4", num := "3", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
 
 def a_711_4_4 : Art :=
   { id := "SR 711.4 Art. 4", sr := "711.4", num := "4", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("3", .inForce)] }

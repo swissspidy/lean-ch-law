@@ -122,7 +122,7 @@ def a_360_2_4 : Art :=
   { id := "SR 360.2 Art. 4", sr := "360.2", num := "4", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_360_2_5 : Art :=
-  { id := "SR 360.2 Art. 5", sr := "360.2", num := "5", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("e", .inForce), ("f", .inForce), ("g", .inForce), ("h", .inForce), ("i", .inForce), ("j", .inForce)] }
+  { id := "SR 360.2 Art. 5", sr := "360.2", num := "5", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .repealed), ("d", .repealed), ("e", .inForce), ("f", .inForce), ("g", .inForce), ("h", .inForce), ("i", .inForce), ("j", .inForce)] }
 
 def a_360_2_6 : Art :=
   { id := "SR 360.2 Art. 6", sr := "360.2", num := "6", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce)] }

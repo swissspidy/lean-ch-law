@@ -333,7 +333,7 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
 
                 # Check if target main-body article exists in target act
                 if dst_art_num not in target_lookup:
-                    if not re.fullmatch(r"\d+(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
+                    if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                         continue
                     fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
                     if fkey in seen_fault_keys:
@@ -390,7 +390,7 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                     if dst_sub == "1" and not any(p.isdigit() for p, _ in dst_art["subs"]):
                         exists, is_live, dst_idx = True, True, None
                         dst_sub = ""
-                    elif not dst_art.get("parsed_subs", True):
+                    elif not dst_art.get("parsed_subs", False):
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
@@ -440,24 +440,27 @@ def check_references(docs_de: dict[str, dict], lookups_de: dict[str, dict], cata
                     })
                     continue
 
-                # Valid reference! Record exact Lean-stored path strings, parts, and eIds
+                # Valid reference! Deduplicate by exact (src, path, dst, path) tuple (#15 Section 5)
                 _, _, src_idx = sub_status(a, src_path)
                 exact_src_path = a["subs"][src_idx][0] if src_idx is not None else ""
                 exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
-                valid_refs.append({
-                    "src_sr": sr,
-                    "src_part": src_part,
-                    "src_eid": a["eid"],
-                    "src_art": a["num"],
-                    "src_path": exact_src_path,
-                    "src_idx": src_idx,
-                    "dst_sr": dst_sr,
-                    "dst_part": dst_part,
-                    "dst_eid": dst_art["eid"],
-                    "dst_art": dst_art["num"],
-                    "dst_path": exact_dst_path,
-                    "dst_idx": dst_idx,
-                })
+                rkey = ("validRef", sr, src_part, a["num"], exact_src_path, dst_sr, dst_part, dst_art["num"], exact_dst_path)
+                if rkey not in seen_fault_keys:
+                    seen_fault_keys.add(rkey)
+                    valid_refs.append({
+                        "src_sr": sr,
+                        "src_part": src_part,
+                        "src_eid": a["eid"],
+                        "src_art": a["num"],
+                        "src_path": exact_src_path,
+                        "src_idx": src_idx,
+                        "dst_sr": dst_sr,
+                        "dst_part": dst_part,
+                        "dst_eid": dst_art["eid"],
+                        "dst_art": dst_art["num"],
+                        "dst_path": exact_dst_path,
+                        "dst_idx": dst_idx,
+                    })
                 dst_art_key = f"{dst_sr}:{dst_art['num']}"
                 if src_art_key != dst_art_key:
                     art_edges[src_art_key].add(dst_art_key)
@@ -638,10 +641,10 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 continue
 
             # 2. Subdivision structural parity (live clean alphanumeric paths in DE vs FR vs IT; kernel-proved)
-            # Skip XML layout divergence where one language uses multiple top-level sibling <blockList>s (_l2, _l3)
+            # Skip XML layout divergence where one language uses multiple top-level sibling <blockList>s
             # under an unnumbered paragraph while other languages use numbered paragraphs (e.g. SR 958.11 Art. 99; #12).
             has_top_sibling_bl = any(
-                p.startswith("_l") for l in ("de", "fr", "it") for p, _ in by_key[l][key]["subs"]
+                by_key[l][key].get("has_top_sibling_bl", False) for l in ("de", "fr", "it")
             )
             if not has_top_sibling_bl and all(by_key[l][key].get("parsed_subs", False) for l in ("de", "fr", "it")):
                 live_subs = {
@@ -1003,12 +1006,25 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                             "evidence": {"type": "mechanical", "rule": f"stale_body:{body_name}"},
                         })
 
-            # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT/intertemporal provisions; fixes Issue #7)
+            # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT/intertemporal provisions & historical fact periods; fixes Issue #7)
             if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:350]):
                 for m in DEADLINE_RE_DE.finditer(txt):
                     year = int(m.group(4))
-                    ctx = txt[max(0, m.start() - 80): min(len(txt), m.end() + 100)]
-                    if re.search(r"\b(wurde|wurden|gegolten|entstanden|abgeschlossen|begründet|geboren|eingetreten|erworben|eingeführt|aufgehoben)\b", ctx, re.IGNORECASE):
+                    ctx = txt[max(0, m.start() - 100): min(len(txt), m.end() + 110)]
+                    if re.search(
+                        r"\b(wurde|wurden|gegolten|entstanden|abgeschlossen|begründet|geboren|eingetreten|erworben|eingeführt|aufgehoben|"
+                        r"gelangt\s+sind|erfolgt\s+sind|begonnen\s+haben|abgelagert|in\s+Betrieb\s+genommen|errichtet\s+wurden|"
+                        r"ausgestellt\s+wurden|vorhanden\s+waren|tätig\s+waren|galt\s+bis)\b",
+                        ctx,
+                        re.IGNORECASE,
+                    ):
+                        continue
+                    # Skip substantive historical date-range criteria ("nach dem 31. Januar 1996, längstens jedoch bis zum 31. Januar 2001")
+                    if re.search(
+                        r"\b(?:nach\s+dem|ab\s+dem|zwischen\s+dem)\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:19\d\d|20\d\d)[^.;]{0,55}\bbis\b",
+                        ctx,
+                        re.IGNORECASE,
+                    ):
                         continue
                     if TRANSITIONAL_TEXT_RE.search(ctx):
                         continue

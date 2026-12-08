@@ -172,7 +172,7 @@ def a_661_48 : Art :=
   { id := "SR 661 Art. 48", sr := "661", num := "48", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce)] }
 
 def a_661_49 : Art :=
-  { id := "SR 661 Art. 49", sr := "661", num := "49", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+  { id := "SR 661 Art. 49", sr := "661", num := "49", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed)] }
 
 def idx_sr_661 : ActIndex := { sr := "661", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "3", "30", "30a", "31", "31a", "32", "32a", "32b", "32c", "33", "34", "34a", "35", "36", "37", "38", "39", "4", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "4a", "5", "6", "7", "8", "9", "9a"] }
 
