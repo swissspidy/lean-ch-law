@@ -108,7 +108,6 @@ def refs_0 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_360_2_25, path := "1/b", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_361_8, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_360_2_25, path := "1/b", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_361_8, path := "1/a", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr36.a_360_2_25, path := "1/c", idx := some 3 }, dst := { art := ChLaw.Acts.Sr36.a_360_2_3, path := "3", idx := some 8 } },
-  { src := { art := ChLaw.Acts.Sr36.a_360_2_25, path := "2", idx := some 4 }, dst := { art := ChLaw.Acts.Sr36.a_360_2_3, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_360_2_25, path := "2", idx := some 4 }, dst := { art := ChLaw.Acts.Sr36.a_361_7, path := "4", idx := some 3 } },
   { src := { art := ChLaw.Acts.Sr36.a_360_2_29c, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_10, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_360_2_29c, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_11, path := "", idx := none } },
@@ -208,7 +207,6 @@ def refs_0 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_361_3_16, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_3_3, path := "1/e", idx := some 5 } },
   { src := { art := ChLaw.Acts.Sr36.a_361_3_18, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_3_9, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_3_22, path := "1/a", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_361_3_4, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_361_3_23, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_3_22, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_3_23, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_2_9, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_3_26, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_3_17, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_1, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr36.a_361_17, path := "", idx := none } },
@@ -217,22 +215,21 @@ def refs_0 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_361_4_2, path := "2/c", idx := some 4 }, dst := { art := ChLaw.Acts.Sr36.a_361_15, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_2, path := "2/d", idx := some 5 }, dst := { art := ChLaw.Acts.Sr36.a_361_16, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_2, path := "3", idx := some 6 }, dst := { art := ChLaw.Acts.Sr36.a_361_2_4, path := "1", idx := some 0 } },
-  { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_4_4, path := "", idx := none } }
+  { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_4_4, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1/o", idx := some 16 }, dst := { art := ChLaw.Acts.Sr14.a_142_20_5, path := "1/c", idx := some 4 } },
+  { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1/o", idx := some 16 }, dst := { art := ChLaw.Acts.Sr14.a_142_31_5a, path := "", idx := none } }
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.art.has r.src.path = true ∧ r.dst.art.live r.dst.path = true :=
   Ref.all_sound refs_0_ok
 
 def refs_1 : List Ref := [
-  { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1/o", idx := some 16 }, dst := { art := ChLaw.Acts.Sr14.a_142_20_5, path := "1/c", idx := some 4 } },
-  { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1/o", idx := some 16 }, dst := { art := ChLaw.Acts.Sr14.a_142_31_5a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "1/p", idx := some 17 }, dst := { art := ChLaw.Acts.Sr95.a_955_3_35, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_5, path := "2", idx := some 18 }, dst := { art := ChLaw.Acts.Sr36.a_361_4_4, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_6, path := "a", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_2_9, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_6, path := "b", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_360_2_22, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_361_4_7, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_4_2, path := "2/a", idx := some 2 } },
+  { src := { art := ChLaw.Acts.Sr36.a_361_4_7, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr23.a_235_1_2, path := "2/a", idx := some 4 } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_7, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr23.a_235_1_38, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_361_4_7, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_361_4_2, path := "2/d", idx := some 5 } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_8, path := "1/a", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_360_2_25, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_4_8, path := "1/b", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_361_2_11, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_5_9, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_361_5_10, path := "", idx := none } },
@@ -270,7 +267,7 @@ def refs_1 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr23.a_235_1_25, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_361_8, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr14.a_142_20_67, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_361_16, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr14.a_142_20_16, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "4", idx := some 3 }, dst := { art := ChLaw.Acts.Sr36.a_361_10, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_7, path := "4", idx := some 3 }, dst := { art := ChLaw.Acts.Sr31.a_312_0_108, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_361_8, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_11, path := "", idx := none } },
@@ -378,6 +375,7 @@ def refs_1 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_362_0_7, path := "1/a/1", idx := some 2 }, dst := { art := ChLaw.Acts.Sr14.a_142_20_67, path := "4", idx := some 10 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_7, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr12.a_129_6, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_7, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr12.a_129_6, path := "2", idx := some 4 } },
+  { src := { art := ChLaw.Acts.Sr36.a_362_0_7, path := "1/f/5", idx := some 26 }, dst := { art := ChLaw.Acts.Sr14.a_142_20_108c, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_7a, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr17.a_172_010_7a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_7a, path := "2", idx := some 9 }, dst := { art := ChLaw.Acts.Sr17.a_172_010_7a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_7b, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr17.a_172_010_7a, path := "", idx := none } },
@@ -396,7 +394,7 @@ def refs_1 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_362_0_14a, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_14a, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_14a, path := "3", idx := some 6 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_14a, path := "2/a", idx := some 2 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_15, path := "1bis/d", idx := some 17 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_362_0_15, path := "2", idx := some 18 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_26, path := "2/c", idx := some 5 } },
+  { src := { art := ChLaw.Acts.Sr36.a_362_0_15, path := "2", idx := some 18 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_26, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_15, path := "4", idx := some 20 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_34c, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_15, path := "4", idx := some 20 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_15, path := "3", idx := some 19 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_16, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_16, path := "1", idx := some 0 } },
@@ -423,15 +421,15 @@ def refs_1 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_362_0_31, path := "3", idx := some 5 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_14a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "3", idx := some 6 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "2/c", idx := some 4 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "4", idx := some 7 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "1", idx := some 0 } },
-  { src := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "4", idx := some 7 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "2", idx := some 1 } }
+  { src := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "4", idx := some 7 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "2", idx := some 1 } },
+  { src := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "5", idx := some 8 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_14b, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_362_0_34, path := "1/e", idx := some 5 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "1", idx := some 0 } }
 ]
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide
 theorem refs_1_sound : ∀ r ∈ refs_1, r.src.art.has r.src.path = true ∧ r.dst.art.live r.dst.path = true :=
   Ref.all_sound refs_1_ok
 
 def refs_2 : List Ref := [
-  { src := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "5", idx := some 8 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_14b, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_362_0_34, path := "1/e", idx := some 5 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_34, path := "1/h", idx := some 8 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_33, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_34, path := "2", idx := some 10 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_14b, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_362_0_34, path := "2", idx := some 10 }, dst := { art := ChLaw.Acts.Sr36.a_362_0_34, path := "1", idx := some 0 } },
@@ -489,7 +487,7 @@ def refs_2 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_363_1_6a, path := "4", idx := some 7 }, dst := { art := ChLaw.Acts.Sr36.a_363_1_9, path := "2", idx := some 10 } },
   { src := { art := ChLaw.Acts.Sr36.a_363_1_9c, path := "1/c", idx := some 3 }, dst := { art := ChLaw.Acts.Sr36.a_363_1_6a, path := "4", idx := some 7 } },
   { src := { art := ChLaw.Acts.Sr36.a_363_1_10a, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr31.a_312_0_258a, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr36.a_363_1_13, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_363_1_12, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_363_1_13, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_2_12, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_1_13, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_361_2_9, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_1_15a, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr31.a_312_0_30, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_1_17, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr23.a_235_1_62, path := "", idx := none } },
@@ -522,6 +520,7 @@ def refs_2 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_363_11, path := "3bis", idx := some 9 }, dst := { art := ChLaw.Acts.Sr31.a_312_0_255, path := "3", idx := some 9 } },
   { src := { art := ChLaw.Acts.Sr36.a_363_11, path := "4/c", idx := some 13 }, dst := { art := ChLaw.Acts.Sr31.a_312_0_256, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_12, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_363_10, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_363_13, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr31.a_311_0_350, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_15, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr23.a_235_1_25, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr31.a_312_0_255, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2", idx := some 5 }, dst := { art := ChLaw.Acts.Sr31.a_312_0_255, path := "", idx := none } },
@@ -529,6 +528,8 @@ def refs_2 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/e", idx := some 10 }, dst := { art := ChLaw.Acts.Sr31.a_311_1_22, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/f", idx := some 11 }, dst := { art := ChLaw.Acts.Sr31.a_311_1_25, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/f", idx := some 11 }, dst := { art := ChLaw.Acts.Sr31.a_311_1_15, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/g", idx := some 12 }, dst := { art := ChLaw.Acts.Sr31.a_311_0_67, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/g", idx := some 12 }, dst := { art := ChLaw.Acts.Sr32.a_321_0_50, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/g", idx := some 12 }, dst := { art := ChLaw.Acts.Sr31.a_311_1_16a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/h", idx := some 13 }, dst := { art := ChLaw.Acts.Sr31.a_311_0_66a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_363_16, path := "2/h", idx := some 13 }, dst := { art := ChLaw.Acts.Sr32.a_321_0_49a, path := "", idx := none } },
@@ -557,7 +558,6 @@ def refs_2 : List Ref := [
   { src := { art := ChLaw.Acts.Sr36.a_364_3_25, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr36.a_364_3_18, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_364_3_32, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr36.a_364_3_32, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr36.a_364_3_33, path := "3", idx := some 10 }, dst := { art := ChLaw.Acts.Sr36.a_364_3_32, path := "2", idx := some 1 } },
-  { src := { art := ChLaw.Acts.Sr36.a_364_3_37, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_364_3_13, path := "1/a", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr36.a_364_18, path := "a", idx := some 0 }, dst := { art := ChLaw.Acts.Sr36.a_364_14, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr36.a_364_18, path := "b", idx := some 1 }, dst := { art := ChLaw.Acts.Sr36.a_364_16, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr36.a_364_21, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr31.a_313_0_47, path := "", idx := none } },

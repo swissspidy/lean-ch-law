@@ -316,23 +316,35 @@ def parse_blocklist_items(
 
 
 # Citation regexes (DE, FR, IT)
-# Support Swiss complex suffixes (10a, 10bis, 66abis, 80dnovies) AND dotted ordinance numbers (3.01, 16.03a; #15)
+# Support Swiss complex suffixes (10a, 10bis, 66abis, 80dnovies) AND dotted ordinance numbers (3.01, 16.03a; #15).
+# Guard spaced 'bis' so German preposition "Artikel 26 bis auf 15 Stunden" / "Artikel 14 bis zum 1. Februar" is NEVER read as 'bis' suffix (#18.3).
 LATIN_ORD = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)"
-ART_NUM_PAT = rf"(?:\d+(?:\.\d+)?(?:[a-z]\s*{LATIN_ORD}\b|\s*{LATIN_ORD}\b|[a-z]\b)?)"
+LATIN_ORD_NON_BIS = r"(?:ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)"
+_BIS_PREP_FOLLOW = r"(?!\s+(?:zum|zur|auf|zu|am|an|im|in|ab|nach|vor|über|unter|Ende|Anfang|Mitte|dahin|heute|spätestens|längstens|maximal|höchstens|und|oder|ein|eine|einen|einem|einer|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|fünfzehn|zwanzig|\d))"
+ART_NUM_PAT = (
+    rf"(?:\d+(?:\.\d+)?(?:"
+    rf"[a-z]{LATIN_ORD}\b|"
+    rf"[a-z]\s+{LATIN_ORD_NON_BIS}\b|"
+    rf"[a-z]\s+bis\b{_BIS_PREP_FOLLOW}|"
+    rf"{LATIN_ORD}\b|"
+    rf"\s+{LATIN_ORD_NON_BIS}\b|"
+    rf"\s+bis\b{_BIS_PREP_FOLLOW}|"
+    rf"[a-z]\b)?)"
+)
 SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.|Absatz)\s+(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:Bst\.|Buchstabe|lit\.)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.|Ziffer)\s+(\d+)\b)?)"
 SUB_FR_PAT = r"(?:(?:\s*(?:al\.|alinéa)\s+(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:let\.|lettre)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.|chiffre)\s+(\d+)\b)?)"
 SUB_IT_PAT = r"(?:(?:\s*(?:cpv\.|capoverso)\s+(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:lett\.|lettera)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.|numero)\s+(\d+)\b)?)"
 
 CIT_PATTERNS = {
     "de": re.compile(
-        rf"\b(?:Art\.|Artikel|Artikeln|Artikels)\s+({ART_NUM_PAT})"
+        rf"\b(?:Art\.|Artikeln|Artikels|Artikel)\s+({ART_NUM_PAT})"
         rf"(?:\s*(?:–|-|bis|und)\s*{ART_NUM_PAT})?"
         rf"{SUB_DE_PAT}"
         rf"(?:\s+(?:des|der|dieses|dieser|vom|in|gemäss|nach|laut))?"
         rf"(?:\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{{1,14}}))?",
     ),
     "fr": re.compile(
-        rf"\b(?:art\.|article|articles)\s+({ART_NUM_PAT})"
+        rf"\b(?:art\.|articles|article)\s+({ART_NUM_PAT})"
         rf"(?:\s*(?:–|-|à|et)\s*{ART_NUM_PAT})?"
         rf"{SUB_FR_PAT}"
         rf"(?:\s+(?:de\s+la|du|des|de\s+l'|du\s+présent|de\s+la\s+présente))?"
@@ -340,7 +352,7 @@ CIT_PATTERNS = {
         re.IGNORECASE,
     ),
     "it": re.compile(
-        rf"\b(?:art\.|articolo|articoli)\s+({ART_NUM_PAT})"
+        rf"\b(?:art\.|articoli|articolo)\s+({ART_NUM_PAT})"
         rf"(?:\s*(?:–|-|a|e)\s*{ART_NUM_PAT})?"
         rf"{SUB_IT_PAT}"
         rf"(?:\s+(?:della|del|dello|dell'|dei|delle))?"
@@ -356,20 +368,49 @@ SELF_SUB_PATTERNS = {
     "it": re.compile(r"\b(?:cpv\.|capoverso)\s+(\d+(?:bis|ter|quater)?)\b(?:\s*(?:lett\.|lettera)\s+([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.|numero)\s+(\d+)\b)?", re.IGNORECASE),
 }
 
-# Context indicators that an Art. reference points to ANOTHER law (linear-time regex, fixes #4, #11 & #15)
-_WTOK_DE = rf"(?:Art\.|Artikel|Artikeln|Artikels|Abs\.|Absatz|Absätze|Bst\.|Buchstabe|Buchstaben|lit\.|Ziff\.|Ziffer|Ziffern|Satz|Sätze|und|oder|sowie|bis|in|Verbindung|mit|i\.V\.m\.|Anhang|Anhänge|\d+(?:\.\d+)?(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
-_WTOK_FR = rf"(?:art\.|article|articles|al\.|alinéa|alinéas|let\.|lettre|lettres|ch\.|chiffre|chiffres|phr\.|et|ou|à|en|relation|avec|annexe|\d+(?:\.\d+)?(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
-_WTOK_IT = rf"(?:art\.|articolo|articoli|cpv\.|capoverso|capoversi|lett\.|lettera|lettere|n\.|numero|numeri|e|ed|o|a|in|combinato|disposto|con|allegato|\d+(?:\.\d+)?(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+# Context indicators that an Art. reference points to ANOTHER law (linear-time regex; longer plurals FIRST! fixes #4, #11, #15 & #18)
+_WTOK_DE = (
+    rf"(?:Art\.|Artikeln|Artikels|Artikel|Abs\.|Absätzen|Absätze|Absatz|"
+    rf"Bst\.|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|"
+    rf"Einleitungssatz|Schlusssatz|Halbsatz|Teilsatz|Satzteil|Sätzen|Sätze|Satz|"
+    rf"erster|ersten|zweiter|zweiten|dritter|dritten|vierter|vierten|fünfter|fünften|letzter|letzten|"
+    rf"i\.\s*V\.\s*m\.|bzw\.|resp\.|respektive|beziehungsweise|sowie|und|oder|bis|nach|gemäss|laut|"
+    rf"in|Verbindung|mit|den|dem|die|des|der|Anhängen|Anhänge|Anhang|ff?\.|"
+    rf"\d+(?:\.\d+)?(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?(?:[–-][a-z](?:bis|ter|quater)?)?\.?)"
+)
+_WTOK_FR = (
+    rf"(?:art\.|articles|article|al\.|alinéas|alinéa|let\.|lettres|lettre|ch\.|chiffres|chiffre|"
+    rf"phrases|phrase|phr\.|premier|première|deuxième|troisième|dernière|"
+    rf"et|ou|à|en|relation|avec|annexes|annexe|ss?\.|"
+    rf"\d+(?:\.\d+)?(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+)
+_WTOK_IT = (
+    rf"(?:art\.|articoli|articolo|cpv\.|capoversi|capoverso|lett\.|lettere|lettera|n\.|numeri|numero|"
+    rf"periodo|primo|secondo|terzo|ultimo|e|ed|o|a|in|combinato|disposto|con|allegati|allegato|segg?\.|"
+    rf"\d+(?:\.\d+)?(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+)
 _EXT_MOD_DE = r"(?:(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]+-?|und|für|über|zur|zum|vom|der|des|im|in)\s+){0,5}"
 _EXT_NOUN_DE = (
-    r"(?:Bundesgesetzes?|Gesetzes?|Verordnung|Bundesverfassung|Zivilgesetzbuches|Zivilgesetzbuchs|"
-    r"Obligationenrechts|Strafgesetzbuches|Strafgesetzbuchs|Strafprozessordnung|Zivilprozessordnung|"
-    r"Übereinkommens?|Übereink\.?|Übereinkunft|Abkommens?|Vertrags|Vertrages|Statuts|Konvention|Protokolls|Richtlinie|"
-    r"Beschlusses|Bundesbeschlusses|Reglements|Dekrets|Erlasses|Kodex|Zolltarifs|Tarifs|Charta|Pakts|"
-    r"-?[A-ZÄÖÜa-zäöü][A-Za-zÄÖÜäöü0-9-]+(?:gesetzes?|gesetzbuchs?|gesetzbuches|verordnung|ordnung|abkommens?|übereinkommens?|übereinkunft|prozesses|verfahrens|beschlusses|reglements?|tarifs?|rechts?|statuts?|kodex|richtlinie|protokolls?|konvention|vertrags|vertrages|verfassung))"
+    r"(?:Bundesgesetzes?|Gesetzes?|Verordnung|Bundesverfassung|Zivilgesetzbuches|Zivilgesetzbuchs|Zivilgesetzbuch|"
+    r"Obligationenrechts?|Strafgesetzbuches|Strafgesetzbuchs|Strafgesetzbuch|Strafprozessordnung|Zivilprozessordnung|"
+    r"Militärstrafprozesses|Militärstrafprozess|Verwaltungsverfahrensgesetzes|"
+    r"Übereinkommens?|Übereink\.?|Übereinkunft|Abkommens?|Vertrags|Vertrages|Vertrag|Statuts?|Konvention|Protokolls?|Richtlinie|"
+    r"Beschlusses|Bundesbeschlusses|Reglements?|Dekrets?|Erlasses|Kodex|Zolltarifs?|Tarifs?|Charta|Pakts?|"
+    r"-?[A-ZÄÖÜa-zäöü][A-Za-zÄÖÜäöü0-9-]+(?:gesetzes?|gesetzbuchs?|gesetzbuches|gesetzbuch|verordnung|ordnung|abkommens?|übereinkommens?|übereinkunft|prozesses|prozess|verfahrens?|beschlusses|reglements?|tarifs?|rechts?|statuts?|kodex|richtlinie|protokolls?|konvention|vertrags|vertrages|verfassung))"
+)
+# Bare named act nouns (without preceding 'des'/'der') like "Art. 179quater Strafgesetzbuch", "Art. 3 Abs. 2 Bst. c Verordnung (EU)" (#18.1)
+_BARE_EXT_NOUN_DE = (
+    r"(?:Bundesverfassung|Zivilgesetzbuch(?:es|s)?|Obligationenrecht(?:s)?|Strafgesetzbuch(?:es|s)?|"
+    r"Strafprozessordnung|Zivilprozessordnung|Militärstrafprozess(?:es)?|"
+    r"Verordnung|Bundesgesetz(?:es)?|Gesetz(?:es)?|Abkommen(?:s)?|Übereinkommen(?:s)?|"
+    r"[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]+(?:gesetz(?:es)?|gesetzbuch(?:es|s)?|verordnung|prozessordnung|prozess(?:es)?|abkommen(?:s)?|übereinkommen(?:s)?|übereinkunft|konvention|kodex))"
 )
 EXTERNAL_CUE_RE = {
-    "de": re.compile(rf"^(?:[\s,–-]+{_WTOK_DE}){{0,24}}\s+(?:des|der)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}", re.IGNORECASE),
+    "de": re.compile(
+        rf"^(?:[\s,–-]+{_WTOK_DE}){{0,24}}\s+"
+        rf"(?:(?:des|der|jenes|jener|desselben|derselben)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|{_BARE_EXT_NOUN_DE}\b)",
+        re.IGNORECASE,
+    ),
     "fr": re.compile(rf"^(?:[\s,–-]+{_WTOK_FR}){{0,24}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision|charte)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit|pacte)|de\s+l'(?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
     "it": re.compile(rf"^(?:[\s,–-]+{_WTOK_IT}){{0,24}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione|carta)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto|patto)|dell'(?:ordinanza|accordo|atto))", re.IGNORECASE),
 }
@@ -412,8 +453,10 @@ def extract_clause_tail(s: str) -> str:
 
 # Words that are capitalized in prose but are NOT abbreviations of external acts
 NON_ACT_CAP_WORDS = {
-    "Art", "Abs", "Bst", "Ziff", "Lit", "Nr", "Satz", "Sätze", "Teil", "Titel", "Kapitel", "Abschnitt",
-    "Anhang", "Anhänge", "Beilage", "Tabelle", "Liste", "Ziffer", "Buchstabe", "Absatz", "Absätze",
+    "Art", "Artikel", "Artikeln", "Artikels", "Abs", "Absatz", "Absätze", "Absätzen",
+    "Bst", "Buchstabe", "Buchstaben", "Ziff", "Ziffer", "Ziffern", "Lit", "Nr",
+    "Satz", "Sätze", "Sätzen", "Halbsatz", "Teilsatz", "Einleitungssatz", "Schlusssatz",
+    "Teil", "Titel", "Kapitel", "Abschnitt", "Anhang", "Anhänge", "Anhängen", "Beilage", "Tabelle", "Liste",
     "Bund", "Bundes", "Kanton", "Kantone", "Kantonen", "Gemeinde", "Gemeinden", "Schweiz", "Ausland",
     "Person", "Personen", "Antrag", "Gesuch", "Verfahren", "Fall", "Fälle", "Fällen", "Sinn", "Sinne",
     "Rahmen", "Grund", "Folge", "Massgabe", "Vorbehalt", "Ausnahme", "Regel", "Pflicht", "Recht",
@@ -442,7 +485,7 @@ def looks_like_external_abbr(tok: str, own_abbr: str) -> bool:
 # Numeric quantity extraction for trilingual parity (CHF amounts, percentages, durations, counts)
 NUM_QTY_PATTERNS = [
     (re.compile(r"(?:CHF|Fr\.?)\s*(\d{1,3}(?:['’\s]\d{3})+|\d+(?:[.,]\d+)?)\s*(Millionen|Milliarden|millions|milliards|milioni|miliardi|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
-    (re.compile(r"(\d{1,3}(?:['’\s]\d{3})+|\d+(?:[.,]\d+)?)\s*(Millionen|Milliarden|millions|milliards|milioni|miliardi|Mio\.?|Mrd\.?)?\s*(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
+    (re.compile(r"(\d{1,3}(?:['’\s]\d{3})+|\d+(?:[.,]\d+)?)\s*(Millionen|Milliarden|millions|milliards|milioni|miliardi|Mio\.?|Mrd\.?)?\s*(?:de\s+|di\s+)?(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
     (re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:%|Prozent|pour\s*cent|per\s*cento)\b", re.IGNORECASE), "pct"),
     (re.compile(r"\b(\d+)\s*(?:Tag(?:e[ns]?)?|jours?|giorn[io])\b", re.IGNORECASE), "days"),
     (re.compile(r"\b(\d+)\s*(?:Wochen?|semaines?|settiman[ae])\b", re.IGNORECASE), "weeks"),
@@ -524,12 +567,14 @@ def extract_citations_from_text(
     src_path: str,
     abbr_to_sr: dict[str, str],
     own_abbr: str = "",
+    parent_eu_reg: bool = False,
+    parent_ext_sr: str | None = None,
 ) -> list[dict]:
     """Extract structured cross-references from a single paragraph/item text.
-    Never falls back to own_sr when an external law cue or unknown external abbreviation is present (fixes #4 & #11)."""
+    Never falls back to own_sr when an external law cue or unknown external abbreviation is present (fixes #4, #11, #15 & #18)."""
     cits: list[dict] = []
-    # Normalize Unicode minus (U+2212) to en-dash and strip trailing Swiss "f." / "ff." markers
-    text = text.replace("\u2212", "–")
+    # Normalize Unicode minus (U+2212) to en-dash, non-breaking/soft hyphens to '-', and strip trailing Swiss "f." / "ff." markers
+    text = text.replace("\u2212", "–").replace("\u2011", "-").replace("\u00ad", "-")
     text = re.sub(r"(\d+[a-z]?)\s+ff?\.", r"\1", text)
     text = re.sub(r"(\d+)ff?\.", r"\1", text)
 
@@ -545,7 +590,12 @@ def extract_citations_from_text(
         rf"^(?:[\s,–-]+{tok_lang}){{0,24}}\s+(?:(?:des|der|du|de\s+la|de\s+l'|del|della|dell')\s+)?([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{{1,14}})\b"
     )
     list_cont_re = re.compile(
-        rf"^(?:Art\.|Artikel|Artikeln|Article|Articles|Articolo|Articoli)(?:[\s,–-]+{tok_lang})*[\s,–-]*$",
+        rf"^(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)(?:[\s,–-]+{tok_lang})*[\s,–-]*$",
+        re.IGNORECASE,
+    )
+    # Parallel-clause external act tail (e.g. "Artikeln 166ff. oder des Rekurses nach den Artikeln 195ff. des Militärstrafprozesses"; #18.1)
+    parallel_ext_re_de = re.compile(
+        rf"^([^.;!?\n]{{0,110}}?)\b(?:(?:des|der|jenes|jener)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|{_BARE_EXT_NOUN_DE}\b)",
         re.IGNORECASE,
     )
 
@@ -557,6 +607,8 @@ def extract_citations_from_text(
         maybe_abbr = m.group(5)
         matched_span = m.group(0)
         is_range = bool(re.search(r"(?:–|-|\bbis\b|\bà\b|\ba\b)\s*\d+", matched_span))
+        # Do NOT apply trailing subdivision of a multi-article list to the first article ("Art. 4b und 11 Abs. 3"; #18.4)
+        is_multi_art = bool(re.search(r"(?:–|-|\bbis\b|\bund\b|\bà\b|\bet\b|\ba\b|\be\b)\s*\d+", matched_span))
 
         sub_parts = []
         if p_abs:
@@ -567,7 +619,9 @@ def extract_citations_from_text(
             sub_parts.append(p_ziff.lower())
         dst_sub = "/".join(sub_parts)
 
-        after_art_start = m.start() + len(re.match(r"^(?:Art\.|Artikel|Artikeln|Artikels|Article|Articles|Articolo|Articoli)\s+" + ART_NUM_PAT, matched_span, re.IGNORECASE).group(0))
+        after_art_start = m.start() + len(
+            re.match(r"^(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)\s+" + ART_NUM_PAT, matched_span, re.IGNORECASE).group(0)
+        )
         after_art = text[after_art_start: after_art_start + 320]
         after_art_sent = extract_clause_tail(after_art)
         # For ext_cue matching only, strip short inline article-heading parentheticals like "Art. 1b (Die versicherten Personen) des Bundesgesetzes"
@@ -591,24 +645,24 @@ def extract_citations_from_text(
             continue
         else:
             ext_m = ext_cue.match(after_art_sent) or ext_cue.match(after_art_no_paren)
-            sr_m = re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", after_art_sent[:160])
+            sr_m = re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", after_art_sent[:180])
             # Only let same_cue bind if it appears before any separate Art. and before any ext_m
-            before_next_art = re.split(r"\b(?:Art\.|Artikel|Artikels|Article|Articolo)\b", after_art_sent[:80], maxsplit=1, flags=re.IGNORECASE)[0]
+            before_next_art = re.split(r"\b(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)\b", after_art_sent[:80], maxsplit=1, flags=re.IGNORECASE)[0]
             same_m = same_cue.search(before_next_art)
 
             if same_m and (ext_m is None or same_m.start() < ext_m.start()):
                 dst_sr = own_sr
                 kind = "internal_art"
             elif ext_m:
-                if sr_m and sr_m.start() <= ext_m.end() + 110:
+                if sr_m and sr_m.start() <= ext_m.end() + 120:
                     dst_sr = sr_m.group(1)
                     kind = "external_art" if dst_sr != own_sr else "internal_art"
                 else:
-                    # External law named without resolvable SR -> UNRESOLVED, NEVER own_sr (fixes #4!)
+                    # External law named without resolvable SR -> UNRESOLVED, NEVER own_sr (fixes #4 & #18.1!)
                     continue
             else:
                 # Look ahead across chained article/subdivision lists ("Art. 2 Abs. 1 Bst. a und Abs. 3 SVG",
-                # "Die Artikel 9–14, 15 Absatz 5, 16 Absatz 3 ... MSG", "Art. 11c und 12 AsylV")
+                # "Art. 33 Abs. 2 Buchstaben c BPV", "Art. 59c Abs. 1 zweiter Satz AIG")
                 chain_m = chain_abbr_re.match(after_art_sent)
                 if chain_m and chain_m.group(1) in local_abbrs:
                     if re.search(rf"\b{re.escape(chain_m.group(1))}\s+(?:18|19|20)\d\d\b", after_art_sent[:120]):
@@ -618,26 +672,57 @@ def extract_citations_from_text(
                 elif chain_m and looks_like_external_abbr(chain_m.group(1), own_abbr):
                     # Chained external abbreviation (e.g. "Artikel 11c und 12 AsylV") -> UNRESOLVED (fixes #4!)
                     continue
+                elif lang == "de" and not same_m and (
+                    (p_ext := parallel_ext_re_de.match(after_art_sent)) is not None
+                    and not re.search(r"\b(?:ist|sind|wird|werden|hat|haben|kann|können|muss|müssen|darf|dürfen|gilt|gelten)\b", p_ext.group(1))
+                ):
+                    # Parallel-clause trailing act name ("Artikeln 166ff. oder des Rekurses nach den Artikeln 195ff. des Militärstrafprozesses"; #18.1)
+                    if sr_m and sr_m.start() <= p_ext.end() + 120:
+                        dst_sr = sr_m.group(1)
+                        kind = "external_art" if dst_sr != own_sr else "internal_art"
+                    else:
+                        continue
                 else:
                     # Check if this citation is a parenthetical/exception reference to a law named immediately BEFORE it
-                    # e.g. "Anwendung des Visakodex (Art. 51)", "des Bundesgesetzes vom ... [[SR:172.021]] (Art. 1 Abs. 2 Bst. b)",
-                    # "Zivilstandsverordnung vom 1. Juni 1953 mit Ausnahme der Artikel 130–132"
+                    # OR inherits an EU regulation / external act from its enclosing parent paragraph (#18.2 & #18.5)
                     pre_law_ctx = text[max(0, m.start() - 120): m.start()]
                     pre_trimmed = pre_law_ctx.rstrip()
-                    if (pre_trimmed.endswith("(") or re.search(r"\b(?:mit\s+Ausnahme\s+der|ausgenommen\s+(?:die\s+)?|insbesondere)\s*$", pre_trimmed, re.IGNORECASE)):
+                    if (
+                        pre_trimmed.endswith(("(", ":"))
+                        or re.search(r"\b(?:mit\s+Ausnahme\s+der|ausgenommen\s+(?:die\s+)?|insbesondere|gemäss|nach|laut)\s*$", pre_trimmed, re.IGNORECASE)
+                    ):
                         if not same_cue.search(pre_law_ctx[-80:]):
                             pre_srs = list(re.finditer(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", pre_law_ctx))
-                            if pre_srs and pre_srs[-1].end() >= len(pre_law_ctx) - 35:
+                            if pre_srs and pre_srs[-1].end() >= len(pre_law_ctx) - 65:
                                 dst_sr = pre_srs[-1].group(1)
                                 kind = "external_art" if dst_sr != own_sr else "internal_art"
-                            elif re.search(rf"\b(?:(?:des|der)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]+(?:verordnung|gesetz(?:es)?|übereinkommen|abkommen|kodex)\s*(?:vom\s+\d|$))", pre_law_ctx, re.IGNORECASE):
+                            elif pre_trimmed.endswith(("(", ":")) and re.search(rf"\b(?:(?:des|der)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]+(?:verordnung|gesetz(?:es)?|übereinkommen|abkommen|kodex)\s*(?:vom\s+\d|$))", pre_law_ctx, re.IGNORECASE):
                                 continue
+                            elif re.search(r"\(\s*SR\s+([1-9]\d{2}(?:\.\d+)*)\s*\)", pre_law_ctx):
+                                dst_sr = re.findall(r"\(\s*SR\s+([1-9]\d{2}(?:\.\d+)*)\s*\)", pre_law_ctx)[-1]
+                                kind = "external_art" if dst_sr != own_sr else "internal_art"
+                            elif parent_eu_reg:
+                                continue
+                            elif parent_ext_sr:
+                                if parent_ext_sr == "__UNRESOLVED__":
+                                    continue
+                                dst_sr = parent_ext_sr
+                                kind = "external_art" if dst_sr != own_sr else "internal_art"
                             else:
                                 dst_sr = own_sr
                                 kind = "internal_art"
                         else:
                             dst_sr = own_sr
                             kind = "internal_art"
+                    elif parent_eu_reg and (pre_trimmed.endswith("(") or m.start() < 20):
+                        # Item inside an EU-regulation lead-in block (e.g. VEV Art. 34a-34j; #18.2)
+                        continue
+                    elif parent_ext_sr and not same_m:
+                        # Item inside a list explicitly enumerating provisions of another Swiss law (e.g. ZGB Art. 89a Abs. 6 -> BVG, JStG Art. 1 Abs. 2 -> StGB; #18.5)
+                        if parent_ext_sr == "__UNRESOLVED__":
+                            continue
+                        dst_sr = parent_ext_sr
+                        kind = "external_art" if dst_sr != own_sr else "internal_art"
                     else:
                         dst_sr = own_sr
                         kind = "internal_art"
@@ -663,7 +748,7 @@ def extract_citations_from_text(
             "src_path": src_path,
             "dst_sr": dst_sr,
             "dst_art": art_raw,
-            "dst_sub": "" if is_range else dst_sub,
+            "dst_sub": "" if is_multi_art else dst_sub,
             "raw": matched_span.strip(),
             "kind": kind,
             "is_range": is_range,
@@ -1067,13 +1152,87 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             art_status = "inForce"
 
         # Extract citations from every live paragraph/item text
+        # Propagate enclosing lead-in EU regulations (VEV Art. 34a-34j; #18.2) and external-act provision lists
+        # (ZGB Art. 89a Abs. 6 -> BVG, JStG Art. 1 Abs. 2 -> StGB, SR 312.3 Art. 1 -> StGB; #18.5) to child items.
+        _EU_REG_RE = re.compile(
+            r"\b(?:Verordnung\s*\(E[GU]\)|Richtlinie\s*(?:\(E[GU]\)|(?:19|20)\d\d/)|"
+            r"Règlement\s*\((?:CE|UE)\)|Directive\s*\((?:CE|UE)\)|"
+            r"Regolamento\s*\((?:CE|UE)\)|Direttiva\s*\((?:CE|UE)\)|"
+            r"Durchführungsrechtsakt\w*|delegierte[ns]?\s+Rechtsakt\w*)",
+            re.IGNORECASE,
+        )
+        _EXT_LIST_LEAD_RE = re.compile(
+            r"\b(?:folgende[n]?\s+Bestimmungen|Bestimmungen\s+des\s+|Bestimmungen\s+der\s+|"
+            r"gelten\s+(?:zudem|sinngemäss|entsprechend)\s+folgende|Anwendung\s+des\s+|"
+            r"dispositions\s+suivantes\s+(?:de\s+la|du|de\s+l')|disposizioni\s+seguenti\s+(?:della|del|dell'))",
+            re.IGNORECASE,
+        )
+        _KNOWN_ACT_NAMES_DE = {
+            "strafgesetzbuch": "311.0", "strafgesetzbuches": "311.0", "strafgesetzbuchs": "311.0",
+            "zivilgesetzbuch": "210", "zivilgesetzbuches": "210", "zivilgesetzbuchs": "210",
+            "obligationenrecht": "220", "obligationenrechts": "220",
+            "bundesverfassung": "101",
+            "strafprozessordnung": "312.0", "zivilprozessordnung": "272",
+            "militärstrafgesetz": "321.0", "militärstrafgesetzes": "321.0",
+            "militärstrafprozess": "322.1", "militärstrafprozesses": "322.1",
+            "bundespersonalgesetz": "172.220.1", "bundespersonalgesetzes": "172.220.1",
+            "verwaltungsverfahrensgesetz": "172.021", "verwaltungsverfahrensgesetzes": "172.021",
+            "landwirtschaftsgesetz": "910.1", "landwirtschaftsgesetzes": "910.1",
+            "seeschifffahrtsgesetz": "747.30", "seeschifffahrtsgesetzes": "747.30",
+        }
         citations: list[dict] = []
         if art_status == "inForce":
+            heading_ext_sr: str | None = None
+            if _EXT_LIST_LEAD_RE.search(heading):
+                for nm_k, nm_sr in _KNOWN_ACT_NAMES_DE.items():
+                    if nm_k in heading.lower() and nm_sr != sr:
+                        heading_ext_sr = nm_sr
+                        break
             for spath, txt in clean_para_texts.items():
                 if not txt or is_empty_or_repealed_text(txt):
                     continue
-                cit_src = "" if (spath.startswith(("art_", "_tab_")) or "/_tab_" in spath) else spath
-                citations.extend(extract_citations_from_text(txt, lang, sr, art_num, cit_src, local_abbr_map, own_abbr))
+                # Sanitize raw Akoma Ntoso eIds out of src_path so none leak into fault sites (#18.6)
+                cit_src = "" if (not spath or "_" in spath or spath.startswith(("art_", "para", "disp", "annex", "tit_"))) else spath
+
+                # Check enclosing parent paragraph for EU regulation or external-act list scope
+                parent_eu_reg = False
+                parent_ext_sr: str | None = heading_ext_sr
+                lead_candidates: list[str] = []
+                if "/" in spath:
+                    anc_p = spath.rsplit("/", 1)[0]
+                    if anc_p in clean_para_texts:
+                        lead_candidates.append(clean_para_texts[anc_p])
+                    top_p = spath.split("/", 1)[0]
+                    if top_p != anc_p and top_p in clean_para_texts:
+                        lead_candidates.append(clean_para_texts[top_p])
+                elif "" in clean_para_texts and spath != "":
+                    lead_candidates.append(clean_para_texts[""])
+                for lead_txt in lead_candidates:
+                    if _EU_REG_RE.search(lead_txt):
+                        parent_eu_reg = True
+                    if parent_ext_sr is None and _EXT_LIST_LEAD_RE.search(lead_txt):
+                        lead_srs = re.findall(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]", lead_txt)
+                        ext_lead_srs = [x for x in lead_srs if x != sr]
+                        if ext_lead_srs:
+                            parent_ext_sr = ext_lead_srs[-1]
+                        else:
+                            for nm_k, nm_sr in _KNOWN_ACT_NAMES_DE.items():
+                                if nm_k in lead_txt.lower() and nm_sr != sr:
+                                    parent_ext_sr = nm_sr
+                                    break
+                            if parent_ext_sr is None:
+                                for tok_m in re.finditer(r"\b([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,12})\b", lead_txt):
+                                    t_abbr = tok_m.group(1)
+                                    if t_abbr in local_abbr_map and local_abbr_map[t_abbr] != sr:
+                                        parent_ext_sr = local_abbr_map[t_abbr]
+                                        break
+
+                citations.extend(
+                    extract_citations_from_text(
+                        txt, lang, sr, art_num, cit_src, local_abbr_map, own_abbr,
+                        parent_eu_reg=parent_eu_reg, parent_ext_sr=parent_ext_sr,
+                    )
+                )
 
         # Extract numeric quantities per paragraph/item for trilingual parity
         quantities = {}

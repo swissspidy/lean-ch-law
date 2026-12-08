@@ -10,7 +10,6 @@ import ChLaw.Acts.Sr78
 namespace ChLaw.Refs.Sr78_1
 
 def refs_0 : List Ref := [
-  { src := { art := ChLaw.Acts.Sr78.a_784_401_11_11, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_50, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_11_11, path := "2", idx := some 3 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_11_11, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_11_11, path := "3", idx := some 6 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_11_11, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_11_12, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr78.a_784_401_84, path := "1/b", idx := some 2 } },
@@ -53,7 +52,7 @@ def refs_0 : List Ref := [
   { src := { art := ChLaw.Acts.Sr78.a_784_401_45, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr78.a_784_40_59, path := "3", idx := some 4 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_46, path := "1/d", idx := some 4 }, dst := { art := ChLaw.Acts.Sr78.a_784_40_7, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_46, path := "2", idx := some 8 }, dst := { art := ChLaw.Acts.Sr78.a_784_40_7, path := "3", idx := some 4 } },
-  { src := { art := ChLaw.Acts.Sr78.a_784_401_47, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_25, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr78.a_784_401_47, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr78.a_784_10_25, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_47, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_47, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_48, path := "1", idx := some 0 }, dst := { art := ChLaw.Acts.Sr78.a_784_40_55, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_48, path := "2", idx := some 3 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_48, path := "1", idx := some 0 } },

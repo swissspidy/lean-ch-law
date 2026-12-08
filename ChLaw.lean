@@ -155,13 +155,11 @@ import ChLaw.Faults.Parity_2
 import ChLaw.Faults.RefSr1_0
 import ChLaw.Faults.RefSr1_1
 import ChLaw.Faults.RefSr2
-import ChLaw.Faults.RefSr3_0
-import ChLaw.Faults.RefSr3_1
+import ChLaw.Faults.RefSr3
 import ChLaw.Faults.RefSr4
 import ChLaw.Faults.RefSr5
 import ChLaw.Faults.RefSr6
-import ChLaw.Faults.RefSr7_0
-import ChLaw.Faults.RefSr7_1
+import ChLaw.Faults.RefSr7
 import ChLaw.Faults.RefSr8_0
 import ChLaw.Faults.RefSr8_1
 import ChLaw.Faults.RefSr9_0

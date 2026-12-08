@@ -473,6 +473,7 @@ def main():
     # and downgrade references whose target is preserved by transitional "in der Fassung vom ..." law (#15 Section 5).
     introduced = []
     excluded_sunsetting_callers = 0
+    excluded_transitional_savings = 0
     for f in raw_introduced:
         ev = f.get("evidence", {})
         dst_sr = ev.get("dst_sr", "")
@@ -485,8 +486,8 @@ def main():
             excluded_sunsetting_callers += 1
             continue
         if f["family"] == "reference" and (dst_sr, dst_art) in transitional_preserved:
-            f["impact_type"] = "stale_covered_by_transitional"
-            f["detail"] = f["detail"] + " [Stale reference — target kept in effect by 2027 transitional 'in der Fassung vom' rule.]"
+            excluded_transitional_savings += 1
+            continue
         elif f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs and f["sr"] not in future_srs:
             f["impact_type"] = "cross_act_unmodified_caller"
         elif f["sr"] in future_srs:
@@ -503,8 +504,8 @@ def main():
     for f in resolved:
         res_by_kind[f["kind"]] += 1
 
-    # 5. Emit ChLaw/BillLint/Upcoming.lean (only genuine unmitigated breakages — exclude transitional-preserved hits)
-    intro_refs = [f for f in introduced if f["family"] == "reference" and f.get("impact_type") != "stale_covered_by_transitional"]
+    # 5. Emit ChLaw/BillLint/Upcoming.lean (only genuine unmitigated breakages)
+    intro_refs = [f for f in introduced if f["family"] == "reference"]
     verified_cases = emit_upcoming_lean(
         ROOT / "ChLaw/BillLint/Upcoming.lean",
         diffs_by_sr,
@@ -524,6 +525,7 @@ def main():
         "total_modified_arts": sum(a["modified_arts"] for a in act_diffs),
         "introduced_faults_count": len(introduced),
         "excluded_sunsetting_callers": excluded_sunsetting_callers,
+        "excluded_transitional_savings": excluded_transitional_savings,
         "resolved_faults_count": len(resolved),
         "introduced_by_kind": dict(sorted(intro_by_kind.items())),
         "resolved_by_kind": dict(sorted(res_by_kind.items())),

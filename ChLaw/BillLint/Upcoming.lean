@@ -92,22 +92,6 @@ def upcoming_741_013_ops : List BillOp := [
 theorem upcoming_741_013_baseline_clean : lintBill [] upcoming_741_013_arts upcoming_741_013_refs = [] := by decide
 theorem upcoming_741_013_catches_breakage : (lintBill upcoming_741_013_ops upcoming_741_013_arts upcoming_741_013_refs).length = 1 := by decide
 
-/-- Real scheduled consolidation of SR 824.0 (ZDG, effective 2027-01-01; 2 cross-act, 0 intra-act). -/
-def upcoming_824_0_arts : List Art := [
-  { id := "SR 824.0 Art. 47", sr := "824.0", num := "47", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] },
-  { id := "SR 824.01 Art. 98", sr := "824.01", num := "98", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] },
-  { id := "SR 824.095 Art. 4", sr := "824.095", num := "4", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("b/1", .inForce), ("b/2", .inForce), ("c", .inForce), ("cbis", .inForce), ("cbis/1", .inForce), ("cbis/2", .inForce), ("cbis/3", .inForce), ("cbis/4", .inForce), ("d", .inForce), ("e", .inForce), ("f", .inForce), ("f/1", .inForce), ("f/2", .inForce), ("f/3", .inForce), ("f/4", .inForce), ("g", .inForce)] }
-]
-def upcoming_824_0_refs : List (String × String × String × String × String × String) := [
-  ("824.01", "98", "", "824.0", "47", ""),
-  ("824.095", "4", "", "824.0", "47", "")
-]
-def upcoming_824_0_ops : List BillOp := [
-  .repealArt "824.0" "47"
-]
-theorem upcoming_824_0_baseline_clean : lintBill [] upcoming_824_0_arts upcoming_824_0_refs = [] := by decide
-theorem upcoming_824_0_catches_breakage : (lintBill upcoming_824_0_ops upcoming_824_0_arts upcoming_824_0_refs).length = 2 := by decide
-
 /-- Real clean scheduled consolidation of SR 101 (BV, effective 2029-01-01; verified with 3 live references). -/
 def clean_101_arts : List Art := [
   { id := "SR 101 Art. 121", sr := "101", num := "121", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)] },
@@ -133,16 +117,15 @@ theorem clean_101_passes : lintBill clean_101_ops clean_101_arts clean_101_refs 
 def clean_142_20_arts : List Art := [
   { id := "SR 128.31 Art. 1", sr := "128.31", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce)] },
   { id := "SR 129 Art. 32", sr := "129", num := "32", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] },
-  { id := "SR 129 Art. 6", sr := "129", num := "6", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/a/1", .inForce), ("3/a/2", .inForce), ("3/b", .inForce), ("3/b/1", .inForce), ("3/b/2", .inForce), ("3/b/3", .inForce), ("3/b/4", .inForce)] },
-  { id := "SR 142.20 Art. 109b", sr := "142.20", num := "109b", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2bis", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("4", .inForce)] },
   { id := "SR 142.20 Art. 122b", sr := "142.20", num := "122b", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce)] },
+  { id := "SR 142.20 Art. 31", sr := "142.20", num := "31", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] },
   { id := "SR 142.20 Art. 41b", sr := "142.20", num := "41b", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] },
   { id := "SR 142.20 Art. 64abis", sr := "142.20", num := "64abis", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }
 ]
 def clean_142_20_refs : List (String × String × String × String × String × String) := [
   ("128.31", "1", "1/b", "142.20", "41b", "2"),
   ("129", "32", "2", "142.20", "122b", ""),
-  ("129", "6", "3/b/2", "142.20", "109b", "")
+  ("129", "32", "2", "142.20", "31", "2")
 ]
 def clean_142_20_ops : List BillOp := [
   .addSub "142.20" "64abis" "5bis"
@@ -153,16 +136,17 @@ theorem clean_142_20_passes : lintBill clean_142_20_ops clean_142_20_arts clean_
 /-- Real clean scheduled consolidation of SR 142.31 (AsylG, effective 2027-01-01; verified with 3 live references). -/
 def clean_142_31_arts : List Art := [
   { id := "SR 128.31 Art. 1", sr := "128.31", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce)] },
-  { id := "SR 142.20 Art. 109i", sr := "142.20", num := "109i", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce), ("4", .inForce)] },
+  { id := "SR 142.20 Art. 103c", sr := "142.20", num := "103c", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/dbis", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("5", .repealed), ("6", .inForce)] },
+  { id := "SR 142.20 Art. 108e", sr := "142.20", num := "108e", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/cbis", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("4", .repealed), ("5", .inForce)] },
   { id := "SR 142.31 Art. 111b", sr := "142.31", num := "111b", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] },
   { id := "SR 142.31 Art. 111c", sr := "142.31", num := "111c", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] },
-  { id := "SR 142.31 Art. 29a", sr := "142.31", num := "29a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] },
-  { id := "SR 142.31 Art. 93", sr := "142.31", num := "93", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 142.31 Art. 21a", sr := "142.31", num := "21a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("4/f", .inForce), ("4/g", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce)] },
+  { id := "SR 142.31 Art. 29a", sr := "142.31", num := "29a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 ]
 def clean_142_31_refs : List (String × String × String × String × String × String) := [
   ("128.31", "1", "1/c", "142.31", "29a", ""),
-  ("142.20", "109i", "1", "142.31", "93", "1/a"),
-  ("142.20", "109i", "1", "142.31", "93", "3")
+  ("142.20", "103c", "2/dbis", "142.31", "21a", ""),
+  ("142.20", "108e", "2/cbis", "142.31", "21a", "")
 ]
 def clean_142_31_ops : List BillOp := [
   .addSub "142.31" "111b" "1bis",

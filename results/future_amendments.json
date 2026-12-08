@@ -4,20 +4,23 @@
   "acts_with_future_trilingual": 212,
   "total_added_arts": 179,
   "total_repealed_arts": 38,
-  "total_modified_arts": 809,
-  "introduced_faults_count": 49,
+  "total_modified_arts": 808,
+  "introduced_faults_count": 54,
   "excluded_sunsetting_callers": 12,
-  "resolved_faults_count": 50,
+  "excluded_transitional_savings": 2,
+  "resolved_faults_count": 48,
   "introduced_by_kind": {
-    "danglingRef": 10,
+    "brokenIngress": 2,
+    "danglingRef": 9,
+    "designationGap": 1,
     "duplicateDesignation": 1,
-    "refToInactive": 8,
+    "refToInactive": 9,
     "trilingualArtMissing": 18,
-    "trilingualRefMismatch": 3,
+    "trilingualRefMismatch": 5,
     "trilingualSubMismatch": 9
   },
   "resolved_by_kind": {
-    "danglingRef": 13,
+    "danglingRef": 11,
     "refToInactive": 17,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 2,
@@ -66,14 +69,6 @@
       "cross_act_count": 1
     },
     {
-      "sr": "824.0",
-      "abbr": "ZDG",
-      "effective": "2027-01-01",
-      "kind": "catches_breakage",
-      "count": 2,
-      "cross_act_count": 2
-    },
-    {
       "sr": "101",
       "abbr": "BV",
       "effective": "2029-01-01",
@@ -108,6 +103,20 @@
   ],
   "introduced_faults": [
     {
+      "kind": "designationGap",
+      "family": "numbering",
+      "basis": "proved",
+      "sr": "784.401",
+      "abbr": "RTVV",
+      "site": "SR 784.401 Art. 67b (2/a .. 2/c)",
+      "detail": "Letter designation '2/b' is skipped between '2/a' and '2/c' (no repealed placeholder).",
+      "quote": "Der jährliche Mindestumsatz für die Abgabepflicht eines Unternehmens beträgt 1 200 000 Franken. Die jährliche Abgabe eines Unternehmens beträgt je Umsatzstufe pro Jahr: Umsatz in Franken Abgabe in Franken [tab]a. und b. ",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": ""
+    },
+    {
       "kind": "duplicateDesignation",
       "family": "numbering",
       "basis": "proved",
@@ -120,6 +129,34 @@
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "dst_sr": ""
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "172.220.1",
+      "abbr": "BPG",
+      "site": "SR 172.220.1 Art. 32l Abs. 2",
+      "detail": "Cites 'Art. 23 Abs. 2' -> SR 172.222.1 Art. 19-23, which is repealed.",
+      "quote": "Im Vorsorgewerk Bund gilt der Entscheid des paritätischen Organs für alle Arbeitgeber. Er hat keine Auswirkungen auf die ehemaligen Bundesangestellten, die im Zeitpunkt der Anpassung ihre Rente von einer anderen Vorsorge",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "172.222.1"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "172.220.1",
+      "abbr": "BPG",
+      "site": "SR 172.220.1 Art. 32m Abs. 2/b",
+      "detail": "Cites 'Art. 23 Abs. 2' -> SR 172.222.1 Art. 19-23, which is repealed.",
+      "quote": "auf die Rentnerinnen und Rentner, die einem geschlossenen Rentnerbestand angehören (Art. 23 Abs. 2 zweiter Satz Publica-Gesetz vom 20. Dez. 2006 ).",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": "172.222.1"
     },
     {
       "kind": "danglingRef",
@@ -192,6 +229,20 @@
       "dst_sr": "235.2"
     },
     {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "420.1",
+      "abbr": "FIFG",
+      "site": "SR 420.1 Art. 31b Abs. 2",
+      "detail": "Cites 'Artikel 31a Absatz 1' -> SR 711 Art. 31a, which does not exist in SR 711 (EntG).",
+      "quote": "Das Enteignungsrecht wird dem CERN übertragen. Für Bauten und Anlagen nach Artikel 31a Absatz 1 entscheidet die Plangenehmigungsbehörde über die enteignungsrechtlichen Einsprachen nach dem Bundesgesetz vom 20. Juni 1930 ",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "",
+      "dst_sr": "711"
+    },
+    {
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -218,34 +269,6 @@
       "src_date_end": "",
       "future_date": "2027-01-01",
       "dst_sr": "641.61"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "730.01",
-      "abbr": "EnV",
-      "site": "SR 730.01 Art. 54d Abs. 1",
-      "detail": "Cites 'Artikel 50a Absatz 3 EnG' -> subdivision '3' does not exist in SR 730.0 Art. 50a. [Stale reference — target kept in effect by 2027 transitional 'in der Fassung vom' rule.]",
-      "quote": "Der Bund richtet die Sockelbeiträge nach Artikel 50a Absatz 3 EnG den Kantonen im Rahmen der Ausrichtung der Globalbeiträge nach Artikel 34 des CO2-Gesetzes vom 23. Dezember 2011 aus.",
-      "impact_type": "stale_covered_by_transitional",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": "730.0"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "730.01",
-      "abbr": "EnV",
-      "site": "SR 730.01 Art. 54d Abs. 1",
-      "detail": "Cites 'Artikel 34 des CO2-Gesetzes' -> SR 641.71 Art. 34, which is repealed. [Stale reference — target kept in effect by 2027 transitional 'in der Fassung vom' rule.]",
-      "quote": "Der Bund richtet die Sockelbeiträge nach Artikel 50a Absatz 3 EnG den Kantonen im Rahmen der Ausrichtung der Globalbeiträge nach Artikel 34 des CO2-Gesetzes vom 23. Dezember 2011 aus.",
-      "impact_type": "stale_covered_by_transitional",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": "641.71"
     },
     {
       "kind": "danglingRef",
@@ -360,20 +383,6 @@
       "dst_sr": "910.13"
     },
     {
-      "kind": "danglingRef",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "916.01",
-      "abbr": "AEV",
-      "site": "SR 916.01 Art. 5 Abs. 5/c",
-      "detail": "Cites 'Artikel 66' -> SR 916.01 Art. 66, which does not exist in SR 916.01 (AEV).",
-      "quote": "dem Preis für Zucker aus Schweizer Zuckerrüben, für deren Anbau weder Beiträge für biologische Landwirtschaft noch Beiträge für den Verzicht auf Pflanzenschutzmittel im Ackerbau nach Artikel 66 beziehungsweise 68 der Dir",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": "916.01"
-    },
-    {
       "kind": "trilingualSubMismatch",
       "family": "parity",
       "basis": "proved",
@@ -382,6 +391,20 @@
       "site": "SR 142.31 Art. 111c (1bis)",
       "detail": "Subdivision '1bis' is live in ['fr', 'it'] but absent/repealed in ['de'].",
       "quote": "[FR]: La demande d’asile formée dans les cinq ans suivant l’entrée en force d’une décision d’asile et de renvoi est déposée par écrit et dûment motivée. Il n’y a pas de phase préparatoire. Les motifs de non",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "dst_sr": ""
+    },
+    {
+      "kind": "trilingualRefMismatch",
+      "family": "parity",
+      "basis": "extracted",
+      "sr": "172.010.59",
+      "abbr": "IAMV",
+      "site": "SR 172.010.59 Art. 12 (1)",
+      "detail": "Aligned-paragraph cross-references diverge (DE differs from FR+IT): DE=['34'], FR=['21', '8'], IT=['21', '8'] (missing=['21', '8'], extra=['34']).",
+      "quote": "[DE]: IAM-Systeme und Verzeichnisdienste können Daten der im Informationssystem Personaldatenmanagement (IPDM) geführten Personen nach Artikel 34  || [FR]: Les systèmes IAM et les services d’annuaires peuvent obtenir aut",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
@@ -422,7 +445,7 @@
       "sr": "173.32",
       "abbr": "VGG",
       "site": "SR 173.32 Art. 23",
-      "detail": "Cross-references diverge (IT differs from DE+FR): DE=['108dbis', '111', '19', '29', '31', '41', '64abis'], FR=['108dbis', '111', '19', '29', '31', '41', '64abis'], IT=['108dbis', '111', '19', '64abis'] (missing=['41', '31', '29'], extra=[]).",
+      "detail": "Cross-references diverge (IT differs from DE+FR): DE=['108dbis', '111', '19', '29', '31', '41', '64abis'], FR=['108dbis', '111', '19', '29', '31', '41', '64abis'], IT=['108dbis', '111', '19', '64abis'] (missing=['31', '41', '29'], extra=[]).",
       "quote": "[DE]: Der Instruktionsrichter oder die Instruktionsrichterin entscheidet als Einzelrichter beziehungsweise Einzelrichterin über: die Abschreibung  || [FR]: Le juge instructeur statue en tant que juge unique sur: la radia",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -581,6 +604,20 @@
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
+      "dst_sr": ""
+    },
+    {
+      "kind": "trilingualRefMismatch",
+      "family": "parity",
+      "basis": "extracted",
+      "sr": "814.812.35",
+      "abbr": "VFB-SB",
+      "site": "SR 814.812.35 Art. 8 (2)",
+      "detail": "Aligned-paragraph cross-references diverge (DE differs from FR+IT): DE=['3'], FR=['4'], IT=['4'] (missing=['4'], extra=['3']).",
+      "quote": "[DE]: Die Einrichtungen, die über ein Qualitätssicherungssystem im Ausbildungsbereich verfügen, sowie die Stellen der Kantone und des Bundes, die  || [FR]: Les organes qui disposent d’un système d’assurance qualité dans ",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
       "dst_sr": ""
     },
     {
@@ -792,6 +829,34 @@
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "dst_sr": ""
+    },
+    {
+      "kind": "brokenIngress",
+      "family": "outdated",
+      "basis": "mechanical",
+      "sr": "151.14",
+      "abbr": "",
+      "site": "SR 151.14 Ingress",
+      "detail": "Ingress cites enabling basis Art. 13d of parent SR 151.1 (GlG), which is repealed.",
+      "quote": "Der Schweizerische Bundesrat,gestützt auf Artikel 13d Absätze 2 und 3 des Gleichstellungsgesetzes vom 24. März 1995 (GlG),verordnet:",
+      "impact_type": "other",
+      "src_date_end": "2032-06-30",
+      "future_date": "",
+      "dst_sr": ""
+    },
+    {
+      "kind": "brokenIngress",
+      "family": "outdated",
+      "basis": "mechanical",
+      "sr": "172.222.15",
+      "abbr": "",
+      "site": "SR 172.222.15 Ingress",
+      "detail": "Ingress cites enabling basis Art. 19 of parent SR 172.222.1 (Bundesgesetz vom 20. Dezember 2006 über ), which is repealed.",
+      "quote": "Der Schweizerische Bundesrat,gestützt auf Artikel 19 Absatz 3 des PUBLICA-Gesetzes vom 20. Dezember 2006 (PUBLICA-Gesetz),verordnet:",
+      "impact_type": "other",
+      "src_date_end": "",
+      "future_date": "",
+      "dst_sr": ""
     }
   ],
   "resolved_faults": [
@@ -850,20 +915,11 @@
       "future_date": "2027-01-01"
     },
     {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "210",
-      "abbr": "ZGB",
-      "site": "SR 210 Art. 13d [disp_u1] Abs. disp_u1/art_13_d/para",
-      "detail": "Cites 'Artikel 8a dieses Titels' -> SR 210 Art. 8a, which does not exist in SR 210 (ZGB).",
-      "future_date": "2027-01-01"
-    },
-    {
       "kind": "refToInactive",
       "family": "reference",
       "sr": "232.14",
       "abbr": "PatG",
-      "site": "SR 232.14 Art. 149 [disp_u1] Abs. disp_u1/art_149/para",
+      "site": "SR 232.14 Art. 149 [disp_u1]",
       "detail": "Cites 'Art. 89 Abs. 2' -> SR 232.14 Art. 87-90, which is repealed.",
       "future_date": "2027-01-01"
     },
@@ -920,15 +976,6 @@
       "site": "SR 611.01 Art. 28 Abs. 2",
       "detail": "Cites 'Art. 54' -> SR 611.01 Art. 54, which is repealed.",
       "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "783.1",
-      "abbr": "POG",
-      "site": "SR 783.1 Art. 3 Abs. 3",
-      "detail": "Cites 'Artikel 19 der Covid' -> SR 783.1 Art. 19, which does not exist in SR 783.1 (POG).",
-      "future_date": "2033-01-01"
     },
     {
       "kind": "refToInactive",
@@ -2894,9 +2941,9 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 2,
+      "modified_arts": 1,
       "added_subs": 1,
-      "repealed_subs": 1,
+      "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/416"
@@ -4009,7 +4056,7 @@
       "removed_arts": 0,
       "modified_arts": 4,
       "added_subs": 9,
-      "repealed_subs": 2,
+      "repealed_subs": 1,
       "sample_repealed_arts": [
         "44a"
       ],
@@ -6032,5 +6079,5 @@
       "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/854"
     }
   ],
-  "elapsed_sec": 233.84
+  "elapsed_sec": 126.54
 }

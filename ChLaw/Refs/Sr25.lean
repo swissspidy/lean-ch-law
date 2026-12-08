@@ -3,17 +3,18 @@ import ChLaw.Acts.Sr17
 import ChLaw.Acts.Sr25
 import ChLaw.Acts.Sr27
 import ChLaw.Acts.Sr31
+import ChLaw.Acts.Sr94
 
 namespace ChLaw.Refs.Sr25
 
 def refs_0 : List Ref := [
-  { src := { art := ChLaw.Acts.Sr25.a_251_1_5, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr25.a_251_1_5, path := "2", idx := some 1 } },
+  { src := { art := ChLaw.Acts.Sr25.a_251_1_5, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr94.a_942_20_5, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_10, path := "2/a", idx := some 2 }, dst := { art := ChLaw.Acts.Sr25.a_251_6, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_10, path := "2/b", idx := some 3 }, dst := { art := ChLaw.Acts.Sr25.a_251_31, path := "", idx := none } },
-  { src := { art := ChLaw.Acts.Sr25.a_251_1_10, path := "2/c", idx := some 4 }, dst := { art := ChLaw.Acts.Sr25.a_251_1_24, path := "1", idx := some 0 } },
+  { src := { art := ChLaw.Acts.Sr25.a_251_1_10, path := "2/c", idx := some 4 }, dst := { art := ChLaw.Acts.Sr25.a_251_24, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_10, path := "2/e", idx := some 6 }, dst := { art := ChLaw.Acts.Sr25.a_251_25, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_10, path := "2/f", idx := some 7 }, dst := { art := ChLaw.Acts.Sr25.a_251_1_32, path := "d", idx := some 3 } },
-  { src := { art := ChLaw.Acts.Sr25.a_251_1_14, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr25.a_251_1_5, path := "2", idx := some 1 } },
+  { src := { art := ChLaw.Acts.Sr25.a_251_1_14, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr94.a_942_20_5, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_19, path := "2/b", idx := some 3 }, dst := { art := ChLaw.Acts.Sr25.a_251_30, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_19, path := "2/b", idx := some 3 }, dst := { art := ChLaw.Acts.Sr25.a_251_49a, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr25.a_251_1_19, path := "2/b", idx := some 3 }, dst := { art := ChLaw.Acts.Sr25.a_251_53a, path := "", idx := none } },

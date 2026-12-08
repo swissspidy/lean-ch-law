@@ -20,7 +20,7 @@ DOMAIN_NAMES = {
     "6": "SR 6 · Public Finances & Tax",
     "7": "SR 7 · Infrastructure, Energy & Transport",
     "8": "SR 8 · Health, Labour & Social Sec.",
-    "9": "SR 9 · Economy & Finance",
+    "9": "SR 9 · Economy & Technical Cooperation",
 }
 
 
@@ -120,6 +120,7 @@ def main():
     total_faults = summary["total_faults"]
     valid_refs = g.get("valid_refs", len(valid_refs_list))
     acts_de = summary["acts_de"]
+    active_total = summary.get("active_federal_total", acts_de)
     arts_de = summary["articles_de"]
     subs_de = summary["subdivisions_de"]
     unique_edges = g.get("unique_art_edges", 0)
@@ -152,6 +153,8 @@ def main():
     ) or '<div class="font-mono">—</div>'
 
     # Prepare upcoming consolidations compact data
+    fut_dates = [a.get("future_date", "")[:4] for a in future.get("acts", []) if a.get("future_date", "")[:4].isdigit()]
+    future_year_span = f"{min(fut_dates)}–{max(fut_dates)}" if fut_dates else "2026–2033"
     future_summary = {
         "acts_de": future.get("acts_with_future_de", 0),
         "acts_trilingual": future.get("acts_with_future_trilingual", 0),
@@ -243,7 +246,7 @@ def main():
             Formally Detecting Logical &amp; Structural Errors in Swiss Federal Law
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-            Official Fedlex Akoma Ntoso 3.0 XML (DE · FR · IT) modeled &amp; checked in Lean 4.36.0 — {acts_de:,} Federal Enactments ({summary.get("cantonal_constitutions_excluded", 26)} cantonal constitutions excluded), {arts_de:,} articles, {subs_de:,} subdivisions
+            Official Fedlex Akoma Ntoso 3.0 XML ({acts_de:,} of {active_total:,} active federal enactments; {summary.get("cantonal_constitutions_excluded", 26)} cantonal constitutions excluded) — {arts_de:,} DE articles &amp; {subs_de:,} DE subdivisions modeled in Lean 4.36.0 + DE/FR/IT structural &amp; text parity
           </p>
         </div>
       </div>
@@ -269,12 +272,12 @@ def main():
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Cross-References Proved</div>
         <div class="text-2xl font-semibold tabular-nums mt-1">{valid_refs:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">Checked via <code class="font-mono">Ref.all_sound</code></div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">Checked via <code class="font-mono">Ref.all_sound</code> (extracted model)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Lean 4 Proved Structural Faults</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Model-Proved Structural Faults</div>
         <div class="text-2xl font-semibold tabular-nums mt-1">{proved_total:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">+ {extracted_total:,} extracted · {mech_total:,} mechanical ({total_faults:,} total)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">+ {extracted_total:,} extracted · {mech_total:,} mechanical ({total_faults:,} total; relative to parsed model &amp; resolver)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Upcoming Consolidations Linted</div>
@@ -443,9 +446,9 @@ def main():
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm font-semibold">Pre-Enactment Alerts: Faults Introduced by Upcoming 2027–2029 Consolidations</h3>
+            <h3 class="text-sm font-semibold">Pre-Enactment Alerts: Faults Introduced by Upcoming {future_year_span} Consolidations</h3>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              Detected by swapping all {future_summary["acts_de"]} scheduled future consolidations (DE/FR/IT) into the live {acts_de:,}-act corpus before they enter into force.
+              Detected by swapping all {future_summary["acts_de"]} scheduled future consolidations (DE/FR/IT, effective {future_year_span}) into the live {acts_de:,}-act corpus before they enter into force (excluding sunsetting callers and transitional savings clauses).
             </p>
           </div>
           <input id="fut-fault-search" type="search" placeholder="Search upcoming alerts..."
@@ -467,7 +470,7 @@ def main():
         </div>
       </div>
 
-      <!-- All 205 Scheduled Consolidations Table -->
+      <!-- All Scheduled Consolidations Table -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 class="text-sm font-semibold">All Scheduled Future Fedlex Consolidations ({future_summary["acts_de"]})</h3>
@@ -546,11 +549,11 @@ def main():
             </thead>
             <tbody class="divide-y divide-[var(--border)]">
               <tr><td class="py-2 pr-3 font-medium">Source Format</td><td class="py-2 pr-3">USLM XML (USC) + eCFR XML</td><td class="py-2">Fedlex SPARQL (JOLux) + Akoma Ntoso 3.0 XML</td></tr>
-              <tr><td class="py-2 pr-3 font-medium">Official Languages</td><td class="py-2 pr-3">1 (English)</td><td class="py-2 font-medium">3 equally authentic (DE, FR, IT) — enables formal parity proofs</td></tr>
-              <tr><td class="py-2 pr-3 font-medium">Scope Built</td><td class="py-2 pr-3">302,443 sections · 2.6M subdivisions</td><td class="py-2">{acts_de:,} Federal Enactments · {arts_de:,} articles · {subs_de:,} subdivisions (×3 langs)</td></tr>
-              <tr><td class="py-2 pr-3 font-medium">Lean Kernel Checks</td><td class="py-2 pr-3">Lean 4.35 · zero sorry · zero native_decide</td><td class="py-2">Lean 4.36 · zero sorry · zero native_decide · {valid_refs:,} valid refs · {proved_total:,} proved faults</td></tr>
-              <tr><td class="py-2 pr-3 font-medium">Pre-Enactment Linting</td><td class="py-2 pr-3">Sample draft bill demo</td><td class="py-2">Lean Bill Linter + live scan of all {future_summary["acts_de"]} scheduled Fedlex consolidations</td></tr>
-              <tr><td class="py-2 pr-3 font-medium">Oldest Expired Deadline</td><td class="py-2 pr-3">28 CFR 10.4 (14 Feb 1941)</td><td class="py-2">SR 742.32 Art. 4 (1 Jan 1918 — 108 years past)</td></tr>
+              <tr><td class="py-2 pr-3 font-medium">Official Languages</td><td class="py-2 pr-3">1 (English)</td><td class="py-2 font-medium">3 equally authentic (DE, FR, IT) — structural parity in Lean (<code class="font-mono">ParityLangs.lean</code>) + text/semantic parity in Python</td></tr>
+              <tr><td class="py-2 pr-3 font-medium">Scope Built</td><td class="py-2 pr-3">302,443 sections · 2.6M subdivisions</td><td class="py-2">{acts_de:,} of {active_total:,} active federal enactments · {arts_de:,} DE articles · {subs_de:,} DE subdivisions (parsed in DE/FR/IT)</td></tr>
+              <tr><td class="py-2 pr-3 font-medium">Lean Kernel Checks</td><td class="py-2 pr-3">Lean 4.35 · zero sorry · zero native_decide</td><td class="py-2">Lean 4.36 · zero sorry · zero native_decide · {valid_refs:,} valid refs · {proved_total:,} model-proved faults</td></tr>
+              <tr><td class="py-2 pr-3 font-medium">Pre-Enactment Linting</td><td class="py-2 pr-3">Real bill lint (H.R. 930: 7 errors → clean revision)</td><td class="py-2">Lean Bill Linter (<code class="font-mono">Upcoming.lean</code>) + live scan of all {future_summary["acts_de"]} scheduled Fedlex consolidations ({future_year_span})</td></tr>
+              <tr><td class="py-2 pr-3 font-medium">Oldest Expired Deadline</td><td class="py-2 pr-3">43 U.S.C. 906 (1 Jan 1899; oldest CFR: 28 CFR 10.4, 14 Feb 1941)</td><td class="py-2">Detected main-body: SR 747.224.122 Art. 20 (30 Jun 1958); curated 1912 annex contract: SR 742.32 Art. 4 (1 Jan 1918)</td></tr>
             </tbody>
           </table>
         </div>
@@ -572,7 +575,7 @@ def main():
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
-          <h3 class="text-sm font-semibold">Who Carries Statutory Duties ({acts_de:,} Enactments)</h3>
+          <h3 class="text-sm font-semibold">Articles Matching Actor + Verb Patterns (DE, {acts_de:,} Enactments)</h3>
           <div id="chart-actors" class="space-y-2"></div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
@@ -587,7 +590,7 @@ def main():
               <div class="text-lg font-semibold tabular-nums mt-0.5">{scc_count:,}</div>
             </div>
             <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)]">Largest Cycle Size</div>
+              <div class="text-[var(--muted-foreground)]">Largest Strongly Connected Component</div>
               <div class="text-lg font-semibold tabular-nums mt-0.5">{largest_scc:,} articles</div>
               <div class="text-[var(--muted-foreground)] mt-0.5">{largest_scc_sr}</div>
             </div>

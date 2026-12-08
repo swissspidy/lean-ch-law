@@ -3,50 +3,56 @@
   "acts_trilingual": 2127,
   "articles_de": 74310,
   "subdivisions_de": 275991,
-  "total_faults": 1439,
+  "total_faults": 1158,
   "by_basis": {
-    "extracted": 165,
-    "mechanical": 78,
-    "proved": 1196
+    "extracted": 188,
+    "mechanical": 67,
+    "proved": 903
   },
   "by_family": {
     "numbering": 7,
-    "outdated": 78,
-    "parity": 375,
-    "reference": 967,
+    "outdated": 67,
+    "parity": 398,
+    "reference": 674,
     "wording": 12
   },
   "by_kind": {
-    "brokenIngress": 10,
-    "danglingRef": 663,
+    "brokenIngress": 22,
+    "danglingRef": 376,
     "designationGap": 2,
     "duplicateDesignation": 5,
-    "expired": 43,
+    "expired": 22,
     "punctuation": 12,
-    "refToInactive": 304,
-    "staleName": 25,
+    "refToInactive": 298,
+    "staleName": 23,
     "trilingualArtMissing": 29,
-    "trilingualNumMismatch": 39,
-    "trilingualRefMismatch": 126,
+    "trilingualBoundFlip": 1,
+    "trilingualNegFlip": 2,
+    "trilingualNumMismatch": 40,
+    "trilingualRefMismatch": 145,
     "trilingualSubMismatch": 181
   },
   "graph_stats": {
-    "valid_refs": 50700,
-    "unique_art_edges": 37680,
-    "cycle_scc_count": 375,
-    "largest_cycle_size": 11,
+    "valid_refs": 50656,
+    "unique_art_edges": 37660,
+    "cycle_scc_count": 365,
+    "largest_cycle_size": 15,
     "largest_cycle_sample": [
-      "641.20:10",
-      "641.20:18",
-      "641.20:23",
-      "641.20:28",
-      "641.20:45",
-      "641.20:51",
-      "641.20:52",
-      "641.20:53",
-      "641.20:54",
-      "641.20:56",
-      "641.20:59"
+      "642.11:37a",
+      "642.14:10",
+      "642.14:11",
+      "642.14:12",
+      "642.14:15",
+      "642.14:23",
+      "642.14:24",
+      "642.14:32",
+      "642.14:37",
+      "642.14:4b",
+      "642.14:7",
+      "642.14:8",
+      "642.14:9",
+      "822.41:2",
+      "822.41:3"
     ],
     "top_broken_targets": [
       {
@@ -55,7 +61,7 @@
       },
       {
         "target": "SR 832.10 Art. 11-15 (repealed)",
-        "count": 6
+        "count": 7
       },
       {
         "target": "SR 172.220.111.3 Art. 33 (missing)",
@@ -70,23 +76,11 @@
         "count": 5
       },
       {
-        "target": "SR 142.31 Art. 21a (1bis) (missing)",
-        "count": 4
-      },
-      {
         "target": "SR 211.231 Art. 5-8 (repealed)",
         "count": 4
       },
       {
-        "target": "SR 142.204 Art. 46-53 (repealed)",
-        "count": 4
-      },
-      {
         "target": "SR 311.0 Art. 91a (missing)",
-        "count": 4
-      },
-      {
-        "target": "SR 412.101.221.53 Art. 4bis (missing)",
         "count": 4
       },
       {
@@ -99,14 +93,6 @@
       },
       {
         "target": "SR 235.1 Art. 3 (d) (missing)",
-        "count": 3
-      },
-      {
-        "target": "SR 331 Art. 30 (2/n) (missing)",
-        "count": 3
-      },
-      {
-        "target": "SR 412.101.221.17 Art. 4bis (missing)",
         "count": 3
       },
       {
@@ -142,28 +128,48 @@
         "count": 2
       },
       {
-        "target": "SR 142.204 Art. 45 (3) (missing)",
+        "target": "SR 142.281 Art. 3b (missing)",
         "count": 2
       },
       {
-        "target": "SR 142.281 Art. 3b (missing)",
+        "target": "SR 360 Art. 2 (b) (missing)",
+        "count": 2
+      },
+      {
+        "target": "SR 172.010.58 (repealed)",
+        "count": 2
+      },
+      {
+        "target": "SR 172.220.111.3 Art. 34 (missing)",
+        "count": 2
+      },
+      {
+        "target": "SR 172.220.111.3 Art. 88g-88j (repealed)",
+        "count": 2
+      },
+      {
+        "target": "SR 172.220.111.3 Art. 34a (repealed)",
+        "count": 2
+      },
+      {
+        "target": "SR 172.220.111.343.3 Art. 26-28 (repealed)",
         "count": 2
       }
     ]
   },
-  "elapsed_sec": 69.21,
+  "elapsed_sec": 121.0,
   "ref_date": "2026-12-08",
   "active_federal_total": 2127,
   "cantonal_constitutions_excluded": 26,
-  "featured_verified_count": 31,
+  "featured_verified_count": 38,
   "mutation_test": {
-    "total_runs": 59,
+    "total_runs": 56,
     "controls_passed": 12,
     "controls_total": 12,
     "neutrals_passed": 5,
     "neutrals_total": 5,
-    "mutants_rejected": 42,
-    "mutants_total": 42,
+    "mutants_rejected": 39,
+    "mutants_total": 39,
     "kill_rate_pct": 100.0
   }
 }
