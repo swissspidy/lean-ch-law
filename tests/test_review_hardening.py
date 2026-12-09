@@ -514,3 +514,22 @@ def test_parse_output_reconciles_missing_dir_and_role(tmp_path, monkeypatch):
                                        "--parsed-dir", str(data / "parsed_future")])
     pa.main()
     assert list((data / "parsed_future").rglob("*.json")) == []
+
+
+def test_emit_lean_stale_scan_happens_at_publication(tmp_path):
+    """A shard another run adds after clean_stale_lean was called is still removed: the directory
+    is scanned at publication, under the output-root lock."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    el._PENDING_CLEANS.clear()
+    try:
+        el.write_if_changed(tmp_path / "A.lean", "a\n")
+        el.clean_stale_lean(tmp_path, {"A.lean"})
+        (tmp_path / "Late.lean").write_text("added by another run\n", encoding="utf-8")
+        el.publish_outputs()
+        assert sorted(p.name for p in tmp_path.iterdir()) == ["A.lean"]
+        assert not el._PENDING_CLEANS
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+        el._PENDING_CLEANS.clear()

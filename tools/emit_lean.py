@@ -63,12 +63,23 @@ def write_if_changed(path: Path, content: str):
     _PENDING_DELETES.discard(path)
 
 
+# directory -> names to keep: stale `.lean` files there are found at publication, under the lock
+_PENDING_CLEANS: dict[Path, set[str]] = {}
+
+
 def clean_stale_lean(directory: Path, keep_names: set[str]):
-    if not directory.exists():
-        return
-    for p in directory.glob("*.lean"):
-        if p.name not in keep_names:
-            _PENDING_DELETES.add(p)
+    """Mark every other `.lean` file in `directory` for deletion. The directory is scanned when the
+    output set is published, under the output-root lock, so a file another run added meanwhile is
+    still found."""
+    _PENDING_CLEANS[directory] = set(keep_names)
+
+
+def _scan_stale() -> None:
+    for directory, keep_names in _PENDING_CLEANS.items():
+        if directory.exists():
+            for p in directory.glob("*.lean"):
+                if p.name not in keep_names:
+                    _PENDING_DELETES.add(p)
 
 
 @contextlib.contextmanager
@@ -111,8 +122,12 @@ def publish_outputs():
     cannot be removed is reported; both are named in the error. Only the removal of the backups
     after a complete publish is best effort, since the new output set is already in place then."""
     run = f"{os.getpid()}-{secrets.token_hex(3)}"
-    with _output_root_lock([*_PENDING_WRITES, *_PENDING_DELETES]):
-        _publish_locked(run)
+    try:
+        with _output_root_lock([*_PENDING_WRITES, *_PENDING_DELETES, *(d / "_" for d in _PENDING_CLEANS)]):
+            _scan_stale()  # stale-file discovery happens under the lock too
+            _publish_locked(run)
+    finally:
+        _PENDING_CLEANS.clear()
     _PENDING_WRITES.clear()
     _PENDING_DELETES.clear()
 
