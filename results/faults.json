@@ -204,7 +204,7 @@
     "art_num": "1",
     "part": "",
     "quote": "Das Gebäude des Bundesrathauses im roten Quartier der Stadt Bern, mit Nr. 229 bezeichnet, nebst den in demselben enthaltenen Einrichtungen und Mobilien, welche der Einwohnergemeinde angehören, und unter Vorbehalt der im Artikel 6 von der Einwohnergemeinde reservierten Einrichtung",
-    "detail": "Cites 'Artikel 6' -> SR 112 Art. 6-7, which is repealed.",
+    "detail": "Cites 'Artikel 6' -> SR 112 Art. 6-7, which is obsolete ('gegenstandslos').",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "112",
@@ -936,46 +936,6 @@
     }
   },
   {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "142.512",
-    "dst_sr": "142.512",
-    "abbr": "VISV",
-    "site": "SR 142.512 Art. 33",
-    "art_eid": "art_33",
-    "art_num": "33",
-    "part": "",
-    "quote": "Die Haftung für Schäden im Zusammenhang mit dem Betrieb des ORBIS richtet sich nach dem Verantwortlichkeitsgesetz vom 14. März 1958 , insbesondere nach dessen Artikeln 19a–19c, die sinngemäss anwendbar sind.",
-    "detail": "Cites 'Artikeln 19a–19c' -> SR 142.512 Art. 19a, which does not exist in SR 142.512 (VISV).",
-    "evidence": {
-      "type": "missingArt",
-      "dst_sr": "142.512",
-      "dst_art": "19a",
-      "cited_path": ""
-    }
-  },
-  {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "142.513",
-    "dst_sr": "142.513",
-    "abbr": "",
-    "site": "SR 142.513 Art. 2 Abs. a/7",
-    "art_eid": "art_2",
-    "art_num": "2",
-    "part": "",
-    "quote": "Artikel 66a und 66abis Schweizerisches Strafgesetzbuch (StGB) sowie Artikel 49a und 49abis Militärstrafgesetz vom 13. Juni 1927 (MStG);",
-    "detail": "Cites 'Artikel 66a und 66abis Schweizerisches' -> SR 142.513 Art. 66a, which does not exist in SR 142.513 (Verordnung vom 12. April 2006 über das Z).",
-    "evidence": {
-      "type": "missingArt",
-      "dst_sr": "142.513",
-      "dst_art": "66a",
-      "cited_path": ""
-    }
-  },
-  {
     "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
@@ -1137,7 +1097,7 @@
     "art_num": "174",
     "part": "",
     "quote": "Die Artikel 14, 15 und 61 treten mit Beginn der ersten Session nach der auf das Inkrafttreten dieses Gesetzes folgenden Gesamterneuerung des Nationalrates in Kraft. Zum gleichen Zeitpunkt wird Artikel 18 des Bundesgesetzes vom 17. Dezember 1976 über die politischen Rechte (Anhang",
-    "detail": "Cites 'Artikel 18 des Bundesgesetzes' -> SR 161.1 Art. 18, which is repealed.",
+    "detail": "Cites 'Artikel 18 des Bundesgesetzes' -> SR 161.1 Art. 18, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "161.1",
@@ -1597,26 +1557,6 @@
     }
   },
   {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "172.220.111.35",
-    "dst_sr": "172.220.111.35",
-    "abbr": "VPABP",
-    "site": "SR 172.220.111.35 Art. 4 Abs. 1/a/3",
-    "art_eid": "art_4",
-    "art_num": "4",
-    "part": "",
-    "quote": "auf eine nichtmilitärische Stelle (Art. 17 Abs. 3 V Mil Pers ) versetzt werden,",
-    "detail": "Cites 'Art. 17 Abs. 3' -> SR 172.220.111.35 Art. 17, which does not exist in SR 172.220.111.35 (VPABP).",
-    "evidence": {
-      "type": "missingArt",
-      "dst_sr": "172.220.111.35",
-      "dst_art": "17",
-      "cited_path": "3"
-    }
-  },
-  {
     "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
@@ -1738,26 +1678,6 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "d"
-    }
-  },
-  {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "172.220.116",
-    "dst_sr": "172.220.116",
-    "abbr": "",
-    "site": "SR 172.220.116 Art. 1 Abs. 2",
-    "art_eid": "art_1",
-    "art_num": "1",
-    "part": "",
-    "quote": "Die Rahmenverordnung vom 20. Dezember 2000 zum Bundespersonalgesetz (Rahmenverordnung BPG) ist für die Post anwendbar. In Abweichung von Artikel 8 Absatz 1 dieser Verordnung ist die Post berechtigt, den Abbau der bisher zulässigen wöchentlichen Höchstarbeitszeit für die Poststell",
-    "detail": "Cites 'Artikel 8 Absatz 1 dieser Verordnung' -> SR 172.220.116 Art. 8, which does not exist in SR 172.220.116 (Verordnung vom 21. November 2001 über di).",
-    "evidence": {
-      "type": "missingArt",
-      "dst_sr": "172.220.116",
-      "dst_art": "8",
-      "cited_path": "1"
     }
   },
   {
@@ -2168,7 +2088,7 @@
     "art_num": "3",
     "part": "disp_u2",
     "quote": "1 Die Artikel 226f, 226g, 226h, 226i und 226k finden auch auf Abzahlungsverträge Anwendung, die vor dem Inkrafttreten dieses Gesetzes abgeschlossen worden sind. 2 Auf Vorauszahlungsverträge, die vor dem Inkrafttreten dieses Gesetzes abgeschlossen wurden, findet nur Artikel 226k A",
-    "detail": "Cites 'Artikel 226f' -> SR 220 Art. 226f-226k, which is repealed.",
+    "detail": "Cites 'Artikel 226f' -> SR 220 Art. 226f-226k, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "220",
@@ -2191,7 +2111,7 @@
     "art_num": "3",
     "part": "disp_u2",
     "quote": "1 Die Artikel 226f, 226g, 226h, 226i und 226k finden auch auf Abzahlungsverträge Anwendung, die vor dem Inkrafttreten dieses Gesetzes abgeschlossen worden sind. 2 Auf Vorauszahlungsverträge, die vor dem Inkrafttreten dieses Gesetzes abgeschlossen wurden, findet nur Artikel 226k A",
-    "detail": "Cites 'Artikels 227b' -> SR 220 Art. 227a-227i, which is repealed.",
+    "detail": "Cites 'Artikels 227b' -> SR 220 Art. 227a-227i, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "220",
@@ -2386,26 +2306,6 @@
       "dst_art": "55und56",
       "path": "",
       "cited_path": ""
-    }
-  },
-  {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "221.302.3",
-    "dst_sr": "952.0",
-    "abbr": "RAV",
-    "site": "SR 221.302.3 Art. 38 Abs. 8",
-    "art_eid": "art_38",
-    "art_num": "38",
-    "part": "",
-    "quote": "Prüft ein staatlich beaufsichtigtes Revisionsunternehmen nur Personen nach Artikel 1b BankG (Art. 11a Abs. 1 Bst. abis), so beträgt die Gebühr 1500 Franken.",
-    "detail": "Cites 'Art. 11a Abs. 1 Bst. abis' -> SR 952.0 Art. 11a, which does not exist in SR 952.0 (BankG).",
-    "evidence": {
-      "type": "missingArt",
-      "dst_sr": "952.0",
-      "dst_art": "11a",
-      "cited_path": "1/abis"
     }
   },
   {
@@ -2640,7 +2540,7 @@
     "art_num": "172ter",
     "part": "",
     "quote": "Diese Vorschrift gilt nicht bei qualifiziertem Diebstahl (Art. 139 Ziff. 2 und 3), bei Raub und Erpressung.",
-    "detail": "Cites 'Art. 139 Ziff. 2' -> subdivision '2' in SR 311.0 Art. 139 is repealed.",
+    "detail": "Cites 'Art. 139 Ziff. 2' -> subdivision '2' in SR 311.0 Art. 139 is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "311.0",
@@ -3304,7 +3204,7 @@
     "art_num": "15",
     "part": "",
     "quote": "Zuständige Jugendbehörden (Art. 33 Abs. 1 IRSG) sind die nach Artikel 369 des Strafgesetzbuches von den Kantonen bezeichneten Behörden.",
-    "detail": "Cites 'Artikel 369 des Strafgesetzbuch' -> SR 311.0 Art. 365-369, which is repealed.",
+    "detail": "Cites 'Artikel 369 des Strafgesetzbuch' -> SR 311.0 Art. 365-369, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "311.0",
@@ -3967,7 +3867,7 @@
     "art_num": "14",
     "part": "",
     "quote": "Über die abgetretenen Grundstücke und das mit dem Vorkaufsrecht des Bundes (Art. 5) belastete Spitalscheuerareal sind besondere Pläne angefertigt worden. Sie bilden einen Bestandteil dieses Vertrages.",
-    "detail": "Cites 'Art. 5' -> SR 414.110.1 Art. 5, which is repealed.",
+    "detail": "Cites 'Art. 5' -> SR 414.110.1 Art. 5, which is obsolete ('gegenstandslos').",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "414.110.1",
@@ -4595,7 +4495,7 @@
     "art_num": "40",
     "part": "",
     "quote": "Verletzt der Gesuchsteller oder Empfänger die Auskunftspflicht nach Artikel 11 Absätze 2 und 3, so kann die zuständige Behörde die Zusicherung oder Ausrichtung von Finanzhilfen ablehnen oder bereits erbrachte Leistungen samt einem Zins von jährlich 5 Prozent seit der Auszahlung z",
-    "detail": "Cites 'Artikel 11 Absätze' -> SR 616.1 Art. 11, which is repealed.",
+    "detail": "Cites 'Artikel 11 Absätze' -> SR 616.1 Art. 11, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "616.1",
@@ -4853,7 +4753,7 @@
     "art_num": "12a",
     "part": "",
     "quote": "Wesentliche und dauerhafte Änderungen nach den Artikeln 73 sowie Änderungen nach Artikel 78 müssen dem BAFU gemeldet werden. Das BAFU ordnet soweit notwendig eine erneute Validierung an.",
-    "detail": "Cites 'Artikel 78' -> SR 641.711 Art. 78, which is repealed.",
+    "detail": "Cites 'Artikel 78' -> SR 641.711 Art. 78, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "641.711",
@@ -5499,28 +5399,6 @@
     }
   },
   {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "734.26",
-    "dst_sr": "734.26",
-    "abbr": "NEV",
-    "site": "SR 734.26 Art. 2 Abs. 3",
-    "art_eid": "art_2",
-    "art_num": "2",
-    "part": "",
-    "quote": "Im Übrigen gelten die Begriffsbestimmungen nach Artikel 2 der EU-Niederspannungsrichtlinie mit Ausnahme von Artikel 2 Ziffer 9. Zudem gelten die Ausdrucksentsprechungen nach dem Anhang dieser Verordnung.",
-    "detail": "Cites 'Artikel 2 Ziffer 9' -> subdivision '9' does not exist in SR 734.26 Art. 2.",
-    "evidence": {
-      "type": "missingSub",
-      "dst_sr": "734.26",
-      "dst_part": "",
-      "dst_eid": "art_2",
-      "dst_art": "2",
-      "path": "9"
-    }
-  },
-  {
     "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
@@ -5688,7 +5566,7 @@
     "art_num": "80",
     "part": "",
     "quote": "Als Auflagen im Sinne von Artikel 10 Absatz 3 und 96 Ziffer 1 Absatz 3 SVG gelten:",
-    "detail": "Cites 'Artikel 10 Absatz 3' -> subdivision '3' in SR 741.01 Art. 10 is repealed.",
+    "detail": "Cites 'Artikel 10 Absatz 3' -> subdivision '3' in SR 741.01 Art. 10 is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "741.01",
@@ -6634,41 +6512,6 @@
     }
   },
   {
-    "kind": "refToInactive",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "818.102",
-    "dst_sr": "818.102",
-    "abbr": "",
-    "site": "SR 818.102 Art. 12a Abs. 1",
-    "art_eid": "art_12_a",
-    "art_num": "12a",
-    "part": "",
-    "quote": "Die zuständigen Amtsstellen des Bundes und der Kantone, die Eidgenössische Finanzkontrolle (EFK) sowie die kantonalen Finanzkontrollorgane dürfen die Personendaten, einschliesslich solcher über administrative oder strafrechtliche Verfolgungen und Sanktionen, und die Informationen",
-    "detail": "Cites 'Artikel 12' -> SR 818.102 Art. 12, which is repealed.",
-    "evidence": {
-      "type": "inactiveSub",
-      "dst_sr": "818.102",
-      "dst_part": "",
-      "dst_eid": "art_12",
-      "dst_art": "12",
-      "path": "",
-      "cited_path": "",
-      "endpoints": [
-        [
-          "1",
-          "",
-          "Artikel 12"
-        ],
-        [
-          "2",
-          "",
-          "Artikel 12"
-        ]
-      ]
-    }
-  },
-  {
     "kind": "danglingRef",
     "family": "reference",
     "basis": "proved",
@@ -6754,29 +6597,6 @@
       "dst_eid": "art_12_b",
       "dst_art": "12b",
       "path": "4"
-    }
-  },
-  {
-    "kind": "refToInactive",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "818.102",
-    "dst_sr": "818.102",
-    "abbr": "",
-    "site": "SR 818.102 Art. 19 Abs. 2",
-    "art_eid": "art_19",
-    "art_num": "19",
-    "part": "",
-    "quote": "Der Bundesrat regelt die Abrechnung, die Bewirtschaftung und den Vollzug der kantonalen Ansprüche auf Bundesbeteiligung an Härtefallmassnahmen für die Jahre 2020, 2021 und 2022 nach Artikel 12.",
-    "detail": "Cites 'Artikel 12' -> SR 818.102 Art. 12, which is repealed.",
-    "evidence": {
-      "type": "inactiveSub",
-      "dst_sr": "818.102",
-      "dst_part": "",
-      "dst_eid": "art_12",
-      "dst_art": "12",
-      "path": "",
-      "cited_path": ""
     }
   },
   {
@@ -8339,59 +8159,13 @@
     "art_num": "35",
     "part": "",
     "quote": "Die Artikel 3, 4 und 7 sind in Verbindung mit den nicht von der ukrainischen Regierung kontrollierten Gebieten der ukrainischen Oblaste Donezk und Luhansk nicht auf Geschäfte anwendbar, die vor dem 28. Februar 2022, 18.00 Uhr, vertraglich vereinbart wurden.",
-    "detail": "Cites 'Artikel 3' -> SR 946.231.176.72 Art. 3, which is repealed.",
+    "detail": "Cites 'Artikel 3' -> SR 946.231.176.72 Art. 3, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "946.231.176.72",
       "dst_part": "",
       "dst_eid": "art_3",
       "dst_art": "3",
-      "path": "",
-      "cited_path": ""
-    }
-  },
-  {
-    "kind": "refToInactive",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "951.262",
-    "dst_sr": "951.262",
-    "abbr": "HFMV 20",
-    "site": "SR 951.262 Art. 19 Abs. 1",
-    "art_eid": "art_19",
-    "art_num": "19",
-    "part": "",
-    "quote": "Der Bund kann Auszahlungen an Kantone zurückhalten oder geleistete Zahlungen von einem Kanton zurückfordern, wenn sich herausstellt, dass die Anforderungen dieser Verordnung oder des Vertrags nach Artikel 16 nicht eingehalten worden sind.",
-    "detail": "Cites 'Artikel 16' -> SR 951.262 Art. 16, which is repealed.",
-    "evidence": {
-      "type": "inactiveSub",
-      "dst_sr": "951.262",
-      "dst_part": "",
-      "dst_eid": "art_16",
-      "dst_art": "16",
-      "path": "",
-      "cited_path": ""
-    }
-  },
-  {
-    "kind": "refToInactive",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "951.264",
-    "dst_sr": "951.264",
-    "abbr": "HFMV 22",
-    "site": "SR 951.264 Art. 17 Abs. 1",
-    "art_eid": "art_17",
-    "art_num": "17",
-    "part": "",
-    "quote": "Der Bund kann Auszahlungen an Kantone zurückhalten oder geleistete Zahlungen von einem Kanton zurückfordern, wenn sich herausstellt, dass die Anforderungen dieser Verordnung oder des Vertrags einschliesslich Vertragszusatz nach Artikel 14 nicht eingehalten worden sind.",
-    "detail": "Cites 'Artikel 14' -> SR 951.264 Art. 13und14, which is repealed.",
-    "evidence": {
-      "type": "inactiveSub",
-      "dst_sr": "951.264",
-      "dst_part": "",
-      "dst_eid": "art_13_14",
-      "dst_art": "13und14",
       "path": "",
       "cited_path": ""
     }
@@ -8431,7 +8205,7 @@
     "art_num": "87",
     "part": "",
     "quote": "Für jede offene kollektive Kapitalanlage muss gesondert Buch geführt werden. Soweit dieses Gesetz oder die Ausführungsbestimmungen nichts anderes vorsehen, kommen die Artikel 662 ff. des Obligationenrechtes zur Anwendung.",
-    "detail": "Cites 'Artikel 662 des Obligationenrec' -> SR 220 Art. 662, which is repealed.",
+    "detail": "Cites 'Artikel 662 des Obligationenrec' -> SR 220 Art. 662, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "220",
@@ -8500,7 +8274,7 @@
     "art_num": "2",
     "part": "",
     "quote": "Erhält die FINMA Kenntnis von anderen grenzüberschreitenden Tätigkeiten, so kann sie die zuständigen ausländischen Aufsichtsbehörden unter den Voraussetzungen von Artikel 23sexies des BankG informieren.",
-    "detail": "Cites 'Artikel 23sexies des BankG' -> SR 952.0 Art. 23sexies, which is repealed.",
+    "detail": "Cites 'Artikel 23sexies des BankG' -> SR 952.0 Art. 23sexies, which is repealed. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "952.0",
@@ -9090,7 +8864,7 @@
     "art_num": "24a",
     "part": "",
     "quote": "[DE]: Der Bund vergütet den Kantonen Globalpauschalen für alle Flüchtlinge, die einer Flüchtlingsgruppe nach Artikel 56 AsylG angehören, während 7 Jahren ab Beginn des Monats, welcher au | [IT]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
+    "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing. IT labels this article 'Art. 24' (label typo).",
     "evidence": {
       "type": "langArtMismatch",
       "langA": "de",
@@ -9128,31 +8902,6 @@
         "chf:15",
         "chf:35"
       ]
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "142.312",
-    "dst_sr": "142.312",
-    "abbr": "AsylV 2",
-    "site": "SR 142.312 Art. 24 [dup2] (art_24_a)",
-    "art_eid": "art_24_a",
-    "art_num": "24",
-    "part": "dup2",
-    "quote": "[IT]: La Confederazione versa ai Cantoni somme forfettarie globali per tutti i rifugiati che fanno parte di un gruppo ai sensi dell’articolo 56 LAsi per sette anni a contare dal mese seg | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=missing, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "142.312",
-      "part": "dup2",
-      "eid": "art_24_a",
-      "art_num": "24",
-      "statusA": "inForce",
-      "statusB": "repealed"
     }
   },
   {
@@ -9475,37 +9224,6 @@
     }
   },
   {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "172.220.111.343.3",
-    "dst_sr": "172.220.111.343.3",
-    "abbr": "VBPV-EDA",
-    "site": "SR 172.220.111.343.3 Art. 161d",
-    "art_eid": "art_161_d",
-    "art_num": "161d",
-    "part": "",
-    "quote": "[DE]: Übersteigt der Lohn der Angestellten der Karrieredienste nach Artikel 2 Absatz 2 des bisherigen Rechts den Höchstbetrag der Lohnklasse der F || [FR]: Si le salaire des employés des services de carrière au sens de l’art. 2, al. 2, de l’ancien droit dépasse le montant maximal de la classe de || [IT]: Se lo stipendio degli impiegati dei servizi di carriera secondo l’articolo 2 capoverso 2 del diritto anteriore supera l’importo massimo dell",
-    "detail": "Numeric mismatch (years): DE has ['10', '2', '2019', '55'] while other two languages have ['10', '2', '45', '55'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "numsA": [
-        "years:10",
-        "years:2",
-        "years:45",
-        "years:55"
-      ],
-      "numsB": [
-        "years:10",
-        "years:2",
-        "years:2019",
-        "years:55"
-      ]
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -9586,31 +9304,6 @@
     }
   },
   {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "172.220.113.40",
-    "dst_sr": "172.220.113.40",
-    "abbr": "",
-    "site": "SR 172.220.113.40 Art. 14a",
-    "art_eid": "art_14_a",
-    "art_num": "14a",
-    "part": "",
-    "quote": "[DE]: Eine privatrechtliche Anstellung über den Zeitpunkt nach Artikel 14 Absatz 1 Buchstabe a hinaus kann in begründeten Fällen vereinbart werden || [FR]: Dans des cas dûment motivés, il peut être convenu de maintenir un engagement de droit privé au-delà de l’âge limite fixé à l’art. 14, al. 1, || [IT]: In casi debitamente motivati può essere concordata un’assunzione in base al diritto privato dopo il raggiungimento del limite d’età di cui a",
-    "detail": "Numeric mismatch (chf): DE has ['114279'] while other two languages have ['279.6'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "numsA": [
-        "chf:279.6"
-      ],
-      "numsB": [
-        "chf:114279"
-      ]
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -9672,60 +9365,6 @@
       "art_num": "52dter",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "172.220.114",
-    "dst_sr": "172.220.114",
-    "abbr": "PVBger",
-    "site": "SR 172.220.114 Art. 52d [dup2] (art_52_d)",
-    "art_eid": "art_52_d",
-    "art_num": "52d",
-    "part": "dup2",
-    "quote": "[IT]: Se il datore di lavoro e l’impiegato convengono il proseguimento del rapporto di lavoro oltre il 65° anno d’età, l’impiegato può richiedere la continuazione della previdenza per la | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=missing, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "172.220.114",
-      "part": "dup2",
-      "eid": "art_52_d",
-      "art_num": "52d",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualRefMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "172.220.141.1",
-    "dst_sr": "172.220.141.1",
-    "abbr": "VRAB",
-    "site": "SR 172.220.141.1 Art. 82",
-    "art_eid": "art_82",
-    "art_num": "82",
-    "part": "",
-    "quote": "[DE]: Tritt die versicherte Person nach ihrem vor Vollendung des 60. Altersjahres erfolgten Ausscheiden ein neues Arbeitsverhältnis an, so wird ih || [FR]: Si à la suite de sa sortie de la caisse avant l’âge de 60 ans, la personne assurée conclut un nouveau rapport de travail, sa prestation de s || [IT]: La prestazione di uscita della persona assicurata è trasferita all’istituto di previdenza del nuovo datore di lavoro se la persona assicurat",
-    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['18c', '2', '84a'], FR=['18c', '2', '84a'], IT=['18c', '2', '84'] (missing=['84a'], extra=['84']).",
-    "evidence": {
-      "type": "langRefMismatch",
-      "langA": "de",
-      "langB": "it",
-      "refsA": [
-        "art:18c",
-        "art:2",
-        "art:84a"
-      ],
-      "refsB": [
-        "art:18c",
-        "art:2",
-        "art:84"
-      ]
     }
   },
   {
@@ -9980,56 +9619,6 @@
     }
   },
   {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "220",
-    "dst_sr": "220",
-    "abbr": "OR",
-    "site": "SR 220 Art. 1 [disp_u2] (disp_u2/art_1)",
-    "art_eid": "disp_u2/art_1",
-    "art_num": "1",
-    "part": "disp_u2",
-    "quote": "[IT]: Nell’articolo 219 della legge federale dell’11 aprile 1889 sulla esecuzione e sul fallimento è aggiunta la disposizione seguente: … | [DE]: repealed",
-    "detail": "Article status differs across official languages: DE=repealed, FR=repealed, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "220",
-      "part": "disp_u2",
-      "eid": "disp_u2/art_1",
-      "art_num": "1",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "220",
-    "dst_sr": "220",
-    "abbr": "OR",
-    "site": "SR 220 Art. 2 [disp_u2] (disp_u2/art_2)",
-    "art_eid": "disp_u2/art_2",
-    "art_num": "2",
-    "part": "disp_u2",
-    "quote": "[IT]: Negli articoli 1 e 13 della legge federale del 30 settembre 1943 sulla concorrenza sleale, sono aggiunte le disposizioni seguenti (art. 1 lett. i e k; art. 13 lett. h e i): … | [DE]: repealed",
-    "detail": "Article status differs across official languages: DE=repealed, FR=repealed, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "220",
-      "part": "disp_u2",
-      "eid": "disp_u2/art_2",
-      "art_num": "2",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -10256,31 +9845,6 @@
       "eid": "art_18_d",
       "art_num": "18d",
       "path": "1/a"
-    }
-  },
-  {
-    "kind": "trilingualRefMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "232.14",
-    "dst_sr": "232.14",
-    "abbr": "PatG",
-    "site": "SR 232.14 Art. 128",
-    "art_eid": "art_128",
-    "art_num": "128",
-    "part": "",
-    "quote": "[DE]: Der Richter kann das Verfahren, insbesondere das Urteil aussetzen, wenn: das Europäische Patentamt über eine Beschränkung oder einen Widerru || [FR]: Le juge peut suspendre la procédure portant sur un brevet européen et notamment différer le jugement: tant que l’Office européen des brevets || [IT]: Il giudice può sospendere la procedura, segnatamente la sentenza, se: l’Ufficio europeo dei brevetti non ha ancora statuito definitivamente ",
-    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['112a'], FR=['112bis'], IT=['112a'] (missing=['112a'], extra=['112bis']).",
-    "evidence": {
-      "type": "langRefMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "refsA": [
-        "art:112a"
-      ],
-      "refsB": [
-        "art:112bis"
-      ]
     }
   },
   {
@@ -10542,56 +10106,6 @@
     }
   },
   {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "281.42",
-    "dst_sr": "281.42",
-    "abbr": "VZG",
-    "site": "SR 281.42 Art. 135 (art_135)",
-    "art_eid": "art_135",
-    "art_num": "135",
-    "part": "",
-    "quote": "[FR]: La présente ordonnance entrera en vigueur le 1er janvier 1921. … | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "281.42",
-      "part": "",
-      "eid": "art_135",
-      "art_num": "135",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "281.42",
-    "dst_sr": "281.42",
-    "abbr": "VZG",
-    "site": "SR 281.42 Art. 136 (art_136)",
-    "art_eid": "art_136",
-    "art_num": "136",
-    "part": "",
-    "quote": "[FR]: Toutes les prescriptions et directions contraires aux dispositions de la présente ordonnance sont abrogées. En particulier l’ordonnance du Tribunal fédéral du 21 décembre 1916 conc | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "281.42",
-      "part": "",
-      "eid": "art_136",
-      "art_num": "136",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -10719,56 +10233,6 @@
     "kind": "trilingualArtMissing",
     "family": "parity",
     "basis": "proved",
-    "sr": "281.42",
-    "dst_sr": "281.42",
-    "abbr": "VZG",
-    "site": "SR 281.42 Art. 135 [disp_u1] (disp_u1/art_135)",
-    "art_eid": "disp_u1/art_135",
-    "art_num": "135",
-    "part": "disp_u1",
-    "quote": "[DE]: 1 Die vorliegende Verordnung tritt am 1. Januar 1921 in Kraft. 2 … | [FR]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=missing.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "281.42",
-      "part": "disp_u1",
-      "eid": "disp_u1/art_135",
-      "art_num": "135",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "281.42",
-    "dst_sr": "281.42",
-    "abbr": "VZG",
-    "site": "SR 281.42 Art. 136 [disp_u1] (disp_u1/art_136)",
-    "art_eid": "disp_u1/art_136",
-    "art_num": "136",
-    "part": "disp_u1",
-    "quote": "[DE]: 1 Alle mit den Bestimmungen dieser Verordnung im Widerspruch stehenden Verordnungsvorschriften und Anweisungen werden aufgehoben. 2 Insbesondere wird die Verordnung des Bundesgeric | [FR]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=missing.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "281.42",
-      "part": "disp_u1",
-      "eid": "disp_u1/art_136",
-      "art_num": "136",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
     "sr": "291",
     "dst_sr": "291",
     "abbr": "IPRG",
@@ -10777,7 +10241,7 @@
     "art_num": "180b",
     "part": "",
     "quote": "[DE]: Jedes Mitglied des Schiedsgerichts kann durch Vereinbarung der Parteien abberufen werden. Ist ein Mitglied des Schiedsgerichts ausser Stande, seine Aufgaben innert nützlicher Frist | [IT]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
+    "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing. IT labels this article 'Art. 180' (label typo).",
     "evidence": {
       "type": "langArtMismatch",
       "langA": "de",
@@ -10802,7 +10266,7 @@
     "art_num": "185a",
     "part": "",
     "quote": "[DE]: Ein Schiedsgericht mit Sitz im Ausland oder eine Partei eines ausländischen Schiedsverfahrens kann das staatliche Gericht am Ort, an dem eine vorsorgliche oder sichernde Massnahme  | [IT]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
+    "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing. IT labels this article 'Art. 185' (label typo).",
     "evidence": {
       "type": "langArtMismatch",
       "langA": "de",
@@ -10875,31 +10339,6 @@
     }
   },
   {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "314.1",
-    "dst_sr": "314.1",
-    "abbr": "OBG",
-    "site": "SR 314.1 Art. 17 (art_17)",
-    "art_eid": "art_17",
-    "art_num": "17",
-    "part": "",
-    "quote": "[FR]: À l’entrée en vigueur de la loi du 20 juin 2014 sur les denrées alimentaires , la disposition ci-après aura la teneur suivante: Art. 1, al. 1, let. a, ch. 12 … | [DE]: repealed",
-    "detail": "Article status differs across official languages: DE=repealed, FR=inForce, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "314.1",
-      "part": "",
-      "eid": "art_17",
-      "art_num": "17",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
     "kind": "trilingualPenalMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -10915,30 +10354,6 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_penal_mismatch:floor_vs_cap:it"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "351.1",
-    "dst_sr": "351.1",
-    "abbr": "IRSG",
-    "site": "SR 351.1 Art. 109 (2)",
-    "art_eid": "art_109",
-    "art_num": "109",
-    "part": "",
-    "quote": "[DE]: 2–3 …",
-    "detail": "Subdivision '2' is live in ['de'] but absent/repealed in ['fr', 'it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "351.1",
-      "part": "",
-      "eid": "art_109",
-      "art_num": "109",
-      "path": "2"
     }
   },
   {
@@ -10962,31 +10377,6 @@
       "part": "",
       "eid": "art_80_d_novies",
       "art_num": "80dnovies",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "351.1",
-    "dst_sr": "351.1",
-    "abbr": "IRSG",
-    "site": "SR 351.1 Art. 80d [dup2] (art_80_d)",
-    "art_eid": "art_80_d",
-    "art_num": "80d",
-    "part": "dup2",
-    "quote": "[FR]: La confidentialité des informations, y compris le secret de l’instruction, est garantie. La protection des données personnelles est régie par le droit de l’État sur le territoire d | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "351.1",
-      "part": "dup2",
-      "eid": "art_80_d",
-      "art_num": "80d",
       "statusA": "inForce",
       "statusB": "repealed"
     }
@@ -11124,33 +10514,6 @@
       "eid": "art_7",
       "art_num": "7",
       "path": "1/hter/1"
-    }
-  },
-  {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "371",
-    "dst_sr": "371",
-    "abbr": "",
-    "site": "SR 371 Art. 8",
-    "art_eid": "art_8",
-    "art_num": "8",
-    "part": "",
-    "quote": "[DE]: Gesuche sind innerhalb einer Frist von fünf Jahren nach Inkrafttreten dieses Gesetzes einzureichen. Auf verspätet, jedoch spätestens innerha || [FR]: Les demandes doivent être déposées dans les cinq ans à compter de l’entrée en vigueur de la présente loi. La commission peut entrer en matiè || [IT]: Le domande devono essere presentate entro cinque anni dall’entrata in vigore della presente legge. La Commissione può esaminare anche domand",
-    "detail": "Numeric mismatch (years): IT has ['3', '5'] while other two languages have ['5', '8'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "de",
-      "langB": "it",
-      "numsA": [
-        "years:5",
-        "years:8"
-      ],
-      "numsB": [
-        "years:3",
-        "years:5"
-      ]
     }
   },
   {
@@ -11458,30 +10821,6 @@
       "eid": "art_9",
       "art_num": "9",
       "path": "2/1"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "412.101.220.48",
-    "dst_sr": "412.101.220.48",
-    "abbr": "",
-    "site": "SR 412.101.220.48 Art. 19 (1/5)",
-    "art_eid": "art_19",
-    "art_num": "19",
-    "part": "",
-    "quote": "[IT]: la presentazione e il colloquio professionale durano complessivamente al massimo un’ora.",
-    "detail": "Subdivision '1/5' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "412.101.220.48",
-      "part": "",
-      "eid": "art_19",
-      "art_num": "19",
-      "path": "1/5"
     }
   },
   {
@@ -11906,32 +11245,6 @@
     }
   },
   {
-    "kind": "trilingualRefMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "412.101.221.42",
-    "dst_sr": "412.101.221.42",
-    "abbr": "",
-    "site": "SR 412.101.221.42 Art. 5",
-    "art_eid": "art_5",
-    "art_num": "5",
-    "part": "",
-    "quote": "[DE]: Die Anbieter der Bildung geben den Lernenden zu Beginn und während der Bildung Vorschriften und Empfehlungen zur Arbeitssicherheit, zum Gesu || [FR]: Dès le début de la formation et tout au long de celle-ci, les prestataires de la formation remettent et expliquent aux personnes en formatio || [IT]: All’inizio e durante la formazione gli operatori forniscono e spiegano alle persone in formazione le prescrizioni e le raccomandazioni relat",
-    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['4', '4a'], FR=['4', '4a'], IT=['4'] (missing=['4a'], extra=[]).",
-    "evidence": {
-      "type": "langRefMismatch",
-      "langA": "de",
-      "langB": "it",
-      "refsA": [
-        "art:4",
-        "art:4a"
-      ],
-      "refsB": [
-        "art:4"
-      ]
-    }
-  },
-  {
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
@@ -12039,32 +11352,6 @@
       "refsB": [
         "art:17",
         "art:32"
-      ]
-    }
-  },
-  {
-    "kind": "trilingualRefMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "412.101.221.78",
-    "dst_sr": "412.101.221.78",
-    "abbr": "",
-    "site": "SR 412.101.221.78 Art. 5",
-    "art_eid": "art_5",
-    "art_num": "5",
-    "part": "",
-    "quote": "[DE]: Die Anbieter der Bildung geben den Lernenden zu Beginn und während der Bildung Vorschriften und Empfehlungen zur Arbeitssicherheit, zum Gesu || [FR]: Dès le début de la formation et tout au long de celle-ci, les prestataires de la formation remettent et expliquent aux personnes en formatio || [IT]: All’inizio e durante la formazione gli operatori forniscono e spiegano alle persone in formazione le prescrizioni e le raccomandazioni relat",
-    "detail": "Cross-references diverge (IT differs from DE+FR): DE=['4', '4a'], FR=['4', '4a'], IT=['4'] (missing=['4a'], extra=[]).",
-    "evidence": {
-      "type": "langRefMismatch",
-      "langA": "de",
-      "langB": "it",
-      "refsA": [
-        "art:4",
-        "art:4a"
-      ],
-      "refsB": [
-        "art:4"
       ]
     }
   },
@@ -12450,30 +11737,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "443.14",
-    "dst_sr": "443.14",
-    "abbr": "FQIV",
-    "site": "SR 443.14 Art. 25 (2/1)",
-    "art_eid": "art_25",
-    "art_num": "25",
-    "part": "",
-    "quote": "[IT]: 1. dati sul tipo di spese,",
-    "detail": "Subdivision '2/1' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 5 other diverging subdivisions: 2/2, 2/3, 2/b/1, 2/b/2, 2/b/3).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "443.14",
-      "part": "",
-      "eid": "art_25",
-      "art_num": "25",
-      "path": "2/1"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "444.11",
     "dst_sr": "444.11",
     "abbr": "KGTV",
@@ -12552,31 +11815,6 @@
     }
   },
   {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "454",
-    "dst_sr": "454",
-    "abbr": "",
-    "site": "SR 454 Art. 3",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "[DE]: Das Anfangsvermögen der Stiftung besteht aus dem Nationalparkfonds, den der Schweizerische Bund für Naturschutz gegründet hat. Die Stiftung  || [FR]: Le fonds du Parc national institué par la Ligue suisse pour la protection de la nature forme le capital initial de la fondation. La fondatio || [IT]: Il patrimonio iniziale della Fondazione consta del fondo del Parco nazionale, costituito dalla Lega svizzera per la protezione della natura.",
-    "detail": "Numeric mismatch (chf): IT has ['0'] while other two languages have ['1000000'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "de",
-      "langB": "it",
-      "numsA": [
-        "chf:1000000"
-      ],
-      "numsB": [
-        "chf:0"
-      ]
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -12600,55 +11838,6 @@
       "refsB": [
         "art:203"
       ]
-    }
-  },
-  {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "455.1",
-    "dst_sr": "455.1",
-    "abbr": "TSchV",
-    "site": "SR 455.1 Art. 225d",
-    "art_eid": "art_225_d",
-    "art_num": "225d",
-    "part": "",
-    "quote": "[DE]: In Abweichung von Artikel 19 Absatz 2 darf bis zum 31. Januar 2040 durch fachkundige Personen nach Artikel 15 Absatz 3 bei Lämmern bis zum A || [FR]: En dérogation à l’art. 19, al. 2, les personnes compétentes au sens de l’art. 15, al. 3, sont autorisées, jusqu’au 31 janvier 2040 (15 ans a || [IT]: In deroga all’articolo 19 capoverso 2, fino al 31 gennaio 2040 (15 anni dopo l’entrata in vigore) l’accorciamento della coda degli agnelli f",
-    "detail": "Numeric mismatch (days): FR has ['8'] while other two languages have ['7'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "numsA": [
-        "days:7"
-      ],
-      "numsB": [
-        "days:8"
-      ]
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "455.1",
-    "dst_sr": "455.1",
-    "abbr": "TSchV",
-    "site": "SR 455.1 Art. 90 (2/a)",
-    "art_eid": "art_90",
-    "art_num": "90",
-    "part": "",
-    "quote": "[DE]: zoologische Gärten, Zirkusse, Durchfahrparks, Wildparks, Kleinzoos, Delfinarien, Volieren, Schauaquarien, Schauterrarien, Tierschauen mit festem Standort sowie ähnliche Einrichtungen, die entweder geg",
-    "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "455.1",
-      "part": "",
-      "eid": "art_90",
-      "art_num": "90",
-      "path": "2/a"
     }
   },
   {
@@ -12872,30 +12061,6 @@
     }
   },
   {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "641.10",
-    "dst_sr": "641.10",
-    "abbr": "StG",
-    "site": "SR 641.10 Art. 22 (abis)",
-    "art_eid": "art_22",
-    "art_num": "22",
-    "part": "",
-    "quote": "[DE]: abis. Lebensversicherung, soweit diese der beruflichen Vorsorge im Sinne des BVG dient;",
-    "detail": "Subdivision 'abis' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: ater).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "641.10",
-      "part": "",
-      "eid": "art_22",
-      "art_num": "22",
-      "path": "abis"
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -12920,54 +12085,6 @@
         "art:109",
         "art:875"
       ]
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "641.10",
-    "dst_sr": "641.10",
-    "abbr": "StG",
-    "site": "SR 641.10 Art. 6 (1/abis)",
-    "art_eid": "art_6",
-    "art_num": "6",
-    "part": "",
-    "quote": "[DE]: abis. Beteiligungsrechte, die in Durchführung von Beschlüssen über Fusionen oder diesen wirtschaftlich gleichkommende Zusammenschlüsse, Umwandlungen und Spaltungen von Aktiengesellschaften, Kommandita",
-    "detail": "Subdivision '1/abis' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "641.10",
-      "part": "",
-      "eid": "art_6",
-      "art_num": "6",
-      "path": "1/abis"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "641.10",
-    "dst_sr": "641.10",
-    "abbr": "StG",
-    "site": "SR 641.10 Art. 7 (1/abis)",
-    "art_eid": "art_7",
-    "art_num": "7",
-    "part": "",
-    "quote": "[DE]: abis. bei Beteiligungsrechten, die im Verfahren der bedingten Kapitalerhöhung begründet werden: im Zeitpunkt ihrer Ausgabe;",
-    "detail": "Subdivision '1/abis' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
-      "sr": "641.10",
-      "part": "",
-      "eid": "art_7",
-      "art_num": "7",
-      "path": "1/abis"
     }
   },
   {
@@ -13066,33 +12183,6 @@
       "eid": "art_45",
       "art_num": "45",
       "path": "3/b/1bis"
-    }
-  },
-  {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "642.11",
-    "dst_sr": "642.11",
-    "abbr": "DBG",
-    "site": "SR 642.11 Art. 33",
-    "art_eid": "art_33",
-    "art_num": "33",
-    "part": "",
-    "quote": "[DE]: Von den Einkünften werden abgezogen: die privaten Schuldzinsen im Umfang der nach den Artikeln 20, 20a und 21 steuerbaren Vermögenserträge u || [FR]: Sont déduits du revenu: les intérêts passifs privés à concurrence du rendement imposable de la fortune au sens des art. 20, 20a et 21, augme || [IT]: Sono dedotti dai proventi: gli interessi maturati su debiti privati, fino a concorrenza dei redditi da sostanza imponibili in virtù degli ar",
-    "detail": "Numeric mismatch (years): DE has ['1', '14'] while other two languages have ['14', '20'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "numsA": [
-        "years:14",
-        "years:20"
-      ],
-      "numsB": [
-        "years:1",
-        "years:14"
-      ]
     }
   },
   {
@@ -13224,31 +12314,6 @@
       "eid": "art_24",
       "art_num": "24",
       "path": "3/b"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "672.959.81",
-    "dst_sr": "672.959.81",
-    "abbr": "",
-    "site": "SR 672.959.81 Art. 11 (art_11)",
-    "art_eid": "art_11",
-    "art_num": "11",
-    "part": "",
-    "quote": "[FR]: Dès l’entrée en vigueur de la loi du 17 juin 2005 sur le Tribunal administratif fédéral, les art. 1, al. 3, et 10, al. 1, 3 et 4, sont modifiés comme suit: … … Abrogé | [DE]: repealed",
-    "detail": "Article status differs across official languages: DE=repealed, FR=inForce, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "672.959.81",
-      "part": "",
-      "eid": "art_11",
-      "art_num": "11",
-      "statusA": "inForce",
-      "statusB": "repealed"
     }
   },
   {
@@ -13506,7 +12571,7 @@
     "art_num": "68a",
     "part": "",
     "quote": "[DE]: Der Versicherungsnehmer hat während des Vertragsverhältnisses jederzeit Anspruch auf eine Schadenverlaufs- beziehungsweise Schadenfreiheitse || [FR]: Durant toute la durée du contrat, l’assuré est en droit d’obtenir une déclaration concernant les sinistres causés ou l’absence de sinistre.  || [IT]: Nel corso della durata del contratto lo stipulante ha il diritto di ottenere un’attestazione relativa ai sinistri o all’assenza di sinistri.",
-    "detail": "Numeric mismatch (days): FR has ['15'] while other two languages have ['14'].",
+    "detail": "Numeric mismatch (days): FR has ['15'] while other two languages have ['14']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "de",
@@ -13676,30 +12741,6 @@
         "art:17",
         "art:25"
       ]
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "741.51",
-    "dst_sr": "741.51",
-    "abbr": "VZV",
-    "site": "SR 741.51 Art. 74 (1/a/2)",
-    "art_eid": "art_74",
-    "art_num": "74",
-    "part": "",
-    "quote": "[IT]: ...;",
-    "detail": "Subdivision '1/a/2' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "741.51",
-      "part": "",
-      "eid": "art_74",
-      "art_num": "74",
-      "path": "1/a/2"
     }
   },
   {
@@ -14031,7 +13072,7 @@
     "art_num": "84",
     "part": "",
     "quote": "[DE]: Der Führerausweis ist nach den Mustern in Anhang 5 auszustellen. Das Eidgenössische Departement für Umwelt, Verkehr, Energie und Kommunikati || [FR]: Le permis de conduire doit être établi selon les modèles de l’annexe 5. Le DETEC y fixe la forme et le contenu du permis de conduire. Lorsqu || [IT]: La licenza di condurre dev’essere compilato secondo i modelli riprodotti nell’allegato 5. Il DATEC definisce nell’allegato 5 la forma e il c",
-    "detail": "Numeric mismatch (days): IT has ['15'] while other two languages have ['14'].",
+    "detail": "Numeric mismatch (days): IT has ['15'] while other two languages have ['14']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "de",
@@ -14056,7 +13097,7 @@
     "art_num": "85",
     "part": "",
     "quote": "[DE]: Änderungen und Ergänzungen im Führerausweis dürfen nur durch die zuständige Behörde vorgenommen werden. Tatsachen, die eine Änderung, Ergänz || [FR]: Seule l’autorité compétente peut apporter des modifications et compléments au permis de conduire. Le titulaire est tenu d’annoncer, dans les || [IT]: Modifiche e aggiunte ai permessi di condurre possono essere apportate soltanto dall’autorità competente. Il titolare è tenuto ad annunciare ",
-    "detail": "Numeric mismatch (days): IT has ['15'] while other two languages have ['14'].",
+    "detail": "Numeric mismatch (days): IT has ['15'] while other two languages have ['14']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "de",
@@ -14081,7 +13122,7 @@
     "art_num": "98",
     "part": "",
     "quote": "[DE]: Änderungen und Ergänzungen im Schiffsausweis dürfen nur durch die zuständige Behörde vorgenommen werden. Tatsachen, die eine Änderung, Ergän || [FR]: Seule l’autorité compétente peut apporter des modifications et compléments aux permis de navigation. Le titulaire est tenu d’annoncer, dans  || [IT]: Soltanto l’autorità competente può apportare modifiche ed aggiunte alle licenze di navigazione. Il titolare è tenuto a notificare all’autori",
-    "detail": "Numeric mismatch (days): IT has ['15'] while other two languages have ['14'].",
+    "detail": "Numeric mismatch (days): IT has ['15'] while other two languages have ['14']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "de",
@@ -14145,30 +13186,6 @@
     }
   },
   {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "747.223.1",
-    "dst_sr": "747.223.1",
-    "abbr": "BSO",
-    "site": "SR 747.223.1 Art. 16.03 (2)",
-    "art_eid": "art_16_03",
-    "art_num": "16.03",
-    "part": "",
-    "quote": "[DE]: 6 …",
-    "detail": "Subdivision '2' is live in ['de'] but absent/repealed in ['fr', 'it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "747.223.1",
-      "part": "",
-      "eid": "art_16_03",
-      "art_num": "16.03",
-      "path": "2"
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -14191,56 +13208,6 @@
       "refsB": [
         "art:3"
       ]
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "747.224.022",
-    "dst_sr": "747.224.022",
-    "abbr": "",
-    "site": "SR 747.224.022 Art. 13 (art_13)",
-    "art_eid": "art_13",
-    "art_num": "13",
-    "part": "",
-    "quote": "[FR]: Sont réservées: Date de l’entrée en vigueur: 1er décembre 1959 en tant qu’elles ne sont pas contraires au présent arrêté, les dispositions fédérales et cantonales applicables aux c | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "747.224.022",
-      "part": "",
-      "eid": "art_13",
-      "art_num": "13",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "747.224.022",
-    "dst_sr": "747.224.022",
-    "abbr": "",
-    "site": "SR 747.224.022 Art. 13 [disp_u1] (disp_u1/art_13)",
-    "art_eid": "disp_u1/art_13",
-    "art_num": "13",
-    "part": "disp_u1",
-    "quote": "[DE]: Vorbehalten bleiben: Datum des Inkrafttretens: 1. Dezember 1959 | [FR]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=missing.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "747.224.022",
-      "part": "disp_u1",
-      "eid": "disp_u1/art_13",
-      "art_num": "13",
-      "statusA": "inForce",
-      "statusB": "repealed"
     }
   },
   {
@@ -14345,30 +13312,6 @@
         "art:84",
         "art:87"
       ]
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "748.01",
-    "dst_sr": "748.01",
-    "abbr": "LFV",
-    "site": "SR 748.01 Art. 103 (1/h)",
-    "art_eid": "art_103",
-    "art_num": "103",
-    "part": "",
-    "quote": "[DE]: …;",
-    "detail": "Subdivision '1/h' is live in ['de'] but absent/repealed in ['fr', 'it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "748.01",
-      "part": "",
-      "eid": "art_103",
-      "art_num": "103",
-      "path": "1/h"
     }
   },
   {
@@ -14492,31 +13435,6 @@
       "eid": "art_39_d",
       "art_num": "39d",
       "path": "2bis"
-    }
-  },
-  {
-    "kind": "trilingualRefMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "748.131.2",
-    "dst_sr": "748.131.2",
-    "abbr": "",
-    "site": "SR 748.131.2 Art. 6",
-    "art_eid": "art_6",
-    "art_num": "6",
-    "part": "",
-    "quote": "[DE]: Die Übertragung von Slots richtet sich nach Artikel 8a der Verordnung (EWG) Nr. 95/93. || [FR]: Le transfert de créneaux horaires est régi par l’art. 8bis du règlement (CEE) no 95/93. || [IT]: Il trasferimento di bande orarie si basa sull’articolo 8bis del regolamento (CEE) n. 95/93.",
-    "detail": "Cross-references diverge (DE differs from FR+IT): DE=['8a'], FR=['8bis'], IT=['8bis'] (missing=['8bis'], extra=['8a']).",
-    "evidence": {
-      "type": "langRefMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "refsA": [
-        "art:8bis"
-      ],
-      "refsB": [
-        "art:8a"
-      ]
     }
   },
   {
@@ -15518,7 +14436,7 @@
     "art_num": "6",
     "part": "",
     "quote": "[DE]: Die den schweizerischen Fachbewilligungen nach Artikel 8 Absatz 2 ChemRRV gleichgestellten Bewilligungen aus EU- oder EFTA-Mitgliedstaaten h || [FR]: Les permis délivrés dans les pays membres de l’UE ou de l’AELE assimilés aux permis suisses selon l’art. 8, al. 2, ORRChim sont valables cin || [IT]: Le autorizzazioni di Stati membri dell’Unione europea (UE) e dell’Associazione europea di libero scambio (AELS) equiparate a quelle emesse i",
-    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['3', '8'], FR=['8'], IT=['3', '8'] (missing=['3'], extra=[]).",
+    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['3', '8'], FR=['4', '8'], IT=['3', '8'] (missing=['3'], extra=['4']).",
     "evidence": {
       "type": "langRefMismatch",
       "langA": "de",
@@ -15528,6 +14446,7 @@
         "art:8"
       ],
       "refsB": [
+        "art:4",
         "art:8"
       ]
     }
@@ -15752,30 +14671,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "822.114",
-    "dst_sr": "822.114",
-    "abbr": "ArGV 4",
-    "site": "SR 822.114 Art. 9 (5)",
-    "art_eid": "art_9",
-    "art_num": "9",
-    "part": "",
-    "quote": "[DE]: −7 …",
-    "detail": "Subdivision '5' is live in ['de'] but absent/repealed in ['fr', 'it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "822.114",
-      "part": "",
-      "eid": "art_9",
-      "art_num": "9",
-      "path": "5"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "822.115.2",
     "dst_sr": "822.115.2",
     "abbr": "",
@@ -15952,59 +14847,6 @@
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
-    "sr": "831.301",
-    "dst_sr": "831.301",
-    "abbr": "ELV",
-    "site": "SR 831.301 Art. 53 (1)",
-    "art_eid": "art_53",
-    "art_num": "53",
-    "part": "",
-    "quote": "[IT]: 1 e 2 ...",
-    "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "831.301",
-      "part": "",
-      "eid": "art_53",
-      "art_num": "53",
-      "path": "1"
-    }
-  },
-  {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "831.40",
-    "dst_sr": "831.40",
-    "abbr": "BVG",
-    "site": "SR 831.40 Art. 41",
-    "art_eid": "art_41",
-    "art_num": "41",
-    "part": "",
-    "quote": "[DE]: Die Leistungsansprüche verjähren nicht, sofern die Versicherten im Zeitpunkt des Versicherungsfalles die Vorsorgeeinrichtung nicht verlassen || [FR]: Le droit aux prestations ne se prescrit pas pour autant que les assurés n’aient pas quitté l’institution de prévoyance lors de la survenance || [IT]: I diritti alle prestazioni non si prescrivono purché gli assicurati non abbiano lasciato l’istituto di previdenza all’insorgere dell’evento ",
-    "detail": "Numeric mismatch (years): DE has ['10', '100', '4'] while other two languages have ['10', '100', '5'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "numsA": [
-        "years:10",
-        "years:100",
-        "years:5"
-      ],
-      "numsB": [
-        "years:10",
-        "years:100",
-        "years:4"
-      ]
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
     "sr": "831.42",
     "dst_sr": "831.42",
     "abbr": "FZG",
@@ -16023,30 +14865,6 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "1bis"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "831.441.1",
-    "dst_sr": "831.441.1",
-    "abbr": "BVV 2",
-    "site": "SR 831.441.1 Art. 48f (5a)",
-    "art_eid": "art_48_f",
-    "art_num": "48f",
-    "part": "",
-    "quote": "[IT]: 7 …",
-    "detail": "Subdivision '5a' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
-      "sr": "831.441.1",
-      "part": "",
-      "eid": "art_48_f",
-      "art_num": "48f",
-      "path": "5a"
     }
   },
   {
@@ -16264,31 +15082,6 @@
     }
   },
   {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "832.12",
-    "dst_sr": "832.12",
-    "abbr": "KVAG",
-    "site": "SR 832.12 Art. 60 (art_60)",
-    "art_eid": "art_60",
-    "art_num": "60",
-    "part": "",
-    "quote": "[FR]: Quel que soit l’ordre dans lequel la modification du 21 mars 2014 de la LAMal et la présente loi entrent en vigueur, à l’entrée en vigueur de la seconde de ces lois ou à leur entré | [DE]: repealed",
-    "detail": "Article status differs across official languages: DE=repealed, FR=inForce, IT=inForce.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "832.12",
-      "part": "",
-      "eid": "art_60",
-      "art_num": "60",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
@@ -16373,30 +15166,6 @@
       "eid": "art_17",
       "art_num": "17",
       "path": "1/1"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "833.1",
-    "dst_sr": "833.1",
-    "abbr": "MVG",
-    "site": "SR 833.1 Art. 1a (1/g/6)",
-    "art_eid": "art_1_a",
-    "art_num": "1a",
-    "part": "",
-    "quote": "[DE]: …;",
-    "detail": "Subdivision '1/g/6' is live in ['de'] but absent/repealed in ['fr', 'it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "833.1",
-      "part": "",
-      "eid": "art_1_a",
-      "art_num": "1a",
-      "path": "1/g/6"
     }
   },
   {
@@ -17239,58 +16008,6 @@
     }
   },
   {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "922.0",
-    "dst_sr": "922.0",
-    "abbr": "JSG",
-    "site": "SR 922.0 Art. 27 (art_27)",
-    "art_eid": "art_27",
-    "art_num": "27",
-    "part": "",
-    "quote": "[DE]: Das Bundesgesetz vom 10. Juni 1925 über Jagd und Vogelschutz wird aufgehoben. und 3. … | [FR]: repealed",
-    "detail": "Article status differs across official languages: DE=inForce, FR=repealed, IT=repealed.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "922.0",
-      "part": "",
-      "eid": "art_27",
-      "art_num": "27",
-      "statusA": "inForce",
-      "statusB": "repealed"
-    }
-  },
-  {
-    "kind": "trilingualRefMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "935.621",
-    "dst_sr": "935.621",
-    "abbr": "PAV",
-    "site": "SR 935.621 Art. 8",
-    "art_eid": "art_8",
-    "art_num": "8",
-    "part": "",
-    "quote": "[DE]: Die eidgenössische Patentanwaltsprüfung besteht aus vier Teilen. Die Kandidatin oder der Kandidat kann die Reihenfolge der Prüfungsteile fre || [FR]: L’examen fédéral de conseil en brevets se compose de quatre parties. Le candidat peut déterminer librement l’ordre dans lequel il effectue l || [IT]: L’esame federale per consulenti in brevetti è suddiviso in quattro parti. Il candidato può scegliere liberamente l’ordine delle singole part",
-    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['134a', '7'], FR=['134bis', '7'], IT=['134a', '7'] (missing=['134a'], extra=['134bis']).",
-    "evidence": {
-      "type": "langRefMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "refsA": [
-        "art:134a",
-        "art:7"
-      ],
-      "refsB": [
-        "art:134bis",
-        "art:7"
-      ]
-    }
-  },
-  {
     "kind": "trilingualSubMismatch",
     "family": "parity",
     "basis": "proved",
@@ -17312,30 +16029,6 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "6"
-    }
-  },
-  {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "941.210",
-    "dst_sr": "941.210",
-    "abbr": "MessMV",
-    "site": "SR 941.210 Art. 3 (2)",
-    "art_eid": "art_3",
-    "art_num": "3",
-    "part": "",
-    "quote": "[FR]: 2 …",
-    "detail": "Subdivision '2' is live in ['fr'] but absent/repealed in ['de', 'it'].",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
-      "sr": "941.210",
-      "part": "",
-      "eid": "art_3",
-      "art_num": "3",
-      "path": "2"
     }
   },
   {
@@ -17536,6 +16229,31 @@
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",
+    "sr": "941.411",
+    "dst_sr": "941.411",
+    "abbr": "SprstV",
+    "site": "SR 941.411 Art. 29",
+    "art_eid": "art_29",
+    "art_num": "29",
+    "part": "",
+    "quote": "[DE]: Wer als Inhaber einer Herstellungsbewilligung noch nicht bewilligte Produkte herstellen will, muss dafür ein neues Gesuch stellen. Im Gesuch || [FR]: Le détenteur d’une autorisation de production qui se propose de fabriquer des produits qu’il n’était pas autorisé à fabriquer jusqu’ici, doi || [IT]: Il titolare di un’autorizzazione di fabbricazione che intende fabbricare prodotti che non era finora autorizzato a fabbricare, presenta una ",
+    "detail": "Cross-references diverge (FR differs from DE+IT): DE=['28'], FR=['22'], IT=['28'] (missing=['28'], extra=['22']).",
+    "evidence": {
+      "type": "langRefMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "refsA": [
+        "art:28"
+      ],
+      "refsB": [
+        "art:22"
+      ]
+    }
+  },
+  {
+    "kind": "trilingualRefMismatch",
+    "family": "parity",
+    "basis": "extracted",
     "sr": "942.20",
     "dst_sr": "942.20",
     "abbr": "PüG",
@@ -17596,7 +16314,7 @@
     "art_num": "27bbis",
     "part": "",
     "quote": "[FR]: Le SECO peut, après avoir consulté les services compétents du DFAE et du DFF, autoriser des dérogations à l’interdiction prévue à l’art. 23, al. 1, si cela est nécessaire à la cess | [DE]: missing",
-    "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=inForce.",
+    "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=inForce. DE labels this article 'Art. 27b' (label typo).",
     "evidence": {
       "type": "langArtMismatch",
       "langA": "fr",
@@ -17631,31 +16349,6 @@
       "eid": "art_31",
       "art_num": "31",
       "path": "18"
-    }
-  },
-  {
-    "kind": "trilingualArtMissing",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "946.231.116.9",
-    "dst_sr": "946.231.116.9",
-    "abbr": "",
-    "site": "SR 946.231.116.9 Art. 27b [dup2] (art_27_b_bis)",
-    "art_eid": "art_27_b_bis",
-    "art_num": "27b",
-    "part": "dup2",
-    "quote": "[DE]: Das SECO kann nach Rücksprache mit den zuständigen Stellen des EDA und des EFD Ausnahmen vom Verbot nach Artikel 23 Absatz 1 bewilligen, falls dies erforderlich ist für den Abzug v | [FR]: missing",
-    "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=missing.",
-    "evidence": {
-      "type": "langArtMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "946.231.116.9",
-      "part": "dup2",
-      "eid": "art_27_b_bis",
-      "art_num": "27b",
-      "statusA": "inForce",
-      "statusB": "repealed"
     }
   },
   {
@@ -18262,7 +16955,7 @@
     "art_num": "12",
     "part": "",
     "quote": "[DE]: Der Verwaltungsrat muss so zusammengesetzt sein, dass er die Beaufsichtigung und Oberleitung des Versicherungsunternehmens einwandfrei wahrn || [FR]: Le conseil d’administration est composé de façon à être en mesure d’assumer les tâches de surveillance et de haute direction de l’entreprise || [IT]: Il consiglio di amministrazione deve essere composto in modo da poter ottemperare in maniera ineccepibile ai compiti di sorveglianza e di di",
-    "detail": "Numeric mismatch (days): DE has ['14'] while other two languages have ['15'].",
+    "detail": "Numeric mismatch (days): DE has ['14'] while other two languages have ['15']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "fr",
@@ -18287,7 +16980,7 @@
     "art_num": "14",
     "part": "",
     "quote": "[DE]: Die für die Geschäftsführung verantwortlichen Personen müssen über die für die Leitung der ihnen unterstellten Bereiche des Versicherungsunt || [FR]: Les personnes responsables de la direction doivent avoir les connaissances nécessaires à la conduite des secteurs de l’entreprise d’assuranc || [IT]: Le persone responsabili della gestione devono disporre delle conoscenze necessarie per dirigere i settori dell’impresa di assicurazione loro",
-    "detail": "Numeric mismatch (days): DE has ['14'] while other two languages have ['15'].",
+    "detail": "Numeric mismatch (days): DE has ['14'] while other two languages have ['15']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "fr",
@@ -18312,7 +17005,7 @@
     "art_num": "191",
     "part": "",
     "quote": "[DE]: Die Versicherungsgruppe verfügt über eine der Geschäftstätigkeit der Versicherungsgruppe entsprechende und den Risiken angemessene Organisat || [FR]: Le groupe d’assurance dispose d’une organisation adéquate en fonction de son activité et de ses risques. Il remet à la FINMA une description || [IT]: Il gruppo assicurativo dispone di un’organizzazione adeguata in funzione della sua attività e dei rischi. Esso presenta alla FINMA una descr",
-    "detail": "Numeric mismatch (days): DE has ['14'] while other two languages have ['15'].",
+    "detail": "Numeric mismatch (days): DE has ['14'] while other two languages have ['15']. Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage).",
     "evidence": {
       "type": "langNumMismatch",
       "langA": "fr",
@@ -18398,7 +17091,7 @@
     "sr": "143.13",
     "dst_sr": "143.13",
     "abbr": "",
-    "site": "SR 143.13 Art. 2",
+    "site": "SR 143.13 Art. 2 (1)",
     "art_eid": "art_2",
     "art_num": "2",
     "part": "",
@@ -18416,7 +17109,7 @@
     "sr": "143.13",
     "dst_sr": "143.13",
     "abbr": "",
-    "site": "SR 143.13 Art. 2",
+    "site": "SR 143.13 Art. 2 (2)",
     "art_eid": "art_2",
     "art_num": "2",
     "part": "",
@@ -18434,7 +17127,7 @@
     "sr": "143.13",
     "dst_sr": "143.13",
     "abbr": "",
-    "site": "SR 143.13 Art. 2",
+    "site": "SR 143.13 Art. 2 (3)",
     "art_eid": "art_2",
     "art_num": "2",
     "part": "",
@@ -18479,7 +17172,7 @@
     "sr": "151.34",
     "dst_sr": "151.34",
     "abbr": "VböV",
-    "site": "SR 151.34 Art. 3a",
+    "site": "SR 151.34 Art. 3a (3)",
     "art_eid": "art_3_a",
     "art_num": "3a",
     "part": "",
@@ -18643,7 +17336,7 @@
     "sr": "211.412.110",
     "dst_sr": "211.412.110",
     "abbr": "VBB",
-    "site": "SR 211.412.110 Art. 2a",
+    "site": "SR 211.412.110 Art. 2a (1)",
     "art_eid": "art_2_a",
     "art_num": "2a",
     "part": "",
@@ -19236,7 +17929,7 @@
     "sr": "641.711",
     "dst_sr": "641.711",
     "abbr": "",
-    "site": "SR 641.711 Art. 12",
+    "site": "SR 641.711 Art. 12 (1bis)",
     "art_eid": "art_12",
     "art_num": "12",
     "part": "",
@@ -19254,7 +17947,7 @@
     "sr": "641.711",
     "dst_sr": "641.711",
     "abbr": "",
-    "site": "SR 641.711 Art. 12a",
+    "site": "SR 641.711 Art. 12a (1bis)",
     "art_eid": "art_12_a",
     "art_num": "12a",
     "part": "",
@@ -19496,7 +18189,7 @@
     "sr": "742.144",
     "dst_sr": "742.144",
     "abbr": "BGLE",
-    "site": "SR 742.144 Art. 3",
+    "site": "SR 742.144 Art. 3 (1)",
     "art_eid": "art_3",
     "art_num": "3",
     "part": "",
@@ -19575,7 +18268,7 @@
     "sr": "814.01",
     "dst_sr": "814.01",
     "abbr": "USG",
-    "site": "SR 814.01 Art. 32bbis",
+    "site": "SR 814.01 Art. 32bbis (3)",
     "art_eid": "art_32_b_bis",
     "art_num": "32bbis",
     "part": "",
@@ -19593,7 +18286,7 @@
     "sr": "814.20",
     "dst_sr": "814.20",
     "abbr": "GSchG",
-    "site": "SR 814.20 Art. 62c",
+    "site": "SR 814.20 Art. 62c (1)",
     "art_eid": "art_62_c",
     "art_num": "62c",
     "part": "",
@@ -19611,7 +18304,7 @@
     "sr": "814.201",
     "dst_sr": "814.201",
     "abbr": "GSchV",
-    "site": "SR 814.201 Art. 41d",
+    "site": "SR 814.201 Art. 41d (3)",
     "art_eid": "art_41_d",
     "art_num": "41d",
     "part": "",
@@ -19629,7 +18322,7 @@
     "sr": "814.201",
     "dst_sr": "814.201",
     "abbr": "GSchV",
-    "site": "SR 814.201 Art. 41d",
+    "site": "SR 814.201 Art. 41d (3)",
     "art_eid": "art_41_d",
     "art_num": "41d",
     "part": "",
@@ -19647,7 +18340,7 @@
     "sr": "814.41",
     "dst_sr": "814.41",
     "abbr": "LSV",
-    "site": "SR 814.41 Art. 17",
+    "site": "SR 814.41 Art. 17 (4/a)",
     "art_eid": "art_17",
     "art_num": "17",
     "part": "",
@@ -19665,7 +18358,7 @@
     "sr": "814.41",
     "dst_sr": "814.41",
     "abbr": "LSV",
-    "site": "SR 814.41 Art. 17",
+    "site": "SR 814.41 Art. 17 (4/b)",
     "art_eid": "art_17",
     "art_num": "17",
     "part": "",
@@ -20198,7 +18891,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 14b",
+    "site": "SR 946.231.176.72 Art. 14b (4)",
     "art_eid": "art_14_b",
     "art_num": "14b",
     "part": "",
@@ -20216,25 +18909,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15",
-    "art_eid": "art_15",
-    "art_num": "15",
-    "part": "",
-    "quote": " in den EWR-Mitgliedstaaten niedergelassenen juristischen Personen, Unternehmen oder Organisationen bis zum 30. Juni 2023 oder, falls dies der spätere Zeitpunkt ist, bis sechs Monate nach der Aufnahme der Person, des Unternehmens oder der Or",
-    "detail": "Live-worded deadline 'bis zum 30. Juni 2023' passed in 2023.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "expired_deadline:2023"
-    }
-  },
-  {
-    "kind": "expired",
-    "family": "outdated",
-    "basis": "mechanical",
-    "sr": "946.231.176.72",
-    "dst_sr": "946.231.176.72",
-    "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15",
+    "site": "SR 946.231.176.72 Art. 15 (8/b)",
     "art_eid": "art_15",
     "art_num": "15",
     "part": "",
@@ -20252,7 +18927,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15",
+    "site": "SR 946.231.176.72 Art. 15 (9bis)",
     "art_eid": "art_15",
     "art_num": "15",
     "part": "",
@@ -20270,7 +18945,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15",
+    "site": "SR 946.231.176.72 Art. 15 (9quinquies/a)",
     "art_eid": "art_15",
     "art_num": "15",
     "part": "",
@@ -20288,7 +18963,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15",
+    "site": "SR 946.231.176.72 Art. 15 (9quinquies/a)",
     "art_eid": "art_15",
     "art_num": "15",
     "part": "",
@@ -20306,7 +18981,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15",
+    "site": "SR 946.231.176.72 Art. 15 (9septies)",
     "art_eid": "art_15",
     "art_num": "15",
     "part": "",
@@ -20342,7 +19017,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 24",
+    "site": "SR 946.231.176.72 Art. 24 (3/a)",
     "art_eid": "art_24",
     "art_num": "24",
     "part": "",
@@ -20360,7 +19035,7 @@
     "sr": "951.262",
     "dst_sr": "951.262",
     "abbr": "HFMV 20",
-    "site": "SR 951.262 Art. 10",
+    "site": "SR 951.262 Art. 10 (1)",
     "art_eid": "art_10",
     "art_num": "10",
     "part": "",
@@ -20378,7 +19053,7 @@
     "sr": "951.262",
     "dst_sr": "951.262",
     "abbr": "HFMV 20",
-    "site": "SR 951.262 Art. 10",
+    "site": "SR 951.262 Art. 10 (1)",
     "art_eid": "art_10",
     "art_num": "10",
     "part": "",

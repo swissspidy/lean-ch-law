@@ -393,7 +393,6 @@ _ACK_NOTE_RE = re.compile(
     r"\bHeute\b|heute\s+aufgehoben|stimmt\s+(?:der|dieser)\s+Verweis\s+nicht|Verweis\s+(?:ist\s+)?(?:überholt|gegenstandslos)|Berichtigung",
     re.IGNORECASE,
 )
-_RANGE_RAW_RE = re.compile(r"(\d+)[a-z]*\s*(?:–|-|bis)\s*(\d+)[a-z]*")
 
 
 def inactive_reason(dst_art: dict, sub_path: str = "") -> str:
@@ -413,22 +412,6 @@ def inactive_reason(dst_art: dict, sub_path: str = "") -> str:
 
 _REASON_WORD = {"repealed": "repealed", "expired": "no longer in force (sunset clause expired)",
                 "obsolete": "obsolete ('gegenstandslos')"}
-
-
-def range_partly_live(raw: str, target_lookup: dict[str, dict]) -> bool:
-    """A cited range ('Artikel 752–760') whose other articles are still live: the dead endpoint is
-    imprecise drafting, not a reference to repealed law."""
-    m = _RANGE_RAW_RE.search(raw)
-    if not m:
-        return False
-    lo, hi = int(m.group(1)), int(m.group(2))
-    if not (lo < hi <= lo + 300):
-        return False
-    for num, art in target_lookup.items():
-        m_n = re.match(r"(\d+)", num)
-        if m_n and lo <= int(m_n.group(1)) <= hi and art.get("status") == "inForce":
-            return True
-    return False
 
 
 def ack_note(a: dict) -> str:
@@ -691,8 +674,6 @@ def check_references(
                     # A same-act reference to a provision that expired under its own sunset clause is a deliberate
                     # clawback / follow-up rule (SR 818.102 Art. 12a, 19 -> Art. 12), not a stale reference
                     if reason == "expired" and dst_sr == sr:
-                        continue
-                    if cit.get("is_range") and range_partly_live(cit["raw"], target_lookup):
                         continue
                     fkey = ("inactiveArt", sr, src_part, a["num"], dst_sr, dst_art["num"])
                     if fkey in seen_fault_keys:

@@ -5,17 +5,17 @@
   "total_added_arts": 179,
   "total_repealed_arts": 38,
   "total_modified_arts": 782,
-  "introduced_faults_count": 44,
+  "introduced_faults_count": 43,
   "excluded_sunsetting_callers": 12,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 33,
+  "resolved_faults_count": 31,
   "introduced_by_kind": {
     "brokenIngress": 4,
     "danglingRef": 5,
     "designationGap": 1,
     "duplicateDesignation": 1,
     "refToInactive": 11,
-    "trilingualArtMissing": 8,
+    "trilingualArtMissing": 7,
     "trilingualNumMismatch": 1,
     "trilingualRefMismatch": 5,
     "trilingualSubMismatch": 8
@@ -25,7 +25,7 @@
     "refToInactive": 11,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 1,
-    "trilingualSubMismatch": 17
+    "trilingualSubMismatch": 15
   },
   "cross_act_unmodified_callers": 9,
   "cross_act_breakages": 9,
@@ -571,24 +571,8 @@
       "dst_sr": "414.205.7",
       "site": "SR 414.205.7 Art. 12bquater (art_12_b_quater)",
       "art_eid": "art_12_b_quater",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
+      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce. FR labels this article 'Art. 12b' (label typo).",
       "quote": "[DE]: Der Hochschulrat erstattet dem Eidgenössischen Departement für Wirtschaft, Bildung und Forschung zuhanden des Bundesrats für die Botschaft zur Förderung von Bildung, Forschung und  | [FR]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de#art_12_b_quater"
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "extracted",
-      "sr": "414.205.7",
-      "abbr": "",
-      "dst_sr": "414.205.7",
-      "site": "SR 414.205.7 Art. 12b [dup2] (art_12_b_quater)",
-      "art_eid": "art_12_b_quater",
-      "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-      "quote": "[FR]: Tous les quatre ans, le Conseil des hautes écoles remet au Département fédéral de l’économie, de la formation et de la recherche, à l’intention du Conseil fédéral, un rapport sur l | [DE]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
@@ -651,7 +635,7 @@
       "dst_sr": "814.201",
       "site": "SR 814.201 Art. 41cter (art_41_c_ter)",
       "art_eid": "art_41_c_ter",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
+      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce. FR labels this article 'Art. 41d' (label typo).",
       "quote": "[DE]: Bei Eingriffen in das oberirdische Gewässer ist der natürliche Verlauf des Fliessgewässers, charakterisiert durch seine Lage im Talquerschnitt, sein Längsgefälle, seine Gerinneform | [FR]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
@@ -715,7 +699,7 @@
       "dst_sr": "824.01",
       "site": "SR 824.01 Art. 31a (art_31_a)",
       "art_eid": "art_31_a",
-      "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
+      "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing. IT labels this article 'Art. 32' (label typo).",
       "quote": "[DE]: Die zivildienstpflichtige Person sucht Einsatzbetriebe und spricht ihre Einsätze mit ihnen ab. Die Artikel 8a Absatz 2, 8b Absatz 3, 8c Absatz 2 und 8cbis bleiben vorbehalten. Das  | [IT]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -1060,28 +1044,6 @@
       "detail": "Subdivision '5/c' is live in ['de', 'fr'] but absent/repealed in ['it'].",
       "future_date": "2028-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "831.301",
-      "abbr": "ELV",
-      "site": "SR 831.301 Art. 53 (1)",
-      "art_eid": "art_53",
-      "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_53"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "831.441.1",
-      "abbr": "BVV 2",
-      "site": "SR 831.441.1 Art. 48f (5a)",
-      "art_eid": "art_48_f",
-      "detail": "Subdivision '5a' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de#art_48_f"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -8243,5 +8205,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.22
+  "elapsed_sec": 60.23
 }

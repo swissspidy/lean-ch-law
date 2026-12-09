@@ -153,7 +153,6 @@ import ChLaw.Faults.Numbering
 import ChLaw.Faults.Outdated
 import ChLaw.Faults.Parity_0
 import ChLaw.Faults.Parity_1
-import ChLaw.Faults.Parity_2
 import ChLaw.Faults.RefSr1
 import ChLaw.Faults.RefSr2
 import ChLaw.Faults.RefSr3
