@@ -41,6 +41,10 @@ def fault_key(f: dict) -> tuple:
     # a subdivision discrepancy keeps its identity when it is reclassified between a content mismatch and a
     # label defect: that is a change of severity, not a fix plus a new finding
     kind = "trilingualSubMismatch" if f["kind"] == "labelMarkupDefect" else f["kind"]
+    # the detector reports one subdivision discrepancy per article and picks which diverging path represents it
+    # (a content mismatch wins over a label defect), so the article, not the displayed path or language pair,
+    # identifies it across the baseline and the future text
+    per_article = ev.get("type") == "langSubMismatch"
     return (
         kind,
         f["sr"],
@@ -51,11 +55,29 @@ def fault_key(f: dict) -> tuple:
         # an Ingress names the article it cites; a repeal stub ("27a-27c") can be split or renumbered
         # between the baseline and the future text while the cited article stays the same
         ev.get("cited_art") or ev.get("dst_art", ""),
-        ev.get("path", ""),
+        "" if per_article else ev.get("path", ""),
         ev.get("cited_sr", ""),
-        ev.get("langA", ""),
-        ev.get("langB", ""),
+        "" if per_article else ev.get("langA", ""),
+        "" if per_article else ev.get("langB", ""),
     )
+
+
+def is_sub_mismatch(f: dict) -> bool:
+    return f.get("evidence", {}).get("type") == "langSubMismatch"
+
+
+def sub_divergence(by_lang: dict[str, dict[str, dict]], f: dict) -> frozenset:
+    """The (path, language) pairs of the fault's article where a subdivision is live in some language but not in
+    this one: the whole discrepancy, of which the fault record displays one path."""
+    ev = f.get("evidence", {})
+    live: dict[str, set[str]] = {}
+    for lang in ("de", "fr", "it"):
+        doc = by_lang.get(lang, {}).get(f["sr"])
+        art = next((a for a in (doc or {}).get("articles", [])
+                    if a.get("eid") == ev.get("eid", f.get("art_eid")) and a.get("part", "") == f.get("part", "")), None)
+        live[lang] = {p for p, st in art["subs"] if st == "inForce"} if art else set()
+    every = set().union(*live.values())
+    return frozenset((p, lang) for lang, paths in live.items() for p in every - paths)
 
 
 def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
@@ -944,7 +966,21 @@ def main():
 
     post_keys = {fault_key(f) for f in post_faults}
 
-    raw_introduced = [f for f in post_faults if fault_key(f) not in base_keys]
+    # A subdivision discrepancy is keyed by article (see fault_key); whether it changed is decided by the set of
+    # (path, language lacking it) pairs, so a new gap in an article that already had another one still counts
+    # (SR 814.201 Art. 58: FR drops 2/a-5/c in 2028 while IT has lacked 5/c all along)
+    base_div = {fault_key(f): sub_divergence(cur_by_lang, f) for f in base_faults if is_sub_mismatch(f)}
+    post_div = {fault_key(f): sub_divergence(post_by_lang, f) for f in post_faults if is_sub_mismatch(f)}
+
+    # introduced: the article gains a gap it did not have; resolved: the article has no subdivision gap left
+    # (a gap closed in one language while another language still diverges is not a fix: SR 742.101 Art. 6)
+    def gains_gap(k: tuple) -> bool:
+        return k not in base_div or bool(post_div[k] - base_div[k])
+
+    raw_introduced = [
+        f for f in post_faults
+        if (gains_gap(fault_key(f)) if is_sub_mismatch(f) else fault_key(f) not in base_keys)
+    ]
     # Do not count skipped missing-language baseline parity faults (or the label defects that the parity check reports) as resolved
     resolved = [
         f for f in base_faults

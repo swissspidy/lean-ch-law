@@ -1180,3 +1180,28 @@ def test_upcoming_lint_keys_a_reclassified_sub_mismatch_as_the_same_finding():
     base = {"kind": "trilingualSubMismatch", "family": "parity", "sr": "832.312.12", "part": "", "art_num": "17",
             "evidence": {"type": "langSubMismatch", "path": "1/a"}}
     assert lu.fault_key(base) == lu.fault_key({**base, "kind": "labelMarkupDefect", "family": "numbering"})
+
+
+def test_upcoming_lint_keys_a_sub_mismatch_by_article_not_by_displayed_path():
+    import lint_upcoming as lu
+    base = {"kind": "trilingualSubMismatch", "family": "parity", "sr": "220", "part": "", "art_num": "1033",
+            "evidence": {"type": "langSubMismatch", "path": "2/1", "langA": "de", "langB": "fr"}}
+    moved = {**base, "evidence": {"type": "langSubMismatch", "path": "3", "langA": "fr", "langB": "de"}}
+    assert lu.fault_key(base) == lu.fault_key(moved)
+    other_article = {**base, "art_num": "1034"}
+    assert lu.fault_key(base) != lu.fault_key(other_article)
+
+
+def test_upcoming_lint_compares_the_whole_sub_divergence_of_an_article():
+    import lint_upcoming as lu
+    full = [["1", "inForce"], ["2", "inForce"], ["2/a", "inForce"], ["5/c", "inForce"]]
+
+    def world(fr_subs, it_subs):
+        doc = lambda subs: {"articles": [{"eid": "art_58", "part": "", "subs": subs}]}
+        return {"de": {"814.201": doc(full)}, "fr": {"814.201": doc(fr_subs)}, "it": {"814.201": doc(it_subs)}}
+
+    f = {"sr": "814.201", "part": "", "art_eid": "art_58", "evidence": {"type": "langSubMismatch", "eid": "art_58"}}
+    base = lu.sub_divergence(world(full, full[:3]), f)          # IT has always lacked 5/c
+    post = lu.sub_divergence(world(full[:2], full[:3]), f)      # FR now also drops 2/a and 5/c
+    assert base == {("5/c", "it")}
+    assert base <= post and post - base == {("2/a", "fr"), ("5/c", "fr")}

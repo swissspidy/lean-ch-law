@@ -8,7 +8,7 @@
   "introduced_faults_count": 43,
   "excluded_sunsetting_callers": 10,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 29,
+  "resolved_faults_count": 28,
   "introduced_by_kind": {
     "brokenIngress": 4,
     "danglingRef": 5,
@@ -27,7 +27,7 @@
     "refToInactive": 9,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 1,
-    "trilingualSubMismatch": 4
+    "trilingualSubMismatch": 3
   },
   "cross_act_unmodified_callers": 9,
   "cross_act_breakages": 9,
@@ -1013,17 +1013,6 @@
       "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/914/de#art_7"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "814.201",
-      "abbr": "GSchV",
-      "site": "SR 814.201 Art. 58 (5/c)",
-      "art_eid": "art_58",
-      "detail": "Subdivision '5/c' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-      "future_date": "2028-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
     },
     {
       "kind": "labelMarkupDefect",
@@ -8185,5 +8174,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.26
+  "elapsed_sec": 60.06
 }
