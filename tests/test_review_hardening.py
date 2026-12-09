@@ -809,6 +809,30 @@ def test_lint_credit_is_per_citing_subdivision():
         ("SR 900.2 Art. 112 Abs. a", True), ("SR 900.2 Art. 112 Abs. b", False)]
 
 
+def test_lint_credit_follows_a_renumbered_citing_subdivision():
+    """Art. 112 lit. a cites Art. 5; in the future text lit. a is gone and the citation sits in
+    lit. b. The row breaks there, and a lint finding at Abs. b credits it."""
+    import repeal_impact as ri
+
+    def art112(sub):
+        return {"num": "112", "part": "", "status": "inForce", "subs": [(sub, "inForce")],
+                "citations": [dict(_ref_cit(sub, "5"), dst_sr="900.1", kind="external_art")]}
+    tgt = {"num": "5", "part": "", "status": "inForce", "citations": [], "subs": []}
+    cur = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [tgt]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [art112("a")]}}
+    fut = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [dict(tgt, status="repealed")]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [art112("b")]}}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"},
+            "900.2": {"domestic": True, "future_date": "2027-01-01"}}
+    finding = {"kind": "refToInactive", "family": "reference", "sr": "900.2", "art_num": "112", "part": "",
+               "site": "SR 900.2 Art. 112 Abs. b", "dst_sr": "900.1",
+               "evidence": {"type": "inactiveSub", "dst_sr": "900.1", "dst_art": "5", "path": ""}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[finding])
+    assert [(e["src_site"], e["status"], e["caught_by_lint"]) for e in res["entries"]] == [
+        ("SR 900.2 Art. 112 Abs. a", "breaks", True)]
+
+
 def test_annex_citation_of_own_act_does_not_fall_back_to_main_body():
     import repeal_impact as ri
     cit = dict(_ref_cit("", "5"), dst_sr="900.1")
@@ -898,7 +922,10 @@ def test_partly_saved_group_is_retargeted_to_the_unsaved_citation():
     assert f["evidence"]["cited_path"] == "1"  # the original is not modified
 
 
-@pytest.mark.parametrize("companion,broken", [("19 Absatz 1", False), ("19 Absatz 2", True)])
+@pytest.mark.parametrize("companion,broken", [("19 Absatz 1", False), ("19 Absatz 2", True),
+                                               # letters inline in Abs. 1 (no 1/b recorded): the
+                                               # nearest recorded ancestor, live Abs. 1, counts
+                                               ("19 Absatz 1 Buchstabe b", False)])
 def test_live_companion_must_cite_a_live_path(tmp_path, companion, broken):
     """Art. 9 lit. a expired under its time limit. A companion citing the live Art. 19 Abs. 1
     keeps the Ingress valid; one citing Art. 19 Abs. 2, repealed although Art. 19 is in force,

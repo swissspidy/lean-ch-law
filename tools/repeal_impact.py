@@ -253,9 +253,13 @@ def compute_repeal_impact(
         return False
 
     def caught_by_lint(src_sr: str, src_art: str, part: str, dst_sr: str, t_art: str, t_sub: str,
-                       src_path: str = "") -> bool:
+                       src_path: str = "", fut_paths=()) -> bool:
+        # the baseline citing subdivision, plus the future one(s) where the retained citation was
+        # found when that subdivision is gone from the future article (renumbered)
+        paths = {(src_path or "").lower(), *((p or "").lower() for p in fut_paths)}
         return any(t_art in arts and _on_target(path, dst_sr, t_art, t_sub)
-                   for arts, path in intro_refs.get((src_sr, src_art, part, (src_path or "").lower(), dst_sr), []))
+                   for sp in sorted(paths)
+                   for arts, path in intro_refs.get((src_sr, src_art, part, sp, dst_sr), []))
     # Introduced brokenIngress findings that name the enabling article (and path) they report;
     # a finding that cannot identify the repealed provision (e.g. a footnote mismatch) credits none.
     intro_ingress: dict[tuple[str, str], list[tuple[set[str], str]]] = defaultdict(list)
@@ -384,7 +388,8 @@ def compute_repeal_impact(
         return eps
 
     def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
-                      tgt_sub: str, cited_subs=(), src_path: str = "") -> tuple[str, str]:
+                      tgt_sub: str, cited_subs=(), src_path: str = "",
+                      hit_paths: set[str] | None = None) -> tuple[str, str]:
         tdate = fdate.get(dst_sr, "")
         if savings_cover_citation(transitional_covered, dst_sr, tgt_art, tgt_sub, cited_subs, src_sr):
             return "transitional_savings", ""
@@ -419,6 +424,8 @@ def compute_repeal_impact(
                                if not live_in_future_target(dst_sr, e_art, raw_sub)]
                     if any(e_art == tgt_art and _sub_hit(tgt_sub, e_sub) for e_art, e_sub in fut_eps):
                         still = True
+                        if hit_paths is not None:
+                            hit_paths.add((c.get("src_path", "") or "").lower())
                         break
             if still:
                 return "breaks", ""
@@ -458,8 +465,9 @@ def compute_repeal_impact(
                         if ep_art == t_art and _sub_hit(t_sub, ep_sub):
                             per_target[(src_path, dst_sr, t_art, t_sub)].add((ep_art, ep_sub))
             for (src_path, dst_sr, t_art, t_sub), eps in sorted(per_target.items()):
+                fut_hit_paths: set[str] = set()
                 status, when = caller_status(src_sr, src_art, part, dst_sr, t_art, t_sub,
-                                             sorted({e_sub for _e, e_sub in eps}), src_path)
+                                             sorted({e_sub for _e, e_sub in eps}), src_path, fut_hit_paths)
                 entries.append({
                     "via": "citation",
                     "status": status,
@@ -474,7 +482,8 @@ def compute_repeal_impact(
                     "target": _site(dst_sr, t_art, "", t_sub),
                     "future_date": fdate.get(dst_sr, ""),
                     "same_act": src_sr == dst_sr,
-                    "caught_by_lint": caught_by_lint(src_sr, src_art, part, dst_sr, t_art, t_sub, src_path),
+                    "caught_by_lint": caught_by_lint(src_sr, src_art, part, dst_sr, t_art, t_sub, src_path,
+                                                     fut_hit_paths),
                 })
 
     # Enabling bases (Ingress)

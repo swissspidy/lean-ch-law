@@ -2047,13 +2047,22 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                 # Check whether at least one cited enabling article in this ingress clause is currently inForce in parent_sr
                 # (a companion counts only if a path it actually cites is live: an inForce article
                 # whose cited paragraph has itself expired is no live enabling basis)
+                def _path_live(art_c: dict, pth: str) -> bool:
+                    # the cited path, else its nearest recorded ancestor (as for the cited bases
+                    # below); an exact path that exists but is repealed does not fall back
+                    ex, live, _i = sub_status(art_c, pth)
+                    while not ex and "/" in pth:
+                        pth = pth.rsplit("/", 1)[0]
+                        ex, live, _i = sub_status(art_c, pth)
+                    return live
+
                 def _cites_live(an: str, paths: list[str]) -> bool:
                     art_c = p_lookup.get(an)
                     if art_c is None or art_c["status"] != "inForce":
                         return False
                     if not paths or not art_c.get("parsed_subs", True):
                         return True
-                    return any(sub_status(art_c, pth)[1] for pth in paths)
+                    return any(_path_live(art_c, pth) for pth in paths)
 
                 has_live_companion = any(
                     _cites_live(an, paths) for an, _, paths in ingress_items_with_paths(arts_chunk))
