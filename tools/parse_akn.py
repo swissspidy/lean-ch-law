@@ -268,9 +268,6 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
         s = ""
     # Strip French/Italian ordinals: 1er, 1ère, 1re, 1o, 1°, 2e, 2ème, 3e -> 1, 2, 3 (fixes #3)
     s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
-    # A single capital letter ('A.', 'B.') designates the same list item as 'a.', 'b.' in another language (SR 281.32 Art. 56)
-    if re.fullmatch(r"[A-Z]", s):
-        s = s.lower()
     # Normalize "2. a" / "2. b" sub-numbered items -> "2a" / "2b"
     s = re.sub(r"^(\d+)\.\s*([a-z](?:bis|ter|quater)?)$", r"\1\2", s, flags=re.IGNORECASE)
     # Normalize dotted/spaced Latin suffixes like "a.bis" or "1 bis" -> "abis", "1bis"
@@ -725,7 +722,7 @@ NUM_QTY_PATTERNS = [
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Tag(?:e[ns]?)?|jours?|giorn[io])\b", re.IGNORECASE), "days"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Wochen?|semaines?|settiman[ae])\b", re.IGNORECASE), "weeks"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Monat(?:e[ns]?)?|mois|mes[ie])\b", re.IGNORECASE), "months"),
-    (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Jahr(?:e[ns]?)?|ans?|années?|ann[io])\b", re.IGNORECASE), "years"),
+    (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Jahr(?:e[ns]?)?|ans|an(?!\s+(?:den|die|das|dem|der|des|ein|eine|einem|einer|einen)\b)|années?|ann[io])\b", re.IGNORECASE), "years"),
 ]
 _DE_ALTERSJAHR_RE = re.compile(r"\b(\d+)\.\s*(?:Alters|Lebens)jahr(?:e[ns]?|s)?\b", re.IGNORECASE)
 _IT_ANNO_ETA_RE = re.compile(r"\b(\d+)°?\s*anno\s+d(?:i\s+|['’])età\b", re.IGNORECASE)
@@ -869,6 +866,13 @@ def extract_quantities(text: str) -> list[str]:
     # Unambiguous completed-age ordinal expressions in DE ("das 50. Altersjahr vollendet", "nach Vollendung des 20. Altersjahrs")
     # and IT ("compiuto il 50° anno di età", "compiono il 49° anno d'età"), avoiding ambiguous non-completed ordinals ("26. Altersjahr erreicht" == 25 ans)
     if "altersjahr" in clean.lower() or "lebensjahr" in clean.lower():
+        # Elliptical ordinal sharing the noun: "ihr 45., aber noch nicht ihr 55. Altersjahr zurückgelegt"
+        clean = re.sub(
+            r"\b(\d+)\.,(?=\s+(?:aber\s+noch\s+nicht|und|oder)\s+(?:ihr|sein|das|des)?\s*\d+\.\s*((?:Alters|Lebens)jahr\w*))",
+            lambda m: f"{m.group(1)}. {m.group(2)}"
+            + (" zurückgelegt" if _DE_COMPLETED_AGE_RE.search(m.string[m.end(): m.end() + 80]) else "") + ",",
+            clean,
+        )
         for m in _DE_ALTERSJAHR_RE.finditer(clean):
             pre_c = re.split(r"[,.;!?]|\bund\b|\bsowie\b", clean[max(0, m.start() - 40): m.start()], flags=re.IGNORECASE)[-1]
             post_c = re.split(r"[,.;!?]|\bund\b|\bsowie\b", clean[m.end(): m.end() + 55], maxsplit=1, flags=re.IGNORECASE)[0]
@@ -1190,7 +1194,8 @@ def extract_citations_from_text(
     # a missing space ('dell’articolo4a') and a missing period ('l’art 4', 'Art 12')
     text = re.sub(r"(\d)[°º]([a-z])\b", r"\1\2", text)
     text = re.sub(r"\b(articol[oi]|articles?|Artikel[ns]?)(\d)", r"\1 \2", text, flags=re.IGNORECASE)
-    text = re.sub(r"\b(art|Art)(?= \d)", r"\1.", text)
+    if lang != "de":  # German 'Art' without a period is the noun ('anderer Art 100' in a fee table)
+        text = re.sub(r"\bart(?= \d)", "art.", text)
     text, hist_as_offsets = _strip_hist_as_with_offsets(text)
 
     local_abbrs = abbr_to_sr

@@ -628,7 +628,7 @@ def check_references(
                             continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
-                        if citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
+                        if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
                             continue
                         # A bracketed '(Art. 11a …)' right after another act's abbreviation usually names the citing
                         # act's own article ('Personen nach Artikel 1b BankG (Art. 11a Abs. 1 Bst. abis)', SR 221.302.3)
@@ -733,7 +733,7 @@ def check_references(
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
-                        if citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
+                        if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
                             continue
                         fkey = ("missingSub", sr, src_part, a["num"], dst_sr, dst_art["num"], dst_sub)
                         if fkey in seen_fault_keys:
@@ -1043,7 +1043,8 @@ def extract_all_cited_art_nums(txt: str, lang: str, is_eu_hint: bool = False) ->
     # a missing space ('dell’articolo4a') and a missing period ('l’art 4')
     clean = re.sub(r"(\d)[°º]([a-z])\b", r"\1\2", clean)
     clean = re.sub(r"\b(articol[oi]|articles?|Artikel[ns]?)(\d)", r"\1 \2", clean, flags=re.IGNORECASE)
-    clean = re.sub(r"\b(art|Art)(?= \d)", r"\1.", clean)
+    if lang != "de":  # German 'Art' without a period is the noun ('anderer Art 100' in a fee table)
+        clean = re.sub(r"\bart(?= \d)", "art.", clean)
     # Normalize known Fedlex Latin-suffix spelling typos ('134quarter' -> '134quater', '10quinqies' -> '10quinquies')
     if "quarter" in clean.lower():
         clean = _CITED_TYPO_QUARTER_RE.sub(r"\1quater", clean)
@@ -1096,6 +1097,14 @@ _LET_RANGE_COVER_RE = re.compile(
 _REF_LATIN_PARTS_RE = re.compile(rf"^(\d+[a-z]?)({_LATIN_SUF_RE})$", re.IGNORECASE)
 _REF_SINGLE_LET_RE = re.compile(r"^(\d+)([a-z])$", re.IGNORECASE)
 
+
+_SMALL_NUM_WORDS = {
+    2: ["zwei", "deux", "due"], 3: ["drei", "trois", "tre"], 4: ["vier", "quatre", "quattro"], 5: ["fünf", "cinq", "cinque"],
+    6: ["sechs", "six", "sei"], 7: ["sieben", "sept", "sette"], 8: ["acht", "huit", "otto"], 9: ["neun", "neuf", "nove"],
+    10: ["zehn", "dix", "dieci"], 11: ["elf", "onze", "undici"], 12: ["zwölf", "douze", "dodici"],
+    15: ["fünfzehn", "quinze", "quindici"], 16: ["sechzehn", "seize", "sedici"], 18: ["achtzehn", "dix-huit", "diciotto"],
+    20: ["zwanzig", "vingt", "venti"], 30: ["dreissig", "trente", "trenta"],
+}
 
 _LETTER_TO_LATIN = {"a": "bis", "b": "ter", "c": "quater", "d": "quinquies"}
 
@@ -1551,7 +1560,8 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
                             hi_v = str(max(int(v_maj), int(v_min)))
                             hi_lang = l_odd if v_min == hi_v else l_maj
-                            if re.search(rf"\b(?:moins\s+de|weniger\s+als|unter|meno\s+di)\s+{hi_v}\b", by_key[hi_lang][key]["full_text"], re.IGNORECASE):
+                            hi_alt = "|".join([hi_v] + _SMALL_NUM_WORDS.get(int(hi_v), []))
+                            if re.search(rf"\b(?:moins\s+de|weniger\s+als|unter|meno\s+di)\s+(?:{hi_alt})\b", by_key[hi_lang][key]["full_text"], re.IGNORECASE):
                                 continue
                     if len(diff_maj) == 1 and len(diff_min) == 1:
                         if _is_elliptical_duration_pair(
@@ -1563,8 +1573,11 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         ):
                             continue
                     # Skip a period split into a deadline plus a follow-on period ("entro cinque anni … nei tre anni successivi" == 8 years)
-                    if len(diff_maj) == 1 and len(diff_min) == 2 and all(v.isdigit() for v in diff_maj | diff_min):
-                        if sum(int(v) for v in diff_min) == int(next(iter(diff_maj))) and re.search(
+                    if len(diff_maj) == 1 and all(v.replace(".", "").isdigit() for v in set(maj) | set(mino)) and any(
+                        float(x) + float(y) == float(next(iter(diff_maj)))
+                        for x in mino for y in mino if x != y
+                    ):
+                        if re.search(
                             r"\b(?:successiv\w*|suivant\w*|weitere[nr]?|darauffolgend\w*)\b", by_key[l_odd][key]["full_text"], re.IGNORECASE
                         ):
                             continue
@@ -2548,7 +2561,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         continue
                     # Name the paragraph, so two deadlines of one article are not mistaken for duplicates
                     para_key = next(
-                        (k for k, v in a.get("para_texts", {}).items() if k and "_dup_" not in k and "_tab_" not in k and m.group(0) in v),
+                        (k for k, v in a.get("para_texts", {}).items() if k and re.fullmatch(r"[0-9a-z]+(?:/[0-9a-z]+)*", k) and m.group(0) in v),
                         "",
                     )
                     faults.append({
