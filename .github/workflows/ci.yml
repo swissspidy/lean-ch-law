@@ -30,12 +30,12 @@ jobs:
       FULL_CORPUS: ${{ github.event_name == 'schedule' || inputs.full_corpus == true }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: Install Python test dependencies
         run: python -m pip install --upgrade pip pytest
@@ -47,7 +47,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Cache Lake build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .lake
           key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'ChLaw/**/*.lean', 'ChLaw.lean') }}
