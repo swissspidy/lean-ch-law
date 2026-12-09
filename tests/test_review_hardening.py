@@ -99,6 +99,7 @@ def test_emit_lean_publishes_nothing_until_gates_pass(tmp_path):
         el._PENDING_DELETES.clear()
 
 
+@pytest.mark.corpus_free
 def test_emit_lean_gate_failure_happens_before_publish():
     src = (ROOT / "tools/emit_lean.py").read_text(encoding="utf-8")
     main_body = src[src.index("def main():"):]
@@ -467,6 +468,7 @@ def test_fetch_cache_unreadable_marker_is_a_miss(tmp_path):
     assert ff.cached_xml_ok("https://x/a.xml", dest) is False
 
 
+@pytest.mark.corpus_free
 def test_parse_output_mirrors_current_xml(tmp_path, monkeypatch):
     """A failed replacement download leaves no XML; its old parsed JSON must not survive, and an XML
     fetched from a URL the catalog no longer lists is not parsed."""
@@ -490,6 +492,7 @@ def test_parse_output_mirrors_current_xml(tmp_path, monkeypatch):
     assert list((data / "parsed" / "de").glob("*.json")) == []
 
 
+@pytest.mark.corpus_free
 def test_parse_output_reconciles_missing_dir_and_role(tmp_path, monkeypatch):
     """A missing language XML directory leaves no parsed JSON; a former scheduled text that is now
     the live text (its marker names the live URL) is not parsed as a scheduled text."""
@@ -533,3 +536,474 @@ def test_emit_lean_stale_scan_happens_at_publication(tmp_path):
         el._PENDING_WRITES.clear()
         el._PENDING_DELETES.clear()
         el._PENDING_CLEANS.clear()
+
+
+# --- review round 10 -------------------------------------------------------------------------
+
+
+def test_bst_without_dot_is_a_letter():
+    """"Art. 140n Abs. 1 Bst a PatG" (no dot after Bst) names PatG Art. 140n Abs. 1 lit. a."""
+    import parse_akn as pa
+    for text in ("(Art. 140n Abs. 1 Bst a PatG)", "(Art. 140n Abs. 1 Bst. a PatG)"):
+        cits = pa.extract_citations_from_text(text, "de", "232.141", "127b", "", {"PatG": "232.14"})
+        assert [(c["dst_sr"], c["dst_art"], c["dst_sub"]) for c in cits] == [("232.14", "140n", "1/a")], text
+    # a word ending in "bst" is not the abbreviation
+    cits = pa.extract_citations_from_text("Art. 3 Abs. 2 gilt selbst a fortiori.", "de", "900.1", "1", "", {})
+    assert [c["dst_sub"] for c in cits] == ["2"]
+
+
+def test_ingress_paragraph_list_before_next_article():
+    assert df.ingress_items_with_paths("5 Abs. 2, 3 und 7 Abs. 1") == [("5", ["2", "3"], ["2", "3"]), ("7", ["1"], ["1"])]
+    assert df.ingress_items_with_paths("5 Abs. 2, 3 und 4") == [("5", ["2", "3", "4"], ["2", "3", "4"])]
+    assert df.ingress_items_with_paths("5 Abs. 2, 3, 7 Abs. 1") == [("5", ["2", "3"], ["2", "3"]), ("7", ["1"], ["1"])]
+
+
+def _ingress_world(tmp_path, pre_cur, parent_subs, pre_fut=None):
+    """A caller 900.30 (parsed from XML) resting on 900.1 Art. 5, whose subdivisions are given."""
+    import parse_akn
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    def caller(name, pre):
+        art = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml("art_1", "1", "Text."))
+        p = tmp_path / f"{name}.xml"
+        p.write_text(make_akn_xml(articles_xml=art, preamble_xml=pre, sr="900.30"), encoding="utf-8")
+        doc = parse_akn.parse_xml_file(p, "900.30", "de", {}, {})
+        doc.update({"sr": "900.30", "abbr": "TV"})
+        return doc
+
+    c_cur = caller("cur", pre_cur)
+    tmpl = c_cur["articles"][0]
+
+    def parent(subs):
+        a = dict(_ref_art("5", subs, []))
+        for k, v in tmpl.items():
+            a.setdefault(k, type(v)() if isinstance(v, (list, dict, str)) else v)
+        d = {"sr": "900.1", "abbr": "EG", "title": "Erstes Gesetz", "articles": [a]}
+        for k, v in c_cur.items():
+            d.setdefault(k, type(v)() if isinstance(v, (list, dict, str)) else v)
+        return d
+
+    cur = {"900.1": parent(parent_subs[0]), "900.30": c_cur}
+    fut = {"900.1": parent(parent_subs[1])}
+    if pre_fut is not None:
+        fut["900.30"] = caller("fut", pre_fut)
+    return cur, fut
+
+
+_FN = "<authorialNote><p>SR 900.1</p></authorialNote>"
+
+
+def _pre(clause):
+    return f"<p>Der Schweizerische Bundesrat, gestützt auf {clause} des Ersten Gesetzes vom 1. Januar 2000{_FN}, verordnet:</p>"
+
+
+def test_broken_ingress_checks_the_full_cited_path(tmp_path):
+    """An Ingress citing Abs. 2 lit. b, where lit. b is repealed and Abs. 2 stays live, is broken."""
+    subs = [("1", "inForce"), ("2", "inForce"), ("2/a", "inForce"), ("2/b", "repealed")]
+    cur, _ = _ingress_world(tmp_path, _pre("Artikel 5 Absatz 2 Buchstabe b"), (subs, subs))
+    catalog = {"active_by_sr": {sr: {} for sr in cur}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    found: list[dict] = []
+    df.check_wording_and_outdated(cur, {sr: df.build_art_lookup(d) for sr, d in cur.items()}, catalog, found)
+    bi = [f for f in found if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
+    assert [(f["evidence"]["dst_art"], f["evidence"]["path"]) for f in bi] == [("5", "2/b")]
+    # citing the whole of Abs. 2 (live) is not broken
+    cur, _ = _ingress_world(tmp_path, _pre("Artikel 5 Absatz 2"), (subs, subs))
+    found = []
+    df.check_wording_and_outdated(cur, {sr: df.build_art_lookup(d) for sr, d in cur.items()}, catalog, found)
+    assert not [f for f in found if f["kind"] == "brokenIngress"]
+
+
+def test_future_ingress_names_the_new_provision(tmp_path):
+    """The parent removes direct letter a and adds a live 1/a; a caller whose 2027 Ingress cites
+    "Absatz 1 Buchstabe a" names the new provision (updated), one still citing "Buchstabe a" breaks."""
+    import repeal_impact as ri
+    cur_subs = [("a", "inForce"), ("b", "inForce")]
+    fut_subs = [("a", "repealed"), ("b", "inForce"), ("1", "inForce"), ("1/a", "inForce")]
+    diffs = {"900.1": {"repealed_arts": [], "removed_arts": [], "repealed_subs": [("5", "a")]}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"},
+            "900.30": {"domestic": True, "future_date": "2027-01-01"}}
+    for fut_clause, want in (("Artikel 5 Absatz 1 Buchstabe a", "caller_updated"),
+                             ("Artikel 5 Buchstabe a", "breaks")):
+        cur, fut = _ingress_world(tmp_path, _pre("Artikel 5 Buchstabe a"), (cur_subs, fut_subs), _pre(fut_clause))
+        res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+        assert [e["status"] for e in res["entries"] if e["via"] == "ingress"] == [want], fut_clause
+
+
+def test_fetch_cache_read_errors_are_misses(tmp_path):
+    d = tmp_path / "a.xml"
+    d.mkdir()  # a directory where the cached file should be
+    assert ff.xml_complete(d) is False
+    assert ff.cached_xml_ok("https://x/a.xml", d) is False
+
+
+def test_fetch_marker_failure_leaves_no_xml(tmp_path, monkeypatch):
+    import io
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(ff.urllib.request, "urlopen", lambda *a, **k: _Resp(b"<akomaNtoso/>"))
+    monkeypatch.setattr(ff, "_write_marker", lambda dest, text: False)
+    monkeypatch.setattr(ff.time, "sleep", lambda s: None)
+    dest = tmp_path / "a.xml"
+    name, ok, msg = ff.download_one("https://x/a.xml", dest)
+    assert not ok and "marker" in msg
+    assert not dest.exists()  # not left behind as if it were manually supplied XML
+
+
+def _fake_urlopen(monkeypatch, body):
+    import io
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(ff.urllib.request, "urlopen", lambda *a, **k: _Resp(body))
+    monkeypatch.setattr(ff.time, "sleep", lambda s: None)
+
+
+def test_fetch_pending_marker_failure_keeps_the_cached_file(tmp_path, monkeypatch):
+    """A refetch whose "pending" marker cannot be written leaves the old file and marker as they were."""
+    dest = tmp_path / "a.xml"
+    dest.write_text("<akomaNtoso>old</akomaNtoso>", encoding="utf-8")
+    ff.mark_downloaded("https://x/old.xml", dest)
+    _fake_urlopen(monkeypatch, b"<akomaNtoso>new</akomaNtoso>")
+    monkeypatch.setattr(ff, "_write_marker", lambda d, text: False)
+    name, ok, msg = ff.download_one("https://x/new.xml", dest)
+    assert not ok
+    assert "old" in dest.read_text(encoding="utf-8")
+    assert ff.cached_xml_ok("https://x/old.xml", dest)
+    assert not dest.with_suffix(".tmp").exists()
+
+
+def test_fetch_final_marker_failure_leaves_the_file_pending(tmp_path, monkeypatch):
+    """New bytes in place but the URL marker failed: the slot stays "pending", which neither the
+    cache nor the parser accepts, so it is fetched again rather than read as manual XML."""
+    import parse_akn as pa
+    dest = tmp_path / "a.xml"
+    _fake_urlopen(monkeypatch, b"<akomaNtoso>new</akomaNtoso>")
+    real = ff._write_marker
+    monkeypatch.setattr(ff, "_write_marker", lambda d, text: text == ff.PENDING_MARKER and real(d, text))
+    name, ok, msg = ff.download_one("https://x/new.xml", dest)
+    assert not ok and "pending" in msg
+    assert dest.exists()
+    assert not ff.cached_xml_ok("https://x/new.xml", dest)
+    assert not pa.xml_matches_catalog(dest, {"xml": {"de": "https://x/new.xml"}}, "de", "live")
+
+
+def _savings_xml(tmp_path, clause, name="900.70"):
+    xml_dir = tmp_path / f"fut_{abs(hash(clause))}"
+    xml_dir.mkdir()
+    (xml_dir / f"{name}.xml").write_text(
+        f"<akomaNtoso><transitional><p>{clause} in der Fassung vom 1. Januar 2020 bleibt anwendbar.</p>"
+        "</transitional></akomaNtoso>", encoding="utf-8")
+    return xml_dir
+
+
+def test_savings_clause_keeps_the_full_paragraph_and_letter(tmp_path):
+    import lint_upcoming as lu
+    cat = {"active_by_sr": {}}
+    pres = lu._collect_transitional_preserved(_savings_xml(tmp_path, "Artikel 5 Absatz 1bis dieses Gesetzes"), cat)
+    assert pres == {("900.70", "5", "1bis"): {"900.70"}}
+    pres = lu._collect_transitional_preserved(_savings_xml(tmp_path, "Artikel 5 Absatz 1 Buchstabe a dieses Gesetzes"), cat)
+    assert pres == {("900.70", "5", "1/a"): {"900.70"}}
+    # a clause for a single item cannot be recorded without saving more than it does: none
+    assert lu._collect_transitional_preserved(
+        _savings_xml(tmp_path, "Artikel 5 Absatz 1 Ziffer 2 dieses Gesetzes"), cat) == {}
+    # the key covers its path and what lies below it, not the enclosing paragraph
+    cov = {("900.70", "5", "1/a"): {"900.9"}}
+    import repeal_impact as ri
+    assert ri.savings_covers(cov, "900.70", "5", "1/a", "900.9")
+    assert ri.savings_covers(cov, "900.70", "5", "1/a/2", "900.9")
+    assert not ri.savings_covers(cov, "900.70", "5", "1", "900.9")
+    assert not ri.savings_covers(cov, "900.70", "5", "1/b", "900.9")
+    cov = {("900.70", "5", "1bis"): {"900.9"}}
+    assert ri.savings_covers(cov, "900.70", "5", "1bis/a", "900.9")
+    assert not ri.savings_covers(cov, "900.70", "5", "1", "900.9")
+
+
+def test_savings_scan_skips_inputs_the_parser_rejected(tmp_path):
+    import lint_upcoming as lu
+    xml_dir = _savings_xml(tmp_path, "Artikel 5 dieses Gesetzes")
+    assert lu._collect_transitional_preserved(xml_dir, {"active_by_sr": {}}, accepted={"900.70"}) == {
+        ("900.70", "5"): {"900.70"}}
+    assert lu._collect_transitional_preserved(xml_dir, {"active_by_sr": {}}, accepted=set()) == {}
+
+
+def test_baseline_endpoint_checks_the_cited_endpoint_first():
+    import lint_upcoming as lu
+    # the caller cited all of Art. 5 in the baseline and now cites Abs. 2: not the same citation
+    assert lu.baseline_endpoint({""}, "", "2") is None
+    assert lu.baseline_endpoint({"", "2"}, "", "2") == "2"
+    # a whole-article endpoint needs a whole-article baseline citation
+    assert lu.baseline_endpoint({"2"}, "", "") is None
+    assert lu.baseline_endpoint({""}, "", "") == ""
+    # without a recorded endpoint: the smallest baseline path, as before
+    assert lu.baseline_endpoint({"3", "2"}, "", None) == "2"
+    assert lu.baseline_endpoint({"2"}, "2", None) == "2"
+
+
+def test_reference_findings_use_the_german_effective_date():
+    import lint_upcoming as lu
+    dst = {"future_date": "2027-01-01", "future_date_by_lang": {"de": "2027-07-01", "fr": "2027-01-01"}}
+    src = {"future_date": "2026-06-01", "future_date_by_lang": {"de": "2026-09-01"}}
+    assert lu.finding_dates(True, dst, src) == ("2027-07-01", "2026-09-01")
+    assert lu.finding_dates(False, dst, src) == ("2027-01-01", "2026-06-01")
+    # a caller ending in March 2027 still applies on 1 Jan (FR) but not on 1 Jul (DE repeal)
+    caller = {"date_no_longer_in_force": "2027-03-31"}
+    assert lu.caller_ceases_before(caller, lu.finding_dates(True, dst, src)[0])
+    assert not lu.caller_ceases_before(caller, lu.finding_dates(False, dst, src)[0])
+
+
+def test_grouped_whole_article_finding_keeps_every_endpoint():
+    """Art. 1 cites Art. 3 Abs. 1 (in Abs. 1) and Art. 3 Abs. 2 (in Abs. 2); Art. 3 is repealed. The
+    one grouped finding lists both endpoints, and a clause saving only Abs. 1 does not suppress it."""
+    import lint_upcoming as lu
+    import repeal_impact as ri
+    c1, c2 = _ref_cit("1", "3"), _ref_cit("2", "3")
+    c1["dst_sub"], c2["dst_sub"] = "1", "2"
+    doc = {"sr": "100", "abbr": "T", "title": "T", "preamble_text": "", "preamble_srs": [], "articles": [
+        _ref_art("1", [("1", "inForce"), ("2", "inForce")], [c1, c2]),
+        _ref_art("3", [("1", "repealed"), ("2", "repealed")], [], status="repealed"),
+    ]}
+    catalog = {"active_by_sr": {"100": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    df.check_references({"100": doc}, {"100": df.build_art_lookup(doc)}, catalog, faults)
+    assert len(faults) == 1
+    ev = faults[0]["evidence"]
+    assert ev["cited_path"] == "1" and ev["cited_paths"] == ["1", "2"]
+    assert ev["endpoints"] == [["1", "1", "Art. 3"], ["2", "2", "Art. 3"]]
+    assert not lu.savings_suppresses({("100", "3", "1"): {"100"}}, "100", "3", ev, "100")
+    assert lu.savings_suppresses({("100", "3", "1"): {"100"}, ("100", "3", "2"): {"100"}}, "100", "3", ev, "100")
+    assert lu.savings_suppresses({("100", "3"): {"100"}}, "100", "3", ev, "100")
+    # and the repeal-impact report credits the finding to both citing subdivisions
+    assert ri.savings_covers({("100", "3"): {"100"}}, "100", "3", "", "100")
+
+
+def test_lint_credit_is_per_citing_subdivision():
+    """A finding at Art. 112 Abs. a credits the row of Abs. a only, not the one of Abs. b."""
+    import repeal_impact as ri
+    c_a, c_b = (dict(_ref_cit(sp, "5"), dst_sr="900.1", kind="external_art") for sp in ("a", "b"))
+    cur = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [{"num": "5", "part": "", "status": "inForce",
+                                                               "citations": [], "subs": []}]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [{"num": "112", "part": "", "status": "inForce",
+                                                               "citations": [c_a, c_b],
+                                                               "subs": [("a", "inForce"), ("b", "inForce")]}]}}
+    fut = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [{"num": "5", "part": "", "status": "repealed",
+                                                              "citations": [], "subs": []}]}}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"}, "900.2": {"domestic": True}}
+    finding = {"kind": "refToInactive", "family": "reference", "sr": "900.2", "art_num": "112", "part": "",
+               "site": "SR 900.2 Art. 112 Abs. a", "dst_sr": "900.1",
+               "evidence": {"type": "inactiveSub", "dst_sr": "900.1", "dst_art": "5", "path": ""}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[finding])
+    assert sorted((e["src_site"], e["caught_by_lint"]) for e in res["entries"]) == [
+        ("SR 900.2 Art. 112 Abs. a", True), ("SR 900.2 Art. 112 Abs. b", False)]
+
+
+def test_lint_credit_follows_a_renumbered_citing_subdivision():
+    """Art. 112 lit. a cites Art. 5; in the future text lit. a is gone and the citation sits in
+    lit. b. The row breaks there, and a lint finding at Abs. b credits it."""
+    import repeal_impact as ri
+
+    def art112(sub):
+        return {"num": "112", "part": "", "status": "inForce", "subs": [(sub, "inForce")],
+                "citations": [dict(_ref_cit(sub, "5"), dst_sr="900.1", kind="external_art")]}
+    tgt = {"num": "5", "part": "", "status": "inForce", "citations": [], "subs": []}
+    cur = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [tgt]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [art112("a")]}}
+    fut = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [dict(tgt, status="repealed")]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [art112("b")]}}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"},
+            "900.2": {"domestic": True, "future_date": "2027-01-01"}}
+    finding = {"kind": "refToInactive", "family": "reference", "sr": "900.2", "art_num": "112", "part": "",
+               "site": "SR 900.2 Art. 112 Abs. b", "dst_sr": "900.1",
+               "evidence": {"type": "inactiveSub", "dst_sr": "900.1", "dst_art": "5", "path": ""}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[finding])
+    assert [(e["src_site"], e["status"], e["caught_by_lint"]) for e in res["entries"]] == [
+        ("SR 900.2 Art. 112 Abs. a", "breaks", True)]
+
+
+@pytest.mark.parametrize("order", [("b", "c"), ("c", "b")])
+def test_lint_credit_collects_every_future_citing_subdivision(order):
+    """Lit. a is gone; the citation is retained in lit. b and lit. c, and lint reports lit. c.
+    The row is credited whichever of the two citations comes first."""
+    import repeal_impact as ri
+
+    def cit(sp):
+        return dict(_ref_cit(sp, "5"), dst_sr="900.1", kind="external_art")
+    tgt = {"num": "5", "part": "", "status": "inForce", "citations": [], "subs": []}
+    cur112 = {"num": "112", "part": "", "status": "inForce", "subs": [("a", "inForce")], "citations": [cit("a")]}
+    fut112 = {"num": "112", "part": "", "status": "inForce", "subs": [(x, "inForce") for x in ("b", "c")],
+              "citations": [cit(x) for x in order]}
+    cur = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [tgt]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [cur112]}}
+    fut = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [dict(tgt, status="repealed")]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [fut112]}}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"},
+            "900.2": {"domestic": True, "future_date": "2027-01-01"}}
+    finding = {"kind": "refToInactive", "family": "reference", "sr": "900.2", "art_num": "112", "part": "",
+               "site": "SR 900.2 Art. 112 Abs. c", "dst_sr": "900.1",
+               "evidence": {"type": "inactiveSub", "dst_sr": "900.1", "dst_art": "5", "path": ""}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[finding])
+    assert [(e["status"], e["caught_by_lint"]) for e in res["entries"]] == [("breaks", True)]
+
+
+def test_annex_citation_of_own_act_does_not_fall_back_to_main_body():
+    import repeal_impact as ri
+    cit = dict(_ref_cit("", "5"), dst_sr="900.1")
+    annex_art = {"num": "1", "part": "annex1", "status": "inForce", "citations": [cit], "subs": [],
+                 "expanded_nums": ["1"]}
+    schluss_art = {"num": "2", "part": "disp_u1", "status": "inForce", "citations": [cit], "subs": [],
+                   "expanded_nums": ["2"]}
+    main5 = {"num": "5", "part": "", "status": "inForce", "citations": [], "subs": [], "expanded_nums": ["5"]}
+    cur = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [main5, annex_art, schluss_art]}}
+    fut = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [dict(main5, status="repealed"), annex_art, schluss_art]}}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    # the annex's bare "Art. 5" names the annex's own article; the final provisions fall back
+    assert len(res["entries"]) == 1 and "Art. 2" in res["entries"][0]["src_site"]
+    assert df.part_citation_falls_back("disp_u1", "gemäss Art. 5")
+    assert not df.part_citation_falls_back("annex1", "gemäss Art. 5")
+    assert not df.part_citation_falls_back("disp_u1", "gemäss Art. 5 dieses Titels")
+
+
+def test_list_resolution_own_act_cue_and_footnote_override():
+    import parse_akn as pa
+
+    def cites(text, **kw):
+        return [(c["dst_sr"], c["dst_art"], c.get("list_arts"))
+                for c in pa.extract_citations_from_text(text, "de", "900.60", "1", "", {}, **kw)]
+    # an own-act cue after the whole list wins over the inherited lead-in act
+    assert cites("Es gelten die Artikel 3, 7 und 9 dieses Gesetzes.", parent_ext_sr="311.0") == [
+        ("900.60", "3", ["7", "9"])]
+    # a list footnote overriding the subheading becomes the last external act for "Dessen Artikel 7"
+    sub = {"3": "311.0", "7": "311.0", "9": "311.0"}
+    assert cites("Art. 3, 7 und 9 [[SR:210]]. Dessen Artikel 7 gilt.", subheading_art_to_sr=sub) == [
+        ("210", "3", ["7", "9"]), ("210", "7", None)]
+
+
+@pytest.mark.parametrize("note,broken", [("In Kraft bis 31. Dez. 2021 (Art. 21 Abs. 2).", False),
+                                         ("Aufgehoben durch Ziff. I des BG vom 1. Jan. 2021.", True)])
+def test_ingress_letter_expired_under_sunset_is_not_broken(tmp_path, note, broken):
+    """Covid-19-Gesetz Art. 9 lit. a/b expired under their time limit ("In Kraft bis …"); an Ingress
+    citing "Artikel 9 Buchstaben a und c, 12 sowie 19" next to live bases is not broken (#20). The
+    same letters repealed outright are."""
+    import parse_akn
+    from helpers import make_akn_xml
+
+    art9 = ('<article eId="art_9"><num><b>Art. 9</b></num><paragraph eId="art_9/para"><content><blockList>'
+            '<listIntroduction>Der Bundesrat kann Bestimmungen erlassen über:</listIntroduction>'
+            f'<item eId="art_9/para/lbl_a_b"><num>a. und b.<authorialNote><p> {note}</p></authorialNote> </num>'
+            '<p>…</p></item><item eId="art_9/para/lbl_c"><num>c.</num><p>die Anzeigepflichten.</p></item>'
+            '</blockList></content></paragraph></article>')
+    art19 = ('<article eId="art_19"><num><b>Art. 19</b></num><paragraph eId="art_19/para_1"><num>1</num>'
+             '<content><p>Der Bundesrat regelt den Vollzug.</p></content></paragraph></article>')
+    pp = tmp_path / "parent.xml"
+    pp.write_text(make_akn_xml(articles_xml=art9 + art19, sr="900.1"), encoding="utf-8")
+    parent = parse_akn.parse_xml_file(pp, "900.1", "de", {}, {})
+    parent.update({"sr": "900.1", "abbr": "EG"})
+    a9 = next(a for a in parent["articles"] if a["num"] == "9")
+    assert a9.get("sunset_subs", []) == ([] if broken else ["a", "b"])
+
+    cur, _ = _ingress_world(tmp_path, _pre("Artikel 9 Buchstaben a und c sowie 19"), ([], []))
+    cur["900.1"] = parent
+    catalog = {"active_by_sr": {sr: {} for sr in cur}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    found: list[dict] = []
+    df.check_wording_and_outdated(cur, {sr: df.build_art_lookup(d) for sr, d in cur.items()}, catalog, found)
+    bi = [(f["evidence"]["dst_art"], f["evidence"]["path"]) for f in found
+          if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
+    assert bi == ([("9", "a")] if broken else [])
+
+
+def test_partly_saved_group_is_retargeted_to_the_unsaved_citation():
+    """A clause saves Art. 3 Abs. 1 only: the grouped finding is kept and now names Abs. 2."""
+    c1, c2 = _ref_cit("1", "3"), _ref_cit("2", "3")
+    c1["dst_sub"], c2["dst_sub"] = "1", "2"
+    c2["raw"] = "Art. 3 Abs. 2"
+    doc = {"sr": "100", "abbr": "T", "title": "T", "preamble_text": "", "preamble_srs": [], "articles": [
+        _ref_art("1", [("1", "inForce"), ("2", "inForce")], [c1, c2]),
+        _ref_art("3", [("1", "repealed"), ("2", "repealed")], [], status="repealed"),
+    ]}
+    doc["articles"][0]["para_texts"] = {"1": "Abs eins", "2": "Abs zwei"}
+    catalog = {"active_by_sr": {"100": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    df.check_references({"100": doc}, {"100": df.build_art_lookup(doc)}, catalog, faults)
+    f = faults[0]
+    g = df.retarget_grouped_fault(f, f["evidence"]["endpoints"][1], doc)
+    assert g["evidence"]["cited_path"] == "2" and g["site"].endswith("Abs. 2")
+    assert g["detail"].startswith("Cites 'Art. 3 Abs. 2' ->") and g["quote"] == "Abs zwei"
+    assert f["evidence"]["cited_path"] == "1"  # the original is not modified
+
+
+@pytest.mark.parametrize("companion,broken", [("19 Absatz 1", False), ("19 Absatz 2", True),
+                                               # letters inline in Abs. 1 (no 1/b recorded): the
+                                               # nearest recorded ancestor, live Abs. 1, counts
+                                               ("19 Absatz 1 Buchstabe b", False)])
+def test_live_companion_must_cite_a_live_path(tmp_path, companion, broken):
+    """Art. 9 lit. a expired under its time limit. A companion citing the live Art. 19 Abs. 1
+    keeps the Ingress valid; one citing Art. 19 Abs. 2, repealed although Art. 19 is in force,
+    is no live enabling basis, so the expiry is reported."""
+    import parse_akn
+    from helpers import make_akn_xml
+
+    art9 = ('<article eId="art_9"><num><b>Art. 9</b></num><paragraph eId="art_9/para"><content><blockList>'
+            '<listIntroduction>Der Bundesrat kann Bestimmungen erlassen über:</listIntroduction>'
+            '<item eId="art_9/para/lbl_a"><num>a.<authorialNote><p> In Kraft bis 31. Dez. 2021.</p></authorialNote> </num>'
+            '<p>…</p></item><item eId="art_9/para/lbl_c"><num>c.</num><p>die Anzeigepflichten.</p></item>'
+            '</blockList></content></paragraph></article>')
+    art19 = ('<article eId="art_19"><num><b>Art. 19</b></num><paragraph eId="art_19/para_1"><num>1</num>'
+             '<content><p>Der Bundesrat regelt den Vollzug.</p></content></paragraph>'
+             '<paragraph eId="art_19/para_2"><num>2<authorialNote><p> Aufgehoben durch Ziff. I des BG vom '
+             '1. Jan. 2021.</p></authorialNote></num><content><p>…</p></content></paragraph></article>')
+    pp = tmp_path / "parent.xml"
+    pp.write_text(make_akn_xml(articles_xml=art9 + art19, sr="900.1"), encoding="utf-8")
+    parent = parse_akn.parse_xml_file(pp, "900.1", "de", {}, {})
+    parent.update({"sr": "900.1", "abbr": "EG"})
+    a19 = next(a for a in parent["articles"] if a["num"] == "19")
+    assert a19["status"] == "inForce" and not df.sub_status(a19, "2")[1]
+
+    cur, _ = _ingress_world(tmp_path, _pre(f"Artikel 9 Buchstabe a sowie {companion}"), ([], []))
+    cur["900.1"] = parent
+    catalog = {"active_by_sr": {sr: {} for sr in cur}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    found: list[dict] = []
+    df.check_wording_and_outdated(cur, {sr: df.build_art_lookup(d) for sr, d in cur.items()}, catalog, found)
+    bi = [(f["evidence"]["dst_art"], f["evidence"]["path"]) for f in found
+          if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
+    assert ("9", "a") in bi if broken else ("9", "a") not in bi
+
+
+@pytest.mark.parametrize("notes,expected", [
+    (["Eingefügt durch Ziff. I (AS 2020 1). In Kraft vom 1. Jan. 2020 bis 31. Dez. 2021."], True),
+    (["In Kraft vom 1. Jan. 2020 bis 31. Dez. 2021.", "Aufgehoben durch Ziff. I (AS 2021 5)."], False),
+    (["Aufgehoben durch Ziff. I (AS 2021 5)."], False),
+])
+def test_sunset_note_excludes_outright_repeal(notes, expected):
+    import parse_akn as pa
+    assert pa.is_sunset_note(notes) is expected
+
+
+@pytest.mark.parametrize("clause", [
+    "Artikel 5 Absatz 1 Buchstabe a Ziffern 1 und 2 dieses Gesetzes",
+    "Artikel 5 Absatz 1 Buchstabe a zweiter Satz dieses Gesetzes",
+    "Artikel 5 Absatz 1 erster Halbsatz dieses Gesetzes",
+    "Artikel 5 Absatz 1 Einleitungssatz dieses Gesetzes",
+])
+def test_savings_clause_below_the_path_saves_nothing(tmp_path, clause):
+    """A clause saving only items, sentences or half-sentences of a path cannot be recorded
+    without saving the whole path: it is skipped, like "Ziffer 2"."""
+    import lint_upcoming as lu
+    assert lu._collect_transitional_preserved(_savings_xml(tmp_path, clause), {"active_by_sr": {}}) == {}

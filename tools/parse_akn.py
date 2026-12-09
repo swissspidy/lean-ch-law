@@ -33,7 +33,7 @@ INLINE_SR_RE = re.compile(
 SR_TOKEN_RE = re.compile(r"\b(?:SR|RS)\s+([0-9]+(?:\.[0-9]+)*(?:[a-z])?)\b")
 PURE_HIST_AS_RE = re.compile(
     r"^(?:AS|RO|RU|BS)\s+\d{1,4}\s+\d+"
-    r"(?:[\s,;/–-]+\d+|[\s,;]+(?:AS|RO|RU|BS)\s+\d{1,4}\s+\d+|[\s,;]+(?:Art\.|Ziff\.|Anhang|Bst\.|Abs\.)\s*[^\s,;/–-]+)*\.?$",
+    r"(?:[\s,;/–-]+\d+|[\s,;]+(?:AS|RO|RU|BS)\s+\d{1,4}\s+\d+|[\s,;]+(?:Art\.|Ziff\.|Anhang|Bst\.|Bst\b|Abs\.)\s*[^\s,;/–-]+)*\.?$",
     re.IGNORECASE,
 )
 _MARKER_STRIP_RE = re.compile(r"\[\[(?:SR:[^\]]+|HIST_AS)\]\]")
@@ -276,6 +276,19 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
     return []
 
 
+# An inactive provision whose note gives a time limit ("In Kraft bis 31. Dez. 2021") expired under a
+# sunset clause; it was not repealed. Same pattern as detect_faults._SUNSET_NOTE_RE.
+_SUNSET_NOTE_PA_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
+_REPEAL_NOTE_PA_RE = re.compile(r"\baufgehoben\b", re.IGNORECASE)
+
+
+def is_sunset_note(notes: list[str]) -> bool:
+    """A time-limited validity note ("in Kraft ... bis ...") with no outright repeal: a
+    provision that was first time-limited and later repealed by an act is not a mere expiry."""
+    joined = " ".join(notes)
+    return bool(_SUNSET_NOTE_PA_RE.search(joined)) and not _REPEAL_NOTE_PA_RE.search(joined)
+
+
 def parse_blocklist_items(
     bl: ET.Element,
     parent_path: str,
@@ -283,7 +296,9 @@ def parse_blocklist_items(
     para_texts: dict[str, str],
     inline_srs_out: list[str],
     top_subs_out: list[tuple[str, str]] | None = None,
+    sunset_out: set[str] | None = None,
 ):
+    """`sunset_out` collects the paths of inactive items whose note is a sunset ("In Kraft bis …")."""
     cur_parent = parent_path
     bullet_idx = 0
     for it in bl.findall("akn:item", NS):
@@ -363,7 +378,7 @@ def parse_blocklist_items(
                 cur_parent = leading_sup_num
                 for bi, nbl in enumerate(nested_bls):
                     np = leading_sup_num if bi == 0 else f"{leading_sup_num}/_l{bi+1}"
-                    parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
+                    parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
                 continue
             m_lead_num_join = re.match(
                 r"^(\d{1,3})\.?\s*(?:und|et|e|bis|à|a|–|—|-)\s*(\d{1,3})\.?\s*(?:…|\.\.\.|aufgehoben|abrog|$)",
@@ -403,16 +418,19 @@ def parse_blocklist_items(
                     b_prefix = f"{cur_parent}/_b{bullet_idx}" if cur_parent else f"_b{bullet_idx}"
                     for bi, nbl in enumerate(nested_bls):
                         np = b_prefix if bi == 0 else f"{b_prefix}/_l{bi+1}"
-                        parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
+                        parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
                 continue
 
+        item_sunset = item_status != "inForce" and is_sunset_note(item_notes)
         for nm in nums:
             path = f"{cur_parent}/{nm}" if cur_parent else nm
             subs.append((path, item_status))
             para_texts[path] = item_txt
+            if item_sunset and sunset_out is not None:
+                sunset_out.add(path)
             for bi, nbl in enumerate(nested_bls):
                 np = path if bi == 0 else f"{path}/_l{bi+1}"
-                parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
+                parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
 
 
 # Citation regexes (DE, FR, IT)
@@ -435,7 +453,7 @@ ART_NUM_PAT = (
     rf"\s+bis\b{_BIS_PREP_FOLLOW}|"
     rf"[a-z]\b)?)"
 )
-SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:Bst\.\s*|Buchstabe\s+|lit\.\s*)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?)"
+SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+|lit\.\s*)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?)"
 SUB_FR_PAT = r"(?:(?:\s*(?:al\.\s*|alinéa\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:let\.\s*|lettre\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?)"
 SUB_IT_PAT = r"(?:(?:\s*(?:cpv\.\s*|capoverso\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:lett\.\s*|lettera\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?)"
 
@@ -467,7 +485,7 @@ CIT_PATTERNS = {
 
 # Same-article subdivision reference: "Absatz 2", "Abs. 3 Bst. a", "al. 2 let. a", "cpv. 2 lett. a"
 SELF_SUB_PATTERNS = {
-    "de": re.compile(r"\b(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:Bst\.\s*|Buchstabe\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?"),
+    "de": re.compile(r"\b(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?"),
     "fr": re.compile(r"\b(?:al\.\s*|alinéa\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:let\.\s*|lettre\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?", re.IGNORECASE),
     "it": re.compile(r"\b(?:cpv\.\s*|capoverso\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:lett\.\s*|lettera\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?", re.IGNORECASE),
 }
@@ -475,7 +493,7 @@ SELF_SUB_PATTERNS = {
 # Context indicators that an Art. reference points to ANOTHER law (linear-time regex; longer plurals FIRST! fixes #4, #11, #15, #18 & #20)
 _WTOK_DE = (
     rf"(?:Art\.|Artikeln|Artikels|Artikel|Abs\.|Absätzen|Absätze|Absatz|"
-    rf"Bst\.|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|"
+    rf"Bst\.|Bst\b|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|"
     rf"Einleitungssatz|Schlusssatz|Halbsatz|Teilsatz|Satzteil|Sätzen|Sätze|Satz|"
     rf"erster|ersten|zweiter|zweiten|dritter|dritten|vierter|vierten|fünfter|fünften|letzter|letzten|"
     rf"i\.\s*V\.\s*m\.|bzw\.|resp\.|respektive|beziehungsweise|gegebenenfalls|ggf\.|sowie|und|oder|bis|"
@@ -998,7 +1016,7 @@ _FF_NODOT_RE = re.compile(r"(\d+[a-z]?)\s+ff\b(?=\s+[A-ZÄÖÜ])")
 _FF_TIGHT_RE = re.compile(r"(\d+)ff\.")
 _HIST_AS_SPAN_RE = re.compile(
     r"^(?:[\s,–-]+(?:Art\.|Artikeln|Artikels|Artikel|Abs\.|Absätzen|Absätze|Absatz|"
-    r"Bst\.|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|sowie|und|oder|bis|"
+    r"Bst\.|Bst\b|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|sowie|und|oder|bis|"
     r"\d+(?:\.\d+)*(?:[a-z](?:bis|ter|quater)?|bis|ter|quater)?|[a-z](?:bis|ter)?\.?)){0,18}"
     r"(?:\s+(?:des|der|dieses|dieser))?"
     r"(?:\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,14}(?:\s+\d+)?)?\s*$",
@@ -1649,6 +1667,7 @@ def extract_citations_from_text(
         # ("dieses Gesetzes") or by an abbreviation after the first article keeps its resolution,
         # as does a list without a footnote.
         m_list = None
+        list_own = False
         if not dst_sub and not is_range:
             m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
             if m_list and m_list.group("ab") and not _resolve_spaced_abbr(
@@ -1667,6 +1686,18 @@ def extract_citations_from_text(
                         cand_sr = local_abbrs[r_lsr_ab]
                 dst_sr = cand_sr
                 kind = "external_art" if dst_sr != own_sr else "internal_art"
+                # the list's own footnote, not the subheading, designates the act: record it as the
+                # last external act for the anaphora that follow ("Dessen Artikel 7 …")
+                resolved_via_subheading = False
+            else:
+                # an own-act cue after the whole list ("Artikel 3, 7 und 9 dieses Gesetzes") binds
+                # every listed article to the citing act, over an act inherited from context
+                m_list_own = same_cue.search(after_list[:60])
+                if m_list_own and not after_list[:m_list_own.start()].strip():
+                    dst_sr = own_sr
+                    kind = "internal_art"
+                    resolved_via_subheading = False
+                    list_own = True
 
         # Record external binding for same-paragraph anaphora (including second article in "Artikel 57 und 58 ...")
         if dst_sr and dst_sr != own_sr and not resolved_via_subheading:
@@ -1687,7 +1718,7 @@ def extract_citations_from_text(
                 for o in hist_as_offsets
             )
         )
-        explicit_own = bool(same_m or (resolved_maybe and dst_sr == own_sr))
+        explicit_own = bool(same_m or list_own or (resolved_maybe and dst_sr == own_sr))
         cit_entry = {
             "src_path": src_path,
             "dst_sr": dst_sr,
@@ -1738,7 +1769,7 @@ def extract_citations_from_text(
         if re.search(rf"(?:^|[\s,(;/–-])\d+(?:\.\d+)*(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?\s*$", pre_short, re.IGNORECASE):
             continue
         # Skip aviation/EASA/technical subparts where "Buchstabe a" precedes "Absatz 5" (e.g. FCL.1005.TRE Buchstabe a Absatz 5)
-        if re.search(r"\b(?:Buchstabe|Bst\.)\s+[a-z]\s*$", pre_short, re.IGNORECASE):
+        if re.search(r"\b(?:Buchstabe|Bst\.?)\s+[a-z]\s*$", pre_short, re.IGNORECASE):
             continue
         if re.search(r"\b(?:bisherig|vorherig|nachfolgend|vorangehend|ancien|précédent|suivant|precedente|seguente)\w*\s*$", pre_short, re.IGNORECASE):
             continue
@@ -1963,6 +1994,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             seen_part_num[pk] = 1
 
         subs: list[tuple[str, str]] = []
+        sunset_subs: set[str] = set()  # raw paths of subdivisions that expired under a sunset note
         para_texts: dict[str, str] = {}
         art_inline_srs: list[str] = []
         art_notes: list[str] = list(num_notes) + list(heading_notes)
@@ -2119,6 +2151,8 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                 if is_top_para and full_pnum:
                     seen_in_sec.add((base_pref, pnum))
                     subs.append((full_pnum, pr_status))
+                    if pr_status != "inForce" and is_sunset_note(pr_local_notes):
+                        sunset_subs.add(full_pnum)
                     if full_pnum not in para_texts:
                         para_texts[full_pnum] = pr_txt
                     elif pr_status == "inForce" and is_empty_or_repealed_text(para_texts[full_pnum]) and not is_empty_or_repealed_text(pr_txt):
@@ -2129,7 +2163,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                         para_texts[f"{full_pnum}_dup_{len(subs)}"] = pr_txt
                     for bi, bl in enumerate(bls):
                         bp = full_pnum if bi == 0 else f"{full_pnum}/_l{bi+1}"
-                        parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs)
+                        parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs, sunset_subs)
                     # Extract lettered rows ('a.', 'b.', ...) and nested numeric <blockList><item> / sibling <td> <listIntroduction> rows ('1.', '2.', ...) inside embedded tables
                     # (e.g. SR 142.209 Art. 8, SR 741.41 Art. 94, SR 512.43 Art. 2, SR 330 Art. 45/46; #15 & D-C9 & Cluster D)
                     for ti, tbl in enumerate(tables):
@@ -2179,7 +2213,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                     if is_top_para:
                         for bi, bl in enumerate(bls):
                             bp = base_pref if bi == 0 else (f"{base_pref}/_l{bi+1}" if base_pref else f"_l{bi+1}")
-                            parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs)
+                            parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs, sunset_subs)
 
         # Sibling <level> recovery: Fedlex sometimes places a paragraph right after </article> as
         # <level><num><sup>2</sup></num><heading>...</heading></level> (fixes #3 & #9 CH-01 OR 644 IT!)
@@ -2482,7 +2516,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             or _COMM_HEADING_RE.search(heading)
         )
 
-        articles.append({
+        art_rec = {
             "eid": eid,
             "part": part,
             "num": art_num,
@@ -2501,7 +2535,12 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "citations": citations,
             "quantities": quantities,
             "notes": art_notes[:3],
-        })
+        }
+        if sunset_subs:
+            # the same path cleaning as `subs` (scope segments dropped)
+            art_rec["sunset_subs"] = sorted({"/".join(sg for sg in sp.split("/") if sg and not _SCOPE_SEG_RE.fullmatch(sg))
+                                             for sp in sunset_subs} - {""})
+        articles.append(art_rec)
 
     return {
         "sr": sr,

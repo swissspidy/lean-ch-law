@@ -523,6 +523,7 @@ def _stage_emit_lean_fixture(
     (root / "results" / "faults_raw.json").write_text(json.dumps(faults_raw), encoding="utf-8")
 
 
+@pytest.mark.corpus_free
 def test_f14_emit_lean_fails_hard_on_dropped_proved_faults(repo_root: Path, tmp_path: Path):
     """F14 behavioral: emit_lean.py --root <tmp> emits `bucket :=` and exits non-zero on dropped proved faults or refs."""
     script = repo_root / "tools" / "emit_lean.py"
@@ -643,6 +644,7 @@ def test_f15_zero_forbidden_proof_bypass_tokens_across_all_lean_sources(repo_roo
     assert violations == [], f"Forbidden Lean proof-bypass tokens found: {violations[:20]}"
 
 
+@pytest.mark.corpus_free
 def test_f15_audit_sh_hardened_checks(repo_root: Path):
     """F15: tools/audit.sh scans ChLaw.lean, bans extended bypass tokens, checks axioms, JSON & import parity."""
     audit_txt = (repo_root / "tools" / "audit.sh").read_text(encoding="utf-8")

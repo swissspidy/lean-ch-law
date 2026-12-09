@@ -197,6 +197,20 @@ def build_part_art_lookup(doc: dict) -> dict[tuple[str, str], dict]:
     return m
 
 
+_PART_SCOPE_CUE_RE = re.compile(
+    r"\b(?:dieses\s+Titels|dieses\s+Anhangs|dieses\s+Vertrags|dieser\s+Beilage|18\d\d)\b", re.IGNORECASE)
+
+
+def part_citation_falls_back(src_part: str, ctx: str) -> bool:
+    """Whether a same-act citation from the non-main part `src_part` of an article that part lacks
+    resolves to the main body. Not when the text scopes it to its part ("dieses Titels", "dieses
+    Anhangs", …, or a 19th-century act), nor from an annexed contract, attachment or document,
+    where a bare "Art. N" names the annex's own article. Shared with `repeal_impact`."""
+    if _PART_SCOPE_CUE_RE.search(ctx or ""):
+        return False
+    return not src_part.startswith(("annex", "attachment", "doc"))
+
+
 def sub_status(art: dict, path: str) -> tuple[bool, bool, int | None]:
     """Return (exists, is_live, idx_in_subs) for subdivision path in art.
 
@@ -235,6 +249,24 @@ def sub_status(art: dict, path: str) -> tuple[bool, bool, int | None]:
         if hit:
             return hit
     return (False, False, None)
+
+
+def retarget_grouped_fault(f: dict, endpoint: list, doc: dict | None) -> dict:
+    """A copy of grouped whole-article finding `f` that names `endpoint` ([citing path, cited path,
+    cited text], from `evidence.endpoints`) instead of the group's first citation: its site, detail,
+    quote and `cited_path`. Used when a savings clause covers the first citation but not this one,
+    so the report names (and the Lean case models) the citation that still breaks."""
+    src_path, cited, raw = endpoint
+    g = dict(f)
+    g["evidence"] = dict(f.get("evidence", {}), cited_path=cited)
+    g["site"] = format_site(f["sr"], f["art_num"], f.get("part", ""), f"Abs. {src_path}" if src_path else "")
+    if raw:
+        g["detail"] = re.sub(r"^Cites '.*?' ->", lambda _m: f"Cites '{raw}' ->", f.get("detail", ""), count=1)
+    art = next((a for a in (doc or {}).get("articles", [])
+                if a["num"] == f["art_num"] and a.get("part", "") == f.get("part", "")), None)
+    if art is not None:
+        g["quote"] = art.get("para_texts", {}).get(src_path, art.get("full_text", ""))[:280]
+    return g
 
 
 def format_site(sr: str, art_num: str, part: str = "", extra: str = "") -> str:
@@ -367,6 +399,26 @@ def check_references(
 
     valid_refs: list[dict] = []
     seen_fault_keys: set[tuple] = set()
+    # whole-article findings are grouped per citing article and target article; the first citation
+    # is reported, and every endpoint the group cites is kept in `cited_paths` (when there is more
+    # than one) so a savings clause suppresses the group only if it covers all of them
+    grouped_art_faults: dict[tuple, dict] = {}
+
+    def _group_endpoint(fkey: tuple, cited: str, src_path_: str, raw: str) -> None:
+        f_g = grouped_art_faults[fkey]
+        ev = f_g["evidence"]
+        paths = set(ev.get("cited_paths", [ev.get("cited_path", "")])) | {cited}
+        if len(paths) > 1:
+            ev["cited_paths"] = sorted(paths)
+        # every citation of the group as [citing path, cited path, cited text]; the site, detail and
+        # quote name the first, and `retarget_grouped_fault` moves them to an unsaved one
+        m_site = re.search(r"\bAbs\.\s+(\S+)$", f_g.get("site", ""))
+        m_raw = re.match(r"Cites '(.*?)' ->", f_g.get("detail", ""))
+        first = [m_site.group(1).lower() if m_site else "", ev.get("cited_path", ""), m_raw.group(1) if m_raw else ""]
+        eps = ev.get("endpoints") or [first]
+        ep = [(src_path_ or "").lower(), cited, raw]
+        if all(e[:2] != ep[:2] for e in eps):
+            ev["endpoints"] = eps + [ep]
     art_edges: dict[str, set[str]] = defaultdict(set)
     broken_target_counts: dict[str, int] = defaultdict(int)
 
@@ -474,13 +526,9 @@ def check_references(
                 dst_art = None
                 if src_part and dst_sr == sr:
                     dst_art = part_lookups_de.get(sr, {}).get((src_part, dst_art_num))
-                    if dst_art is None:
-                        q_ctx = a["para_texts"].get(src_path, a["full_text"])
-                        if re.search(r"\b(?:dieses\s+Titels|dieses\s+Anhangs|dieses\s+Vertrags|dieser\s+Beilage|18\d\d)\b", q_ctx, re.IGNORECASE):
-                            continue
-                        # In an annexed contract/attachment (part starts with 'annex'), bare Art. N refers to the annex itself
-                        if src_part.startswith(("annex", "attachment", "doc")):
-                            continue
+                    if dst_art is None and not part_citation_falls_back(
+                            src_part, a["para_texts"].get(src_path, a["full_text"])):
+                        continue
 
                 # Check if target main-body article exists in target act
                 if dst_art is None:
@@ -492,6 +540,8 @@ def check_references(
                             continue
                         fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
                         if fkey in seen_fault_keys:
+                            if fkey in grouped_art_faults:
+                                _group_endpoint(fkey, (dst_sub or "").lower(), src_path, cit["raw"])
                             continue
                         seen_fault_keys.add(fkey)
                         broken_target_counts[f"SR {dst_sr} Art. {dst_art_num} (missing)"] += 1
@@ -512,6 +562,7 @@ def check_references(
                             "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num,
                                          "cited_path": (dst_sub or "").lower()},
                         })
+                        grouped_art_faults[fkey] = faults[-1]
                         continue
                     dst_art = target_lookup[dst_art_num]
                 dst_part = dst_art.get("part", "")
@@ -540,6 +591,8 @@ def check_references(
                         continue
                     fkey = ("inactiveArt", sr, src_part, a["num"], dst_sr, dst_art["num"])
                     if fkey in seen_fault_keys:
+                        if fkey in grouped_art_faults:
+                            _group_endpoint(fkey, (dst_sub or "").lower(), src_path, cit["raw"])
                         continue
                     seen_fault_keys.add(fkey)
                     broken_target_counts[f"SR {dst_sr} Art. {dst_art['num']} (repealed)"] += 1
@@ -561,6 +614,7 @@ def check_references(
                         "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": "",
                                      "cited_path": (dst_sub or "").lower()},
                     })
+                    grouped_art_faults[fkey] = faults[-1]
                     continue
 
                 # Check target subdivision if specified
@@ -818,7 +872,7 @@ _CITED_NON_ART_GUARD = {
 # Prevent subdivision continuations from swallowing article ranges ('25–35') or subsequent articles ('21 Abs. 2', '22ter par. 18').
 _CITED_SUB_CONT_GUARD = (
     r"(?!\s*(?:[-–]|(?:à|bis|a)\s+\d|"
-    r",?\s*(?:Abs\.(?!\w)|al\.(?!\w)|par\.(?!\w)|cpv\.(?!\w)|Bst\.(?!\w)|let\.(?!\w)|lett\.(?!\w)|Ziff\.(?!\w)|ch\.(?!\w)|n\.(?!\w)|"
+    r",?\s*(?:Abs\.(?!\w)|al\.(?!\w)|par\.(?!\w)|cpv\.(?!\w)|Bst\.(?!\w)|Bst(?=\s+[a-z]\b)|let\.(?!\w)|lett\.(?!\w)|Ziff\.(?!\w)|ch\.(?!\w)|n\.(?!\w)|"
     r"(?:Absatz|Absätze|Absätzen|alinéas?|paragraphes?|capovers[oi]|paragraf[oi]|Buchstaben?|lettres?|letter[ae]|Ziffern?|chiffres?|numer[oi])\b)))"
 )
 _CITED_SUB_VAL = r"(?:\d{1,2}(?:[a-z]|bis|ter|quater)?|[a-z](?:bis|ter)?)\b"
@@ -834,8 +888,8 @@ _CITED_LANG_SPEC = {
         r"(?:,|und|oder|sowie)",
         r"(?:\s*[–-]\s*|\s+bis\s+)",
         rf",?\s+(?:(?:Absatz|Buchstabe|Ziffer)\s+{_CITED_SUB_VAL}|"
-        rf"(?:Absätze|Absätzen|Buchstaben|Ziffern)\s+{_CITED_SUB_VAL}(?:\s*(?:Bst\.|Buchstabe)\s+[a-z]\b)?(?:,\s*{_CITED_SUB_CONT_VAL})*(?:\s*[–-]\s*{_CITED_SUB_CONT_VAL})?(?:\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_PTAIL_DE})?|"
-        rf"(?:Abs\.|Bst\.|Ziff\.)\s+{_CITED_SUB_VAL}(?:\s*(?:Bst\.|Buchstabe)\s+[a-z]\b)?(?:(?:,\s*{_CITED_SUB_SMALL_VAL})+\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_CONT_VAL}|(?:\s*[–-]\s*{_CITED_SUB_CONT_VAL})?(?:\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_CONT_VAL})?))",
+        rf"(?:Absätze|Absätzen|Buchstaben|Ziffern)\s+{_CITED_SUB_VAL}(?:\s*(?:\bBst\.?|Buchstabe)\s+[a-z]\b)?(?:,\s*{_CITED_SUB_CONT_VAL})*(?:\s*[–-]\s*{_CITED_SUB_CONT_VAL})?(?:\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_PTAIL_DE})?|"
+        rf"(?:Abs\.|\bBst\.?|Ziff\.)\s+{_CITED_SUB_VAL}(?:\s*(?:\bBst\.?|Buchstabe)\s+[a-z]\b)?(?:(?:,\s*{_CITED_SUB_SMALL_VAL})+\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_CONT_VAL}|(?:\s*[–-]\s*{_CITED_SUB_CONT_VAL})?(?:\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_CONT_VAL})?))",
     ),
     "fr": (
         r"\b(?:art\.|articles|article)\s+",
@@ -1665,10 +1719,11 @@ INGRESS_SINGLE_PARENT_RE = re.compile(
 _INGRESS_ART_TOK = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?"
 _INGRESS_SUB_TOK = r"\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])?"
 _INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?\b"
-_INGRESS_BST_OPT = rf"(?:\s*(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
+_INGRESS_BST_OPT = rf"(?:\s*(?:\bBst\.?|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
 # A listed number followed by its own subdivision ("…, 7 Abs. 1") is the next article, not a paragraph.
 # (letters or items may follow a listed paragraph: "Absätze 1 und 2 Buchstabe a")
 _INGRESS_NOT_SUBDIV = r"(?!\w|\s*(?:Abs\.|Absatz|Absätze))"
+# "Abs. 2, 3 und 7 Abs. 1" keeps 2 and 3 on the article; 7 starts the next one.
 # Item numbers: "Ziff. 3 und 7 Abs. 1" ends the list at 3 (7 is the next article, with its paragraph).
 _INGRESS_ZIFF_OPT = rf"(?:\s*(?:Ziff\.|Ziffern|Ziffer)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+{_INGRESS_NOT_SUBDIV})*)?"
 _INGRESS_ITEM_RE = re.compile(
@@ -1677,7 +1732,7 @@ _INGRESS_ITEM_RE = re.compile(
     rf"(Absätze)\s+({_INGRESS_SUB_TOK}{_INGRESS_BST_OPT}(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*)"
     rf"|(Absatz)\s+({_INGRESS_SUB_TOK})"
     rf"|(Abs\.)\s+({_INGRESS_SUB_TOK}(?:"
-    rf"(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})+\s*(?:und|sowie)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}"
+    rf"(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})+(?:\s*(?:und|sowie)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})?"
     rf"|(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})*))"
     rf"))?"
     rf"{_INGRESS_BST_OPT}{_INGRESS_ZIFF_OPT}",
@@ -1767,7 +1822,7 @@ def _ingress_sub_list(text: str) -> list[str]:
 
 
 _INGRESS_LETTERS_RE = re.compile(
-    rf"(?:\b({_INGRESS_SUB_TOK})\s*)?(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+"
+    rf"(?:\b({_INGRESS_SUB_TOK})\s*)?(?:\bBst\.?|Buchstaben|Buchstabe|lit\.)\s+"
     rf"({_INGRESS_LET_TOK}(?:\s*(?:,|\bund\b|\bsowie\b|–|-)\s*{_INGRESS_LET_TOK})*)",
     re.IGNORECASE,
 )
@@ -1820,7 +1875,7 @@ def _ingress_item(m_item: re.Match) -> tuple[str, list[str]]:
     anum = m_item.group(1).lower()
     subs_list: list[str] = []
     if m_item.group(3):  # Absätze ...
-        raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
+        raw_subs = re.sub(r"\b(?:\bBst\.?|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
         subs_list = _ingress_sub_list(raw_subs)
     elif m_item.group(5):  # Absatz N
         subs_list = [m_item.group(5).lower()]
@@ -1987,17 +2042,34 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                 p_doc = docs_de[parent_sr]
 
                 # Parse all (article_num, [sub_nums]) pairs cleanly left-to-right without swallowing following article numbers
-                parsed_items = ingress_items(arts_chunk)
+                parsed_items = [(an, ps) for an, _, ps in ingress_items_with_paths(arts_chunk)]
 
                 # Check whether at least one cited enabling article in this ingress clause is currently inForce in parent_sr
+                # (a companion counts only if a path it actually cites is live: an inForce article
+                # whose cited paragraph has itself expired is no live enabling basis)
+                def _path_live(art_c: dict, pth: str) -> bool:
+                    # the cited path, else its nearest recorded ancestor (as for the cited bases
+                    # below); an exact path that exists but is repealed does not fall back
+                    ex, live, _i = sub_status(art_c, pth)
+                    while not ex and "/" in pth:
+                        pth = pth.rsplit("/", 1)[0]
+                        ex, live, _i = sub_status(art_c, pth)
+                    return live
+
+                def _cites_live(an: str, paths: list[str]) -> bool:
+                    art_c = p_lookup.get(an)
+                    if art_c is None or art_c["status"] != "inForce":
+                        return False
+                    if not paths or not art_c.get("parsed_subs", True):
+                        return True
+                    return any(_path_live(art_c, pth) for pth in paths)
+
                 has_live_companion = any(
-                    (an in p_lookup and p_lookup[an]["status"] == "inForce")
-                    for an, _ in parsed_items
-                )
+                    _cites_live(an, paths) for an, _, paths in ingress_items_with_paths(arts_chunk))
 
                 p_part_nums = {re.sub(r"\s+", "", n).lower() for a in p_doc.get("articles", []) if a.get("part", "")
                                for n in [a["num"], *a.get("expanded_nums", [])]}
-                for anum, sub_nums in parsed_items:
+                for anum, sub_paths in parsed_items:
                     if anum not in p_lookup:
                         if anum in p_part_nums:
                             # numbered on in a separate part of the parent (e.g. PatG Art. 141 among the
@@ -2058,18 +2130,27 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                     "cited_art": anum,
                                     # the paragraphs the Ingress names (empty: the whole article), so
                                     # a paragraph-scoped savings clause can be matched downstream
-                                    "cited_paths": sorted({x.lower() for x in sub_nums}),
+                                    "cited_paths": sorted({x.lower() for x in sub_paths}),
                                     "rule": "ingress_repealed_parent_art",
                                 },
                             })
-                    elif sub_nums and part_obj.get("parsed_subs", True):
-                        for sub_num in sub_nums:
+                    elif sub_paths and part_obj.get("parsed_subs", True):
+                        for sub_num in sub_paths:
+                            # the full cited path ("2/b"), else its nearest recorded ancestor ("2")
                             ex, live, sub_idx = sub_status(part_obj, sub_num)
+                            anc = sub_num
+                            while not ex and "/" in anc:
+                                anc = anc.rsplit("/", 1)[0]
+                                ex, live, sub_idx = sub_status(part_obj, anc)
                             if ex and not live:
                                 sub_st = part_obj["subs"][sub_idx][1] if sub_idx is not None else part_obj["status"]
                                 if sub_st == "notYetInForce":
                                     continue
                                 exact_sub_path = part_obj["subs"][sub_idx][0] if sub_idx is not None else sub_num
+                                # same sunset exemption as for a whole article: a subdivision that
+                                # expired under its time limit ("In Kraft bis …"), next to a live basis
+                                if has_live_companion and exact_sub_path in part_obj.get("sunset_subs", ()):
+                                    continue
                                 key_i = ("parent_rep_sub", parent_sr, anum, exact_sub_path)
                                 if key_i not in seen_ingress:
                                     seen_ingress.add(key_i)
