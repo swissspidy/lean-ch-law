@@ -53,14 +53,6 @@ _PENDING_WRITES: dict[Path, str] = {}
 _PENDING_DELETES: set[Path] = set()
 
 
-def write_now_if_changed(path: Path, content: str):
-    """Immediate write, for single-file generators (lint_upcoming, repeal_impact)."""
-    if path.exists() and path.read_text(encoding="utf-8") == content:
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
-
-
 def write_if_changed(path: Path, content: str):
     _PENDING_WRITES[path] = content
     _PENDING_DELETES.discard(path)

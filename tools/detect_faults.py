@@ -1640,13 +1640,16 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                             })
 
 
+# Article chunk of an Ingress clause: stops at a sentence boundary, but not at the period of a
+# citation abbreviation ("Artikel 5 Abs. 2 des …").
+_INGRESS_CHUNK = r"((?:[^.;]|(?<=\bAbs)\.|(?<=\bBst)\.|(?<=\bZiff)\.|(?<=\blit)\.){1,180}?)"
 INGRESS_PARENT_CLAUSE_RE = re.compile(
-    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*([^.;]{1,180}?)\s+"
+    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*" + _INGRESS_CHUNK + r"\s+"
     r"(?:des|der)\s+[^.;\[\]]{3,160}?\s*\[\[SR:([1-9]\d{2}(?:\.\d+)*)\]\]",
     re.IGNORECASE,
 )
 INGRESS_SINGLE_PARENT_RE = re.compile(
-    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*([^.;]{1,180}?)\s+(?:des|der)\s+",
+    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*" + _INGRESS_CHUNK + r"\s+(?:des|der)\s+",
     re.IGNORECASE,
 )
 
@@ -1702,20 +1705,66 @@ def _ingress_sub_list(text: str) -> list[str]:
     return [x for x in out if not (x in seen or seen.add(x))]
 
 
+_INGRESS_LETTERS_RE = re.compile(
+    rf"(?:\b({_INGRESS_SUB_TOK})\s*)?(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+"
+    rf"({_INGRESS_LET_TOK}(?:\s*(?:,|\bund\b|\bsowie\b|–|-)\s*{_INGRESS_LET_TOK})*)",
+    re.IGNORECASE,
+)
+
+
+def _ingress_letters(block: str) -> list[str]:
+    out: list[str] = []
+    parts = re.split(r"\s*(,|\bund\b|\bsowie\b|–|-)\s*", block.strip())
+    toks, seps = parts[0::2], parts[1::2]
+    for i, tok in enumerate(toks):
+        tok = tok.lower()
+        if i and seps[i - 1] in ("–", "-") and len(tok) == 1 and out and len(out[-1]) == 1 and out[-1] < tok:
+            out += [chr(c) for c in range(ord(out[-1]) + 1, ord(tok) + 1)]
+        elif tok:
+            out.append(tok)
+    return out
+
+
+def ingress_items_with_paths(arts_chunk: str) -> list[tuple[str, list[str], list[str]]]:
+    """Like `ingress_items`, plus the cited paths: "Absatz 2 Buchstabe b" cites path "2/b", a
+    paragraph without letters cites its number, letters directly under the article cite the letter."""
+    out: list[tuple[str, list[str], list[str]]] = []
+    for m_item in _INGRESS_ITEM_RE.finditer(arts_chunk):
+        anum, subs = _ingress_item(m_item)
+        body = m_item.group(0)[len(m_item.group(1)):]
+        letters: dict[str, list[str]] = {}
+        top: list[str] = []
+        for m_l in _INGRESS_LETTERS_RE.finditer(body):
+            lets = _ingress_letters(m_l.group(2))
+            para = (m_l.group(1) or "").lower()
+            if para and para in subs:
+                letters.setdefault(para, []).extend(lets)
+            elif not subs:
+                top.extend(lets)
+        paths = [p for sp in subs for p in ([f"{sp}/{l}" for l in letters[sp]] if sp in letters else [sp])]
+        paths += top
+        out.append((anum, subs, paths))
+    return out
+
+
+def _ingress_item(m_item: re.Match) -> tuple[str, list[str]]:
+    anum = m_item.group(1).lower()
+    subs_list: list[str] = []
+    if m_item.group(3):  # Absätze ...
+        raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
+        subs_list = _ingress_sub_list(raw_subs)
+    elif m_item.group(5):  # Absatz N
+        subs_list = [m_item.group(5).lower()]
+    elif m_item.group(7):  # Abs. N [und M | – M]
+        subs_list = _ingress_sub_list(m_item.group(7))
+    return anum, subs_list
+
+
 def ingress_items(arts_chunk: str) -> list[tuple[str, list[str]]]:
     """Left-to-right (article number, [paragraph numbers]) pairs cited in one Ingress clause."""
     parsed_items: list[tuple[str, list[str]]] = []
     for m_item in _INGRESS_ITEM_RE.finditer(arts_chunk):
-        anum = m_item.group(1).lower()
-        subs_list: list[str] = []
-        if m_item.group(3):  # Absätze ...
-            raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
-            subs_list = _ingress_sub_list(raw_subs)
-        elif m_item.group(5):  # Absatz N
-            subs_list = [m_item.group(5).lower()]
-        elif m_item.group(7):  # Abs. N [und M | – M]
-            subs_list = _ingress_sub_list(m_item.group(7))
-        parsed_items.append((anum, subs_list))
+        parsed_items.append(_ingress_item(m_item))
     return parsed_items
 
 
@@ -1741,8 +1790,8 @@ def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dic
                 parent_sr = named_sr
         if parent_sr not in docs_de or parent_sr == "101":
             continue
-        for anum, subs in ingress_items(arts_chunk):
-            out.append({"parent_sr": parent_sr, "art": anum, "subs": subs})
+        for anum, subs, paths in ingress_items_with_paths(arts_chunk):
+            out.append({"parent_sr": parent_sr, "art": anum, "subs": subs, "paths": paths})
     return out
 
 

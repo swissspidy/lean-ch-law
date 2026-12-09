@@ -35,7 +35,7 @@ def _meta(future_date="", date_end="", gone="", nxt=""):
 TARGET = "900.1"  # act whose 2027 consolidation repeals Art. 5 and Art. 7 Abs. 2
 
 
-def _world(extra_cur=None, extra_fut=None, extra_meta=None, transitional=frozenset()):
+def _world(extra_cur=None, extra_fut=None, extra_meta=None, transitional=None):
     cur = {
         TARGET: _doc(TARGET, [_art("5"), _art("7"), _art("9", [_cit(TARGET, "5")])]),
         "900.11": _doc("900.11", [_art("1", [_cit(TARGET, "5")])]),                            # unchanged caller
@@ -65,7 +65,7 @@ def _world(extra_cur=None, extra_fut=None, extra_meta=None, transitional=frozens
     fut.update(extra_fut or {})
     meta.update(extra_meta or {})
     diffs = {TARGET: {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": [("7", "2")]}}
-    return diffs, cur, fut, {"active_by_sr": meta}, set(transitional)
+    return diffs, cur, fut, {"active_by_sr": meta}, dict(transitional or {})
 
 
 def _status(res, src_site, target):
@@ -103,9 +103,9 @@ def test_repeal_impact_transitional_savings_and_lint_crosscheck():
              # a finding on a different article of the same target act must not count for Art. 5
              {"family": "reference", "sr": "900.14", "art_num": "1", "part": "", "dst_sr": TARGET,
               "evidence": {"dst_sr": TARGET, "dst_art": "6", "path": ""}}]
-    res = ri.compute_repeal_impact(diffs, cur, fut, cat, {(TARGET, "5")}, introduced=intro)
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, {(TARGET, "5"): {"900.11"}}, introduced=intro)
     assert _status(res, "SR 900.11 Art. 1", f"SR {TARGET} Art. 5") == "transitional_savings"
-    res = ri.compute_repeal_impact(diffs, cur, fut, cat, set(), introduced=intro)
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, {}, introduced=intro)
     caught = {e["src_site"]: e["caught_by_lint"] for e in res["entries"]}
     assert caught["SR 900.11 Art. 1"] is True and caught["SR 900.13 Art. 2"] is False
     assert caught["SR 900.14 Art. 1"] is False
@@ -170,12 +170,74 @@ def test_repeal_impact_ingress_reports_every_hit_paragraph():
     assert got == [f"SR {TARGET} Art. 7 Abs. 2", f"SR {TARGET} Art. 7 Abs. 3"]
 
 
+def test_repeal_impact_review_round_three_cases():
+    """Scoped savings clauses, expiry before published caller text, hist_as and dead source paths,
+    complete article suffixes, letter-level and "Abs." Ingress bases, distinct Ingress counter."""
+    t5, t72 = f"SR {TARGET} Art. 5", f"SR {TARGET} Art. 7 Abs. 2"
+    # Savings clause held by the target act covers the target and ordinances resting on it only.
+    diffs, cur, fut, cat, _ = _world()
+    cov = ri.transitional_scope({(TARGET, "5"): {TARGET}}, cur, cat)
+    assert cov[(TARGET, "5")] >= {TARGET, "900.19", "900.20"} and "900.11" not in cov[(TARGET, "5")]
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, cov, introduced=[])
+    assert _status(res, f"SR {TARGET} Art. 9", t5) == "transitional_savings"
+    assert _status(res, "SR 900.19 Ingress", t5) == "transitional_savings"
+    assert _status(res, "SR 900.11 Art. 1", t5) == "breaks"          # not shown to be covered
+    late = dict(cat["active_by_sr"]); late["900.99"] = _meta(future_date="2028-01-01")
+    assert ri.transitional_scope({(TARGET, "5"): {"900.99"}}, cur, {"active_by_sr": late}) == {}
+
+    hist = _cit(TARGET, "5"); hist["hist_as"] = True
+    dead = _cit(TARGET, "5"); dead["src_path"] = "1"
+    live = _cit(TARGET, "5"); live["src_path"] = "2"
+    subbed = _art("1", [dead, live]); subbed["subs"] = [["1", "repealed"], ["2", "inForce"]]
+    subbed_dead = _art("1", [dead]); subbed_dead["subs"] = [["1", "repealed"], ["2", "inForce"]]
+    extra_cur = {
+        "900.40": _doc("900.40", [_art("1", [_cit(TARGET, "5")])]),     # future text keeps it, expires
+        "900.41": _doc("900.41", [_art("1", [hist])]),                     # names an older text
+        "900.42": _doc("900.42", [subbed_dead]),                            # cites from a repealed Abs. 1
+        "900.43": _doc("900.43", [subbed]),                                 # ... and from a live Abs. 2
+        "900.44": _doc("900.44", [_art("1")], "gestützt auf Artikel 7 Absatz 2 Buchstabe b des Testgesetzes, verordnet:", [TARGET]),
+        "900.45": _doc("900.45", [_art("1")], "gestützt auf Artikel 7 Absatz 2 Buchstabe a des Testgesetzes, verordnet:", [TARGET]),
+        "900.46": _doc("900.46", [_art("1")], "gestützt auf Artikel 7 Abs. 3 des Testgesetzes, verordnet:", [TARGET]),
+        "900.47": _doc("900.47", [_art("1")], "gestützt auf Artikel 7 Absätze 3 und 4 des Testgesetzes, verordnet:", [TARGET]),
+    }
+    extra_fut = {"900.40": _doc("900.40", [_art("1", [_cit(TARGET, "5")])])}
+    extra_meta = {sr: _meta() for sr in extra_cur}
+    extra_meta["900.40"] = _meta(future_date="2026-12-15", gone="2026-12-31")
+    diffs, cur, fut, cat, trans = _world(extra_cur, extra_fut, extra_meta)
+    diffs[TARGET]["repealed_subs"] = [("7", "2"), ("7", "2/b"), ("7", "3"), ("7", "4")]
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    assert _status(res, "SR 900.40 Art. 1", t5) == "caller_expires_first"
+    assert not [e for e in res["entries"] if e["src_sr"] in ("900.41", "900.42")]
+    assert _status(res, "SR 900.43 Art. 1", t5) == "breaks"
+    assert [c[0] for c in res["_candidates"][TARGET] if c[0].startswith("SR 900.43")] == ["SR 900.43 Art. 1 Abs. 2"]
+    assert _status(res, "SR 900.44 Ingress", f"SR {TARGET} Art. 7 Abs. 2/b") == "breaks"
+    assert _status(res, "SR 900.44 Ingress", t72) == "breaks"       # 2/b lies within repealed Abs. 2
+    assert not [e for e in res["entries"] if e["src_sr"] == "900.45" and e["target"].endswith("2/b")]
+    assert _status(res, "SR 900.46 Ingress", f"SR {TARGET} Art. 7 Abs. 3") == "breaks"
+    assert len([e for e in res["entries"] if e["src_sr"] == "900.47"]) == 2
+    s = res["summary"]
+    assert s["ingress_loses_all_bases"] == len({e["src_sr"] for e in res["entries"]
+                                                if e["via"] == "ingress" and e["status"] == "breaks"})
+
+    assert ri._endpoints({"dst_art": "3", "is_range": True, "raw": "Artikel 3–5bis dieses Gesetzes"}) == [("3", ""), ("5bis", "")]
+    assert ri._endpoints({"dst_art": "3", "raw": "Artikel 3 und 5bis"}) == [("3", ""), ("5bis", "")]
+
+
+def test_lint_upcoming_dedup_prefers_live_duplicate():
+    import lint_upcoming as lu
+    assert lu._dedup_subs([["1", "repealed"], ["2", "inForce"], ["1", "inForce"]]) == [("1", "inForce"), ("2", "inForce")]
+    assert lu._dedup_subs([["1", "inForce"], ["1", "repealed"]]) == [("1", "inForce")]
+
+
 def test_repeal_impact_lean_emitter_chunks_and_counts(tmp_path, monkeypatch):
     monkeypatch.setattr(ri, "CHUNK", 2)
     diffs, cur, fut, cat, trans = _world()
     res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
     out = tmp_path / "RepealImpact.lean"
     assert ri.emit_repeal_impact_lean(out, res) == 1
+    assert not out.exists()  # staged until lint_upcoming publishes its outputs together
+    import emit_lean as el
+    el.publish_outputs()
     txt = out.read_text(encoding="utf-8")
     n_cands = len(res["_candidates"][TARGET])
     assert len(re.findall(r"^theorem repeal_impact_900_1_\d+ ", txt, re.M)) == -(-n_cands // 2)

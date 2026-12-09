@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -105,10 +106,16 @@ def test_emit_lean_gate_failure_happens_before_publish():
     for gate in ("Unresolvable valid_refs dropped", "Ref count mismatch",
                  "Unresolvable proved faults dropped", "Proved fault count mismatch"):
         assert main_body.index(gate) < publish_at, gate
-    # Single-file generators keep writing immediately.
+    # lint_upcoming stages Upcoming.lean, RepealImpact.lean and future_amendments.json and publishes
+    # them together at the end of main, after every step has run.
+    lu = (ROOT / "tools/lint_upcoming.py").read_text(encoding="utf-8")
+    lu_main = lu[lu.index("def main("):]
+    assert lu_main.rstrip().count("publish_outputs()") == 1
+    assert lu_main.index("publish_outputs()") > lu_main.index("emit_repeal_impact_lean")
+    assert lu_main.index("publish_outputs()") > lu_main.index('"future_amendments.json"')
     for mod in ("lint_upcoming.py", "repeal_impact.py"):
         text = (ROOT / "tools" / mod).read_text(encoding="utf-8")
-        assert "write_now_if_changed" in text and not re.search(r"\bwrite_if_changed\b", text)
+        assert "write_now_if_changed" not in text and ".write_text(" not in text, mod
 
 
 def test_emit_lean_parity_placeholder_uses_exact_article_identity():
@@ -204,4 +211,29 @@ def test_ingress_named_parent_resolved_before_corpus_filter():
     if not clauses:  # clause grammar differs from the fixture: nothing to check here
         pytest.skip("fixture clause not recognised by INGRESS_PARENT_CLAUSE_RE")
     bases = df.ingress_enabling_bases(doc, {"958.1": {}}, {"FinfraG": "958.1"})
-    assert bases == [{"parent_sr": "958.1", "art": "5", "subs": []}]
+    assert bases == [{"parent_sr": "958.1", "art": "5", "subs": [], "paths": []}]
+
+
+def test_ingress_clause_accepts_citation_abbreviations_and_letter_paths():
+    pre = "gestützt auf Artikel 5 Abs. 2 des Testgesetzes [[SR:900.1]], verordnet:"
+    assert df.INGRESS_PARENT_CLAUSE_RE.findall(pre) == [("5 Abs. 2", "900.1")]
+    assert df.INGRESS_PARENT_CLAUSE_RE.findall("gestützt auf Artikel 5 Absatz 2 des Testgesetzes [[SR:900.1]]") == [("5 Absatz 2", "900.1")]
+    assert df.INGRESS_PARENT_CLAUSE_RE.findall("gestützt auf Artikel 5. Neu des X [[SR:900.1]]") == []  # sentence end
+    assert df.ingress_items_with_paths("5 Absatz 2 Buchstabe b") == [("5", ["2"], ["2/b"])]
+    assert df.ingress_items_with_paths("5 Abs. 2 lit. a–c") == [("5", ["2"], ["2/a", "2/b", "2/c"])]
+    assert df.ingress_items_with_paths("5 Absätze 1 Bst. a, 2 und 3") == [("5", ["1", "2", "3"], ["1/a", "2", "3"])]
+    assert df.ingress_items_with_paths("5 Buchstabe b") == [("5", [], ["b"])]
+    # the paragraph-level view used by the brokenIngress detector is unchanged
+    assert df.ingress_items("5 Absatz 2 Buchstabe b") == [("5", ["2"])]
+
+
+def test_transitional_clause_copies_share_holders():
+    import lint_upcoming as lu
+    cat = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
+    xml = ROOT / "data/xml_future/de"
+    if not (xml / "641.71.xml").exists():
+        pytest.skip("future XML not fetched")
+    pres = lu._collect_transitional_preserved(xml, cat)
+    # the 2027 CO2/EnG decree inserts the same clause into both acts
+    assert pres[("641.71", "34")] == {"641.71", "730.0"}
+    assert pres[("730.0", "50a")] == {"641.71", "730.0"}

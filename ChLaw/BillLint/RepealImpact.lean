@@ -700,7 +700,7 @@ theorem repeal_impact_172_220_12_exact : impacted repealed_172_220_12 cands_172_
 theorem repeal_impact_172_220_12_count : (impacted repealed_172_220_12 cands_172_220_12).length = 0 := by
   rw [repeal_impact_172_220_12_exact]; rfl
 
--- SR 172.220.111.3: 44 repealed provision(s), 434 candidate citation(s), 13 hit(s).
+-- SR 172.220.111.3: 44 repealed provision(s), 426 candidate citation(s), 13 hit(s).
 def repealed_172_220_111_3 : List Target := [
   { art := "100", sub := [] },
   { art := "43", sub := [] },
@@ -1138,16 +1138,8 @@ def cands_172_220_111_3_2 : List Cite := [
   { src := "SR 172.220.111.35 Art. 3 Abs. 3/f", art := "50", sub := [] },
   { src := "SR 172.220.111.35 Art. 6 Abs. 1", art := "88f", sub := [] },
   { src := "SR 172.220.111.35 Art. 6 Abs. 2", art := "88f", sub := [] },
-  { src := "SR 172.220.111.35 Art. 8 Abs. 1", art := "33", sub := [] },
-  { src := "SR 172.220.111.35 Art. 8 Abs. 1", art := "34a", sub := [] },
-  { src := "SR 172.220.111.35 Art. 8 Abs. 1/a/1", art := "33", sub := ["1", "a"] },
-  { src := "SR 172.220.111.35 Art. 8 Abs. 1/a/2", art := "33", sub := ["2", "b"] },
-  { src := "SR 172.220.111.35 Art. 8 Abs. 1/b", art := "33", sub := ["1", "b"] },
   { src := "SR 172.220.111.35 Art. 8 Abs. 2", art := "2", sub := [] },
-  { src := "SR 172.220.111.35 Art. 8a Abs. 1", art := "34", sub := [] },
   { src := "SR 172.220.111.35 Art. 9a Abs. 3", art := "2", sub := [] },
-  { src := "SR 172.220.111.35 Art. 10 Abs. 1", art := "33", sub := ["2", "b"] },
-  { src := "SR 172.220.111.35 Art. 10 Abs. 1", art := "33", sub := ["2"] },
   { src := "SR 172.220.111.35 Art. 10 Abs. 2", art := "88h", sub := [] },
   { src := "SR 172.220.111.35 Art. 10 Abs. 3", art := "88h", sub := [] },
   { src := "SR 172.220.111.4 Art. 1 Abs. 1", art := "1", sub := ["1"] },
@@ -1222,7 +1214,7 @@ theorem repeal_impact_172_220_111_3_2 : impacted repealed_172_220_111_3 cands_17
 def cands_172_220_111_3 : List Cite := cands_172_220_111_3_0 ++ cands_172_220_111_3_1 ++ cands_172_220_111_3_2
 def hits_172_220_111_3 : List Cite := hits_172_220_111_3_0 ++ hits_172_220_111_3_1 ++ hits_172_220_111_3_2
 
-/-- SR 172.220.111.3: exactly 13 of the 434 candidate citations hit a repealed provision. -/
+/-- SR 172.220.111.3: exactly 13 of the 426 candidate citations hit a repealed provision. -/
 theorem repeal_impact_172_220_111_3_exact : impacted repealed_172_220_111_3 cands_172_220_111_3 = hits_172_220_111_3 := by
   simp only [cands_172_220_111_3, hits_172_220_111_3, impacted_append, repeal_impact_172_220_111_3_0, repeal_impact_172_220_111_3_1, repeal_impact_172_220_111_3_2]
 theorem repeal_impact_172_220_111_3_count : (impacted repealed_172_220_111_3 cands_172_220_111_3).length = 13 := by
@@ -1850,7 +1842,7 @@ theorem repeal_impact_173_41_exact : impacted repealed_173_41 cands_173_41 = hit
 theorem repeal_impact_173_41_count : (impacted repealed_173_41 cands_173_41).length = 0 := by
   rw [repeal_impact_173_41_exact]; rfl
 
--- SR 232.14: 16 repealed provision(s), 236 candidate citation(s), 14 hit(s).
+-- SR 232.14: 16 repealed provision(s), 232 candidate citation(s), 14 hit(s).
 def repealed_232_14 : List Target := [
   { art := "25", sub := [] },
   { art := "64", sub := [] },
@@ -2039,10 +2031,6 @@ theorem repeal_impact_232_14_0 : impacted repealed_232_14 cands_232_14_0 = hits_
 def cands_232_14_1 : List Cite := [
   { src := "SR 232.14 Art. 147 [disp_u1]", art := "140e", sub := [] },
   { src := "SR 232.14 Art. 147 [disp_u1]", art := "48", sub := [] },
-  { src := "SR 232.14 Art. 148 [disp_u1]", art := "113", sub := ["1"] },
-  { src := "SR 232.14 Art. 148 [disp_u1]", art := "114", sub := [] },
-  { src := "SR 232.14 Art. 148 [disp_u1]", art := "116", sub := [] },
-  { src := "SR 232.14 Art. 148 [disp_u1]", art := "112", sub := [] },
   { src := "SR 232.14 Art. 149 [disp_u1]", art := "140n", sub := ["1"] },
   { src := "SR 232.14 Art. 149 [disp_u1]", art := "140n", sub := ["1", "b"] },
   { src := "SR 232.141 Art. 1 Abs. 2", art := "86a", sub := [] },
@@ -2139,7 +2127,7 @@ theorem repeal_impact_232_14_1 : impacted repealed_232_14 cands_232_14_1 = hits_
 def cands_232_14 : List Cite := cands_232_14_0 ++ cands_232_14_1
 def hits_232_14 : List Cite := hits_232_14_0 ++ hits_232_14_1
 
-/-- SR 232.14: exactly 14 of the 236 candidate citations hit a repealed provision. -/
+/-- SR 232.14: exactly 14 of the 232 candidate citations hit a repealed provision. -/
 theorem repeal_impact_232_14_exact : impacted repealed_232_14 cands_232_14 = hits_232_14 := by
   simp only [cands_232_14, hits_232_14, impacted_append, repeal_impact_232_14_0, repeal_impact_232_14_1]
 theorem repeal_impact_232_14_count : (impacted repealed_232_14 cands_232_14).length = 14 := by
@@ -5673,13 +5661,13 @@ def cands_831_101_0 : List Cite := [
   { src := "SR 831.101 Art. 56quater Abs. 1", art := "56bis", sub := ["1"] },
   { src := "SR 831.101 Art. 59", art := "122", sub := [] },
   { src := "SR 831.101 Art. 60 Abs. 1", art := "50", sub := [] },
-  { src := "SR 831.101 Art. 60 Abs. 1", art := "56q", sub := [] },
+  { src := "SR 831.101 Art. 60 Abs. 1", art := "56quater", sub := [] },
   { src := "SR 831.101 Art. 67 Abs. 1", art := "122", sub := [] },
   { src := "SR 831.101 Art. 69quater Abs. 1", art := "125bis", sub := [] },
   { src := "SR 831.101 Art. 69quinquies", art := "68", sub := ["3"] },
   { src := "SR 831.101 Art. 71ter Abs. 2", art := "71ter", sub := ["1"] },
   { src := "SR 831.101 Art. 79ter", art := "77", sub := [] },
-  { src := "SR 831.101 Art. 79ter", art := "79b", sub := [] },
+  { src := "SR 831.101 Art. 79ter", art := "79bis", sub := [] },
   { src := "SR 831.101 Art. 99 Abs. 5", art := "99", sub := ["1"] },
   { src := "SR 831.101 Art. 105 Abs. 3", art := "105", sub := ["1"] },
   { src := "SR 831.101 Art. 117 Abs. 1", art := "99", sub := [] },
@@ -5720,13 +5708,13 @@ def cands_831_101_0 : List Cite := [
   { src := "SR 831.201 Art. 1bis Abs. 2", art := "28", sub := [] },
   { src := "SR 831.201 Art. 1bis Abs. 2", art := "30", sub := [] },
   { src := "SR 831.201 Art. 32 Abs. 1", art := "50", sub := [] },
-  { src := "SR 831.201 Art. 32 Abs. 1", art := "53b", sub := [] },
+  { src := "SR 831.201 Art. 32 Abs. 1", art := "53bis", sub := [] },
   { src := "SR 831.201 Art. 33bis Abs. 1", art := "54bis", sub := [] },
   { src := "SR 831.201 Art. 33ter Abs. 2", art := "59", sub := [] },
   { src := "SR 831.201 Art. 33ter Abs. 2", art := "60", sub := [] },
   { src := "SR 831.201 Art. 34", art := "54bis", sub := [] },
   { src := "SR 831.201 Art. 44", art := "122", sub := [] },
-  { src := "SR 831.201 Art. 44", art := "125b", sub := [] },
+  { src := "SR 831.201 Art. 44", art := "125bis", sub := [] },
   { src := "SR 831.201 Art. 54 Abs. 3", art := "159", sub := [] },
   { src := "SR 831.201 Art. 76 Abs. 2", art := "70", sub := [] },
   { src := "SR 831.201 Art. 82 Abs. 1", art := "71", sub := [] },
@@ -5768,7 +5756,7 @@ def cands_831_101_1 : List Cite := [
   { src := "SR 834.11 Art. 42", art := "34", sub := [] },
   { src := "SR 834.11 Art. 42", art := "43", sub := [] },
   { src := "SR 836.21 Art. 1 Abs. 1", art := "49bis", sub := [] },
-  { src := "SR 836.21 Art. 1 Abs. 1", art := "49t", sub := [] },
+  { src := "SR 836.21 Art. 1 Abs. 1", art := "49ter", sub := [] },
   { src := "SR 836.21 Art. 5", art := "49", sub := ["1"] },
   { src := "SR 837.21 Art. 18", art := "11", sub := [] },
   { src := "SR 837.21 Art. 37 Abs. 1", art := "67", sub := ["1"] },

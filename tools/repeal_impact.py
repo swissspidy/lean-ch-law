@@ -18,15 +18,21 @@ Status of each impacted provision:
 * ``temporary_gap``        — the caller is updated, but only after the repeal takes effect;
 * ``caller_expires_first`` — the citing act ceases to apply before the repeal takes effect
                              (jolux:dateNoLongerInForce, or its consolidation ends with no successor);
-* ``caller_amended_text_unpublished`` — the citing act has a consolidation on or before the repeal
-                             date whose text Fedlex has not published yet, so the outcome is unknown;
-* ``transitional_savings`` — a transitional "in der Fassung vom …" clause keeps the old text applicable;
+* ``caller_amended_text_unpublished`` — the citing act has a scheduled consolidation on or before the
+                             repeal date whose text is not in this snapshot, so the outcome is unknown;
+* ``transitional_savings`` — a transitional "in der Fassung vom …" clause keeps the old text applicable,
+                             and the clause covers the caller: it is in the caller's own consolidation,
+                             or the caller is an ordinance whose Ingress rests on the act holding it;
 * ``stale_basis``          — (Ingress only) the act still names the repealed provision, but other cited
                              enabling provisions stay in force, so it keeps a legal basis.
 
+Citations marked ``hist_as`` (they name an older text via an AS footnote) and citations from a
+subdivision path that is not live in the caller are skipped, as in the reference detector.
+
 Lean (`ChLaw/BillLint/RepealImpact.lean`) checks, per target act by `decide`, that the impacted
-citations are exactly the extracted candidate citations into that act that hit a repealed
-provision. It does not prove the citation extraction itself, nor the status classification.
+article citations are exactly the extracted candidate citations into that act that hit a repealed
+provision. Ingress entries are not part of that proof; neither are the citation extraction and the
+status classification.
 """
 
 from __future__ import annotations
@@ -36,11 +42,13 @@ from collections import defaultdict
 from pathlib import Path
 
 import detect_faults as df
-from emit_lean import lean_str, write_now_if_changed
+from emit_lean import lean_str, write_if_changed
 
 _LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
-# Article token as the parser accepts it: "3", "3a", "3bis", and spaced "3 ter" / "3a bis".
-_ART_TOK = rf"\d+[a-z]?(?:\s*{_LATIN}\b)?"
+# Article token as the parser accepts it: "3", "3a", "3bis", and spaced "3 ter" / "3a bis". The
+# Latin suffix is tried before a single letter and the token must end there, so "5bis" is never
+# read as "5b".
+_ART_TOK = rf"\d+(?:\s*{_LATIN}\b|[a-z]\s*{_LATIN}\b|[a-z](?![a-z]))?(?![a-z])"
 _RANGE_END_RE = re.compile(
     rf"({_ART_TOK})\s*(?:–|-|\bbis\b|\bà\b|\ba\b)\s*({_ART_TOK})",
     re.IGNORECASE,
@@ -113,14 +121,49 @@ def _art_index(doc: dict) -> dict[tuple[str, str], dict]:
     return {(_norm(a["num"]), a.get("part", "")): a for a in doc.get("articles", [])}
 
 
+def transitional_scope(
+    preserved: dict[tuple[str, str], set[str]],
+    cur_de: dict[str, dict],
+    catalog: dict,
+) -> dict[tuple[str, str], set[str]]:
+    """(target SR, article) -> SRs of the callers a transitional "in der Fassung vom …" clause covers.
+
+    `preserved` maps each preserved provision to the acts whose scheduled consolidation holds the
+    clause. A clause covers its holder act and the ordinances whose Ingress rests on the holder (the
+    holder is footnoted in the Ingress, with or without an article), and only if it takes effect no
+    later than the repeal. Any other caller of the provision is not shown to be covered, so its
+    break is not suppressed.
+    """
+    active = catalog["active_by_sr"]
+    implementing: dict[str, set[str]] = defaultdict(set)
+    holders = {h for hs in preserved.values() for h in hs}
+    for sr, doc in cur_de.items():
+        for psr in doc.get("preamble_srs", []) or []:
+            if psr in holders and psr != sr:
+                implementing[psr].add(sr)
+    out: dict[tuple[str, str], set[str]] = {}
+    for (t_sr, art), hs in preserved.items():
+        t_date = active.get(t_sr, {}).get("future_date", "") or ""
+        cov: set[str] = set()
+        for h in hs:
+            h_date = active.get(h, {}).get("future_date", "") or ""
+            if not h_date or (t_date and h_date > t_date):
+                continue
+            cov |= {h} | implementing.get(h, set())
+        if cov:
+            out[(t_sr, art)] = cov
+    return out
+
+
 def compute_repeal_impact(
     diffs_by_sr: dict[str, dict],
     cur_de: dict[str, dict],
     fut_de: dict[str, dict],
     catalog: dict,
-    transitional_preserved: set[tuple[str, str]],
+    transitional_covered: dict[tuple[str, str], set[str]],
     introduced: list[dict],
 ) -> dict:
+    """`transitional_covered` is `transitional_scope(...)`: preserved provision -> covered callers."""
     targets = repealed_targets(diffs_by_sr)
     active = catalog["active_by_sr"]
     future_srs = set(fut_de)
@@ -170,6 +213,12 @@ def compute_repeal_impact(
             return nxt
         return ""
 
+    def expired_before(src_sr: str, tdate: str) -> str:
+        """jolux:dateNoLongerInForce of the caller if it is on or before the repeal, else ''. Checked
+        before the caller's own future text: an act that has ceased to apply cites nothing."""
+        gone = active.get(src_sr, {}).get("date_no_longer_in_force", "") or ""
+        return gone if gone and tdate and gone <= tdate else ""
+
     def unchanged_caller_status(src_sr: str, tdate: str) -> tuple[str, str]:
         """Status of a caller that has no scheduled consolidation text of its own."""
         meta = active.get(src_sr, {})
@@ -185,6 +234,26 @@ def compute_repeal_impact(
             return "caller_amended_text_unpublished", nxt
         return "breaks", ""
 
+    def usable_citations(art: dict) -> list[dict]:
+        """Citations of `art` as the reference detector uses them: skip those from a subdivision path
+        that is not live in the caller, and those naming an older text ("hist_as"), including other
+        citations of the same article to an article it cites historically."""
+        hist = set()
+        for c in art.get("citations") or []:
+            if c.get("hist_as"):
+                hist.add((c.get("dst_sr", ""), _norm(c.get("dst_art", ""))))
+        out = []
+        for c in art.get("citations") or []:
+            sp = c.get("src_path", "") or ""
+            if sp:
+                exists, live, _ = df.sub_status(art, sp)
+                if not (exists and live):
+                    continue
+            if c.get("hist_as") or (c.get("dst_sr", ""), _norm(c.get("dst_art", ""))) in hist:
+                continue
+            out.append(c)
+        return out
+
     def hit_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
         """Endpoints of citation c that can denote a main-body article of c's target act. A same-act
         citation from a non-main part (Schlusstitel, annex) that names an article of its own part
@@ -197,14 +266,17 @@ def compute_repeal_impact(
     def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
                       tgt_sub: str) -> tuple[str, str]:
         tdate = fdate.get(dst_sr, "")
-        if (dst_sr, tgt_art) in transitional_preserved:
+        if src_sr in transitional_covered.get((dst_sr, tgt_art), ()):
             return "transitional_savings", ""
+        gone = expired_before(src_sr, tdate)
+        if gone:
+            return "caller_expires_first", gone
         if src_sr in future_srs:
             fa = fut_index[src_sr].get((src_art, part))
             fut_part_lk = fut_part_lookups.get(src_sr, {})
             still = False
             if fa is not None and fa.get("status") == "inForce":
-                for c in fa.get("citations") or []:
+                for c in usable_citations(fa):
                     if c.get("dst_sr") != dst_sr:
                         continue
                     # still names the repealed provision (or a part of it), even if re-pointed
@@ -237,7 +309,7 @@ def compute_repeal_impact(
             src_art = _norm(a["num"])
             part = a.get("part", "")
             per_target: dict[tuple[str, str, str], set[tuple[str, str]]] = defaultdict(set)
-            for c in a.get("citations") or []:
+            for c in usable_citations(a):
                 dst_sr = c.get("dst_sr", "")
                 if dst_sr not in targets:
                     continue
@@ -269,13 +341,19 @@ def compute_repeal_impact(
     bases_by_sr = {sr: df.ingress_enabling_bases(doc, cur_de, abbr_map) for sr, doc in cur_de.items()}
     fut_bases = {sr: df.ingress_enabling_bases(doc, {**cur_de, **fut_de}, abbr_map) for sr, doc in fut_de.items()}
 
+    def base_paths(b: dict) -> list[str]:
+        return b.get("paths", b["subs"])
+
     def base_hits(b: dict) -> list[tuple[str, str]]:
-        """Every repeal target an enabling base names: the whole article, or each cited paragraph."""
+        """Every repeal target an enabling base names: the whole article, or a cited path at or
+        below the repealed one (a base citing Abs. 2 lit. b is hit by a repeal of Abs. 2 or of
+        Abs. 2 lit. b, not of Abs. 2 lit. a; a base citing all of Abs. 2 is not hit by a repeal of
+        lit. b alone)."""
         out = []
         for t_art, t_sub in targets.get(b["parent_sr"], []):
             if b["art"] != t_art:
                 continue
-            if not t_sub or ("/" not in t_sub and t_sub in b["subs"]):
+            if not t_sub or any(_sub_hit(t_sub, p) for p in base_paths(b)):
                 out.append((t_art, t_sub))
         return out
 
@@ -285,8 +363,9 @@ def compute_repeal_impact(
         hits = base_hits(b)
         if any(not t_sub for _, t_sub in hits):
             return False
-        remaining = [sp for sp in b["subs"] if sp not in {t_sub for _, t_sub in hits}]
-        if b["subs"] and not remaining:
+        paths = base_paths(b)
+        remaining = [sp for sp in paths if not any(_sub_hit(t_sub, sp) for _, t_sub in hits)]
+        if paths and not remaining:
             return False
         pdoc = fut_de.get(b["parent_sr"]) or cur_de.get(b["parent_sr"])
         if not pdoc:
@@ -295,7 +374,7 @@ def compute_repeal_impact(
                     if a.get("part", "") == "" and b["art"] in {_norm(x) for x in a.get("expanded_nums", [a["num"]])}), None)
         if art is None or art.get("status") != "inForce":
             return False
-        if not b["subs"]:
+        if not paths:
             return True
         return any(df.sub_status(art, sp)[1] for sp in remaining)
 
@@ -314,8 +393,11 @@ def compute_repeal_impact(
             tdate = fdate.get(dst_sr, "")
             when = ""
             live_left = live_cur
-            if (dst_sr, t_art) in transitional_preserved:
+            gone = expired_before(src_sr, tdate)
+            if src_sr in transitional_covered.get((dst_sr, t_art), ()):
                 status = "transitional_savings"
+            elif gone:
+                status, when = "caller_expires_first", gone
             elif src_sr in future_srs:
                 still = any((t_art, t_sub) in base_hits(fb) for fb in fut_bases.get(src_sr, [])
                             if fb["parent_sr"] == dst_sr)
@@ -384,7 +466,8 @@ def compute_repeal_impact(
         "by_status": dict(sorted(by_status.items())),
         "breaks": len(breaks),
         "breaks_cross_act": sum(1 for e in breaks if not e["same_act"]),
-        "ingress_loses_all_bases": sum(1 for e in breaks if e["via"] == "ingress"),
+        # distinct Ingresses (an Ingress losing two cited paragraphs yields two break entries)
+        "ingress_loses_all_bases": len({e["src_sr"] for e in breaks if e["via"] == "ingress"}),
         "breaks_caught_by_lint": sum(1 for e in breaks if e["caught_by_lint"]),
         "breaks_not_caught_by_lint": sum(1 for e in breaks if not e["caught_by_lint"]),
     }
@@ -495,5 +578,5 @@ def emit_repeal_impact_lean(path: Path, impact: dict) -> int:
         lines.append("")
         n += 1
     lines.append("end ChLaw.BillLint.RepealImpact")
-    write_now_if_changed(path, "\n".join(lines) + "\n")
+    write_if_changed(path, "\n".join(lines) + "\n")
     return n

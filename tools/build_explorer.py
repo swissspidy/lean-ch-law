@@ -246,8 +246,8 @@ def main(args: argparse.Namespace) -> None:
       --primary: #dc2626;
       --primary-foreground: #ffffff;
       --error: #dc2626;
-      --success: #16a34a;
-      --warning: #d97706;
+      --success: #15803d;
+      --warning: #b45309;
     }}
     @media (prefers-color-scheme: dark) {{
       :root:not([data-theme="light"]) {{
@@ -569,9 +569,10 @@ def main(args: argparse.Namespace) -> None:
             {ri_sum.get("impacted_source_provisions", 0):,} live provisions or Ingresses, of which
             <strong>{ri_sum.get("breaks", 0):,} still break</strong> ({ri_sum.get("breaks_source_provisions", 0):,} provisions) once all scheduled consolidations apply
             ({ri_sum.get("breaks_not_caught_by_lint", 0):,} not caught by the reference detectors above).
-            The rest are updated by the caller's own consolidation, expire first, or are kept by transitional clauses.
-            <code>RepealImpact.lean</code> checks the citation matching per act by <code>decide</code> ({ri_sum.get("lean_theorems", 0):,} theorems);
-            the status column is an executable classification.</p>
+            The status column gives the outcome of every other row.
+            <code>RepealImpact.lean</code> checks by <code>decide</code>, per target act with candidate citations ({ri_sum.get("lean_theorems", 0):,} acts),
+            that filtering its extracted article-citation endpoints by the repealed provisions yields exactly the generated hit list.
+            It does not check the deduplicated rows below; the Ingress rows and the status column are executable classifications.</p>
         </div>
         <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
           <table class="w-full text-xs border-collapse">
@@ -1110,7 +1111,7 @@ def main(args: argparse.Namespace) -> None:
         breaks: ["still breaks", "text-[var(--error)] font-medium"],
         stale_basis: ["stale Ingress item (other bases remain)", "text-[var(--warning)]"],
         temporary_gap: ["caller updated later (gap)", "text-[var(--warning)]"],
-        caller_amended_text_unpublished: ["caller amended, text not yet published", "text-[var(--muted-foreground)]"],
+        caller_amended_text_unpublished: ["scheduled caller amendment; text not in this snapshot", "text-[var(--muted-foreground)]"],
         caller_updated: ["caller updated", "text-[var(--success)]"],
         caller_expires_first: ["caller expires first", "text-[var(--muted-foreground)]"],
         transitional_savings: ["transitional clause", "text-[var(--muted-foreground)]"],

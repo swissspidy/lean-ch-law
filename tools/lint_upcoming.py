@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import detect_faults as df
 import parse_akn as pa
 import repeal_impact as ri
-from emit_lean import lean_str, status_lean, write_now_if_changed
+from emit_lean import lean_str, publish_outputs, status_lean, write_if_changed
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -101,12 +101,17 @@ def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
 
 
 def _dedup_subs(subs: list[list[str]]) -> list[tuple[str, str]]:
-    out = []
-    seen = set()
+    """One entry per path, in first-occurrence order. When a path occurs twice (a repealed
+    paragraph 1 kept next to a new live paragraph 1) the in-force occurrence wins, as in
+    `detect_faults.sub_status`, so the Lean model sees the same live subdivision the detector did."""
+    out: list[tuple[str, str]] = []
+    pos: dict[str, int] = {}
     for p, st in subs:
-        if p not in seen:
-            seen.add(p)
+        if p not in pos:
+            pos[p] = len(out)
             out.append((p, st))
+        elif st == "inForce" and out[pos[p]][1] != "inForce":
+            out[pos[p]] = (p, st)
     return out
 
 
@@ -193,14 +198,18 @@ def _build_title_index(catalog: dict) -> list[tuple[str, str]]:
     return unique_titles
 
 
-def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> set[tuple[str, str]]:
+def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tuple[str, str], set[str]]:
     """Detect repealed/changed articles explicitly preserved in effect by a future consolidation's
-    <transitional> 'in der Fassung vom ...' clause using generic SR/abbreviation/catalog resolution."""
+    <transitional> 'in der Fassung vom ...' clause using generic SR/abbreviation/catalog resolution.
+    Returns (target SR, article) -> SRs of the acts whose consolidation holds the clause; which
+    callers a clause covers is decided by `repeal_impact.transitional_scope`."""
     abbr_map = pa.build_global_abbr_map(catalog, "de")
     title_index = _build_title_index(catalog)
-    preserved: set[tuple[str, str]] = set()
+    preserved: dict[tuple[str, str], set[str]] = {}
     if not xml_fut_de.exists():
         return preserved
+    # (holder SR, normalized clause segment, article, target SR, resolved explicitly?)
+    records: list[tuple[str, str, str, str, bool]] = []
 
     def _replace_note(m: re.Match) -> str:
         note_txt = re.sub(r"<[^>]+>", "", m.group(0))
@@ -255,10 +264,18 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> set[tupl
                             break
 
                 # 4. Self-reference ("dieses Gesetzes" / "dieser Verordnung") or fallback to current act
+                explicit = target_sr is not None
                 if target_sr is None:
                     target_sr = sr_f
-                preserved.add((target_sr, anum_p))
+                records.append((sr_f, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit))
 
+    # An amending decree's transitional clause is inserted verbatim into every act it amends, so an
+    # identical clause segment is held by every act whose consolidation contains it.
+    holders_by_seg: dict[str, set[str]] = defaultdict(set)
+    for holder, seg, _a, _t, _ex in records:
+        holders_by_seg[seg].add(holder)
+    for _holder, seg, a, t, _ex in records:
+        preserved.setdefault((t, a), set()).update(holders_by_seg[seg])
     return preserved
 
 
@@ -672,7 +689,7 @@ def emit_upcoming_lean(
         })
 
     lines.append("end ChLaw.BillLint.Upcoming")
-    write_now_if_changed(out_path, "\n".join(lines) + "\n")
+    write_if_changed(out_path, "\n".join(lines) + "\n")
     if skipped_not_in_baseline:
         print(f"Upcoming.lean: {len(skipped_not_in_baseline)} breaking citations not in the live baseline (not modelled as proofs): {skipped_not_in_baseline[:5]}")
     return verified_cases, verified_fault_keys
@@ -775,6 +792,9 @@ def main():
 
     # Detect repealed/changed articles explicitly preserved by future <transitional> clauses
     transitional_preserved = _collect_transitional_preserved(data_dir / "xml_future" / "de", catalog)
+    # A savings clause suppresses a break only for the callers it covers (holder act and the
+    # ordinances resting on it, taking effect by the repeal); other callers keep their finding.
+    transitional_covered = ri.transitional_scope(transitional_preserved, cur_by_lang["de"], catalog)
 
     # Filter out sunsetting callers and transitional savings clauses; classify impact_type
     introduced = []
@@ -801,7 +821,7 @@ def main():
         ):
             excluded_sunsetting_callers += 1
             continue
-        if is_ref_like and (dst_sr, dst_art) in transitional_preserved:
+        if is_ref_like and f["sr"] in transitional_covered.get((dst_sr, dst_art), ()):
             excluded_transitional_savings += 1
             continue
         if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:
@@ -857,7 +877,7 @@ def main():
     # 6. Repeal impact: every live provision that cites (or rests on) a provision a scheduled
     #    consolidation repeals, classified; plus ChLaw/BillLint/RepealImpact.lean
     impact = ri.compute_repeal_impact(
-        diffs_by_sr, cur_by_lang["de"], fut_by_lang["de"], catalog, transitional_preserved, introduced
+        diffs_by_sr, cur_by_lang["de"], fut_by_lang["de"], catalog, transitional_covered, introduced
     )
     impact["summary"]["lean_theorems"] = ri.emit_repeal_impact_lean(ROOT / "ChLaw/BillLint/RepealImpact.lean", impact)
     for e in impact["entries"]:
@@ -922,9 +942,10 @@ def main():
         "elapsed_sec": round(time.time() - t0, 2),
     }
 
-    (results_dir / "future_amendments.json").write_text(
-        json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    # Upcoming.lean, RepealImpact.lean and the report are staged and published together, each by
+    # temp file + rename, only once every step above has succeeded.
+    write_if_changed(results_dir / "future_amendments.json", json.dumps(out, ensure_ascii=False, indent=2))
+    publish_outputs()
     print("\n=== UPCOMING FEDLEX CONSOLIDATIONS LINT SUMMARY ===")
     print(json.dumps({k: v for k, v in out.items() if k not in ("introduced_faults", "resolved_faults", "acts", "repeal_impact")}, indent=2, ensure_ascii=False))
     print("Repeal impact:", json.dumps(impact["summary"], ensure_ascii=False))
