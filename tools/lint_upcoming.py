@@ -41,6 +41,7 @@ def fault_key(f: dict) -> tuple:
     return (
         f["kind"],
         f["sr"],
+        f.get("part", ""),
         f.get("art_num", ""),
         ev.get("type", ""),
         ev.get("dst_sr") or f.get("dst_sr", ""),
@@ -381,6 +382,12 @@ def emit_upcoming_lean(
             dst_art_num = ev.get("dst_art", "")
             dst_path = ev.get("path", "")
 
+            # The proof slice models main-body articles only (keyed by SR and number, like the
+            # baseline refs): a finding from a Schlusstitel or annex article is not attributed to a
+            # main-body article that happens to share its number.
+            if f.get("part", ""):
+                skipped_not_in_baseline.append((src_sr, f.get("part", ""), src_art_num, dst_sr, dst_art_num, dst_path))
+                continue
             # Load source article from LIVE baseline corpus (docs_cur_de)
             src_doc = docs_cur_de.get(src_sr)
             if not src_doc:

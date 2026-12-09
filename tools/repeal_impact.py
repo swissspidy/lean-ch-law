@@ -57,7 +57,7 @@ _RANGE_END_RE = re.compile(
 # articles that the parser folds into one citation record (dst_art = first). Not used when the
 # citation names a paragraph (then "und 5" lists paragraphs, not articles).
 _ART_LIST_RE = re.compile(
-    rf"^\s*(?:Art(?:ikel|icles?|icoli|icolo|\.)?)\s*({_ART_TOK})((?:\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*{_ART_TOK})+)",
+    rf"^\s*(?:Art(?:ikel[ns]?|icles?|icoli|icolo|\.)?)\s*({_ART_TOK})((?:\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*{_ART_TOK})+)",
     re.IGNORECASE,
 )
 _SUB_MARKER_RE = re.compile(r"\b(?:Abs\.|Absatz|Absätze|al\.|alinéa|cpv\.|capoverso|Bst\.|let\.|lett\.|Ziff\.|ch\.|n\.)", re.IGNORECASE)
@@ -69,7 +69,8 @@ def _norm(x: str) -> str:
 
 def _endpoints(cit: dict) -> list[tuple[str, str]]:
     """(article, sub-path) endpoints a citation names. A range adds its end article (no sub); an
-    explicit article list ("Artikel 3 und 5") adds every listed article."""
+    explicit article list ("Artikel 3 und 5", or the parser's `list_arts` for "Art. 3, 7 und 9")
+    adds every listed article."""
     eps = [(_norm(cit.get("dst_art", "")), cit.get("dst_sub", "") or "")]
     raw = cit.get("raw", "")
     if cit.get("is_range"):
@@ -85,6 +86,11 @@ def _endpoints(cit: dict) -> list[tuple[str, str]]:
                 t = _norm(tok)
                 if t and (t, "") not in eps:
                     eps.append((t, ""))
+    if not eps[0][1] and not cit.get("is_range"):
+        for tok in cit.get("list_arts") or []:
+            t = _norm(tok)
+            if t and (t, "") not in eps:
+                eps.append((t, ""))
     return [e for e in eps if e[0]]
 
 
@@ -357,9 +363,10 @@ def compute_repeal_impact(
                 out.append((t_art, t_sub))
         return out
 
-    def base_live_at_repeal(b: dict) -> bool:
-        """The enabling provision is in force in the parent act's text at the repeal date (its
-        published future text if it has one, else the current text) and is not itself repealed."""
+    def base_live_at_repeal(b: dict, at: str = "") -> bool:
+        """The enabling provision is in force and not itself repealed in the parent act's text. With
+        no `at`, the final text (published future text if any, else current), like every status here
+        ("after all scheduled consolidations apply"); with `at`, the text applicable on that date."""
         hits = base_hits(b)
         if any(not t_sub for _, t_sub in hits):
             return False
@@ -367,7 +374,9 @@ def compute_repeal_impact(
         remaining = [sp for sp in paths if not any(_sub_hit(t_sub, sp) for _, t_sub in hits)]
         if paths and not remaining:
             return False
-        pdoc = fut_de.get(b["parent_sr"]) or cur_de.get(b["parent_sr"])
+        pdoc = fut_de.get(b["parent_sr"])
+        if pdoc is None or (at and (fdate.get(b["parent_sr"], "") or "9999") > at):
+            pdoc = cur_de.get(b["parent_sr"])
         if not pdoc:
             return False
         art = next((a for a in pdoc.get("articles", [])
@@ -384,10 +393,16 @@ def compute_repeal_impact(
         hit_only = [(b, h) for b in bases for h in base_hits(b)]
         if not hit_only:
             continue
-        # Alternative bases: from the Ingress that applies at the repeal (published future Ingress of
-        # the caller if it has one), counting only provisions still in force then.
+        # Alternative bases once all scheduled consolidations apply: from the caller's final Ingress
+        # (published future Ingress if it has one), counting provisions in force in the parents'
+        # final texts. `other_live_bases_at_repeal` gives the same count on the repeal date itself.
         live_cur = sum(1 for b in bases if base_live_at_repeal(b))
         live_fut = sum(1 for b in fut_bases.get(src_sr, []) if base_live_at_repeal(b))
+
+        def live_on(day: str) -> int:
+            cdate = fdate.get(src_sr, "")
+            ing = fut_bases.get(src_sr, []) if (src_sr in future_srs and cdate and day and cdate <= day) else bases
+            return sum(1 for b in ing if base_live_at_repeal(b, day or "9999"))
         for b, (t_art, t_sub) in hit_only:
             dst_sr = b["parent_sr"]
             tdate = fdate.get(dst_sr, "")
@@ -429,6 +444,7 @@ def compute_repeal_impact(
                 "future_date": tdate,
                 "same_act": False,
                 "other_live_bases": live_left,
+                "other_live_bases_at_repeal": live_on(tdate),
                 "caught_by_lint": (src_sr, dst_sr) in intro_ingress,
             })
 

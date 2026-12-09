@@ -5952,18 +5952,18 @@
       "repealed_subdivisions": 331,
       "target_acts": 76,
       "targets_with_inbound": 51,
-      "impacted_provisions": 89,
+      "impacted_provisions": 90,
       "impacted_source_provisions": 79,
       "breaks_source_provisions": 16,
       "by_via": {
-        "citation": 85,
+        "citation": 86,
         "ingress": 4
       },
       "by_status": {
         "breaks": 19,
         "caller_amended_text_unpublished": 1,
         "caller_expires_first": 13,
-        "caller_updated": 49,
+        "caller_updated": 50,
         "stale_basis": 2,
         "transitional_savings": 5
       },
@@ -6112,6 +6112,14 @@
         "breaks": 0
       },
       {
+        "target": "SR 641.71 Art. 34a",
+        "sr": "641.71",
+        "abbr": "",
+        "future_date": "2027-01-01",
+        "impacted": 4,
+        "breaks": 0
+      },
+      {
         "target": "SR 919.117.71 Art. 20a",
         "sr": "919.117.71",
         "abbr": "ISLV",
@@ -6139,14 +6147,6 @@
         "target": "SR 232.14 Art. 60 Abs. 1bis",
         "sr": "232.14",
         "abbr": "PatG",
-        "future_date": "2027-01-01",
-        "impacted": 3,
-        "breaks": 0
-      },
-      {
-        "target": "SR 641.71 Art. 34a",
-        "sr": "641.71",
-        "abbr": "",
         "future_date": "2027-01-01",
         "impacted": 3,
         "breaks": 0
@@ -6447,6 +6447,7 @@
         "future_date": "2027-01-01",
         "same_act": false,
         "other_live_bases": 0,
+        "other_live_bases_at_repeal": 0,
         "caught_by_lint": true,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/333/de"
       },
@@ -6800,6 +6801,7 @@
         "future_date": "2032-07-01",
         "same_act": false,
         "other_live_bases": 0,
+        "other_live_bases_at_repeal": 0,
         "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/516/de"
       },
@@ -6881,6 +6883,7 @@
         "future_date": "2027-01-01",
         "same_act": false,
         "other_live_bases": 1,
+        "other_live_bases_at_repeal": 1,
         "caught_by_lint": true,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/489/de"
       },
@@ -7514,6 +7517,22 @@
         "status_date": "2027-01-01",
         "src_sr": "641.71",
         "src_abbr": "",
+        "src_site": "SR 641.71 Art. 33a",
+        "src_eid": "art_33_a",
+        "dst_sr": "641.71",
+        "dst_abbr": "",
+        "target": "SR 641.71 Art. 34a",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_33_a"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "641.71",
+        "src_abbr": "",
         "src_site": "SR 641.71 Art. 34",
         "src_eid": "art_34",
         "dst_sr": "641.71",
@@ -7586,6 +7605,7 @@
         "future_date": "2027-01-01",
         "same_act": false,
         "other_live_bases": 9,
+        "other_live_bases_at_repeal": 9,
         "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de"
       },
@@ -7815,5 +7835,5 @@
       }
     ]
   },
-  "elapsed_sec": 57.44
+  "elapsed_sec": 60.23
 }

@@ -933,6 +933,24 @@ def _last_sentence_prefix(s: str) -> str:
     return s
 
 
+# Comma-separated article list continuing a citation: "Art. 3, 7 und 9 des …" (the citation pattern
+# itself stops at the comma, so the record covers Art. 3 only). Recorded as `list_arts` for the
+# repeal-impact scan; it does not create extra references. Only bare article numbers, ending in a
+# conjunction, and followed by an act designation, a verb or punctuation (not a unit or a noun).
+_ART_COMMA_LIST_RE = {
+    lang: re.compile(
+        rf"^((?:\s*,\s*{ART_NUM_PAT})+\s*,?\s*(?:{conj})\s+{ART_NUM_PAT})"
+        rf"(?=\s*(?:{follow}|\[\[SR:|[.;,)]|$|[A-ZÄÖÜ]{{2,}}))",
+        re.IGNORECASE if lang != "de" else 0,
+    )
+    for lang, conj, follow in (
+        ("de", r"und|oder|sowie", r"des\b|der\b|dieses\b|dieser\b|gilt\b|gelten\b|ist\b|sind\b|findet\b|finden\b|bleibt\b|bleiben\b|sinngemäss\b|entsprechend\b"),
+        ("fr", r"et|ou", r"de\s+la\b|du\b|de\s+l['’]|des\b|de\s+cette\b|de\s+ce\b|s['’]appliqu|est\b|sont\b"),
+        ("it", r"e|o", r"della\b|del\b|dell['’]|dello\b|di\s+questa\b|di\s+questo\b|si\s+applica|è\b|sono\b"),
+    )
+}
+
+
 _LIST_CONT_RE = {
     lang: re.compile(
         rf"^(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)(?:[\s,–-]+{tok})*[\s,–-]*$",
@@ -1652,6 +1670,13 @@ def extract_citations_from_text(
         }
         if is_hist_as:
             cit_entry["hist_as"] = True
+        if not dst_sub and not is_range:
+            m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
+            if m_list:
+                cit_entry["list_arts"] = [
+                    re.sub(r"\s+", "", t).lower()
+                    for t in re.findall(ART_NUM_PAT, m_list.group(1), re.IGNORECASE)
+                ]
         cits.append(cit_entry)
         cit_meta.append((m.end(), explicit_own))
 

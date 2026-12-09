@@ -1118,7 +1118,10 @@ def main(args: argparse.Namespace) -> None:
       }};
       document.getElementById("future-impact-body").innerHTML = (FUTURE.repeal_impact || []).map(e => {{
         const [txt, cls] = label[e.status] || [e.status, ""];
-        const note = e.status === "breaks" && !e.caught_by_lint ? " · not caught by reference detectors" : "";
+        let note = e.status === "breaks" && !e.caught_by_lint ? " · not caught by reference detectors" : "";
+        if (e.via === "ingress" && e.other_live_bases_at_repeal !== undefined && e.other_live_bases_at_repeal !== e.other_live_bases) {{
+          note += ` · ${{e.other_live_bases_at_repeal}} other live basis(es) on the repeal date`;
+        }}
         const when = e.status_date ? ` (${{esc(e.status_date)}})` : "";
         return `
         <tr>

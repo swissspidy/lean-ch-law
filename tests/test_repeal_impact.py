@@ -6,6 +6,7 @@ Synthetic tests cover every status; corpus tests pin real findings in results/fu
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import pytest
 
@@ -304,3 +305,67 @@ def test_repeal_impact_lean_hits_match_json(future_amendments, repo_root):
                   for e in _entries(future_amendments) if e["via"] == "citation"}
     assert lean_pairs == json_pairs
     assert "sorry" not in txt and "native_decide" not in txt
+
+
+def test_repeal_impact_parser_lists_reach_the_report():
+    """Parser to report: "Art. 3, 7 und 5" (comma list -> list_arts) and "Artikeln 3 und 5" (raw)."""
+    import parse_akn as pa
+    nums = {str(i) for i in range(1, 20)}
+    texts = {
+        "900.50": "Gemäss Art. 3, 7 und 5 des Testgesetzes [[SR:900.1]] gilt dies.",
+        "900.51": "Nach den Artikeln 3 und 5 des Testgesetzes [[SR:900.1]] gilt dies.",
+        "900.52": "Gemäss Art. 3, 7 und 9 des Testgesetzes [[SR:900.1]] gilt dies.",   # 5 not listed
+    }
+    extra_cur = {}
+    for sr, t in texts.items():
+        cits = pa.extract_citations_from_text(t, "de", sr, "1", "", {}, own_art_nums=nums, max_own_art_int=19)
+        assert cits and all(c["dst_sr"] == TARGET and c["dst_art"] == "3" for c in cits), cits
+        extra_cur[sr] = _doc(sr, [_art("1", cits)])
+    diffs, cur, fut, cat, trans = _world(extra_cur, None, {sr: _meta() for sr in extra_cur})
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    t5 = f"SR {TARGET} Art. 5"
+    assert _status(res, "SR 900.50 Art. 1", t5) == "breaks"
+    assert _status(res, "SR 900.51 Art. 1", t5) == "breaks"
+    assert not [e for e in res["entries"] if e["src_sr"] == "900.52"]
+    assert ("SR 900.50 Art. 1", "5", "") in res["_candidates"][TARGET]
+
+
+def test_upcoming_proof_attribution_is_part_aware():
+    """A Schlusstitel Art. 1 finding is not proved via a main-body Art. 1 that cites the same target."""
+    import lint_upcoming as lu
+    def art(num, cits=(), part="", subs=()):
+        return dict(_art(num, cits, part=part), subs=[list(x) for x in subs], expanded_nums=[num], eid=f"art_{num}")
+    tgt_cur = _doc(TARGET, [art("5", subs=[("1", "inForce"), ("2", "inForce")])])
+    tgt_fut = _doc(TARGET, [art("5", subs=[("1", "inForce")])])
+    main1 = art("1", [_cit(TARGET, "5", "2")])
+    sch1 = art("1", part="schlt")
+    caller = _doc("900.60", [main1, sch1])
+    base = {"family": "reference", "kind": "danglingRef", "sr": "900.60", "art_num": "1", "dst_sr": TARGET,
+            "site": "SR 900.60 Art. 1", "detail": "", "quote": "", "impact_type": "cross_act_unmodified_caller",
+            "evidence": {"type": "missingSub", "dst_sr": TARGET, "dst_art": "5", "path": "2"}}
+    f_main = dict(base, part="")
+    f_sch = dict(base, part="schlt", site="SR 900.60 Art. 1 [schlt]")
+    assert lu.fault_key(f_main) != lu.fault_key(f_sch)
+    diffs = {TARGET: {"repealed_arts": [], "removed_arts": [], "repealed_subs": [("5", "2")],
+                      "added_arts": [], "modified_arts": ["5"], "added_subs": []}}
+    valid = [{"src_sr": "900.60", "src_part": "", "src_art": "1", "src_path": "", "dst_sr": TARGET,
+              "dst_part": "", "dst_art": "5", "dst_path": "2"}]
+    cat = {"active_by_sr": {TARGET: _meta(future_date="2027-01-01"), "900.60": _meta()}}
+    for flist, proved in (([f_sch], False), ([f_main], True)):
+        _, keys = lu.emit_upcoming_lean(Path("/nonexistent/Upcoming.lean"), diffs, {TARGET: tgt_cur, "900.60": caller},
+                                        {TARGET: tgt_fut}, flist, flist, {TARGET}, valid, cat)
+        assert (lu.fault_key(flist[0]) in keys) is proved
+    import emit_lean as el
+    el._PENDING_WRITES.clear()
+
+
+def test_repeal_impact_ingress_counts_bases_on_the_repeal_date():
+    """Status is the final state; `other_live_bases_at_repeal` uses the Ingress and parent texts that
+    apply on the repeal date (a later caller Ingress dropping the companion does not apply yet)."""
+    extra_cur = {"900.70": _doc("900.70", [_art("1")], "gestützt auf die Artikel 5 und 9 des Testgesetzes, verordnet:", [TARGET])}
+    extra_fut = {"900.70": _doc("900.70", [_art("1")], "gestützt auf Artikel 5 des Testgesetzes, verordnet:", [TARGET])}
+    diffs, cur, fut, cat, trans = _world(extra_cur, extra_fut, {"900.70": _meta(future_date="2028-01-01")})
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    e = next(x for x in res["entries"] if x["src_sr"] == "900.70")
+    assert e["status"] == "breaks" and e["other_live_bases"] == 0
+    assert e["other_live_bases_at_repeal"] == 1
