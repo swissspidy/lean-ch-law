@@ -43,17 +43,48 @@ DEADLINE_RE_DE = re.compile(
     re.IGNORECASE,
 )
 
-# Parentheses check matching ChLaw.Kernel.Fault.parensUnbalanced exactly!
-def parens_unbalanced(s: str) -> bool:
-    q = None
+def guillemets_unbalanced(s: str) -> bool:
+    """Nesting-aware balance check for Swiss guillemets «...» (matches ChLaw.Kernel.Fault.guillemetsUnbalanced)."""
     d = 0
     for c in s:
-        if q is not None:
+        if c == "«":
+            d += 1
+        elif c == "»":
+            if d == 0:
+                return True
+            d -= 1
+    return d != 0
+
+
+# Parentheses check matching ChLaw.Kernel.Fault.parensUnbalanced!
+def parens_unbalanced(s: str) -> bool:
+    """Parentheses balance check outside balanced standard/guillemet quotes.
+    When guillemets are unbalanced, check raw parentheses directly so unclosed « never masks balanced (...)."""
+    if guillemets_unbalanced(s):
+        d = 0
+        for c in s:
+            if c == "(":
+                d += 1
+            elif c == ")":
+                if d == 0:
+                    return True
+                d -= 1
+        return d != 0
+    q = None
+    g_depth = 0
+    d = 0
+    for c in s:
+        if g_depth > 0:
+            if c == "«":
+                g_depth += 1
+            elif c == "»":
+                g_depth -= 1
+        elif q is not None:
             if c == q:
                 q = None
         else:
             if c == "«":
-                q = "»"
+                g_depth = 1
             elif c == "„":
                 q = "“"
             elif c == "“":
@@ -70,8 +101,8 @@ def parens_unbalanced(s: str) -> bool:
 
 
 def has_inline_list_paren(s: str) -> bool:
-    """Avoid flagging Swiss inline numbering like 'a)' or '1)' inside prose."""
-    return bool(re.search(r"(?:^|\s)[a-z0-9]{1,2}\)", s))
+    """Avoid flagging Swiss inline numbering ('a)', '1)') or footnote asterisk markers ('*)', e.g. VRV Art. 19)."""
+    return bool(re.search(r"(?:^|\s)[a-z0-9]{1,2}\)|(?<!\()(?<!\*)\*\)", s))
 
 
 ENACTMENT_TITLE_RE = re.compile(
@@ -85,9 +116,36 @@ REPEAL_CLAUSE_RE = re.compile(
     r"\b(?:wird|werden)\s+(?:aufgehoben|geändert|ersetzt)\b|\bAufhebung\s+(?:bisherigen|anderen)\s+Rechts\b",
     re.IGNORECASE,
 )
+_ACTIVE_REPEAL_OR_SAVINGS_RE = re.compile(
+    r"\b(?:hebt|heben)\b[^.;]{0,260}\b(?:Gesetz|Verordnung|Beschluss|Erlass|Reglement|Artikel|Bestimmung)[^.;]{0,160}\bauf\b|"
+    r"\bbleib(?:t|en)\s+(?:weiterhin\s+)?in\s+Kraft\b|"
+    r"\bbleib(?:t|en)\b(?:[^.;]|\d\.){0,140}\b(?:anwendbar|massgebend|geltend)\b|"
+    r"\bg(?:ilt|elten)\s+weiterhin\b",
+    re.IGNORECASE,
+)
+_REPEAL_SAVINGS_HEADING_RE = re.compile(
+    r"^(?:Aufhebung\s+(?:von|des|der|bisherigen|anderen)\b|Weitergeltung\b)",
+    re.IGNORECASE,
+)
+_HIST_VERSION_RE = re.compile(
+    r"\b(?:des\s+bisherigen\s+Rechts|in\s+der\s+Fassung\s+vom\s+\d+|"
+    r"in\s+der\s+(?:bis|am|vom|vor)\s+(?:[^.;]|\d\.){1,45}\s+geltenden\s+Fassung|"
+    r"dans\s+sa\s+teneur\s+(?:du|en\s+vigueur\s+(?:jusqu['’]au|au|le))|"
+    r"nel\s+tenore\s+(?:del|in\s+vigore\s+(?:fino\s+al|al)))\b",
+    re.IGNORECASE,
+)
+_HIST_SNAPSHOT_RE = re.compile(
+    r"\(\s*Stand\s+(?:am|vom|bei\s+Inkrafttreten)\b",
+    re.IGNORECASE,
+)
+_GRANDFATHER_TRANS_RE = re.compile(
+    r"(?:\bbei(?:m|\s+dem)?\s+Inkrafttreten\b(?:[^.;]|\d\.){0,160}\büber\s+eine\s+(?:Anerkennung|Bewilligung|Zulassung|Genehmigung|Ermächtigung)\b|"
+    r"\bnach\s+(?:altem|bisherigem)\s+Recht\s+(?:erteilt|bewilligt|anerkannt|zugelassen|genehmigt)\w*\b)",
+    re.IGNORECASE,
+)
 
 TRANSITIONAL_TEXT_RE = re.compile(
-    r"\b(?:Übergangsbestimm\w*|Übergangsfrist\w*|Übergangszeit\w*|Übergangsregelung\w*|Schlussbestimm\w*|"
+    r"\b(?:Übergangsbestimm\w*|Übergangsrecht\w*|Übergangsfrist\w*|Übergangszeit\w*|Übergangsregelung\w*|Schlussbestimm\w*|"
     r"bisherige[mnrs]?\s+(?:Recht\w*|Fassung\w*|Bestimmung\w*|Regelung\w*|Bewilligung\w*|Konzession\w*)|"
     r"neue[mnrs]?\s+Recht\w*|altrechtlich\w*|"
     r"vor\s+dem\s+Inkrafttreten|Inkrafttreten\s+dieser|Inkrafttreten\s+dieses|"
@@ -98,7 +156,8 @@ TRANSITIONAL_TEXT_RE = re.compile(
 )
 
 AMENDMENT_STUB_RE = re.compile(
-    r"werden wie folgt geändert|sont modifiées comme suit|è modificata come segue|sono modificate|"
+    r"(?:wird|werden)\s+wie\s+folgt\s+geändert|est\s+modifiée?\s+comme\s+suit|sont\s+modifiées?\s+comme\s+suit|"
+    r"è\s+modificat[ao]\s+come\s+segue|sono\s+modificat[ei]|"
     r"betrifft nur den (?:französischen|italienischen|deutschen)|"
     r"ne concerne que le texte|concerne uniquement le texte|riguarda soltanto il testo|"
     r"modification du droit en vigueur|änderung bisherigen rechts|modifica del diritto vigente",
@@ -139,17 +198,42 @@ def build_part_art_lookup(doc: dict) -> dict[tuple[str, str], dict]:
 
 
 def sub_status(art: dict, path: str) -> tuple[bool, bool, int | None]:
-    """Return (exists, is_live, idx_in_subs) for subdivision path in art."""
+    """Return (exists, is_live, idx_in_subs) for subdivision path in art.
+
+    When the same path occurs more than once (e.g. a repealed paragraph 1 kept next to a new
+    live paragraph 1), the live occurrence wins, so the returned index is the one Ref.ok and
+    Evidence.check will see as live.
+    """
+    art_live = art["status"] == "inForce"
     if not path:
-        return (True, art["status"] == "inForce", None)
-    for idx, (p, st) in enumerate(art["subs"]):
-        if p.lower() == path.lower():
-            return (True, art["status"] == "inForce" and st == "inForce", idx)
-    # Single-paragraph article convenience: if citing "1/a" or "a" when article has unnumbered para
-    if "/" not in path:
+        return (True, art_live, None)
+
+    def pick(match) -> tuple[bool, bool, int | None] | None:
+        first = None
         for idx, (p, st) in enumerate(art["subs"]):
-            if p.lower() == f"1/{path.lower()}":
-                return (True, art["status"] == "inForce" and st == "inForce", idx)
+            if match(p.lower()):
+                if art_live and st == "inForce":
+                    return (True, True, idx)
+                if first is None:
+                    first = idx
+        return (True, False, first) if first is not None else None
+
+    pl = path.lower()
+    hit = pick(lambda p: p == pl)
+    if hit:
+        return hit
+    # Single-paragraph article convenience (symmetric 1/a <-> a; D7):
+    # - citing "a" when article has "1/a"
+    # - citing "1/a" when article has unnumbered single paragraph with direct "a" (no "1" or "2" numbered paras)
+    if "/" not in path:
+        hit = pick(lambda p: p == f"1/{pl}")
+        if hit:
+            return hit
+    elif pl.startswith("1/") and not any(p in ("1", "2") for p, _ in art["subs"]):
+        sub_tail = pl[2:]
+        hit = pick(lambda p: p == sub_tail)
+        if hit:
+            return hit
     return (False, False, None)
 
 
@@ -300,6 +384,16 @@ def check_references(
                     continue
                 seen_fault_keys.add(fkey)
                 if cited_sr in repealed_srs:
+                    art_hdr = a.get("heading", "").strip()
+                    if (
+                        REPEAL_CLAUSE_RE.search(art_hdr + " " + a["full_text"])
+                        or _REPEAL_SAVINGS_HEADING_RE.search(art_hdr)
+                        or _ACTIVE_REPEAL_OR_SAVINGS_RE.search(a["full_text"])
+                        or _HIST_SNAPSHOT_RE.search(a["full_text"])
+                        or _GRANDFATHER_TRANS_RE.search(a["full_text"])
+                        or re.search(r"\bEs\s+werden\s+aufgehoben\b", a["full_text"], re.IGNORECASE)
+                    ):
+                        continue
                     broken_target_counts[f"SR {cited_sr} (repealed)"] += 1
                     faults.append({
                         "kind": "refToInactive",
@@ -317,8 +411,10 @@ def check_references(
                         "evidence": {"type": "repealedSr", "cited_sr": cited_sr},
                     })
                 elif cited_sr not in all_known_srs:
-                    # Only flag if well-formed domestic SR (not historical AS/BS or partial range)
+                    # Only flag if well-formed domestic SR (not historical AS/BS or SR chapter prefix like 'SR 832.2' for 'Gesetzgebung über die Unfallversicherung')
                     if re.fullmatch(r"[1-9]\d{2}(?:\.\d+)*", cited_sr):
+                        if cited_sr.count(".") <= 1 and any(s.startswith(cited_sr) and len(s) > len(cited_sr) for s in all_known_srs) and re.search(r"\b(?:Gesetzgebung\s+über|Erlasse\s+über)\b", a["full_text"], re.IGNORECASE):
+                            continue
                         broken_target_counts[f"SR {cited_sr} (missing)"] += 1
                         faults.append({
                             "kind": "danglingRef",
@@ -342,11 +438,28 @@ def check_references(
                 continue
             src_part = a.get("part", "")
             src_art_key = f"{sr}:{src_part}:{a['num']}" if src_part else f"{sr}:{a['num']}"
+            art_hist_as_targets: set[tuple[str, str]] = set()
+            for _hc in a["citations"]:
+                # only historical citations in live text (same source-liveness rule as below)
+                _hp = _hc.get("src_path", "")
+                if _hp and not all(sub_status(a, _hp)[:2]):
+                    continue
+                if _hc.get("hist_as"):
+                    _hdl = lookups_de.get(_hc["dst_sr"])
+                    _hda = _hdl.get(_hc["dst_art"]) if _hdl else None
+                    art_hist_as_targets.add((_hc["dst_sr"], _hda["num"] if _hda else _hc["dst_art"]))
             for cit in a["citations"]:
                 dst_sr = cit["dst_sr"]
                 dst_art_num = cit["dst_art"]
                 dst_sub = cit["dst_sub"]
                 src_path = cit["src_path"]
+
+                # Source liveness first: a citation is processed (as a valid ref *or* a fault) only
+                # if it sits in live text. With a subdivision path, that subdivision must resolve
+                # and be in force; an unresolved path is skipped rather than widened to the article.
+                src_exists, src_live, src_idx = sub_status(a, src_path)
+                if src_path and not (src_exists and src_live):
+                    continue
 
                 # Only resolve article targets for acts in our parsed corpus
                 if dst_sr not in lookups_de:
@@ -372,6 +485,9 @@ def check_references(
                 # Check if target main-body article exists in target act
                 if dst_art is None:
                     if dst_art_num not in target_lookup:
+                        # Skip publication-by-reference stub acts with 0 XML articles (e.g. VRHB, SNF, VR-METAS; D-C3)
+                        if not target_doc.get("articles"):
+                            continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
                         fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
@@ -392,13 +508,36 @@ def check_references(
                             "part": src_part,
                             "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
                             "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art_num}, which does not exist in SR {dst_sr} ({target_doc['abbr'] or target_doc['title'][:40]}).",
-                            "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num},
+                            # cited_path: the path this citation names inside the missing article
+                            "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num,
+                                         "cited_path": (dst_sub or "").lower()},
                         })
                         continue
                     dst_art = target_lookup[dst_art_num]
                 dst_part = dst_art.get("part", "")
-                # Check if target article itself is repealed
+                # Check if target article itself is repealed (NEVER flag .notYetInForce; exempt own commencement/sunset & repeal/old-law clauses — Issue #19!)
                 if dst_art["status"] != "inForce":
+                    if dst_art["status"] == "notYetInForce":
+                        continue
+                    if cit.get("hist_as") or (dst_sr, dst_art["num"]) in art_hist_as_targets:
+                        continue
+                    q_ctx = a["para_texts"].get(src_path, a["full_text"])
+                    art_hdr = a.get("heading", "").strip()
+                    if (
+                        REPEAL_CLAUSE_RE.search(q_ctx)
+                        or _HIST_VERSION_RE.search(q_ctx)
+                        or _ACTIVE_REPEAL_OR_SAVINGS_RE.search(q_ctx)
+                        or _HIST_SNAPSHOT_RE.search(q_ctx)
+                        or _GRANDFATHER_TRANS_RE.search(q_ctx)
+                        or _REPEAL_SAVINGS_HEADING_RE.search(art_hdr)
+                    ):
+                        continue
+                    if dst_sr == sr and (
+                        a.get("is_commencement", False)
+                        or re.search(r"\b(?:Inkrafttreten|Geltungsdauer)\b", a.get("heading", ""), re.IGNORECASE)
+                        or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d)\b", q_ctx, re.IGNORECASE)
+                    ):
+                        continue
                     fkey = ("inactiveArt", sr, src_part, a["num"], dst_sr, dst_art["num"])
                     if fkey in seen_fault_keys:
                         continue
@@ -416,9 +555,11 @@ def check_references(
                         "art_eid": a["eid"],
                         "art_num": a["num"],
                         "part": src_part,
-                        "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
+                        "quote": q_ctx[:280],
                         "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art['num']}, which is repealed{range_note}.",
-                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": ""},
+                        # path "" (the whole article is inactive); cited_path: the path the citation names
+                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": "",
+                                     "cited_path": (dst_sub or "").lower()},
                     })
                     continue
 
@@ -455,6 +596,28 @@ def check_references(
                         continue
 
                 if not is_live:
+                    sub_st = dst_art["subs"][dst_idx][1] if dst_idx is not None else dst_art["status"]
+                    if sub_st == "notYetInForce":
+                        continue
+                    if cit.get("hist_as") or (dst_sr, dst_art["num"]) in art_hist_as_targets:
+                        continue
+                    q_ctx = a["para_texts"].get(src_path, a["full_text"])
+                    art_hdr = a.get("heading", "").strip()
+                    if (
+                        REPEAL_CLAUSE_RE.search(q_ctx)
+                        or _HIST_VERSION_RE.search(q_ctx)
+                        or _ACTIVE_REPEAL_OR_SAVINGS_RE.search(q_ctx)
+                        or _HIST_SNAPSHOT_RE.search(q_ctx)
+                        or _GRANDFATHER_TRANS_RE.search(q_ctx)
+                        or _REPEAL_SAVINGS_HEADING_RE.search(art_hdr)
+                    ):
+                        continue
+                    if dst_sr == sr and (
+                        a.get("is_commencement", False)
+                        or re.search(r"\b(?:Inkrafttreten|Geltungsdauer)\b", a.get("heading", ""), re.IGNORECASE)
+                        or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d)\b", q_ctx, re.IGNORECASE)
+                    ):
+                        continue
                     exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
                     fkey = ("inactiveSub", sr, src_part, a["num"], dst_sr, dst_art["num"], exact_dst_path)
                     if fkey in seen_fault_keys:
@@ -472,14 +635,13 @@ def check_references(
                         "art_eid": a["eid"],
                         "art_num": a["num"],
                         "part": src_part,
-                        "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
+                        "quote": q_ctx[:280],
                         "detail": f"Cites '{cit['raw']}' -> subdivision '{exact_dst_path}' in SR {dst_sr} Art. {dst_art['num']} is repealed.",
                         "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": exact_dst_path},
                     })
                     continue
 
                 # Valid reference! Deduplicate by exact (src, path, dst, path) tuple (#15 Section 5)
-                _, _, src_idx = sub_status(a, src_path)
                 exact_src_path = a["subs"][src_idx][0] if src_idx is not None else ""
                 exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
                 rkey = ("validRef", sr, src_part, a["num"], exact_src_path, dst_sr, dst_part, dst_art["num"], exact_dst_path)
@@ -568,27 +730,356 @@ def compute_sccs(graph: dict[str, set[str]]) -> list[list[str]]:
     return sccs
 
 
-def extract_all_cited_art_nums(txt: str, lang: str) -> list[str]:
+_LATIN_SUF_RE = r"(?:duodecies|undecies|quinquies|septies|sexies|octies|novies|nonies|decies|quater|bis|ter)"
+_BIS_PREP_GUARD = (
+    r"(?!\s+(?:(?:zum|zur|auf|zu|am|an|im|in|ab|nach|vor|über|unter|Ende|Anfang|Mitte|dahin|heute|"
+    r"spätestens|längstens|maximal|höchstens|und|oder|der|die|das|den|dem|des|"
+    r"ein|eine|einen|einem|einer|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|fünfzehn|zwanzig)\b|\d))"
+)
+_EU_SUF_MAP = {
+    "bis": "a", "ter": "b", "quater": "c", "quinquies": "d", "sexies": "e",
+    "septies": "f", "octies": "g", "novies": "h", "nonies": "h",
+    "decies": "i", "undecies": "j", "duodecies": "k",
+}
+_EU_ACT_CTX_RE = re.compile(
+    r"(?:\bVerordnung\s*\(E[GU]\)|\bRichtlinie\s*\(?E[GU]|\brèglement\s+(?:d['’]exécution\s+)?\((?:CE|UE)\)|"
+    r"\bregolamento\s+(?:di\s+esecuzione\s+)?\((?:CE|UE)\)|\bdirective\s*\((?:CE|UE)\)|\bdirettiva\s*\((?:CE|UE)\)|"
+    r"\bEuropäische[ns]?\s+Kommission\b|\bCommission\s+européenne\b|\bCommissione\s+europea\b|"
+    r"\bVisakodex\b|\bcode\s+des\s+visas\b|\bcodice\s+dei\s+visti\b|"
+    r"\bSchengener\s+Grenzkodex\b|\bcode\s+frontières\s+Schengen\b|\bcodice\s+frontiere\s+Schengen\b)",
+    re.IGNORECASE,
+)
+_TRM_DASH_RE = re.compile(r"(?:[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]|\s*\u0336\s*)")
+_TRM_MULTI_DASH_RE = re.compile(r"-\s*-+")
+_TRM_COMM_APPENDIX_RE = re.compile(
+    r"\b(?:Datum\s+des\s+Inkrafttretens|Dates?\s+de\s+l['’]entrée\s+en\s+vigueur|Dat[ae]\s+dell['’]entrata\s+in\s+vigore)(?:\s*:|\s+(?=Art\.))",
+    re.IGNORECASE,
+)
+
+
+def _norm_trm_dashes(s: str) -> str:
+    s = _TRM_DASH_RE.sub("-", s)
+    s = _TRM_MULTI_DASH_RE.sub("-", s)
+    return s
+
+
+def _strip_comm_appendix(s: str) -> str:
+    m = _TRM_COMM_APPENDIX_RE.search(s)
+    return s[:m.start()] if m else s
+
+
+_CITED_ANUM_STR = rf"\d+(?:[a-z]{_LATIN_SUF_RE}\b|{_LATIN_SUF_RE}\b|[a-z]\b|(?!\d))"
+_CITED_ANUM_RE = re.compile(_CITED_ANUM_STR, re.IGNORECASE)
+_CITED_RANGE_RE = re.compile(r"\b(\d+)\s*(?:[–-]|\bà\s*(?=\d)|\bbis\b|\ba\b)\s*(\d+)\b", re.IGNORECASE)
+_CITED_EU_SUF_RE = re.compile(rf"(\d+)({_LATIN_SUF_RE})")
+_CITED_FF1_RE = re.compile(r"\b(\d+)(?:\s*ff\.|\s+f\.)")
+_CITED_FF2_RE = re.compile(rf"\b(\d+(?:[a-z](?:{_LATIN_SUF_RE})?|{_LATIN_SUF_RE}))\s+ff?\.")
+_CITED_FF3_RE = re.compile(r"\b(\d+[a-z])ff\.")
+_CITED_SPACED_SUF_DE_RE = re.compile(rf"\b(\d+[a-z]?)\s+({_LATIN_SUF_RE})\b{_BIS_PREP_GUARD}", re.IGNORECASE)
+_CITED_SPACED_SUF_OTHER_RE = re.compile(rf"\b(\d+[a-z]?)\s+({_LATIN_SUF_RE})\b", re.IGNORECASE)
+_CITED_FR_PREMIER_RE = re.compile(r"\b(art\.|articles?)\s+(?:premier|1(?:er|re))\b", re.IGNORECASE)
+_CITED_FR_ORD_RE = re.compile(
+    r"(?:,\s*)?\b\d+(?:er|re|e)(?:\s*(?:,|et|ou|à|-)\s*\d+(?:er|re|e))*\s+"
+    r"(?:al\.(?!\w)|par\.(?!\w)|(?:phrase|alinéas?|paragraphes?|partie|section|chapitre|titre)\b)"
+    r"(?:,\s*(?=(?:et|ou)\b))?",
+    re.IGNORECASE,
+)
+_CITED_FR_1ER_RE = re.compile(r"\b1(?:er|re)\b", re.IGNORECASE)
+_CITED_TYPO_QUARTER_RE = re.compile(r"\b(\d+[a-z]?)\s*quarter\b", re.IGNORECASE)
+_CITED_TYPO_QUINQIES_RE = re.compile(r"\b(\d+[a-z]?)\s*quinqies\b", re.IGNORECASE)
+_CITED_IT_GLUED_E_RE = re.compile(r"\b(\d+-\d+)e\s+(\d)")
+
+# Guard continuation article numbers against percentages, currencies, thousands, durations, and lowercase SI units
+# (per-language to avoid collisions with DE prep 'an', IT verb 'ha', IT 'secondo', and uppercase 'KG' Kartellgesetz).
+_CITED_NON_ART_GUARD = {
+    "de": (
+        r"(?!(?:[.,]\d+)?\s*(?:(?:[–-]|\bbis\b)\s*\d+(?:[.,]\d+)?\s*)?"
+        r"(?:%|‰|000\b|['’]\d{3}\b|Fr\.(?!\w)|Mio\.(?!\w)|Mrd\.(?!\w)|"
+        r"(?:Prozent(?:en|punkte?)?|Franken|CHF|Euro|EUR|"
+        r"Tagen?|Wochen?|Monaten?|Jahren?|Stunden?|Minuten?|Sekunden?|"
+        r"Millionen?|Milliarden?|Mio|Mrd|(?-i:mm|cm|dm|km|kg|mg|dl|cl|ml|ha))\b))"
+    ),
+    "fr": (
+        r"(?!(?:[.,]\d+)?\s*(?:(?:[–-]|\bà\b)\s*\d+(?:[.,]\d+)?\s*)?"
+        r"(?:%|‰|000\b|['’]\d{3}\b|Fr\.(?!\w)|Mio\.(?!\w)|Mrd\.(?!\w)|"
+        r"(?:pour\s*cent|francs?|CHF|euros?|EUR|"
+        r"jours?|semaines?|mois|ans?|années?|heures?|minutes?|secondes?|"
+        r"millions?|milliards?|Mio|Mrd|(?-i:mm|cm|dm|km|kg|mg|dl|cl|ml|ha))\b))"
+    ),
+    "it": (
+        r"(?!(?:[.,]\d+)?\s*(?:(?:[–-]|\ba\b)\s*\d+(?:[.,]\d+)?\s*)?"
+        r"(?:%|‰|000\b|['’]\d{3}\b|Fr\.(?!\w)|Mio\.(?!\w)|Mrd\.(?!\w)|"
+        r"(?:per\s*cento|franch[ie]|CHF|euro|EUR|"
+        r"giorn[io]|settiman[ae]|mes[ie]|ann[io]|ore|minut[io]|secondi|"
+        r"milion[ie]|miliard[ie]|Mio|Mrd|(?-i:mm|cm|dm|km|kg|mg|dl|cl|ml))\b))"
+    ),
+}
+
+# Prevent subdivision continuations from swallowing article ranges ('25–35') or subsequent articles ('21 Abs. 2', '22ter par. 18').
+_CITED_SUB_CONT_GUARD = (
+    r"(?!\s*(?:[-–]|(?:à|bis|a)\s+\d|"
+    r",?\s*(?:Abs\.(?!\w)|al\.(?!\w)|par\.(?!\w)|cpv\.(?!\w)|Bst\.(?!\w)|let\.(?!\w)|lett\.(?!\w)|Ziff\.(?!\w)|ch\.(?!\w)|n\.(?!\w)|"
+    r"(?:Absatz|Absätze|Absätzen|alinéas?|paragraphes?|capovers[oi]|paragraf[oi]|Buchstaben?|lettres?|letter[ae]|Ziffern?|chiffres?|numer[oi])\b)))"
+)
+_CITED_SUB_VAL = r"(?:\d{1,2}(?:[a-z]|bis|ter|quater)?|[a-z](?:bis|ter)?)\b"
+_CITED_SUB_CONT_VAL = rf"(?:[1-2]?\d(?:[a-z]|bis|ter|quater)?|[a-z](?:bis|ter)?)\b{_CITED_SUB_CONT_GUARD}"
+_CITED_SUB_SMALL_VAL = rf"(?:[1-9](?:[a-z]|bis|ter|quater)?|[a-z](?:bis|ter)?)\b{_CITED_SUB_CONT_GUARD}"
+_CITED_SUB_PTAIL_DE = rf"(?:[1-9]\b\s*[–-]\s*[1-9]\b{_CITED_SUB_CONT_GUARD}|{_CITED_SUB_CONT_VAL})"
+_CITED_SUB_PTAIL_FR = rf"(?:[1-9]\b\s*(?:[–-]|\bà\b)\s*[1-9]\b{_CITED_SUB_CONT_GUARD}|{_CITED_SUB_CONT_VAL})"
+_CITED_SUB_PTAIL_IT = rf"(?:[1-9]\b\s*(?:[–-]|\ba\b)\s*[1-9]\b{_CITED_SUB_CONT_GUARD}|{_CITED_SUB_CONT_VAL})"
+
+_CITED_LANG_SPEC = {
+    "de": (
+        r"\b(?:Art\.|Artikeln|Artikels|Artikel)\s+",
+        r"(?:,|und|oder|sowie)",
+        r"(?:\s*[–-]\s*|\s+bis\s+)",
+        rf",?\s+(?:(?:Absatz|Buchstabe|Ziffer)\s+{_CITED_SUB_VAL}|"
+        rf"(?:Absätze|Absätzen|Buchstaben|Ziffern)\s+{_CITED_SUB_VAL}(?:\s*(?:Bst\.|Buchstabe)\s+[a-z]\b)?(?:,\s*{_CITED_SUB_CONT_VAL})*(?:\s*[–-]\s*{_CITED_SUB_CONT_VAL})?(?:\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_PTAIL_DE})?|"
+        rf"(?:Abs\.|Bst\.|Ziff\.)\s+{_CITED_SUB_VAL}(?:\s*(?:Bst\.|Buchstabe)\s+[a-z]\b)?(?:(?:,\s*{_CITED_SUB_SMALL_VAL})+\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_CONT_VAL}|(?:\s*[–-]\s*{_CITED_SUB_CONT_VAL})?(?:\s*(?:\bund\b|\boder\b)\s*{_CITED_SUB_CONT_VAL})?))",
+    ),
+    "fr": (
+        r"\b(?:art\.|articles|article)\s+",
+        r"(?:,|et|ou|ainsi\s+que)",
+        r"(?:\s*[–-]\s*|\s+à\s*)",
+        rf",?\s+(?:(?:alinéa|lettre|chiffre|paragraphe)\s+{_CITED_SUB_VAL}|"
+        rf"(?:alinéas|lettres|chiffres|paragraphes)\s+{_CITED_SUB_VAL}(?:,?\s*(?:let\.|lettre)\s+[a-z]\b)?(?:,\s*{_CITED_SUB_CONT_VAL})*(?:\s*(?:–|-|\bà\b)\s*{_CITED_SUB_CONT_VAL})?(?:,?\s*(?:\bet\b|\bou\b)\s*{_CITED_SUB_PTAIL_FR})?|"
+        rf"(?:al\.|let\.|ch\.|par\.)\s+{_CITED_SUB_VAL}(?:,?\s*(?:let\.|lettre)\s+[a-z]\b)?(?:(?:,\s*{_CITED_SUB_SMALL_VAL})+,?\s*(?:\bet\b|\bou\b)\s*{_CITED_SUB_CONT_VAL}|(?:\s*(?:–|-|\bà\b)\s*{_CITED_SUB_CONT_VAL})?(?:,?\s*(?:\bet\b|\bou\b)\s*{_CITED_SUB_CONT_VAL})?))",
+    ),
+    "it": (
+        r"\b(?:art\.|articoli|articolo)\s+",
+        r"(?:,|e|o|ed|nonché)",
+        r"(?:\s*[–-]\s*|\s+a\s+)",
+        rf",?\s+(?:(?:capoverso|lettera|numero|paragrafo)\s+{_CITED_SUB_VAL}|"
+        rf"(?:capoversi|lettere|numeri|paragrafi)\s+{_CITED_SUB_VAL}(?:,?\s*(?:lett\.|lettera)\s+[a-z]\b)?(?:,\s*{_CITED_SUB_CONT_VAL})*(?:\s*(?:–|-|\ba\b)\s*{_CITED_SUB_CONT_VAL})?(?:,?\s*(?:\be\b|\bo\b|\bed\b)\s*{_CITED_SUB_PTAIL_IT})?|"
+        rf"(?:cpv\.|lett\.|n\.|par\.)\s+{_CITED_SUB_VAL}(?:,?\s*(?:lett\.|lettera)\s+[a-z]\b)?(?:(?:,\s*{_CITED_SUB_SMALL_VAL})+,?\s*(?:\be\b|\bo\b|\bed\b)\s*{_CITED_SUB_CONT_VAL}|(?:\s*(?:–|-|\ba\b)\s*{_CITED_SUB_CONT_VAL})?(?:,?\s*(?:\be\b|\bo\b|\bed\b)\s*{_CITED_SUB_CONT_VAL})?))",
+    ),
+}
+_CITED_PAT = {
+    l: re.compile(
+        rf"{lead}({_CITED_ANUM_STR}(?:{rng}{_CITED_ANUM_STR})?(?:{sub_tok})*(?:,?\s*{conj}\s*{_CITED_ANUM_STR}{_CITED_NON_ART_GUARD[l]}(?:{rng}{_CITED_ANUM_STR}{_CITED_NON_ART_GUARD[l]})?(?:{sub_tok})*)*)",
+        re.IGNORECASE,
+    )
+    for l, (lead, conj, rng, sub_tok) in _CITED_LANG_SPEC.items()
+}
+_CITED_SUB_STRIP = {
+    l: re.compile(rf"(?:{sub_tok})+", re.IGNORECASE)
+    for l, (_lead, _conj, _rng, sub_tok) in _CITED_LANG_SPEC.items()
+}
+
+
+def extract_all_cited_art_nums(txt: str, lang: str, is_eu_hint: bool = False) -> list[str]:
+    if "art" not in txt.lower():
+        return []
     nums: set[str] = set()
+    is_eu = is_eu_hint or bool(_EU_ACT_CTX_RE.search(txt))
+    # Normalize all Unicode dashes (U+2010..U+2015, U+2212, U+0336) and collapse repeated dashes
+    clean = _norm_trm_dashes(txt)
+    # Normalize known Fedlex Latin-suffix spelling typos ('134quarter' -> '134quater', '10quinqies' -> '10quinquies')
+    if "quarter" in clean.lower():
+        clean = _CITED_TYPO_QUARTER_RE.sub(r"\1quater", clean)
+    if "quinqies" in clean.lower():
+        clean = _CITED_TYPO_QUINQIES_RE.sub(r"\1quinquies", clean)
+    # Strip German f./ff. cleanly ONLY for DE (never stripping sentence-final '110f.' / '13f.' in FR/IT!)
+    if lang == "de" and ("f." in clean or "ff." in clean):
+        clean = _CITED_FF1_RE.sub(r"\1", clean)
+        clean = _CITED_FF2_RE.sub(r"\1", clean)
+        clean = _CITED_FF3_RE.sub(r"\1", clean)
+    # Join spaced Latin suffixes ("37 bis", "165f bis"), applying DE preposition 'bis' guard only for DE
     if lang == "de":
-        lead = r"\b(?:Art\.|Artikel|Artikeln)\s+"
-        conj = r"(?:,|und|oder|sowie)"
-    elif lang == "fr":
-        lead = r"\b(?:art\.|article|articles)\s+"
-        conj = r"(?:,|et|ou|ainsi\s+que)"
+        clean = _CITED_SPACED_SUF_DE_RE.sub(r"\1\2", clean)
     else:
-        lead = r"\b(?:art\.|articolo|articoli)\s+"
-        conj = r"(?:,|e|o|ed|nonché)"
-    clean = re.sub(r"(\d+[a-z]?)\s*ff?\.", r"\1", txt)
-    clean = re.sub(r"\b(Art\.|Artikel|art\.|article|articolo)\s+(\d+)\s+([a-z])\b", r"\1 \2\3", clean, flags=re.IGNORECASE)
-    anum = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?"
-    pat = re.compile(rf"{lead}({anum}(?:\s*{conj}\s*{anum})*)", re.IGNORECASE)
+        clean = _CITED_SPACED_SUF_OTHER_RE.sub(r"\1\2", clean)
+    if lang == "fr":
+        clean = _CITED_FR_PREMIER_RE.sub(r"\1 1", clean)
+        clean = _CITED_FR_ORD_RE.sub(" ", clean)
+        clean = _CITED_FR_1ER_RE.sub("1", clean)
+        clean = re.sub(r"\bà(?=\d)", "à ", clean)
+    elif lang == "it":
+        # Repair Fedlex IT missing space before 'e' after range ("articoli 42-47e 49-53" -> "articoli 42-47 e 49-53")
+        clean = _CITED_IT_GLUED_E_RE.sub(r"\1 e \2", clean)
+
+    pat = _CITED_PAT[lang]
+    sub_strip = _CITED_SUB_STRIP[lang]
     for m in pat.finditer(clean):
-        for n in re.findall(anum, m.group(1), re.IGNORECASE):
-            if lang == "fr" and re.fullmatch(r"\d+(?:er|re|e)", n, re.IGNORECASE):
-                continue
-            nums.add(n.lower())
+        grp_clean = sub_strip.sub(", ", m.group(1))
+        for rm in _CITED_RANGE_RE.finditer(grp_clean):
+            a_i, b_i = int(rm.group(1)), int(rm.group(2))
+            if a_i < b_i and b_i - a_i <= 30:
+                for x in range(a_i, b_i + 1):
+                    nums.add(str(x))
+        for n in _CITED_ANUM_RE.findall(grp_clean):
+            nl = n.lower()
+            if is_eu:
+                ms = _CITED_EU_SUF_RE.fullmatch(nl)
+                if ms and ms.group(2) in _EU_SUF_MAP:
+                    nl = ms.group(1) + _EU_SUF_MAP[ms.group(2)]
+            nums.add(nl)
     return sorted(nums)
+
+
+_FF_RANGE_COVER_RE = re.compile(r"\b(\d+)\s*(?:ff?\.|ss?\.?|et\s+s\.|segg?\.?)(?:\b|(?=\W|$))", re.IGNORECASE)
+_PLAIN_RANGE_COVER_RE = re.compile(r"\b(\d+)\s*(?:-|à\s*(?=\d)|bis|a)\s*(\d+)\b", re.IGNORECASE)
+_LET_RANGE_COVER_RE = re.compile(
+    r"\b(\d+)(?:([a-z])\s*(?:-|à|bis|a)\s*(?:\1)?([a-z])|\s*(?:-|à|bis|a)\s*\1([a-z]))\b",
+    re.IGNORECASE,
+)
+_REF_LATIN_PARTS_RE = re.compile(rf"^(\d+[a-z]?)({_LATIN_SUF_RE})$", re.IGNORECASE)
+_REF_SINGLE_LET_RE = re.compile(r"^(\d+)([a-z])$", re.IGNORECASE)
+
+
+def _ref_present_in_text(x: str, txt: str) -> bool:
+    """True if article designation `x` literally appears in `txt`, tolerating Fedlex glued <sup>bis</sup>Word
+    and stray spaces before non-ambiguous letter suffixes (without ever false-matching '18 a été' or '59 a 61')."""
+    if re.search(rf"\b{re.escape(x)}\b", txt, re.IGNORECASE):
+        return True
+    m_lat = _REF_LATIN_PARTS_RE.fullmatch(x)
+    if m_lat:
+        base, suf = m_lat.group(1), m_lat.group(2)
+        # Tolerate glued Fedlex <sup>bis</sup>Word ("30dbisberücksichtigt", "14bisAbsatz") without space,
+        # and spaced "30d bis" / "10 ter" only at a word boundary (and guarded by _BIS_PREP_GUARD for 'bis').
+        suf_guard = _BIS_PREP_GUARD if suf.lower() == "bis" else ""
+        if re.search(rf"\b{re.escape(base)}(?:{re.escape(suf)}|\s+{re.escape(suf)}\b{suf_guard})", txt, re.IGNORECASE):
+            return True
+    m_let = _REF_SINGLE_LET_RE.fullmatch(x)
+    if m_let:
+        base, let = m_let.group(1), m_let.group(2).lower()
+        if let not in ("a", "e", "o", "u", "i", "y"):
+            if re.search(rf"\b{re.escape(base)}\s+{re.escape(let)}\b", txt, re.IGNORECASE):
+                return True
+        else:
+            # For IT conjunction vowels ('e', 'o'), never match before a capitalized word ('art. 10 e Allegato 2').
+            if let in ("e", "o"):
+                if re.search(rf"\b{re.escape(base)}\s+{re.escape(let)}(?=\s*(?:[),.;:]|$))", txt):
+                    return True
+            else:
+                if re.search(rf"\b{re.escape(base)}\s+{re.escape(let)}(?=\s*(?:[),.;:]|[A-ZÄÖÜÉÈÊÀ]|$))", txt):
+                    return True
+            if let == "a" and re.search(
+                rf"\b(?:art\.|article|articolo|artikel)\s+{re.escape(base)}\s+a\b(?!\s*(?:\d|(?:été|fait|pris|fixé|adopté|prévu|décidé|établi|rendu|donné|mis|eu|pu|dû|vu|su|un|une|le|la|les|du|des|il|lo|gli|i)\b))",
+                txt,
+                re.IGNORECASE,
+            ):
+                return True
+    return False
+
+
+def _covered_by_ff_or_range(x: str, odd_txt: str, maj_txt: str = "") -> bool:
+    """True if article number `x` is implicitly covered by 'N ff.'/'N ss'/'N segg.' or an explicit 'a–b' / '226f a 226k' / '2–2b' range in `odd_txt`.
+    Does NOT suppress `x` via `N ff./ss/segg.` when `x` itself is an explicit `ff./ss/segg.` start in `maj_txt` (preserves CH-08 KAG Art. 118!)."""
+    t = _norm_trm_dashes(odd_txt)
+    m_xlet = _REF_SINGLE_LET_RE.fullmatch(x)
+    if m_xlet:
+        xbase, xlet = m_xlet.group(1), m_xlet.group(2).lower()
+        for m in _LET_RANGE_COVER_RE.finditer(t):
+            if m.group(1) == xbase:
+                lo_c = (m.group(2) or "a").lower()
+                hi_c = (m.group(3) or m.group(4)).lower()
+                if ord(lo_c) <= ord(xlet) <= ord(hi_c):
+                    return True
+        return False
+    if not x.isdigit():
+        return False
+    xi = int(x)
+    x_is_ff_start_in_maj = bool(
+        maj_txt and re.search(rf"\b{re.escape(x)}\s*(?:ff?\.|ss?\.?|et\s+s\.|segg?\.?)(?:\b|(?=\W|$))", maj_txt, re.IGNORECASE)
+    )
+    if not x_is_ff_start_in_maj:
+        for m in _FF_RANGE_COVER_RE.finditer(t):
+            n = int(m.group(1))
+            if n < xi <= n + 20:
+                return True
+    for m in _PLAIN_RANGE_COVER_RE.finditer(t):
+        a, b = int(m.group(1)), int(m.group(2))
+        if a <= xi <= b and b - a <= 30:
+            return True
+    return False
+
+
+def _is_range_superset_divergence(maj: list[str], plus: list[str], odd_txt: str, odd_lang: str = "") -> bool:
+    """True when a citation span in `odd_txt` (matched by `_CITED_PAT`) contains an explicit numeric range
+    (A–B / A à B / A bis B / A a B) whose expanded set strictly overlaps `maj` (len >= 2) and introduces
+    extra articles in `plus` (recovers all 7/7 live range-superset TPs without false-matching prose ranges like '10 à 20 jours')."""
+    if len(maj) < 2 or not plus:
+        return False
+    maj_set = set(maj)
+    plus_set = set(plus)
+    t = _norm_trm_dashes(odd_txt)
+    langs = (odd_lang,) if odd_lang in _CITED_PAT else ("de", "fr", "it")
+    for l in langs:
+        tl = re.sub(r"\bà(?=\d)", "à ", t) if l == "fr" else (_CITED_IT_GLUED_E_RE.sub(r"\1 e \2", t) if l == "it" else t)
+        sub_strip = _CITED_SUB_STRIP[l]
+        for cm in _CITED_PAT[l].finditer(tl):
+            span = sub_strip.sub(", ", cm.group(1))
+            for m in _PLAIN_RANGE_COVER_RE.finditer(span):
+                a, b = int(m.group(1)), int(m.group(2))
+                if a < b and b - a <= 30:
+                    rng_set = {str(i) for i in range(a, b + 1)}
+                    if (rng_set & maj_set) and (rng_set & plus_set):
+                        return True
+    return False
+
+
+_SEM_LO_RE = {
+    "de": re.compile(r"\b(?:mindestens|wenigstens|nicht\s+weniger\s+als)\b", re.IGNORECASE),
+    "fr": re.compile(r"\b(?:au\s+moins|d['’]au\s+moins|pas\s+moins\s+de)\b", re.IGNORECASE),
+    "it": re.compile(r"\b(?:almeno|non\s+meno\s+di)\b", re.IGNORECASE),
+}
+_SEM_HI_RE = {
+    "de": re.compile(r"\b(?:höchstens|längstens|maximal(?!wert|note|betrag|punkt|dauer|satz)|nicht\s+mehr\s+als|nicht\s+über)\b", re.IGNORECASE),
+    "fr": re.compile(r"\b(?:au\s+plus(?!\s+(?:tard|tôt|offrant|près|vite|tardif|haut|bas|fort|grand|petit))|tout\s+au\s+plus|au\s+maximum|pas\s+plus\s+de)\b", re.IGNORECASE),
+    "it": re.compile(r"\b(?:al\s+massimo|al\s+più(?!\s+(?:tardi|presto|alto|basso|forte|grande|vicino|rapido|tardivo))|tutt['’]al\s+più|non\s+più\s+di|non\s+oltre)\b", re.IGNORECASE),
+}
+_SEM_PERIODIC_RE = re.compile(r"\b(?:alle\s+(?:zwei|drei|vier|fünf|\d+)|intervall|periodisch|périodiquement|periodicamente)\b", re.IGNORECASE)
+_SEM_PROHIB_RE = {
+    "de": re.compile(r"\b(?:sind\s+verboten|ist\s+verboten|dürfen\s+nicht\s+\w+|darf\s+nicht\s+\w+)\b", re.IGNORECASE),
+    "fr": re.compile(r"\b(?:sont\s+interdit[es]+|est\s+interdit[e]?|ne\s+doivent\s+pas\s+\w+|ne\s+doit\s+pas\s+\w+)\b", re.IGNORECASE),
+    "it": re.compile(r"\b(?:è\s+vietat[oa]|sono\s+vietat[ei]|non\s+devono\s+\w+|non\s+deve\s+\w+)\b", re.IGNORECASE),
+}
+_SEM_ANY_NEG_RE = {
+    "de": re.compile(r"\b(?:nicht|kein\w*|weder|verboten|unzulässig|ausgeschlossen|untersagt|höchstens|maximal|nur|ohne)\b", re.IGNORECASE),
+    "fr": re.compile(r"\b(?:ne\b|n['’]|pas\b|aucun\w*|interdit\w*|exclu\w*|irrecevable|sans\b|maximum|au\s+plus|seulement)\b", re.IGNORECASE),
+    "it": re.compile(r"\b(?:non\b|nessun\w*|vietat\w*|esclus\w*|inammissibil\w*|senza\b|massimo|al\s+più|soltanto|solo)\b", re.IGNORECASE),
+}
+_SEM_PENAL_MIN_RE = {
+    "de": re.compile(r"\bFreiheitsstrafe\s+nicht\s+unter\s+(?:einem|zwei|drei|vier|fünf|zehn|\d+)\s+Jahr", re.IGNORECASE),
+    "fr": re.compile(r"\bpeine\s+privative\s+de\s+liberté\s+d['’](?:un|deux|trois|quatre|cinq|dix|\d+)\s+ans?\s+au\s+moins\b", re.IGNORECASE),
+    "it": re.compile(r"\bpena\s+detentiva\s+non\s+inferiore\s+a\s+(?:un|due|tre|quattro|cinque|dieci|\d+)\s+ann[oi]\b", re.IGNORECASE),
+}
+_SEM_PENAL_MAX_RE = {
+    "de": re.compile(r"\bFreiheitsstrafe\s+bis\s+zu\s+(?:einem|zwei|drei|vier|fünf|zehn|\d+)\s+Jahr", re.IGNORECASE),
+    "fr": re.compile(r"\bpeine\s+privative\s+de\s+liberté\s+d[e’']\s*(?:un|deux|trois|quatre|cinq|dix|\d+)\s+ans?\s+au\s+plus\b", re.IGNORECASE),
+    "it": re.compile(r"\bpena\s+detentiva\s+(?:sino|fino)\s+a\s+(?:un|due|tre|quattro|cinque|dieci|\d+)\s+ann[oi]\b", re.IGNORECASE),
+}
+_SEM_PENAL_CUST_RE = {
+    "de": re.compile(r"\bFreiheitsstrafe\b", re.IGNORECASE),
+    "fr": re.compile(r"\bpeine\s+privative\s+de\s+liberté\b", re.IGNORECASE),
+    "it": re.compile(r"\bpena\s+detentiva\b", re.IGNORECASE),
+}
+_SEM_PENAL_GELD_RE = {
+    "de": re.compile(r"\bGeldstrafe\b"),
+    "fr": re.compile(r"\bpeine\s+pécuniaire\b", re.IGNORECASE),
+    "it": re.compile(r"\bpena\s+pecuniaria\b", re.IGNORECASE),
+}
+_SEM_PENAL_BUSSE_RE = {
+    "de": re.compile(r"\bBusse\b"),
+    "fr": re.compile(r"(?<!jours-)(?<!jours )(?<!jour-)(?<!jour )\bamende\b", re.IGNORECASE),
+    "it": re.compile(r"\bmulta\b", re.IGNORECASE),
+}
+_SEM_REL_COND_RE = {
+    "de": re.compile(r"^(?:die|der|das|wenn|falls|sofern|soweit|welche[rsmn]?)\b", re.IGNORECASE),
+    "fr": re.compile(r"^(?:qui|que|qu['’]|si|lorsque|dont|s['’]il)\b", re.IGNORECASE),
+    "it": re.compile(r"^(?:che|se|qualora|cui|i\s+quali|le\s+quali)\b", re.IGNORECASE),
+}
+_SEM_END_OR_RE = {
+    "de": re.compile(r"(?:,|\s)\s*oder\s*$"),
+    "fr": re.compile(r"(?:,|\s)\s*ou\s*$"),
+    "it": re.compile(r"(?:,|\s)\s*(?:o|oppure)\s*$"),
+}
+_SEM_END_AND_RE = {
+    "de": re.compile(r"(?:,|\s)\s*und\s*$"),
+    "fr": re.compile(r"(?:,|\s)\s*et\s*$"),
+    "it": re.compile(r"(?:,|\s)\s*(?:e|ed)\s*$"),
+}
 
 
 def _equiv_single_para_sub(sp: str, other_subs: set[str]) -> bool:
@@ -598,6 +1089,53 @@ def _equiv_single_para_sub(sp: str, other_subs: set[str]) -> bool:
     if sp.startswith("1/") and sp[2:] in other_subs and "1" not in other_subs:
         return True
     return False
+
+
+_ELLIP_NUM_WORDS = {
+    "1": r"(?:1|ein(?:e[mnrs]?)?|un[ea]?|uno)",
+    "2": r"(?:2|zwei(?:er)?|deux|due)",
+    "3": r"(?:3|drei(?:er)?|trois|tre)",
+    "4": r"(?:4|vier|quatre|quattro)",
+    "5": r"(?:5|fünf|cinq|cinque)",
+    "6": r"(?:6|sechs|six|sei)",
+    "7": r"(?:7|sieben|sept|sette)",
+    "8": r"(?:8|acht|huit|otto)",
+    "9": r"(?:9|neun|neuf|nove)",
+    "10": r"(?:10|zehn|dix|dieci)",
+    "12": r"(?:12|zwölf|douze|dodici)",
+    "14": r"(?:14|vierzehn|quatorze|quattordici)",
+    "15": r"(?:15|fünfzehn|quinze|quindici)",
+    "20": r"(?:20|zwanzig|vingt|venti)",
+    "25": r"(?:25|fünfundzwanzig|vingt-cinq|venticinque)",
+    "30": r"(?:30|dreissig|trente|trenta)",
+}
+_ELLIP_UNIT_WORDS = {
+    "days": r"(?:Tagen?|jours?|giorn[io])",
+    "weeks": r"(?:Wochen?|semaines?|settiman[ae])",
+    "months": r"(?:Monaten?|mois|mes[ie])",
+    "years": r"(?:Jahren?|ans?|années?|ann[io])",
+}
+
+
+def _is_elliptical_duration_pair(unit: str, v_maj: str, v_min: str, txts: dict[str, str], l_odd: str) -> bool:
+    """True when a 1-vs-1 duration divergence is merely elliptical unit placement
+    (e.g. DE '20, ausnahmsweise 25 Jahren' vs IT '20 anni, eccezionalmente 25' in SR 843 Art. 18)."""
+    if unit not in _ELLIP_UNIT_WORDS or not (v_maj.isdigit() and v_min.isdigit()):
+        return False
+    p_maj = _ELLIP_NUM_WORDS.get(v_maj, re.escape(v_maj))
+    p_min = _ELLIP_NUM_WORDS.get(v_min, re.escape(v_min))
+    u_pat = _ELLIP_UNIT_WORDS[unit]
+
+    def _sent_has_both(txt: str, with_u: str, bare: str) -> bool:
+        for sent in re.split(r"(?<!\bArt)(?<!\bAbs)(?<!\bNr)\.\s+", txt):
+            s = sent.rstrip(".")
+            if re.search(rf"\b{with_u}\s+{u_pat}\b", s, re.IGNORECASE):
+                if re.search(rf"(?<!Art\.\s)(?<!Artikel\s)(?<!Abs\.\s)(?<!al\.\s)(?<!cpv\.\s)\b{bare}\b(?!\.)", s, re.IGNORECASE):
+                    return True
+        return False
+
+    maj_langs = [l for l in ("de", "fr", "it") if l != l_odd]
+    return _sent_has_both(txts[l_odd], p_min, p_maj) and any(_sent_has_both(txts[lm], p_maj, p_min) for lm in maj_langs)
 
 
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
@@ -684,6 +1222,12 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
             has_top_sibling_bl = any(
                 by_key[l][key].get("has_top_sibling_bl", False) for l in ("de", "fr", "it")
             )
+            has_dup_sub_any_lang = any(
+                len([p for p, st in by_key[l][key]["subs"] if st == "inForce"])
+                != len({p for p, st in by_key[l][key]["subs"] if st == "inForce"})
+                for l in ("de", "fr", "it")
+            )
+            has_sub_label_shift = has_dup_sub_any_lang
             if not has_top_sibling_bl and all(by_key[l][key].get("parsed_subs", False) for l in ("de", "fr", "it")):
                 live_subs = {
                     lang: {
@@ -717,6 +1261,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
 
                 # Report at most 1 trilingualSubMismatch per article (fixes Issue #3 multi-sub blowup)
                 if divergent_entries:
+                    has_sub_label_shift = True
                     sp, present, absent, l1, l2, ptxt = divergent_entries[0]
                     extra_note = ""
                     if len(divergent_entries) > 1:
@@ -773,7 +1318,27 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 if not odd:
                     continue
                 l_maj, l_odd, maj, mino = odd
-                if (set(mino) - set(maj)) and (set(maj) - set(mino)):
+                diff_maj = set(maj) - set(mino)
+                diff_min = set(mino) - set(maj)
+                if diff_min and diff_maj:
+                    # Skip strict-vs-inclusive integer age phrasing equivalence ("< 50 ans" == "bis zum vollendeten 49. Altersjahr" / "fino a 49 anni")
+                    if unit == "years" and len(diff_maj) == 1 and len(diff_min) == 1:
+                        v_maj = next(iter(diff_maj))
+                        v_min = next(iter(diff_min))
+                        if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
+                            hi_v = str(max(int(v_maj), int(v_min)))
+                            hi_lang = l_odd if v_min == hi_v else l_maj
+                            if re.search(rf"\b(?:moins\s+de|weniger\s+als|unter|meno\s+di)\s+{hi_v}\b", by_key[hi_lang][key]["full_text"], re.IGNORECASE):
+                                continue
+                    if len(diff_maj) == 1 and len(diff_min) == 1:
+                        if _is_elliptical_duration_pair(
+                            unit,
+                            next(iter(diff_maj)),
+                            next(iter(diff_min)),
+                            {l: by_key[l][key]["full_text"] for l in ("de", "fr", "it")},
+                            l_odd,
+                        ):
+                            continue
                     s_maj = [f"{unit}:{v}" for v in maj]
                     s_min = [f"{unit}:{v}" for v in mino]
                     faults.append({
@@ -801,9 +1366,10 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
 
             # 4. Trilingual cross-reference parity — extracted (NOT kernel-proved, Issue #1)
             ref_flagged = False
-            r_de = extract_all_cited_art_nums(a_de["full_text"], "de")
-            r_fr = extract_all_cited_art_nums(a_fr["full_text"], "fr")
-            r_it = extract_all_cited_art_nums(a_it["full_text"], "it")
+            trm_txt = {l: _strip_comm_appendix(by_key[l][key]["full_text"]) for l in ("de", "fr", "it")}
+            r_de = extract_all_cited_art_nums(trm_txt["de"], "de")
+            r_fr = extract_all_cited_art_nums(trm_txt["fr"], "fr")
+            r_it = extract_all_cited_art_nums(trm_txt["it"], "it")
             if (r_de or r_fr or r_it) and not (r_de == r_fr == r_it):
                 odd = None
                 if r_de == r_fr and r_it != r_de:
@@ -814,10 +1380,19 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     odd = ("fr", "de", r_fr, r_de, "DE differs from FR+IT")
                 if odd:
                     l_maj, l_odd, maj, mino, note = odd
-                    arts_map = {"de": a_de, "fr": a_fr, "it": a_it}
-                    minus = [x for x in set(maj) - set(mino) if not re.search(rf"\b{re.escape(x)}\b", arts_map[l_odd]["full_text"], re.IGNORECASE)]
-                    plus = [x for x in set(mino) - set(maj) if not re.search(rf"\b{re.escape(x)}\b", arts_map[l_maj]["full_text"], re.IGNORECASE)]
-                    if (minus and plus) or (minus and len(maj) >= 2):
+                    odd_txt = trm_txt[l_odd]
+                    maj_txt = trm_txt[l_maj]
+                    minus = [
+                        x for x in sorted(set(maj) - set(mino))
+                        if not _ref_present_in_text(x, odd_txt)
+                        and not _covered_by_ff_or_range(x, odd_txt, maj_txt)
+                    ]
+                    plus = [
+                        x for x in sorted(set(mino) - set(maj))
+                        if not _ref_present_in_text(x, maj_txt)
+                        and not _covered_by_ff_or_range(x, maj_txt, odd_txt)
+                    ]
+                    if (minus and plus) or (minus and len(maj) >= 2) or (not minus and plus and _is_range_superset_divergence(maj, plus, odd_txt, l_odd)):
                         ref_flagged = True
                         faults.append({
                             "kind": "trilingualRefMismatch",
@@ -841,15 +1416,17 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                             },
                         })
 
-            # 4b. Aligned-paragraph trilingual reference mismatch fallback (catches CH-04 IVG Art. 64a, CH-05 URG Art. 69a where swapped article also appears elsewhere in the same article)
-            if not ref_flagged:
+            # 4b. Aligned-paragraph trilingual reference mismatch fallback (catches CH-04 IVG Art. 64a, CH-05 URG Art. 69a)
+            # Suppress pure label-misalignment artifacts when article-level cited sets already agree (SR 742.101.21 Art. 16, SR 812.121.1 Art. 39)
+            if not ref_flagged and not (has_sub_label_shift and r_de == r_fr == r_it):
+                is_eu_art = bool(_EU_ACT_CTX_RE.search(a_de["full_text"] + " " + a_fr["full_text"]))
                 pts_map = {l: (by_key[l][key].get("para_texts") or {}) for l in ("de", "fr", "it")}
                 common_p = sorted(set(pts_map["de"]) & set(pts_map["fr"]) & set(pts_map["it"]))
                 for sp in common_p:
-                    t_p = {l: pts_map[l][sp] for l in ("de", "fr", "it")}
+                    t_p = {l: _strip_comm_appendix(pts_map[l][sp]) for l in ("de", "fr", "it")}
                     if not all(t_p.values()) or "aufgehoben" in t_p["de"].lower():
                         continue
-                    pr = {l: extract_all_cited_art_nums(t_p[l], l) for l in ("de", "fr", "it")}
+                    pr = {l: extract_all_cited_art_nums(t_p[l], l, is_eu_hint=is_eu_art) for l in ("de", "fr", "it")}
                     if not (pr["de"] and pr["fr"] and pr["it"]) or (pr["de"] == pr["fr"] == pr["it"]):
                         continue
                     odd_p = None
@@ -861,8 +1438,16 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         odd_p = ("fr", "de", pr["fr"], pr["de"], "DE differs from FR+IT")
                     if odd_p:
                         l_maj, l_odd, maj, mino, note = odd_p
-                        minus = [x for x in set(maj) - set(mino) if not re.search(rf"\b{re.escape(x)}\b", t_p[l_odd], re.IGNORECASE)]
-                        plus = [x for x in set(mino) - set(maj) if not re.search(rf"\b{re.escape(x)}\b", t_p[l_maj], re.IGNORECASE)]
+                        minus = [
+                            x for x in sorted(set(maj) - set(mino))
+                            if not _ref_present_in_text(x, t_p[l_odd])
+                            and not _covered_by_ff_or_range(x, t_p[l_odd], t_p[l_maj])
+                        ]
+                        plus = [
+                            x for x in sorted(set(mino) - set(maj))
+                            if not _ref_present_in_text(x, t_p[l_maj])
+                            and not _covered_by_ff_or_range(x, t_p[l_maj], t_p[l_odd])
+                        ]
                         if minus and plus:
                             sp_clean = "" if ("_" in sp or sp.startswith("art_")) else f"({sp})"
                             faults.append({
@@ -891,12 +1476,16 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
             # 5. High-precision trilingual semantic smoking-gun checks (extracted, aligned paragraphs):
             #    (a) Bound-direction inversion (<= vs >=, e.g. KKV Art. 122b 'höchstens/au plus 20 Mio' vs IT 'almeno 20 Mio')
             #    (b) Prohibition verb/sentence omission (e.g. SR 946.231.178.5 Art. 5 Abs. 1 FR drops 'sont interdits', AWV Art. 5 Abs. 3 IT drops 'nicht irreführend')
+            #    (c) Penal sanction mismatch (custodial floor vs ceiling flip; Geldstrafe vs Busse/multa — e.g. MStG Art. 162(1), SSG Art. 151a)
+            #    (d) Conditional-clause list conjunction flip (AND vs OR — e.g. AromenV Art. 4(2)(c)(1))
             pts_sem = {l: (by_key[l][key].get("para_texts") or {}) for l in ("de", "fr", "it")}
             common_sem = sorted(set(pts_sem["de"]) & set(pts_sem["fr"]) & set(pts_sem["it"]))
             all_notes_sem = " ".join((a_de.get("notes") or []) + (a_fr.get("notes") or []) + (a_it.get("notes") or []))
             has_erratum_note = bool(re.search(r"\b(?:Lire\s*:|Rectificatif|Berichtigung|Rettifica)\b", all_notes_sem, re.IGNORECASE))
             bound_flagged = False
             neg_flagged = False
+            penal_flagged = False
+            conj_flagged = False
             for sp in common_sem:
                 t_p = {l: pts_sem[l][sp] for l in ("de", "fr", "it")}
                 if not all(t_p.values()) or "aufgehoben" in t_p["de"].lower():
@@ -905,22 +1494,12 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
 
                 # (a) Strict 2-vs-1 bound-direction flip (<= vs >=) on monetary/quantity caps vs floors
                 if not bound_flagged and not has_erratum_note and len(t_p["de"]) <= 400:
-                    lo_re = {
-                        "de": r"\b(?:mindestens|wenigstens|nicht\s+weniger\s+als)\b",
-                        "fr": r"\b(?:au\s+moins|d['’]au\s+moins|pas\s+moins\s+de)\b",
-                        "it": r"\b(?:almeno|non\s+meno\s+di)\b",
-                    }
-                    hi_re = {
-                        "de": r"\b(?:höchstens|längstens|maximal(?!wert|note|betrag|punkt|dauer|satz)|nicht\s+mehr\s+als|nicht\s+über)\b",
-                        "fr": r"\b(?:au\s+plus(?!\s+(?:tard|tôt|offrant|près|vite|tardif|haut|bas|fort|grand|petit))|tout\s+au\s+plus|au\s+maximum|pas\s+plus\s+de)\b",
-                        "it": r"\b(?:al\s+massimo|al\s+più(?!\s+(?:tardi|presto|alto|basso|forte|grande|vicino|rapido|tardivo))|tutt['’]al\s+più|non\s+più\s+di|non\s+oltre)\b",
-                    }
                     # Skip periodic-interval idioms ("mindestens alle zwei Jahre" == "à des intervalles d'au maximum deux ans")
-                    if not re.search(r"\b(?:alle\s+(?:zwei|drei|vier|fünf|\d+)|intervall|periodisch|périodiquement|periodicamente)\b", t_p["de"] + " " + t_p["fr"], re.IGNORECASE):
+                    if not _SEM_PERIODIC_RE.search(t_p["de"] + " " + t_p["fr"]):
                         bcls = {}
                         for l in ("de", "fr", "it"):
-                            has_lo = bool(re.search(lo_re[l], t_p[l], re.IGNORECASE))
-                            has_hi = bool(re.search(hi_re[l], t_p[l], re.IGNORECASE))
+                            has_lo = bool(_SEM_LO_RE[l].search(t_p[l]))
+                            has_hi = bool(_SEM_HI_RE[l].search(t_p[l]))
                             bcls[l] = "L" if (has_lo and not has_hi) else ("U" if (has_hi and not has_lo) else "X")
                         vals_b = list(bcls.values())
                         if (vals_b.count("U") == 2 and vals_b.count("L") == 1) or (vals_b.count("L") == 2 and vals_b.count("U") == 1):
@@ -943,37 +1522,84 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                                     "part": part,
                                     "quote": f"[DE]: {t_p['de'][:140]} || [FR]: {t_p['fr'][:140]} || [IT]: {t_p['it'][:140]}",
                                     "detail": f"Bound direction inverted in {odd_l.upper()}: expresses {odd_dir} while the other two languages express {maj_dir}.",
-                                    "evidence": {"type": "mechanical", "rule": f"trilingual_bound_flip:{odd_l}"},
+                                    "evidence": {"type": "extracted", "rule": f"trilingual_bound_flip:{odd_l}"},
                                 })
 
                 # (b) Ultra-strict prohibition verb/sentence omission across DE/FR/IT
                 if not neg_flagged and 40 <= len(t_p["de"]) <= 380 and "/" not in sp:
-                    prohib_re = {
-                        "de": r"\b(?:sind\s+verboten|ist\s+verboten|dürfen\s+nicht\s+\w+|darf\s+nicht\s+\w+)\b",
-                        "fr": r"\b(?:sont\s+interdit[es]+|est\s+interdit[e]?|ne\s+doivent\s+pas\s+\w+|ne\s+doit\s+pas\s+\w+)\b",
-                        "it": r"\b(?:è\s+vietat[oa]|sono\s+vietat[ei]|non\s+devono\s+\w+|non\s+deve\s+\w+)\b",
-                    }
-                    any_neg_re = {
-                        "de": r"\b(?:nicht|kein\w*|weder|verboten|unzulässig|ausgeschlossen|untersagt|höchstens|maximal|nur|ohne)\b",
-                        "fr": r"\b(?:ne\b|n['’]|pas\b|aucun\w*|interdit\w*|exclu\w*|irrecevable|sans\b|maximum|au\s+plus|seulement)\b",
-                        "it": r"\b(?:non\b|nessun\w*|vietat\w*|esclus\w*|inammissibil\w*|senza\b|massimo|al\s+più|soltanto|solo)\b",
-                    }
-                    has_p = {l: bool(re.search(prohib_re[l], t_p[l], re.IGNORECASE)) for l in ("de", "fr", "it")}
-                    has_n = {l: bool(re.search(any_neg_re[l], t_p[l], re.IGNORECASE)) for l in ("de", "fr", "it")}
-                    if sum(has_p.values()) == 2 and sum(has_n.values()) == 2:
-                        miss_l = [l for l in ("de", "fr", "it") if not has_n[l]][0]
-                        other_ls = [l for l in ("de", "fr", "it") if l != miss_l]
-                        # Trigger ONLY when:
-                        # (i) missing-negation text has strictly fewer sentences than BOTH other languages (entire prohibition sentence dropped, e.g. AWV Art. 5 Abs. 3 IT), OR
-                        # (ii) missing-negation text lacks a main finite prohibition/modal verb altogether (verbless export-ban fragment, e.g. SR 946.231.178.5 Art. 5 Abs. 1 FR).
-                        sents = {l: len([s for s in re.split(r"(?<!\bArt)(?<!\bAbs)(?<!\bNr)\.\s+", t_p[l].strip(" .")) if len(s.strip()) > 8]) for l in ("de", "fr", "it")}
-                        dropped_sent = sents[miss_l] < min(sents[other_ls[0]], sents[other_ls[1]])
-                        verbless_frag = not re.search(r"\b(?:ist|sind|muss|müssen|darf|dürfen|wird|werden|gilt|gelten|est|sont|doit|doivent|peut|peuvent|è|sono|deve|devono|può|possono)\b", t_p[miss_l], re.IGNORECASE)
-                        if dropped_sent or verbless_frag:
-                            reason_tag = "omits prohibition sentence" if dropped_sent else "omits prohibition verb (verbless fragment)"
-                            neg_flagged = True
+                    has_p = {l: bool(_SEM_PROHIB_RE[l].search(t_p[l])) for l in ("de", "fr", "it")}
+                    if sum(has_p.values()) == 2:
+                        has_n = {l: bool(_SEM_ANY_NEG_RE[l].search(t_p[l])) for l in ("de", "fr", "it")}
+                        if sum(has_n.values()) == 2:
+                            miss_l = [l for l in ("de", "fr", "it") if not has_n[l]][0]
+                            other_ls = [l for l in ("de", "fr", "it") if l != miss_l]
+                            # Trigger ONLY when:
+                            # (i) missing-negation text has strictly fewer sentences than BOTH other languages (entire prohibition sentence dropped, e.g. AWV Art. 5 Abs. 3 IT), OR
+                            # (ii) missing-negation text lacks a main finite prohibition/modal verb altogether (verbless export-ban fragment, e.g. SR 946.231.178.5 Art. 5 Abs. 1 FR).
+                            sents = {l: len([s for s in re.split(r"(?<!\bArt)(?<!\bAbs)(?<!\bNr)\.\s+", t_p[l].strip(" .")) if len(s.strip()) > 8]) for l in ("de", "fr", "it")}
+                            dropped_sent = sents[miss_l] < min(sents[other_ls[0]], sents[other_ls[1]])
+                            verbless_frag = not re.search(r"\b(?:ist|sind|muss|müssen|darf|dürfen|wird|werden|gilt|gelten|est|sont|doit|doivent|peut|peuvent|è|sono|deve|devono|può|possono)\b", t_p[miss_l], re.IGNORECASE)
+                            if dropped_sent or verbless_frag:
+                                reason_tag = "omits prohibition sentence" if dropped_sent else "omits prohibition verb (verbless fragment)"
+                                neg_flagged = True
+                                faults.append({
+                                    "kind": "trilingualNegFlip",
+                                    "family": "parity",
+                                    "basis": "extracted",
+                                    "sr": sr,
+                                    "dst_sr": sr,
+                                    "abbr": docs["de"]["abbr"],
+                                    "site": format_site(sr, a_de["num"], part, sp_clean),
+                                    "art_eid": eid,
+                                    "art_num": a_de["num"],
+                                    "part": part,
+                                    "quote": f"[DE]: {t_p['de'][:140]} || [FR]: {t_p['fr'][:140]} || [IT]: {t_p['it'][:140]}",
+                                    "detail": f"Prohibition missing in {miss_l.upper()}: {reason_tag} while {[x.upper() for x in other_ls]} state an explicit prohibition.",
+                                    "evidence": {"type": "extracted", "rule": f"trilingual_neg_flip:{miss_l}"},
+                                })
+
+                # (c) Penal sanction mismatch: custodial minimum vs maximum flip (MStG 162(1)) or Geldstrafe vs Busse/multa (SSG 151a)
+                if not penal_flagged and not has_erratum_note and not has_sub_label_shift and len(t_p["de"]) <= 500 and ("freiheitsstrafe" in t_p["de"].lower() or "detentiva" in t_p["it"].lower()):
+                    p_dir = {}
+                    for l in ("de", "fr", "it"):
+                        h_min = bool(_SEM_PENAL_MIN_RE[l].search(t_p[l]))
+                        h_max = bool(_SEM_PENAL_MAX_RE[l].search(t_p[l]))
+                        p_dir[l] = "MIN" if (h_min and not h_max) else ("MAX" if (h_max and not h_min) else "X")
+                    p_vals = list(p_dir.values())
+                    if (p_vals.count("MIN") == 2 and p_vals.count("MAX") == 1) or (p_vals.count("MAX") == 2 and p_vals.count("MIN") == 1):
+                        odd_l = [l for l in ("de", "fr", "it") if p_vals.count(p_dir[l]) == 1][0]
+                        maj_lbl = "custodial minimum (≥)" if p_vals.count("MIN") == 2 else "custodial maximum (≤)"
+                        odd_lbl = "custodial maximum (≤)" if p_dir[odd_l] == "MAX" else "custodial minimum (≥)"
+                        penal_flagged = True
+                        faults.append({
+                            "kind": "trilingualPenalMismatch",
+                            "family": "parity",
+                            "basis": "extracted",
+                            "sr": sr,
+                            "dst_sr": sr,
+                            "abbr": docs["de"]["abbr"],
+                            "site": format_site(sr, a_de["num"], part, sp_clean),
+                            "art_eid": eid,
+                            "art_num": a_de["num"],
+                            "part": part,
+                            "quote": f"[DE]: {t_p['de'][:140]} || [FR]: {t_p['fr'][:140]} || [IT]: {t_p['it'][:140]}",
+                            "detail": f"Criminal penalty direction mismatch in {odd_l.upper()}: imposes {odd_lbl} while the other two languages impose {maj_lbl}.",
+                            "evidence": {"type": "extracted", "rule": f"trilingual_penal_mismatch:floor_vs_cap:{odd_l}"},
+                        })
+                    elif all(_SEM_PENAL_CUST_RE[l].search(t_p[l]) for l in ("de", "fr", "it")):
+                        p_mon = {}
+                        for l in ("de", "fr", "it"):
+                            h_g = bool(_SEM_PENAL_GELD_RE[l].search(t_p[l]))
+                            h_b = bool(_SEM_PENAL_BUSSE_RE[l].search(t_p[l]))
+                            p_mon[l] = "GELD" if (h_g and not h_b) else ("BUSSE" if (h_b and not h_g) else "X")
+                        m_vals = list(p_mon.values())
+                        if (m_vals.count("GELD") == 2 and m_vals.count("BUSSE") == 1) or (m_vals.count("BUSSE") == 2 and m_vals.count("GELD") == 1):
+                            odd_l = [l for l in ("de", "fr", "it") if m_vals.count(p_mon[l]) == 1][0]
+                            maj_lbl = "day-fine (Geldstrafe / peine pécuniaire)" if m_vals.count("GELD") == 2 else "petty fine (Busse / amende / multa)"
+                            odd_lbl = "petty fine (Busse / amende / multa)" if p_mon[odd_l] == "BUSSE" else "day-fine (Geldstrafe / peine pécuniaire)"
+                            penal_flagged = True
                             faults.append({
-                                "kind": "trilingualNegFlip",
+                                "kind": "trilingualPenalMismatch",
                                 "family": "parity",
                                 "basis": "extracted",
                                 "sr": sr,
@@ -984,20 +1610,293 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                                 "art_num": a_de["num"],
                                 "part": part,
                                 "quote": f"[DE]: {t_p['de'][:140]} || [FR]: {t_p['fr'][:140]} || [IT]: {t_p['it'][:140]}",
-                                "detail": f"Prohibition missing in {miss_l.upper()}: {reason_tag} while {[x.upper() for x in other_ls]} state an explicit prohibition.",
-                                "evidence": {"type": "mechanical", "rule": f"trilingual_neg_flip:{miss_l}"},
+                                "detail": f"Criminal monetary-penalty tier mismatch in {odd_l.upper()}: imposes {odd_lbl} while the other two languages impose {maj_lbl}.",
+                                "evidence": {"type": "extracted", "rule": f"trilingual_penal_mismatch:fine_tier:{odd_l}"},
+                            })
+
+                # (d) Conditional/relative-clause list item trailing AND vs OR flip (e.g. AromenV Art. 4(2)(c)(1))
+                if not conj_flagged and not has_erratum_note and not has_sub_label_shift and "/" in sp:
+                    if all(_SEM_REL_COND_RE[l].match(t_p[l].strip()) for l in ("de", "fr", "it")):
+                        c_cls = {}
+                        for l in ("de", "fr", "it"):
+                            if _SEM_END_OR_RE[l].search(t_p[l]):
+                                c_cls[l] = "OR"
+                            elif _SEM_END_AND_RE[l].search(t_p[l]):
+                                c_cls[l] = "AND"
+                            else:
+                                c_cls[l] = "X"
+                        c_vals = list(c_cls.values())
+                        if (c_vals.count("OR") == 2 and c_vals.count("AND") == 1) or (c_vals.count("AND") == 2 and c_vals.count("OR") == 1):
+                            odd_l = [l for l in ("de", "fr", "it") if c_vals.count(c_cls[l]) == 1][0]
+                            maj_c = "OR (disjunctive)" if c_vals.count("OR") == 2 else "AND (conjunctive)"
+                            odd_c = "AND (conjunctive)" if c_cls[odd_l] == "AND" else "OR (disjunctive)"
+                            conj_flagged = True
+                            faults.append({
+                                "kind": "trilingualConjunctionFlip",
+                                "family": "parity",
+                                "basis": "extracted",
+                                "sr": sr,
+                                "dst_sr": sr,
+                                "abbr": docs["de"]["abbr"],
+                                "site": format_site(sr, a_de["num"], part, sp_clean),
+                                "art_eid": eid,
+                                "art_num": a_de["num"],
+                                "part": part,
+                                "quote": f"[DE]: {t_p['de'][:140]} || [FR]: {t_p['fr'][:140]} || [IT]: {t_p['it'][:140]}",
+                                "detail": f"Conditional list conjunction flipped in {odd_l.upper()}: uses {odd_c} while the other two languages use {maj_c}.",
+                                "evidence": {"type": "extracted", "rule": f"trilingual_conjunction_flip:{odd_l}"},
                             })
 
 
+# Article chunk of an Ingress clause: stops at a sentence boundary, but not at the period of a
+# citation abbreviation ("Artikel 5 Abs. 2 des …").
+_INGRESS_CHUNK = r"((?:[^.;]|(?<=\bAbs)\.|(?<=\bBst)\.|(?<=\bZiff)\.|(?<=\blit)\.){1,180}?)"
 INGRESS_PARENT_CLAUSE_RE = re.compile(
-    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*([^.;]{1,180}?)\s+"
+    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*" + _INGRESS_CHUNK + r"\s+"
     r"(?:des|der)\s+[^.;\[\]]{3,160}?\s*\[\[SR:([1-9]\d{2}(?:\.\d+)*)\]\]",
     re.IGNORECASE,
 )
 INGRESS_SINGLE_PARENT_RE = re.compile(
-    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*([^.;]{1,180}?)\s+(?:des|der)\s+",
+    r"(?:gestützt\s+auf|in\s+Ausführung\s+von)\s+(?:die\s+)?(?:Art\.|Artikel)\s*" + _INGRESS_CHUNK + r"\s+(?:des|der)\s+",
     re.IGNORECASE,
 )
+
+# Left-to-right ingress item tokenizer (fixes Absatz-masking FN regex on UEV 133-138, JSFVV 10/20/25 + 8 new genuine broken ingresses)
+_INGRESS_ART_TOK = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?"
+_INGRESS_SUB_TOK = r"\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])?"
+_INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?\b"
+_INGRESS_BST_OPT = rf"(?:\s*(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
+# A listed number followed by its own subdivision ("…, 7 Abs. 1") is the next article, not a paragraph.
+# (letters or items may follow a listed paragraph: "Absätze 1 und 2 Buchstabe a")
+_INGRESS_NOT_SUBDIV = r"(?!\w|\s*(?:Abs\.|Absatz|Absätze))"
+# Item numbers: "Ziff. 3 und 7 Abs. 1" ends the list at 3 (7 is the next article, with its paragraph).
+_INGRESS_ZIFF_OPT = rf"(?:\s*(?:Ziff\.|Ziffern|Ziffer)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+{_INGRESS_NOT_SUBDIV})*)?"
+_INGRESS_ITEM_RE = re.compile(
+    rf"\b({_INGRESS_ART_TOK})\b"
+    rf"(?:\s+(?:"
+    rf"(Absätze)\s+({_INGRESS_SUB_TOK}{_INGRESS_BST_OPT}(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*)"
+    rf"|(Absatz)\s+({_INGRESS_SUB_TOK})"
+    rf"|(Abs\.)\s+({_INGRESS_SUB_TOK}(?:"
+    rf"(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})+\s*(?:und|sowie)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}"
+    rf"|(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})*))"
+    rf"))?"
+    rf"{_INGRESS_BST_OPT}{_INGRESS_ZIFF_OPT}",
+    re.IGNORECASE,
+)
+_SUNSET_NOTE_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
+
+
+_INGRESS_MARK_RE = re.compile(r"\[\[SR:([1-9]\d{2}(?:\.\d+)*)\]\]")
+# One clause per footnoted parent act: "Art./Artikel <chunk> des|der <act name, dates allowed>"
+# directly before the act's [[SR:…]] footnote, inside the segment since the previous footnote.
+# The act name may hold dates ("vom 1. Juni 2000") but no clause boundary: a comma, "sowie",
+# "in Ausführung", "i. V. m.", another "Artikel" or a sentence end (a period after a non-digit,
+# then a capital) means an un-footnoted act came first, and the clause before it must not be bound
+# to this footnote.
+_INGRESS_NAME = (r"(?:(?!,|;|\bsowie\b|\bin\s+Ausführung\b|\bgestützt\b|\bi\.\s*V\.|\bArt(?:ikel|\.)"
+                 r"|(?<!\d)\.\s+(?-i:[A-ZÄÖÜ]))"
+                 r"[^\[\]]){3,160}?")
+_INGRESS_SEG_CLAUSE_RE = re.compile(
+    r"(?:Art\.|Artikeln?\b)\s*((?:(?!\b(?:des|der)\s)(?:[^.;]|(?<=\bAbs)\.|(?<=\bBst)\.|(?<=\bZiff)\.|(?<=\blit)\.)){1,180}?)"
+    r"\s+(?:des|der)\s+(" + _INGRESS_NAME + r")\s*$",
+    re.IGNORECASE,
+)
+_INGRESS_CTX_STOP_RE = re.compile(r"[,;]|\b(?:und|sowie|auf|gestützt|Artikel|Art\.)\b", re.IGNORECASE)
+
+
+def _ingress_marked_text(doc: dict) -> str:
+    """The Ingress with its inline [[SR:…]] footnote markers (`preamble_text_sr`; parsed
+    `preamble_text` has them stripped for display)."""
+    marked = doc.get("preamble_text_sr", "")
+    if marked:
+        return marked
+    pre = doc.get("preamble_text", "")
+    return pre if "[[SR:" in pre else ""
+
+
+def ingress_parent_clauses(doc: dict) -> list[tuple[str, str, str]]:
+    """(cited-article chunk, parent SR, clause context) for each "gestützt auf Art. … des …" clause
+    of the Ingress whose parent act is footnoted ([[SR:…]]), or the single footnoted parent act.
+    Each footnote binds the article clause right before it, so an Ingress resting on several acts
+    ("Artikel 19 des BBG [SR 412.10], auf Artikel 12 der BBV [SR 412.101] …") yields one clause per act."""
+    pre = doc.get("preamble_text", "")
+    marked = _ingress_marked_text(doc)
+    parent_clauses: list[tuple[str, str, str]] = []
+    prev = 0
+    for m_mark in _INGRESS_MARK_RE.finditer(marked):
+        seg = marked[prev: m_mark.start()]
+        prev = m_mark.end()
+        m_cl = _INGRESS_SEG_CLAUSE_RE.search(seg)
+        if not m_cl:
+            continue
+        if re.match(r"Schlusstitel", m_cl.group(2), re.IGNORECASE):
+            continue  # articles of the Schlusstitel, not of the main body
+        tail = marked[m_mark.end(): m_mark.end() + 40]
+        tail = _INGRESS_CTX_STOP_RE.split(tail, maxsplit=1)[0]
+        ctx = re.sub(r"\s+", " ", _INGRESS_MARK_RE.sub("", seg[m_cl.start():] + tail)).strip()
+        # "… sowie Schlusstitel Artikel 6a …": items after "Schlusstitel" are not main-body articles
+        chunk = re.split(r"\b(?:sowie\s+|und\s+)?Schlusstitel", m_cl.group(1), maxsplit=1, flags=re.IGNORECASE)[0]
+        parent_clauses.append((chunk, m_mark.group(1), ctx))
+    pre_srs = [x for x in doc.get("preamble_srs", []) if x != "101"]
+    # The single-parent fallback is for input without footnote markers only. With markers, every
+    # footnote has been tried against the clause before it; binding the one parent to a clause the
+    # marked scan rejected (Schlusstitel, an un-footnoted act, a footnote in the next sentence)
+    # would attach the wrong articles to it.
+    if not parent_clauses and not marked and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
+        for m_sp in INGRESS_SINGLE_PARENT_RE.finditer(pre):
+            parent_clauses.append((m_sp.group(1), pre_srs[0], pre[m_sp.start(): m_sp.end() + 180]))
+    return parent_clauses
+
+
+_INGRESS_SUB_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
+
+
+def _ingress_sub_list(text: str) -> list[str]:
+    """Paragraph numbers in an Absätze/Abs. list; a plain numeric range "1–3" covers 1, 2 and 3
+    (one enabling article, so every paragraph in between is cited, unlike an article range)."""
+    out: list[str] = []
+    pos = 0
+    for m in _INGRESS_SUB_RANGE_RE.finditer(text):
+        out += [x.lower() for x in re.findall(_INGRESS_SUB_TOK, text[pos:m.start()], re.IGNORECASE)]
+        lo, hi = int(m.group(1)), int(m.group(2))
+        out += [str(n) for n in range(lo, hi + 1)] if lo < hi <= lo + 50 else [m.group(1), m.group(2)]
+        pos = m.end()
+    out += [x.lower() for x in re.findall(_INGRESS_SUB_TOK, text[pos:], re.IGNORECASE)]
+    seen: set[str] = set()
+    return [x for x in out if not (x in seen or seen.add(x))]
+
+
+_INGRESS_LETTERS_RE = re.compile(
+    rf"(?:\b({_INGRESS_SUB_TOK})\s*)?(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+"
+    rf"({_INGRESS_LET_TOK}(?:\s*(?:,|\bund\b|\bsowie\b|–|-)\s*{_INGRESS_LET_TOK})*)",
+    re.IGNORECASE,
+)
+
+
+_INGRESS_ZIFF_TAIL_RE = re.compile(rf"(?:Ziff\.|Ziffern|Ziffer)\s+(\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+{_INGRESS_NOT_SUBDIV})*)\s*$", re.IGNORECASE)
+
+
+def _ingress_letters(block: str) -> list[str]:
+    out: list[str] = []
+    parts = re.split(r"\s*(,|\bund\b|\bsowie\b|–|-)\s*", block.strip())
+    toks, seps = parts[0::2], parts[1::2]
+    for i, tok in enumerate(toks):
+        tok = tok.lower()
+        if i and seps[i - 1] in ("–", "-") and len(tok) == 1 and out and len(out[-1]) == 1 and out[-1] < tok:
+            out += [chr(c) for c in range(ord(out[-1]) + 1, ord(tok) + 1)]
+        elif tok:
+            out.append(tok)
+    return out
+
+
+def ingress_items_with_paths(arts_chunk: str) -> list[tuple[str, list[str], list[str]]]:
+    """Like `ingress_items`, plus the cited paths: "Absatz 2 Buchstabe b" cites path "2/b", a
+    paragraph without letters cites its number, letters directly under the article cite the letter."""
+    out: list[tuple[str, list[str], list[str]]] = []
+    for m_item in _INGRESS_ITEM_RE.finditer(arts_chunk):
+        anum, subs = _ingress_item(m_item)
+        body = m_item.group(0)[len(m_item.group(1)):]
+        letters: dict[str, list[str]] = {}
+        top: list[str] = []
+        for m_l in _INGRESS_LETTERS_RE.finditer(body):
+            lets = _ingress_letters(m_l.group(2))
+            para = (m_l.group(1) or "").lower()
+            if para and para in subs:
+                letters.setdefault(para, []).extend(lets)
+            elif not subs:
+                top.extend(lets)
+        paths = [p for sp in subs for p in ([f"{sp}/{l}" for l in letters[sp]] if sp in letters else [sp])]
+        paths += top
+        # "Absatz 2 Ziff. 3" / "Bst. a Ziff. 3" cites the numbered item below the last cited path
+        # (a "Ziffer" directly under the article keeps the whole-article path, as before)
+        m_z = _INGRESS_ZIFF_TAIL_RE.search(body)
+        if m_z and paths:
+            paths = paths[:-1] + [f"{paths[-1]}/{z}" for z in _ingress_sub_list(m_z.group(1))]
+        out.append((anum, subs, paths))
+    return out
+
+
+def _ingress_item(m_item: re.Match) -> tuple[str, list[str]]:
+    anum = m_item.group(1).lower()
+    subs_list: list[str] = []
+    if m_item.group(3):  # Absätze ...
+        raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
+        subs_list = _ingress_sub_list(raw_subs)
+    elif m_item.group(5):  # Absatz N
+        subs_list = [m_item.group(5).lower()]
+    elif m_item.group(7):  # Abs. N [und M | – M]
+        subs_list = _ingress_sub_list(m_item.group(7))
+    return anum, subs_list
+
+
+def ingress_items(arts_chunk: str) -> list[tuple[str, list[str]]]:
+    """Left-to-right (article number, [paragraph numbers]) pairs cited in one Ingress clause."""
+    parsed_items: list[tuple[str, list[str]]] = []
+    for m_item in _INGRESS_ITEM_RE.finditer(arts_chunk):
+        parsed_items.append(_ingress_item(m_item))
+    return parsed_items
+
+
+def _main_art_nums(doc: dict) -> set[str]:
+    return {re.sub(r"\s+", "", n).lower() for a in doc.get("articles", []) if not a.get("part", "")
+            for n in [a["num"], *a.get("expanded_nums", [])]}
+
+
+def ingress_named_parent_applies(arts_chunk: str, footnote_doc: dict | None, named_doc: dict) -> bool:
+    """Validate the clause against the act its abbreviation names ("… (FinfraG)") rather than the
+    footnoted one, unless the footnoted act has every cited article and the named act lacks one:
+    then the abbreviation is the slip (e.g. "Regierungs- und Verwaltungsorganisationsgesetz … (RVOV)"
+    with a correct RVOG footnote), and the footnote is kept."""
+    nums = [an for an, _ in ingress_items(arts_chunk)]
+    if not nums or footnote_doc is None:
+        return True
+    in_foot = _main_art_nums(footnote_doc)
+    in_named = _main_art_nums(named_doc)
+    return not (all(n in in_foot for n in nums) and not all(n in in_named for n in nums))
+
+
+def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dict[str, str]) -> list[dict]:
+    """Enabling provisions an act's Ingress rests on: [{parent_sr, art, subs}], with the same skips as
+    the brokenIngress detector (BV, historical "in der Fassung vom" ingresses, multi-act chunks) and
+    the abbreviation-over-footnote correction."""
+    pre = doc.get("preamble_text", "")
+    if not pre or re.search(r"\bin\s+der\s+Fassung\s+vom\b", pre, re.IGNORECASE):
+        return []
+    out: list[dict] = []
+    for arts_chunk, parent_sr, clause_ctx in ingress_parent_clauses(doc):
+        if re.search(r"\b(?:Bundesverfassung|BV|OR|ZGB|StGB|VwVG)\b", arts_chunk):
+            continue
+        # Named-parent correction first ("… (FinfraG)" with a footnote to another SR), so a clause
+        # whose footnote SR is outside the corpus still resolves to the named act when that is in it.
+        after_der = re.split(r"\b(?:des|der)\s+", clause_ctx, maxsplit=1, flags=re.IGNORECASE)[-1]
+        first_clause_tail = re.split(r"(?<!\d)[.;]|,", after_der, maxsplit=1)[0]
+        m_named_ab = re.search(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{2,14})\)", first_clause_tail)
+        if m_named_ab:
+            named_sr = de_abbr_map.get(m_named_ab.group(1))
+            if (named_sr and named_sr != parent_sr and named_sr in docs_de
+                    and ingress_named_parent_applies(arts_chunk, docs_de.get(parent_sr), docs_de[named_sr])):
+                parent_sr = named_sr
+        if parent_sr not in docs_de or parent_sr == "101":
+            continue
+        for anum, subs, paths in ingress_items_with_paths(arts_chunk):
+            out.append({"parent_sr": parent_sr, "art": anum, "subs": subs, "paths": paths})
+    return out
+
+
+def _build_de_abbr_map(catalog: dict) -> dict[str, str]:
+    counts: dict[str, list[str]] = {}
+    for sr, act in catalog.get("active_by_sr", {}).items():
+        if not act.get("domestic"):
+            continue
+        ab = act.get("abbrs", {}).get("de", "").strip()
+        if ab and len(ab) >= 2:
+            counts.setdefault(ab, []).append(sr)
+    res = {ab: srs[0] for ab, srs in counts.items() if len(srs) == 1}
+    res.update({
+        "BV": "101", "ZGB": "210", "OR": "220", "ZPO": "272", "StGB": "311.0", "StPO": "312.0",
+        "VwVG": "172.021", "BGG": "173.110", "SchKG": "281.1", "FinfraG": "958.1", "FINIG": "954.1",
+    })
+    return res
 
 
 def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, dict], catalog: dict, faults: list[dict]):
@@ -1007,6 +1906,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
     known_non_repealed = active_srs | not_yet_srs | other_known_srs
     repealed_srs = set(catalog["repealed_only_srs"]) - known_non_repealed
     bv_lookup = lookups_de.get("101", {})
+    de_abbr_map = _build_de_abbr_map(catalog)
 
     for sr, doc in docs_de.items():
         # 1. Broken Ingress / Preamble (citing repealed SR, repealed/missing BV article, or repealed parent enabling article)
@@ -1019,100 +1919,184 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                     faults.append({
                         "kind": "brokenIngress",
                         "family": "outdated",
-                        "basis": "mechanical",
+                        "basis": "proved",
                         "sr": sr,
                         "dst_sr": psr,
                         "abbr": doc["abbr"],
                         "site": f"SR {sr} Ingress",
                         "art_eid": "preamble",
                         "art_num": "Ingress",
+                        "part": "",
                         "quote": pre[:280],
                         "detail": f"Preamble (Ingress) cites SR {psr}, which is officially repealed in Fedlex.",
-                        "evidence": {"type": "mechanical", "rule": "ingress_repealed_sr"},
+                        "evidence": {"type": "repealedSr", "cited_sr": psr, "rule": "ingress_repealed_sr"},
                     })
-            # Check explicit parent-act delegation basis in Ingress (works both with [[SR:...]] markers AND single-parent preamble_srs, catching CH-34 SR 672.951.4 & CH-35 SR 954.195.1; #16.4)
-            parent_clauses: list[tuple[str, str]] = [
-                (m_par.group(1), m_par.group(2)) for m_par in INGRESS_PARENT_CLAUSE_RE.finditer(pre)
-            ]
-            pre_srs = [x for x in doc.get("preamble_srs", []) if x != "101"]
-            if not parent_clauses and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
-                for m_sp in INGRESS_SINGLE_PARENT_RE.finditer(pre):
-                    parent_clauses.append((m_sp.group(1), pre_srs[0]))
-            for arts_chunk, parent_sr in parent_clauses:
+            # Check explicit parent-act delegation basis in Ingress (skip deliberate historical "in der Fassung vom ..." ingresses like SR 172.220.111.332)
+            parent_clauses = ingress_parent_clauses(doc)
+            for arts_chunk, parent_sr, clause_ctx in parent_clauses:
                 if parent_sr not in lookups_de or parent_sr == "101":
                     continue
-                p_lookup = lookups_de[parent_sr]
-                p_doc = docs_de[parent_sr]
+                if re.search(r"\bin\s+der\s+Fassung\s+vom\b", pre, re.IGNORECASE):
+                    continue
                 # Skip multi-act preamble clauses that cite another act's abbreviation inside the chunk
                 if re.search(r"\b(?:Bundesverfassung|BV|OR|ZGB|StGB|VwVG)\b", arts_chunk):
                     continue
-                # Parse individual "Art. X [Abs. Y]" targets from the delegation clause (avoiding capturing Abs./Ziff. numbers as article numbers!)
-                cleaned_chunk = re.sub(
-                    r"\b(?:Abs\.|Absätze|Absatz)\s+\d+(?:bis|ter|quater|[a-z])?(?:\s*(?:Bst\.|Buchstabe|Buchstaben)\s+[a-z](?:bis|ter)?)?(?:\s*(?:und|,|–|-)\s*\d+(?:bis|ter|quater|[a-z])?)*",
-                    lambda m: " __SUB:" + m.group(0).replace(" ", "_") + "__ ",
-                    arts_chunk,
+                # Findings about this clause quote the clause itself (a multi-parent Ingress can name
+                # it well past the start of the preamble).
+                clause_quote = re.sub(r"\s+", " ", clause_ctx).strip()[:280] or pre[:280]
+                # Check if ingress names an unambiguous parent act abbreviation (e.g. UEV "(FinfraG)") that conflicts with the footnote SR ("SR 954.1")
+                # Only match immediately after the parent statute name in the same clause (don't chop at Swiss date periods like '19. Juni 2015'!)
+                after_der = re.split(r"\b(?:des|der)\s+", clause_ctx, maxsplit=1, flags=re.IGNORECASE)[-1]
+                first_clause_tail = re.split(r"(?<!\d)[.;]|,", after_der, maxsplit=1)[0]
+                m_named_ab = re.search(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{2,14})\)", first_clause_tail)
+                if m_named_ab:
+                    named_ab = m_named_ab.group(1)
+                    named_sr = de_abbr_map.get(named_ab)
+                    if named_sr and named_sr != parent_sr and named_sr in lookups_de:
+                        key_mm = ("footnote_sr_mismatch", parent_sr, named_sr)
+                        if key_mm not in seen_ingress:
+                            seen_ingress.add(key_mm)
+                            p_wrong = docs_de[parent_sr]
+                            faults.append({
+                                "kind": "brokenIngress",
+                                "family": "outdated",
+                                "basis": "mechanical",
+                                "sr": sr,
+                                "dst_sr": parent_sr,
+                                "abbr": doc["abbr"],
+                                "site": f"SR {sr} Ingress",
+                                "art_eid": "preamble",
+                                "art_num": "Ingress",
+                                "part": "",
+                                "quote": clause_quote,
+                                "detail": f"Ingress names {named_ab} (SR {named_sr}) but its footnote links to SR {parent_sr} ({p_wrong['abbr'] or p_wrong['title'][:40]}).",
+                                "evidence": {
+                                    "type": "mechanical",
+                                    "rule": "ingress_footnote_sr_mismatch",
+                                    "cited_sr": parent_sr,
+                                    "expected_sr": named_sr,
+                                    "named_abbr": named_ab,
+                                },
+                            })
+                        # Validate cited articles against the ACT NAMED IN TEXT (named_sr), not the mislinked
+                        # footnote SR, unless only the footnoted act has the cited articles
+                        if ingress_named_parent_applies(arts_chunk, docs_de.get(parent_sr), docs_de[named_sr]):
+                            parent_sr = named_sr
+
+                p_lookup = lookups_de[parent_sr]
+                p_doc = docs_de[parent_sr]
+
+                # Parse all (article_num, [sub_nums]) pairs cleanly left-to-right without swallowing following article numbers
+                parsed_items = ingress_items(arts_chunk)
+
+                # Check whether at least one cited enabling article in this ingress clause is currently inForce in parent_sr
+                has_live_companion = any(
+                    (an in p_lookup and p_lookup[an]["status"] == "inForce")
+                    for an, _ in parsed_items
                 )
-                for m_item in re.finditer(r"(?<!__SUB:)\b(\d+(?:bis|ter|quater|[a-z]{1,2})?)\b(?:\s+__SUB:(?:Abs\.|Absatz)_(\d+(?:bis|ter|quater|[a-z])?)__)?", cleaned_chunk):
-                    anum = m_item.group(1).lower()
-                    sub_num = (m_item.group(2) or "").lower()
+
+                p_part_nums = {re.sub(r"\s+", "", n).lower() for a in p_doc.get("articles", []) if a.get("part", "")
+                               for n in [a["num"], *a.get("expanded_nums", [])]}
+                for anum, sub_nums in parsed_items:
                     if anum not in p_lookup:
+                        if anum in p_part_nums:
+                            # numbered on in a separate part of the parent (e.g. PatG Art. 141 among the
+                            # final provisions, disp_u1): it exists, so the Ingress is not broken
+                            continue
                         key_i = ("parent_missing", parent_sr, anum)
                         if key_i not in seen_ingress:
                             seen_ingress.add(key_i)
                             faults.append({
                                 "kind": "brokenIngress",
                                 "family": "outdated",
-                                "basis": "mechanical",
+                                "basis": "proved",
                                 "sr": sr,
                                 "dst_sr": parent_sr,
                                 "abbr": doc["abbr"],
                                 "site": f"SR {sr} Ingress",
                                 "art_eid": "preamble",
                                 "art_num": "Ingress",
-                                "quote": pre[:280],
+                                "part": "",
+                                "quote": clause_quote,
                                 "detail": f"Ingress cites Art. {anum} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which does not exist in SR {parent_sr}.",
-                                "evidence": {"type": "mechanical", "rule": "ingress_missing_parent_art"},
+                                "evidence": {"type": "missingArt", "dst_sr": parent_sr, "dst_art": anum, "rule": "ingress_missing_parent_art"},
                             })
                         continue
                     part_obj = p_lookup[anum]
+                    if part_obj["status"] == "notYetInForce":
+                        # Pending enabling provision (e.g. SR 446.21 citing JSFVG Art. 8/20/25; Issue #19)
+                        continue
                     if part_obj["status"] != "inForce":
+                        # Principled sunset exemption: if parent article expired under a time-limited sunset ("in Kraft ... bis ...")
+                        # AND another cited enabling article in the same ingress clause remains inForce (e.g. Covid-19-G Art. 19 Abs. 2 for HFMV 20/22)
+                        p_notes_joined = " ".join(part_obj.get("notes", []))
+                        if has_live_companion and _SUNSET_NOTE_RE.search(p_notes_joined):
+                            continue
                         key_i = ("parent_rep_art", parent_sr, anum)
                         if key_i not in seen_ingress:
                             seen_ingress.add(key_i)
                             faults.append({
                                 "kind": "brokenIngress",
                                 "family": "outdated",
-                                "basis": "mechanical",
+                                "basis": "proved",
                                 "sr": sr,
                                 "dst_sr": parent_sr,
                                 "abbr": doc["abbr"],
                                 "site": f"SR {sr} Ingress",
                                 "art_eid": "preamble",
                                 "art_num": "Ingress",
-                                "quote": pre[:280],
+                                "part": "",
+                                "quote": clause_quote,
                                 "detail": f"Ingress cites enabling basis Art. {anum} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
-                                "evidence": {"type": "mechanical", "rule": "ingress_repealed_parent_art"},
-                            })
-                    elif sub_num and part_obj.get("parsed_subs", True):
-                        ex, live, _ = sub_status(part_obj, sub_num)
-                        if ex and not live:
-                            key_i = ("parent_rep_sub", parent_sr, anum, sub_num)
-                            if key_i not in seen_ingress:
-                                seen_ingress.add(key_i)
-                                faults.append({
-                                    "kind": "brokenIngress",
-                                    "family": "outdated",
-                                    "basis": "mechanical",
-                                    "sr": sr,
+                                "evidence": {
+                                    "type": "inactiveSub",
                                     "dst_sr": parent_sr,
-                                    "abbr": doc["abbr"],
-                                    "site": f"SR {sr} Ingress",
-                                    "art_eid": "preamble",
-                                    "art_num": "Ingress",
-                                    "quote": pre[:280],
-                                    "detail": f"Ingress cites enabling basis Art. {anum} Abs. {sub_num} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
-                                    "evidence": {"type": "mechanical", "rule": "ingress_repealed_parent_sub"},
-                                })
+                                    "dst_part": part_obj.get("part", ""),
+                                    "dst_eid": part_obj["eid"],
+                                    "dst_art": part_obj["num"],
+                                    "path": "",
+                                    "cited_art": anum,
+                                    # the paragraphs the Ingress names (empty: the whole article), so
+                                    # a paragraph-scoped savings clause can be matched downstream
+                                    "cited_paths": sorted({x.lower() for x in sub_nums}),
+                                    "rule": "ingress_repealed_parent_art",
+                                },
+                            })
+                    elif sub_nums and part_obj.get("parsed_subs", True):
+                        for sub_num in sub_nums:
+                            ex, live, sub_idx = sub_status(part_obj, sub_num)
+                            if ex and not live:
+                                sub_st = part_obj["subs"][sub_idx][1] if sub_idx is not None else part_obj["status"]
+                                if sub_st == "notYetInForce":
+                                    continue
+                                exact_sub_path = part_obj["subs"][sub_idx][0] if sub_idx is not None else sub_num
+                                key_i = ("parent_rep_sub", parent_sr, anum, exact_sub_path)
+                                if key_i not in seen_ingress:
+                                    seen_ingress.add(key_i)
+                                    faults.append({
+                                        "kind": "brokenIngress",
+                                        "family": "outdated",
+                                        "basis": "proved",
+                                        "sr": sr,
+                                        "dst_sr": parent_sr,
+                                        "abbr": doc["abbr"],
+                                        "site": f"SR {sr} Ingress",
+                                        "art_eid": "preamble",
+                                        "art_num": "Ingress",
+                                        "part": "",
+                                        "quote": clause_quote,
+                                        "detail": f"Ingress cites enabling basis Art. {anum} Abs. {exact_sub_path} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
+                                        "evidence": {
+                                            "type": "inactiveSub",
+                                            "dst_sr": parent_sr,
+                                            "dst_part": part_obj.get("part", ""),
+                                            "dst_eid": part_obj["eid"],
+                                            "dst_art": part_obj["num"],
+                                            "path": exact_sub_path,
+                                            "cited_art": anum,
+                                            "rule": "ingress_repealed_parent_sub",
+                                        },
+                                    })
 
             # Check "gestützt auf die Artikel X und Y der Bundesverfassung" (1999 BV)
             if bv_lookup and re.search(r"Bundesverfassung", pre) and not re.search(r"1874", pre):
@@ -1122,35 +2106,52 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                     for bn in nums:
                         bnl = bn.lower()
                         if bnl not in bv_lookup:
-                            faults.append({
-                                "kind": "brokenIngress",
-                                "family": "outdated",
-                                "basis": "mechanical",
-                                "sr": sr,
-                                "dst_sr": "101",
-                                "abbr": doc["abbr"],
-                                "site": f"SR {sr} Ingress",
-                                "art_eid": "preamble",
-                                "art_num": "Ingress",
-                                "quote": pre[:280],
-                                "detail": f"Ingress cites Art. {bn} BV, which does not exist in the 1999 Federal Constitution (likely pre-1999 BV numbering).",
-                                "evidence": {"type": "mechanical", "rule": "ingress_missing_bv_art"},
-                            })
-                        elif bv_lookup[bnl]["status"] != "inForce":
-                            faults.append({
-                                "kind": "brokenIngress",
-                                "family": "outdated",
-                                "basis": "mechanical",
-                                "sr": sr,
-                                "dst_sr": "101",
-                                "abbr": doc["abbr"],
-                                "site": f"SR {sr} Ingress",
-                                "art_eid": "preamble",
-                                "art_num": "Ingress",
-                                "quote": pre[:280],
-                                "detail": f"Ingress cites Art. {bn} BV, which is repealed.",
-                                "evidence": {"type": "mechanical", "rule": "ingress_repealed_bv_art"},
-                            })
+                            key_bv = ("bv_missing", bnl)
+                            if key_bv not in seen_ingress:
+                                seen_ingress.add(key_bv)
+                                faults.append({
+                                    "kind": "brokenIngress",
+                                    "family": "outdated",
+                                    "basis": "proved",
+                                    "sr": sr,
+                                    "dst_sr": "101",
+                                    "abbr": doc["abbr"],
+                                    "site": f"SR {sr} Ingress",
+                                    "art_eid": "preamble",
+                                    "art_num": "Ingress",
+                                    "part": "",
+                                    "quote": pre[:280],
+                                    "detail": f"Ingress cites Art. {bn} BV, which does not exist in the 1999 Federal Constitution (likely pre-1999 BV numbering).",
+                                    "evidence": {"type": "missingArt", "dst_sr": "101", "dst_art": bnl, "rule": "ingress_missing_bv_art"},
+                                })
+                        elif bv_lookup[bnl]["status"] != "inForce" and bv_lookup[bnl]["status"] != "notYetInForce":
+                            bv_art = bv_lookup[bnl]
+                            key_bv = ("bv_rep", bnl)
+                            if key_bv not in seen_ingress:
+                                seen_ingress.add(key_bv)
+                                faults.append({
+                                    "kind": "brokenIngress",
+                                    "family": "outdated",
+                                    "basis": "proved",
+                                    "sr": sr,
+                                    "dst_sr": "101",
+                                    "abbr": doc["abbr"],
+                                    "site": f"SR {sr} Ingress",
+                                    "art_eid": "preamble",
+                                    "art_num": "Ingress",
+                                    "part": "",
+                                    "quote": pre[:280],
+                                    "detail": f"Ingress cites Art. {bn} BV, which is repealed.",
+                                    "evidence": {
+                                        "type": "inactiveSub",
+                                        "dst_sr": "101",
+                                        "dst_part": bv_art.get("part", ""),
+                                        "dst_eid": bv_art["eid"],
+                                        "dst_art": bv_art["num"],
+                                        "path": "",
+                                        "rule": "ingress_repealed_bv_art",
+                                    },
+                                })
 
         for a in doc["articles"]:
             if a["status"] != "inForce":
@@ -1162,24 +2163,40 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
             is_trans = bool(a.get("is_transitional", False)) or part != ""
             notes_joined = " ".join(a.get("notes", []))
 
-            # 2. Unbalanced parentheses (Proved in Lean 4!)
-            if "(" in txt or ")" in txt:
-                if parens_unbalanced(txt) and not has_inline_list_paren(txt):
-                    faults.append({
-                        "kind": "punctuation",
-                        "family": "wording",
-                        "basis": "proved",
-                        "sr": sr,
-                        "dst_sr": sr,
-                        "abbr": doc["abbr"],
-                        "site": format_site(sr, a["num"], part),
-                        "art_eid": a["eid"],
-                        "art_num": a["num"],
-                        "part": part,
-                        "quote": txt[:300],
-                        "detail": "Unbalanced parentheses in official normative text.",
-                        "evidence": {"type": "parens", "chars": txt},
-                    })
+            # 2a. Unbalanced parentheses (Proved in Lean 4!)
+            if ("(" in txt or ")" in txt) and parens_unbalanced(txt) and not has_inline_list_paren(txt):
+                faults.append({
+                    "kind": "punctuation",
+                    "family": "wording",
+                    "basis": "proved",
+                    "sr": sr,
+                    "dst_sr": sr,
+                    "abbr": doc["abbr"],
+                    "site": format_site(sr, a["num"], part),
+                    "art_eid": a["eid"],
+                    "art_num": a["num"],
+                    "part": part,
+                    "quote": txt[:300],
+                    "detail": "Unbalanced parentheses in official normative text.",
+                    "evidence": {"type": "parens", "art_num": a["num"], "part": part, "chars": txt},
+                })
+            # 2b. Unbalanced Swiss guillemets «...» (Proved in Lean 4!)
+            if ("«" in txt or "»" in txt) and guillemets_unbalanced(txt):
+                faults.append({
+                    "kind": "punctuation",
+                    "family": "wording",
+                    "basis": "proved",
+                    "sr": sr,
+                    "dst_sr": sr,
+                    "abbr": doc["abbr"],
+                    "site": format_site(sr, a["num"], part),
+                    "art_eid": a["eid"],
+                    "art_num": a["num"],
+                    "part": part,
+                    "quote": txt[:300],
+                    "detail": "Unbalanced guillemets in official normative text.",
+                    "evidence": {"type": "guillemets", "art_num": a["num"], "part": part, "chars": txt},
+                })
 
             # 3. Defunct Swiss federal bodies still named in force (unannotated, non-historical; fixes Issue #7)
             if not is_trans and not REPEAL_CLAUSE_RE.search(txt):
@@ -1214,7 +2231,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         })
 
             # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT/intertemporal provisions,
-            #    historical schedules, reference periods, continuations, conditionals & past relative clauses; fixes Issue #7)
+            #    historical schedules, reference periods, continuations, conditionals & past relative clauses; fixes Issues #7 & #20)
             if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:350]):
                 for m in DEADLINE_RE_DE.finditer(txt):
                     year = int(m.group(4))
@@ -1226,33 +2243,36 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                     sent_r = (m.end() + m_sr.end()) if m_sr else len(txt)
                     sent = txt[sent_l:sent_r]
                     if re.search(
-                        r"\b(wurde|wurden|gegolten|entstanden|abgeschlossen|begründet|geboren|eingetreten|erworben|eingeführt|aufgehoben|"
-                        r"gelangt\s+sind|erfolgt\s+sind|begonnen\s+haben|abgelagert|in\s+Betrieb\s+genommen|errichtet\s+wurden|"
-                        r"ausgestellt\s+wurden|vorhanden\s+waren|tätig\s+waren|galt\s+bis|angehörten|zu\s+erwartenden)\b",
+                        r"\b(wurde|wurden|gegolten|entstandene?[mnrs]?|abgeschlossene?[mnrs]?|begründet|geboren|"
+                        r"eingetretene?[mnrs]?|erworbene?[mnrs]?|eingeführt|aufgehoben|"
+                        r"gelangt\s+sind|erfolgt\s+sind|begonnen\s+haben|angemeldet\s+haben|worden\s+(?:ist|sind)|"
+                        r"abgelagert|in\s+Betrieb\s+genommen|in\s+Betrieb\s+sein\s+wird|beim\s+Inkrafttreten|"
+                        r"errichtet\s+wurden|ausgestellt\s+wurden|vorhanden\s+waren|tätig\s+waren|galt\s+bis|"
+                        r"angehörten|zu\s+erwartenden|zu\s+erwarten\s+sind)\b",
                         ctx,
                         re.IGNORECASE,
                     ):
                         continue
                     # Skip historical schedules, reference periods, and pilot durations ("für den Zeitraum vom ... bis ...", "für die Zeit vom ... bis ...", "dauert vom ... bis ...")
                     if re.search(
-                        r"\b(?:für\s+den\s+Zeitraum|für\s+die\s+Zeit|Zeitraum|dauert\s+vom|vom\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:19\d\d|20\d\d))\b[^.;]{0,60}\bbis\b",
+                        r"\b(?:für\s+den\s+Zeitraum|für\s+die\s+Zeit|Zeitraum|dauert\s+vom|vom\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:19\d\d|20\d\d))\b(?:[^.;]|\d\.){0,60}\bbis\b",
                         ctx,
                         re.IGNORECASE,
                     ):
                         continue
                     # Skip substantive historical date-range criteria ("nach dem 31. Januar 1996, längstens jedoch bis zum 31. Januar 2001")
                     if re.search(
-                        r"\b(?:nach\s+dem|ab\s+dem|zwischen\s+dem)\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:19\d\d|20\d\d)[^.;]{0,55}\bbis\b",
+                        r"\b(?:nach\s+dem|ab\s+dem|zwischen\s+dem)\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:19\d\d|20\d\d)(?:[^.;]|\d\.){0,55}\bbis\b",
                         ctx,
                         re.IGNORECASE,
                     ):
                         continue
                     # Skip continuing schedules ("bis am 31. Dezember 2021 monatlich, ab dem 1. Januar 2022 quartalsweise")
-                    # and conditional extensions ("oder, sofern ...", "mindestens bis zum ... oder während ...")
+                    # and conditional extensions ("oder, sofern ...", "mindestens bis zum 31. Dezember 2019 oder während ...")
                     if re.search(
                         r"\bab\s+dem\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b|"
                         r"\boder,\s*sofern\b|"
-                        r"\bmindestens\s+bis\s+(?:zum|am)\b[^.;]{0,45}\boder\b",
+                        r"\bmindestens\s+bis\s+(?:zum|am)\b(?:[^.;]|\d\.){0,55}\boder\b",
                         sent,
                         re.IGNORECASE,
                     ):

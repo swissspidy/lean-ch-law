@@ -136,7 +136,7 @@ def a_330_44 : Art :=
   { id := "SR 330 Art. 44", sr := "330", num := "44", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce)] }
 
 def a_330_45 : Art :=
-  { id := "SR 330 Art. 45", sr := "330", num := "45", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("2", .inForce)] }
+  { id := "SR 330 Art. 45", sr := "330", num := "45", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/e/1", .inForce), ("1/e/2", .inForce), ("1/f", .inForce), ("2", .inForce)] }
 
 def a_330_46 : Art :=
   { id := "SR 330 Art. 46", sr := "330", num := "46", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
@@ -199,7 +199,7 @@ def a_330_64a : Art :=
   { id := "SR 330 Art. 64a", sr := "330", num := "64a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_330_65 : Art :=
-  { id := "SR 330 Art. 65", sr := "330", num := "65", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
+  { id := "SR 330 Art. 65", sr := "330", num := "65", lang := .de, status := .notYetInForce, parsedSubs := false, subs := [] }
 
 def a_330_66 : Art :=
   { id := "SR 330 Art. 66", sr := "330", num := "66", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }

@@ -2,8 +2,13 @@
 """Emit sharded Lean 4 modules (ChLaw/Catalog, ChLaw/Acts, ChLaw/Refs, ChLaw/Faults) from parsed Swiss federal law."""
 
 import argparse
+import contextlib
 import json
+import os
 import re
+import secrets
+import shutil
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -37,6 +42,8 @@ def lean_char_list(s: str) -> str:
             chars.append("'\\''")
         elif ch == "\n":
             chars.append("'\\n'")
+        elif ch == "\t":
+            chars.append("' '")
         elif ch == "\r" or ord(ch) < 32:
             continue
         else:
@@ -44,19 +51,153 @@ def lean_char_list(s: str) -> str:
     return "[" + ", ".join(chars) + "]"
 
 
+# Outputs are staged and published only after every consistency gate in main() has passed, so a
+# rejected input (dropped ref/fault, count mismatch, duplicate key) leaves the previous generated
+# tree untouched instead of half-replaced.
+_PENDING_WRITES: dict[Path, str] = {}
+_PENDING_DELETES: set[Path] = set()
+
+
 def write_if_changed(path: Path, content: str):
-    if path.exists() and path.read_text(encoding="utf-8") == content:
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
+    _PENDING_WRITES[path] = content
+    _PENDING_DELETES.discard(path)
+
+
+# directory -> names to keep: stale `.lean` files there are found at publication, under the lock
+_PENDING_CLEANS: dict[Path, set[str]] = {}
 
 
 def clean_stale_lean(directory: Path, keep_names: set[str]):
-    if not directory.exists():
+    """Mark every other `.lean` file in `directory` for deletion. The directory is scanned when the
+    output set is published, under the output-root lock, so a file another run added meanwhile is
+    still found."""
+    _PENDING_CLEANS[directory] = set(keep_names)
+
+
+def _scan_stale() -> None:
+    for directory, keep_names in _PENDING_CLEANS.items():
+        if directory.exists():
+            for p in directory.glob("*.lean"):
+                if p.name not in keep_names:
+                    _PENDING_DELETES.add(p)
+
+
+@contextlib.contextmanager
+def _output_root_lock(paths):
+    """Hold an exclusive lock on the output root (the destinations' common directory) for a whole
+    publication, so two runs cannot interleave their commits or roll back each other's changes. The
+    lock is taken on the directory itself (no lock file among the outputs); without fcntl
+    (Windows) runs are not serialized."""
+    dirs = sorted({str(p.parent) for p in paths})
+    if not dirs:
+        yield
         return
-    for p in directory.glob("*.lean"):
-        if p.name not in keep_names:
-            p.unlink()
+    root = Path(os.path.commonpath(dirs))
+    root.mkdir(parents=True, exist_ok=True)
+    try:
+        import fcntl
+    except ImportError:  # pragma: no cover - non-POSIX
+        yield
+        return
+    fd = os.open(root, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)  # closing releases the lock
+
+
+def publish_outputs():
+    """Publish every staged write and stale-file deletion as one set, or nothing.
+
+    The run holds an exclusive lock on the output root from reading the destinations until its
+    cleanup. All temp files are written first. Each destination is then backed up (a copy for a
+    file being replaced, a rename for a stale file being deleted) before it is changed. Temp and
+    backup names are specific to the run (`<name>.<run>.tmp`, `<name>.<run>.bak`), so a recovery
+    copy kept by an earlier failed run is never overwritten. Each destination is recorded before
+    it is renamed, so an interrupt between the rename and the record cannot skip its rollback.
+    If any step fails, every changed destination is restored from its backup or removed if it is
+    new, and every temp and backup file is removed, including a partly written one: each is
+    tracked before its write starts. A backup whose restore fails is kept, and a new file that
+    cannot be removed is reported; both are named in the error. Only the removal of the backups
+    after a complete publish is best effort, since the new output set is already in place then."""
+    run = f"{os.getpid()}-{secrets.token_hex(3)}"
+    try:
+        with _output_root_lock([*_PENDING_WRITES, *_PENDING_DELETES, *(d / "_" for d in _PENDING_CLEANS)]):
+            _scan_stale()  # stale-file discovery happens under the lock too
+            _publish_locked(run)
+    finally:
+        _PENDING_CLEANS.clear()
+    _PENDING_WRITES.clear()
+    _PENDING_DELETES.clear()
+
+
+def _publish_locked(run: str):
+    changes = [(path, content) for path, content in sorted(_PENDING_WRITES.items())
+               if not (path.exists() and path.read_text(encoding="utf-8") == content)]
+    written = {path for path, _ in changes}
+    deletes = [path for path in sorted(_PENDING_DELETES) if path not in _PENDING_WRITES]
+    temps: list[Path] = []
+    staged: list[tuple[Path, Path]] = []
+    backups: dict[Path, Path] = {}
+    changed: list[tuple[Path, str]] = []  # (destination, "write" | "delete"), recorded before the rename
+    try:
+        for path, content in changes:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f"{path.name}.{run}.tmp")
+            temps.append(tmp)
+            tmp.write_text(content, encoding="utf-8")
+            staged.append((tmp, path))
+        for path in sorted(written):
+            if path.exists():
+                bak = path.with_name(f"{path.name}.{run}.bak")
+                backups[path] = bak
+                shutil.copy2(path, bak)
+        for tmp, path in staged:
+            changed.append((path, "write"))
+            tmp.replace(path)
+        for path in deletes:
+            if path.exists():
+                bak = path.with_name(f"{path.name}.{run}.bak")
+                backups[path] = bak
+                changed.append((path, "delete"))
+                path.replace(bak)
+    except BaseException as exc:
+        unrestored: dict[Path, Path] = {}
+        unremoved: list[Path] = []
+        for path, how in reversed(changed):
+            bak = backups.get(path)
+            try:
+                if how == "delete":
+                    # restore only if the move to the backup completed; an unmoved file stays put
+                    if bak is not None and bak.exists() and not path.exists():
+                        bak.replace(path)
+                elif bak is not None:
+                    bak.replace(path)  # a copy: restoring an unreplaced file is a no-op
+                else:
+                    path.unlink(missing_ok=True)
+            except OSError:
+                if bak is not None:
+                    unrestored[path] = bak
+                else:
+                    unremoved.append(path)
+        kept = set(unrestored.values())
+        for leftover in [*temps, *backups.values()]:
+            if leftover in kept:
+                continue  # the only copy of that destination's previous output
+            with contextlib.suppress(OSError):
+                leftover.unlink(missing_ok=True)
+        parts = [f"{path} (previous output kept in {bak})" for path, bak in sorted(unrestored.items())]
+        parts += [f"{path} (new file from this run, could not be removed)" for path in sorted(unremoved)]
+        if parts:
+            note = "rollback could not restore " + ", ".join(parts)
+            if hasattr(exc, "add_note"):
+                exc.add_note(note)
+            print(f"[emit_lean] ERROR: {note}", file=sys.stderr)
+        raise
+    for bak in backups.values():
+        with contextlib.suppress(OSError):
+            bak.unlink(missing_ok=True)
 
 
 def sr_safe(sr: str) -> str:
@@ -135,7 +276,25 @@ def main():
         by_bucket[sr_bucket(sr)].append(sr)
 
     # Only structurally kernel-checkable faults (basis == "proved") enter Lean proof modules (#1).
-    proved_faults = [f for f in faults if f.get("basis") == "proved"]
+    def fault_sort_key(f: dict) -> tuple:
+        ev = f["evidence"]
+        return (
+            f["sr"], f.get("part", ""), f.get("art_num", ""), f["kind"],
+            f.get("dst_sr", ""), f["site"], ev.get("type", ""),
+            ev.get("path", ""), ev.get("dst_art", ""),
+            ev.get("cited_sr", ""), ev.get("langA", ""),
+            ev.get("langB", ""),
+            f.get("quote", ""), f.get("detail", ""), ev.get("dst_part", ""),
+            ev.get("art_num", ""), ev.get("eid", ""),
+            ev.get("chars", ""), f.get("art_eid", ""),
+            ev.get("before", ""), ev.get("skipped", ""), ev.get("after", ""),
+            json.dumps(ev, sort_keys=True),
+        )
+
+    proved_faults = sorted(
+        [f for f in faults if f.get("basis") == "proved"],
+        key=fault_sort_key,
+    )
 
     # 1. Emit ChLaw/Catalog.lean (partitioned by 2-digit SR prefix with otherKnown, fixes #6/#8)
     cat_lines = ["import ChLaw.Kernel.Index", "", "namespace ChLaw.Catalog", ""]
@@ -152,13 +311,21 @@ def main():
     for sr in other_known_all:
         other_by_b[sr_bucket(sr)].append(sr)
 
-    all_buckets = sorted(set(active_by_b) | set(repealed_by_b) | set(other_by_b))
+    # A proved .missingSr citation needs its bucket's catalog even when Fedlex knows no act with
+    # that 2-digit prefix (an empty catalog with the right bucket proves the absence).
+    missing_sr_buckets = {
+        sr_bucket(f["evidence"]["cited_sr"])
+        for f in proved_faults
+        if f.get("evidence", {}).get("type") == "missingSr"
+    }
+    all_buckets = sorted(set(active_by_b) | set(repealed_by_b) | set(other_by_b) | missing_sr_buckets)
+    all_buckets_set = set(all_buckets)
     for b in all_buckets:
         act_l = ", ".join(lean_str(x) for x in active_by_b[b])
         rep_l = ", ".join(lean_str(x) for x in repealed_by_b[b])
         oth_l = ", ".join(lean_str(x) for x in other_by_b[b])
         cat_lines.append(
-            f"def srCat_{b} : SrCatalog := {{ active := [{act_l}], repealed := [{rep_l}], otherKnown := [{oth_l}] }}"
+            f"def srCat_{b} : SrCatalog := {{ bucket := {lean_str(b)}, active := [{act_l}], repealed := [{rep_l}], otherKnown := [{oth_l}] }}"
         )
     cat_lines += ["", "end ChLaw.Catalog"]
     write_if_changed(root / "ChLaw/Catalog.lean", "\n".join(cat_lines) + "\n")
@@ -267,6 +434,8 @@ def main():
         doc_l = docs_by_lang.get(lang, {}).get(sr)
         found_art = None
         if doc_l:
+            # Exact (part, num) identity only, matching check_trilingual_parity: a range article
+            # (e.g. FR "37-39") must not stand in for a language the detector saw as missing.
             found_art = next((a for a in doc_l["articles"] if a.get("part", "") == part and a["num"].lower() == num_l), None)
         if found_art is None:
             found_art = {"num": art_num, "part": part, "status": "repealed", "subs": [], "parsed_subs": False}
@@ -322,21 +491,32 @@ def main():
     emitted_ref_count = 0
     ref_modules = []
     ref_files_kept: set[str] = set()
+    dropped_refs: list[dict] = []
     max_refs_per_file = 1200
 
     for b in sorted(refs_by_b.keys()):
-        b_refs = refs_by_b[b]
+        b_refs = sorted(
+            refs_by_b[b],
+            key=lambda r: (
+                r["src_sr"], r.get("src_part", ""), r["src_art"], r["src_path"],
+                r["dst_sr"], r.get("dst_part", ""), r["dst_art"], r["dst_path"],
+                r.get("src_eid", ""), r.get("dst_eid", ""),
+                -1 if r.get("src_idx") is None else r["src_idx"],
+                -1 if r.get("dst_idx") is None else r["dst_idx"],
+            ),
+        )
         resolved_all: list[tuple[str, str, str]] = []
         for r in b_refs:
             src_id = resolve_art(
                 r["src_sr"], r.get("src_part", ""), r.get("src_eid", ""),
-                r["src_art"], "de", r["src_path"], r["src_idx"], False,
+                r["src_art"], "de", r["src_path"], r["src_idx"], True,
             )
             dst_id = resolve_art(
                 r["dst_sr"], r.get("dst_part", ""), r.get("dst_eid", ""),
                 r["dst_art"], "de", r["dst_path"], r["dst_idx"], True,
             )
             if not src_id or not dst_id:
+                dropped_refs.append(r)
                 continue
             s_idx = f"some {r['src_idx']}" if r["src_idx"] is not None else "none"
             d_idx = f"some {r['dst_idx']}" if r["dst_idx"] is not None else "none"
@@ -366,7 +546,7 @@ def main():
                 lines.append("]")
                 lines.append(f"theorem refs_{cid}_ok : refs_{cid}.all Ref.ok = true := by decide")
                 lines.append(
-                    f"theorem refs_{cid}_sound : ∀ r ∈ refs_{cid}, r.src.art.has r.src.path = true ∧ r.dst.art.live r.dst.path = true :="
+                    f"theorem refs_{cid}_sound : ∀ r ∈ refs_{cid}, r.src.art.live r.src.path = true ∧ r.dst.art.live r.dst.path = true :="
                 )
                 lines.append(f"  Ref.all_sound refs_{cid}_ok")
                 lines.append("")
@@ -376,6 +556,11 @@ def main():
             write_if_changed(refs_dir / f"{mod}.lean", "\n".join(lines) + "\n")
             ref_files_kept.add(f"{mod}.lean")
             ref_modules.append(f"ChLaw.Refs.{mod}")
+
+    if dropped_refs:
+        raise RuntimeError(f"Unresolvable valid_refs dropped ({len(dropped_refs)}): {dropped_refs[:5]}")
+    if emitted_ref_count != len(valid_refs):
+        raise RuntimeError(f"Ref count mismatch: emitted {emitted_ref_count} != valid_refs {len(valid_refs)}")
 
     clean_stale_lean(refs_dir, ref_files_kept)
 
@@ -387,16 +572,24 @@ def main():
         if f["family"] == "reference":
             grouped_faults[f"RefSr{sr_domain(f['sr'])}"].append(f)
         else:
-            mod_name = {"numbering": "Numbering", "wording": "Wording", "parity": "Parity"}[f["family"]]
-            grouped_faults[mod_name].append(f)
+            mod_map = {
+                "numbering": "Numbering",
+                "wording": "Wording",
+                "parity": "Parity",
+                "outdated": "Outdated",
+            }
+            if f["family"] not in mod_map:
+                raise RuntimeError(f"Unsupported proved fault family {f['family']!r} for fault: {f}")
+            grouped_faults[mod_map[f["family"]]].append(f)
 
     fault_modules = []
     fault_files_kept: set[str] = set()
+    dropped_faults: list[dict] = []
     emitted_fault_count = 0
     max_faults_per_file = 100
 
     for base_mod in sorted(grouped_faults.keys()):
-        flist = grouped_faults[base_mod]
+        flist = sorted(grouped_faults[base_mod], key=fault_sort_key)
         prepared = []
         for f in flist:
             ev = f["evidence"]
@@ -426,15 +619,17 @@ def main():
                     ev_lean = f".missingArt {lean_str(ev['dst_art'].lower())} {idx_id}"
                     dst_sr = ev["dst_sr"]
             elif et == "repealedSr":
-                f_cat = True
                 b = sr_bucket(ev["cited_sr"])
-                ev_lean = f".repealedSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
-                dst_sr = ev["cited_sr"]
+                if b in all_buckets_set:
+                    f_cat = True
+                    ev_lean = f".repealedSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
+                    dst_sr = ev["cited_sr"]
             elif et == "missingSr":
-                f_cat = True
                 b = sr_bucket(ev["cited_sr"])
-                ev_lean = f".missingSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
-                dst_sr = ev["cited_sr"]
+                if b in all_buckets_set:
+                    f_cat = True
+                    ev_lean = f".missingSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
+                    dst_sr = ev["cited_sr"]
             elif et == "duplicate":
                 part = ev.get("part", f.get("part", ""))
                 aid = resolve_art(ev["sr"], part, f.get("art_eid", ""), ev["art_num"], "de")
@@ -449,9 +644,13 @@ def main():
                     f_buckets.add(sr_bucket(ev["sr"]))
                     ev_lean = f".gap {aid} {lean_str(ev['before'])} {lean_str(ev['skipped'])} {lean_str(ev['after'])}"
                     dst_sr = ev["sr"]
-            elif et == "parens":
-                ev_lean = f".parens {lean_char_list(ev['chars'])}"
-                dst_sr = f["sr"]
+            elif et in ("parens", "guillemets"):
+                part = ev.get("part", f.get("part", ""))
+                aid = resolve_art(f["sr"], part, f.get("art_eid", ""), ev["art_num"], "de")
+                if aid:
+                    f_buckets.add(sr_bucket(f["sr"]))
+                    ev_lean = f".{et} {aid} {lean_char_list(ev['chars'])}"
+                    dst_sr = f["sr"]
             elif et == "langArtMismatch":
                 eid = ev.get("eid") or f.get("art_eid", "")
                 part = ev.get("part", f.get("part", ""))
@@ -476,6 +675,7 @@ def main():
                     dst_sr = ev["sr"]
 
             if ev_lean is None:
+                dropped_faults.append(f)
                 continue
 
             entry = (
@@ -488,9 +688,10 @@ def main():
         if not prepared:
             continue
 
-        num_parts = (len(prepared) + max_faults_per_file - 1) // max_faults_per_file
+        file_cap = 6 if base_mod == "Wording" else max_faults_per_file
+        num_parts = (len(prepared) + file_cap - 1) // file_cap
         for pi in range(num_parts):
-            part_slice = prepared[pi * max_faults_per_file: (pi + 1) * max_faults_per_file]
+            part_slice = prepared[pi * file_cap: (pi + 1) * file_cap]
             mod_name = base_mod if num_parts == 1 else f"{base_mod}_{pi}"
             needed_bs = sorted({b for bs, _, _, _ in part_slice for b in bs})
             needs_cat = any(c for _, c, _, _ in part_slice)
@@ -504,7 +705,7 @@ def main():
             if needs_pl:
                 lines.append("import ChLaw.Acts.ParityLangs")
             if base_mod == "Wording":
-                lines += ["", "set_option maxRecDepth 200000", "set_option maxHeartbeats 800000", "", f"namespace ChLaw.Faults.{mod_name}", ""]
+                lines += ["", "set_option maxRecDepth 200000", "set_option maxHeartbeats 1200000", "", f"namespace ChLaw.Faults.{mod_name}", ""]
             else:
                 lines += ["", "set_option maxRecDepth 8192", "", f"namespace ChLaw.Faults.{mod_name}", ""]
 
@@ -529,6 +730,11 @@ def main():
             fault_files_kept.add(f"{mod_name}.lean")
             fault_modules.append(f"ChLaw.Faults.{mod_name}")
 
+    if dropped_faults:
+        raise RuntimeError(f"Unresolvable proved faults dropped ({len(dropped_faults)}): {dropped_faults[:5]}")
+    if emitted_fault_count != len(proved_faults):
+        raise RuntimeError(f"Proved fault count mismatch: emitted {emitted_fault_count} != proved_faults {len(proved_faults)}")
+
     clean_stale_lean(faults_dir, fault_files_kept)
 
     # 5. Update root ChLaw.lean
@@ -546,12 +752,13 @@ def main():
         root_imports.append(f"import {rm}")
     for fm in fault_modules:
         root_imports.append(f"import {fm}")
-    if (root / "ChLaw/BillLint/Demo.lean").exists():
-        root_imports.append("import ChLaw.BillLint.Demo")
-    if (root / "ChLaw/BillLint/Upcoming.lean").exists():
-        root_imports.append("import ChLaw.BillLint.Upcoming")
+    bill_dir = root / "ChLaw/BillLint"
+    if bill_dir.exists():
+        for bp in sorted(bill_dir.glob("*.lean")):
+            root_imports.append(f"import ChLaw.BillLint.{bp.stem}")
 
     write_if_changed(root / "ChLaw.lean", "\n".join(root_imports) + "\n")
+    publish_outputs()
     print(
         f"Emitted Lean 4 modules: {len(act_modules)} Act buckets + ParityLangs (0 duplicate (sr,part,num) keys), "
         f"{len(ref_modules)} Ref shards ({emitted_ref_count:,} verified Refs), "

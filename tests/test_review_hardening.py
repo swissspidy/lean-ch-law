@@ -1,0 +1,535 @@
+"""Regression tests for the PR #23 review hardening (CodeRabbit round on 9fce8f2).
+
+- detect_faults.sub_status prefers the live occurrence of a duplicated subdivision path.
+- emit_lean stages every output and publishes only after all gates pass.
+- emit_lean resolves parity placeholders by exact article identity (no range alias).
+- emit_lean emits a catalog bucket for a proved missingSr citation with an empty prefix.
+- fetch_fedlex re-fetches cached XML whose source URL changed.
+- audit.sh counts Lean records with comments and string literals stripped.
+- CI snapshots the Lean tree before the mutation harness and rebuilds exports before pytest.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+import detect_faults as df
+import emit_lean as el
+import fetch_fedlex as ff
+
+pytestmark = pytest.mark.tier1
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_sub_status_prefers_live_duplicate_path():
+    art = {"status": "inForce", "subs": [("1", "repealed"), ("1", "inForce"), ("2", "inForce")]}
+    assert df.sub_status(art, "1") == (True, True, 1)
+    # Only a repealed occurrence: first index, not live.
+    art2 = {"status": "inForce", "subs": [("1", "repealed"), ("2", "inForce")]}
+    assert df.sub_status(art2, "1") == (True, False, 0)
+    # The 1/a <-> a convenience also prefers the live occurrence.
+    art3 = {"status": "inForce", "subs": [("1/a", "repealed"), ("1/a", "inForce")]}
+    assert df.sub_status(art3, "a") == (True, True, 1)
+    # A repealed article is never live, whatever its subdivision says.
+    art4 = {"status": "repealed", "subs": [("1", "inForce")]}
+    assert df.sub_status(art4, "1") == (True, False, 0)
+    assert df.sub_status(art, "9") == (False, False, None)
+
+
+def _ref_art(num, subs, cits, status="inForce"):
+    return {"num": num, "part": "", "eid": f"art_{num}", "status": status, "heading": "", "subs": subs,
+            "parsed_subs": True, "citations": cits, "full_text": "Text", "para_texts": {},
+            "expanded_nums": [num], "inline_srs": [], "hist_srs": []}
+
+
+def _ref_cit(src_path, dst_art):
+    return {"src_path": src_path, "dst_sr": "100", "dst_art": dst_art, "dst_sub": "",
+            "raw": f"Art. {dst_art}", "kind": "internal_art", "is_range": False}
+
+
+def test_check_references_only_processes_live_source_text():
+    """Behavioural: run check_references on a synthetic act (Art. 1 Abs. 1 live, Abs. 2 repealed)."""
+    doc = {"sr": "100", "abbr": "T", "title": "T", "preamble_text": "", "preamble_srs": [], "articles": [
+        _ref_art("1", [("1", "inForce"), ("2", "repealed")], [
+            _ref_cit("1", "2"),   # live paragraph -> live article: valid ref
+            _ref_cit("", "2"),    # article level -> live article: valid ref
+            _ref_cit("2", "2"),   # repealed paragraph: not live text, no ref
+            _ref_cit("9", "2"),   # unresolved paragraph: not widened to the article, no ref
+            _ref_cit("2", "3"),   # repealed paragraph -> repealed article: no fault either
+            _ref_cit("9", "3"),   # unresolved paragraph -> repealed article: no fault
+            _ref_cit("1", "3"),   # control: live paragraph -> repealed article IS a fault
+        ]),
+        _ref_art("2", [], []),
+        _ref_art("3", [], [], status="repealed"),
+    ]}
+    catalog = {"active_by_sr": {"100": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    refs, _ = df.check_references({"100": doc}, {"100": df.build_art_lookup(doc)}, catalog, faults)
+    assert sorted((r["src_path"], r["dst_art"]) for r in refs) == [("", "2"), ("1", "2")]
+    assert [(f["kind"], f["site"]) for f in faults] == [("refToInactive", "SR 100 Art. 1 Abs. 1")]
+
+
+def test_emit_lean_publishes_nothing_until_gates_pass(tmp_path):
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    keep = tmp_path / "Keep.lean"
+    stale = tmp_path / "Stale.lean"
+    keep.write_text("old\n", encoding="utf-8")
+    stale.write_text("stale\n", encoding="utf-8")
+    try:
+        el.write_if_changed(keep, "new\n")
+        el.write_if_changed(tmp_path / "Fresh.lean", "fresh\n")
+        el.clean_stale_lean(tmp_path, {"Keep.lean", "Fresh.lean"})
+        # Staged only: a gate failing now would leave the previous tree as it was.
+        assert keep.read_text(encoding="utf-8") == "old\n"
+        assert stale.exists()
+        assert not (tmp_path / "Fresh.lean").exists()
+        el.publish_outputs()
+        assert keep.read_text(encoding="utf-8") == "new\n"
+        assert (tmp_path / "Fresh.lean").read_text(encoding="utf-8") == "fresh\n"
+        assert not stale.exists()
+        assert not list(tmp_path.glob("*.tmp"))
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_emit_lean_gate_failure_happens_before_publish():
+    src = (ROOT / "tools/emit_lean.py").read_text(encoding="utf-8")
+    main_body = src[src.index("def main():"):]
+    publish_at = main_body.index("publish_outputs()")
+    for gate in ("Unresolvable valid_refs dropped", "Ref count mismatch",
+                 "Unresolvable proved faults dropped", "Proved fault count mismatch"):
+        assert main_body.index(gate) < publish_at, gate
+    # lint_upcoming stages Upcoming.lean, RepealImpact.lean and future_amendments.json and publishes
+    # them together at the end of main, after every step has run.
+    lu = (ROOT / "tools/lint_upcoming.py").read_text(encoding="utf-8")
+    lu_main = lu[lu.index("def main("):]
+    assert lu_main.rstrip().count("publish_outputs()") == 1
+    assert lu_main.index("publish_outputs()") > lu_main.index("emit_repeal_impact_lean")
+    assert lu_main.index("publish_outputs()") > lu_main.index('"future_amendments.json"')
+    for mod in ("lint_upcoming.py", "repeal_impact.py"):
+        text = (ROOT / "tools" / mod).read_text(encoding="utf-8")
+        assert "write_now_if_changed" not in text and ".write_text(" not in text, mod
+
+
+def test_emit_lean_parity_placeholder_uses_exact_article_identity():
+    src = (ROOT / "tools/emit_lean.py").read_text(encoding="utf-8")
+    start = src.index("pl_lines = [")
+    pl = src[start:src.index('"ParityLangs.lean"', start)]
+    assert "found_art = next(" in pl  # the placeholder lookup is inside the slice
+    assert "expanded_nums" not in pl
+
+
+def test_emit_lean_includes_missing_sr_bucket():
+    src = (ROOT / "tools/emit_lean.py").read_text(encoding="utf-8")
+    assert "missing_sr_buckets" in src
+    assert re.search(r"all_buckets = sorted\([^\n]*\| missing_sr_buckets\)", src)
+
+
+def test_fetch_cache_tracks_source_url(tmp_path):
+    dest = tmp_path / "de" / "101.xml"
+    dest.parent.mkdir(parents=True)
+    dest.write_text("<akomaNtoso><act/></akomaNtoso>", encoding="utf-8")
+    url_old = "https://fedlex.data.admin.ch/old.xml"
+    url_new = "https://fedlex.data.admin.ch/new.xml"
+    # Complete XML without a marker (e.g. an old cache) is not trusted.
+    assert not ff.cached_xml_ok(url_old, dest)
+    ff.mark_downloaded(url_old, dest)
+    assert ff.cached_xml_ok(url_old, dest)
+    # Catalog now points at a new consolidation: the old revision must be re-fetched.
+    assert not ff.cached_xml_ok(url_new, dest)
+    # The marker sits next to the XML but is not picked up by the parser's *.xml glob.
+    assert [p.name for p in dest.parent.glob("*.xml")] == ["101.xml"]
+
+
+def _audit_ns():
+    text = (ROOT / "tools/audit.sh").read_text(encoding="utf-8")
+    start = text.index("def _strip_lean(")
+    end = text.index("lean_ref_count = ")
+    ns: dict = {"re": re, "Path": Path}
+    exec(text[start:end], ns)
+    return ns
+
+
+def _audit_lean_code():
+    return _audit_ns()["lean_code"]
+
+
+def test_audit_repeal_impact_scan_ignores_commented_sections():
+    scan = _audit_ns()["repeal_impact_lean_scan"]
+    section = (
+        "def repealed_{a} : List Target := [\n"
+        "  {{ art := \"5\", sub := [] }},\n"
+        "  {{ art := \"5\", sub := [\"2\"] }},\n"
+        "  {{ art := \"5\", sub := [\"3\"] }}\n"
+        "]\n"
+        "def hits_{a}_0 : List Cite := [\n"
+        "  {{ src := \"SR {s} Art. 1 Abs. 2\", art := \"5\", sub := [\"2\", \"a\"] }}\n"
+        "]\n"
+        "theorem repeal_impact_{a}_exact : True := trivial\n"
+    )
+    live = section.format(a="900_1", s="900.11")
+    dead = "/-\n" + section.format(a="900_2", s="900.12") + "-/\n-- " + section.format(a="900_3", s="900.13").replace("\n", "\n-- ")
+    keys, n_thm = scan(live + dead)
+    # the citing subdivision is part of the site; one endpoint hits the whole-article repeal and
+    # the repeal of its paragraph, not the repeal of another paragraph
+    assert keys == {("900_1", "SR 900.11 Art. 1 Abs. 2", "Art. 5"), ("900_1", "SR 900.11 Art. 1 Abs. 2", "Art. 5 Abs. 2")}
+    assert n_thm == 1
+
+
+def test_audit_counts_ignore_comments_and_strings(tmp_path):
+    lean_code = _audit_lean_code()
+    p = tmp_path / "X.lean"
+    p.write_text(
+        "-- { kind := .brokenIngress, ... }\n"
+        "/- { kind := .brokenIngress }\n  { src := x } -/\n"
+        "/- outer\n  /- nested -/\n  { kind := .brokenIngress }\n  { src := y }\n-/\n"
+        "def faults_0 : List Fault := [\n"
+        "  { kind := .brokenIngress, quote := \"kind := .brokenIngress \\\" { kind := x\" }\n"
+        "]\n",
+        encoding="utf-8",
+    )
+    code = lean_code(p)
+    assert len(re.findall(r"\{\s*kind\s*:=", code)) == 1
+    # A character literal holding a double quote must not open a string and swallow the next record.
+    q = tmp_path / "Y.lean"
+    q.write_text(
+        "def faults_0 : List Fault := [\n"
+        "  { kind := .punctuation, chars := ['(', '\"'], sr := \"1\" },\n"
+        "  { kind := .punctuation, chars := ['\\'', 'a'], sr := \"2\" }\n"
+        "]\n",
+        encoding="utf-8",
+    )
+    assert len(re.findall(r"\{\s*kind\s*:=", lean_code(q))) == 2
+    assert len(re.findall(r"kind\s*:=\s*\.brokenIngress\b", code)) == 1
+    assert len(re.findall(r"^\s*\{\s*src\s*:=\s*", code, re.M)) == 0
+
+
+def test_ci_snapshots_lean_tree_and_rebuilds_exports_before_pytest():
+    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "git diff --exit-code -- ChLaw" not in ci
+    before = ci.index("chlaw-before.sha")
+    assert before < ci.index("python3 tools/mutate_test.py") < ci.index("chlaw-after.sha")
+    assert 'diff -u "$RUNNER_TEMP/chlaw-before.sha" "$RUNNER_TEMP/chlaw-after.sha"' in ci
+    regen = ci[ci.index("Fetch & regenerate full corpus"):ci.index("- name: Lean build + static audit")]
+    assert "export_results.py" in regen and "build_explorer.py" in regen
+    assert regen.index("build_explorer.py") < regen.index("LEAN_CH_LAW_REQUIRE_CORPUS=1")
+
+
+def test_ingress_paragraph_ranges_are_expanded():
+    assert df.ingress_items("Artikel 22 Absätze 3–5") == [("22", ["3", "4", "5"])]
+    assert df.ingress_items("Artikel 5 Abs. 2–4 und Artikel 7") == [("5", ["2", "3", "4"]), ("7", [])]
+    assert df.ingress_items("Artikel 5 Absätze 1, 2 und 3") == [("5", ["1", "2", "3"])]
+    # non-numeric endpoints are kept as listed, not guessed
+    assert df.ingress_items("Artikel 12 Absätze 2bis–4") == [("12", ["2bis", "4"])]
+
+
+def test_ingress_named_parent_resolved_before_corpus_filter():
+    doc = {"preamble_text": "gestützt auf Artikel 5 des Finanzmarktinfrastrukturgesetzes vom 19. Juni 2015 (FinfraG) [[SR:999.9]], verordnet:",
+           "preamble_srs": ["999.9"]}
+    clauses = df.ingress_parent_clauses(doc)
+    if not clauses:  # clause grammar differs from the fixture: nothing to check here
+        pytest.skip("fixture clause not recognised by INGRESS_PARENT_CLAUSE_RE")
+    bases = df.ingress_enabling_bases(doc, {"958.1": {}}, {"FinfraG": "958.1"})
+    assert bases == [{"parent_sr": "958.1", "art": "5", "subs": [], "paths": []}]
+
+
+def test_ingress_clause_accepts_citation_abbreviations_and_letter_paths():
+    pre = "gestützt auf Artikel 5 Abs. 2 des Testgesetzes [[SR:900.1]], verordnet:"
+    assert df.INGRESS_PARENT_CLAUSE_RE.findall(pre) == [("5 Abs. 2", "900.1")]
+    assert df.INGRESS_PARENT_CLAUSE_RE.findall("gestützt auf Artikel 5 Absatz 2 des Testgesetzes [[SR:900.1]]") == [("5 Absatz 2", "900.1")]
+    assert df.INGRESS_PARENT_CLAUSE_RE.findall("gestützt auf Artikel 5. Neu des X [[SR:900.1]]") == []  # sentence end
+    assert df.ingress_items_with_paths("5 Absatz 2 Buchstabe b") == [("5", ["2"], ["2/b"])]
+    assert df.ingress_items_with_paths("5 Abs. 2 lit. a–c") == [("5", ["2"], ["2/a", "2/b", "2/c"])]
+    assert df.ingress_items_with_paths("5 Absätze 1 Bst. a, 2 und 3") == [("5", ["1", "2", "3"], ["1/a", "2", "3"])]
+    assert df.ingress_items_with_paths("5 Buchstabe b") == [("5", [], ["b"])]
+    # the paragraph-level view used by the brokenIngress detector is unchanged
+    assert df.ingress_items("5 Absatz 2 Buchstabe b") == [("5", ["2"])]
+
+
+def test_transitional_clause_copies_share_holders():
+    import lint_upcoming as lu
+    cat = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
+    xml = ROOT / "data/xml_future/de"
+    if not (xml / "641.71.xml").exists():
+        pytest.skip("future XML not fetched")
+    pres = lu._collect_transitional_preserved(xml, cat)
+    # the 2027 CO2/EnG decree inserts the same clause into both acts
+    assert pres[("641.71", "34")] == {"641.71", "730.0"}
+    assert pres[("730.0", "50a")] == {"641.71", "730.0"}
+
+
+@pytest.mark.parametrize("fail_on", ["second_temp_write", "backup_copy", "stale_delete"])
+def test_emit_lean_publish_rolls_back_every_failure(tmp_path, monkeypatch, fail_on):
+    import shutil as _shutil
+
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    a, b, stale = tmp_path / "A.lean", tmp_path / "B.lean", tmp_path / "Stale.lean"
+    a.write_text("old a\n", encoding="utf-8")
+    b.write_text("old b\n", encoding="utf-8")
+    stale.write_text("stale\n", encoding="utf-8")
+    before = {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+    real_write, real_copy, real_replace = Path.write_text, _shutil.copy2, Path.replace
+
+    def write_text(self, data, *args, **kw):
+        if fail_on == "second_temp_write" and _run_name(self.name) == "B.lean.tmp":
+            real_write(self, data[:2], *args, **kw)  # partial temp file, then the disk fails
+            raise OSError("disk full")
+        return real_write(self, data, *args, **kw)
+
+    def copy2(src, dst, *args, **kw):
+        if fail_on == "backup_copy" and _run_name(Path(dst).name) == "B.lean.bak":
+            real_write(Path(dst), "par", encoding="utf-8")
+            raise OSError("copy failed")
+        return real_copy(src, dst, *args, **kw)
+
+    def replace(self, target):
+        if fail_on == "stale_delete" and self.name == "Stale.lean":
+            raise OSError("busy")
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "write_text", write_text)
+    monkeypatch.setattr(el.shutil, "copy2", copy2)
+    monkeypatch.setattr(Path, "replace", replace)
+    try:
+        el.write_if_changed(a, "new a\n")
+        el.write_if_changed(b, "new b\n")
+        el.write_if_changed(tmp_path / "Fresh.lean", "fresh\n")
+        el.clean_stale_lean(tmp_path, {"A.lean", "B.lean", "Fresh.lean"})
+        with pytest.raises(OSError):
+            el.publish_outputs()
+        monkeypatch.undo()
+        # the previous output set, byte for byte, with no temp or backup files left behind
+        assert {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()} == before
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def _run_name(name: str) -> str:
+    """A publish temp/backup name without its run id ("A.lean.123-abc123.bak" -> "A.lean.bak")."""
+    return re.sub(r"\.\d+-[0-9a-f]{6}\.(tmp|bak)$", r".\1", name)
+
+
+def test_emit_lean_publish_keeps_backup_it_cannot_restore(tmp_path, monkeypatch, capsys):
+    """B's replacement fails after A was replaced; restoring A fails too. A's backup is then the
+    only copy of its previous output: it is kept and named, and every other leftover is removed."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    a, b = tmp_path / "A.lean", tmp_path / "B.lean"
+    a.write_text("old a\n", encoding="utf-8")
+    b.write_text("old b\n", encoding="utf-8")
+    real_replace = Path.replace
+
+    def replace(self, target):
+        if _run_name(self.name) == "B.lean.tmp":
+            raise OSError("busy")
+        if _run_name(self.name) == "A.lean.bak":
+            raise OSError("restore failed")
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    try:
+        el.write_if_changed(a, "new a\n")
+        el.write_if_changed(b, "new b\n")
+        with pytest.raises(OSError) as info:
+            el.publish_outputs()
+        monkeypatch.undo()
+        names = {_run_name(p.name): p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+        assert names == {"A.lean": "new a\n", "A.lean.bak": "old a\n", "B.lean": "old b\n"}
+        kept = next(p.name for p in tmp_path.iterdir() if p.name.endswith(".bak"))
+        if hasattr(BaseException, "add_note"):  # exception notes: Python 3.11+
+            assert kept in " ".join(getattr(info.value, "__notes__", []))
+        assert kept in capsys.readouterr().err
+
+        # a later run does not overwrite that recovery copy, whether it succeeds or fails
+        el.write_if_changed(a, "newer a\n")
+        el.publish_outputs()
+        assert a.read_text(encoding="utf-8") == "newer a\n"
+        assert (tmp_path / kept).read_text(encoding="utf-8") == "old a\n"
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_emit_lean_publish_reports_new_file_it_cannot_remove(tmp_path, monkeypatch, capsys):
+    """A new file is installed, a later replacement fails and the new file cannot be removed: the
+    rollback names it."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    b = tmp_path / "B.lean"
+    b.write_text("old b\n", encoding="utf-8")
+    real_replace, real_unlink = Path.replace, Path.unlink
+
+    def replace(self, target):
+        if _run_name(self.name) == "B.lean.tmp":
+            raise OSError("busy")
+        return real_replace(self, target)
+
+    def unlink(self, *args, **kw):
+        if self.name == "A.lean":
+            raise OSError("read-only")
+        return real_unlink(self, *args, **kw)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    monkeypatch.setattr(Path, "unlink", unlink)
+    try:
+        el.write_if_changed(tmp_path / "A.lean", "new a\n")
+        el.write_if_changed(b, "new b\n")
+        with pytest.raises(OSError):
+            el.publish_outputs()
+        monkeypatch.undo()
+        assert "A.lean (new file from this run, could not be removed)" in capsys.readouterr().err
+        assert b.read_text(encoding="utf-8") == "old b\n"
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+@pytest.mark.parametrize("interrupt_on", ["A.lean.tmp", "Stale.lean"])
+def test_emit_lean_publish_rolls_back_rename_interrupted_before_record(tmp_path, monkeypatch, interrupt_on):
+    """An interrupt right after a rename (before the next statement) still rolls that destination
+    back: each destination is recorded before it is renamed."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    a, stale = tmp_path / "A.lean", tmp_path / "Stale.lean"
+    a.write_text("old a\n", encoding="utf-8")
+    stale.write_text("stale\n", encoding="utf-8")
+    before = {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+    real_replace = Path.replace
+
+    def replace(self, target):
+        out = real_replace(self, target)
+        if _run_name(self.name) == interrupt_on:
+            raise KeyboardInterrupt
+        return out
+
+    monkeypatch.setattr(Path, "replace", replace)
+    try:
+        el.write_if_changed(a, "new a\n")
+        el.clean_stale_lean(tmp_path, {"A.lean"})
+        with pytest.raises(KeyboardInterrupt):
+            el.publish_outputs()
+        monkeypatch.undo()
+        assert {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()} == before
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_emit_lean_publish_serializes_on_output_root(tmp_path):
+    """Publication holds an exclusive lock on the output root while it runs."""
+    fcntl = pytest.importorskip("fcntl")
+    import os as _os
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    seen = []
+    real = el._publish_locked
+
+    def probe(run):
+        fd = _os.open(tmp_path, _os.O_RDONLY)
+        try:
+            with pytest.raises(BlockingIOError):
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            seen.append(run)
+        finally:
+            _os.close(fd)
+        return real(run)
+
+    try:
+        el.write_if_changed(tmp_path / "A.lean", "a\n")
+        el._publish_locked, saved = probe, el._publish_locked
+        try:
+            el.publish_outputs()
+        finally:
+            el._publish_locked = saved
+        assert seen and (tmp_path / "A.lean").read_text(encoding="utf-8") == "a\n"
+        assert [p.name for p in tmp_path.iterdir()] == ["A.lean"]
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_fetch_cache_unreadable_marker_is_a_miss(tmp_path):
+    dest = tmp_path / "101.xml"
+    dest.write_text("<akomaNtoso><act/></akomaNtoso>", encoding="utf-8")
+    ff._url_marker(dest).write_bytes(b"\xff\xfe\x00bad")
+    assert ff.cached_xml_ok("https://x/a.xml", dest) is False
+    ff._url_marker(dest).unlink()
+    ff._url_marker(dest).mkdir()  # a directory in its place: reading raises OSError
+    assert ff.cached_xml_ok("https://x/a.xml", dest) is False
+
+
+def test_parse_output_mirrors_current_xml(tmp_path, monkeypatch):
+    """A failed replacement download leaves no XML; its old parsed JSON must not survive, and an XML
+    fetched from a URL the catalog no longer lists is not parsed."""
+    import sys as _sys
+    import parse_akn as pa
+    data = tmp_path / "data"
+    (data / "xml" / "de").mkdir(parents=True)
+    (data / "parsed" / "de").mkdir(parents=True)
+    (data / "parsed" / "de" / "900.1.json").write_text("{}", encoding="utf-8")  # its XML is gone
+    old = data / "xml" / "de" / "900.2.xml"
+    old.write_text("<akomaNtoso/>", encoding="utf-8")
+    (data / "xml" / "de" / "900.2.xml.url").write_text("https://x/old.xml\n", encoding="utf-8")
+    (data / "parsed" / "de" / "900.2.json").write_text("{}", encoding="utf-8")
+    cat = {"active_by_sr": {"900.2": {"domestic": True, "titles": {}, "abbrs": {},
+                                      "xml": {"de": "https://x/new.xml"}}}}
+    (data / "catalog.json").write_text(json.dumps(cat), encoding="utf-8")
+    assert pa.xml_matches_catalog(old, cat["active_by_sr"]["900.2"], "de") is False
+    assert pa.xml_matches_catalog(old, {"future_xml": {"de": "https://x/old.xml"}}, "de") is True
+    monkeypatch.setattr(_sys, "argv", ["parse_akn.py", "--data-dir", str(data), "--langs", "de"])
+    pa.main()
+    assert list((data / "parsed" / "de").glob("*.json")) == []
+
+
+def test_parse_output_reconciles_missing_dir_and_role(tmp_path, monkeypatch):
+    """A missing language XML directory leaves no parsed JSON; a former scheduled text that is now
+    the live text (its marker names the live URL) is not parsed as a scheduled text."""
+    import sys as _sys
+    import parse_akn as pa
+    data = tmp_path / "data"
+    (data / "xml_future" / "de").mkdir(parents=True)
+    (data / "parsed_future" / "de").mkdir(parents=True)
+    (data / "parsed_future" / "fr").mkdir(parents=True)
+    (data / "parsed_future" / "fr" / "900.3.json").write_text("{}", encoding="utf-8")  # no xml_future/fr
+    was_future = data / "xml_future" / "de" / "900.2.xml"
+    was_future.write_text("<akomaNtoso/>", encoding="utf-8")
+    (data / "xml_future" / "de" / "900.2.xml.url").write_text("https://x/2027.xml\n", encoding="utf-8")
+    (data / "parsed_future" / "de" / "900.2.json").write_text("{}", encoding="utf-8")
+    meta = {"domestic": True, "titles": {}, "abbrs": {}, "xml": {"de": "https://x/2027.xml"}}  # now live
+    (data / "catalog.json").write_text(json.dumps({"active_by_sr": {"900.2": meta}}), encoding="utf-8")
+    assert pa.xml_matches_catalog(was_future, meta, "de", "future") is False
+    assert pa.xml_matches_catalog(was_future, meta, "de", "live") is True
+    assert pa.xml_matches_catalog(was_future, meta, "de") is True
+    monkeypatch.setattr(_sys, "argv", ["parse_akn.py", "--data-dir", str(data), "--langs", "de,fr",
+                                       "--xml-dir", str(data / "xml_future"),
+                                       "--parsed-dir", str(data / "parsed_future")])
+    pa.main()
+    assert list((data / "parsed_future").rglob("*.json")) == []
+
+
+def test_emit_lean_stale_scan_happens_at_publication(tmp_path):
+    """A shard another run adds after clean_stale_lean was called is still removed: the directory
+    is scanned at publication, under the output-root lock."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    el._PENDING_CLEANS.clear()
+    try:
+        el.write_if_changed(tmp_path / "A.lean", "a\n")
+        el.clean_stale_lean(tmp_path, {"A.lean"})
+        (tmp_path / "Late.lean").write_text("added by another run\n", encoding="utf-8")
+        el.publish_outputs()
+        assert sorted(p.name for p in tmp_path.iterdir()) == ["A.lean"]
+        assert not el._PENDING_CLEANS
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+        el._PENDING_CLEANS.clear()

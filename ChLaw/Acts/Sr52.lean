@@ -1032,7 +1032,7 @@ def a_520_17_15 : Art :=
 def a_520_17_16 : Art :=
   { id := "SR 520.17 Art. 16", sr := "520.17", num := "16", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
 
-def idx_sr_520_17 : ActIndex := { sr := "520.17", articles := ["1", "10", "11", "12und13", "14", "15", "16", "2", "3", "4", "5", "6", "7", "8", "9"] }
+def idx_sr_520_17 : ActIndex := { sr := "520.17", articles := ["1", "10", "11", "12", "12und13", "13", "14", "15", "16", "2", "3", "4", "5", "6", "7", "8", "9"] }
 
 def a_520_3_1 : Art :=
   { id := "SR 520.3 Art. 1", sr := "520.3", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce)] }

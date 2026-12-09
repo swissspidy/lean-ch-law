@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Pre-enactment linter for ALL scheduled future Fedlex consolidations (DE/FR/IT).
+"""Pre-enactment linter for ALL scheduled future Fedlex consolidations (DE/FR/IT, 2026-2033).
 
 Swaps every act with a scheduled future consolidation in Fedlex into the live corpus,
 diffs structural changes + cross-act reference impacts + newly introduced vs. resolved faults,
-writes results/future_amendments.json, and emits ChLaw/BillLint/Upcoming.lean.
+reports the repeal impact of every repealed provision (tools/repeal_impact.py),
+writes results/future_amendments.json, and emits ChLaw/BillLint/Upcoming.lean and
+ChLaw/BillLint/RepealImpact.lean.
 """
 
 import json
@@ -15,25 +17,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import detect_faults as df
+import parse_akn as pa
+import repeal_impact as ri
+from emit_lean import lean_str, publish_outputs, status_lean, write_if_changed
 
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def lean_str(s: str) -> str:
-    out = []
-    for ch in s:
-        if ch == "\\":
-            out.append("\\\\")
-        elif ch == '"':
-            out.append('\\"')
-        elif ch == "\n":
-            out.append("\\n")
-        elif ch == "\r" or ord(ch) < 32:
-            continue
-        else:
-            out.append(ch)
-    return '"' + "".join(out) + '"'
+def canonical_fedlex_url(meta: dict, art_eid: str = "", lang: str = "de") -> str:
+    eli = (meta.get("eli") or "").strip()
+    if not eli:
+        return ""
+    base = eli.replace("https://fedlex.data.admin.ch/", "https://www.fedlex.admin.ch/").rstrip("/")
+    url = f"{base}/{lang}"
+    if art_eid and art_eid != "preamble":
+        url += f"#{art_eid}"
+    return url
 
 
 def fault_key(f: dict) -> tuple:
@@ -41,24 +41,18 @@ def fault_key(f: dict) -> tuple:
     return (
         f["kind"],
         f["sr"],
+        f.get("part", ""),
         f.get("art_num", ""),
         ev.get("type", ""),
-        ev.get("dst_sr", ""),
-        ev.get("dst_art", ""),
+        ev.get("dst_sr") or f.get("dst_sr", ""),
+        # an Ingress names the article it cites; a repeal stub ("27a-27c") can be split or renumbered
+        # between the baseline and the future text while the cited article stays the same
+        ev.get("cited_art") or ev.get("dst_art", ""),
         ev.get("path", ""),
         ev.get("cited_sr", ""),
         ev.get("langA", ""),
         ev.get("langB", ""),
     )
-
-
-def status_lean(st: str) -> str:
-    return {
-        "inForce": ".inForce",
-        "repealed": ".repealed",
-        "vacant": ".vacant",
-        "notYetInForce": ".notYetInForce",
-    }.get(st, ".unknown")
 
 
 def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
@@ -110,13 +104,217 @@ def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
 
 
 def _dedup_subs(subs: list[list[str]]) -> list[tuple[str, str]]:
-    out = []
-    seen = set()
+    """One entry per path, in first-occurrence order. When a path occurs twice (a repealed
+    paragraph 1 kept next to a new live paragraph 1) the in-force occurrence wins, as in
+    `detect_faults.sub_status`, so the Lean model sees the same live subdivision the detector did."""
+    out: list[tuple[str, str]] = []
+    pos: dict[str, int] = {}
     for p, st in subs:
-        if p not in seen:
-            seen.add(p)
+        if p not in pos:
+            pos[p] = len(out)
             out.append((p, st))
+        elif st == "inForce" and out[pos[p]][1] != "inForce":
+            out[pos[p]] = (p, st)
     return out
+
+
+def _resolve_live_dst_art(
+    dst_art_num: str,
+    cur_t_lookup: dict[str, dict],
+    fut_doc: dict | None,
+    detail: str,
+    quote: str,
+) -> dict | None:
+    """Resolve `dst_art_num` in the live target act, handling compound future repealed stubs
+    such as '99und100', '47und48', and '19-23' via detail text and expanded_nums."""
+    direct = cur_t_lookup.get(dst_art_num.lower())
+    if direct is not None:
+        return direct
+
+    # Collect candidate atomic article numbers from future article expanded_nums and compound syntax
+    cand_nums: list[str] = []
+    if fut_doc:
+        for fa in fut_doc.get("articles", []):
+            if fa.get("part", "") == "" and fa["num"].lower() == dst_art_num.lower():
+                for en in fa.get("expanded_nums", []):
+                    if en.lower() not in cand_nums:
+                        cand_nums.append(en.lower())
+                break
+    if not cand_nums:
+        for tok in re.split(r"(?:und|et|e|,|-|–)", dst_art_num, flags=re.I):
+            tok = tok.strip().lower()
+            if tok and tok not in cand_nums:
+                cand_nums.append(tok)
+
+    # Prefer the specific article number mentioned in detail or quote
+    mentioned: list[str] = []
+    for txt in (detail, quote):
+        for m in re.finditer(
+            r"\bArt\.?\s*(\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)?)",
+            txt or "",
+            re.I,
+        ):
+            num_m = m.group(1).lower()
+            if num_m not in mentioned:
+                mentioned.append(num_m)
+
+    for num_m in mentioned:
+        if (not cand_nums or num_m in cand_nums) and num_m in cur_t_lookup:
+            return cur_t_lookup[num_m]
+    for cn in cand_nums:
+        if cn in cur_t_lookup:
+            return cur_t_lookup[cn]
+    return None
+
+
+def _extract_src_path(site: str, src_art: dict) -> str | None:
+    """Paragraph of the citing site, "" for an article-level site, None if that paragraph is not live.
+
+    A site in a paragraph that is not in force in the baseline is not a live citation: returning ""
+    would let the article-level baseline reference stand in for it and prove a break nobody cites.
+    """
+    m = re.search(r"\bAbs\.\s+(\S+)$", site or "")
+    if not m:
+        return ""
+    cand = m.group(1)
+    if any(p == cand and st == "inForce" for p, st in src_art.get("subs", [])):
+        return cand
+    return None
+
+
+def _build_title_index(catalog: dict) -> list[tuple[str, str]]:
+    """Build normalized German short/base title -> SR index for generic transitional resolution."""
+    entries: dict[str, set[str]] = defaultdict(set)
+    for sr, meta in catalog.get("active_by_sr", {}).items():
+        t_de = (meta.get("titles") or {}).get("de", "") or ""
+        if not t_de:
+            continue
+        plain = " ".join(re.sub(r"<[^>]+>", "", t_de).split())
+        # Parenthetical short title e.g. "(CO2-Gesetz)"
+        for pm in re.finditer(r"\(([^()]{4,80})\)", plain):
+            short_t = pm.group(1).strip().lower()
+            if len(short_t) >= 4:
+                entries[short_t].add(sr)
+        # Base title before " vom <date>"
+        base_t = re.sub(r"\s+vom\s+\d.*$", "", plain).strip()
+        base_t = re.sub(r"\s*\([^)]*\)\s*$", "", base_t).strip()
+        if len(base_t) >= 6:
+            entries[base_t.lower()].add(sr)
+    # Keep unambiguous titles only, longest first
+    unique_titles = [(t, next(iter(srs))) for t, srs in entries.items() if len(srs) == 1]
+    unique_titles.sort(key=lambda kv: (-len(kv[0]), kv[1]))
+    return unique_titles
+
+
+def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tuple, set[str]]:
+    """Detect repealed/changed articles explicitly preserved in effect by a future consolidation's
+    <transitional> 'in der Fassung vom ...' clause using generic SR/abbreviation/catalog resolution.
+    Returns (target SR, article) -> SRs of the acts whose consolidation holds the clause, keyed
+    (target SR, article, paragraph) when the clause names one paragraph ("Artikel 5 Absatz 1 … in
+    der Fassung vom …"); which callers a clause covers is decided by
+    `repeal_impact.transitional_scope`."""
+    abbr_map = pa.build_global_abbr_map(catalog, "de")
+    title_index = _build_title_index(catalog)
+    preserved: dict[tuple[str, str], set[str]] = {}
+    if not xml_fut_de.exists():
+        return preserved
+    # (holder SR, transitional block index, normalized clause segment, article, target SR, explicit?,
+    #  paragraph named by the clause or "")
+    records: list[tuple[str, int, str, str, str, bool, str]] = []
+
+    def _replace_note(m: re.Match) -> str:
+        note_txt = re.sub(r"<[^>]+>", "", m.group(0))
+        m_sr = re.search(r"\bSR\s+(\d+(?:\.\d+)*)\b", note_txt)
+        return f" [[SR:{m_sr.group(1)}]] " if m_sr else " "
+
+    art_pat = re.compile(
+        r"(?:Artikel|Art\.)\s+(\d+(?:\s*(?-i:[a-z])(?![a-zäöü]))?)"
+        r"(?:\s+(?:Absatz|Abs\.)\s+(\d+(?:(?-i:[a-z])(?![a-zäöü]))?))?"
+        r"(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,180}?"
+        # the full date ("1. Januar 2020"), so two clauses only match if they name the same text
+        r"in der Fassung vom\s+\d{1,2}\.(?:\s*(?:[A-ZÄÖÜa-zäöü]+|\d{1,2}\.)\s*\d{4})?",
+        re.IGNORECASE,
+    )
+
+    for xf in sorted(xml_fut_de.glob("*.xml")):
+        # Only the scheduled texts the parser accepts: a file downloaded from a URL the catalog no
+        # longer lists as this act's scheduled German text (stale, or now the live text) holds no
+        # clause of the next consolidation.
+        if not pa.xml_matches_catalog(xf, catalog["active_by_sr"].get(xf.stem, {}), "de", "future"):
+            continue
+        raw_x = xf.read_text(encoding="utf-8", errors="ignore")
+        if "in der Fassung vom" not in raw_x:
+            continue
+        sr_f = xf.stem
+        # Strictly scope to <transitional> blocks so substantive <article> carveouts (e.g. SR 730.01 Art. 80c) are never matched
+        for b_idx, tb in enumerate(re.findall(r"<transitional\b.*?</transitional>", raw_x, flags=re.S)):
+            if "in der Fassung vom" not in tb:
+                continue
+            clean_tb = re.sub(r"<authorialNote\b.*?</authorialNote>", _replace_note, tb, flags=re.S)
+            clean_tb = " ".join(re.sub(r"<[^>]+>", "", clean_tb).replace("\xa0", " ").split())
+            for m_f in art_pat.finditer(clean_tb):
+                anum_p = re.sub(r"\s+", "", m_f.group(1)).lower()
+                seg = m_f.group(0)
+                target_sr = None
+
+                # 1. Explicit inline [[SR:...]] from authorialNote
+                m_sr = re.search(r"\[\[SR:(\d+(?:\.\d+)*)\]\]", seg)
+                if m_sr:
+                    target_sr = m_sr.group(1)
+
+                # 2. Global abbreviation map match on word boundaries
+                if target_sr is None:
+                    for tok in re.findall(r"\b[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,15}\b", seg):
+                        if tok in abbr_map:
+                            target_sr = abbr_map[tok]
+                            break
+
+                # 3. Generic German catalog base/short-title match (allowing genitive +s/+es/+en)
+                if target_sr is None:
+                    seg_l = seg.lower()
+                    for title_l, sr_t in title_index:
+                        if title_l in seg_l and re.search(
+                            rf"(?<![a-zäöü0-9]){re.escape(title_l)}(?:es|s|en)?(?![a-zäöü0-9])",
+                            seg_l,
+                        ):
+                            target_sr = sr_t
+                            break
+
+                # 4. Self-reference ("dieses Gesetzes" / "dieser Verordnung") or fallback to current act
+                explicit = target_sr is not None
+                if target_sr is None:
+                    target_sr = sr_f
+                para = (m_f.group(2) or "").lower()
+                records.append((sr_f, b_idx, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit, para))
+
+    # An amending decree's transitional clause is inserted verbatim into every act it amends, so an
+    # identical clause (same wording up to the full "in der Fassung vom <day month year>" date) can be
+    # held by several acts. An explicit clause (footnote, abbreviation or title) shares its holders
+    # only with copies that resolve to the same target. A self-reference ("dieses Gesetzes") cannot
+    # show that two copies are one clause, since each copy resolves to its own act. Its holders are
+    # shared only between transitional blocks that also share an explicit clause (the common
+    # amending decree; e.g. the 2027 CO2/EnG decree in SR 641.71 and SR 730.0). Unrelated acts with
+    # the same self-referencing wording keep their own clause.
+    explicit_groups: dict[tuple[str, str], set[tuple[str, int]]] = defaultdict(set)
+    for holder, blk, seg, _a, t, ex, _p in records:
+        if ex:
+            explicit_groups[(seg, t)].add((holder, blk))
+    linked: dict[tuple[str, int], set[tuple[str, int]]] = defaultdict(set)
+    for group in explicit_groups.values():
+        for hb in group:
+            linked[hb] |= group
+    self_groups: dict[str, set[tuple[str, int]]] = defaultdict(set)
+    for holder, blk, seg, _a, _t, ex, _p in records:
+        if not ex:
+            self_groups[seg].add((holder, blk))
+    for holder, blk, seg, a, t, ex, para in records:
+        if ex:
+            holders = {h for h, _b in explicit_groups[(seg, t)]}
+        else:
+            holders = {holder} | {h for h, b in self_groups[seg] if (h, b) in linked[(holder, blk)]}
+        # a whole-article clause covers every subdivision; a paragraph clause only its paragraph
+        preserved.setdefault((t, a, para) if para else (t, a), set()).update(holders)
+    return preserved
 
 
 def emit_upcoming_lean(
@@ -125,22 +323,55 @@ def emit_upcoming_lean(
     docs_cur_de: dict[str, dict],
     docs_fut_de: dict[str, dict],
     introduced_refs: list[dict],
+    all_introduced: list[dict],
+    future_srs_set: set[str],
     valid_refs: list[dict],
     catalog: dict,
-):
+) -> tuple[list[dict], set[tuple]]:
     """Emit ChLaw/BillLint/Upcoming.lean formally proving real upcoming Fedlex bill lint results.
 
     Verifies BOTH:
-    * Real upcoming consolidations that break live cross-act or intra-act references (prioritizing
-      unmodified cross-act callers), AND
-    * Real clean upcoming consolidations checked against non-empty live cross-references so
-      `lintBill = []` is non-vacuous (fixes Issue #10).
+    * All real upcoming consolidations that break live cross-act or intra-act references
+      (with exact `(FaultKind, site)` theorems alongside `baseline_clean` and `catches_breakage`), AND
+    * Real strictly clean upcoming consolidations (0 introduced faults across ALL fault kinds,
+      no repealed/removed provisions) checked against non-empty live cross-references.
     """
+    # Live baseline references (current corpus, main body). A breakage is only modelled as a proof
+    # if the citation it breaks already exists here; a citation the caller adds in its own future
+    # text is not a baseline reference and stays an extracted finding.
+    baseline_dst_paths: dict[tuple[str, str, str, str, str], set[str]] = defaultdict(set)
+    for r in valid_refs:
+        if r.get("src_part", "") == "" and r.get("dst_part", "") == "":
+            baseline_dst_paths[(r["src_sr"], r["src_art"], r.get("src_path", ""), r["dst_sr"], r["dst_art"])].add(
+                r.get("dst_path", "")
+            )
+
+    def _baseline_path(src_sr_: str, src_art_: str, src_path_: str, dst_sr_: str, dst_art_: str, dst_path_: str,
+                       cited_path_: str | None = None) -> str | None:
+        """The baseline reference the proof is about: the same source provision citing exactly the
+        broken path. A finding at article level (the whole target article is repealed or removed,
+        so the detector reports the citation without its path) is about the citation it names:
+        the baseline must hold that same endpoint (`cited_path_`, e.g. Abs. 1), not merely some
+        citation into the article (a caller that moved from Abs. 1 to Abs. 2 is not proved by its
+        old Abs. 1 citation). Findings without a recorded endpoint fall back to the smallest
+        baseline path. A baseline citation of only a part of a broken paragraph (Abs. 2 lit. a,
+        where the finding is about all of Abs. 2) does not stand in for it: None, and the finding
+        stays extracted."""
+        paths = baseline_dst_paths.get((src_sr_, src_art_, src_path_, dst_sr_, dst_art_), set())
+        if dst_path_ in paths:
+            return dst_path_
+        if not dst_path_ and paths:
+            if cited_path_ is not None:
+                return cited_path_ if cited_path_ in paths else None
+            return sorted(paths)[0]
+        return None
+    skipped_not_in_baseline: list[tuple] = []
+
     broken_by_target: dict[str, list[dict]] = defaultdict(list)
     for f in introduced_refs:
         ev = f.get("evidence", {})
         if ev.get("type") in ("inactiveSub", "missingSub", "missingArt"):
-            dst_sr = ev.get("dst_sr", "")
+            dst_sr = ev.get("dst_sr") or f.get("dst_sr", "")
             if dst_sr in diffs_by_sr:
                 broken_by_target[dst_sr].append(f)
 
@@ -150,7 +381,7 @@ def emit_upcoming_lean(
         "/-!",
         "# Pre-Enactment Verification of Real Upcoming Fedlex Consolidations",
         "",
-        "Mechanically extracted from scheduled future Fedlex consolidations (2027–2029+)",
+        "Mechanically extracted from scheduled future Fedlex consolidations (2026–2033)",
         "and verified by Lean 4's kernel using `ChLaw.Kernel.Norm.lintBill` (`by decide`,",
         "zero `sorry`, zero `native_decide`). Both breaking amendments and clean amendments",
         "are verified against live baseline cross-references.",
@@ -160,7 +391,8 @@ def emit_upcoming_lean(
         "",
     ]
 
-    verified_cases = []
+    verified_cases: list[dict] = []
+    verified_fault_keys: set[tuple] = set()
 
     # Prioritize targets with unmodified cross-act caller breakages first
     def _target_priority(dst_sr: str):
@@ -168,57 +400,115 @@ def emit_upcoming_lean(
         has_cross = any(f.get("impact_type") == "cross_act_unmodified_caller" for f in flist)
         return (0 if has_cross else 1, dst_sr)
 
-    # Case set A: real upcoming consolidations that break live references
-    for dst_sr in sorted(broken_by_target.keys(), key=_target_priority)[:8]:
+    # Case set A: ALL real upcoming consolidations that break live baseline references (no [:8] cap)
+    for dst_sr in sorted(broken_by_target.keys(), key=_target_priority):
         flist = sorted(
             broken_by_target[dst_sr],
-            key=lambda f: (0 if f.get("impact_type") == "cross_act_unmodified_caller" else 1, f["sr"], f["art_num"]),
+            key=lambda f: (0 if f.get("impact_type") == "cross_act_unmodified_caller" else 1, f["sr"], f["art_num"], f["site"]),
         )
         cur_target = docs_cur_de.get(dst_sr)
+        fut_target = docs_fut_de.get(dst_sr)
         if not cur_target:
             continue
         cur_t_lookup = df.build_art_lookup(cur_target)
+        fut_t_lookup = (
+            {a["num"].lower(): a for a in fut_target.get("articles", []) if a.get("part", "") == ""}
+            if fut_target else {}
+        )
+        dst_diff = diffs_by_sr[dst_sr]
+        repealed_subs_by_art: dict[str, set[str]] = defaultdict(set)
+        for anum_r, path_r in dst_diff.get("repealed_subs", []):
+            repealed_subs_by_art[anum_r].add(path_r)
 
         slice_arts: dict[tuple[str, str], dict] = {}
         slice_refs: list[tuple[str, str, str, str, str, str]] = []
-        ops: list[str] = []
-        op_seen: set[tuple] = set()
+        ref_finding_mode: dict[tuple[str, str, str, str, str, str], str] = {}
+        raw_ops: list[tuple[str, str, str, str]] = []
+        case_fault_keys: list[tuple] = []
 
-        for f in flist[:6]:
+        for f in flist:
             ev = f["evidence"]
+            ev_type = ev["type"]
             src_sr = f["sr"]
             src_art_num = f["art_num"]
             dst_art_num = ev.get("dst_art", "")
             dst_path = ev.get("path", "")
 
-            src_doc = docs_fut_de.get(src_sr) or docs_cur_de.get(src_sr)
+            # The proof slice models main-body articles only (keyed by SR and number, like the
+            # baseline refs): a finding from a Schlusstitel or annex article is not attributed to a
+            # main-body article that happens to share its number.
+            if f.get("part", ""):
+                skipped_not_in_baseline.append((src_sr, f.get("part", ""), src_art_num, dst_sr, dst_art_num, dst_path))
+                continue
+            # Load source article from LIVE baseline corpus (docs_cur_de)
+            src_doc = docs_cur_de.get(src_sr)
             if not src_doc:
                 continue
-            src_art = next((a for a in src_doc["articles"] if a.get("part", "") == "" and a["num"] == src_art_num), None)
-            dst_art = cur_t_lookup.get(dst_art_num.lower())
+            src_art = next(
+                (a for a in src_doc["articles"] if a.get("part", "") == "" and a["num"] == src_art_num),
+                None,
+            )
+            dst_art = _resolve_live_dst_art(
+                dst_art_num, cur_t_lookup, fut_target, f.get("detail", ""), f.get("quote", "")
+            )
             if not src_art or not dst_art:
                 continue
-
-            if ev["type"] not in ("inactiveSub", "missingSub", "missingArt"):
+            if src_art["status"] != "inForce" or dst_art["status"] != "inForce":
                 continue
-            if dst_art["status"] != "inForce":
+
+            if ev_type not in ("inactiveSub", "missingSub", "missingArt"):
                 continue
             if not dst_path and (src_sr, src_art["num"]) == (dst_sr, dst_art["num"]):
                 continue
 
-            if dst_path:
+            src_path = _extract_src_path(f.get("site", ""), src_art)
+            base_path = None if src_path is None else _baseline_path(
+                src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path, ev.get("cited_path"))
+            if base_path is None:
+                skipped_not_in_baseline.append((src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path))
+                continue
+            fut_dst_art = fut_t_lookup.get(dst_art["num"].lower())
+            fut_sub_status = {p: st for p, st in fut_dst_art.get("subs", [])} if fut_dst_art else {}
+
+            if ev_type == "missingArt":
+                raw_ops.append(("removeArt", dst_sr, dst_art["num"], ""))
+                finding_mode = "removeArt"
+            elif ev_type == "missingSub":
+                if not dst_path:
+                    continue
                 sub_live = any(p == dst_path and st == "inForce" for p, st in dst_art["subs"])
                 if not sub_live:
                     continue
-                op_key = ("repealSub", dst_sr, dst_art["num"], dst_path)
-                if op_key not in op_seen:
-                    op_seen.add(op_key)
-                    ops.append(f"  .repealSub {lean_str(dst_sr)} {lean_str(dst_art['num'])} {lean_str(dst_path)}")
+                # If a parent subdivision was also completely removed (e.g. '1bis' covering '1bis/d'), use the parent op
+                eff_path = dst_path
+                parts = dst_path.split("/")
+                for k in range(1, len(parts)):
+                    anc = "/".join(parts[:k])
+                    if anc in repealed_subs_by_art.get(dst_art["num"], set()) and anc not in fut_sub_status:
+                        eff_path = anc
+                        break
+                raw_ops.append(("removeSub", dst_sr, dst_art["num"], eff_path))
+                finding_mode = "removeSub"
             else:
-                op_key = ("repealArt", dst_sr, dst_art["num"])
-                if op_key not in op_seen:
-                    op_seen.add(op_key)
-                    ops.append(f"  .repealArt {lean_str(dst_sr)} {lean_str(dst_art['num'])}")
+                # inactiveSub
+                if dst_path:
+                    sub_live = any(p == dst_path and st == "inForce" for p, st in dst_art["subs"])
+                    if not sub_live:
+                        continue
+                    eff_path = dst_path
+                    parts = dst_path.split("/")
+                    for k in range(1, len(parts)):
+                        anc = "/".join(parts[:k])
+                        if (
+                            anc in repealed_subs_by_art.get(dst_art["num"], set())
+                            and fut_sub_status.get(anc) in ("repealed", "vacant")
+                        ):
+                            eff_path = anc
+                            break
+                    raw_ops.append(("repealSub", dst_sr, dst_art["num"], eff_path))
+                else:
+                    raw_ops.append(("repealArt", dst_sr, dst_art["num"], ""))
+                finding_mode = "repeal"
 
             slice_arts[(src_sr, src_art["num"])] = {
                 "sr": src_sr, "num": src_art["num"], "status": "inForce", "subs": _dedup_subs(src_art["subs"])
@@ -226,18 +516,69 @@ def emit_upcoming_lean(
             slice_arts[(dst_sr, dst_art["num"])] = {
                 "sr": dst_sr, "num": dst_art["num"], "status": "inForce", "subs": _dedup_subs(dst_art["subs"])
             }
-            ref_tuple = (src_sr, src_art["num"], "", dst_sr, dst_art["num"], dst_path)
+            ref_tuple = (src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], base_path)
             if ref_tuple not in slice_refs:
                 slice_refs.append(ref_tuple)
+                ref_finding_mode[ref_tuple] = finding_mode
+            case_fault_keys.append(fault_key(f))
 
-        if not ops or not slice_refs:
+        if not raw_ops or not slice_refs:
             continue
+
+        # Deduplicate ops and prune redundant child removeSub/repealSub ops covered by a parent op
+        removed_art_keys = {(sr_, num_) for kind_, sr_, num_, _ in raw_ops if kind_ == "removeArt"}
+        repealed_art_keys = {(sr_, num_) for kind_, sr_, num_, _ in raw_ops if kind_ == "repealArt"}
+        removed_sub_paths: dict[tuple[str, str], set[str]] = defaultdict(set)
+        repealed_sub_paths: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for kind_, sr_, num_, p_ in raw_ops:
+            if kind_ == "removeSub":
+                removed_sub_paths[(sr_, num_)].add(p_)
+            elif kind_ == "repealSub":
+                repealed_sub_paths[(sr_, num_)].add(p_)
+
+        ops: list[str] = []
+        op_seen: set[tuple] = set()
+        for kind_, sr_, num_, p_ in raw_ops:
+            if kind_ == "removeSub":
+                if (sr_, num_) in removed_art_keys:
+                    continue
+                if any(p_.startswith(other + "/") for other in removed_sub_paths[(sr_, num_)] if other != p_):
+                    continue
+                op_key = (kind_, sr_, num_, p_)
+                if op_key not in op_seen:
+                    op_seen.add(op_key)
+                    ops.append(f"  .removeSub {lean_str(sr_)} {lean_str(num_)} {lean_str(p_)}")
+            elif kind_ == "repealSub":
+                if (sr_, num_) in repealed_art_keys or (sr_, num_) in removed_art_keys:
+                    continue
+                if any(p_.startswith(other + "/") for other in repealed_sub_paths[(sr_, num_)] if other != p_):
+                    continue
+                op_key = (kind_, sr_, num_, p_)
+                if op_key not in op_seen:
+                    op_seen.add(op_key)
+                    ops.append(f"  .repealSub {lean_str(sr_)} {lean_str(num_)} {lean_str(p_)}")
+            elif kind_ == "removeArt":
+                op_key = (kind_, sr_, num_)
+                if op_key not in op_seen:
+                    op_seen.add(op_key)
+                    ops.append(f"  .removeArt {lean_str(sr_)} {lean_str(num_)}")
+            else:
+                if (sr_, num_) in removed_art_keys:
+                    continue
+                op_key = (kind_, sr_, num_)
+                if op_key not in op_seen:
+                    op_seen.add(op_key)
+                    ops.append(f"  .repealArt {lean_str(sr_)} {lean_str(num_)}")
 
         cname = f"upcoming_{re.sub(r'[^0-9A-Za-z]', '_', dst_sr)}"
         fdate = catalog["active_by_sr"].get(dst_sr, {}).get("future_date", "")
         abbr = catalog["active_by_sr"].get(dst_sr, {}).get("abbrs", {}).get("de", f"SR {dst_sr}")
         cross_n = sum(1 for r in slice_refs if r[0] != r[3])
-        lines.append(f"/-- Real scheduled consolidation of SR {dst_sr} ({abbr}, effective {fdate}; {cross_n} cross-act, {len(slice_refs) - cross_n} intra-act). -/")
+        unmod_cross_n = sum(1 for r in slice_refs if r[0] != r[3] and r[0] not in future_srs_set)
+        lines.append(
+            f"/-- Real scheduled consolidation of SR {dst_sr} ({abbr}, effective {fdate}; "
+            f"{cross_n} cross-act [{unmod_cross_n} unmodified], {len(slice_refs) - cross_n} intra-act). -/"
+        )
         lines.append(f"def {cname}_arts : List Art := [")
         art_strs = []
         for (asr, anum), a in sorted(slice_arts.items()):
@@ -259,13 +600,47 @@ def emit_upcoming_lean(
         lines.append("]")
         lines.append(f"theorem {cname}_baseline_clean : lintBill [] {cname}_arts {cname}_refs = [] := by decide")
         lines.append(f"theorem {cname}_catches_breakage : (lintBill {cname}_ops {cname}_arts {cname}_refs).length = {len(slice_refs)} := by decide")
+        expected_findings = []
+        for r in slice_refs:
+            fmode = ref_finding_mode[r]
+            if fmode == "removeArt" or (r[3], r[4]) in removed_art_keys:
+                expected_findings.append(
+                    f"      (.danglingRef, {lean_str(f'SR {r[0]} Art. {r[1]} ({r[2]}) -> missing SR {r[3]} Art. {r[4]}')})"
+                )
+            elif fmode == "removeSub":
+                expected_findings.append(
+                    f"      (.danglingRef, {lean_str(f'SR {r[0]} Art. {r[1]} ({r[2]}) -> missing SR {r[3]} Art. {r[4]} ({r[5]})')})"
+                )
+            else:
+                expected_findings.append(
+                    f"      (.refToInactive, {lean_str(f'SR {r[0]} Art. {r[1]} ({r[2]}) -> repealed SR {r[3]} Art. {r[4]} ({r[5]})')})"
+                )
+        lines.append(f"theorem {cname}_exact_findings :")
+        lines.append(f"    lintBill {cname}_ops {cname}_arts {cname}_refs = [")
+        lines.append(",\n".join(expected_findings))
+        lines.append("    ] := by decide")
         lines.append("")
         verified_cases.append({
-            "sr": dst_sr, "abbr": abbr, "effective": fdate, "kind": "catches_breakage",
-            "count": len(slice_refs), "cross_act_count": cross_n,
+            "sr": dst_sr,
+            "abbr": abbr,
+            "effective": fdate,
+            "kind": "catches_breakage",
+            "count": len(slice_refs),
+            "cross_act_count": cross_n,
+            "unmodified_cross_act_count": unmod_cross_n,
         })
+        verified_fault_keys.update(case_fault_keys)
 
-    # Case set B: real clean upcoming consolidations WITH non-empty live references!
+    # Case set B: strictly clean upcoming consolidations WITH non-empty live references
+    # Exclude ALL SRs appearing as sr or dst_sr in ANY introduced fault across ALL fault kinds!
+    any_introduced_srs: set[str] = set()
+    for f in all_introduced:
+        if f.get("sr"):
+            any_introduced_srs.add(f["sr"])
+        d_sr = f.get("evidence", {}).get("dst_sr") or f.get("dst_sr", "")
+        if d_sr:
+            any_introduced_srs.add(d_sr)
+
     refs_to_sr: dict[str, list[dict]] = defaultdict(list)
     for r in valid_refs:
         if r.get("src_part", "") == "" and r.get("dst_part", "") == "":
@@ -273,7 +648,12 @@ def emit_upcoming_lean(
 
     clean_candidates = [
         sr for sr, d in sorted(diffs_by_sr.items())
-        if sr not in broken_by_target and (d["added_arts"] or d["added_subs"]) and not d["repealed_arts"] and refs_to_sr.get(sr)
+        if sr not in any_introduced_srs
+        and (d["added_arts"] or d["added_subs"])
+        and not d["repealed_arts"]
+        and not d["repealed_subs"]
+        and not d["removed_arts"]
+        and refs_to_sr.get(sr)
     ]
     clean_emitted = 0
     for sr in clean_candidates:
@@ -308,13 +688,16 @@ def emit_upcoming_lean(
             src_doc = docs_cur_de.get(r["src_sr"])
             if not src_doc:
                 continue
-            sa = next((a for a in src_doc["articles"] if a.get("part", "") == "" and a["num"] == r["src_art"] and a["status"] == "inForce"), None)
+            sa = next(
+                (a for a in src_doc["articles"] if a.get("part", "") == "" and a["num"] == r["src_art"] and a["status"] == "inForce"),
+                None,
+            )
             da = cur_arts_map.get(r["dst_art"])
             if not sa or not da or da["status"] != "inForce":
                 continue
             s_subs = _dedup_subs(sa["subs"])
             d_subs = _dedup_subs(da["subs"])
-            if r["src_path"] and not any(sp == r["src_path"] for sp, _ in s_subs):
+            if r["src_path"] and not any(sp == r["src_path"] and st == "inForce" for sp, st in s_subs):
                 continue
             if r["dst_path"] and not any(sp == r["dst_path"] and st == "inForce" for sp, st in d_subs):
                 continue
@@ -331,7 +714,10 @@ def emit_upcoming_lean(
         cname = f"clean_{re.sub(r'[^0-9A-Za-z]', '_', sr)}"
         fdate = catalog["active_by_sr"].get(sr, {}).get("future_date", "")
         abbr = catalog["active_by_sr"].get(sr, {}).get("abbrs", {}).get("de", f"SR {sr}")
-        lines.append(f"/-- Real clean scheduled consolidation of SR {sr} ({abbr}, effective {fdate}; verified with {len(live_refs_slice)} live references). -/")
+        lines.append(
+            f"/-- Real clean scheduled consolidation of SR {sr} ({abbr}, effective {fdate}; "
+            f"verified with {len(live_refs_slice)} live references). -/"
+        )
         lines.append(f"def {cname}_arts : List Art := [")
         art_strs = []
         for (asr, anum), subs_dedup in sorted(slice_arts.items()):
@@ -355,14 +741,77 @@ def emit_upcoming_lean(
         lines.append(f"theorem {cname}_passes : lintBill {cname}_ops {cname}_arts {cname}_refs = [] := by decide")
         lines.append("")
         verified_cases.append({
-            "sr": sr, "abbr": abbr, "effective": fdate, "kind": "clean_pass",
-            "count": len(ops), "live_refs_checked": len(live_refs_slice),
+            "sr": sr,
+            "abbr": abbr,
+            "effective": fdate,
+            "kind": "clean_pass",
+            "count": len(ops),
+            "live_refs_checked": len(live_refs_slice),
         })
 
     lines.append("end ChLaw.BillLint.Upcoming")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return verified_cases
+    write_if_changed(out_path, "\n".join(lines) + "\n")
+    if skipped_not_in_baseline:
+        print(f"Upcoming.lean: {len(skipped_not_in_baseline)} breaking citations not in the live baseline (not modelled as proofs): {skipped_not_in_baseline[:5]}")
+    return verified_cases, verified_fault_keys
+
+
+def caller_ceases_before(meta: dict, at: str) -> str:
+    """The date an unmodified caller ceases to apply if that is before `at` (the target's repeal),
+    else "": its jolux:dateNoLongerInForce on or before `at`, or the end of its current consolidation
+    when Fedlex lists no successor (a time-limited act). A consolidation end with a successor
+    (`next_consolidation_date`) is a boundary between texts, not an expiry: the finding stays, as
+    `repeal_impact.unchanged_caller_status` keeps such a caller visible."""
+    if not at:
+        return ""
+    gone = meta.get("date_no_longer_in_force", "") or ""
+    if gone and gone <= at:
+        return gone
+    end = meta.get("date_end", "") or ""
+    if end and not (meta.get("next_consolidation_date", "") or "") and end < at:
+        return end
+    return ""
+
+
+def savings_path(ev: dict) -> str:
+    """The path a finding's citation names, for the savings-clause lookup: the evidence path, or
+    for a repealed whole article (empty path) the path the caller cites (`cited_path`), so a
+    paragraph-scoped clause still covers a caller citing that paragraph."""
+    return ((ev.get("path", "") or "") or (ev.get("cited_path", "") or "")).lower()
+
+
+def savings_suppresses(covered: dict, dst_sr: str, art: str, ev: dict, src_sr: str) -> bool:
+    """A savings clause covers a finding's citation: its evidence path, or for a repealed whole
+    article every path the citation names (an Ingress `cited_paths` list: all of them must be
+    covered; an empty list is a citation of the whole article)."""
+    if not (ev.get("path", "") or "") and "cited_paths" in ev:
+        paths = [p.lower() for p in ev.get("cited_paths") or []] or [""]
+    else:
+        paths = [savings_path(ev)]
+    return all(ri.savings_covers(covered, dst_sr, art, p, src_sr) for p in paths)
+
+
+def savings_article(ev: dict) -> str:
+    """The article a finding's citation names, for the savings-clause lookup: `cited_art` when the
+    detector reports one (a combined repeal stub "47und48" is the `dst_art` of a citation of
+    Art. 48), else `dst_art`."""
+    return ((ev.get("cited_art", "") or "") or (ev.get("dst_art", "") or "")).lower()
+
+
+def incomplete_parity_future(future_srs, fut_by_lang: dict, catalog: dict) -> tuple[set[str], set[str]]:
+    """Acts whose scheduled trilingual comparison is incomplete, and the subset with mismatched dates.
+
+    Incomplete: an FR or IT future text is missing, or the three texts take effect on different dates
+    (Fedlex selects each language's earliest scheduled text on its own, so they can be different
+    consolidations). Such acts count neither as introducing nor as resolving a parity finding."""
+    missing = {sr for sr in future_srs if sr not in fut_by_lang["fr"] or sr not in fut_by_lang["it"]}
+    mismatched = set()
+    for sr in future_srs:
+        by_lang = catalog["active_by_sr"].get(sr, {}).get("future_date_by_lang") or {}
+        dates = [by_lang.get(lang) for lang in ("de", "fr", "it")]
+        if all(dates) and len(set(dates)) > 1:
+            mismatched.add(sr)
+    return missing | mismatched, mismatched
 
 
 def main():
@@ -371,7 +820,7 @@ def main():
     results_dir = ROOT / "results"
     catalog = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
 
-    # 1. Load live parsed docs
+    # 1. Load live and future parsed docs
     cur_by_lang: dict[str, dict[str, dict]] = {}
     fut_by_lang: dict[str, dict[str, dict]] = {}
     for lang in ("de", "fr", "it"):
@@ -389,7 +838,13 @@ def main():
                 fut_by_lang[lang][d["sr"]] = d
 
     future_srs = sorted(set(fut_by_lang["de"].keys()) & set(cur_by_lang["de"].keys()))
-    print(f"Loaded {len(cur_by_lang['de'])} live DE acts and {len(future_srs)} acts with scheduled future consolidations (FR={len(fut_by_lang['fr'])}, IT={len(fut_by_lang['it'])})", flush=True)
+    future_srs_set = set(future_srs)
+    missing_lang_future, mismatched_date_future = incomplete_parity_future(future_srs, fut_by_lang, catalog)
+    print(
+        f"Loaded {len(cur_by_lang['de'])} live DE acts and {len(future_srs)} acts with scheduled future consolidations "
+        f"(FR={len(fut_by_lang['fr'])}, IT={len(fut_by_lang['it'])}, missing-lang-future={sorted(missing_lang_future)}, of which date-mismatched={sorted(mismatched_date_future)})",
+        flush=True,
+    )
 
     # 2. Structural diffs for every scheduled act
     diffs_by_sr = {}
@@ -413,7 +868,7 @@ def main():
             "repealed_subs": len(diff["repealed_subs"]),
             "sample_repealed_arts": diff["repealed_arts"][:10],
             "sample_added_arts": diff["added_arts"][:10],
-            "fedlex": meta.get("eli", ""),
+            "fedlex": canonical_fedlex_url(meta),
         })
 
     # 3. Baseline faults and valid refs
@@ -433,68 +888,67 @@ def main():
     for doc in post_de.values():
         df.check_numbering_gaps_and_dups(doc, post_faults)
     _, _ = df.check_references(post_de, post_lookups, catalog, post_faults)
-    df.check_trilingual_parity(post_by_lang, post_faults)
+    # Skip trilingual parity for acts lacking a scheduled FR/IT future XML (e.g., AMZV 812.212.22, NBG 951.11)
+    # or whose three future texts take effect on different dates
+    post_by_lang_parity = {
+        lang: {sr: doc for sr, doc in post_by_lang[lang].items() if sr not in missing_lang_future}
+        for lang in ("de", "fr", "it")
+    }
+    df.check_trilingual_parity(post_by_lang_parity, post_faults)
     df.check_wording_and_outdated(post_de, post_lookups, catalog, post_faults)
 
     post_keys = {fault_key(f) for f in post_faults}
 
     raw_introduced = [f for f in post_faults if fault_key(f) not in base_keys]
-    resolved = [f for f in base_faults if fault_key(f) not in post_keys]
+    # Do not count skipped missing-language baseline parity faults as resolved
+    resolved = [
+        f for f in base_faults
+        if fault_key(f) not in post_keys
+        and not (f["family"] == "parity" and f["sr"] in missing_lang_future)
+    ]
 
-    # Detect repealed/changed articles explicitly preserved in effect by a future consolidation's
-    # transitional "in der Fassung vom ..." rule (including <transitional> blocks outside <article>,
-    # e.g. 2027 CO2-G Art. 34 & EnG Art. 50a; #15 Section 5).
-    transitional_preserved: set[tuple[str, str]] = set()
-    xml_fut_de = data_dir / "xml_future" / "de"
-    for xf in sorted(xml_fut_de.glob("*.xml")) if xml_fut_de.exists() else []:
-        raw_x = xf.read_text(encoding="utf-8", errors="ignore")
-        if "in der Fassung vom" not in raw_x:
-            continue
-        sr_f = xf.stem
-        # Strip XML tags (and authorialNote bodies) to plain text
-        clean_x = re.sub(r"<authorialNote\b.*?</authorialNote>", " ", raw_x, flags=re.S)
-        clean_x = " ".join(re.sub(r"<[^>]+>", "", clean_x).replace("\xa0", " ").split())
-        for m_f in re.finditer(
-            r"(?:Artikel|Art\.)\s+(\d+\s*[a-z]?)(?:\s+Absatz\s+\d+[a-z]?)?(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,140}?in der Fassung vom\s+\d{1,2}\.",
-            clean_x,
-            re.IGNORECASE,
-        ):
-            anum_p = re.sub(r"\s+", "", m_f.group(1)).lower()
-            seg = m_f.group(0)
-            if re.search(r"\bEnergiegesetzes\b|\bEnG\b", seg):
-                transitional_preserved.add(("730.0", anum_p))
-            elif re.search(r"\bCO2-Gesetzes\b", seg):
-                transitional_preserved.add(("641.71", anum_p))
-            else:
-                transitional_preserved.add((sr_f, anum_p))
+    # Detect repealed/changed articles explicitly preserved by future <transitional> clauses
+    transitional_preserved = _collect_transitional_preserved(data_dir / "xml_future" / "de", catalog)
+    # A savings clause suppresses a break only for the callers it covers (holder act and the
+    # ordinances resting on it, taking effect by the repeal); other callers keep their finding.
+    transitional_covered = ri.transitional_scope(transitional_preserved, cur_by_lang["de"], catalog)
 
-    # Filter out false cross-act breakages where the citing act itself is scheduled to sunset/repeal
-    # BEFORE the target amendment's effective date (e.g. old PatV SR 232.141 ending 2026-12-31 vs PatG 2027-01-01; Issue #9),
-    # and downgrade references whose target is preserved by transitional "in der Fassung vom ..." law (#15 Section 5).
+    # Filter out sunsetting callers and transitional savings clauses; classify impact_type
     introduced = []
     excluded_sunsetting_callers = 0
     excluded_transitional_savings = 0
     for f in raw_introduced:
         ev = f.get("evidence", {})
-        dst_sr = ev.get("dst_sr", "")
+        dst_sr = ev.get("dst_sr") or f.get("dst_sr", "")
         dst_art = (ev.get("dst_art", "") or "").lower()
+        saved_art = savings_article(ev)
         src_meta = catalog["active_by_sr"].get(f["sr"], {})
         dst_meta = catalog["active_by_sr"].get(dst_sr or f["sr"], {})
         src_end = src_meta.get("date_end", "") or ""
         dst_fdate = dst_meta.get("future_date", "") or ""
-        if f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and f["sr"] not in future_srs and src_end and dst_fdate and src_end < dst_fdate:
+        is_ref_like = (f["family"] == "reference" or f["kind"] == "brokenIngress")
+
+        if (
+            is_ref_like
+            and dst_sr
+            and dst_sr != f["sr"]
+            and f["sr"] not in future_srs_set
+            and caller_ceases_before(src_meta, dst_fdate)
+        ):
             excluded_sunsetting_callers += 1
             continue
-        if f["family"] == "reference" and (dst_sr, dst_art) in transitional_preserved:
+        if is_ref_like and savings_suppresses(transitional_covered, dst_sr, saved_art, ev, f["sr"]):
             excluded_transitional_savings += 1
             continue
-        elif f["family"] == "reference" and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs and f["sr"] not in future_srs:
+        if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:
             f["impact_type"] = "cross_act_unmodified_caller"
-        elif f["sr"] in future_srs:
+        elif f["sr"] in future_srs_set:
             f["impact_type"] = "modified_act"
         else:
             f["impact_type"] = "other"
         f["src_date_end"] = src_end
+        f["_resolved_dst_sr"] = dst_sr
+        f["_resolved_future_date"] = dst_fdate or src_meta.get("future_date", "") or ""
         introduced.append(f)
 
     intro_by_kind = defaultdict(int)
@@ -504,17 +958,46 @@ def main():
     for f in resolved:
         res_by_kind[f["kind"]] += 1
 
-    # 5. Emit ChLaw/BillLint/Upcoming.lean (only genuine unmitigated breakages)
+    # 5. Emit ChLaw/BillLint/Upcoming.lean (all genuine live-baseline breaking targets + strict clean targets)
     intro_refs = [f for f in introduced if f["family"] == "reference"]
-    verified_cases = emit_upcoming_lean(
+    verified_cases, verified_fault_keys = emit_upcoming_lean(
         ROOT / "ChLaw/BillLint/Upcoming.lean",
         diffs_by_sr,
         cur_by_lang["de"],
         fut_by_lang["de"],
         intro_refs,
+        introduced,
+        future_srs_set,
         valid_refs,
         catalog,
     )
+
+    def _honest_basis(f: dict) -> str:
+        if fault_key(f) in verified_fault_keys:
+            return "proved"
+        raw_b = f.get("basis", "extracted")
+        if raw_b == "proved":
+            return "mechanical" if f["kind"] == "brokenIngress" else "extracted"
+        return raw_b
+
+    cross_act_unmodified_callers = sum(
+        1 for f in introduced if f.get("impact_type") == "cross_act_unmodified_caller"
+    )
+    cross_act_total = sum(
+        1
+        for f in introduced
+        if (f["family"] == "reference" or f["kind"] == "brokenIngress")
+        and f.get("_resolved_dst_sr", "") not in ("", f["sr"])
+    )
+
+    # 6. Repeal impact: every live provision that cites (or rests on) a provision a scheduled
+    #    consolidation repeals, classified; plus ChLaw/BillLint/RepealImpact.lean
+    impact = ri.compute_repeal_impact(
+        diffs_by_sr, cur_by_lang["de"], fut_by_lang["de"], catalog, transitional_covered, introduced
+    )
+    impact["summary"]["lean_theorems"] = ri.emit_repeal_impact_lean(ROOT / "ChLaw/BillLint/RepealImpact.lean", impact)
+    for e in impact["entries"]:
+        e["fedlex"] = canonical_fedlex_url(catalog["active_by_sr"].get(e["src_sr"], {}), e.get("src_eid", ""))
 
     out = {
         "ref_date": catalog["ref_date"],
@@ -529,24 +1012,28 @@ def main():
         "resolved_faults_count": len(resolved),
         "introduced_by_kind": dict(sorted(intro_by_kind.items())),
         "resolved_by_kind": dict(sorted(res_by_kind.items())),
-        "cross_act_breakages": sum(1 for f in introduced if f.get("impact_type") == "cross_act_unmodified_caller"),
+        "cross_act_unmodified_callers": cross_act_unmodified_callers,
+        "cross_act_breakages": cross_act_unmodified_callers,
+        "cross_act_total": cross_act_total,
         "lean_verified_cases": verified_cases,
         "introduced_faults": [
             {
                 "kind": f["kind"],
                 "family": f["family"],
-                "basis": f["basis"],
+                "basis": _honest_basis(f),
                 "sr": f["sr"],
                 "abbr": f.get("abbr", ""),
+                "dst_sr": f.get("_resolved_dst_sr", ""),
                 "site": f["site"],
+                "art_eid": f.get("art_eid", ""),
                 "detail": f["detail"],
                 "quote": f.get("quote", "")[:220],
                 "impact_type": f.get("impact_type", ""),
                 "src_date_end": f.get("src_date_end", ""),
-                "future_date": catalog["active_by_sr"].get(
-                    f.get("evidence", {}).get("dst_sr") or f["sr"], {}
-                ).get("future_date", ""),
-                "dst_sr": f.get("evidence", {}).get("dst_sr", ""),
+                "future_date": f.get("_resolved_future_date", ""),
+                "fedlex": canonical_fedlex_url(
+                    catalog["active_by_sr"].get(f["sr"], {}), f.get("art_eid", "")
+                ),
             }
             for f in introduced
         ],
@@ -557,20 +1044,27 @@ def main():
                 "sr": f["sr"],
                 "abbr": f.get("abbr", ""),
                 "site": f["site"],
+                "art_eid": f.get("art_eid", ""),
                 "detail": f["detail"],
                 "future_date": catalog["active_by_sr"].get(f["sr"], {}).get("future_date", ""),
+                "fedlex": canonical_fedlex_url(
+                    catalog["active_by_sr"].get(f["sr"], {}), f.get("art_eid", "")
+                ),
             }
             for f in resolved
         ],
         "acts": act_diffs,
+        "repeal_impact": {k: v for k, v in impact.items() if not k.startswith("_")},
         "elapsed_sec": round(time.time() - t0, 2),
     }
 
-    (results_dir / "future_amendments.json").write_text(
-        json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    # Upcoming.lean, RepealImpact.lean and the report are staged and published together, each by
+    # temp file + rename, only once every step above has succeeded.
+    write_if_changed(results_dir / "future_amendments.json", json.dumps(out, ensure_ascii=False, indent=2))
+    publish_outputs()
     print("\n=== UPCOMING FEDLEX CONSOLIDATIONS LINT SUMMARY ===")
-    print(json.dumps({k: v for k, v in out.items() if k not in ("introduced_faults", "resolved_faults", "acts")}, indent=2, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("introduced_faults", "resolved_faults", "acts", "repeal_impact")}, indent=2, ensure_ascii=False))
+    print("Repeal impact:", json.dumps(impact["summary"], ensure_ascii=False))
 
 
 if __name__ == "__main__":

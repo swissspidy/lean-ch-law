@@ -1,0 +1,542 @@
+"""Tier 1 — Feature Coverage for Export, Showcase, Explorer UI, CI & Docs (F16-F18, Issue #21).
+
+Covers REQ-21.1 through REQ-21.8 plus Explorer UI, CSV export, CI workflows, and README accuracy.
+Strictly read-only against live artifacts; CLI tests use pytest's `tmp_path`.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from helpers import (
+    DARK_MODE_CONFIG_RE,
+    extract_js_logic_without_data_consts,
+    strip_html_scripts,
+)
+
+pytestmark = pytest.mark.tier1
+
+
+def _get_featured(featured_data: list[dict], ch_id: str) -> dict:
+    for item in featured_data:
+        if item.get("id") == ch_id:
+            return item
+    pytest.fail(f"Showcase item {ch_id} not found in results/featured.json")
+
+
+# ============================================================================
+# F16 — export_results.py, summary.json, featured.json, faults.csv (REQ-21.1-21.6)
+# ============================================================================
+
+
+def test_f16_summary_active_federal_total_matches_catalog_2137(summary_data, catalog_data):
+    """F16: summary.json fixes catalog['counts']->catalog['stats'] so active_federal_total == 2137."""
+    assert summary_data is not None and catalog_data is not None
+    expected_total = catalog_data["stats"]["active_federal"]
+    assert expected_total == 2137
+    assert summary_data["active_federal_total"] == expected_total, (
+        f"Expected active_federal_total={expected_total}, got {summary_data['active_federal_total']}"
+    )
+    assert summary_data["cantonal_constitutions_excluded"] == 26
+
+
+def test_f16_summary_counts_match_faults_and_featured(summary_data, faults_public, faults_raw, featured_data):
+    """F16: summary.json totals match results/faults.json, results/faults_raw.json, and featured.json."""
+    assert summary_data is not None
+    assert summary_data["total_faults"] == len(faults_public) == len(faults_raw)
+    assert sum(summary_data["by_basis"].values()) == summary_data["total_faults"]
+    assert sum(summary_data["by_family"].values()) == summary_data["total_faults"]
+    assert sum(summary_data["by_kind"].values()) == summary_data["total_faults"]
+    assert summary_data["featured_verified_count"] == len(featured_data)
+
+
+def test_f16_req_21_1_ch39_provenance_is_sr_consolidation_error(featured_data):
+    """REQ-21.1: CH-39 (EBG Art. 86a) provenance is SR consolidation error (2011-11-01), NOT AS/RO/RU enacted."""
+    ch39 = _get_featured(featured_data, "CH-39")
+    prov = str(ch39.get("provenance", ""))
+    summary = str(ch39.get("summary", ""))
+    combined = f"{prov} {summary}"
+    assert "consolidation" in prov.lower() or "sr" in prov.lower(), (
+        f"CH-39 provenance must identify SR consolidation error, got: {prov!r}"
+    )
+    assert not prov.strip().lower().startswith("as/ro/ru enacted"), (
+        f"CH-39 provenance still falsely claims 'AS/RO/RU enacted': {prov!r}"
+    )
+    assert "2011" in combined, f"CH-39 should cite the 2011-11-01 consolidation regression: {combined!r}"
+
+
+def test_f16_req_21_2_ch38_ro_citation_is_ro_2018_1217(featured_data):
+    """REQ-21.2: CH-38 (SR 946.231.178.5 Art. 5) cites RO 2018 1217 (NOT RO 2018 1137)."""
+    ch38 = _get_featured(featured_data, "CH-38")
+    blob = " ".join(str(ch38.get(k, "")) for k in ("provenance", "summary", "title"))
+    assert "1137" not in blob, f"CH-38 still contains wrong citation RO 2018 1137: {blob!r}"
+    assert "RO 2018 1217" in blob or "2018 1217" in blob, (
+        f"CH-38 missing corrected citation RO 2018 1217: {blob!r}"
+    )
+
+
+def test_f16_req_21_3_ch40_provenance_marked_unverified_with_2004_pdfa(featured_data):
+    """REQ-21.3: CH-40 (SSG Art. 156) marks provenance unverified and notes 2004 IT PDF-A."""
+    ch40 = _get_featured(featured_data, "CH-40")
+    prov = str(ch40.get("provenance", ""))
+    summary = str(ch40.get("summary", ""))
+    combined = f"{prov} {summary}"
+    assert "unverified" in combined.lower(), (
+        f"CH-40 must mark provenance as unverified: provenance={prov!r}, summary={summary!r}"
+    )
+    assert "2004" in combined, f"CH-40 should note presence in 2004 IT PDF-A: {combined!r}"
+    assert "overwriting the arrest bullet" not in combined.lower(), (
+        f"CH-40 still asserts unverified RU 1989 212 overwrite theory: {combined!r}"
+    )
+    assert "overwrote the arrest bullet" not in combined.lower()
+
+
+def test_f16_req_21_4_ch43_includes_dead_letter_as_2013_3463_note(featured_data):
+    """REQ-21.4: CH-43 (LwG Art. 173 Abs. 1 lit. g) documents dead-letter / AS 2013 3463 context."""
+    ch43 = _get_featured(featured_data, "CH-43")
+    combined = f"{ch43.get('provenance', '')} {ch43.get('summary', '')}"
+    assert "2013 3463" in combined or "dead letter" in combined.lower() or "dead-letter" in combined.lower(), (
+        f"CH-43 missing dead-letter / AS 2013 3463 context: {combined!r}"
+    )
+
+
+def test_f16_req_21_5_ch18_xml_vs_html_pdfa_nuance(featured_data):
+    """REQ-21.5: CH-18 qualifies 'folded into Abs. 1' with XML vs HTML/PDF-A rendering nuance."""
+    ch18 = _get_featured(featured_data, "CH-18")
+    combined = f"{ch18.get('provenance', '')} {ch18.get('summary', '')} {ch18.get('de', '')}"
+    assert "xml" in combined.lower() and ("html" in combined.lower() or "pdf" in combined.lower()), (
+        f"CH-18 missing XML vs HTML/PDF-A nuance: {combined!r}"
+    )
+    assert "unnumbered" in combined.lower() or "separate paragraph" in combined.lower() or "xml-only" in combined.lower() or "in the xml" in combined.lower(), (
+        f"CH-18 should clarify that HTML/PDF-A show an unnumbered separate paragraph: {combined!r}"
+    )
+
+
+def test_f16_featured_eli_and_anchors_exist_in_catalog_and_parsed(
+    featured_data, catalog_data, parsed_act_loader
+):
+    """F16 contract: Every featured Fedlex ELI is canonical & in catalog; every #art_ anchor exists."""
+    assert catalog_data is not None
+    assert len(featured_data) > 0, "results/featured.json must not be empty"
+    active_elis = {
+        str(info.get("eli", "")).strip("/")
+        for info in catalog_data.get("active_by_sr", {}).values()
+    }
+    for item in featured_data:
+        url = str(item.get("fedlex", ""))
+        assert url.startswith("https://www.fedlex.admin.ch/eli/cc/"), (
+            f"{item['id']} has non-canonical Fedlex URL: {url!r}"
+        )
+        m = re.match(r"https://www\.fedlex\.admin\.ch/(eli/cc/[^/#]+/[^/#]+)/(?:de|fr|it)(?:#(.+))?$", url)
+        assert m is not None, f"{item['id']} Fedlex URL failed canonical pattern: {url!r}"
+        eli_path, anchor = m.group(1), m.group(2)
+        sr = item["sr"]
+        assert eli_path in active_elis or str(catalog_data["active_by_sr"].get(sr, {}).get("eli", "")).endswith(eli_path), (
+            f"{item['id']} ELI {eli_path!r} not found in data/catalog.json"
+        )
+        if anchor and anchor.startswith("art_"):
+            # Anchor must match an exact parsed article eId or strict '/' hierarchy boundary
+            found = False
+            for future in (False, True):
+                for lang in ("de", "fr", "it"):
+                    doc = parsed_act_loader(sr, lang, future=future)
+                    if not doc:
+                        continue
+                    eids = {str(a.get("eid", "")) for a in doc.get("articles", [])}
+                    if anchor in eids or any(
+                        anchor.startswith(e + "/") or e.endswith("/" + anchor)
+                        for e in eids
+                        if e
+                    ):
+                        found = True
+                        break
+                if found:
+                    break
+            assert found, f"{item['id']} anchor #{anchor} not found in parsed act SR {sr}"
+
+
+def test_f16_faults_csv_has_dst_sr_art_eid_fedlex_url_and_row_parity(faults_csv_rows, faults_public):
+    """F16: results/faults.csv includes dst_sr, art_eid, fedlex_url columns and exact row parity."""
+    header, rows = faults_csv_rows
+    assert len(rows) > 0, "results/faults.csv must not be empty"
+    for col in ("family", "kind", "basis", "sr", "dst_sr", "art_eid", "fedlex_url", "site", "detail", "quote"):
+        assert col in header, f"results/faults.csv missing required column {col!r}; header={header}"
+    assert len(rows) == len(faults_public), (
+        f"results/faults.csv row count ({len(rows)}) != results/faults.json ({len(faults_public)})"
+    )
+
+
+def test_f16_featured_includes_new_semantic_smoking_guns(featured_data):
+    """F16: Featured showcase includes newly verified smoking guns (MStG 162, SSG 151a, AromenV 4)."""
+    assert len(featured_data) > 0, "results/featured.json must not be empty"
+    srs = {item["sr"] for item in featured_data}
+    assert "321.0" in srs or "817.022.41" in srs, (
+        f"Expected newly verified semantic smoking guns (MStG 321.0 / AromenV 817.022.41) in featured.json; SRs={sorted(srs)}"
+    )
+
+
+# ============================================================================
+# F17 — Interactive Explorer UI & docs/data sync
+# ============================================================================
+
+
+def test_f17_explorer_zero_fedlex_data_admin_ch_links(explorer_html):
+    """F17 contract: docs/index.html contains zero raw fedlex.data.admin.ch links."""
+    assert explorer_html, "docs/index.html is missing or empty"
+    assert "fedlex.data.admin.ch" not in explorer_html, (
+        "docs/index.html still references broken `fedlex.data.admin.ch` URLs"
+    )
+    assert "https://www.fedlex.admin.ch/eli/cc/" in explorer_html
+
+
+def test_f17_explorer_dark_mode_tailwind_and_local_storage(explorer_html):
+    """F17: docs/index.html configures Tailwind darkMode for [data-theme='dark'] and localStorage persistence."""
+    assert DARK_MODE_CONFIG_RE.search(explorer_html), (
+        "docs/index.html must configure Tailwind `darkMode: ['selector', '[data-theme=\"dark\"]']` "
+        "(bare `'media'` or `'class'` breaks dark-mode badge contrast)"
+    )
+    assert "localStorage" in explorer_html, "docs/index.html missing `localStorage` theme persistence"
+
+
+def test_f17_explorer_aria_tabs_and_accessibility(explorer_html):
+    """F17: docs/index.html uses proper ARIA tablist, tab, tabpanel, and aria-selected attributes."""
+    for token in ('role="tablist"', 'role="tab"', 'role="tabpanel"', "aria-selected"):
+        assert token in explorer_html, f"docs/index.html missing ARIA accessibility attribute {token!r}"
+
+
+def test_f17_explorer_renders_future_lean_cases_resolved_and_top_broken_targets(
+    explorer_html, future_amendments, summary_data
+):
+    """F17: docs/index.html renders lean_verified_cases, resolved_faults, and top_broken_targets in JS logic or HTML body."""
+    assert explorer_html and future_amendments is not None and summary_data is not None
+    body_no_scripts = strip_html_scripts(explorer_html)
+    js_logic = extract_js_logic_without_data_consts(explorer_html)
+
+    m_tab3 = re.search(
+        r'<section\b[^>]*\bid="tab-(?:linter|upcoming|future)"[^>]*>(.*?)</section>',
+        body_no_scripts,
+        flags=re.S | re.I,
+    )
+    tab3_html = m_tab3.group(1) if m_tab3 else body_no_scripts
+    m_tab5 = re.search(
+        r'<section\b[^>]*\bid="tab-analytics"[^>]*>(.*?)</section>',
+        body_no_scripts,
+        flags=re.S | re.I,
+    )
+    tab5_html = m_tab5.group(1) if m_tab5 else body_no_scripts
+
+    # 1. lean_verified_cases rendered in JS logic (outside const FUTURE) OR server-side in Tab 3 HTML
+    renders_lean_cases = (
+        "lean_verified_cases" in js_logic
+        or ("catches_breakage" in tab3_html and "clean_pass" in tab3_html)
+    )
+    assert renders_lean_cases, (
+        "Explorer must render `FUTURE.lean_verified_cases` in JS logic (outside `const FUTURE`) or Tab 3 HTML"
+    )
+
+    # 2. resolved_faults rendered in JS logic (outside const FUTURE) OR server-side in Tab 3 HTML
+    sample_resolved_sites = [
+        str(f.get("site", ""))
+        for f in future_amendments.get("resolved_faults", [])[:5]
+        if f.get("site")
+    ]
+    assert len(sample_resolved_sites) > 0, "future_amendments.json['resolved_faults'] must be non-empty"
+    renders_resolved = (
+        "resolved_faults" in js_logic
+        or any(site in tab3_html for site in sample_resolved_sites)
+    )
+    assert renders_resolved, (
+        "Explorer must render `FUTURE.resolved_faults` in JS logic (outside `const FUTURE`) or Tab 3 HTML"
+    )
+
+    # 3. top_broken_targets rendered in Tab 5 HTML OR rendered by JS logic from embedded data
+    top_targets = summary_data.get("graph_stats", {}).get("top_broken_targets", [])
+    assert len(top_targets) > 0, "summary.json['graph_stats']['top_broken_targets'] must be non-empty"
+    top_srs = []
+    for entry in top_targets[:3]:
+        raw = str(entry.get("target") or entry.get("sr") or "") if isinstance(entry, dict) else str(entry[0])
+        m_sr = re.search(r"([0-9]+(?:\.[0-9]+)*)", raw)
+        if m_sr:
+            top_srs.append(m_sr.group(1))
+    assert len(top_srs) > 0
+
+    renders_top_broken_js = bool(
+        re.search(r"top_broken|broken_target|chart[-_]broken|brokenTargets|TOP_BROKEN", js_logic, re.I)
+    )
+    renders_top_broken_html = sum(1 for sr in top_srs if sr in tab5_html) >= min(2, len(top_srs))
+    assert renders_top_broken_js or renders_top_broken_html, (
+        f"Explorer must render `top_broken_targets` (e.g. {top_srs}) in Tab 5 HTML or JS rendering logic"
+    )
+
+
+def test_f17_explorer_upcoming_above_demo_and_permalinks_and_favicon(explorer_html):
+    """F17: Real Upcoming Consolidations appear above Demo.lean in Tab 3 HTML, supports #CH- permalinks, has SVG favicon."""
+    assert 'rel="icon"' in explorer_html and "data:image/svg+xml" in explorer_html, (
+        "docs/index.html missing inline SVG favicon"
+    )
+    assert "location.hash" in explorer_html or "hashchange" in explorer_html, (
+        "docs/index.html missing URL hash routing / #CH-XX permalink support"
+    )
+    body_no_scripts = strip_html_scripts(explorer_html)
+    m_tab3 = re.search(
+        r'<section\b[^>]*\bid="tab-(?:linter|upcoming|future)"[^>]*>(.*?)</section>',
+        body_no_scripts,
+        flags=re.S | re.I,
+    )
+    assert m_tab3 is not None, "Could not locate Tab 3 (Upcoming Bills & Linter) <section> in docs/index.html"
+    tab3_html = m_tab3.group(1)
+
+    m_upcoming = re.search(
+        r"future-intro-body|future-lean-body|Pre-Enactment\s+Alerts|Scheduled\s+Enactments|Upcoming\s+Consolidations",
+        tab3_html,
+        flags=re.I,
+    )
+    assert m_upcoming is not None, "Tab 3 HTML body missing real Upcoming Consolidations section"
+    m_demo = re.search(r"Demo\.lean", tab3_html)
+    if m_demo is not None:
+        assert m_upcoming.start() < m_demo.start(), (
+            f"Real Upcoming Consolidations (offset {m_upcoming.start()}) must appear BEFORE "
+            f"collapsible Demo.lean (offset {m_demo.start()}) inside Tab 3 HTML markup"
+        )
+
+
+def test_f17_docs_data_byte_identical_to_results(repo_root: Path):
+    """F17 contract: docs/data/{faults.csv,summary.json,featured.json,future_amendments.json} match results/* byte-for-byte."""
+    for name in ("faults.csv", "summary.json", "featured.json", "future_amendments.json"):
+        src = repo_root / "results" / name
+        dst = repo_root / "docs" / "data" / name
+        assert src.exists(), f"Missing results/{name}"
+        assert dst.exists(), f"Missing docs/data/{name}"
+        assert src.read_bytes() == dst.read_bytes(), f"docs/data/{name} is out of sync with results/{name}"
+
+
+def _build_explorer_parses_args_before_writes(tree: ast.Module) -> bool:
+    """Verify via AST that module top-level + `if __name__ == '__main__'` invokes `.parse_args()` / `.parse_known_args()` before any file write."""
+    func_defs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    write_methods = {"write_text", "write_bytes", "copyfile", "copy2"}
+    parse_methods = {"parse_args", "parse_known_args"}
+
+    def _is_write_call(c: ast.Call) -> bool:
+        if isinstance(c.func, ast.Attribute) and c.func.attr in write_methods:
+            return True
+        is_builtin_open = isinstance(c.func, ast.Name) and c.func.id == "open"
+        is_method_open = isinstance(c.func, ast.Attribute) and c.func.attr == "open"
+        if is_builtin_open or is_method_open:
+            mode_nodes: list[ast.expr] = []
+            if is_builtin_open and len(c.args) >= 2:
+                mode_nodes.append(c.args[1])
+            elif is_method_open and len(c.args) >= 1:
+                mode_nodes.append(c.args[0])
+            for kw in c.keywords:
+                if kw.arg == "mode":
+                    mode_nodes.append(kw.value)
+            for mn in mode_nodes:
+                if isinstance(mn, ast.Constant) and isinstance(mn.value, str):
+                    if any(ch in mn.value for ch in ("w", "a", "x", "+")):
+                        return True
+        return False
+
+    def _scan_stmts(stmts: list[ast.stmt], visited: frozenset[str] = frozenset()) -> str:
+        for st in stmts:
+            if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                continue
+            calls = [n for n in ast.walk(st) if isinstance(n, ast.Call)]
+            if any(isinstance(c.func, ast.Attribute) and c.func.attr in parse_methods for c in calls):
+                return "parse"
+            if any(_is_write_call(c) for c in calls):
+                return "write"
+            for c in calls:
+                if isinstance(c.func, ast.Name) and c.func.id in func_defs and c.func.id not in visited:
+                    res = _scan_stmts(func_defs[c.func.id].body, visited | {c.func.id})
+                    if res != "none":
+                        return res
+        return "none"
+
+    for st in tree.body:
+        if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        is_main_guard = (
+            isinstance(st, ast.If)
+            and isinstance(st.test, ast.Compare)
+            and isinstance(st.test.left, ast.Name)
+            and st.test.left.id == "__name__"
+        )
+        res = _scan_stmts(st.body) if is_main_guard else _scan_stmts([st])
+        if res == "write":
+            return False
+        if res == "parse":
+            return True
+    return False
+
+
+def test_f17_build_explorer_supports_artifact_out_cli(repo_root: Path):
+    """F17: tools/build_explorer.py removes hardcoded private artifact path and exposes `--artifact-out` via argparse.
+
+    ZERO-MUTATION GATE: Static AST checks MUST pass BEFORE spawning `--help` so a baseline
+    script lacking CLI argument parsing can NEVER execute `main()` against live `docs/`.
+    """
+    script = repo_root / "tools" / "build_explorer.py"
+    src = script.read_text(encoding="utf-8")
+
+    # Gate 1: No hardcoded private brain artifact path
+    assert "/home/antigravity/.gemini" not in src and "23154e33-0430-4192-b05f-d8bcae889ee1" not in src, (
+        "tools/build_explorer.py still hardcodes private Antigravity artifact path instead of --artifact-out"
+    )
+
+    # Gate 2: AST proves argparse + ArgumentParser + --artifact-out + parse_args() before writes
+    tree = ast.parse(src)
+    has_argparse_import = any(
+        (isinstance(n, ast.Import) and any(a.name == "argparse" for a in n.names))
+        or (isinstance(n, ast.ImportFrom) and n.module == "argparse")
+        for n in ast.walk(tree)
+    )
+    assert has_argparse_import, "tools/build_explorer.py does not import `argparse` (refusing to execute live)"
+
+    has_argument_parser = any(
+        isinstance(n, ast.Call)
+        and (
+            (isinstance(n.func, ast.Attribute) and n.func.attr == "ArgumentParser")
+            or (isinstance(n.func, ast.Name) and n.func.id == "ArgumentParser")
+        )
+        for n in ast.walk(tree)
+    )
+    assert has_argument_parser, "tools/build_explorer.py does not construct `ArgumentParser`"
+
+    has_artifact_out_flag = any(
+        isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Attribute)
+        and n.func.attr == "add_argument"
+        and any(
+            isinstance(arg, ast.Constant) and isinstance(arg.value, str) and "--artifact-out" in arg.value
+            for arg in n.args
+        )
+        for n in ast.walk(tree)
+    )
+    assert has_artifact_out_flag, "tools/build_explorer.py missing `add_argument('--artifact-out', ...)`"
+
+    assert _build_explorer_parses_args_before_writes(tree), (
+        "tools/build_explorer.py must call `parse_args()` before any file write in `__main__` "
+        "(refusing to invoke `--help` to prevent live docs/ mutation)"
+    )
+
+    # Safe to execute ONLY after AST guarantees `--help` exits inside argparse.parse_args()
+    proc = subprocess.run(
+        [sys.executable, str(script), "--help"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        check=False,
+    )
+    assert proc.returncode == 0, f"build_explorer.py --help failed: {proc.stderr}"
+    assert "--artifact-out" in proc.stdout, (
+        f"build_explorer.py --help missing --artifact-out flag:\n{proc.stdout}"
+    )
+    assert "Built docs/index.html" not in proc.stdout, (
+        f"build_explorer.py --help unexpectedly executed build output:\n{proc.stdout}"
+    )
+
+
+# ============================================================================
+# F18 — CI workflows (.github/workflows/) & README.md (REQ-21.6-21.8)
+# ============================================================================
+
+
+def test_f18_ci_workflow_exists_and_runs_full_verification(repo_root: Path):
+    """F18: .github/workflows/ci.yml exists and runs Lean/Lake, audit.sh, mutate_test.py, and pytest."""
+    ci_path = repo_root / ".github" / "workflows" / "ci.yml"
+    assert ci_path.exists(), "Missing .github/workflows/ci.yml"
+    txt = ci_path.read_text(encoding="utf-8")
+    assert "audit.sh" in txt, "ci.yml must invoke tools/audit.sh"
+    assert "mutate_test.py" in txt, "ci.yml must invoke tools/mutate_test.py"
+    assert "pytest" in txt, "ci.yml must run pytest"
+    assert "elan" in txt or "lean-toolchain" in txt or "lake" in txt, (
+        "ci.yml must provision Lean/Lake toolchain"
+    )
+
+
+def test_f18_pages_workflow_is_two_job_deploy(repo_root: Path):
+    """F18: .github/workflows/pages.yml uses the proper two-job build + deploy Pages pattern."""
+    pages_path = repo_root / ".github" / "workflows" / "pages.yml"
+    assert pages_path.exists(), "Missing .github/workflows/pages.yml"
+    txt = pages_path.read_text(encoding="utf-8")
+    assert "needs:" in txt, "pages.yml should separate build and deploy into two jobs (`needs: build`)"
+    assert "upload-pages-artifact" in txt and "deploy-pages" in txt
+
+
+def test_f18_readme_date_range_2026_2033_not_stale(readme_text):
+    """F18: README.md uses accurate 2026-2033 upcoming date range (not stale 2027-2029+)."""
+    assert readme_text, "README.md is missing or empty"
+    assert "2027–2029+" not in readme_text and "2027-2029+" not in readme_text, (
+        "README.md still mentions stale '2027-2029+' date range"
+    )
+    assert "2026" in readme_text and "2033" in readme_text
+
+
+def test_f18_req_21_7_readme_honest_held_out_precision_not_tuning_seed_7(readme_text):
+    """REQ-21.7: README.md does not publish tuning-seed-7 '~72-76%' precision; reports held-out sample."""
+    assert "72–76%" not in readme_text and "72-76%" not in readme_text, (
+        "README.md still publishes discredited tuning-seed-7 '~72-76%' precision figure"
+    )
+    assert "held-out" in readme_text.lower() or "fresh" in readme_text.lower() or "holdout" in readme_text.lower(), (
+        "README.md should report precision measured on a fresh/held-out sample"
+    )
+
+
+def test_f18_req_21_6_and_21_8_readme_showcase_count_and_semantic_kinds(readme_text, featured_data):
+    """REQ-21.6 & 21.8: README.md reflects current showcase count and documents semantic detectors accurately."""
+    count = len(featured_data)
+    assert str(count) in readme_text, (
+        f"README.md does not mention current showcase count ({count})"
+    )
+    for kind in (
+        "trilingualBoundFlip",
+        "trilingualNegFlip",
+        "trilingualPenalMismatch",
+        "trilingualConjunctionFlip",
+    ):
+        assert kind in readme_text, f"README.md missing documentation for semantic detector {kind!r}"
+
+
+def test_f18_req_21_1_to_21_3_readme_table_provenance_fixed(readme_text):
+    """REQ-21.1-21.3: README.md showcase table fixes CH-38 (RO 2018 1217), CH-39 (SR consolidation), CH-40 (unverified)."""
+    assert readme_text
+    assert "RO 2018 1137" not in readme_text and "2018 1137" not in readme_text, (
+        "README.md still cites wrong RO 2018 1137 for CH-38"
+    )
+
+    def _row(ch_id: str) -> str:
+        return next(
+            (ln for ln in readme_text.splitlines() if f"**{ch_id}**" in ln or f"| {ch_id} |" in ln),
+            "",
+        )
+
+    row38 = _row("CH-38")
+    row39 = _row("CH-39")
+    row40 = _row("CH-40")
+    assert row38 and row39 and row40, (
+        f"README.md showcase table must contain rows for CH-38, CH-39, and CH-40 "
+        f"(found: CH-38={bool(row38)}, CH-39={bool(row39)}, CH-40={bool(row40)})"
+    )
+
+    assert "1217" in row38, f"README.md CH-38 row missing corrected RO 2018 1217: {row38!r}"
+
+    cols39 = row39.lower().split("|")
+    assert "consolidation" in row39.lower() or (len(cols39) > 4 and "sr" in cols39[4]), (
+        f"README.md CH-39 row must identify SR consolidation error: {row39!r}"
+    )
+    assert not re.search(r"\|\s*Enacted\s*\|", row39, re.I), (
+        f"README.md CH-39 row still falsely labels provenance as 'Enacted': {row39!r}"
+    )
+
+    assert "unverified" in row40.lower(), (
+        f"README.md CH-40 row must mark provenance as unverified: {row40!r}"
+    )
+    assert "ru 1989 212" not in row40.lower(), (
+        f"README.md CH-40 row still cites unverified RU 1989 212 provenance: {row40!r}"
+    )

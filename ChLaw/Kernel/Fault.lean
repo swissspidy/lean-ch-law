@@ -7,22 +7,28 @@ import ChLaw.Kernel.Index
 Covers six fault families for Swiss federal law:
 * `reference`: broken, repealed, or mis-aimed cross-references
 * `numbering`: duplicate or skipped article/subdivision designations
-* `wording`: unbalanced parentheses, figure/count slips, typos
-* `outdated`: expired deadlines, defunct federal bodies, broken preambles (mechanical)
+* `wording`: unbalanced parentheses/guillemets, figure/count slips, typos
+* `outdated`: expired deadlines, defunct federal bodies, broken preambles (structural ingress defects kernel-proved)
 * `parity`: Swiss-unique DE / FR / IT trilingual discrepancies
 * `logic`: contradictions, gaps, impossible rules, circular or conflicting definitions
 
-Kernel guarantees (`Fault.ok` / `Fault.all_ok`):
+Kernel guarantees (`Fault.ok` / `Fault.all_ok` / `Fault.all_sound`):
 1. `Evidence.check` returns `true` ONLY for structural/parity certificates checked directly
-   against `Art` (with explicit `lang`, `part`, and `parsedSubs`), `ActIndex`, `SrCatalog`,
-   or character streams (`parensUnbalanced`). Mechanical rules, readings, and Python-extracted
+   against `Art` (with explicit `lang`, `part`, and `parsedSubs`), `ActIndex`, `SrCatalog`
+   (with bucket verification), or character streams bound to an in-force `Art`
+   (`parensUnbalanced` / `guillemetsUnbalanced`). `.inactiveSub` strictly requires `.repealed`
+   or `.vacant` (never `.notYetInForce`). Mechanical rules, readings, and Python-extracted
    string-set comparisons (`langRefMismatch`, `langNumMismatch`) return `false` so they can
    never sneak into a Lean-proved theorem list.
 2. `Evidence.matchesKind` binds `Fault.kind` to the exact `Evidence` constructor.
-3. `Evidence.matchesSite` binds `Fault.sr`, `Fault.dstSr`, and `Fault.site` to the evidence's
-   actual SR / target SR so a certificate for one act cannot be attached to a claim about another.
-4. `isGapSuccessor` enforces identical parent prefix and strict `+1` numeric or lowercase
-   alphabetical ordering for `Evidence.gap`.
+3. `Evidence.matchesSite` binds `Fault.sr`, `Fault.dstSr`, and `Fault.site` (including `Art.part`)
+   to the evidence's actual SR / target SR / article so a certificate for one provision cannot be
+   attached to a claim about another.
+4. `Evidence.matchesQuote` binds `.parens`/`.guillemets` quotes to the checked character stream,
+   and `Fault.siteMatchesKind` enforces `"SR <sr> Ingress"` for `.brokenIngress` and
+   `"SR <sr> Art. "` otherwise.
+5. `isGapSuccessor` enforces identical parent prefix, canonical positive integers (no leading
+   zeros), and strict `+1` numeric or lowercase alphabetical ordering for `Evidence.gap`.
 -/
 
 namespace ChLaw
@@ -43,6 +49,8 @@ inductive FaultKind where
   -- parity (trilingual DE / FR / IT)
   | trilingualArtMissing | trilingualSubMismatch | trilingualRefMismatch
   | trilingualNumMismatch | trilingualModalMismatch
+  | trilingualNegFlip | trilingualBoundFlip
+  | trilingualPenalMismatch | trilingualConjunctionFlip
   -- logic
   | contradiction | gap | impossibleRule | circular | conflictingDefinition
   deriving DecidableEq, Repr, Inhabited
@@ -53,30 +61,75 @@ def FaultKind.family : FaultKind → Family
   | .punctuation | .figureSlip | .wordingSlip => .wording
   | .expired | .staleName | .brokenIngress => .outdated
   | .trilingualArtMissing | .trilingualSubMismatch | .trilingualRefMismatch
-  | .trilingualNumMismatch | .trilingualModalMismatch => .parity
+  | .trilingualNumMismatch | .trilingualModalMismatch
+  | .trilingualNegFlip | .trilingualBoundFlip
+  | .trilingualPenalMismatch | .trilingualConjunctionFlip => .parity
   | .contradiction | .gap | .impossibleRule | .circular | .conflictingDefinition => .logic
 
-/-- Whether parentheses fail to balance outside Swiss/standard quotation marks
-(`«...»`, `„...“`, `“...”`, `"..."`). -/
-def parensUnbalanced : List Char → Option Char → Nat → Bool
-  | [], _, d => d != 0
-  | c :: cs, some e, d => if c == e then parensUnbalanced cs none d else parensUnbalanced cs (some e) d
-  | c :: cs, none, d =>
-    if c == '«' then parensUnbalanced cs (some '»') d
-    else if c == '„' then parensUnbalanced cs (some '“') d
-    else if c == '“' then parensUnbalanced cs (some '”') d
-    else if c == '"' then parensUnbalanced cs (some '"') d
-    else if c == '(' then parensUnbalanced cs none (d + 1)
-    else if c == ')' then (match d with | 0 => true | d + 1 => parensUnbalanced cs none d)
-    else parensUnbalanced cs none d
+/-- Whether nested Swiss guillemets (`«...»`) fail to balance in `cs`. -/
+def guillemetsUnbalancedAux : List Char → Nat → Bool
+  | [], d => d != 0
+  | c :: cs, d =>
+    if c == '«' then guillemetsUnbalancedAux cs (d + 1)
+    else if c == '»' then
+      match d with
+      | 0 => true
+      | d + 1 => guillemetsUnbalancedAux cs d
+    else guillemetsUnbalancedAux cs d
 
-/-- Structural split of a `List Char` at the last `'/'` into `(parentChars, leafChars)`. -/
-def splitLastSlashAux : List Char → List Char → List Char × List Char
-  | [], revLeaf => ([], revLeaf.reverse)
-  | '/' :: rest, revLeaf => (rest.reverse, revLeaf.reverse)
-  | c :: rest, revLeaf => splitLastSlashAux rest (c :: revLeaf)
+def guillemetsUnbalanced (cs : List Char) : Bool :=
+  guillemetsUnbalancedAux cs 0
 
-def splitPathParentLeaf (p : String) : List Char × List Char :=
+/-- Raw parenthesis balance check (used when guillemets themselves are unbalanced so an
+unclosed `«` cannot swallow trailing parentheses). -/
+def parensRawUnbalanced : List Char → Nat → Bool
+  | [], d => d != 0
+  | c :: cs, d =>
+    if c == '(' then parensRawUnbalanced cs (d + 1)
+    else if c == ')' then
+      match d with
+      | 0 => true
+      | d + 1 => parensRawUnbalanced cs d
+    else parensRawUnbalanced cs d
+
+/-- Parenthesis balance check outside balanced nested guillemets (`«...»`) and standard
+quotation marks (`„...“`, `“...”`, `"..."`). -/
+def parensQuotedUnbalanced : List Char → Option Char → Nat → Nat → Bool
+  | [], _, _, d => d != 0
+  | c :: cs, q, gDepth + 1, d =>
+    if c == '«' then parensQuotedUnbalanced cs q (gDepth + 2) d
+    else if c == '»' then parensQuotedUnbalanced cs q gDepth d
+    else parensQuotedUnbalanced cs q (gDepth + 1) d
+  | c :: cs, some e, 0, d =>
+    if c == e then parensQuotedUnbalanced cs none 0 d
+    else parensQuotedUnbalanced cs (some e) 0 d
+  | c :: cs, none, 0, d =>
+    if c == '«' then parensQuotedUnbalanced cs none 1 d
+    else if c == '„' then parensQuotedUnbalanced cs (some '“') 0 d
+    else if c == '“' then parensQuotedUnbalanced cs (some '”') 0 d
+    else if c == '"' then parensQuotedUnbalanced cs (some '"') 0 d
+    else if c == '(' then parensQuotedUnbalanced cs none 0 (d + 1)
+    else if c == ')' then
+      match d with
+      | 0 => true
+      | d + 1 => parensQuotedUnbalanced cs none 0 d
+    else parensQuotedUnbalanced cs none 0 d
+
+/-- Whether parentheses fail to balance (2-pass: falls back to raw parenthesis counting when
+guillemets are unbalanced, otherwise ignores parentheses inside balanced quotation spans). -/
+def parensUnbalanced (cs : List Char) : Bool :=
+  if guillemetsUnbalanced cs then parensRawUnbalanced cs 0
+  else parensQuotedUnbalanced cs none 0 0
+
+/-- Structural split of a reversed `List Char` at the last `'/'` into `(Option parentChars, leafChars)`.
+Returns `none` when no `'/'` is present and `some rest.reverse` when `'/'` is present, so a leading
+slash like `"/2"` (`some []`) can never collide with a top-level path like `"2"` (`none`). -/
+def splitLastSlashAux : List Char → List Char → Option (List Char) × List Char
+  | [], leaf => (none, leaf)
+  | '/' :: rest, leaf => (some rest.reverse, leaf)
+  | c :: rest, leaf => splitLastSlashAux rest (c :: leaf)
+
+def splitPathParentLeaf (p : String) : Option (List Char) × List Char :=
   splitLastSlashAux p.toList.reverse []
 
 /-- Structural prefix test on `List Char` (always kernel-reducible by `decide`). -/
@@ -85,29 +138,44 @@ def listHasPrefix : List Char → List Char → Bool
   | _ :: _, [] => false
   | p :: ps, c :: cs => p == c && listHasPrefix ps cs
 
-/-- Parse a pure positive ASCII decimal integer from `List Char`. -/
-def parsePosNatChars (cs : List Char) : Option Nat :=
-  if cs.isEmpty then none
-  else if cs.all (fun c => '0' ≤ c && c ≤ '9') then
-    let n := cs.foldl (fun acc c => acc * 10 + (c.toNat - '0'.toNat)) 0
-    if n >= 1 then some n else none
-  else none
+/-- Parse a canonical positive ASCII decimal integer (no leading zeros) from `List Char`. -/
+def parsePosNatChars : List Char → Option Nat
+  | [] => none
+  | '0' :: _ => none
+  | cs =>
+    if cs.all (fun c => '0' ≤ c && c ≤ '9') then
+      let n := cs.foldl (fun acc c => acc * 10 + (c.toNat - '0'.toNat)) 0
+      if n >= 1 then some n else none
+    else none
 
 /-- Parse a single lowercase ASCII letter (`'a'`..`'z'`) from `List Char`. -/
 def parseLowerLetterChars : List Char → Option Nat
   | [c] => if 'a' ≤ c && c ≤ 'z' then some c.toNat else none
   | _ => none
 
-/-- Verify that `before`, `skipped`, `after` share the exact same parent path and form a strict
+/-- Check that a subdivision parent path has no empty segments (no leading `'/'`, no trailing `'/'`,
+and no consecutive `"//"`). `prevSlash` is true iff the preceding char was `'/'`. -/
+def isValidParentAux : List Char → Bool → Bool
+  | [], prevSlash => !prevSlash
+  | '/' :: cs, prevSlash => if prevSlash then false else isValidParentAux cs true
+  | _ :: cs, _ => isValidParentAux cs false
+
+def isValidParent : Option (List Char) → Bool
+  | none => true
+  | some [] => false
+  | some ('/' :: _) => false
+  | some cs => isValidParentAux cs false
+
+/-- Verify that `before`, `skipped`, `after` share the exact same valid parent path and form a strict
 `+1` numeric (`n, n+1, n+2`) or lowercase-letter (`c, c+1, c+2`) sequence.
-Rejects empty paths and unordered triples. -/
+Rejects empty paths, malformed parent segments, leading zeros, and unordered triples. -/
 def isGapSuccessor (before skipped after : String) : Bool :=
   if before.isEmpty || skipped.isEmpty || after.isEmpty then false
   else
     let (pb, lb) := splitPathParentLeaf before
     let (ps, ls) := splitPathParentLeaf skipped
     let (pa, la) := splitPathParentLeaf after
-    if pb != ps || ps != pa then false
+    if !isValidParent pb || pb != ps || ps != pa then false
     else
       match parsePosNatChars lb, parsePosNatChars ls, parsePosNatChars la with
       | some nb, some ns, some na => ns == nb + 1 && na == ns + 1
@@ -116,32 +184,56 @@ def isGapSuccessor (before skipped after : String) : Bool :=
         | some cb, some cs, some ca => cs == cb + 1 && ca == cs + 1
         | _, _, _ => false
 
-/-- Check that `site` starts with `"SR <sr> Art. <artNum>"` followed by end-of-string or `' '`
-so `"Art. 1"` cannot falsely match `"Art. 10"`. -/
-def siteMatchesArt (sr artNum site : String) : Bool :=
-  let pref := ("SR " ++ sr ++ " Art. " ++ artNum).toList
-  let s := site.toList
-  if !listHasPrefix pref s then false
+/-- Characters allowed inside an article-site parenthesized eId suffix `(<eid>)`. -/
+def isParenInteriorChar (c : Char) : Bool :=
+  ('0' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'z') || ('A' ≤ c && c ≤ 'Z') ||
+  c == '_' || c == '-' || c == '.' || c == '/'
+
+/-- Check that `cs` consists of one or more valid interior characters followed by a final `')'`. -/
+def isValidParenSuffixAux : List Char → Bool
+  | [')'] => true
+  | c :: rest => isParenInteriorChar c && isValidParenSuffixAux rest
+  | [] => false
+
+/-- Check that `rest` after `" ("` is a non-empty eId terminated by `')'` with nothing trailing. -/
+def isValidParenSuffix : List Char → Bool
+  | [')'] => false
+  | cs => isValidParenSuffixAux cs
+
+/-- Check that `site` matches `"SR <sr> Art. <artNum>"` (or with ` [<part>]` when `part`
+is non-empty), followed ONLY by end-of-string or a single valid `" (<eid>)"` suffix.
+Rejects empty `sr`/`artNum`, double-space or post-eId `[part]` spoofs, second `[part]` brackets,
+and arbitrary trailing text. -/
+def siteMatchesArt (sr part artNum site : String) : Bool :=
+  if sr.isEmpty || artNum.isEmpty then false
   else
-    match s.drop pref.length with
-    | [] => true
-    | ' ' :: _ => true
-    | _ => false
+    let pref :=
+      (if part.isEmpty then "SR " ++ sr ++ " Art. " ++ artNum
+       else "SR " ++ sr ++ " Art. " ++ artNum ++ " [" ++ part ++ "]").toList
+    let s := site.toList
+    if !listHasPrefix pref s then false
+    else
+      match s.drop pref.length with
+      | [] => true
+      | ' ' :: '(' :: rest => isValidParenSuffix rest
+      | _ => false
 
 /-- Check that `site` matches `"SR <sr> Art. <artNum> (<subTag>)"` (or with ` [<part>]` when
 `part` is non-empty), binding the exact subdivision path in `duplicate`, `gap`, and
-`langSubMismatch` certificates (#15). -/
+`langSubMismatch` certificates. -/
 def siteMatchesArtSub (sr part artNum subTag site : String) : Bool :=
-  let expected :=
-    if part.isEmpty then "SR " ++ sr ++ " Art. " ++ artNum ++ " (" ++ subTag ++ ")"
-    else "SR " ++ sr ++ " Art. " ++ artNum ++ " [" ++ part ++ "] (" ++ subTag ++ ")"
-  site == expected
+  if sr.isEmpty || artNum.isEmpty || subTag.isEmpty then false
+  else
+    let expected :=
+      if part.isEmpty then "SR " ++ sr ++ " Art. " ++ artNum ++ " (" ++ subTag ++ ")"
+      else "SR " ++ sr ++ " Art. " ++ artNum ++ " [" ++ part ++ "] (" ++ subTag ++ ")"
+    site == expected
 
 /-- Proof certificate or provenance record for a fault. -/
 inductive Evidence where
   /-- Cited subdivision `path` does not exist in parsed article `art`. -/
   | missingSub (art : Art) (path : String)
-  /-- Cited article or subdivision exists in `art` but is not in force (repealed/vacant). -/
+  /-- Cited article or subdivision exists in `art` and is explicitly repealed or vacant (never `.notYetInForce`). -/
   | inactiveSub (art : Art) (path : String)
   /-- Cited article `artNum` does not exist anywhere in act `idx`. -/
   | missingArt (artNum : String) (idx : ActIndex)
@@ -153,8 +245,10 @@ inductive Evidence where
   | duplicate (art : Art) (path : String)
   /-- Designation `skipped` is strictly between existing `before` and `after` in `art`, and absent. -/
   | gap (art : Art) (before skipped after : String)
-  /-- Parentheses in the quoted provision text fail to balance. -/
-  | parens (chars : List Char)
+  /-- Parentheses in the quoted provision text of in-force `art` fail to balance. -/
+  | parens (art : Art) (chars : List Char)
+  /-- Swiss guillemets (`«...»`) in the quoted provision text of in-force `art` fail to balance. -/
+  | guillemets (art : Art) (chars : List Char)
   /-- Trilingual parity: article `artA` (with `artA.lang = langA`) is in force while `artB`
   (with `artB.lang = langB`) is repealed/absent in the same `(sr, part, num)`. -/
   | langArtMismatch (langA langB : Lang) (artA artB : Art)
@@ -169,19 +263,20 @@ inductive Evidence where
   | mechanical (rule : String)
   /-- Confirmed by human/second-pass reading against official Fedlex text (never kernel-proved). -/
   | reading (note : String)
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
 /-- Kernel-decidable proof checker. Returns `false` for non-structural evidence (`mechanical`,
 `reading`, `langRefMismatch`, `langNumMismatch`) so only genuine structural proofs pass `Fault.all_ok`. -/
 def Evidence.check : Evidence → Bool
-  | .missingSub a p => a.parsedSubs && !p.isEmpty && !a.has p
-  | .inactiveSub a p => (p.isEmpty || a.parsedSubs) && a.has p && !a.live p
-  | .missingArt num idx => !num.isEmpty && idx.lacks num
-  | .repealedSr sr cat => !sr.isEmpty && cat.isRepealed sr
-  | .missingSr sr cat => !sr.isEmpty && cat.lacks sr
-  | .duplicate a p => a.parsedSubs && !p.isEmpty && a.count p >= 2
+  | .missingSub a p => a.parsedSubs && (p != "") && !a.has p
+  | .inactiveSub a p => (p == "" || a.parsedSubs) && a.isInactive p && !a.live p
+  | .missingArt num idx => (num != "") && idx.lacks num
+  | .repealedSr sr cat => (sr != "") && cat.isRepealed sr
+  | .missingSr sr cat => (sr != "") && cat.lacks sr
+  | .duplicate a p => a.parsedSubs && (p != "") && a.count p >= 2
   | .gap a b s af => a.parsedSubs && isGapSuccessor b s af && a.has b && a.has af && !a.has s
-  | .parens cs => parensUnbalanced cs none 0
+  | .parens a cs => a.status == .inForce && parensUnbalanced cs
+  | .guillemets a cs => a.status == .inForce && guillemetsUnbalanced cs
   | .langArtMismatch l1 l2 a1 a2 =>
       l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
       a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
@@ -189,7 +284,7 @@ def Evidence.check : Evidence → Bool
   | .langSubMismatch l1 l2 a1 a2 p =>
       l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
       a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
-      a1.parsedSubs && a2.parsedSubs && !p.isEmpty &&
+      a1.parsedSubs && a2.parsedSubs && (p != "") &&
       ((a1.live p && !a2.live p) || (a2.live p && !a1.live p))
   | .langRefMismatch _ _ _ _ => false
   | .langNumMismatch _ _ _ _ => false
@@ -203,37 +298,138 @@ def Evidence.matchesKind : Evidence → FaultKind → Bool
   | .missingSr _ _, .danglingRef => true
   | .inactiveSub _ _, .refToInactive => true
   | .repealedSr _ _, .refToInactive => true
+  | .repealedSr _ _, .brokenIngress => true
+  | .missingArt _ _, .brokenIngress => true
+  | .inactiveSub _ _, .brokenIngress => true
+  | .missingSub _ _, .brokenIngress => true
   | .duplicate _ _, .duplicateDesignation => true
   | .gap _ _ _ _, .designationGap => true
-  | .parens _, .punctuation => true
+  | .parens _ _, .punctuation => true
+  | .guillemets _ _, .punctuation => true
   | .langArtMismatch _ _ _ _, .trilingualArtMissing => true
   | .langSubMismatch _ _ _ _ _, .trilingualSubMismatch => true
   | _, _ => false
 
 /-- Check that `Fault.sr`, `Fault.dstSr`, and `Fault.site` are consistent with the attached evidence.
-For single-act evidence (`duplicate`, `gap`, `langArtMismatch`, `langSubMismatch`), `site` must also
-bind the exact article number (`"SR <sr> Art. <num>"`). -/
+For single-act evidence (`duplicate`, `gap`, `parens`, `guillemets`, `langArtMismatch`,
+`langSubMismatch`), `dstSr == sr` is enforced and `site` must bind the exact article (and `part`). -/
 def Evidence.matchesSite (ev : Evidence) (sr dstSr site : String) : Bool :=
   let expectedPref := ("SR " ++ sr ++ " ").toList
-  let siteOk := !sr.isEmpty && listHasPrefix expectedPref site.toList
+  let siteOk := (sr != "") && listHasPrefix expectedPref site.toList
   if !siteOk then false
   else
     match ev with
-    | .missingSub a _ => a.sr == dstSr
-    | .inactiveSub a _ => a.sr == dstSr
-    | .missingArt _ idx => idx.sr == dstSr
-    | .repealedSr citedSr _ => citedSr == dstSr
-    | .missingSr citedSr _ => citedSr == dstSr
-    | .duplicate a p => a.sr == sr && siteMatchesArtSub sr a.part a.num p site
-    | .gap a b _ af => a.sr == sr && siteMatchesArtSub sr a.part a.num (b ++ " .. " ++ af) site
-    | .parens _ => true
-    | .langArtMismatch _ _ a1 a2 => a1.sr == sr && a2.sr == sr && siteMatchesArt sr a1.num site
-    | .langSubMismatch _ _ a1 a2 p => a1.sr == sr && a2.sr == sr && siteMatchesArtSub sr a1.part a1.num p site
+    | .missingSub a _ => (dstSr != "") && a.sr == dstSr
+    | .inactiveSub a _ => (dstSr != "") && a.sr == dstSr
+    | .missingArt _ idx => (dstSr != "") && idx.sr == dstSr
+    | .repealedSr citedSr _ => (dstSr != "") && citedSr == dstSr
+    | .missingSr citedSr _ => (dstSr != "") && citedSr == dstSr
+    | .duplicate a p => dstSr == sr && a.sr == sr && siteMatchesArtSub sr a.part a.num p site
+    | .gap a b _ af => dstSr == sr && a.sr == sr && siteMatchesArtSub sr a.part a.num (b ++ " .. " ++ af) site
+    | .parens a _ => dstSr == sr && a.sr == sr && siteMatchesArt sr a.part a.num site
+    | .guillemets a _ => dstSr == sr && a.sr == sr && siteMatchesArt sr a.part a.num site
+    | .langArtMismatch _ _ a1 a2 => dstSr == sr && a1.sr == sr && a2.sr == sr && siteMatchesArt sr a1.part a1.num site
+    | .langSubMismatch _ _ a1 a2 p => dstSr == sr && a1.sr == sr && a2.sr == sr && siteMatchesArtSub sr a1.part a1.num p site
     | _ => false
+
+/-- Bind punctuation quotes (`Fault.quote`) to the actual character stream checked by `.parens`
+and `.guillemets` so the quote cannot be forged independently of `chars`. -/
+def Evidence.matchesQuote : Evidence → String → Bool
+  | .parens _ cs, q => (q != "") && listHasPrefix q.toList cs
+  | .guillemets _ cs, q => (q != "") && listHasPrefix q.toList cs
+  | _, _ => true
+
+/-- Bind `Fault.site` format to `Fault.kind`: `.brokenIngress` requires `"SR <sr> Ingress"`,
+all other proved faults require `"SR <sr> Art. "`. -/
+def Fault.siteMatchesKind (kind : FaultKind) (sr site : String) : Bool :=
+  match kind with
+  | .brokenIngress =>
+      site == "SR " ++ sr ++ " Ingress" || listHasPrefix ("SR " ++ sr ++ " Ingress ").toList site.toList
+  | _ =>
+      listHasPrefix ("SR " ++ sr ++ " Art. ").toList site.toList
 
 def Evidence.isProved : Evidence → Bool
   | .langRefMismatch _ _ _ _ | .langNumMismatch _ _ _ _ | .mechanical _ | .reading _ => false
   | _ => true
+
+theorem Evidence.check_imp_isProved {ev : Evidence} (h : ev.check = true) : ev.isProved = true := by
+  cases ev <;> simp [Evidence.check, Evidence.isProved] at h ⊢
+
+/-- Semantic proposition established by a valid kernel-checked `Evidence` certificate. -/
+def Evidence.Holds : Evidence → Prop
+  | .missingSub a p => a.parsedSubs = true ∧ p ≠ "" ∧ a.has p = false
+  | .inactiveSub a p => (p = "" ∨ a.parsedSubs = true) ∧ a.has p = true ∧ a.isInactive p = true ∧ a.live p = false
+  | .missingArt num idx => num ≠ "" ∧ isCanonicalArtNum num = true ∧ num ∉ idx.articles
+  | .repealedSr sr cat =>
+      sr ≠ "" ∧ isCanonicalSr sr = true ∧ cat.bucket ≠ "" ∧ srBucket sr = cat.bucket ∧
+      sr ∉ cat.active ∧ sr ∉ cat.otherKnown ∧ sr ∈ cat.repealed
+  | .missingSr sr cat =>
+      sr ≠ "" ∧ isCanonicalSr sr = true ∧ cat.bucket ≠ "" ∧ srBucket sr = cat.bucket ∧
+      sr ∉ cat.active ∧ sr ∉ cat.otherKnown ∧ sr ∉ cat.repealed
+  | .duplicate a p => a.parsedSubs = true ∧ p ≠ "" ∧ a.count p ≥ 2
+  | .gap a b s af =>
+      a.parsedSubs = true ∧ isGapSuccessor b s af = true ∧
+      a.has b = true ∧ a.has af = true ∧ a.has s = false
+  | .parens a cs => a.status = .inForce ∧ parensUnbalanced cs = true
+  | .guillemets a cs => a.status = .inForce ∧ guillemetsUnbalanced cs = true
+  | .langArtMismatch l1 l2 a1 a2 =>
+      l1 ≠ l2 ∧ a1.lang = l1 ∧ a2.lang = l2 ∧
+      a1.sr = a2.sr ∧ a1.part = a2.part ∧ a1.num = a2.num ∧
+      ((a1.status = .inForce ∧ a2.status ≠ .inForce) ∨ (a2.status = .inForce ∧ a1.status ≠ .inForce))
+  | .langSubMismatch l1 l2 a1 a2 p =>
+      l1 ≠ l2 ∧ a1.lang = l1 ∧ a2.lang = l2 ∧
+      a1.sr = a2.sr ∧ a1.part = a2.part ∧ a1.num = a2.num ∧
+      a1.parsedSubs = true ∧ a2.parsedSubs = true ∧ p ≠ "" ∧
+      ((a1.live p = true ∧ a2.live p = false) ∨ (a2.live p = true ∧ a1.live p = false))
+  | .langRefMismatch _ _ _ _ => False
+  | .langNumMismatch _ _ _ _ => False
+  | .mechanical _ => False
+  | .reading _ => False
+
+theorem Evidence.check_sound {ev : Evidence} (h : ev.check = true) : ev.Holds := by
+  cases ev with
+  | missingSub a p =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true', bne_iff_ne] at h ⊢
+    exact ⟨h.1.1, h.1.2, h.2⟩
+  | inactiveSub a p =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', beq_iff_eq] at h ⊢
+    exact ⟨h.1.1, Art.isInactive_has h.1.2, h.1.2, h.2⟩
+  | missingArt num idx =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne] at h ⊢
+    obtain ⟨hcan, hnotmem⟩ := ActIndex.lacks_sound h.2
+    exact ⟨h.1, hcan, hnotmem⟩
+  | repealedSr sr cat =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne] at h ⊢
+    obtain ⟨hcan, hb1, hb2, ha, ho, hr⟩ := SrCatalog.isRepealed_sound h.2
+    exact ⟨h.1, hcan, hb1, hb2, ha, ho, hr⟩
+  | missingSr sr cat =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne] at h ⊢
+    obtain ⟨hcan, hb1, hb2, ha, ho, hr⟩ := SrCatalog.lacks_sound h.2
+    exact ⟨h.1, hcan, hb1, hb2, ha, ho, hr⟩
+  | duplicate a p =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at h ⊢
+    exact ⟨h.1.1, h.1.2, h.2⟩
+  | gap a b s af =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true'] at h ⊢
+    exact ⟨h.1.1.1.1, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+  | parens a cs =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, beq_iff_eq] at h ⊢
+    exact h
+  | guillemets a cs =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, beq_iff_eq] at h ⊢
+    exact h
+  | langArtMismatch l1 l2 a1 a2 =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, beq_iff_eq] at h ⊢
+    exact ⟨h.1.1.1.1.1.1, h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+  | langSubMismatch l1 l2 a1 a2 p =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', bne_iff_ne, beq_iff_eq] at h ⊢
+    exact ⟨h.1.1.1.1.1.1.1.1.1, h.1.1.1.1.1.1.1.1.2, h.1.1.1.1.1.1.1.2,
+           h.1.1.1.1.1.1.2, h.1.1.1.1.1.2, h.1.1.1.1.2,
+           h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+  | langRefMismatch _ _ _ _ => simp [Evidence.check] at h
+  | langNumMismatch _ _ _ _ => simp [Evidence.check] at h
+  | mechanical _ => simp [Evidence.check] at h
+  | reading _ => simp [Evidence.check] at h
 
 /-- A recorded fault with its exact Swiss legal site, target SR (for cross-references),
 quoted official words, and proof certificate. -/
@@ -245,11 +441,16 @@ structure Fault where
   quote : String
   detail : String
   evidence : Evidence
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
-/-- Full kernel validity check: evidence holds, kind matches evidence, and site/SR match evidence. -/
+/-- Full kernel validity check: evidence holds, kind matches evidence, site/SR match evidence,
+quote binds checked punctuation text, and site format matches fault kind. -/
 def Fault.ok (f : Fault) : Bool :=
-  f.evidence.check && f.evidence.matchesKind f.kind && f.evidence.matchesSite f.sr f.dstSr f.site
+  f.evidence.check &&
+  f.evidence.matchesKind f.kind &&
+  f.evidence.matchesSite f.sr f.dstSr f.site &&
+  f.evidence.matchesQuote f.quote &&
+  Fault.siteMatchesKind f.kind f.sr f.site
 
 theorem Fault.all_ok {fs : List Fault} (h : fs.all Fault.ok = true) :
     ∀ f ∈ fs, f.evidence.check = true ∧
@@ -258,6 +459,19 @@ theorem Fault.all_ok {fs : List Fault} (h : fs.all Fault.ok = true) :
   intro f hf
   have hok : f.ok = true := List.all_eq_true.1 h f hf
   simp only [Fault.ok, Bool.and_eq_true] at hok
-  exact ⟨hok.1.1, hok.1.2, hok.2⟩
+  exact ⟨hok.1.1.1.1, hok.1.1.1.2, hok.1.1.2⟩
+
+theorem Fault.all_sound {fs : List Fault} (h : fs.all Fault.ok = true) :
+    ∀ f ∈ fs, f.evidence.Holds ∧
+              f.evidence.isProved = true ∧
+              f.evidence.matchesKind f.kind = true ∧
+              f.evidence.matchesSite f.sr f.dstSr f.site = true ∧
+              f.evidence.matchesQuote f.quote = true ∧
+              Fault.siteMatchesKind f.kind f.sr f.site = true := by
+  intro f hf
+  have hok : f.ok = true := List.all_eq_true.1 h f hf
+  simp only [Fault.ok, Bool.and_eq_true] at hok
+  exact ⟨Evidence.check_sound hok.1.1.1.1, Evidence.check_imp_isProved hok.1.1.1.1,
+         hok.1.1.1.2, hok.1.1.2, hok.1.2, hok.2⟩
 
 end ChLaw

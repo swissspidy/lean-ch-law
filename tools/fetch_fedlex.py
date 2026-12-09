@@ -128,6 +128,11 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
                 "status_code": status_code,
                 "date_entry": date_entry,
                 "date_end": date_end,
+                # The act's own end of validity (jolux:dateNoLongerInForce). `date_end` is later lowered
+                # to the end of the current consolidation, which does not mean the act expires.
+                "date_no_longer_in_force": date_end,
+                # Earliest consolidation applicable after ref_date, with or without published XML.
+                "next_consolidation_date": "",
                 "titles": {},
                 "abbrs": {},
                 "xml": {},
@@ -141,6 +146,8 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
             entry["status"] = "inForce"
         if date_end and (not entry["date_end"] or date_end < entry["date_end"]):
             entry["date_end"] = date_end
+        if date_end and (not entry["date_no_longer_in_force"] or date_end < entry["date_no_longer_in_force"]):
+            entry["date_no_longer_in_force"] = date_end
 
     print("[2/4] Fetching titles & abbreviations (DE/FR/IT) for active acts (including missing inForceStatus)...")
     q_titles = """
@@ -227,6 +234,76 @@ SELECT DISTINCT ?act ?dateApp ?dateEnd ?xmlUrl WHERE {{
                 if dend and (not act["date_end"] or dend < act["date_end"]):
                     act["date_end"] = dend
 
+    # The bulk query above can silently come back incomplete (the Fedlex Virtuoso endpoint returns
+    # partial "anytime" results under load: SchKG SR 281.1 was dropped this way). Re-ask per act for
+    # every in-force domestic act still missing a language.
+    lang_code_to_uri = {v: k for k, v in LANG_MAP.items()}
+    gaps = [
+        (uri, act) for uri, act in acts.items()
+        if act["status"] == "inForce" and act.get("domestic") and not act.get("is_cantonal_constitution")
+        and any(l not in act["xml"] for l in LANG_MAP.values())
+    ]
+    if gaps:
+        print(f"    -> re-checking {len(gaps)} in-force domestic acts with missing XML languages", flush=True)
+    recovered = 0
+    for uri, act in gaps:
+        for lang_code in [l for l in LANG_MAP.values() if l not in act["xml"]]:
+            q_one = f"""
+PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?dateApp ?dateEnd ?xmlUrl WHERE {{
+  ?cons jolux:isMemberOf <{uri}> .
+  ?cons jolux:dateApplicability ?dateApp .
+  FILTER(?dateApp <= "{ref_date}"^^xsd:date)
+  OPTIONAL {{ ?cons jolux:dateEndApplicability ?dateEnd }}
+  FILTER(!BOUND(?dateEnd) || ?dateEnd >= "{ref_date}"^^xsd:date)
+  ?cons jolux:isRealizedBy ?expr .
+  ?expr jolux:language <{lang_code_to_uri[lang_code]}> .
+  ?expr jolux:isEmbodiedBy ?manif .
+  ?manif jolux:userFormat <https://fedlex.data.admin.ch/vocabulary/user-format/xml> .
+  ?manif jolux:isExemplifiedBy ?xmlUrl .
+}}
+"""
+            try:
+                rows = sparql(q_one, timeout=60)
+            except Exception as e:  # keep the catalog build going; the gap stays visible in stats
+                print(f"       ! {act['sr']} {lang_code}: {e}", flush=True)
+                continue
+            best = None
+            for r in rows:
+                cand = (r["dateApp"][:10], rev_num(r["xmlUrl"]), r["xmlUrl"], r.get("dateEnd", "")[:10])
+                if best is None or cand[:2] > best[:2]:
+                    best = cand
+            if best:
+                d, _, url, dend = best
+                act["xml"][lang_code] = url
+                if d > act["consolidation_date"]:
+                    act["consolidation_date"] = d
+                if dend and (not act["date_end"] or dend < act["date_end"]):
+                    act["date_end"] = dend
+                recovered += 1
+    if gaps:
+        print(f"    -> recovered {recovered} XML manifestations missing from the bulk query", flush=True)
+
+    # Next consolidation of each act after ref_date, whether or not its text (XML) is published yet:
+    # tells an act that simply gets a new consolidation apart from one that ends (no successor).
+    q_next = f"""
+PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?act (MIN(?dateApp) AS ?next) WHERE {{
+  ?act a jolux:ConsolidationAbstract .
+  ?cons jolux:isMemberOf ?act .
+  ?cons jolux:dateApplicability ?dateApp .
+  FILTER(?dateApp > "{ref_date}"^^xsd:date)
+}} GROUP BY ?act
+"""
+    nrows = sparql(q_next, timeout=90)
+    for r in nrows:
+        act = acts.get(r["act"])
+        if act:
+            act["next_consolidation_date"] = r["next"][:10]
+    print(f"    -> next consolidation known for {len(nrows)} acts", flush=True)
+
     # Also query future scheduled consolidations (DE/FR/IT) for real pre-enactment bill linting
     for lang_uri, lang_code in LANG_MAP.items():
         q_fut = f"""
@@ -265,6 +342,8 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
             act = acts.get(uri)
             if act:
                 act["future_xml"][lang_code] = url
+                # each language's earliest published text can have its own date
+                act.setdefault("future_date_by_lang", {})[lang_code] = d
                 if not act["future_date"] or d < act["future_date"]:
                     act["future_date"] = d
 
@@ -333,18 +412,74 @@ def sr_to_filename(sr: str) -> str:
     return re.sub(r"[^0-9A-Za-z._-]", "_", sr) + ".xml"
 
 
+def xml_complete(path: Path) -> bool:
+    """True if `path` exists and is a well-formed XML document.
+
+    curl's --max-time can leave a truncated file behind (and --fail does not remove it), so a
+    non-empty file is not proof of a complete download: parse it.
+    """
+    if not path.exists() or path.stat().st_size == 0:
+        return False
+    import xml.etree.ElementTree as ET
+    try:
+        for _ in ET.iterparse(path, events=("end",)):
+            pass
+    except ET.ParseError:
+        return False
+    return True
+
+
+def _url_marker(dest: Path) -> Path:
+    return dest.with_name(dest.name + ".url")
+
+
+def cached_xml_ok(url: str, dest: Path) -> bool:
+    """A cached file counts only if it is complete XML *and* was downloaded from `url`: when a
+    catalog refresh points an act at a new consolidation, the old revision must be re-fetched."""
+    marker = _url_marker(dest)
+    if not xml_complete(dest):
+        return False
+    try:
+        return marker.read_text(encoding="utf-8").strip() == url
+    except (OSError, UnicodeDecodeError):  # missing, unreadable or undecodable: a cache miss
+        return False
+
+
+def mark_downloaded(url: str, dest: Path) -> bool:
+    """Record the source URL next to a complete download. Returns False (and leaves no marker) if
+    the marker cannot be written: the file then does not count as cached and is fetched again."""
+    marker = _url_marker(dest)
+    tmp = marker.with_name(marker.name + ".tmp")
+    try:
+        tmp.write_text(url + "\n", encoding="utf-8")
+        tmp.replace(marker)
+        return True
+    except OSError:
+        for leftover in (tmp, marker):
+            try:
+                leftover.unlink(missing_ok=True)
+            except OSError:
+                pass
+        return False
+
+
 def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
-    if dest.exists() and dest.stat().st_size > 0:
+    if cached_xml_ok(url, dest):
         return (dest.name, True, "cached")
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 content = resp.read()
                 tmp = dest.with_suffix(".tmp")
                 tmp.write_bytes(content)
+                if not xml_complete(tmp):
+                    tmp.unlink(missing_ok=True)
+                    raise ValueError(f"incomplete XML ({len(content)}B)")
                 tmp.replace(dest)
+                if not mark_downloaded(url, dest):
+                    raise OSError("could not write the URL marker")
                 return (dest.name, True, f"{len(content)}B")
         except Exception as e:
             if attempt == 2:
@@ -376,20 +511,30 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
 
     pending = []
     cached = 0
+    failed: list[tuple[str, str]] = []
     for url, dest in jobs:
-        if dest.exists() and dest.stat().st_size > 0:
+        if cached_xml_ok(url, dest):
             cached += 1
         else:
-            dest.parent.mkdir(parents=True, exist_ok=True)
+            # Drop any stale revision first so a failed download cannot leave it looking current.
+            try:
+                dest.unlink(missing_ok=True)
+                _url_marker(dest).unlink(missing_ok=True)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+            except OSError as e:  # this file only: the other downloads go ahead
+                failed.append((dest.name, f"cannot replace cached file: {e}"))
+                continue
             pending.append((url, dest))
 
     print(f"[{label}] total={len(jobs)}, cached={cached}, to_download={len(pending)} (curl --http2 --parallel-max {parallel_max})", flush=True)
     if not pending:
-        return
+        _report_failures(label, failed)
+        return failed
 
     t0 = time.time()
     batch_size = 500
     done = 0
+    ok_prev = 0
     for start in range(0, len(pending), batch_size):
         batch = pending[start: start + batch_size]
         cfg_lines = []
@@ -403,7 +548,7 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
                 [
                     "curl", "-sS", "--fail", "--http2", "--parallel",
                     "--parallel-max", str(parallel_max),
-                    "--retry", "2", "--retry-delay", "1", "--max-time", "30",
+                    "--retry", "2", "--retry-delay", "1", "--max-time", "120",
                     "-A", UA, "-K", str(cfg_path),
                 ],
                 capture_output=True,
@@ -412,16 +557,23 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
         finally:
             cfg_path.unlink(missing_ok=True)
         done += len(batch)
-        ok_now = sum(1 for _, d in pending[:done] if d.exists() and d.stat().st_size > 0)
+        for u, d in batch:
+            if xml_complete(d) and mark_downloaded(u, d):
+                ok_prev += 1
+        ok_now = ok_prev
         dt = time.time() - t0
         rate = done / max(dt, 0.01)
         print(f"  [{label} {done}/{len(pending)}] ok={ok_now} fail={done - ok_now} ({dt:.1f}s, {rate:.1f} files/s)", flush=True)
 
-    # Single retry pass for any stragglers / empty files
+    # Single retry pass for any stragglers / empty / truncated files
     retry = []
     for url, dest in pending:
-        if not dest.exists() or dest.stat().st_size == 0:
-            dest.unlink(missing_ok=True)
+        if not cached_xml_ok(url, dest):  # incomplete, or complete but its marker could not be written
+            try:
+                dest.unlink(missing_ok=True)
+            except OSError as e:
+                failed.append((dest.name, f"cannot remove incomplete file: {e}"))
+                continue
             retry.append((url, dest))
     if retry:
         print(f"  [{label}] Retrying {len(retry)} failed/empty downloads with urllib fallback...", flush=True)
@@ -433,9 +585,17 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
                 if not ok:
                     still_bad.append((name, info))
         if still_bad:
-            print(f"  [{label}] Still failed ({len(still_bad)}):", still_bad[:10], flush=True)
+            failed.extend(still_bad)
         else:
             print(f"  [{label}] All retries succeeded!", flush=True)
+    _report_failures(label, failed)
+    return failed
+
+
+def _report_failures(label: str, failed: list[tuple[str, str]]):
+    """Files that could not be fetched have no XML (and so no parsed output) for this run."""
+    if failed:
+        print(f"  [{label}] Still failed ({len(failed)}), left without XML:", failed[:10], flush=True)
 
 
 def download_xmls(catalog: dict, xml_dir: Path, mode: str, langs: list[str], workers: int):
@@ -474,6 +634,26 @@ def download_future_xmls(catalog: dict, xml_dir: Path, langs: list[str], workers
     curl_download_jobs(jobs, "future", parallel_max=max(16, workers))
 
 
+FETCH_LOCK = ".fetch.lock"
+
+
+def acquire_data_dir_lock(data_dir: Path):
+    """Exclusive, non-blocking lock on `<data_dir>/.fetch.lock`, released when the process exits.
+    Returns the open lock file (keep it open), or None if another process holds it. Where `fcntl`
+    is unavailable (Windows) no lock is taken and the one-run-per-directory rule is only documented."""
+    try:
+        import fcntl
+    except ImportError:
+        return open(data_dir / FETCH_LOCK, "a", encoding="utf-8")
+    fh = open(data_dir / FETCH_LOCK, "a", encoding="utf-8")
+    try:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
+
+
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser()
@@ -487,6 +667,13 @@ def main():
     args = ap.parse_args()
 
     data_dir = Path(args.data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    # One fetcher per data directory: two runs with different catalogs could otherwise publish one
+    # run's URL marker next to XML bytes the other run wrote. The lock is held until exit.
+    lock_fh = acquire_data_dir_lock(data_dir)
+    if lock_fh is None:
+        print(f"Another fetch_fedlex.py run holds {data_dir / FETCH_LOCK}; not starting a second one.", file=sys.stderr)
+        sys.exit(2)
     cat_path = data_dir / "catalog.json"
     if args.refresh_catalog or not cat_path.exists():
         catalog = fetch_catalog(cat_path, args.ref_date)

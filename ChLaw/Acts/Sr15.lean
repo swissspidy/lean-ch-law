@@ -192,7 +192,7 @@ def a_151_1_17b : Art :=
 def a_151_1_18 : Art :=
   { id := "SR 151.1 Art. 18", sr := "151.1", num := "18", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
 
-def idx_sr_151_1 : ActIndex := { sr := "151.1", articles := ["1", "10", "11und12", "13", "13a", "13b", "13c", "13d", "13e", "13f", "13g", "13h", "13i", "14", "15", "16", "17", "17a", "17b", "18", "2", "3", "4", "5", "6", "7", "8", "9"] }
+def idx_sr_151_1 : ActIndex := { sr := "151.1", articles := ["1", "10", "11", "11und12", "12", "13", "13a", "13b", "13c", "13d", "13e", "13f", "13g", "13h", "13i", "14", "15", "16", "17", "17a", "17b", "18", "2", "3", "4", "5", "6", "7", "8", "9"] }
 
 def a_151_14_1 : Art :=
   { id := "SR 151.14 Art. 1", sr := "151.14", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }

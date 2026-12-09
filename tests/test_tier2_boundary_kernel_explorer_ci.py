@@ -1,0 +1,370 @@
+"""Tier 2 — Boundary, Corner & Negative Cases for Lean Kernel, Upcoming Linter & Explorer (F11-F18).
+
+Uses read-only `lean --stdin` probes against prebuilt `.lake` oleans,
+plus boundary/security/escaping checks on Explorer JS/HTML and upcoming diffs.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+import build_explorer
+from helpers import (
+    NON_KERNEL_FAULT_KINDS,
+    assert_lean_proves,
+    extract_js_const,
+    fault_has_lean_fault_proof,
+    lean_parens_unbalanced_expr,
+    load_upcoming_lean_sources,
+)
+
+pytestmark = pytest.mark.tier2
+
+
+# ============================================================================
+# F11 / F12 — Lean 4 kernel boundary & negative probes
+# ============================================================================
+
+
+@pytest.mark.parametrize(
+    ("before", "skipped", "after", "expected"),
+    [
+        ("9", "10", "11", "true"),
+        ("10", "11", "12", "true"),
+        ("99", "100", "101", "true"),
+        ("12", "22", "32", "false"),
+        ("01", "02", "03", "false"),
+        ("a", "b", "c", "true"),
+        ("A", "B", "C", "false"),
+        ("a", "c", "d", "false"),
+        ("1/a", "2/b", "1/c", "false"),
+        ("", "1", "2", "false"),
+    ],
+)
+def test_t2_lean_is_gap_successor_boundaries(before: str, skipped: str, after: str, expected: str):
+    """K1 & K2 boundaries: Multi-digit, leading-zero, letter, mismatched-parent, and empty gap sequences."""
+    assert_lean_proves(
+        f"""
+import ChLaw.Kernel.Fault
+open ChLaw
+theorem t_gap : isGapSuccessor "{before}" "{skipped}" "{after}" = {expected} := by decide
+""",
+        f"isGapSuccessor {before!r} {skipped!r} {after!r} expected {expected}",
+    )
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("", "none"),
+        ("0", "none"),
+        ("00", "none"),
+        ("01", "none"),
+        ("007", "none"),
+        ("1", "some 1"),
+        ("10", "some 10"),
+        ("12a", "none"),
+    ],
+)
+def test_t2_lean_parse_pos_nat_chars_boundaries(raw: str, expected: str):
+    """K2 boundaries: Empty, zero, leading zeros, non-digits, and valid multi-digit numbers."""
+    assert_lean_proves(
+        f"""
+import ChLaw.Kernel.Fault
+open ChLaw
+theorem t_nat : parsePosNatChars "{raw}".toList = {expected} := by decide
+""",
+        f"parsePosNatChars {raw!r} expected {expected}",
+    )
+
+
+def test_t2_lean_sr_catalog_bucket_and_priority_boundaries():
+    """K6 boundaries: Active/otherKnown override repealed; wrong-bucket lookups return false."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Index
+open ChLaw
+def cat : SrCatalog := {
+  bucket := "21",
+  active := ["210"],
+  repealed := ["210", "211", "212"],
+  otherKnown := ["212"]
+}
+theorem t_active_beats_repealed : cat.isRepealed "210" = false := by decide
+theorem t_other_beats_repealed : cat.isRepealed "212" = false := by decide
+theorem t_real_repealed : cat.isRepealed "211" = true := by decide
+theorem t_lacks_in_bucket : cat.lacks "219" = true := by decide
+theorem t_wrong_bucket_repealed : cat.isRepealed "999" = false := by decide
+theorem t_wrong_bucket_lacks : cat.lacks "999" = false := by decide
+""",
+        "K6 SrCatalog bucket and priority boundaries",
+    )
+
+
+@pytest.mark.parametrize(
+    ("status_expr", "expected_check"),
+    [
+        (".inForce", "false"),
+        (".notYetInForce", "false"),
+        (".unknown", "false"),
+        (".repealed", "true"),
+        (".vacant", "true"),
+    ],
+)
+def test_t2_lean_inactive_sub_exhaustive_status_matrix(status_expr: str, expected_check: str):
+    """REQ-19.3 boundary: Evidence.inactiveSub accepts ONLY .repealed and .vacant across all 5 Status values."""
+    assert_lean_proves(
+        f"""
+import ChLaw.Kernel.Fault
+open ChLaw
+def a : Art := {{
+  id := "SR 100 Art. 1", sr := "100", num := "1",
+  status := .inForce, subs := [("1", {status_expr})],
+  lang := .de, part := "", parsedSubs := true
+}}
+theorem t_st : (Evidence.inactiveSub a "1").check = {expected_check} := by decide
+""",
+        f"Evidence.inactiveSub status={status_expr} expected {expected_check}",
+    )
+
+
+def test_t2_lean_inactive_sub_rejects_unparsed_subs():
+    """F12 negative: Evidence.inactiveSub rejects non-empty path when `parsedSubs := false`."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Fault
+open ChLaw
+def a : Art := {
+  id := "SR 100 Art. 1", sr := "100", num := "1",
+  status := .inForce, subs := [("1", .repealed)],
+  lang := .de, part := "", parsedSubs := false
+}
+theorem t_unparsed : (Evidence.inactiveSub a "1").check = false := by decide
+""",
+        "Evidence.inactiveSub must reject non-empty path when parsedSubs=false",
+    )
+
+
+@pytest.mark.parametrize(
+    ("src_st", "dst_st", "expected_ok"),
+    [
+        (".inForce", ".inForce", "true"),
+        (".repealed", ".inForce", "false"),
+        (".notYetInForce", ".inForce", "false"),
+        (".inForce", ".notYetInForce", "false"),
+        (".inForce", ".repealed", "false"),
+    ],
+)
+def test_t2_lean_ref_ok_exhaustive_status_matrix(src_st: str, dst_st: str, expected_ok: str):
+    """K5 boundary: Ref.ok returns true iff BOTH src and dst are inForce."""
+    assert_lean_proves(
+        f"""
+import ChLaw.Kernel.Basic
+open ChLaw
+def aSrc : Art := {{ id := "SR 1 Art. 1", sr := "1", num := "1", status := {src_st}, subs := [], lang := .de, part := "", parsedSubs := true }}
+def aDst : Art := {{ id := "SR 1 Art. 2", sr := "1", num := "2", status := {dst_st}, subs := [], lang := .de, part := "", parsedSubs := true }}
+def r : Ref := {{ src := {{ art := aSrc, path := "", idx := none }}, dst := {{ art := aDst, path := "", idx := none }} }}
+theorem t_ref : r.ok = {expected_ok} := by decide
+""",
+        f"Ref.ok ({src_st}, {dst_st}) expected {expected_ok}",
+    )
+
+
+def test_t2_lean_parens_unbalanced_boundary_strings():
+    """K3 boundaries: Empty string, balanced nested guillemets, orphan '(' and orphan ')'."""
+    c_empty = lean_parens_unbalanced_expr('""')
+    c_nested_g = lean_parens_unbalanced_expr('"«a («b»)»"')
+    c_unbal_g_bal_p = lean_parens_unbalanced_expr('"«a («b»);"')
+    c_open_p = lean_parens_unbalanced_expr('"("')
+    c_close_p = lean_parens_unbalanced_expr('")"')
+    assert_lean_proves(
+        f"""
+import ChLaw.Kernel.Fault
+open ChLaw
+theorem t_empty : {c_empty} = false := by decide
+theorem t_nested_g : {c_nested_g} = false := by decide
+theorem t_unbal_g_bal_p : {c_unbal_g_bal_p} = false := by decide
+theorem t_open_p : {c_open_p} = true := by decide
+theorem t_close_p : {c_close_p} = true := by decide
+""",
+        "K3 parensUnbalanced boundary cases",
+    )
+
+
+def test_t2_lean_non_kernel_evidence_always_rejected_by_fault_ok():
+    """F12 negative: mechanical, reading, langRefMismatch, langNumMismatch evaluate Fault.ok = false := by decide."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Fault
+open ChLaw
+def f_mech : Fault := { kind := .expired, sr := "100", dstSr := "100", site := "SR 100 Art. 1", quote := "x", detail := "y", evidence := .mechanical "expired" }
+def f_read : Fault := { kind := .wordingSlip, sr := "100", dstSr := "100", site := "SR 100 Art. 1", quote := "x", detail := "y", evidence := .reading "note" }
+def f_ref  : Fault := { kind := .trilingualRefMismatch, sr := "100", dstSr := "100", site := "SR 100 Art. 1", quote := "x", detail := "y", evidence := .langRefMismatch .de .fr ["1"] ["2"] }
+def f_num  : Fault := { kind := .trilingualNumMismatch, sr := "100", dstSr := "100", site := "SR 100 Art. 1", quote := "x", detail := "y", evidence := .langNumMismatch .de .fr ["40"] ["35"] }
+theorem t_all_non_kernel_false :
+    f_mech.ok = false ∧ f_read.ok = false ∧ f_ref.ok = false ∧ f_num.ok = false := by decide
+""",
+        "Kernel Fault.ok must evaluate to false on all 4 non-kernel evidence constructors",
+    )
+
+
+def test_t2_lean_norm_repeal_sub_cascades_without_hitting_sibling_prefix():
+    """K9 boundary: Repealing '1' cascades to '1/a' and '1/a/1', but MUST NOT touch '1bis' or '10'."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Norm
+open ChLaw
+def art : Art := {
+  id := "SR 100 Art. 1", sr := "100", num := "1",
+  status := .inForce,
+  subs := [("1", .inForce), ("1/a", .inForce), ("1/a/1", .inForce), ("1bis", .inForce), ("10", .inForce)],
+  lang := .de, part := "", parsedSubs := true
+}
+def after : Art := applyOpToArt (.repealSub "100" "1" "1") art
+theorem t_children_repealed :
+    after.live "1" = false ∧ after.live "1/a" = false ∧ after.live "1/a/1" = false := by decide
+theorem t_siblings_preserved :
+    after.live "1bis" = true ∧ after.live "10" = true := by decide
+""",
+        "K9 repealSub cascade must respect '/' boundary (not prefix '1bis' or '10')",
+    )
+
+
+def test_t2_lean_norm_lint_bill_detects_duplicate_and_clean_noop():
+    """F13 boundary: lintBill returns [] on clean empty ops and catches duplicate addSub."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Norm
+open ChLaw
+def art : Art := {
+  id := "SR 100 Art. 1", sr := "100", num := "1",
+  status := .inForce, subs := [("1", .inForce)],
+  lang := .de, part := "", parsedSubs := true
+}
+theorem t_noop : lintBill [] [art] [] = [] := by decide
+theorem t_dup : (lintBill [.addSub "100" "1" "1"] [art] []).length = 1 := by decide
+""",
+        "Norm.lintBill basic noop and duplicate addSub checks",
+    )
+
+
+def test_t2_lean_norm_lint_bill_does_not_flag_not_yet_in_force_as_ref_to_inactive():
+    """REQ-19.3 boundary: Norm.lintBill does not flag citations to .notYetInForce articles or subs as .refToInactive."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Norm
+open ChLaw
+def aSrc : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .de, part := "", parsedSubs := true }
+def aPendingArt : Art := { id := "SR 100 Art. 2", sr := "100", num := "2", status := .notYetInForce, subs := [], lang := .de, part := "", parsedSubs := true }
+def aPendingSub : Art := { id := "SR 100 Art. 3", sr := "100", num := "3", status := .inForce, subs := [("1", .notYetInForce)], lang := .de, part := "", parsedSubs := true }
+theorem t_lint_pending_not_inactive :
+    (lintBill [] [aSrc, aPendingArt, aPendingSub]
+      [("100", "1", "1", "100", "2", ""), ("100", "1", "1", "100", "3", "1")]).any
+      (fun x => x.1 == .refToInactive) = false := by decide
+""",
+        "Norm.lintBill must not flag .notYetInForce targets as .refToInactive",
+    )
+
+
+# ============================================================================
+# F13 — Upcoming linter corner cases (sunsetting & missing future IT XML)
+# ============================================================================
+
+
+def test_t2_upcoming_sunsetting_sr_151_14_excluded(future_amendments):
+    """F13 boundary: Sunsetting caller SR 151.14 is excluded from introduced_faults."""
+    assert future_amendments is not None
+    hits = [f for f in future_amendments.get("introduced_faults", []) if f.get("sr") == "151.14"]
+    assert hits == [], f"Sunsetting caller SR 151.14 leaked into introduced_faults: {hits}"
+
+
+def test_t2_upcoming_missing_future_it_xml_does_not_emit_false_trilingual_faults(future_amendments):
+    """F13 boundary: Acts missing future IT XML (e.g. AMZV 812.212.21 / NBG 951.11) skip trilingual parity."""
+    assert future_amendments is not None
+    acts_missing_lang = {
+        a["sr"]
+        for a in future_amendments.get("acts", [])
+        if len(a.get("langs_available", [])) < 3
+    }
+    bad = [
+        f
+        for f in future_amendments.get("introduced_faults", [])
+        if f.get("sr") in acts_missing_lang
+        and str(f.get("kind", "")).startswith("trilingual")
+    ]
+    assert bad == [], f"False trilingual faults emitted on acts missing future language XML: {bad}"
+
+
+def test_t2_upcoming_non_lean_kinds_never_marked_proved(future_amendments, repo_root: Path):
+    """F13 negative: Non-kernel or unproved upcoming fault kinds are never overstated as basis='proved'."""
+    assert future_amendments is not None
+    introduced = future_amendments.get("introduced_faults", [])
+    assert len(introduced) > 0, "Expected non-empty introduced_faults in future_amendments.json"
+    upcoming_lean = load_upcoming_lean_sources(repo_root)
+
+    bad_non_kernel = [
+        f
+        for f in introduced
+        if f.get("kind") in NON_KERNEL_FAULT_KINDS and f.get("basis") == "proved"
+    ]
+    assert bad_non_kernel == [], f"Non-kernel upcoming faults overstated as basis='proved': {bad_non_kernel}"
+
+    bad_non_ref = [
+        f
+        for f in introduced
+        if f.get("family") != "reference"
+        and f.get("basis") == "proved"
+        and not fault_has_lean_fault_proof(f, upcoming_lean)
+    ]
+    assert bad_non_ref == [], (
+        f"Non-reference upcoming faults marked basis='proved' without a Lean Fault proof in Upcoming*.lean: "
+        f"{bad_non_ref[:5]}"
+    )
+
+
+# ============================================================================
+# F17 — Explorer JS/JSON escaping & XSS security boundaries
+# ============================================================================
+
+
+@pytest.mark.parametrize(
+    "evil",
+    [
+        "</script><script>alert(1)</script>",
+        "</SCRIPT><script>alert(1)</SCRIPT>",
+        "</Script><img src=x onerror=alert(1)>",
+    ],
+)
+def test_t2_js_json_escapes_script_close_tag(evil: str):
+    """F17 security: build_explorer.js_json escapes `</` / `</script>` across all case variants."""
+    payload = build_explorer.js_json({"evil": evil})
+    assert "</script" not in payload.lower(), f"Unescaped </script> variant in js_json output: {payload!r}"
+    assert "</" not in payload, f"Unescaped '</' sequence in js_json output: {payload!r}"
+
+
+def test_t2_js_json_escapes_html_comment_open():
+    """F17 security: build_explorer.js_json escapes `<!--` so HTML comments cannot break <script>."""
+    payload = build_explorer.js_json({"evil": "<!-- break -->"})
+    assert "<!--" not in payload, f"Unescaped <!-- in js_json output: {payload!r}"
+
+
+def test_t2_js_json_escapes_unicode_line_separators():
+    """F17 security: build_explorer.js_json escapes U+2028 and U+2029 JS line terminators."""
+    payload = build_explorer.js_json({"sep": "a\u2028b\u2029c"})
+    assert "\u2028" not in payload and "\u2029" not in payload
+
+
+def test_t2_live_explorer_embedded_json_parses_cleanly_without_script_breakout(explorer_html):
+    """F17 boundary: Embedded FEATURED, ALL_FAULTS, FUTURE JSON constants parse cleanly with zero breakout."""
+    assert explorer_html
+    for name in ("FEATURED", "ALL_FAULTS", "FUTURE"):
+        val = extract_js_const(explorer_html, name)
+        assert val is not None
+    # Verify no inline script block contains a literal `</script>` inside a JSON string
+    scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", explorer_html, flags=re.S | re.I)
+    assert len(scripts) >= 1
+    for sc in scripts:
+        assert "alert(1)" not in sc
