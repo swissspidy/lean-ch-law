@@ -5,12 +5,15 @@ Models Swiss federal enactments from the Classified Compilation (Systematische S
 Bundesrechts — SR / RS / CC) extracted from Fedlex Akoma Ntoso XML (DE, FR, IT).
 
 What theorems checked by Lean's kernel establish:
-* `Ref.all_sound`: every cross-reference in a verified list points to an article (and
-  subdivision, if specified) that exists and is in force **in the extracted structural model**.
-* `Fault.all_ok`: every structural or trilingual-structure fault certificate satisfies
-  `Evidence.check`, `Evidence.matchesKind`, and `Evidence.matchesSite` **against the extracted
-  model** (including explicit language tags `Art.lang`, distinct `Art.part` namespaces,
-  `Art.parsedSubs` guards, and strict successor ordering for designation gaps).
+* `Ref.all_sound`: every cross-reference in a verified list originates from an in-force source
+  and points to an article (and subdivision, if specified) that exists and is in force
+  **in the extracted structural model**.
+* `Fault.all_ok` / `Fault.all_sound`: every structural or trilingual-structure fault certificate
+  satisfies `Evidence.check` (and its semantic meaning `Evidence.Holds`), `Evidence.matchesKind`,
+  `Evidence.matchesSite`, `Evidence.matchesQuote`, and `Fault.siteMatchesKind` **against the
+  extracted model** (including explicit language tags `Art.lang`, distinct `Art.part` namespaces,
+  `Art.parsedSubs` guards, strict `.repealed`/`.vacant` inactivity excluding `.notYetInForce`,
+  and strict successor ordering for designation gaps).
 
 Note: Lean's kernel verifies internal consistency against the extracted model generated from
 Fedlex XML; verifying that the extracted model matches the legally authoritative Official
@@ -28,6 +31,16 @@ inductive Lang where
 inductive Status where
   | inForce | repealed | vacant | notYetInForce | unknown
   deriving DecidableEq, Repr, Inhabited
+
+/-- Whether a status denotes a definitively repealed or vacant provision
+(strictly excludes `.inForce`, `.notYetInForce`, and `.unknown`). -/
+def Status.isInactive : Status → Bool
+  | .repealed | .vacant => true
+  | _ => false
+
+theorem Status.isInactive_iff (s : Status) :
+    s.isInactive = true ↔ s = .repealed ∨ s = .vacant := by
+  cases s <;> simp [Status.isInactive]
 
 /-- A single article of a Swiss federal enactment in one official language:
 * `lang`: official language (`.de`, `.fr`, `.it`) — bound inside `Art` so parity proofs
@@ -58,6 +71,14 @@ def has (a : Art) (path : String) : Bool :=
 def live (a : Art) (path : String) : Bool :=
   a.status == .inForce && (path == "" || a.subs.any (fun x => x.1 == path && x.2 == .inForce))
 
+/-- The article (when `path == ""`) or subdivision `path` exists in `a` and is explicitly
+`.repealed` or `.vacant` (never `.notYetInForce`, `.inForce`, or `.unknown`). -/
+def isInactive (a : Art) (path : String) : Bool :=
+  if path == "" then
+    a.status.isInactive
+  else
+    a.subs.any (fun x => x.1 == path && (a.status.isInactive || x.2.isInactive))
+
 /-- Number of subdivisions carrying designation path `path` (`>= 2` means duplicate designation). -/
 def count (a : Art) (path : String) : Nat :=
   (a.subs.filter (fun x => x.1 == path)).length
@@ -69,6 +90,16 @@ theorem live_has {a : Art} {p : String} (h : a.live p = true) : a.has p = true :
   obtain ⟨_, h | ⟨x, hx, hx2⟩⟩ := h
   · exact Or.inl h
   · exact Or.inr ⟨x, hx, hx2.1⟩
+
+theorem isInactive_has {a : Art} {p : String} (h : a.isInactive p = true) : a.has p = true := by
+  unfold isInactive at h
+  unfold has
+  split at h
+  · rename_i hp
+    simp [hp]
+  · simp only [Bool.or_eq_true, List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at h ⊢
+    obtain ⟨x, hx, hxp, _⟩ := h
+    exact Or.inr ⟨x, hx, hxp⟩
 
 end Art
 
@@ -94,7 +125,7 @@ structure Loc where
   art : Art
   path : String
   idx : Option Nat
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
 namespace Loc
 
@@ -132,6 +163,20 @@ theorem valid_has {l : Loc} (h : l.valid = true) : l.art.has l.path = true := by
       simp only [Art.has, Bool.or_eq_true, List.any_eq_true, beq_iff_eq]
       exact Or.inr ⟨x, nth_mem _ _ _ hx, h⟩
 
+theorem inForce_valid {l : Loc} (h : l.inForce = true) : l.valid = true := by
+  obtain ⟨a, p, i⟩ := l
+  simp only [inForce, Bool.and_eq_true] at h
+  obtain ⟨_, h⟩ := h
+  cases i with
+  | none => simpa [valid] using h
+  | some i =>
+    simp only [valid]
+    cases hx : nth a.subs i with
+    | none => simp [hx] at h
+    | some x =>
+      simp only [hx, Bool.and_eq_true] at h
+      exact h.1
+
 theorem inForce_live {l : Loc} (h : l.inForce = true) : l.art.live l.path = true := by
   obtain ⟨a, p, i⟩ := l
   simp only [inForce, Bool.and_eq_true] at h
@@ -155,18 +200,18 @@ end Loc
 structure Ref where
   src : Loc
   dst : Loc
-  deriving Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited
 
-/-- A reference is sound when `src` exists and `dst` exists and is in force. -/
-def Ref.ok (r : Ref) : Bool := r.src.valid && r.dst.inForce
+/-- A reference is sound when both `src` and `dst` exist and are currently in force. -/
+def Ref.ok (r : Ref) : Bool := r.src.inForce && r.dst.inForce
 
 theorem Ref.ok_sound {r : Ref} (h : r.ok = true) :
-    r.src.art.has r.src.path = true ∧ r.dst.art.live r.dst.path = true := by
+    r.src.art.live r.src.path = true ∧ r.dst.art.live r.dst.path = true := by
   simp only [Ref.ok, Bool.and_eq_true] at h
-  exact ⟨Loc.valid_has h.1, Loc.inForce_live h.2⟩
+  exact ⟨Loc.inForce_live h.1, Loc.inForce_live h.2⟩
 
 theorem Ref.all_sound {rs : List Ref} (h : rs.all Ref.ok = true) :
-    ∀ r ∈ rs, r.src.art.has r.src.path = true ∧ r.dst.art.live r.dst.path = true := by
+    ∀ r ∈ rs, r.src.art.live r.src.path = true ∧ r.dst.art.live r.dst.path = true := by
   intro r hr
   exact Ref.ok_sound (List.all_eq_true.1 h r hr)
 

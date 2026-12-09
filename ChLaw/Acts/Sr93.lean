@@ -448,7 +448,7 @@ def a_930_31_10 : Art :=
   { id := "SR 930.31 Art. 10", sr := "930.31", num := "10", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("3", .inForce)] }
 
 def a_930_31_11 : Art :=
-  { id := "SR 930.31 Art. 11", sr := "930.31", num := "11", lang := .de, status := .repealed, parsedSubs := false, subs := [] }
+  { id := "SR 930.31 Art. 11", sr := "930.31", num := "11", lang := .de, status := .notYetInForce, parsedSubs := false, subs := [] }
 
 def a_930_31_12 : Art :=
   { id := "SR 930.31 Art. 12", sr := "930.31", num := "12", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce)] }

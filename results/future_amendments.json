@@ -4,29 +4,32 @@
   "acts_with_future_trilingual": 212,
   "total_added_arts": 179,
   "total_repealed_arts": 38,
-  "total_modified_arts": 808,
-  "introduced_faults_count": 54,
-  "excluded_sunsetting_callers": 12,
+  "total_modified_arts": 782,
+  "introduced_faults_count": 41,
+  "excluded_sunsetting_callers": 13,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 48,
+  "resolved_faults_count": 33,
   "introduced_by_kind": {
     "brokenIngress": 2,
-    "danglingRef": 9,
+    "danglingRef": 5,
     "designationGap": 1,
     "duplicateDesignation": 1,
-    "refToInactive": 9,
-    "trilingualArtMissing": 18,
+    "refToInactive": 10,
+    "trilingualArtMissing": 8,
+    "trilingualNumMismatch": 1,
     "trilingualRefMismatch": 5,
-    "trilingualSubMismatch": 9
+    "trilingualSubMismatch": 8
   },
   "resolved_by_kind": {
-    "danglingRef": 11,
-    "refToInactive": 17,
+    "danglingRef": 3,
+    "refToInactive": 11,
     "trilingualArtMissing": 1,
-    "trilingualRefMismatch": 2,
+    "trilingualRefMismatch": 1,
     "trilingualSubMismatch": 17
   },
-  "cross_act_breakages": 5,
+  "cross_act_unmodified_callers": 7,
+  "cross_act_breakages": 7,
+  "cross_act_total": 14,
   "lean_verified_cases": [
     {
       "sr": "172.220.111.3",
@@ -34,7 +37,8 @@
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 2,
-      "cross_act_count": 1
+      "cross_act_count": 1,
+      "unmodified_cross_act_count": 1
     },
     {
       "sr": "641.61",
@@ -42,7 +46,8 @@
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 2,
-      "cross_act_count": 2
+      "cross_act_count": 2,
+      "unmodified_cross_act_count": 2
     },
     {
       "sr": "730.01",
@@ -50,7 +55,8 @@
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 2,
-      "cross_act_count": 2
+      "cross_act_count": 2,
+      "unmodified_cross_act_count": 1
     },
     {
       "sr": "784.40",
@@ -58,7 +64,17 @@
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 2,
-      "cross_act_count": 2
+      "cross_act_count": 2,
+      "unmodified_cross_act_count": 1
+    },
+    {
+      "sr": "172.222.1",
+      "abbr": "SR 172.222.1",
+      "effective": "2027-01-01",
+      "kind": "catches_breakage",
+      "count": 2,
+      "cross_act_count": 2,
+      "unmodified_cross_act_count": 0
     },
     {
       "sr": "741.013",
@@ -66,7 +82,26 @@
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 1,
-      "cross_act_count": 1
+      "cross_act_count": 1,
+      "unmodified_cross_act_count": 0
+    },
+    {
+      "sr": "824.0",
+      "abbr": "ZDG",
+      "effective": "2027-01-01",
+      "kind": "catches_breakage",
+      "count": 2,
+      "cross_act_count": 2,
+      "unmodified_cross_act_count": 0
+    },
+    {
+      "sr": "910.13",
+      "abbr": "DZV",
+      "effective": "2027-01-01",
+      "kind": "catches_breakage",
+      "count": 1,
+      "cross_act_count": 0,
+      "unmodified_cross_act_count": 0
     },
     {
       "sr": "101",
@@ -85,19 +120,19 @@
       "live_refs_checked": 3
     },
     {
-      "sr": "142.31",
-      "abbr": "AsylG",
-      "effective": "2027-01-01",
-      "kind": "clean_pass",
-      "count": 2,
-      "live_refs_checked": 3
-    },
-    {
       "sr": "172.010.1",
       "abbr": "RVOV",
       "effective": "2027-01-01",
       "kind": "clean_pass",
       "count": 1,
+      "live_refs_checked": 3
+    },
+    {
+      "sr": "172.010.31",
+      "abbr": "IGEG",
+      "effective": "2027-01-01",
+      "kind": "clean_pass",
+      "count": 3,
       "live_refs_checked": 3
     }
   ],
@@ -105,30 +140,34 @@
     {
       "kind": "designationGap",
       "family": "numbering",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "784.401",
       "abbr": "RTVV",
+      "dst_sr": "784.401",
       "site": "SR 784.401 Art. 67b (2/a .. 2/c)",
+      "art_eid": "art_67_b",
       "detail": "Letter designation '2/b' is skipped between '2/a' and '2/c' (no repealed placeholder).",
       "quote": "Der jährliche Mindestumsatz für die Abgabepflicht eines Unternehmens beträgt 1 200 000 Franken. Die jährliche Abgabe eines Unternehmens beträgt je Umsatzstufe pro Jahr: Umsatz in Franken Abgabe in Franken [tab]a. und b. ",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_67_b"
     },
     {
       "kind": "duplicateDesignation",
       "family": "numbering",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "916.404.1",
       "abbr": "IdTVD-V",
+      "dst_sr": "916.404.1",
       "site": "SR 916.404.1 Art. 61 (1/b)",
+      "art_eid": "art_61",
       "detail": "Subdivision '1/b' appears 2 times in SR 916.404.1 Art. 61.",
       "quote": "Die folgenden Aufgaben der Identitas AG werden durch das BLW finanziert: … Support für das Hoduflu; Auszahlung der Entsorgungsbeiträge. Die folgenden Aufgaben der Identitas AG werden durch das BLV finanziert: Bereitstell",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
     },
     {
       "kind": "refToInactive",
@@ -136,13 +175,15 @@
       "basis": "proved",
       "sr": "172.220.1",
       "abbr": "BPG",
+      "dst_sr": "172.222.1",
       "site": "SR 172.220.1 Art. 32l Abs. 2",
+      "art_eid": "art_32_l",
       "detail": "Cites 'Art. 23 Abs. 2' -> SR 172.222.1 Art. 19-23, which is repealed.",
       "quote": "Im Vorsorgewerk Bund gilt der Entscheid des paritätischen Organs für alle Arbeitgeber. Er hat keine Auswirkungen auf die ehemaligen Bundesangestellten, die im Zeitpunkt der Anpassung ihre Rente von einer anderen Vorsorge",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "172.222.1"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_32_l"
     },
     {
       "kind": "refToInactive",
@@ -150,13 +191,15 @@
       "basis": "proved",
       "sr": "172.220.1",
       "abbr": "BPG",
+      "dst_sr": "172.222.1",
       "site": "SR 172.220.1 Art. 32m Abs. 2/b",
+      "art_eid": "art_32_m",
       "detail": "Cites 'Art. 23 Abs. 2' -> SR 172.222.1 Art. 19-23, which is repealed.",
       "quote": "auf die Rentnerinnen und Rentner, die einem geschlossenen Rentnerbestand angehören (Art. 23 Abs. 2 zweiter Satz Publica-Gesetz vom 20. Dez. 2006 ).",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "172.222.1"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_32_m"
     },
     {
       "kind": "danglingRef",
@@ -164,83 +207,47 @@
       "basis": "proved",
       "sr": "172.220.111.3",
       "abbr": "BPV",
+      "dst_sr": "172.220.111.3",
       "site": "SR 172.220.111.3 Art. 10c Abs. 3",
+      "art_eid": "art_10_c",
       "detail": "Cites 'Artikel 25 Absatz 2 Buchstabe c' -> subdivision '2/c' does not exist in SR 172.220.111.3 Art. 25.",
       "quote": "Unter mobilem Arbeiten versteht man die Erbringung der Arbeitsleistung an einem anderen Ort als in den Räumlichkeiten, die vom Arbeitgeber am Arbeitsort nach Artikel 25 Absatz 2 Buchstabe c zur Verfügung gestellt werden.",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "172.220.111.3"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_10_c"
     },
     {
       "kind": "danglingRef",
       "family": "reference",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "172.220.111.3",
       "abbr": "BPV",
+      "dst_sr": "172.220.111.3",
       "site": "SR 172.220.111.3 Art. 63e Abs. 3",
+      "art_eid": "art_63_e",
       "detail": "Cites 'Absatz 1bis Buchstabe d' -> subdivision '1bis/d' does not exist in SR 172.220.111.3 Art. 63e.",
       "quote": "Tätigkeiten mit einer andauernd hohen physischen oder psychischen Belastung nach Absatz 1bis Buchstabe d liegen in den folgenden Fällen vor:",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "172.220.111.3"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "172.222.023",
-      "abbr": "VUFB",
-      "site": "SR 172.222.023 Art. 6 Abs. 1/e",
-      "detail": "Cites 'Artikel 99 Absatz 3 Buchstabe b der Bundespersonalv' -> SR 172.220.111.3 Art. 99, which does not exist in SR 172.220.111.3 (BPV).",
-      "quote": "Bussen nach Artikel 99 Absatz 3 Buchstabe b der Bundespersonalverordnung vom 3. Juli 2001 ;",
-      "impact_type": "cross_act_unmodified_caller",
-      "src_date_end": "",
-      "future_date": "2027-01-01",
-      "dst_sr": "172.220.111.3"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_63_e"
     },
     {
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
-      "sr": "232.14",
-      "abbr": "PatG",
-      "site": "SR 232.14 Art. 152",
-      "detail": "Cites 'Art. 89 Abs. 2' -> SR 232.14 Art. 87-90, which is repealed.",
-      "quote": "Ist die Frist für eine Beschwerde gegen die Erteilung eines Patentes bei Inkrafttreten der Änderung vom 15. März 2024 abgelaufen, ist Artikel 59c in seiner bisherigen Fassung anwendbar. Der Einspruchsentscheid unterliegt",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
+      "sr": "172.222.023",
+      "abbr": "VUFB",
+      "dst_sr": "172.220.111.3",
+      "site": "SR 172.222.023 Art. 6 Abs. 1/e",
+      "art_eid": "art_6",
+      "detail": "Cites 'Artikel 99 Absatz 3 Buchstabe b der Bundespersonalv' -> SR 172.220.111.3 Art. 99und100, which is repealed.",
+      "quote": "Bussen nach Artikel 99 Absatz 3 Buchstabe b der Bundespersonalverordnung vom 3. Juli 2001 ;",
+      "impact_type": "cross_act_unmodified_caller",
+      "src_date_end": "",
       "future_date": "2027-01-01",
-      "dst_sr": "232.14"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "235.2",
-      "abbr": "",
-      "site": "SR 235.2 Art. 12 Abs. 2/a",
-      "detail": "Cites 'Artikel 11 Absatz 1 Buchstabe a' -> subdivision '1/a' does not exist in SR 235.2 Art. 11.",
-      "quote": "bei den Aufgaben nach Artikel 11 Absatz 1 Buchstabe a zur Bewertung der Eignung für eine bestimmte Stelle oder ein Projekt:",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": "235.2"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "420.1",
-      "abbr": "FIFG",
-      "site": "SR 420.1 Art. 31b Abs. 2",
-      "detail": "Cites 'Artikel 31a Absatz 1' -> SR 711 Art. 31a, which does not exist in SR 711 (EntG).",
-      "quote": "Das Enteignungsrecht wird dem CERN übertragen. Für Bauten und Anlagen nach Artikel 31a Absatz 1 entscheidet die Plangenehmigungsbehörde über die enteignungsrechtlichen Einsprachen nach dem Bundesgesetz vom 20. Juni 1930 ",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "",
-      "dst_sr": "711"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/58/de#art_6"
     },
     {
       "kind": "refToInactive",
@@ -248,13 +255,15 @@
       "basis": "proved",
       "sr": "641.611",
       "abbr": "MinöStV",
+      "dst_sr": "641.61",
       "site": "SR 641.611 Art. 49 Abs. 1/a",
+      "art_eid": "art_49",
       "detail": "Cites 'Artikel 18 Absatz 1bis MinöStG' -> subdivision '1bis' in SR 641.61 Art. 18 is repealed.",
       "quote": "Unternehmen mit einer Konzession des Bundesamts für Verkehr (BAV), die Fahrten mit Strassenfahrzeugen und Schienenfahrzeugen zum Zweck der Personenbeförderung ausserhalb des Ortsverkehrs nach Artikel 18 Absatz 1bis MinöS",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "dst_sr": "641.61"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3393_3393_3393/de#art_49"
     },
     {
       "kind": "refToInactive",
@@ -262,13 +271,15 @@
       "basis": "proved",
       "sr": "641.811",
       "abbr": "SVAV",
+      "dst_sr": "641.61",
       "site": "SR 641.811 Art. 78 Abs. 2",
+      "art_eid": "art_78",
       "detail": "Cites 'Artikel 18 Absatz 1bis des Mineralölsteuer' -> subdivision '1bis' in SR 641.61 Art. 18 is repealed.",
       "quote": "Reicht die Fahrzeughalterin oder der Fahrzeughalter ein Gesuch um Rückerstattung der Mineralölsteuer nach Artikel 18 Absatz 1bis des Mineralölsteuergesetzes vom 21. Juni 1996 fristgerecht ein, so gilt dieses Gesuch als A",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "dst_sr": "641.61"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/150/de#art_78"
     },
     {
       "kind": "danglingRef",
@@ -276,13 +287,15 @@
       "basis": "proved",
       "sr": "730.03",
       "abbr": "EnFV",
+      "dst_sr": "730.01",
       "site": "SR 730.03 Art. 30aquinquies Abs. 6",
+      "art_eid": "art_30_a_quinquies",
       "detail": "Cites 'Artikel 12 Absatz 1bis Buchstabe d EnV' -> subdivision '1bis/d' does not exist in SR 730.01 Art. 12.",
       "quote": "Kommt bei einer Wasserkraftanlage, die sich im System der gleitenden Marktprämie befindet, die Minimalvergütung nach Artikel 15 Absatz 1bis EnG zum Tragen, so gilt für diese Zeit die massgebende Minimalvergütung nach Art",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "dst_sr": "730.01"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/766/de#art_30_a_quinquies"
     },
     {
       "kind": "danglingRef",
@@ -290,27 +303,31 @@
       "basis": "proved",
       "sr": "734.71",
       "abbr": "StromVV",
+      "dst_sr": "730.01",
       "site": "SR 734.71 Art. 4 Abs. 3/e/1bis",
+      "art_eid": "art_4",
       "detail": "Cites 'Artikel 12 Absatz 1bis der Energieverordnu' -> subdivision '1bis' does not exist in SR 730.01 Art. 12.",
       "quote": "mit Abnahme des Herkunftsnachweises im Falle von Photovoltaikanlagen ohne Eigenverbrauch mit einer Leistung von mindestens 100 kW und weniger als 150 kW: maximal die anrechenbaren Kosten nach Ziffer 1, oder, falls die Mi",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "730.01"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/226/de#art_4"
     },
     {
-      "kind": "danglingRef",
+      "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
       "sr": "741.013.1",
       "abbr": "VSKV-ASTRA",
+      "dst_sr": "741.013",
       "site": "SR 741.013.1 Art. 37 Abs. 1",
-      "detail": "Cites 'Art. 47 Abs. 1 SKV' -> SR 741.013 Art. 47, which does not exist in SR 741.013 (SKV).",
+      "art_eid": "art_37",
+      "detail": "Cites 'Art. 47 Abs. 1 SKV' -> SR 741.013 Art. 47und48, which is repealed.",
       "quote": "Die Kantone übermitteln an die zentrale Datenbank des ASTRA (Art. 47 Abs. 1 SKV):",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "741.013"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
     },
     {
       "kind": "refToInactive",
@@ -318,13 +335,15 @@
       "basis": "proved",
       "sr": "784.401.11",
       "abbr": "",
+      "dst_sr": "784.40",
       "site": "SR 784.401.11 Art. 10 Abs. 1",
+      "art_eid": "art_10",
       "detail": "Cites 'Artikel 57 Absatz 1 RTVG' -> SR 784.40 Art. 57, which is repealed.",
       "quote": "Ein Veranstalter hat Anrecht auf einen Beitrag nach Artikel 57 Absatz 1 RTVG, wenn sein jährlicher Betriebsaufwand für die Verbreitung des Programms und die Zuführung des Sendesignals mehr als 0.57 Franken je versorgte P",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "dst_sr": "784.40"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/673/de#art_10"
     },
     {
       "kind": "refToInactive",
@@ -332,13 +351,15 @@
       "basis": "proved",
       "sr": "784.401",
       "abbr": "RTVV",
+      "dst_sr": "784.40",
       "site": "SR 784.401 Art. 49 Abs. 1",
+      "art_eid": "art_49",
       "detail": "Cites 'Artikel 57 Absatz 1 RTVG' -> SR 784.40 Art. 57, which is repealed.",
       "quote": "Ein Beitrag nach Artikel 57 Absatz 1 RTVG wird an Veranstalter von Radioprogrammen mit einem Abgabenanteil ausgerichtet, deren jährlicher Betriebsaufwand für die Verbreitung des Programms und die Zuführung des Sendesigna",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "784.40"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_49"
     },
     {
       "kind": "refToInactive",
@@ -346,13 +367,15 @@
       "basis": "proved",
       "sr": "824.01",
       "abbr": "ZDV",
+      "dst_sr": "824.0",
       "site": "SR 824.01 Art. 98 Abs. 1",
+      "art_eid": "art_98",
       "detail": "Cites 'Artikel 47 ZDG' -> SR 824.0 Art. 47, which is repealed.",
       "quote": "Ist der Einsatzbetrieb eine Institution des Bundes, so findet Artikel 47 ZDG auf ihn keine Anwendung.",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "824.0"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_98"
     },
     {
       "kind": "refToInactive",
@@ -360,13 +383,15 @@
       "basis": "proved",
       "sr": "824.095",
       "abbr": "",
+      "dst_sr": "824.0",
       "site": "SR 824.095 Art. 4 Abs. f/3",
+      "art_eid": "art_4",
       "detail": "Cites 'Artikel 47 ZDG' -> SR 824.0 Art. 47, which is repealed.",
       "quote": "Gewährung der Finanzhilfen nach Artikel 47 ZDG,",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "824.0"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/595/de#art_4"
     },
     {
       "kind": "danglingRef",
@@ -374,27 +399,31 @@
       "basis": "proved",
       "sr": "910.13",
       "abbr": "DZV",
+      "dst_sr": "910.13",
       "site": "SR 910.13 Art. 57 Abs. 3",
+      "art_eid": "art_57",
       "detail": "Cites 'Absatz 1 Buchstabe d' -> subdivision '1/d' does not exist in SR 910.13 Art. 57.",
       "quote": "Für Biodiversitätsförderflächen nach Absatz 1 Buchstabe d und für Bäume nach Absatz 1bis Buchstabe b kann der Kanton die Verpflichtungsdauern der Beiträge der Qualitätsstufen I und II mit der Verpflichtungsdauer des Beit",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": "910.13"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_57"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "142.31",
       "abbr": "AsylG",
+      "dst_sr": "142.31",
       "site": "SR 142.31 Art. 111c (1bis)",
+      "art_eid": "art_111_c",
       "detail": "Subdivision '1bis' is live in ['fr', 'it'] but absent/repealed in ['de'].",
       "quote": "[FR]: La demande d’asile formée dans les cinq ans suivant l’entrée en force d’une décision d’asile et de renvoi est déposée par écrit et dûment motivée. Il n’y a pas de phase préparatoire. Les motifs de non",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_111_c"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -402,13 +431,15 @@
       "basis": "extracted",
       "sr": "172.010.59",
       "abbr": "IAMV",
+      "dst_sr": "172.010.59",
       "site": "SR 172.010.59 Art. 12 (1)",
+      "art_eid": "art_12",
       "detail": "Aligned-paragraph cross-references diverge (DE differs from FR+IT): DE=['34'], FR=['21', '8'], IT=['21', '8'] (missing=['21', '8'], extra=['34']).",
       "quote": "[DE]: IAM-Systeme und Verzeichnisdienste können Daten der im Informationssystem Personaldatenmanagement (IPDM) geführten Personen nach Artikel 34  || [FR]: Les systèmes IAM et les services d’annuaires peuvent obtenir aut",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de#art_12"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -416,27 +447,31 @@
       "basis": "extracted",
       "sr": "172.220.111.3",
       "abbr": "BPV",
+      "dst_sr": "172.220.111.3",
       "site": "SR 172.220.111.3 Art. 63d",
+      "art_eid": "art_63_d",
       "detail": "Cross-references diverge (FR differs from DE+IT): DE=['2', '33b'], FR=['33b'], IT=['2', '33b'] (missing=['2'], extra=[]).",
       "quote": "[DE]: Vereinbaren der Arbeitgeber und die angestellte Person eine Fortsetzung des Anstellungsverhältnisses über das 65. Altersjahr hinaus, so kann || [FR]: Lorsque l’employeur et l’employé conviennent de maintenir les re",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_63_d"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "172.220.111.310.2",
       "abbr": "V Mil Pers",
+      "dst_sr": "172.220.111.310.2",
       "site": "SR 172.220.111.310.2 Art. 45 (art_45)",
+      "art_eid": "art_45",
       "detail": "Article status differs across official languages: DE=repealed, FR=repealed, IT=inForce.",
       "quote": "[IT]: I detentori di un veicolo di servizio personale secondo l’articolo 34 non hanno diritto a un abbonamento generale «adulti» a prezzo ridotto delle FFS. | [DE]: repealed",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/751/de#art_45"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -444,167 +479,175 @@
       "basis": "extracted",
       "sr": "173.32",
       "abbr": "VGG",
+      "dst_sr": "173.32",
       "site": "SR 173.32 Art. 23",
-      "detail": "Cross-references diverge (IT differs from DE+FR): DE=['108dbis', '111', '19', '29', '31', '41', '64abis'], FR=['108dbis', '111', '19', '29', '31', '41', '64abis'], IT=['108dbis', '111', '19', '64abis'] (missing=['31', '41', '29'], extra=[]).",
+      "art_eid": "art_23",
+      "detail": "Cross-references diverge (IT differs from DE+FR): DE=['108dbis', '111', '19', '20', '29', '31', '41', '64abis'], FR=['108dbis', '111', '19', '20', '29', '31', '41', '64abis'], IT=['108dbis', '111', '19', '20', '64abis'] (missing=['29', '31', '41'], extra=[]).",
       "quote": "[DE]: Der Instruktionsrichter oder die Instruktionsrichterin entscheidet als Einzelrichter beziehungsweise Einzelrichterin über: die Abschreibung  || [FR]: Le juge instructeur statue en tant que juge unique sur: la radia",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/352/de#art_23"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "210",
       "abbr": "ZGB",
+      "dst_sr": "210",
       "site": "SR 210 Art. 301a (4)",
+      "art_eid": "art_301_a",
       "detail": "Subdivision '4' is live in ['de', 'fr'] but absent/repealed in ['it'].",
       "quote": "[DE]: Dieselbe Informationspflicht hat ein Elternteil, der seinen eigenen Wohnsitz wechseln will.",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_301_a"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "220",
       "abbr": "OR",
+      "dst_sr": "220",
       "site": "SR 220 Art. 643 (3)",
+      "art_eid": "art_643",
       "detail": "Subdivision '3' is live in ['de', 'it'] but absent/repealed in ['fr'].",
       "quote": "[DE]: Sind jedoch bei der Gründung gesetzliche oder statutarische Vorschriften missachtet und dadurch die Interessen von Gläubigern oder Aktionären in erheblichem Masse gefährdet oder verletzt worden, so ka",
       "impact_type": "modified_act",
       "src_date_end": "2027-06-30",
       "future_date": "2027-07-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_643"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "341.1",
       "abbr": "LSMV",
+      "dst_sr": "341.1",
       "site": "SR 341.1 Art. 31 (art_31)",
+      "art_eid": "art_31",
       "detail": "Article status differs across official languages: DE=repealed, FR=repealed, IT=inForce.",
       "quote": "[IT]: Se i crediti annui relativi sono insufficienti, l’UFG può ripartire su parecchi anni l’assegnazione di sussidi di costruzione. | [DE]: repealed",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/862/de#art_31"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "414.205.7",
       "abbr": "",
+      "dst_sr": "414.205.7",
       "site": "SR 414.205.7 Art. 12bquater (art_12_b_quater)",
+      "art_eid": "art_12_b_quater",
       "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
       "quote": "[DE]: Der Hochschulrat erstattet dem Eidgenössischen Departement für Wirtschaft, Bildung und Forschung zuhanden des Bundesrats für die Botschaft zur Förderung von Bildung, Forschung und  | [FR]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de#art_12_b_quater"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "414.205.7",
       "abbr": "",
+      "dst_sr": "414.205.7",
       "site": "SR 414.205.7 Art. 12b [dup2] (art_12_b_quater)",
+      "art_eid": "art_12_b_quater",
       "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
       "quote": "[FR]: Tous les quatre ans, le Conseil des hautes écoles remet au Département fédéral de l’économie, de la formation et de la recherche, à l’intention du Conseil fédéral, un rapport sur l | [DE]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de#art_12_b_quater"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "730.010.1",
       "abbr": "HKSV",
+      "dst_sr": "730.010.1",
       "site": "SR 730.010.1 Art. 8 (1/e)",
+      "art_eid": "art_8",
       "detail": "Subdivision '1/e' is live in ['de', 'fr'] but absent/repealed in ['it'].",
       "quote": "[DE]: dem Namen und der Kontaktstelle des kennzeichnungspflichtigen Unternehmens.",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_8"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "730.010.1",
       "abbr": "HKSV",
+      "dst_sr": "730.010.1",
       "site": "SR 730.010.1 Art. 9c (art_9_c)",
+      "art_eid": "art_9_c",
       "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
       "quote": "[DE]: Die Vorgaben nach Artikel 8 Absatz 1 und Anhang 1 dieser Verordnung in der Fassung vom 20. November 2024 gelten erstmals für das Lieferjahr 2025. | [IT]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_9_c"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
-      "sr": "812.212.22",
-      "abbr": "AMZV",
-      "site": "SR 812.212.22 Art. 23d (art_23_d)",
-      "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
-      "quote": "[DE]: Die Anforderung in Bezug auf die Angabe der Dosisstärke und der Darreichungsform in Brailleschrift muss spätestens sieben Jahre nach Inkrafttreten der Änderung vom 20. November 202 | [IT]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-20",
-      "future_date": "2026-12-21",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "814.201",
       "abbr": "GSchV",
+      "dst_sr": "814.201",
       "site": "SR 814.201 Art. 41cquater (art_41_c_quater)",
+      "art_eid": "art_41_c_quater",
       "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
       "quote": "[DE]: Gewässer und Gewässerraum müssen so gestaltet und unterhalten werden, dass standorttypische Lebensräume erhalten bleiben oder sich entwickeln können. Standorttypische Lebensräume b | [FR]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_quater"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "814.201",
       "abbr": "GSchV",
+      "dst_sr": "814.201",
       "site": "SR 814.201 Art. 41cter (art_41_c_ter)",
+      "art_eid": "art_41_c_ter",
       "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
       "quote": "[DE]: Bei Eingriffen in das oberirdische Gewässer ist der natürliche Verlauf des Fliessgewässers, charakterisiert durch seine Lage im Talquerschnitt, sein Längsgefälle, seine Gerinneform | [FR]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_ter"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "814.201",
       "abbr": "GSchV",
+      "dst_sr": "814.201",
       "site": "SR 814.201 Art. 58 (2/a)",
+      "art_eid": "art_58",
       "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 13 other diverging subdivisions: 2/b, 2/c, 2/d, 3, 4 (+8 more)).",
       "quote": "[DE]: die Errichtung von Anlagen und Einrichtungen zur Stickstoffelimination;",
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -612,41 +655,47 @@
       "basis": "extracted",
       "sr": "814.812.35",
       "abbr": "VFB-SB",
+      "dst_sr": "814.812.35",
       "site": "SR 814.812.35 Art. 8 (2)",
+      "art_eid": "art_8",
       "detail": "Aligned-paragraph cross-references diverge (DE differs from FR+IT): DE=['3'], FR=['4'], IT=['4'] (missing=['4'], extra=['3']).",
       "quote": "[DE]: Die Einrichtungen, die über ein Qualitätssicherungssystem im Ausbildungsbereich verfügen, sowie die Stellen der Kantone und des Bundes, die  || [FR]: Les organes qui disposent d’un système d’assurance qualité dans ",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/865/de#art_8"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "824.01",
       "abbr": "ZDV",
+      "dst_sr": "824.01",
       "site": "SR 824.01 Art. 31 (1)",
+      "art_eid": "art_31",
       "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 2 other diverging subdivisions: 2, 4).",
       "quote": "[IT]: La persona soggetta al servizio civile cerca gli istituti d’impiego e concorda con essi i propri periodi d’impiego. Sono fatti salvi gli articoli 8a capoverso 2, 8b capoverso 3, 8c capoverso 2 e 8cbis",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31"
     },
     {
       "kind": "trilingualArtMissing",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "824.01",
       "abbr": "ZDV",
+      "dst_sr": "824.01",
       "site": "SR 824.01 Art. 31a (art_31_a)",
+      "art_eid": "art_31_a",
       "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
       "quote": "[DE]: Die zivildienstpflichtige Person sucht Einsatzbetriebe und spricht ihre Einsätze mit ihnen ab. Die Artikel 8a Absatz 2, 8b Absatz 3, 8c Absatz 2 und 8cbis bleiben vorbehalten. Das  | [IT]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31_a"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -654,195 +703,79 @@
       "basis": "extracted",
       "sr": "824.01",
       "abbr": "ZDV",
+      "dst_sr": "824.01",
       "site": "SR 824.01 Art. 56",
-      "detail": "Cross-references diverge (FR differs from DE+IT): DE=['43', '54', '72', '76b', '8cter'], FR=['43', '54', '72', '76b', '8t'], IT=['43', '54', '72', '76b', '8cter'] (missing=['8cter'], extra=['8t']).",
+      "art_eid": "art_56",
+      "detail": "Cross-references diverge (FR differs from DE+IT): DE=['43', '54', '72', '73', '74', '75', '76', '76b', '8cter'], FR=['43', '54', '72', '73', '74', '75', '76', '76b', '8ter'], IT=['43', '54', '72', '73', '74', '75', '76', '76b', '8cter'] (missing=['8cter'], extra=['8ter']).",
       "quote": "[DE]: Nicht an die Erfüllung der ordentlichen Zivildienstleistungen angerechnet werden: … Vorstellungsgespräche bei möglichen Einsatzbetrieben; Vo || [FR]: Ne sont pas pris en compte au titre de l’accomplissement du serv",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_56"
     },
     {
-      "kind": "trilingualArtMissing",
+      "kind": "trilingualNumMismatch",
       "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. 13 [annex_u1] (annex_u1/art_13)",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
-      "quote": "[DE]: Versicherte, die ihren Jahresbeitrag bis zum 31. Dezember des folgenden Kalenderjahres nicht vollständig bezahlen, werden aus der Versicherung ausgeschlossen. Dasselbe gilt, wenn s | [FR]: missing",
+      "basis": "extracted",
+      "sr": "831.441.1",
+      "abbr": "BVV 2",
+      "dst_sr": "831.441.1",
+      "site": "SR 831.441.1 Art. 5",
+      "art_eid": "art_5",
+      "detail": "Numeric mismatch (chf): FR has ['22680202'] while other two languages have ['22680'].",
+      "quote": "[DE]: Die Grenzbeträge nach den Artikeln 2, 7, 8 und 46 BVG werden wie folgt erhöht: Bisherige Beträge Franken Neue Beträge Franken 22 680 23 040  || [FR]: Les montants-limites fixés aux art. 2, 7, 8 et 46 LPP sont adapt",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. 16 [annex_u1] (annex_u1/art_16)",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
-      "quote": "[DE]: Sie werden in Schweizer Franken in der Schweiz bezahlt. Mit Zustimmung der Ausgleichskasse können sie der Auslandsvertretung oder dem AHV/IV-Dienst in der Währung des Aufenthaltsst | [FR]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. 20 [annex_u1] (annex_u1/art_20)",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
-      "quote": "[DE]: Renten und Taggelder an Berechtigte im Ausland werden direkt durch die Ausgleichskasse, die Auslandsvertretung oder den AHV/IV-Dienst in der Währung des Wohnsitzstaates ausgerichte | [FR]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. 21 [annex_u1] (annex_u1/art_21)",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
-      "quote": "[DE]: Die Bescheinigungen sind in der Regel von den zuständigen Behörden des Wohnsitzstaates zu bestätigen. Auf Verlangen des oder der Leistungsberechtigten oder der Ausgleichskasse werd | [FR]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. annexu1/art13 [annex_u1] (annex_u1/art_13)",
-      "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-      "quote": "[FR]: Les assurés sont exclus de l’assurance facultative s’ils n’ont pas acquitté entièrement les cotisations dues pour une année civile jusqu’au 31 décembre de l’année civile suivante.  | [DE]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. annexu1/art16 [annex_u1] (annex_u1/art_16)",
-      "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-      "quote": "[FR]: Elles sont versées en francs suisses en Suisse. Avec l’accord de la caisse de compensation, elles peuvent être versées à la représentation suisse à l’étranger ou au service AVS/AI  | [DE]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. annexu1/art20 [annex_u1] (annex_u1/art_20)",
-      "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-      "quote": "[FR]: Les rentes et les indemnités journalières revenant à des ayants droit qui habitent à l’étranger sont versées directement, par la caisse de compensation ou par la représentation sui | [DE]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "831.111",
-      "abbr": "VFV",
-      "site": "SR 831.111 Art. annexu1/art21 [annex_u1] (annex_u1/art_21)",
-      "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-      "quote": "[FR]: Les certificats doivent en règle générale être attestés par les autorités compétentes du pays de résidence. Sur demande de l’ayant droit ou de la caisse de compensation, ils seront | [DE]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de#art_5"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
-      "sr": "831.301",
-      "abbr": "ELV",
-      "site": "SR 831.301 Art. 53 (11)",
-      "detail": "Subdivision '11' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "quote": "[IT]: e 2 …",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "914.11",
       "abbr": "SBMV",
+      "dst_sr": "914.11",
       "site": "SR 914.11 Art. 4 (4/a)",
+      "art_eid": "art_4",
       "detail": "Subdivision '4/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 2 other diverging subdivisions: 4/b, 4/c).",
       "quote": "[DE]: eine berufliche Grundbildung als Landwirtin/Landwirt mit einem eidgenössischen Fähigkeitszeugnis nach Artikel 38 des Berufsbildungsgesetzes vom 13. Dezember 2002 (BBG);",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_4"
     },
     {
       "kind": "trilingualSubMismatch",
       "family": "parity",
-      "basis": "proved",
+      "basis": "extracted",
       "sr": "916.404.1",
       "abbr": "IdTVD-V",
+      "dst_sr": "916.404.1",
       "site": "SR 916.404.1 Art. 61 (1/b)",
+      "art_eid": "art_61",
       "detail": "Subdivision '1/b' is live in ['de'] but absent/repealed in ['fr', 'it'].",
       "quote": "[DE]: Support für das Hoduflu;",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "dst_sr": ""
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "proved",
-      "sr": "951.11",
-      "abbr": "NBG",
-      "site": "SR 951.11 Art. 50c (art_50_c)",
-      "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
-      "quote": "[DE]: Die Nationalbank kann zur Erfüllung ihrer Aufgaben nach Artikel 5 an Anerkennungs- und Prüfverfahren ausländischer Behörden zum schweizerischen Regulierungsrahmen teilnehmen und in | [IT]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "dst_sr": ""
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
     },
     {
       "kind": "brokenIngress",
       "family": "outdated",
       "basis": "mechanical",
-      "sr": "151.14",
+      "sr": "172.220.116",
       "abbr": "",
-      "site": "SR 151.14 Ingress",
-      "detail": "Ingress cites enabling basis Art. 13d of parent SR 151.1 (GlG), which is repealed.",
-      "quote": "Der Schweizerische Bundesrat,gestützt auf Artikel 13d Absätze 2 und 3 des Gleichstellungsgesetzes vom 24. März 1995 (GlG),verordnet:",
-      "impact_type": "other",
-      "src_date_end": "2032-06-30",
-      "future_date": "",
-      "dst_sr": ""
+      "dst_sr": "172.220.1",
+      "site": "SR 172.220.116 Ingress",
+      "art_eid": "preamble",
+      "detail": "Ingress cites enabling basis Art. 39 Abs. 3 of parent SR 172.220.1 (BPG), which is repealed.",
+      "quote": "Der Schweizerische Bundesrat, gestützt auf die Artikel 39 Absatz 3 und 42 Absatz 2 des Bundespersonalgesetzes vom 24. März 2000 (BPG), verordnet:",
+      "impact_type": "cross_act_unmodified_caller",
+      "src_date_end": "",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/489/de"
     },
     {
       "kind": "brokenIngress",
@@ -850,13 +783,15 @@
       "basis": "mechanical",
       "sr": "172.222.15",
       "abbr": "",
+      "dst_sr": "172.222.1",
       "site": "SR 172.222.15 Ingress",
+      "art_eid": "preamble",
       "detail": "Ingress cites enabling basis Art. 19 of parent SR 172.222.1 (Bundesgesetz vom 20. Dezember 2006 über ), which is repealed.",
-      "quote": "Der Schweizerische Bundesrat,gestützt auf Artikel 19 Absatz 3 des PUBLICA-Gesetzes vom 20. Dezember 2006 (PUBLICA-Gesetz),verordnet:",
-      "impact_type": "other",
+      "quote": "Der Schweizerische Bundesrat, gestützt auf Artikel 19 Absatz 3 des PUBLICA-Gesetzes vom 20. Dezember 2006 (PUBLICA-Gesetz), verordnet:",
+      "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
-      "future_date": "",
-      "dst_sr": ""
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/333/de"
     }
   ],
   "resolved_faults": [
@@ -866,8 +801,10 @@
       "sr": "172.220.1",
       "abbr": "BPG",
       "site": "SR 172.220.1 Art. 6a Abs. 6",
+      "art_eid": "art_6_a",
       "detail": "Cites 'Artikel 663bbis und 663c Absatz 3 OR' -> SR 220 Art. 663bbis, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_6_a"
     },
     {
       "kind": "refToInactive",
@@ -875,8 +812,10 @@
       "sr": "172.220.111.3",
       "abbr": "BPV",
       "site": "SR 172.220.111.3 Art. 116c Abs. 2",
+      "art_eid": "art_116_c",
       "detail": "Cites 'Artikel 88h' -> SR 172.220.111.3 Art. 88g-88j, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_116_c"
     },
     {
       "kind": "refToInactive",
@@ -884,17 +823,10 @@
       "sr": "172.220.111.35",
       "abbr": "VPABP",
       "site": "SR 172.220.111.35 Art. 10 Abs. 2",
+      "art_eid": "art_10",
       "detail": "Cites 'Artikel 88h BPV' -> SR 172.220.111.3 Art. 88g-88j, which is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "172.222.1",
-      "abbr": "",
-      "site": "SR 172.222.1 Art. 21",
-      "detail": "Inline footnote cites SR 172.222.034.1, which is officially repealed in Fedlex.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/154/de#art_10"
     },
     {
       "kind": "refToInactive",
@@ -902,8 +834,10 @@
       "sr": "172.222.1",
       "abbr": "",
       "site": "SR 172.222.1 Art. 10 Abs. d",
+      "art_eid": "art_10",
       "detail": "Cites 'Artikel 53 Absatz 1 BVG' -> SR 831.40 Art. 53, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/313/de#art_10"
     },
     {
       "kind": "refToInactive",
@@ -911,17 +845,10 @@
       "sr": "172.222.1",
       "abbr": "",
       "site": "SR 172.222.1 Art. 11 Abs. 2/h",
+      "art_eid": "art_11",
       "detail": "Cites 'Artikel 35 Absatz 1 BPG' -> SR 172.220.1 Art. 35, which is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "232.14",
-      "abbr": "PatG",
-      "site": "SR 232.14 Art. 149 [disp_u1]",
-      "detail": "Cites 'Art. 89 Abs. 2' -> SR 232.14 Art. 87-90, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/313/de#art_11"
     },
     {
       "kind": "danglingRef",
@@ -929,35 +856,10 @@
       "sr": "341.1",
       "abbr": "LSMV",
       "site": "SR 341.1 Art. 18 Abs. 3",
+      "art_eid": "art_18",
       "detail": "Cites 'Art. 1 Abs. 2 Bst. i' -> subdivision '2/i' does not exist in SR 341.1 Art. 1.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "420.232",
-      "abbr": "",
-      "site": "SR 420.232 Art. 4 Abs. 5",
-      "detail": "Cites 'Artikel 34 Absätze' -> SR 420.232 Art. 34, which does not exist in SR 420.232 (Verordnung vom 20. September 2017 der Sc).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "420.232",
-      "abbr": "",
-      "site": "SR 420.232 Art. 4 Abs. 5",
-      "detail": "Cites 'Artikel 35' -> SR 420.232 Art. 35, which does not exist in SR 420.232 (Verordnung vom 20. September 2017 der Sc).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "420.232",
-      "abbr": "",
-      "site": "SR 420.232 Art. 4 Abs. 5",
-      "detail": "Cites 'Artikel 40 Absatz 3' -> SR 420.232 Art. 40, which does not exist in SR 420.232 (Verordnung vom 20. September 2017 der Sc).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/862/de#art_18"
     },
     {
       "kind": "refToInactive",
@@ -965,8 +867,10 @@
       "sr": "611.01",
       "abbr": "FHV",
       "site": "SR 611.01 Art. 19 Abs. 4",
+      "art_eid": "art_19",
       "detail": "Cites 'Art. 54' -> SR 611.01 Art. 54, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/228/de#art_19"
     },
     {
       "kind": "refToInactive",
@@ -974,53 +878,21 @@
       "sr": "611.01",
       "abbr": "FHV",
       "site": "SR 611.01 Art. 28 Abs. 2",
+      "art_eid": "art_28",
       "detail": "Cites 'Art. 54' -> SR 611.01 Art. 54, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/228/de#art_28"
     },
     {
-      "kind": "refToInactive",
+      "kind": "danglingRef",
       "family": "reference",
-      "sr": "814.501.43",
-      "abbr": "DoV",
-      "site": "SR 814.501.43 Art. 53 Abs. 2",
-      "detail": "Cites 'Artikel 33 Absatz 3' -> subdivision '3' in SR 814.501.43 Art. 33 is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "814.812.34",
-      "abbr": "VFB-L",
-      "site": "SR 814.812.34 Art. 13 Abs. b",
-      "detail": "Cites 'Artikel 4 und 8' -> SR 814.812.34 Art. 4, which is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "814.812.35",
-      "abbr": "VFB-SB",
-      "site": "SR 814.812.35 Art. 13 Abs. b",
-      "detail": "Cites 'Artikel 4 und 8' -> SR 814.812.35 Art. 4, which is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "814.812.36",
-      "abbr": "VFB-W",
-      "site": "SR 814.812.36 Art. 13 Abs. b",
-      "detail": "Cites 'Artikel 4 und 8' -> SR 814.812.36 Art. 4, which is repealed.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "814.812.39",
-      "abbr": "VFB-G",
-      "site": "SR 814.812.39 Art. 12 Abs. b",
-      "detail": "Cites 'Artikel 4 und 8' -> SR 814.812.39 Art. 4, which is repealed.",
-      "future_date": "2027-01-01"
+      "sr": "730.010.1",
+      "abbr": "HKSV",
+      "site": "SR 730.010.1 Art. 5 Abs. 1",
+      "art_eid": "art_5",
+      "detail": "Cites 'Artikel 8asexies Absatz 5 der Stromversorgung' -> subdivision '5' does not exist in SR 734.71 Art. 8asexies.",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_5"
     },
     {
       "kind": "refToInactive",
@@ -1028,8 +900,10 @@
       "sr": "910.13",
       "abbr": "DZV",
       "site": "SR 910.13 Art. 47b Abs. 3/a",
+      "art_eid": "art_47_b",
       "detail": "Cites 'Artikel 10quinquies der Jagdverordnung' -> SR 922.01 Art. 10quinquies, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_47_b"
     },
     {
       "kind": "refToInactive",
@@ -1037,26 +911,21 @@
       "sr": "910.13",
       "abbr": "DZV",
       "site": "SR 910.13 Art. 99 Abs. 1",
+      "art_eid": "art_99",
       "detail": "Cites 'Artikel 82' -> SR 910.13 Art. 82, which is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_99"
     },
     {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "916.121.100",
-      "abbr": "",
-      "site": "SR 916.121.100 Art. 4 Abs. b",
-      "detail": "Cites 'Artikel 11 Absatz 1 Buchstabe b VEAGOG' -> subdivision '1/b' does not exist in SR 916.121.10 Art. 11.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
+      "kind": "refToInactive",
       "family": "reference",
       "sr": "919.117.71",
       "abbr": "ISLV",
       "site": "SR 919.117.71 Art. 14 Abs. 1/f",
-      "detail": "Cites 'Artikel 82c der Direktzahlungsv' -> SR 910.13 Art. 82c, which does not exist in SR 910.13 (DZV).",
-      "future_date": "2027-01-01"
+      "art_eid": "art_14",
+      "detail": "Cites 'Artikel 82c der Direktzahlungsv' -> SR 910.13 Art. 82bund82c, which is repealed.",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/733/de#art_14"
     },
     {
       "kind": "danglingRef",
@@ -1064,44 +933,10 @@
       "sr": "919.117.71",
       "abbr": "ISLV",
       "site": "SR 919.117.71 Art. 16a Abs. 1/e",
+      "art_eid": "art_16_a",
       "detail": "Cites 'Artikel 62 Absatz 1bis PSMV' -> subdivision '1bis' does not exist in SR 916.161 Art. 62.",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "935.621.31",
-      "abbr": "",
-      "site": "SR 935.621.31 Art. 3",
-      "detail": "Cites 'Art. 14' -> SR 935.621.31 Art. 14, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "935.621.31",
-      "abbr": "",
-      "site": "SR 935.621.31 Art. 3",
-      "detail": "Cites 'Art. 12 Abs' -> SR 935.621.31 Art. 12, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "935.621.31",
-      "abbr": "",
-      "site": "SR 935.621.31 Art. 3",
-      "detail": "Cites 'Art. 23' -> SR 935.621.31 Art. 23, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "danglingRef",
-      "family": "reference",
-      "sr": "935.621.31",
-      "abbr": "",
-      "site": "SR 935.621.31 Art. 3",
-      "detail": "Cites 'Art. 25 Abs' -> SR 935.621.31 Art. 25, which does not exist in SR 935.621.31 (Gebührenordnung vom 23. November 2010 de).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/733/de#art_16_a"
     },
     {
       "kind": "refToInactive",
@@ -1109,8 +944,10 @@
       "sr": "956.122",
       "abbr": "FINMA-GebV",
       "site": "SR 956.122 Art. 3 Abs. 1/a",
+      "art_eid": "art_3",
       "detail": "Cites 'Art. 15 Abs. 2 Bst. a FINMAG' -> subdivision '2/a' in SR 956.1 Art. 15 is repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/749/de#art_3"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1118,8 +955,10 @@
       "sr": "173.41",
       "abbr": "PatGG",
       "site": "SR 173.41 Art. 35 (2)",
+      "art_eid": "art_35",
       "detail": "Subdivision '2' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 1 other diverging subdivisions: 22).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/72/de#art_35"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1127,8 +966,10 @@
       "sr": "221.302",
       "abbr": "RAG",
       "site": "SR 221.302 Art. 29 (c)",
+      "art_eid": "art_29",
       "detail": "Subdivision 'c' is live in ['de', 'it'] but absent/repealed in ['fr'].",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/533/de#art_29"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1136,8 +977,10 @@
       "sr": "641.71",
       "abbr": "",
       "site": "SR 641.71 Art. 28g (1/a)",
+      "art_eid": "art_28_g",
       "detail": "Subdivision '1/a' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_g"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1145,8 +988,10 @@
       "sr": "784.102.11",
       "abbr": "VVNF",
       "site": "SR 784.102.11 Art. 7 (3/a)",
+      "art_eid": "art_7",
       "detail": "Subdivision '3/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 3/b).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/914/de#art_7"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1154,8 +999,10 @@
       "sr": "814.201",
       "abbr": "GSchV",
       "site": "SR 814.201 Art. 58 (5/c)",
+      "art_eid": "art_58",
       "detail": "Subdivision '5/c' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-      "future_date": "2028-01-01"
+      "future_date": "2028-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1163,8 +1010,10 @@
       "sr": "831.301",
       "abbr": "ELV",
       "site": "SR 831.301 Art. 53 (1)",
+      "art_eid": "art_53",
       "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_53"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1172,8 +1021,10 @@
       "sr": "831.441.1",
       "abbr": "BVV 2",
       "site": "SR 831.441.1 Art. 48f (5a)",
+      "art_eid": "art_48_f",
       "detail": "Subdivision '5a' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de#art_48_f"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1181,8 +1032,10 @@
       "sr": "832.112.31",
       "abbr": "KLV",
       "site": "SR 832.112.31 Art. 7c (1/a)",
+      "art_eid": "art_7_c",
       "detail": "Subdivision '1/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 1 other diverging subdivisions: 1/c).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_7_c"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1190,8 +1043,10 @@
       "sr": "910.1",
       "abbr": "LwG",
       "site": "SR 910.1 Art. 153a (2/a)",
+      "art_eid": "art_153_a",
       "detail": "Subdivision '2/a' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 2 other diverging subdivisions: 2/b, 2/c).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/3033_3033_3033/de#art_153_a"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -1199,8 +1054,10 @@
       "sr": "914.11",
       "abbr": "SBMV",
       "site": "SR 914.11 Art. 28",
+      "art_eid": "art_28",
       "detail": "Cross-references diverge (IT differs from DE+FR): DE=['86a'], FR=['86a'], IT=['86'] (missing=['86a'], extra=['86']).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_28"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1208,17 +1065,10 @@
       "sr": "916.151.1",
       "abbr": "",
       "site": "SR 916.151.1 Art. 39a (1/1)",
+      "art_eid": "art_39_a",
       "detail": "Subdivision '1/1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)).",
-      "future_date": "2027-01-01"
-    },
-    {
-      "kind": "trilingualRefMismatch",
-      "family": "parity",
-      "sr": "935.621.31",
-      "abbr": "",
-      "site": "SR 935.621.31 Art. 3",
-      "detail": "Cross-references diverge (DE differs from FR+IT): DE=['12', '14a', '23p', '25'], FR=['12', '14a', '23o', '25'], IT=['12', '14a', '23o', '25'] (missing=['23o'], extra=['23p']).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/121/de#art_39_a"
     },
     {
       "kind": "trilingualArtMissing",
@@ -1226,8 +1076,10 @@
       "sr": "955.033.0",
       "abbr": "GwV-FINMA",
       "site": "SR 955.033.0 Art. 62 (art_62)",
+      "art_eid": "art_62",
       "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=repealed.",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/390/de#art_62"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1235,8 +1087,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 61 (2)",
+      "art_eid": "art_61",
       "detail": "Subdivision '2' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_61"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1244,8 +1098,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 66 (1/a)",
+      "art_eid": "art_66",
       "detail": "Subdivision '1/a' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 4 other diverging subdivisions: 1/b, 2, 2/a, 2/b).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_66"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1253,8 +1109,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 70 (1)",
+      "art_eid": "art_70",
       "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: 2, 3, 4).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_70"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1262,8 +1120,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 75 (1)",
+      "art_eid": "art_75",
       "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_75"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1271,8 +1131,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 96 (1)",
+      "art_eid": "art_96",
       "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_96"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1280,8 +1142,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 97 (1)",
+      "art_eid": "art_97",
       "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 5 other diverging subdivisions: 2, 2/a, 2/b, a, b).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_97"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -1289,8 +1153,10 @@
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 98 (1)",
+      "art_eid": "art_98",
       "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 6 other diverging subdivisions: 2, 2/a, 2/b, 3, a (+1 more)).",
-      "future_date": "2027-01-01"
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_98"
     }
   ],
   "acts": [
@@ -1308,12 +1174,12 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 2,
+      "modified_arts": 1,
       "added_subs": 1,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/404"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/404/de"
     },
     {
       "sr": "142.20",
@@ -1334,7 +1200,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/758"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/758/de"
     },
     {
       "sr": "142.201",
@@ -1355,7 +1221,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/759"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/759/de"
     },
     {
       "sr": "142.31",
@@ -1378,7 +1244,7 @@
       "sample_added_arts": [
         "104"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/358"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de"
     },
     {
       "sr": "142.311",
@@ -1399,7 +1265,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/359"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/359/de"
     },
     {
       "sr": "142.312",
@@ -1420,7 +1286,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/360"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/360/de"
     },
     {
       "sr": "151.1",
@@ -1441,7 +1307,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1996/1498_1498_1498"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/1498_1498_1498/de"
     },
     {
       "sr": "161.11",
@@ -1462,7 +1328,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1978/712_712_712"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1978/712_712_712/de"
     },
     {
       "sr": "170.32",
@@ -1483,7 +1349,7 @@
       "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1958/1413_1483_1489"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1958/1413_1483_1489/de"
     },
     {
       "sr": "171.10",
@@ -1504,7 +1370,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2003/510"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/510/de"
     },
     {
       "sr": "172.010.1",
@@ -1527,7 +1393,7 @@
       "sample_added_arts": [
         "8u"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/170"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/170/de"
     },
     {
       "sr": "172.010.31",
@@ -1550,7 +1416,7 @@
       "sample_added_arts": [
         "8a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1995/5050_5050_5050"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/5050_5050_5050/de"
     },
     {
       "sr": "172.010.59",
@@ -1571,7 +1437,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2016/610"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de"
     },
     {
       "sr": "172.019",
@@ -1594,7 +1460,7 @@
         "17"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2023/682"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/682/de"
     },
     {
       "sr": "172.021",
@@ -1615,7 +1481,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1969/737_757_755"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1969/737_757_755/de"
     },
     {
       "sr": "172.220.1",
@@ -1645,7 +1511,7 @@
         "6b",
         "8a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/123"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de"
     },
     {
       "sr": "172.220.111.3",
@@ -1679,7 +1545,7 @@
         "88g",
         "88h"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/319"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de"
     },
     {
       "sr": "172.220.111.31",
@@ -1704,7 +1570,7 @@
       "sample_added_arts": [
         "64"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/485"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/485/de"
     },
     {
       "sr": "172.220.111.310.2",
@@ -1729,7 +1595,7 @@
       "sample_added_arts": [
         "2a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2024/751"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/751/de"
     },
     {
       "sr": "172.220.111.343.3",
@@ -1755,7 +1621,7 @@
       "sample_added_arts": [
         "161g"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2002/427"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/427/de"
     },
     {
       "sr": "172.220.111.35",
@@ -1776,7 +1642,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/154"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/154/de"
     },
     {
       "sr": "172.220.111.9",
@@ -1803,7 +1669,7 @@
       "sample_added_arts": [
         "43"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2005/764"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/764/de"
     },
     {
       "sr": "172.220.114",
@@ -1819,14 +1685,14 @@
       "added_arts": 0,
       "repealed_arts": 1,
       "removed_arts": 0,
-      "modified_arts": 6,
+      "modified_arts": 5,
       "added_subs": 1,
       "repealed_subs": 0,
       "sample_repealed_arts": [
         "28"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/487"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/487/de"
     },
     {
       "sr": "172.220.117",
@@ -1847,7 +1713,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2003/518"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/518/de"
     },
     {
       "sr": "172.220.12",
@@ -1868,7 +1734,7 @@
       "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2004/30"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/30/de"
     },
     {
       "sr": "172.222.1",
@@ -1891,7 +1757,7 @@
         "26"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/313"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/313/de"
     },
     {
       "sr": "173.110.131",
@@ -1912,7 +1778,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2006/834"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/834/de"
     },
     {
       "sr": "173.32",
@@ -1933,7 +1799,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2006/352"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/352/de"
     },
     {
       "sr": "173.41",
@@ -1961,7 +1827,7 @@
         "34a",
         "41a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2010/72"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/72/de"
     },
     {
       "sr": "173.413.1",
@@ -1982,7 +1848,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/892"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/892/de"
     },
     {
       "sr": "173.413.3",
@@ -2003,7 +1869,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/894"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/894/de"
     },
     {
       "sr": "173.413.4",
@@ -2024,7 +1890,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/895"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/895/de"
     },
     {
       "sr": "210",
@@ -2047,7 +1913,7 @@
       "sample_added_arts": [
         "160a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/24/233_245_233"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
     },
     {
       "sr": "211.231",
@@ -2070,7 +1936,7 @@
       "sample_added_arts": [
         "37c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2005/782"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/782/de"
     },
     {
       "sr": "220",
@@ -2091,7 +1957,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/27/317_321_377"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
     },
     {
       "sr": "221.302",
@@ -2112,7 +1978,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/533"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/533/de"
     },
     {
       "sr": "232.111",
@@ -2135,7 +2001,7 @@
       "sample_added_arts": [
         "28a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1993/296_296_296"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/296_296_296/de"
     },
     {
       "sr": "232.112.1",
@@ -2156,7 +2022,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/611"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/611/de"
     },
     {
       "sr": "232.121",
@@ -2179,7 +2045,7 @@
       "sample_added_arts": [
         "16a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2002/183"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/183/de"
     },
     {
       "sr": "232.14",
@@ -2214,7 +2080,7 @@
         "149",
         "150"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1955/871_893_899"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1955/871_893_899/de"
     },
     {
       "sr": "232.148",
@@ -2237,7 +2103,7 @@
       "sample_added_arts": [
         "11b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2016/777"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/777/de"
     },
     {
       "sr": "235.2",
@@ -2262,7 +2128,7 @@
         "28b",
         "28c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/650"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/650/de"
     },
     {
       "sr": "235.23",
@@ -2283,7 +2149,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2023/485"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/485/de"
     },
     {
       "sr": "312.0",
@@ -2304,7 +2170,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2010/267"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/267/de"
     },
     {
       "sr": "341",
@@ -2325,7 +2191,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1986/1934_1934_1934"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1986/1934_1934_1934/de"
     },
     {
       "sr": "341.1",
@@ -2348,7 +2214,7 @@
         "31"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/862"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/862/de"
     },
     {
       "sr": "341.14",
@@ -2364,14 +2230,14 @@
       "added_arts": 1,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 14,
+      "modified_arts": 13,
       "added_subs": 3,
       "repealed_subs": 4,
       "sample_repealed_arts": [],
       "sample_added_arts": [
         "9a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/788"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/788/de"
     },
     {
       "sr": "363",
@@ -2394,7 +2260,7 @@
       "sample_added_arts": [
         "13a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2004/811"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/811/de"
     },
     {
       "sr": "412.10",
@@ -2415,7 +2281,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2003/674"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/674/de"
     },
     {
       "sr": "412.101",
@@ -2436,7 +2302,7 @@
       "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2003/748"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/748/de"
     },
     {
       "sr": "412.101.220.02",
@@ -2457,7 +2323,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/313"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/313/de"
     },
     {
       "sr": "412.101.220.03",
@@ -2478,7 +2344,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/314"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/314/de"
     },
     {
       "sr": "412.101.221.25",
@@ -2499,7 +2365,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/160"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/160/de"
     },
     {
       "sr": "412.101.221.31",
@@ -2520,7 +2386,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2010/527"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/527/de"
     },
     {
       "sr": "412.101.221.48",
@@ -2541,7 +2407,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2018/518"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/518/de"
     },
     {
       "sr": "412.101.221.94",
@@ -2562,7 +2428,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/853"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/853/de"
     },
     {
       "sr": "412.101.222.17",
@@ -2583,7 +2449,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/83"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/83/de"
     },
     {
       "sr": "414.110",
@@ -2604,7 +2470,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1993/210_210_210"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/210_210_210/de"
     },
     {
       "sr": "414.110.21",
@@ -2625,7 +2491,7 @@
       "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/604"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/604/de"
     },
     {
       "sr": "414.20",
@@ -2648,7 +2514,7 @@
       "sample_added_arts": [
         "25a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2014/691"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/691/de"
     },
     {
       "sr": "414.205.7",
@@ -2673,7 +2539,7 @@
         "12bquater",
         "12bter"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/316"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de"
     },
     {
       "sr": "415.01",
@@ -2694,7 +2560,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/461"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/461/de"
     },
     {
       "sr": "415.011",
@@ -2715,7 +2581,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/462"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/462/de"
     },
     {
       "sr": "415.011.2",
@@ -2736,7 +2602,7 @@
       "repealed_subs": 3,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/463"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/463/de"
     },
     {
       "sr": "416.21",
@@ -2757,7 +2623,7 @@
       "repealed_subs": 3,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/104"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/104/de"
     },
     {
       "sr": "419.1",
@@ -2778,7 +2644,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2016/132"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/132/de"
     },
     {
       "sr": "420.1",
@@ -2810,7 +2676,7 @@
         "31i",
         "31j"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/786"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/786/de"
     },
     {
       "sr": "420.111",
@@ -2833,7 +2699,7 @@
       "sample_added_arts": [
         "5a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/815"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/815/de"
     },
     {
       "sr": "420.231",
@@ -2859,7 +2725,7 @@
         "6a",
         "6b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/701"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/701/de"
     },
     {
       "sr": "420.232",
@@ -2883,7 +2749,7 @@
         "10a",
         "4a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/735"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/735/de"
     },
     {
       "sr": "432.30",
@@ -2904,7 +2770,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2009/598"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/598/de"
     },
     {
       "sr": "453.1",
@@ -2925,7 +2791,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/602"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/602/de"
     },
     {
       "sr": "455.1",
@@ -2946,7 +2812,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/416"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/416/de"
     },
     {
       "sr": "455.163",
@@ -2967,7 +2833,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2010/207"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/207/de"
     },
     {
       "sr": "510.620",
@@ -2988,7 +2854,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/389"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/389/de"
     },
     {
       "sr": "510.620.1",
@@ -3009,7 +2875,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/390"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/390/de"
     },
     {
       "sr": "510.710",
@@ -3025,7 +2891,7 @@
       "added_arts": 3,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 14,
+      "modified_arts": 13,
       "added_subs": 12,
       "repealed_subs": 5,
       "sample_repealed_arts": [],
@@ -3034,7 +2900,7 @@
         "56a",
         "57b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2004/108"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/108/de"
     },
     {
       "sr": "510.91",
@@ -3055,7 +2921,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2009/823"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/823/de"
     },
     {
       "sr": "510.911",
@@ -3076,7 +2942,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2009/824"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/824/de"
     },
     {
       "sr": "512.21",
@@ -3097,7 +2963,7 @@
       "repealed_subs": 4,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/810"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/810/de"
     },
     {
       "sr": "512.271.1",
@@ -3113,12 +2979,12 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 15,
+      "modified_arts": 12,
       "added_subs": 7,
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/214"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/214/de"
     },
     {
       "sr": "513.11",
@@ -3139,7 +3005,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/218"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/218/de"
     },
     {
       "sr": "513.111",
@@ -3160,7 +3026,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/219"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/219/de"
     },
     {
       "sr": "514.10",
@@ -3181,7 +3047,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2018/732"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/732/de"
     },
     {
       "sr": "514.51",
@@ -3202,7 +3068,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1998/794_794_794"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794/de"
     },
     {
       "sr": "520.1",
@@ -3228,7 +3094,7 @@
         "46a",
         "99a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2020/887"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/887/de"
     },
     {
       "sr": "520.11",
@@ -3258,7 +3124,7 @@
         "61a",
         "64a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2020/888"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/888/de"
     },
     {
       "sr": "611.01",
@@ -3281,7 +3147,7 @@
       "sample_added_arts": [
         "7"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2006/228"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/228/de"
     },
     {
       "sr": "613.21",
@@ -3302,7 +3168,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/792"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/792/de"
     },
     {
       "sr": "614.0",
@@ -3325,7 +3191,7 @@
       "sample_added_arts": [
         "10a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1967/1505_1553_1547"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1967/1505_1553_1547/de"
     },
     {
       "sr": "631.061",
@@ -3346,7 +3212,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/535"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/535/de"
     },
     {
       "sr": "631.062",
@@ -3367,7 +3233,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/461"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/461/de"
     },
     {
       "sr": "632.319",
@@ -3388,7 +3254,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1995/2695_2695_2695"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/2695_2695_2695/de"
     },
     {
       "sr": "632.911",
@@ -3409,7 +3275,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/159"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/159/de"
     },
     {
       "sr": "641.201",
@@ -3430,7 +3296,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2009/828"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/828/de"
     },
     {
       "sr": "641.61",
@@ -3451,7 +3317,7 @@
       "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1996/3371_3371_3371"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3371_3371_3371/de"
     },
     {
       "sr": "641.612",
@@ -3472,7 +3338,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/793"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/793/de"
     },
     {
       "sr": "641.71",
@@ -3498,7 +3364,7 @@
       "sample_added_arts": [
         "49d"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/855"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/855/de"
     },
     {
       "sr": "642.11",
@@ -3519,7 +3385,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1991/1184_1184_1184"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de"
     },
     {
       "sr": "642.118.2",
@@ -3540,7 +3406,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2018/274"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/274/de"
     },
     {
       "sr": "642.14",
@@ -3563,7 +3429,7 @@
       "sample_added_arts": [
         "78j"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1991/1256_1256_1256"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de"
     },
     {
       "sr": "725.116.2",
@@ -3584,7 +3450,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1985/834_834_834"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1985/834_834_834/de"
     },
     {
       "sr": "730.0",
@@ -3607,7 +3473,7 @@
       "sample_added_arts": [
         "75e"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/762"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/762/de"
     },
     {
       "sr": "730.01",
@@ -3631,7 +3497,7 @@
         "12a",
         "80c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/763"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/763/de"
     },
     {
       "sr": "730.010.1",
@@ -3652,7 +3518,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/764"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de"
     },
     {
       "sr": "732.2",
@@ -3673,7 +3539,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/775"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/775/de"
     },
     {
       "sr": "734.7",
@@ -3694,7 +3560,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/418"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/418/de"
     },
     {
       "sr": "734.71",
@@ -3717,7 +3583,7 @@
         "26abis"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/226"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/226/de"
     },
     {
       "sr": "741.013",
@@ -3740,7 +3606,7 @@
         "46"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/296"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/296/de"
     },
     {
       "sr": "741.013.1",
@@ -3761,7 +3627,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/352"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de"
     },
     {
       "sr": "741.21",
@@ -3784,7 +3650,7 @@
       "sample_added_arts": [
         "117f"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1979/1961_1961_1961"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961/de"
     },
     {
       "sr": "741.51",
@@ -3807,7 +3673,7 @@
       "sample_added_arts": [
         "151q"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de"
     },
     {
       "sr": "741.58",
@@ -3828,7 +3694,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2018/783"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/783/de"
     },
     {
       "sr": "741.621",
@@ -3849,7 +3715,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2002/685"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/685/de"
     },
     {
       "sr": "742.101",
@@ -3870,7 +3736,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1958/335_341_347"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1958/335_341_347/de"
     },
     {
       "sr": "742.412",
@@ -3891,7 +3757,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/785"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/785/de"
     },
     {
       "sr": "783.0",
@@ -3916,7 +3782,7 @@
         "19b",
         "19c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/585"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/585/de"
     },
     {
       "sr": "783.01",
@@ -3948,7 +3814,7 @@
         "52i",
         "52j"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/586"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/586/de"
     },
     {
       "sr": "783.1",
@@ -3969,7 +3835,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/587"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/587/de"
     },
     {
       "sr": "784.101.21",
@@ -3990,7 +3856,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2016/307"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/307/de"
     },
     {
       "sr": "784.102.11",
@@ -4011,7 +3877,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2020/914"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/914/de"
     },
     {
       "sr": "784.40",
@@ -4038,7 +3904,7 @@
         "76b",
         "76c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/150"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/150/de"
     },
     {
       "sr": "784.401",
@@ -4066,7 +3932,7 @@
         "72c",
         "74a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/151"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de"
     },
     {
       "sr": "812.21",
@@ -4087,7 +3953,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/422"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/422/de"
     },
     {
       "sr": "812.212.22",
@@ -4109,7 +3975,7 @@
       "sample_added_arts": [
         "23d"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/517"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/517/de"
     },
     {
       "sr": "812.214.11",
@@ -4130,7 +3996,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2001/443"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/443/de"
     },
     {
       "sr": "814.011",
@@ -4151,7 +4017,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1988/1931_1931_1931"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1988/1931_1931_1931/de"
     },
     {
       "sr": "814.201",
@@ -4172,7 +4038,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1998/2863_2863_2863"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de"
     },
     {
       "sr": "814.501.43",
@@ -4195,7 +4061,7 @@
       "sample_added_arts": [
         "34"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2026/59"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2026/59/de"
     },
     {
       "sr": "814.81",
@@ -4216,7 +4082,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2005/478"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/478/de"
     },
     {
       "sr": "814.812.34",
@@ -4240,7 +4106,7 @@
         "4",
         "8"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/864"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/864/de"
     },
     {
       "sr": "814.812.35",
@@ -4264,7 +4130,7 @@
         "4",
         "8"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/865"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/865/de"
     },
     {
       "sr": "814.812.36",
@@ -4288,7 +4154,7 @@
         "4",
         "8"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/866"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/866/de"
     },
     {
       "sr": "814.812.39",
@@ -4312,7 +4178,7 @@
         "4",
         "8"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/867"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/867/de"
     },
     {
       "sr": "817.02",
@@ -4333,7 +4199,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/63"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/63/de"
     },
     {
       "sr": "818.101.126",
@@ -4354,7 +4220,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/892"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/892/de"
     },
     {
       "sr": "824.0",
@@ -4379,7 +4245,7 @@
       "sample_added_arts": [
         "19a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1996/1445_1445_1445"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/1445_1445_1445/de"
     },
     {
       "sr": "824.01",
@@ -4395,7 +4261,7 @@
       "added_arts": 7,
       "repealed_arts": 1,
       "removed_arts": 2,
-      "modified_arts": 36,
+      "modified_arts": 35,
       "added_subs": 54,
       "repealed_subs": 5,
       "sample_repealed_arts": [
@@ -4410,7 +4276,7 @@
         "8cter",
         "92a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1996/2685_2685_2685"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de"
     },
     {
       "sr": "824.012.2",
@@ -4433,7 +4299,7 @@
       "sample_added_arts": [
         "14b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/745"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/745/de"
     },
     {
       "sr": "824.095",
@@ -4454,7 +4320,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2024/595"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/595/de"
     },
     {
       "sr": "830.2",
@@ -4475,7 +4341,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2017/820"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/820/de"
     },
     {
       "sr": "831.10",
@@ -4496,7 +4362,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/63/837_843_843"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de"
     },
     {
       "sr": "831.101",
@@ -4512,12 +4378,12 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 12,
+      "modified_arts": 6,
       "added_subs": 0,
       "repealed_subs": 6,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/63/1185_1183_1185"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de"
     },
     {
       "sr": "831.111",
@@ -4538,7 +4404,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1961/419_429_439"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1961/419_429_439/de"
     },
     {
       "sr": "831.135.1",
@@ -4559,7 +4425,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1978/1387_1387_1387"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1978/1387_1387_1387/de"
     },
     {
       "sr": "831.192.11",
@@ -4580,7 +4446,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2018/791"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/791/de"
     },
     {
       "sr": "831.20",
@@ -4596,7 +4462,7 @@
       "added_arts": 2,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 5,
+      "modified_arts": 4,
       "added_subs": 1,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
@@ -4604,7 +4470,7 @@
         "13a",
         "68novies"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1959/827_857_845"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de"
     },
     {
       "sr": "831.201",
@@ -4625,7 +4491,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1961/29_29_29"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1961/29_29_29/de"
     },
     {
       "sr": "831.232.211",
@@ -4646,7 +4512,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/708"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/708/de"
     },
     {
       "sr": "831.232.51",
@@ -4667,7 +4533,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1976/2664_2664_2664"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1976/2664_2664_2664/de"
     },
     {
       "sr": "831.30",
@@ -4688,7 +4554,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/804"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/804/de"
     },
     {
       "sr": "831.301",
@@ -4704,14 +4570,14 @@
       "added_arts": 1,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 7,
+      "modified_arts": 4,
       "added_subs": 5,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [
         "16dbis"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1971/37_37_37"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de"
     },
     {
       "sr": "831.301.114",
@@ -4732,7 +4598,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/375"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/375/de"
     },
     {
       "sr": "831.309.1",
@@ -4753,7 +4619,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2024/659"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/659/de"
     },
     {
       "sr": "831.40",
@@ -4769,12 +4635,12 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 7,
+      "modified_arts": 4,
       "added_subs": 0,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1983/797_797_797"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de"
     },
     {
       "sr": "831.425",
@@ -4795,7 +4661,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1994/2399_2399_2399"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1994/2399_2399_2399/de"
     },
     {
       "sr": "831.441.1",
@@ -4816,7 +4682,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1984/543_543_543"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de"
     },
     {
       "sr": "831.461.3",
@@ -4837,7 +4703,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1985/1778_1778_1778"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de"
     },
     {
       "sr": "832.106",
@@ -4858,7 +4724,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/184"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/184/de"
     },
     {
       "sr": "832.112.11",
@@ -4879,7 +4745,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2019/618"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/618/de"
     },
     {
       "sr": "832.112.31",
@@ -4905,7 +4771,7 @@
         "11abis",
         "11ater"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1995/4964_4964_4964"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de"
     },
     {
       "sr": "832.202",
@@ -4926,7 +4792,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1983/38_38_38"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/de"
     },
     {
       "sr": "833.11",
@@ -4947,7 +4813,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1993/3080_3080_3080"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/3080_3080_3080/de"
     },
     {
       "sr": "834.1",
@@ -4968,7 +4834,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1952/1021_1046_1050"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de"
     },
     {
       "sr": "834.11",
@@ -4989,7 +4855,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2005/187"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/187/de"
     },
     {
       "sr": "836.1",
@@ -5010,7 +4876,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1952/823_843_839"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1952/823_843_839/de"
     },
     {
       "sr": "836.21",
@@ -5031,7 +4897,7 @@
       "repealed_subs": 4,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/52"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/52/de"
     },
     {
       "sr": "837.02",
@@ -5052,7 +4918,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1983/1205_1205_1205"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de"
     },
     {
       "sr": "837.2",
@@ -5073,7 +4939,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/373"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/373/de"
     },
     {
       "sr": "837.21",
@@ -5096,7 +4962,7 @@
       "sample_added_arts": [
         "8a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/376"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/376/de"
     },
     {
       "sr": "910.1",
@@ -5112,12 +4978,12 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 4,
+      "modified_arts": 2,
       "added_subs": 5,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1998/3033_3033_3033"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/3033_3033_3033/de"
     },
     {
       "sr": "910.11",
@@ -5138,7 +5004,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2006/415"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/415/de"
     },
     {
       "sr": "910.13",
@@ -5169,7 +5035,7 @@
         "10f",
         "115j"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/765"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de"
     },
     {
       "sr": "910.17",
@@ -5190,7 +5056,7 @@
       "repealed_subs": 3,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/873"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/873/de"
     },
     {
       "sr": "910.18",
@@ -5211,7 +5077,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1997/2498_2498_2498"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/2498_2498_2498/de"
     },
     {
       "sr": "910.181",
@@ -5232,7 +5098,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1997/2519_2519_2519"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/2519_2519_2519/de"
     },
     {
       "sr": "910.184",
@@ -5253,7 +5119,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2020/954"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/954/de"
     },
     {
       "sr": "910.91",
@@ -5274,7 +5140,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/13"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/13/de"
     },
     {
       "sr": "913.1",
@@ -5295,7 +5161,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/754"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/754/de"
     },
     {
       "sr": "914.11",
@@ -5316,7 +5182,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2003/720"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de"
     },
     {
       "sr": "916.01",
@@ -5337,7 +5203,7 @@
       "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/770"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/770/de"
     },
     {
       "sr": "916.121.10",
@@ -5353,14 +5219,14 @@
       "added_arts": 0,
       "repealed_arts": 1,
       "removed_arts": 0,
-      "modified_arts": 3,
+      "modified_arts": 2,
       "added_subs": 0,
       "repealed_subs": 0,
       "sample_repealed_arts": [
         "24a"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1998/3244_3244_3244"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/3244_3244_3244/de"
     },
     {
       "sr": "916.121.100",
@@ -5383,7 +5249,7 @@
       "sample_added_arts": [
         "4a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2016/565"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/565/de"
     },
     {
       "sr": "916.140",
@@ -5406,7 +5272,7 @@
       "sample_added_arts": [
         "34bbis"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2007/833"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/833/de"
     },
     {
       "sr": "916.151.1",
@@ -5422,7 +5288,7 @@
       "added_arts": 0,
       "repealed_arts": 3,
       "removed_arts": 0,
-      "modified_arts": 2,
+      "modified_arts": 1,
       "added_subs": 0,
       "repealed_subs": 0,
       "sample_repealed_arts": [
@@ -5431,7 +5297,7 @@
         "51d"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/121"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/121/de"
     },
     {
       "sr": "916.161",
@@ -5452,7 +5318,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2025/565"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/565/de"
     },
     {
       "sr": "916.171",
@@ -5475,7 +5341,7 @@
       "sample_added_arts": [
         "29b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2023/711"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/711/de"
     },
     {
       "sr": "916.202.1",
@@ -5496,7 +5362,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2019/757"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/757/de"
     },
     {
       "sr": "916.23",
@@ -5517,7 +5383,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2025/722"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/722/de"
     },
     {
       "sr": "916.307",
@@ -5538,7 +5404,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/772"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/772/de"
     },
     {
       "sr": "916.307.1",
@@ -5564,7 +5430,7 @@
       "sample_added_arts": [
         "23t"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/802"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/802/de"
     },
     {
       "sr": "916.404.1",
@@ -5589,7 +5455,7 @@
       "sample_added_arts": [
         "38a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2021/751"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de"
     },
     {
       "sr": "916.407",
@@ -5610,7 +5476,7 @@
       "repealed_subs": 1,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2004/743"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/743/de"
     },
     {
       "sr": "916.408",
@@ -5631,7 +5497,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2022/272"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/272/de"
     },
     {
       "sr": "919.117.71",
@@ -5660,7 +5526,7 @@
         "28b",
         "28c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/733"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/733/de"
     },
     {
       "sr": "919.118",
@@ -5681,7 +5547,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1999/58"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/58/de"
     },
     {
       "sr": "935.22",
@@ -5704,7 +5570,7 @@
         "5a"
       ],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/75"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/75/de"
     },
     {
       "sr": "935.41",
@@ -5725,7 +5591,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/450"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/450/de"
     },
     {
       "sr": "935.621",
@@ -5750,7 +5616,7 @@
         "38a",
         "38b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/313"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/313/de"
     },
     {
       "sr": "935.621.31",
@@ -5771,7 +5637,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/314"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/314/de"
     },
     {
       "sr": "941.27",
@@ -5787,12 +5653,12 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 5,
+      "modified_arts": 4,
       "added_subs": 1,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2011/902"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/902/de"
     },
     {
       "sr": "944.022",
@@ -5815,7 +5681,7 @@
       "sample_added_arts": [
         "14b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2013/114"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/114/de"
     },
     {
       "sr": "946.201",
@@ -5836,7 +5702,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1982/1923_1923_1923"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1982/1923_1923_1923/de"
     },
     {
       "sr": "946.202",
@@ -5857,7 +5723,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/1997/1697_1697_1697"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/1697_1697_1697/de"
     },
     {
       "sr": "946.202.1",
@@ -5878,7 +5744,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2016/352"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/352/de"
     },
     {
       "sr": "946.513.8",
@@ -5899,7 +5765,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2010/350"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/350/de"
     },
     {
       "sr": "951.11",
@@ -5921,7 +5787,7 @@
       "sample_added_arts": [
         "50c"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2004/221"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/221/de"
     },
     {
       "sr": "952.02",
@@ -5942,7 +5808,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2014/273"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/273/de"
     },
     {
       "sr": "952.03",
@@ -5963,7 +5829,7 @@
       "repealed_subs": 12,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/629"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/629/de"
     },
     {
       "sr": "952.06",
@@ -5986,7 +5852,7 @@
       "sample_added_arts": [
         "28a"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2012/883"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/883/de"
     },
     {
       "sr": "955.033.0",
@@ -6010,7 +5876,7 @@
         "30",
         "9b"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/390"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/390/de"
     },
     {
       "sr": "956.1",
@@ -6034,7 +5900,7 @@
         "42bbis",
         "42d"
       ],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/736"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/736/de"
     },
     {
       "sr": "956.122",
@@ -6055,7 +5921,7 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2008/749"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/749/de"
     },
     {
       "sr": "958.11",
@@ -6076,8 +5942,8 @@
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
-      "fedlex": "https://fedlex.data.admin.ch/eli/cc/2015/854"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de"
     }
   ],
-  "elapsed_sec": 126.54
+  "elapsed_sec": 141.17
 }

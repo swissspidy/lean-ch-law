@@ -37,6 +37,8 @@ def lean_char_list(s: str) -> str:
             chars.append("'\\''")
         elif ch == "\n":
             chars.append("'\\n'")
+        elif ch == "\t":
+            chars.append("' '")
         elif ch == "\r" or ord(ch) < 32:
             continue
         else:
@@ -135,7 +137,25 @@ def main():
         by_bucket[sr_bucket(sr)].append(sr)
 
     # Only structurally kernel-checkable faults (basis == "proved") enter Lean proof modules (#1).
-    proved_faults = [f for f in faults if f.get("basis") == "proved"]
+    def fault_sort_key(f: dict) -> tuple:
+        ev = f["evidence"]
+        return (
+            f["sr"], f.get("part", ""), f.get("art_num", ""), f["kind"],
+            f.get("dst_sr", ""), f["site"], ev.get("type", ""),
+            ev.get("path", ""), ev.get("dst_art", ""),
+            ev.get("cited_sr", ""), ev.get("langA", ""),
+            ev.get("langB", ""),
+            f.get("quote", ""), f.get("detail", ""), ev.get("dst_part", ""),
+            ev.get("art_num", ""), ev.get("eid", ""),
+            ev.get("chars", ""), f.get("art_eid", ""),
+            ev.get("before", ""), ev.get("skipped", ""), ev.get("after", ""),
+            json.dumps(ev, sort_keys=True),
+        )
+
+    proved_faults = sorted(
+        [f for f in faults if f.get("basis") == "proved"],
+        key=fault_sort_key,
+    )
 
     # 1. Emit ChLaw/Catalog.lean (partitioned by 2-digit SR prefix with otherKnown, fixes #6/#8)
     cat_lines = ["import ChLaw.Kernel.Index", "", "namespace ChLaw.Catalog", ""]
@@ -153,12 +173,13 @@ def main():
         other_by_b[sr_bucket(sr)].append(sr)
 
     all_buckets = sorted(set(active_by_b) | set(repealed_by_b) | set(other_by_b))
+    all_buckets_set = set(all_buckets)
     for b in all_buckets:
         act_l = ", ".join(lean_str(x) for x in active_by_b[b])
         rep_l = ", ".join(lean_str(x) for x in repealed_by_b[b])
         oth_l = ", ".join(lean_str(x) for x in other_by_b[b])
         cat_lines.append(
-            f"def srCat_{b} : SrCatalog := {{ active := [{act_l}], repealed := [{rep_l}], otherKnown := [{oth_l}] }}"
+            f"def srCat_{b} : SrCatalog := {{ bucket := {lean_str(b)}, active := [{act_l}], repealed := [{rep_l}], otherKnown := [{oth_l}] }}"
         )
     cat_lines += ["", "end ChLaw.Catalog"]
     write_if_changed(root / "ChLaw/Catalog.lean", "\n".join(cat_lines) + "\n")
@@ -268,6 +289,14 @@ def main():
         found_art = None
         if doc_l:
             found_art = next((a for a in doc_l["articles"] if a.get("part", "") == part and a["num"].lower() == num_l), None)
+            if found_art is None:
+                found_art = next(
+                    (
+                        a for a in doc_l["articles"]
+                        if a.get("part", "") == part and num_l in [en.lower() for en in a.get("expanded_nums", [])]
+                    ),
+                    None,
+                )
         if found_art is None:
             found_art = {"num": art_num, "part": part, "status": "repealed", "subs": [], "parsed_subs": False}
         else:
@@ -322,21 +351,32 @@ def main():
     emitted_ref_count = 0
     ref_modules = []
     ref_files_kept: set[str] = set()
+    dropped_refs: list[dict] = []
     max_refs_per_file = 1200
 
     for b in sorted(refs_by_b.keys()):
-        b_refs = refs_by_b[b]
+        b_refs = sorted(
+            refs_by_b[b],
+            key=lambda r: (
+                r["src_sr"], r.get("src_part", ""), r["src_art"], r["src_path"],
+                r["dst_sr"], r.get("dst_part", ""), r["dst_art"], r["dst_path"],
+                r.get("src_eid", ""), r.get("dst_eid", ""),
+                -1 if r.get("src_idx") is None else r["src_idx"],
+                -1 if r.get("dst_idx") is None else r["dst_idx"],
+            ),
+        )
         resolved_all: list[tuple[str, str, str]] = []
         for r in b_refs:
             src_id = resolve_art(
                 r["src_sr"], r.get("src_part", ""), r.get("src_eid", ""),
-                r["src_art"], "de", r["src_path"], r["src_idx"], False,
+                r["src_art"], "de", r["src_path"], r["src_idx"], True,
             )
             dst_id = resolve_art(
                 r["dst_sr"], r.get("dst_part", ""), r.get("dst_eid", ""),
                 r["dst_art"], "de", r["dst_path"], r["dst_idx"], True,
             )
             if not src_id or not dst_id:
+                dropped_refs.append(r)
                 continue
             s_idx = f"some {r['src_idx']}" if r["src_idx"] is not None else "none"
             d_idx = f"some {r['dst_idx']}" if r["dst_idx"] is not None else "none"
@@ -366,7 +406,7 @@ def main():
                 lines.append("]")
                 lines.append(f"theorem refs_{cid}_ok : refs_{cid}.all Ref.ok = true := by decide")
                 lines.append(
-                    f"theorem refs_{cid}_sound : ∀ r ∈ refs_{cid}, r.src.art.has r.src.path = true ∧ r.dst.art.live r.dst.path = true :="
+                    f"theorem refs_{cid}_sound : ∀ r ∈ refs_{cid}, r.src.art.live r.src.path = true ∧ r.dst.art.live r.dst.path = true :="
                 )
                 lines.append(f"  Ref.all_sound refs_{cid}_ok")
                 lines.append("")
@@ -376,6 +416,11 @@ def main():
             write_if_changed(refs_dir / f"{mod}.lean", "\n".join(lines) + "\n")
             ref_files_kept.add(f"{mod}.lean")
             ref_modules.append(f"ChLaw.Refs.{mod}")
+
+    if dropped_refs:
+        raise RuntimeError(f"Unresolvable valid_refs dropped ({len(dropped_refs)}): {dropped_refs[:5]}")
+    if emitted_ref_count != len(valid_refs):
+        raise RuntimeError(f"Ref count mismatch: emitted {emitted_ref_count} != valid_refs {len(valid_refs)}")
 
     clean_stale_lean(refs_dir, ref_files_kept)
 
@@ -387,16 +432,24 @@ def main():
         if f["family"] == "reference":
             grouped_faults[f"RefSr{sr_domain(f['sr'])}"].append(f)
         else:
-            mod_name = {"numbering": "Numbering", "wording": "Wording", "parity": "Parity"}[f["family"]]
-            grouped_faults[mod_name].append(f)
+            mod_map = {
+                "numbering": "Numbering",
+                "wording": "Wording",
+                "parity": "Parity",
+                "outdated": "Outdated",
+            }
+            if f["family"] not in mod_map:
+                raise RuntimeError(f"Unsupported proved fault family {f['family']!r} for fault: {f}")
+            grouped_faults[mod_map[f["family"]]].append(f)
 
     fault_modules = []
     fault_files_kept: set[str] = set()
+    dropped_faults: list[dict] = []
     emitted_fault_count = 0
     max_faults_per_file = 100
 
     for base_mod in sorted(grouped_faults.keys()):
-        flist = grouped_faults[base_mod]
+        flist = sorted(grouped_faults[base_mod], key=fault_sort_key)
         prepared = []
         for f in flist:
             ev = f["evidence"]
@@ -426,15 +479,17 @@ def main():
                     ev_lean = f".missingArt {lean_str(ev['dst_art'].lower())} {idx_id}"
                     dst_sr = ev["dst_sr"]
             elif et == "repealedSr":
-                f_cat = True
                 b = sr_bucket(ev["cited_sr"])
-                ev_lean = f".repealedSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
-                dst_sr = ev["cited_sr"]
+                if b in all_buckets_set:
+                    f_cat = True
+                    ev_lean = f".repealedSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
+                    dst_sr = ev["cited_sr"]
             elif et == "missingSr":
-                f_cat = True
                 b = sr_bucket(ev["cited_sr"])
-                ev_lean = f".missingSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
-                dst_sr = ev["cited_sr"]
+                if b in all_buckets_set:
+                    f_cat = True
+                    ev_lean = f".missingSr {lean_str(ev['cited_sr'])} ChLaw.Catalog.srCat_{b}"
+                    dst_sr = ev["cited_sr"]
             elif et == "duplicate":
                 part = ev.get("part", f.get("part", ""))
                 aid = resolve_art(ev["sr"], part, f.get("art_eid", ""), ev["art_num"], "de")
@@ -449,9 +504,13 @@ def main():
                     f_buckets.add(sr_bucket(ev["sr"]))
                     ev_lean = f".gap {aid} {lean_str(ev['before'])} {lean_str(ev['skipped'])} {lean_str(ev['after'])}"
                     dst_sr = ev["sr"]
-            elif et == "parens":
-                ev_lean = f".parens {lean_char_list(ev['chars'])}"
-                dst_sr = f["sr"]
+            elif et in ("parens", "guillemets"):
+                part = ev.get("part", f.get("part", ""))
+                aid = resolve_art(f["sr"], part, f.get("art_eid", ""), ev["art_num"], "de")
+                if aid:
+                    f_buckets.add(sr_bucket(f["sr"]))
+                    ev_lean = f".{et} {aid} {lean_char_list(ev['chars'])}"
+                    dst_sr = f["sr"]
             elif et == "langArtMismatch":
                 eid = ev.get("eid") or f.get("art_eid", "")
                 part = ev.get("part", f.get("part", ""))
@@ -476,6 +535,7 @@ def main():
                     dst_sr = ev["sr"]
 
             if ev_lean is None:
+                dropped_faults.append(f)
                 continue
 
             entry = (
@@ -488,9 +548,10 @@ def main():
         if not prepared:
             continue
 
-        num_parts = (len(prepared) + max_faults_per_file - 1) // max_faults_per_file
+        file_cap = 6 if base_mod == "Wording" else max_faults_per_file
+        num_parts = (len(prepared) + file_cap - 1) // file_cap
         for pi in range(num_parts):
-            part_slice = prepared[pi * max_faults_per_file: (pi + 1) * max_faults_per_file]
+            part_slice = prepared[pi * file_cap: (pi + 1) * file_cap]
             mod_name = base_mod if num_parts == 1 else f"{base_mod}_{pi}"
             needed_bs = sorted({b for bs, _, _, _ in part_slice for b in bs})
             needs_cat = any(c for _, c, _, _ in part_slice)
@@ -504,7 +565,7 @@ def main():
             if needs_pl:
                 lines.append("import ChLaw.Acts.ParityLangs")
             if base_mod == "Wording":
-                lines += ["", "set_option maxRecDepth 200000", "set_option maxHeartbeats 800000", "", f"namespace ChLaw.Faults.{mod_name}", ""]
+                lines += ["", "set_option maxRecDepth 200000", "set_option maxHeartbeats 1200000", "", f"namespace ChLaw.Faults.{mod_name}", ""]
             else:
                 lines += ["", "set_option maxRecDepth 8192", "", f"namespace ChLaw.Faults.{mod_name}", ""]
 
@@ -529,6 +590,11 @@ def main():
             fault_files_kept.add(f"{mod_name}.lean")
             fault_modules.append(f"ChLaw.Faults.{mod_name}")
 
+    if dropped_faults:
+        raise RuntimeError(f"Unresolvable proved faults dropped ({len(dropped_faults)}): {dropped_faults[:5]}")
+    if emitted_fault_count != len(proved_faults):
+        raise RuntimeError(f"Proved fault count mismatch: emitted {emitted_fault_count} != proved_faults {len(proved_faults)}")
+
     clean_stale_lean(faults_dir, fault_files_kept)
 
     # 5. Update root ChLaw.lean
@@ -546,10 +612,10 @@ def main():
         root_imports.append(f"import {rm}")
     for fm in fault_modules:
         root_imports.append(f"import {fm}")
-    if (root / "ChLaw/BillLint/Demo.lean").exists():
-        root_imports.append("import ChLaw.BillLint.Demo")
-    if (root / "ChLaw/BillLint/Upcoming.lean").exists():
-        root_imports.append("import ChLaw.BillLint.Upcoming")
+    bill_dir = root / "ChLaw/BillLint"
+    if bill_dir.exists():
+        for bp in sorted(bill_dir.glob("*.lean")):
+            root_imports.append(f"import ChLaw.BillLint.{bp.stem}")
 
     write_if_changed(root / "ChLaw.lean", "\n".join(root_imports) + "\n")
     print(
