@@ -138,6 +138,9 @@ def main():
         # Ensure a RefSr shard containing .repealedSr AND one containing .missingSr, plus a Parity shard
         # containing .langArtMismatch, are included so every generated evidence constructor is mutated.
         for pattern, needle in (
+            # numbering is split into shards; the smallest one may hold only label defects
+            ("Numbering*.lean", ".duplicate "),
+            ("Numbering*.lean", ".gap "),
             ("RefSr*.lean", ".repealedSr"),
             ("RefSr*.lean", ".missingSr"),
             ("Parity*.lean", ".langArtMismatch"),
@@ -156,7 +159,8 @@ def main():
             src = ff.read_text(encoding="utf-8")
             add_job(f"Faults/{ff.name}", "control", "pass", f"ctrl_f_{ff.name}", src)
 
-            if ff.name == "Numbering.lean":
+            if ff.name.startswith("Numbering") and not any(
+                    x.name.startswith("Numbering") for x in fault_files[:fault_files.index(ff)]):
                 add_job(
                     f"Faults/{ff.name}",
                     "neutral",

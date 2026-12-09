@@ -1481,10 +1481,10 @@ def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
         # look only from the clause break after the first period
         own = sent
         if qx.start() >= s_start:
+            # without a clause break ('entro cinque anni e le domande tardive nei tre anni successivi') the
+            # second period's clause starts right after the first period
             brk = re.search(r",|;|\b(?:oppure|ovvero|oder|ou)\b", txt[qx.end():y_at])
-            if not brk:
-                continue
-            own = txt[qx.end() + brk.start(): s_end]
+            own = txt[qx.end() + (brk.start() if brk else 0): s_end]
         if re.search(_OTHER_START_RE, re.sub(_CONTINUATION_RE, " ", own, flags=re.IGNORECASE), re.IGNORECASE):
             continue
         for fo in re.finditer(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):

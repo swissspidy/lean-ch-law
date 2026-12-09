@@ -1068,6 +1068,9 @@ _SR371_IT = (
     # both periods in one sentence: the first period's own starting event does not count against the second
     ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi.", "5", "3", True),
     ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi dalla registrazione.", "5", "3", False),
+    # no clause break between the periods
+    ("Le domande devono essere presentate entro cinque anni e le domande tardive nei tre anni successivi.", "5", "3", True),
+    ("Le domande devono essere presentate entro cinque anni e le domande tardive nei tre anni successivi dalla registrazione.", "5", "3", False),
     # an expiry of another obligation does not tie the second period to the first
     ("La licenza A vale cinque anni. Dopo la scadenza del permesso B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
     ("La licenza A vale cinque anni. Dopo la scadenza di questo termine, le tasse sono dovute nei tre anni successivi.", "5", "3", True),

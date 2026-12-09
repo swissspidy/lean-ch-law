@@ -678,10 +678,12 @@ def main():
                 dropped_faults.append(f)
                 continue
 
+            # a label defect keeps its whole detail: its closing sentence says the text match is a heuristic and
+            # the certificate proves only the label difference
             entry = (
                 f"  {{ kind := .{f['kind']}, sr := {lean_str(f['sr'])}, dstSr := {lean_str(dst_sr)}, "
                 f"site := {lean_str(f['site'])}, quote := {lean_str(f['quote'][:200])}, "
-                f"detail := {lean_str(f['detail'][:200])}, evidence := {ev_lean} }}"
+                f"detail := {lean_str(f['detail'] if f['kind'] == 'labelMarkupDefect' else f['detail'][:200])}, evidence := {ev_lean} }}"
             )
             prepared.append((f_buckets, f_cat, f_pl, entry))
 
