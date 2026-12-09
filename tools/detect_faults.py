@@ -469,12 +469,19 @@ _POST_1999_AMENDMENT_RE = re.compile(
     r"\b(?:Fassung\s+gemäss|Eingefügt\s+durch)\b[^()]*?\bvom\s+\d{1,2}\.\s*\w+\.?\s+(?:1999|20\d\d)\b")
 
 
-def cites_old_constitution(doc: dict, dst_sr: str, art: dict | None = None) -> bool:
+# an article number the 1874 constitution could have held: Art. 1–123, with Latin insertions ('116bis', '24octies')
+_ABV_ART_RE = re.compile(r"(?:[1-9]\d?|1[01]\d|12[0-3])(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?")
+
+
+def cites_old_constitution(doc: dict, dst_sr: str, art: dict | None = None, art_num: str | None = None) -> bool:
     """An act adopted before the 1999 Federal Constitution that cites a 'Bundesverfassung' article that does not
     exist in SR 101 means the 1874 constitution (aBV: 'Artikel 116bis der Bundesverfassung', SR 116 Art. 5).
     The citing provision itself must date from before 1999 too: an article inserted or reworded since then cites
-    the current constitution, so a missing target there is still reported."""
+    the current constitution, so a missing target there is still reported. The cited number must also be one the
+    1874 constitution could have held ('Artikel 999 BV' is reported)."""
     if dst_sr != "101":
+        return False
+    if art_num is not None and not _ABV_ART_RE.fullmatch(art_num):
         return False
     m = _TITLE_YEAR_RE.search(doc.get("title", ""))
     if not (m and int(m.group(1)) < 1999):
@@ -669,7 +676,7 @@ def check_references(
                             continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
-                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a):
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art_num):
                             continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
                             continue
@@ -776,7 +783,7 @@ def check_references(
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
-                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a):
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art["num"]):
                             continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
                             continue
@@ -1544,9 +1551,9 @@ def _is_elliptical_duration_pair(unit: str, v_maj: str, v_min: str, txts: dict[s
 # Errata and corrections ('ne concerne que le texte italien') explain no structure, so they do not excuse a
 # missing subdivision.
 _DOC_VARIANT_NOTE_RE = re.compile(
-    r"(?:texte (?:allemand|français|italien)|im (?:deutschen|französischen|italienischen) Text|"
+    r"(?:textes? (?:allemand|français|italien)|im (?:deutschen|französischen|italienischen)(?:\s+und\s+\w+)? Text|"
     r"testo (?:tedesco|francese|italiano))"
-    r"(?:[^.]|\.(?!\s+[A-ZÄÖÜ]))*?\b(?:Abs(?:atz\b|ätzen?\b|\.)|al\.|alinéas?\b|capovers[oi]\b|cpv\.|Buchstaben?\b|"
+    r"(?:[^.]|\.(?!\s+(?-i:[A-ZÄÖÜ])))*?\b(?:Abs(?:atz\b|ätzen?\b|\.)|al\.|alinéas?\b|capovers[oi]\b|cpv\.|Buchstaben?\b|"
     r"lettres?\b|letter[ae]\b|Ziffern?\b|chiffres?\b|numer[oi]\b)",
     re.IGNORECASE,
 )
@@ -1560,11 +1567,27 @@ _PUBLISHED_BY_REFERENCE_RE = re.compile(
 )
 
 
+# a correction of one language's wording ('Le texte français de l'alinéa 1 a été corrigé') documents no structure
+_CORRECTION_NOTE_RE = re.compile(r"corrig|correct|Erratum|berichtigt|Berichtigung|rettific", re.IGNORECASE)
+_WHOLE_ARTICLE_NOTE_RE = re.compile(r"\b(?:dieser\s+Art(?:ikel|\.)|cet\s+article|questo\s+art(?:icolo|\.))", re.IGNORECASE)
+# paragraph numbers a note names: 'Abs. 1 und 2', 'L'al. 2', 'capoverso 3'
+_NOTE_SUB_NUM_RE = re.compile(
+    r"(?:\b(?:Abs\.|Absatz|al\.|alinéa|cpv\.|capoverso)\s+|(?<=\d)\s+(?:und|et|e)\s+)(\d+[a-z]?)\b", re.IGNORECASE)
+
+
 def documented_sub_variant(arts: dict[str, dict], sp: str, absent: list[str]) -> bool:
     """A footnote explains why subdivision `sp` is missing: the article documents its structural variant in
     another language, or an absent language prints `sp` only by reference (elided, with a pointer to the AS)."""
-    if any(_DOC_VARIANT_NOTE_RE.search(n) for a in arts.values() for n in a.get("notes", [])):
-        return True
+    top = sp.split("/")[0]
+    for a in arts.values():
+        for n in a.get("notes", []):
+            if not _DOC_VARIANT_NOTE_RE.search(n) or _CORRECTION_NOTE_RE.search(n):
+                continue
+            # a note naming paragraphs ('bilden die Abs. 1 und 2 einen einzigen Absatz') covers only those
+            # unless it describes the whole article ('cet article compte deux alinéas. L'al. 2 commence …')
+            named = set(re.findall(_NOTE_SUB_NUM_RE, n))
+            if not named or top in named or _WHOLE_ARTICLE_NOTE_RE.search(n):
+                return True
     return any(
         any(p_ == sp and st != "inForce" for p_, st in arts[la]["subs"])
         and any(_PUBLISHED_BY_REFERENCE_RE.search(n) for n in arts[la].get("notes", []))

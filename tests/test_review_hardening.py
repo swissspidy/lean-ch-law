@@ -1121,6 +1121,15 @@ def test_old_constitution_needs_a_pre_1999_citing_provision(title, notes, expect
     assert df.cites_old_constitution({"title": title}, "101", {"notes": notes}) is expected
 
 
+@pytest.mark.parametrize("art_num, expected", [
+    ("116bis", True), ("24octies", True), ("123", True),
+    # numbers the 1874 constitution never had
+    ("999", False), ("124", False), ("5a", False),
+])
+def test_old_constitution_needs_a_number_the_1874_constitution_could_hold(art_num, expected):
+    assert df.cites_old_constitution({"title": "Bundesgesetz vom 4. Oktober 1985 über X"}, "101", {"notes": []}, art_num) is expected
+
+
 def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
     live = [["1", "inForce"], ["2", "inForce"]]
     return {"de": {"subs": de_subs, "notes": list(de_notes)}, "fr": {"subs": live, "notes": []},
@@ -1140,6 +1149,20 @@ def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
     (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français a été corrigé le 1er janvier 2020."],
            [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
     (_arts([["1", "inForce"]], ["Im italienischen Text besteht dieser Artikel aus einem einzigen Absatz."]), "2", ["de"], True),
+    # SR 220 Art. 1033: notes describing the whole article in the other languages
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Im französischen und italienischen Text besteht dieser Artikel aus einem einzigen Absatz."],
+           [["1", "inForce"], ["2", "inForce"], ["3", "inForce"]]), "3", ["de"], True),
+    (_arts([["1", "inForce"], ["2", "inForce"]], [],
+           [["1", "inForce"], ["2", "inForce"], ["3", "inForce"]],
+           ["Nel testo tedesco, questo art. ha due capoversi."]), "3", ["de"], True),
+    # a correction note naming a paragraph documents no structure
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français de l’alinéa 1 a été corrigé."],
+           [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
+    # a structural note naming paragraphs covers those paragraphs only
+    (_arts([["1", "inForce"], ["2", "inForce"], ["3", "inForce"]], [],
+           [["1", "inForce"], ["3", "inForce"]], ["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."]), "2", ["it"], True),
+    (_arts([["1", "inForce"], ["2", "inForce"], ["3", "inForce"]], [],
+           [["1", "inForce"], ["2", "inForce"]], ["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."]), "3", ["it"], False),
 ])
 def test_documented_sub_variant_is_tied_to_the_compared_subdivision(arts, sp, absent, expected):
     assert df.documented_sub_variant(arts, sp, absent) is expected

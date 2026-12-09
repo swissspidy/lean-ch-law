@@ -32,9 +32,6 @@ def a_172_220_113_1_fr : Art :=
 def a_172_220_114_52dter_it : Art :=
   { id := "SR 172.220.114 Art. 52dter", sr := "172.220.114", num := "52dter", lang := .it, status := .repealed, parsedSubs := false, subs := [] }
 
-def a_173_32_40_fr : Art :=
-  { id := "SR 173.32 Art. 40", sr := "173.32", num := "40", lang := .fr, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
-
 def a_173_41_35_fr : Art :=
   { id := "SR 173.41 Art. 35", sr := "173.41", num := "35", lang := .fr, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
 

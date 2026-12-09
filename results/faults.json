@@ -7488,30 +7488,6 @@
     }
   },
   {
-    "kind": "trilingualSubMismatch",
-    "family": "parity",
-    "basis": "proved",
-    "sr": "173.32",
-    "dst_sr": "173.32",
-    "abbr": "VGG",
-    "site": "SR 173.32 Art. 40 (1/a)",
-    "art_eid": "art_40",
-    "art_num": "40",
-    "part": "",
-    "quote": "[DE]: eine Partei es verlangt; oder",
-    "detail": "Subdivision '1/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 1 other diverging subdivisions: 1/b).",
-    "evidence": {
-      "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "sr": "173.32",
-      "part": "",
-      "eid": "art_40",
-      "art_num": "40",
-      "path": "1/a"
-    }
-  },
-  {
     "kind": "labelMarkupDefect",
     "family": "numbering",
     "basis": "proved",
