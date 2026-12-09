@@ -309,6 +309,10 @@ def main(args: argparse.Namespace) -> None:
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">0 sorry · 0 native_decide</span>
+        <a href="influence.html"
+           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
+          Who oversees this law? →
+        </a>
         <a href="https://github.com/swissspidy/lean-ch-law" target="_blank" rel="noopener"
            class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
           GitHub ↗
@@ -1212,6 +1216,8 @@ def main(args: argparse.Namespace) -> None:
     shutil.copyfile(ROOT / "results/summary.json", DOCS / "data/summary.json")
     shutil.copyfile(ROOT / "results/featured.json", DOCS / "data/featured.json")
     shutil.copyfile(ROOT / "results/future_amendments.json", DOCS / "data/future_amendments.json")
+    if (ROOT / "results/influence.json").exists():
+        shutil.copyfile(ROOT / "results/influence.json", DOCS / "data/influence.json")
 
     extra = ""
     if args.artifact_out is not None:
