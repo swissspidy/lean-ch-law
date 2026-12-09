@@ -40,6 +40,14 @@ def test_sub_status_prefers_live_duplicate_path():
     assert df.sub_status(art, "9") == (False, False, None)
 
 
+def test_valid_ref_requires_live_source_subdivision():
+    src = (ROOT / "tools/detect_faults.py").read_text(encoding="utf-8")
+    i = src.index("src_exists, src_live, src_idx = sub_status(a, src_path)")
+    guard = src[i:i + 400]
+    assert "if src_exists and not src_live:" in guard and "continue" in guard
+    assert i < src.index('rkey = ("validRef"')
+
+
 def test_emit_lean_publishes_nothing_until_gates_pass(tmp_path):
     el._PENDING_WRITES.clear()
     el._PENDING_DELETES.clear()
