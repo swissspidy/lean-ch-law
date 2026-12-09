@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""Repeal-impact report for scheduled Fedlex consolidations (used by lint_upcoming.py).
+
+For every article or subdivision that a scheduled future consolidation repeals (or drops),
+list every provision of the live corpus that still points at it, and classify each one:
+
+* citations: in-force articles whose parsed cross-references name the repealed provision
+  (a range citation counts only if the repealed article is one of its endpoints, mirroring the
+  `refToInactive` stale-range-endpoint rule; interior articles of a range are not counted);
+* enabling bases: acts whose Ingress ("gestützt auf Art. … des …") names the repealed provision.
+
+Status of each impacted provision:
+
+* ``breaks``               — after all scheduled consolidations take effect the caller still cites
+                             the repealed provision (for Ingress entries: the act rests on it);
+* ``caller_updated``       — the caller's own scheduled consolidation drops or retargets the citation
+                             on or before the repeal date;
+* ``temporary_gap``        — the caller is updated, but only after the repeal takes effect;
+* ``caller_expires_first`` — the citing act ceases to apply before the repeal takes effect
+                             (jolux:dateNoLongerInForce, or its consolidation ends with no successor);
+* ``caller_amended_text_unpublished`` — the citing act has a consolidation on or before the repeal
+                             date whose text Fedlex has not published yet, so the outcome is unknown;
+* ``transitional_savings`` — a transitional "in der Fassung vom …" clause keeps the old text applicable;
+* ``stale_basis``          — (Ingress only) the act still names the repealed provision, but other cited
+                             enabling provisions stay in force, so it keeps a legal basis.
+
+Lean (`ChLaw/BillLint/RepealImpact.lean`) checks, per target act by `decide`, that the impacted
+citations are exactly the extracted candidate citations into that act that hit a repealed
+provision. It does not prove the citation extraction itself, nor the status classification.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import detect_faults as df
+from emit_lean import lean_str, write_if_changed
+
+_RANGE_END_RE = re.compile(
+    r"(\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)\s*"
+    r"(?:–|-|\bbis\b|\bà\b|\ba\b)\s*"
+    r"(\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)",
+    re.IGNORECASE,
+)
+
+
+def _norm(x: str) -> str:
+    return re.sub(r"\s+", "", (x or "")).lower()
+
+
+def _endpoints(cit: dict) -> list[tuple[str, str]]:
+    """(article, sub-path) endpoints a citation names. A range adds its end article (no sub)."""
+    eps = [(_norm(cit.get("dst_art", "")), cit.get("dst_sub", "") or "")]
+    if cit.get("is_range"):
+        m = _RANGE_END_RE.search(cit.get("raw", ""))
+        if m and _norm(m.group(1)) == eps[0][0]:
+            end = _norm(m.group(2))
+            if end != eps[0][0]:
+                eps.append((end, ""))
+    return [e for e in eps if e[0]]
+
+
+def _sub_hit(target_sub: str, cited_sub: str) -> bool:
+    if not target_sub:
+        return True
+    return cited_sub == target_sub or cited_sub.startswith(target_sub + "/")
+
+
+def _site(sr: str, art: str, part: str = "", sub: str = "") -> str:
+    s = f"SR {sr} Art. {art}"
+    if part:
+        s += f" [{part}]"
+    if sub:
+        s += f" Abs. {sub}"
+    return s
+
+
+def repealed_targets(diffs_by_sr: dict[str, dict]) -> dict[str, list[tuple[str, str]]]:
+    """sr -> [(article, sub-path)] repealed or dropped by the scheduled consolidation ('' = whole article)."""
+    out: dict[str, list[tuple[str, str]]] = {}
+    for sr, d in diffs_by_sr.items():
+        arts = {_norm(a) for a in d["repealed_arts"]} | {_norm(a) for a in d["removed_arts"]}
+        ts = [(a, "") for a in sorted(arts)]
+        for a, p in d["repealed_subs"]:
+            if _norm(a) not in arts:
+                ts.append((_norm(a), p))
+        if ts:
+            out[sr] = ts
+    return out
+
+
+def _art_index(doc: dict) -> dict[tuple[str, str], dict]:
+    return {(_norm(a["num"]), a.get("part", "")): a for a in doc.get("articles", [])}
+
+
+def compute_repeal_impact(
+    diffs_by_sr: dict[str, dict],
+    cur_de: dict[str, dict],
+    fut_de: dict[str, dict],
+    catalog: dict,
+    transitional_preserved: set[tuple[str, str]],
+    introduced: list[dict],
+) -> dict:
+    targets = repealed_targets(diffs_by_sr)
+    active = catalog["active_by_sr"]
+    future_srs = set(fut_de)
+    fdate = {sr: active.get(sr, {}).get("future_date", "") or "" for sr in active}
+    fut_index = {sr: _art_index(doc) for sr, doc in fut_de.items()}
+
+    # Introduced reference faults (post-consolidation world) keyed by caller article + target act,
+    # used to cross-check that every `breaks` citation is also caught by the reference detectors.
+    intro_keys: set[tuple[str, str, str, str]] = set()
+    for f in introduced:
+        if f.get("family") != "reference":
+            continue
+        ev = f.get("evidence", {})
+        intro_keys.add((f["sr"], _norm(f.get("art_num", "")), f.get("part", ""), ev.get("dst_sr") or f.get("dst_sr", "")))
+    intro_ingress = {
+        (f["sr"], f.get("evidence", {}).get("dst_sr") or f.get("dst_sr", ""))
+        for f in introduced if f.get("kind") == "brokenIngress"
+    }
+
+    def unchanged_caller_status(src_sr: str, tdate: str) -> tuple[str, str]:
+        """Status of a caller that has no scheduled consolidation text of its own."""
+        meta = active.get(src_sr, {})
+        gone = meta.get("date_no_longer_in_force", "") or ""
+        if gone and tdate and gone <= tdate:
+            return "caller_expires_first", gone
+        nxt = meta.get("next_consolidation_date", "") or ""
+        end = meta.get("date_end", "") or ""
+        if not nxt and end and tdate and end < tdate:
+            # current consolidation ends before the repeal and Fedlex lists no successor (time-limited act)
+            return "caller_expires_first", end
+        if nxt and tdate and nxt <= tdate:
+            return "caller_amended_text_unpublished", nxt
+        return "breaks", ""
+
+    def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, hit_eps: set[tuple[str, str]],
+                      tgt_art: str) -> tuple[str, str]:
+        tdate = fdate.get(dst_sr, "")
+        if (dst_sr, tgt_art) in transitional_preserved:
+            return "transitional_savings", ""
+        if src_sr in future_srs:
+            fa = fut_index[src_sr].get((src_art, part))
+            still = False
+            if fa is not None and fa.get("status") == "inForce":
+                for c in fa.get("citations") or []:
+                    if c.get("dst_sr") != dst_sr:
+                        continue
+                    if hit_eps & set(_endpoints(c)):
+                        still = True
+                        break
+            if still:
+                return "breaks", ""
+            cdate = fdate.get(src_sr, "")
+            if cdate and tdate and cdate > tdate:
+                return "temporary_gap", cdate
+            return "caller_updated", cdate
+        return unchanged_caller_status(src_sr, tdate)
+
+    entries: list[dict] = []
+    candidates: dict[str, list[tuple[str, str, str]]] = defaultdict(list)  # dst_sr -> (src_site, art, sub)
+    for src_sr, doc in sorted(cur_de.items()):
+        for a in doc.get("articles", []):
+            if a.get("status") != "inForce":
+                continue
+            src_art = _norm(a["num"])
+            part = a.get("part", "")
+            per_target: dict[tuple[str, str, str], set[tuple[str, str]]] = defaultdict(set)
+            for c in a.get("citations") or []:
+                dst_sr = c.get("dst_sr", "")
+                if dst_sr not in targets:
+                    continue
+                for ep_art, ep_sub in _endpoints(c):
+                    candidates[dst_sr].append((_site(src_sr, a["num"], part, c.get("src_path", "")), ep_art, ep_sub))
+                    for t_art, t_sub in targets[dst_sr]:
+                        if ep_art == t_art and _sub_hit(t_sub, ep_sub):
+                            per_target[(dst_sr, t_art, t_sub)].add((ep_art, ep_sub))
+            for (dst_sr, t_art, t_sub), eps in sorted(per_target.items()):
+                status, when = caller_status(src_sr, src_art, part, dst_sr, eps, t_art)
+                entries.append({
+                    "via": "citation",
+                    "status": status,
+                    "status_date": when,
+                    "src_sr": src_sr,
+                    "src_abbr": doc.get("abbr", ""),
+                    "src_site": _site(src_sr, a["num"], part),
+                    "src_eid": a.get("eid", ""),
+                    "dst_sr": dst_sr,
+                    "dst_abbr": cur_de[dst_sr].get("abbr", ""),
+                    "target": _site(dst_sr, t_art, "", t_sub),
+                    "future_date": fdate.get(dst_sr, ""),
+                    "same_act": src_sr == dst_sr,
+                    "caught_by_lint": (src_sr, src_art, part, dst_sr) in intro_keys,
+                })
+
+    # Enabling bases (Ingress)
+    abbr_map = df._build_de_abbr_map(catalog)
+    bases_by_sr = {sr: df.ingress_enabling_bases(doc, cur_de, abbr_map) for sr, doc in cur_de.items()}
+    fut_bases = {sr: df.ingress_enabling_bases(doc, {**cur_de, **fut_de}, abbr_map) for sr, doc in fut_de.items()}
+
+    def base_hit(b: dict) -> tuple[str, str] | None:
+        for t_art, t_sub in targets.get(b["parent_sr"], []):
+            if b["art"] != t_art:
+                continue
+            if not t_sub or ("/" not in t_sub and t_sub in b["subs"]):
+                return (t_art, t_sub)
+        return None
+
+    for src_sr, bases in sorted(bases_by_sr.items()):
+        if not bases:
+            continue
+        hits = [(b, base_hit(b)) for b in bases]
+        hit_only = [(b, h) for b, h in hits if h]
+        if not hit_only:
+            continue
+        live_left = sum(1 for _, h in hits if h is None)
+        for b, (t_art, t_sub) in hit_only:
+            dst_sr = b["parent_sr"]
+            tdate = fdate.get(dst_sr, "")
+            when = ""
+            if (dst_sr, t_art) in transitional_preserved:
+                status = "transitional_savings"
+            elif src_sr in future_srs:
+                still = any(fb["parent_sr"] == dst_sr and fb["art"] == t_art for fb in fut_bases.get(src_sr, []))
+                if still:
+                    status = "breaks" if live_left == 0 else "stale_basis"
+                else:
+                    when = fdate.get(src_sr, "")
+                    status = "temporary_gap" if (when and tdate and when > tdate) else "caller_updated"
+            else:
+                status, when = unchanged_caller_status(src_sr, tdate)
+                if status == "breaks" and live_left:
+                    status = "stale_basis"
+            entries.append({
+                "via": "ingress",
+                "status": status,
+                "status_date": when,
+                "src_sr": src_sr,
+                "src_abbr": cur_de[src_sr].get("abbr", ""),
+                "src_site": f"SR {src_sr} Ingress",
+                "src_eid": "",
+                "dst_sr": dst_sr,
+                "dst_abbr": cur_de[dst_sr].get("abbr", ""),
+                "target": _site(dst_sr, t_art, "", t_sub),
+                "future_date": tdate,
+                "same_act": False,
+                "other_live_bases": live_left,
+                "caught_by_lint": (src_sr, dst_sr) in intro_ingress,
+            })
+
+    by_status: dict[str, int] = defaultdict(int)
+    by_via: dict[str, int] = defaultdict(int)
+    for e in entries:
+        by_status[e["status"]] += 1
+        by_via[e["via"]] += 1
+    breaks = [e for e in entries if e["status"] == "breaks"]
+
+    per_target: dict[str, dict] = {}
+    for sr, ts in targets.items():
+        for t_art, t_sub in ts:
+            key = _site(sr, t_art, "", t_sub)
+            per_target[key] = {"target": key, "sr": sr, "abbr": cur_de[sr].get("abbr", ""),
+                               "future_date": fdate.get(sr, ""), "impacted": 0, "breaks": 0}
+    for e in entries:
+        pt = per_target.get(e["target"])
+        if pt:
+            pt["impacted"] += 1
+            pt["breaks"] += e["status"] == "breaks"
+
+    summary = {
+        "repealed_targets": sum(len(v) for v in targets.values()),
+        "repealed_articles": sum(1 for v in targets.values() for _, s in v if not s),
+        "repealed_subdivisions": sum(1 for v in targets.values() for _, s in v if s),
+        "target_acts": len(targets),
+        "targets_with_inbound": sum(1 for p in per_target.values() if p["impacted"]),
+        "impacted_provisions": len(entries),
+        "by_via": dict(sorted(by_via.items())),
+        "by_status": dict(sorted(by_status.items())),
+        "breaks": len(breaks),
+        "breaks_cross_act": sum(1 for e in breaks if not e["same_act"]),
+        "ingress_loses_all_bases": sum(1 for e in breaks if e["via"] == "ingress"),
+        "breaks_caught_by_lint": sum(1 for e in breaks if e["caught_by_lint"]),
+        "breaks_not_caught_by_lint": sum(1 for e in breaks if not e["caught_by_lint"]),
+    }
+    return {
+        "summary": summary,
+        "targets": sorted((p for p in per_target.values() if p["impacted"]),
+                          key=lambda p: (-p["breaks"], -p["impacted"], p["target"])),
+        "entries": sorted(entries, key=lambda e: (e["status"] != "breaks", e["dst_sr"], e["target"], e["src_sr"], e["src_site"])),
+        "_targets": targets,
+        "_candidates": candidates,
+    }
+
+
+CHUNK = 150
+
+
+def emit_repeal_impact_lean(path: Path, impact: dict) -> int:
+    """Emit per-target-act `decide` theorems: filtering the extracted candidate citations into the act
+    by the repealed provisions yields exactly the impacted citation endpoints. Returns theorem count."""
+    targets = impact["_targets"]
+    candidates = impact["_candidates"]
+
+    def path_lean(sub: str) -> str:
+        return "[" + ", ".join(lean_str(x) for x in sub.split("/") if x) + "]"
+
+    lines = [
+        "/-",
+        "  Auto-generated by tools/lint_upcoming.py (tools/repeal_impact.py). Do not edit by hand.",
+        "",
+        "  Repeal impact of all scheduled Fedlex consolidations: for each act with repealed provisions,",
+        "  the extracted citations of in-force live provisions into that act (`cands`), filtered by the",
+        "  repealed provisions (`repealed`), are exactly the impacted citations (`hits`). Checked by",
+        "  `decide`; the citation extraction and the breaks / caller_updated classification are not.",
+        "-/",
+        "namespace ChLaw.BillLint.RepealImpact",
+        "",
+        "structure Cite where",
+        "  src : String",
+        "  art : String",
+        "  sub : List String",
+        "  deriving DecidableEq, Repr",
+        "",
+        "structure Target where",
+        "  art : String",
+        "  sub : List String",
+        "  deriving DecidableEq, Repr",
+        "",
+        "/-- A citation hits a repealed provision if it names the same article and a path at or below",
+        "    the repealed subdivision (an article-level repeal has the empty path). -/",
+        "def Target.hits (t : Target) (c : Cite) : Bool :=",
+        "  t.art == c.art && t.sub.isPrefixOf c.sub",
+        "",
+        "def impacted (repealed : List Target) (cands : List Cite) : List Cite :=",
+        "  cands.filter (fun c => repealed.any (fun t => t.hits c))",
+        "",
+        "theorem impacted_append (r : List Target) (a b : List Cite) :",
+        "    impacted r (a ++ b) = impacted r a ++ impacted r b := by",
+        "  simp [impacted, List.filter_append]",
+        "",
+    ]
+    n = 0
+    for sr in sorted(targets, key=lambda s: [int(x) if x.isdigit() else x for x in re.split(r"[.]", s)]):
+        cands = candidates.get(sr, [])
+        if not cands:
+            continue
+        ts = targets[sr]
+        hits = [c for c in cands if any(c[1] == ta and _sub_hit(tsub, c[2]) for ta, tsub in ts)]
+        safe = re.sub(r"[^0-9A-Za-z]", "_", sr)
+        lines.append(f"-- SR {sr}: {len(ts)} repealed provision(s), {len(cands)} candidate citation(s), {len(hits)} hit(s).")
+        lines.append(f"def repealed_{safe} : List Target := [")
+        lines.append(",\n".join(f"  {{ art := {lean_str(ta)}, sub := {path_lean(tsub)} }}" for ta, tsub in ts))
+        lines.append("]")
+        lines.append("")
+
+        def cite_list(name: str, lst: list) -> None:
+            lines.append(f"def {name} : List Cite := [")
+            lines.append(",\n".join(
+                f"  {{ src := {lean_str(s)}, art := {lean_str(a)}, sub := {path_lean(p)} }}" for s, a, p in lst))
+            lines.append("]")
+            lines.append("")
+
+        def is_hit(c) -> bool:
+            return any(c[1] == ta and _sub_hit(tsub, c[2]) for ta, tsub in ts)
+
+        # Kernel `decide` on long lists exceeds the recursion limit: prove fixed-size chunks and
+        # combine them with `impacted_append`.
+        chunks = [cands[i:i + CHUNK] for i in range(0, len(cands), CHUNK)]
+        for i, ch in enumerate(chunks):
+            cite_list(f"cands_{safe}_{i}", ch)
+            cite_list(f"hits_{safe}_{i}", [c for c in ch if is_hit(c)])
+            lines.append(
+                f"theorem repeal_impact_{safe}_{i} : impacted repealed_{safe} cands_{safe}_{i} = hits_{safe}_{i} := by decide")
+            lines.append("")
+        idx = range(len(chunks))
+        lines.append(f"def cands_{safe} : List Cite := " + " ++ ".join(f"cands_{safe}_{i}" for i in idx))
+        lines.append(f"def hits_{safe} : List Cite := " + " ++ ".join(f"hits_{safe}_{i}" for i in idx))
+        lines.append("")
+        lines.append(f"/-- SR {sr}: exactly {len(hits)} of the {len(cands)} candidate citations hit a repealed provision. -/")
+        if len(chunks) == 1:
+            lines.append(f"theorem repeal_impact_{safe}_exact : impacted repealed_{safe} cands_{safe} = hits_{safe} := "
+                         f"repeal_impact_{safe}_0")
+        else:
+            lines.append(f"theorem repeal_impact_{safe}_exact : impacted repealed_{safe} cands_{safe} = hits_{safe} := by")
+            lines.append(f"  simp only [cands_{safe}, hits_{safe}, impacted_append, "
+                         + ", ".join(f"repeal_impact_{safe}_{i}" for i in idx) + "]")
+        lines.append(f"theorem repeal_impact_{safe}_count : (impacted repealed_{safe} cands_{safe}).length = {len(hits)} := by")
+        lines.append(f"  rw [repeal_impact_{safe}_exact]; rfl")
+        lines.append("")
+        n += 1
+    lines.append("end ChLaw.BillLint.RepealImpact")
+    write_if_changed(path, "\n".join(lines) + "\n")
+    return n

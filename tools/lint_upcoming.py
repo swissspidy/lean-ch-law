@@ -3,7 +3,9 @@
 
 Swaps every act with a scheduled future consolidation in Fedlex into the live corpus,
 diffs structural changes + cross-act reference impacts + newly introduced vs. resolved faults,
-writes results/future_amendments.json, and emits ChLaw/BillLint/Upcoming.lean.
+reports the repeal impact of every repealed provision (tools/repeal_impact.py),
+writes results/future_amendments.json, and emits ChLaw/BillLint/Upcoming.lean and
+ChLaw/BillLint/RepealImpact.lean.
 """
 
 import json
@@ -16,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import detect_faults as df
 import parse_akn as pa
+import repeal_impact as ri
 from emit_lean import lean_str, status_lean, write_if_changed
 
 
@@ -830,6 +833,15 @@ def main():
         and f.get("_resolved_dst_sr", "") not in ("", f["sr"])
     )
 
+    # 6. Repeal impact: every live provision that cites (or rests on) a provision a scheduled
+    #    consolidation repeals, classified; plus ChLaw/BillLint/RepealImpact.lean
+    impact = ri.compute_repeal_impact(
+        diffs_by_sr, cur_by_lang["de"], fut_by_lang["de"], catalog, transitional_preserved, introduced
+    )
+    impact["summary"]["lean_theorems"] = ri.emit_repeal_impact_lean(ROOT / "ChLaw/BillLint/RepealImpact.lean", impact)
+    for e in impact["entries"]:
+        e["fedlex"] = canonical_fedlex_url(catalog["active_by_sr"].get(e["src_sr"], {}), e.get("src_eid", ""))
+
     out = {
         "ref_date": catalog["ref_date"],
         "acts_with_future_de": len(future_srs),
@@ -885,6 +897,7 @@ def main():
             for f in resolved
         ],
         "acts": act_diffs,
+        "repeal_impact": {k: v for k, v in impact.items() if not k.startswith("_")},
         "elapsed_sec": round(time.time() - t0, 2),
     }
 
@@ -892,7 +905,8 @@ def main():
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print("\n=== UPCOMING FEDLEX CONSOLIDATIONS LINT SUMMARY ===")
-    print(json.dumps({k: v for k, v in out.items() if k not in ("introduced_faults", "resolved_faults", "acts")}, indent=2, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("introduced_faults", "resolved_faults", "acts", "repeal_impact")}, indent=2, ensure_ascii=False))
+    print("Repeal impact:", json.dumps(impact["summary"], ensure_ascii=False))
 
 
 if __name__ == "__main__":

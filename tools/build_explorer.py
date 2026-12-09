@@ -207,7 +207,9 @@ def main(args: argparse.Namespace) -> None:
         "introduced_faults": future.get("introduced_faults", [])[:250],
         "resolved_faults": future.get("resolved_faults", [])[:100],
         "acts": future.get("acts", []),
+        "repeal_impact": future.get("repeal_impact", {}).get("entries", []),
     }
+    ri_sum = future.get("repeal_impact", {}).get("summary", {})
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -554,6 +556,34 @@ def main(args: argparse.Namespace) -> None:
               </tr>
             </thead>
             <tbody id="future-resolved-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Repeal impact of upcoming consolidations -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 class="text-sm font-semibold">Repeal Impact: Who Still Points at Repealed Provisions</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">{ri_sum.get("repealed_targets", 0):,} provisions repealed by scheduled consolidations;
+            {ri_sum.get("impacted_provisions", 0):,} live provisions cite them or rest on them (Ingress), of which
+            <strong>{ri_sum.get("breaks", 0):,} still break</strong> once all scheduled consolidations apply
+            ({ri_sum.get("breaks_not_caught_by_lint", 0):,} not caught by the reference detectors above).
+            The rest are updated by the caller's own consolidation, expire first, or are kept by transitional clauses.
+            <code>RepealImpact.lean</code> checks the citation matching per act by <code>decide</code> ({ri_sum.get("lean_theorems", 0):,} theorems);
+            the status column is an executable classification.</p>
+        </div>
+        <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Effective</th>
+                <th class="py-2 pr-3 font-medium">Repealed</th>
+                <th class="py-2 pr-3 font-medium">Cited by</th>
+                <th class="py-2 pr-3 font-medium">Via</th>
+                <th class="py-2 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody id="future-impact-body" class="divide-y divide-[var(--border)]"></tbody>
           </table>
         </div>
       </div>
@@ -1074,6 +1104,31 @@ def main(args: argparse.Namespace) -> None:
       }}).join("") || `<tr><td colspan="5" class="py-4 text-center text-[var(--muted-foreground)]">No Lean-verified cases.</td></tr>`;
     }}
 
+    function renderFutureImpact() {{
+      const label = {{
+        breaks: ["still breaks", "text-[var(--error)] font-medium"],
+        stale_basis: ["stale Ingress item (other bases remain)", "text-[var(--warning)]"],
+        temporary_gap: ["caller updated later (gap)", "text-[var(--warning)]"],
+        caller_amended_text_unpublished: ["caller amended, text not yet published", "text-[var(--muted-foreground)]"],
+        caller_updated: ["caller updated", "text-[var(--success)]"],
+        caller_expires_first: ["caller expires first", "text-[var(--muted-foreground)]"],
+        transitional_savings: ["transitional clause", "text-[var(--muted-foreground)]"],
+      }};
+      document.getElementById("future-impact-body").innerHTML = (FUTURE.repeal_impact || []).map(e => {{
+        const [txt, cls] = label[e.status] || [e.status, ""];
+        const note = e.status === "breaks" && !e.caught_by_lint ? " · not caught by reference detectors" : "";
+        const when = e.status_date ? ` (${{esc(e.status_date)}})` : "";
+        return `
+        <tr>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(e.future_date || "—")}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(e.target)}}${{e.dst_abbr ? ` <span class="text-[var(--muted-foreground)]">${{esc(e.dst_abbr)}}</span>` : ""}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap"><a href="${{esc(e.fedlex)}}" target="_blank" rel="noopener" class="hover:underline text-[var(--primary)]">${{esc(e.src_site)}}</a>${{e.src_abbr ? ` <span class="text-[var(--muted-foreground)]">${{esc(e.src_abbr)}}</span>` : ""}}</td>
+          <td class="py-2 pr-3">${{esc(e.via)}}</td>
+          <td class="py-2 ${{cls}}">${{esc(txt)}}${{when}}${{note}}</td>
+        </tr>`;
+      }}).join("") || `<tr><td colspan="5" class="py-4 text-center text-[var(--muted-foreground)]">No repealed provision is cited.</td></tr>`;
+    }}
+
     function renderFutureResolved() {{
       document.getElementById("future-resolved-body").innerHTML = (FUTURE.resolved_faults || []).map(f => `
         <tr>
@@ -1127,6 +1182,7 @@ def main(args: argparse.Namespace) -> None:
     renderBars("chart-broken", BROKEN_TARGETS, "var(--error)");
     renderFutureLean();
     renderFutureResolved();
+    renderFutureImpact();
     routeFromHash();
   </script>
 </body>

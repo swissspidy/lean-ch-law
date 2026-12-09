@@ -128,6 +128,11 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
                 "status_code": status_code,
                 "date_entry": date_entry,
                 "date_end": date_end,
+                # The act's own end of validity (jolux:dateNoLongerInForce). `date_end` is later lowered
+                # to the end of the current consolidation, which does not mean the act expires.
+                "date_no_longer_in_force": date_end,
+                # Earliest consolidation applicable after ref_date, with or without published XML.
+                "next_consolidation_date": "",
                 "titles": {},
                 "abbrs": {},
                 "xml": {},
@@ -141,6 +146,8 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
             entry["status"] = "inForce"
         if date_end and (not entry["date_end"] or date_end < entry["date_end"]):
             entry["date_end"] = date_end
+        if date_end and (not entry["date_no_longer_in_force"] or date_end < entry["date_no_longer_in_force"]):
+            entry["date_no_longer_in_force"] = date_end
 
     print("[2/4] Fetching titles & abbreviations (DE/FR/IT) for active acts (including missing inForceStatus)...")
     q_titles = """
@@ -277,6 +284,25 @@ SELECT DISTINCT ?dateApp ?dateEnd ?xmlUrl WHERE {{
                 recovered += 1
     if gaps:
         print(f"    -> recovered {recovered} XML manifestations missing from the bulk query", flush=True)
+
+    # Next consolidation of each act after ref_date, whether or not its text (XML) is published yet:
+    # tells an act that simply gets a new consolidation apart from one that ends (no successor).
+    q_next = f"""
+PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?act (MIN(?dateApp) AS ?next) WHERE {{
+  ?act a jolux:ConsolidationAbstract .
+  ?cons jolux:isMemberOf ?act .
+  ?cons jolux:dateApplicability ?dateApp .
+  FILTER(?dateApp > "{ref_date}"^^xsd:date)
+}} GROUP BY ?act
+"""
+    nrows = sparql(q_next, timeout=90)
+    for r in nrows:
+        act = acts.get(r["act"])
+        if act:
+            act["next_consolidation_date"] = r["next"][:10]
+    print(f"    -> next consolidation known for {len(nrows)} acts", flush=True)
 
     # Also query future scheduled consolidations (DE/FR/IT) for real pre-enactment bill linting
     for lang_uri, lang_code in LANG_MAP.items():

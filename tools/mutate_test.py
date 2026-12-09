@@ -289,6 +289,42 @@ def main():
                 if n_cl > 0:
                     add_job("BillLint/Upcoming.lean", "mut-upcoming-clean", "reject", "mut_Upcoming_clean.lean", mut_clean)
 
+        # 4b. BillLint/RepealImpact.lean control + neutral + dropped-hit / wrong-count / retargeted-repeal mutations
+        ri_file = ROOT / "ChLaw/BillLint/RepealImpact.lean"
+        if ri_file.exists():
+            src = ri_file.read_text(encoding="utf-8")
+            add_job("BillLint/RepealImpact.lean", "control", "pass", "ctrl_RepealImpact.lean", src)
+            add_job(
+                "BillLint/RepealImpact.lean",
+                "neutral",
+                "pass",
+                "neut_RepealImpact.lean",
+                src + "\n-- neutral edit\ndef neutralRepealImpactMarker : Nat := 1\n",
+            )
+            # Drop the first impacted citation from the first non-empty chunk hit list
+            m_hit = re.search(r"(def hits_[0-9A-Za-z_]+_\d+ : List Cite := \[\n)(  \{[^\n]*\}),?\n", src)
+            if m_hit:
+                mut_drop = src[: m_hit.start()] + m_hit.group(1) + src[m_hit.end():]
+                add_job("BillLint/RepealImpact.lean", "mut-repeal-drop-hit", "reject", "mut_RepealImpact_drop.lean", mut_drop)
+            mut_cnt, n_cnt = re.subn(
+                r"(theorem repeal_impact_[0-9A-Za-z_]+_count : \(impacted [^)]+\)\.length = )(\d+)",
+                lambda m: m.group(1) + str(int(m.group(2)) + 1),
+                src,
+                count=1,
+            )
+            if n_cnt:
+                add_job("BillLint/RepealImpact.lean", "mut-repeal-count", "reject", "mut_RepealImpact_cnt.lean", mut_cnt)
+            # Retarget every repealed provision of an act with hits to an article nobody cites
+            m_act = re.search(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n  \{", src)
+            if m_act:
+                m_rep = re.search(
+                    rf"def repealed_{m_act.group(1)} : List Target := \[\n(.*?)\n\]", src, flags=re.S
+                )
+                if m_rep:
+                    body = re.sub(r'art := "[^"]+"', 'art := "99999zz"', m_rep.group(1))
+                    mut_tgt = src[: m_rep.start(1)] + body + src[m_rep.end(1):]
+                    add_job("BillLint/RepealImpact.lean", "mut-repeal-retarget", "reject", "mut_RepealImpact_tgt.lean", mut_tgt)
+
         # 5. Standalone kernel positive controls (verifying K1, K3, brokenIngress, Norm cascading/part/REQ-19.3)
         kernel_controls = [
             (

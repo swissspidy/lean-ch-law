@@ -159,19 +159,19 @@
       }
     ]
   },
-  "elapsed_sec": 61.33,
+  "elapsed_sec": 55.06,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,
   "featured_verified_count": 42,
   "mutation_test": {
-    "total_runs": 103,
-    "controls_passed": 18,
-    "controls_total": 18,
-    "neutrals_passed": 7,
-    "neutrals_total": 7,
-    "mutants_rejected": 78,
-    "mutants_total": 78,
+    "total_runs": 108,
+    "controls_passed": 19,
+    "controls_total": 19,
+    "neutrals_passed": 8,
+    "neutrals_total": 8,
+    "mutants_rejected": 81,
+    "mutants_total": 81,
     "kill_rate_pct": 100.0
   }
 }

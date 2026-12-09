@@ -1645,6 +1645,63 @@ _INGRESS_ITEM_RE = re.compile(
 _SUNSET_NOTE_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
 
 
+def ingress_parent_clauses(doc: dict) -> list[tuple[str, str, str]]:
+    """(cited-article chunk, parent SR, clause context) for each "gestützt auf Art. … des …" clause
+    of the Ingress whose parent act is footnoted ([[SR:…]]), or the single footnoted parent act."""
+    pre = doc.get("preamble_text", "")
+    parent_clauses: list[tuple[str, str, str]] = [
+        (m_par.group(1), m_par.group(2), pre[m_par.start(): m_par.end() + 40])
+        for m_par in INGRESS_PARENT_CLAUSE_RE.finditer(pre)
+    ]
+    pre_srs = [x for x in doc.get("preamble_srs", []) if x != "101"]
+    if not parent_clauses and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
+        for m_sp in INGRESS_SINGLE_PARENT_RE.finditer(pre):
+            parent_clauses.append((m_sp.group(1), pre_srs[0], pre[m_sp.start(): m_sp.end() + 180]))
+    return parent_clauses
+
+
+def ingress_items(arts_chunk: str) -> list[tuple[str, list[str]]]:
+    """Left-to-right (article number, [paragraph numbers]) pairs cited in one Ingress clause."""
+    parsed_items: list[tuple[str, list[str]]] = []
+    for m_item in _INGRESS_ITEM_RE.finditer(arts_chunk):
+        anum = m_item.group(1).lower()
+        subs_list: list[str] = []
+        if m_item.group(3):  # Absätze ...
+            raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
+            subs_list = [x.lower() for x in re.findall(_INGRESS_SUB_TOK, raw_subs, re.IGNORECASE)]
+        elif m_item.group(5):  # Absatz N
+            subs_list = [m_item.group(5).lower()]
+        elif m_item.group(7):  # Abs. N [und M]
+            subs_list = [x.lower() for x in re.findall(_INGRESS_SUB_TOK, m_item.group(7), re.IGNORECASE)]
+        parsed_items.append((anum, subs_list))
+    return parsed_items
+
+
+def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dict[str, str]) -> list[dict]:
+    """Enabling provisions an act's Ingress rests on: [{parent_sr, art, subs}], with the same skips as
+    the brokenIngress detector (BV, historical "in der Fassung vom" ingresses, multi-act chunks) and
+    the abbreviation-over-footnote correction."""
+    pre = doc.get("preamble_text", "")
+    if not pre or re.search(r"\bin\s+der\s+Fassung\s+vom\b", pre, re.IGNORECASE):
+        return []
+    out: list[dict] = []
+    for arts_chunk, parent_sr, clause_ctx in ingress_parent_clauses(doc):
+        if parent_sr not in docs_de or parent_sr == "101":
+            continue
+        if re.search(r"\b(?:Bundesverfassung|BV|OR|ZGB|StGB|VwVG)\b", arts_chunk):
+            continue
+        after_der = re.split(r"\b(?:des|der)\s+", clause_ctx, maxsplit=1, flags=re.IGNORECASE)[-1]
+        first_clause_tail = re.split(r"(?<!\d)[.;]|,", after_der, maxsplit=1)[0]
+        m_named_ab = re.search(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{2,14})\)", first_clause_tail)
+        if m_named_ab:
+            named_sr = de_abbr_map.get(m_named_ab.group(1))
+            if named_sr and named_sr != parent_sr and named_sr in docs_de:
+                parent_sr = named_sr
+        for anum, subs in ingress_items(arts_chunk):
+            out.append({"parent_sr": parent_sr, "art": anum, "subs": subs})
+    return out
+
+
 def _build_de_abbr_map(catalog: dict) -> dict[str, str]:
     counts: dict[str, list[str]] = {}
     for sr, act in catalog.get("active_by_sr", {}).items():
@@ -1694,14 +1751,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         "evidence": {"type": "repealedSr", "cited_sr": psr, "rule": "ingress_repealed_sr"},
                     })
             # Check explicit parent-act delegation basis in Ingress (skip deliberate historical "in der Fassung vom ..." ingresses like SR 172.220.111.332)
-            parent_clauses: list[tuple[str, str, str]] = [
-                (m_par.group(1), m_par.group(2), pre[m_par.start(): m_par.end() + 40])
-                for m_par in INGRESS_PARENT_CLAUSE_RE.finditer(pre)
-            ]
-            pre_srs = [x for x in doc.get("preamble_srs", []) if x != "101"]
-            if not parent_clauses and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
-                for m_sp in INGRESS_SINGLE_PARENT_RE.finditer(pre):
-                    parent_clauses.append((m_sp.group(1), pre_srs[0], pre[m_sp.start(): m_sp.end() + 180]))
+            parent_clauses = ingress_parent_clauses(doc)
             for arts_chunk, parent_sr, clause_ctx in parent_clauses:
                 if parent_sr not in lookups_de or parent_sr == "101":
                     continue
@@ -1751,18 +1801,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                 p_doc = docs_de[parent_sr]
 
                 # Parse all (article_num, [sub_nums]) pairs cleanly left-to-right without swallowing following article numbers
-                parsed_items: list[tuple[str, list[str]]] = []
-                for m_item in _INGRESS_ITEM_RE.finditer(arts_chunk):
-                    anum = m_item.group(1).lower()
-                    subs_list: list[str] = []
-                    if m_item.group(3):  # Absätze ...
-                        raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
-                        subs_list = [x.lower() for x in re.findall(_INGRESS_SUB_TOK, raw_subs, re.IGNORECASE)]
-                    elif m_item.group(5):  # Absatz N
-                        subs_list = [m_item.group(5).lower()]
-                    elif m_item.group(7):  # Abs. N [und M]
-                        subs_list = [x.lower() for x in re.findall(_INGRESS_SUB_TOK, m_item.group(7), re.IGNORECASE)]
-                    parsed_items.append((anum, subs_list))
+                parsed_items = ingress_items(arts_chunk)
 
                 # Check whether at least one cited enabling article in this ingress clause is currently inForce in parent_sr
                 has_live_companion = any(

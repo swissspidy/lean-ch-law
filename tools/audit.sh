@@ -709,6 +709,33 @@ if fa_path.exists() and up_files:
             f"only_in_json={only_json}, only_in_lean={only_lean}"
         )
 
+# Repeal impact: citing provisions in future_amendments.json <-> hit lists in RepealImpact.lean
+ri_path = Path("ChLaw/BillLint/RepealImpact.lean")
+ri_checked = 0
+if fa_path.exists() and ri_path.exists():
+    fa_ri = json.loads(fa_path.read_text(encoding="utf-8")).get("repeal_impact")
+    ri_txt = ri_path.read_text(encoding="utf-8")
+    if fa_ri is None:
+        errors.append("future_amendments.json has no repeal_impact section but RepealImpact.lean exists")
+    else:
+        lean_pairs = set()
+        for m_h in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", ri_txt, flags=re.S):
+            for m_s in re.finditer(r'src := "([^"]+)"', m_h.group(2)):
+                lean_pairs.add((m_h.group(1), re.sub(r" Abs\. \S+$", "", m_s.group(1))))
+        json_pairs = {
+            (re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"])
+            for e in fa_ri["entries"] if e["via"] == "citation"
+        }
+        if lean_pairs != json_pairs:
+            errors.append(
+                f"Repeal impact mismatch: only_in_json={sorted(json_pairs - lean_pairs)[:5]}, "
+                f"only_in_lean={sorted(lean_pairs - json_pairs)[:5]}"
+            )
+        n_thm = len(re.findall(r"^theorem repeal_impact_[0-9A-Za-z_]+_exact\b", ri_txt, flags=re.M))
+        if n_thm != fa_ri["summary"].get("lean_theorems"):
+            errors.append(f"RepealImpact.lean has {n_thm} exact theorems != summary {fa_ri['summary'].get('lean_theorems')}")
+        ri_checked = len(json_pairs)
+
 if os.environ.get("CHECK_EXPORTS") == "1":
     faults_exp = json.loads(Path("results/faults.json").read_text(encoding="utf-8"))
     summary_exp = json.loads(Path("results/summary.json").read_text(encoding="utf-8"))
@@ -735,6 +762,7 @@ if errors:
 
 print(
     f"OK: JSON <-> Lean parity verified ({lean_ref_count:,} Refs, {lean_fault_count:,} proved Faults "
-    f"incl. {lean_bi_count} brokenIngress, {up_proved_count} exact-kind Upcoming proofs consistent)."
+    f"incl. {lean_bi_count} brokenIngress, {up_proved_count} exact-kind Upcoming proofs consistent, "
+    f"{ri_checked} repeal-impact citing provisions match RepealImpact.lean)."
 )
 EOF

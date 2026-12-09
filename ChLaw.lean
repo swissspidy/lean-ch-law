@@ -167,4 +167,5 @@ import ChLaw.Faults.Wording_0
 import ChLaw.Faults.Wording_1
 import ChLaw.Faults.Wording_2
 import ChLaw.BillLint.Demo
+import ChLaw.BillLint.RepealImpact
 import ChLaw.BillLint.Upcoming
