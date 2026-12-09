@@ -437,7 +437,12 @@ def cached_xml_ok(url: str, dest: Path) -> bool:
     """A cached file counts only if it is complete XML *and* was downloaded from `url`: when a
     catalog refresh points an act at a new consolidation, the old revision must be re-fetched."""
     marker = _url_marker(dest)
-    return xml_complete(dest) and marker.exists() and marker.read_text(encoding="utf-8").strip() == url
+    if not xml_complete(dest):
+        return False
+    try:
+        return marker.read_text(encoding="utf-8").strip() == url
+    except (OSError, UnicodeDecodeError):  # missing, unreadable or undecodable: a cache miss
+        return False
 
 
 def mark_downloaded(url: str, dest: Path) -> bool:
@@ -506,19 +511,25 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
 
     pending = []
     cached = 0
+    failed: list[tuple[str, str]] = []
     for url, dest in jobs:
         if cached_xml_ok(url, dest):
             cached += 1
         else:
             # Drop any stale revision first so a failed download cannot leave it looking current.
-            dest.unlink(missing_ok=True)
-            _url_marker(dest).unlink(missing_ok=True)
-            dest.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                dest.unlink(missing_ok=True)
+                _url_marker(dest).unlink(missing_ok=True)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+            except OSError as e:  # this file only: the other downloads go ahead
+                failed.append((dest.name, f"cannot replace cached file: {e}"))
+                continue
             pending.append((url, dest))
 
     print(f"[{label}] total={len(jobs)}, cached={cached}, to_download={len(pending)} (curl --http2 --parallel-max {parallel_max})", flush=True)
     if not pending:
-        return
+        _report_failures(label, failed)
+        return failed
 
     t0 = time.time()
     batch_size = 500
@@ -558,7 +569,11 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
     retry = []
     for url, dest in pending:
         if not cached_xml_ok(url, dest):  # incomplete, or complete but its marker could not be written
-            dest.unlink(missing_ok=True)
+            try:
+                dest.unlink(missing_ok=True)
+            except OSError as e:
+                failed.append((dest.name, f"cannot remove incomplete file: {e}"))
+                continue
             retry.append((url, dest))
     if retry:
         print(f"  [{label}] Retrying {len(retry)} failed/empty downloads with urllib fallback...", flush=True)
@@ -570,9 +585,17 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
                 if not ok:
                     still_bad.append((name, info))
         if still_bad:
-            print(f"  [{label}] Still failed ({len(still_bad)}):", still_bad[:10], flush=True)
+            failed.extend(still_bad)
         else:
             print(f"  [{label}] All retries succeeded!", flush=True)
+    _report_failures(label, failed)
+    return failed
+
+
+def _report_failures(label: str, failed: list[tuple[str, str]]):
+    """Files that could not be fetched have no XML (and so no parsed output) for this run."""
+    if failed:
+        print(f"  [{label}] Still failed ({len(failed)}), left without XML:", failed[:10], flush=True)
 
 
 def download_xmls(catalog: dict, xml_dir: Path, mode: str, langs: list[str], workers: int):

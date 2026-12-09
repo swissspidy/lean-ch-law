@@ -144,11 +144,11 @@ def _art_index(doc: dict) -> dict[tuple[str, str], dict]:
 
 
 def transitional_scope(
-    preserved: dict[tuple[str, str], set[str]],
+    preserved: dict[tuple, set[str]],
     cur_de: dict[str, dict],
     catalog: dict,
-) -> dict[tuple[str, str], set[str]]:
-    """(target SR, article) -> SRs of the callers a transitional "in der Fassung vom …" clause covers.
+) -> dict[tuple, set[str]]:
+    """(target SR, article[, paragraph]) -> SRs of the callers a transitional "in der Fassung vom …" clause covers.
 
     `preserved` maps each preserved provision to the acts whose scheduled consolidation holds the
     clause. A clause covers its holder act and the ordinances whose Ingress rests on the holder (the
@@ -164,7 +164,8 @@ def transitional_scope(
             if psr in holders and psr != sr:
                 implementing[psr].add(sr)
     out: dict[tuple[str, str], set[str]] = {}
-    for (t_sr, art), hs in preserved.items():
+    for key, hs in preserved.items():
+        t_sr = key[0]
         t_date = de_future_date(active.get(t_sr, {}))
         cov: set[str] = set()
         for h in hs:
@@ -173,8 +174,19 @@ def transitional_scope(
                 continue
             cov |= {h} | implementing.get(h, set())
         if cov:
-            out[(t_sr, art)] = cov
+            out[key] = cov
     return out
+
+
+def savings_covers(covered: dict[tuple, set[str]], dst_sr: str, art: str, sub: str, src_sr: str) -> bool:
+    """Whether a savings clause covers caller `src_sr`'s citation of `dst_sr` Art. `art` at path `sub`.
+    A whole-article clause (key (SR, article)) covers every subdivision; a paragraph clause (key
+    (SR, article, paragraph)) covers that paragraph and what lies below it, not the rest of the
+    article and not a citation of the whole article."""
+    if src_sr in covered.get((dst_sr, art), ()):
+        return True
+    para = (sub or "").split("/")[0]
+    return bool(para) and src_sr in covered.get((dst_sr, art, para), ())
 
 
 def compute_repeal_impact(
@@ -316,21 +328,45 @@ def compute_repeal_impact(
         exists, _, idx = df.sub_status(art, sub)
         return art["subs"][idx][0].lower() if exists and idx is not None else sub
 
+    fut_arts: dict[str, dict[str, dict]] = {}
+    for sr, doc in fut_de.items():
+        lk = {}
+        for a in doc.get("articles", []):
+            if a.get("part", ""):
+                continue
+            for n in [a["num"], *a.get("expanded_nums", [])]:
+                lk.setdefault(_norm(n), a)
+        fut_arts[sr] = lk
+
+    def live_in_future_target(dst_sr: str, art_num: str, sub: str) -> bool:
+        """The cited path is, exactly, a live subdivision of the target's scheduled text: a caller
+        re-pointed to a new "1/a" names that provision, whatever "1/a" aliased in the baseline."""
+        if not sub or dst_sr not in fut_arts:
+            return False
+        art = fut_arts[dst_sr].get(art_num)
+        if art is None or art.get("status") != "inForce":
+            return False
+        return any(p.lower() == sub.lower() and st == "inForce" for p, st in art.get("subs", []))
+
     def hit_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
         """Endpoints of citation c that can denote a main-body article of c's target act. A same-act
         citation from a non-main part (Schlusstitel, annex) that names an article of its own part
         resolves there first, like the reference detector, so it cannot hit a main-body repeal.
         Paths are resolved against the baseline target article (`resolve_sub`)."""
+        dst = c.get("dst_sr", "")
+        return [(a, resolve_sub(dst, a, sp)) for a, sp in raw_endpoints(c, src_sr, part, part_lk)]
+
+    def raw_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
+        """`hit_endpoints` before path resolution: the paths as cited."""
         eps = _endpoints(c)
         if part and c.get("dst_sr") == src_sr:
             eps = [e for e in eps if (part, e[0]) not in part_lk]
-        dst = c.get("dst_sr", "")
-        return [(a, resolve_sub(dst, a, sp)) for a, sp in eps]
+        return eps
 
     def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
                       tgt_sub: str) -> tuple[str, str]:
         tdate = fdate.get(dst_sr, "")
-        if src_sr in transitional_covered.get((dst_sr, tgt_art), ()):
+        if savings_covers(transitional_covered, dst_sr, tgt_art, tgt_sub, src_sr):
             return "transitional_savings", ""
         gone = expired_before(src_sr, tdate)
         if gone:
@@ -345,8 +381,13 @@ def compute_repeal_impact(
                         continue
                     # still names the repealed provision (or a part of it), even if re-pointed
                     # within it (Abs. 2/a -> Abs. 2/b while all of Abs. 2 is repealed)
-                    if any(e_art == tgt_art and _sub_hit(tgt_sub, e_sub)
-                           for e_art, e_sub in hit_endpoints(c, src_sr, part, fut_part_lk)):
+                    # The original citation is resolved in the baseline; the retained one in the
+                    # target's text on the repeal date, an exact live path first (only a path
+                    # that is not live there falls back to the baseline alias).
+                    fut_eps = [(e_art, e_sub) for (e_art, e_sub), (_ra, raw_sub)
+                               in zip(hit_endpoints(c, src_sr, part, fut_part_lk), raw_endpoints(c, src_sr, part, fut_part_lk))
+                               if not live_in_future_target(dst_sr, e_art, raw_sub)]
+                    if any(e_art == tgt_art and _sub_hit(tgt_sub, e_sub) for e_art, e_sub in fut_eps):
                         still = True
                         break
             if still:
@@ -372,17 +413,20 @@ def compute_repeal_impact(
                 continue
             src_art = _norm(a["num"])
             part = a.get("part", "")
-            per_target: dict[tuple[str, str, str], set[tuple[str, str]]] = defaultdict(set)
+            # One row per citing subdivision (Art. 35 lit. a and lit. c are two citing sources);
+            # repeated mentions from the same subdivision count once.
+            per_target: dict[tuple[str, str, str, str], set[tuple[str, str]]] = defaultdict(set)
             for c in usable_citations(a):
                 dst_sr = c.get("dst_sr", "")
                 if dst_sr not in targets:
                     continue
+                src_path = (c.get("src_path", "") or "").lower()
                 for ep_art, ep_sub in hit_endpoints(c, src_sr, part, part_lk):
-                    candidates[dst_sr].append((_site(src_sr, a["num"], part, c.get("src_path", "")), ep_art, ep_sub))
+                    candidates[dst_sr].append((_site(src_sr, a["num"], part, src_path), ep_art, ep_sub))
                     for t_art, t_sub in targets[dst_sr]:
                         if ep_art == t_art and _sub_hit(t_sub, ep_sub):
-                            per_target[(dst_sr, t_art, t_sub)].add((ep_art, ep_sub))
-            for (dst_sr, t_art, t_sub), eps in sorted(per_target.items()):
+                            per_target[(src_path, dst_sr, t_art, t_sub)].add((ep_art, ep_sub))
+            for (src_path, dst_sr, t_art, t_sub), eps in sorted(per_target.items()):
                 status, when = caller_status(src_sr, src_art, part, dst_sr, t_art, t_sub)
                 entries.append({
                     "via": "citation",
@@ -390,7 +434,8 @@ def compute_repeal_impact(
                     "status_date": when,
                     "src_sr": src_sr,
                     "src_abbr": doc.get("abbr", ""),
-                    "src_site": _site(src_sr, a["num"], part),
+                    "src_site": _site(src_sr, a["num"], part, src_path),
+                    "src_path": src_path,
                     "src_eid": a.get("eid", ""),
                     "dst_sr": dst_sr,
                     "dst_abbr": cur_de[dst_sr].get("abbr", ""),
@@ -470,8 +515,14 @@ def compute_repeal_impact(
             pdoc = cur_de.get(b["parent_sr"])
         if not pdoc:
             return False
-        art = next((a for a in pdoc.get("articles", [])
-                    if a.get("part", "") == "" and b["art"] in {_norm(x) for x in a.get("expanded_nums", [a["num"]])}), None)
+        # Main-body article first; failing that, an article numbered so in exactly one other part
+        # (an Ingress can cite an article of the final provisions, e.g. PatG Art. 141).
+        named = [a for a in pdoc.get("articles", [])
+                 if b["art"] in {_norm(x) for x in [a["num"], *a.get("expanded_nums", [])]}]
+        main = [a for a in named if not a.get("part", "")]
+        others = {a.get("part", "") for a in named if a.get("part", "")}
+        pick = main or (named if len(others) == 1 else [])
+        art = next((a for a in pick if a.get("status") == "inForce"), pick[0] if pick else None)
         if art is None or art.get("status") != "inForce":
             return False
         if not paths:
@@ -505,7 +556,7 @@ def compute_repeal_impact(
             # Alternatives left in the caller's final Ingress, whatever happens to this base there.
             live_left = live_fut if src_sr in future_srs else live_cur
             gone = expired_before(src_sr, tdate)
-            if src_sr in transitional_covered.get((dst_sr, t_art), ()):
+            if savings_covers(transitional_covered, dst_sr, t_art, t_sub, src_sr):
                 status = "transitional_savings"
             elif gone:
                 status, when = "caller_expires_first", gone

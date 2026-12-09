@@ -206,18 +206,21 @@ def _build_title_index(catalog: dict) -> list[tuple[str, str]]:
     return unique_titles
 
 
-def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tuple[str, str], set[str]]:
+def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tuple, set[str]]:
     """Detect repealed/changed articles explicitly preserved in effect by a future consolidation's
     <transitional> 'in der Fassung vom ...' clause using generic SR/abbreviation/catalog resolution.
-    Returns (target SR, article) -> SRs of the acts whose consolidation holds the clause; which
-    callers a clause covers is decided by `repeal_impact.transitional_scope`."""
+    Returns (target SR, article) -> SRs of the acts whose consolidation holds the clause, keyed
+    (target SR, article, paragraph) when the clause names one paragraph ("Artikel 5 Absatz 1 … in
+    der Fassung vom …"); which callers a clause covers is decided by
+    `repeal_impact.transitional_scope`."""
     abbr_map = pa.build_global_abbr_map(catalog, "de")
     title_index = _build_title_index(catalog)
     preserved: dict[tuple[str, str], set[str]] = {}
     if not xml_fut_de.exists():
         return preserved
-    # (holder SR, transitional block index, normalized clause segment, article, target SR, explicit?)
-    records: list[tuple[str, int, str, str, str, bool]] = []
+    # (holder SR, transitional block index, normalized clause segment, article, target SR, explicit?,
+    #  paragraph named by the clause or "")
+    records: list[tuple[str, int, str, str, str, bool, str]] = []
 
     def _replace_note(m: re.Match) -> str:
         note_txt = re.sub(r"<[^>]+>", "", m.group(0))
@@ -226,7 +229,7 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
 
     art_pat = re.compile(
         r"(?:Artikel|Art\.)\s+(\d+(?:\s*(?-i:[a-z])(?![a-zäöü]))?)"
-        r"(?:\s+Absatz\s+\d+(?:(?-i:[a-z])(?![a-zäöü]))?)?"
+        r"(?:\s+(?:Absatz|Abs\.)\s+(\d+(?:(?-i:[a-z])(?![a-zäöü]))?))?"
         r"(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,180}?"
         # the full date ("1. Januar 2020"), so two clauses only match if they name the same text
         r"in der Fassung vom\s+\d{1,2}\.(?:\s*(?:[A-ZÄÖÜa-zäöü]+|\d{1,2}\.)\s*\d{4})?",
@@ -276,7 +279,8 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
                 explicit = target_sr is not None
                 if target_sr is None:
                     target_sr = sr_f
-                records.append((sr_f, b_idx, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit))
+                para = (m_f.group(2) or "").lower()
+                records.append((sr_f, b_idx, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit, para))
 
     # An amending decree's transitional clause is inserted verbatim into every act it amends, so an
     # identical clause (same wording up to the full "in der Fassung vom <day month year>" date) can be
@@ -287,7 +291,7 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
     # amending decree; e.g. the 2027 CO2/EnG decree in SR 641.71 and SR 730.0). Unrelated acts with
     # the same self-referencing wording keep their own clause.
     explicit_groups: dict[tuple[str, str], set[tuple[str, int]]] = defaultdict(set)
-    for holder, blk, seg, _a, t, ex in records:
+    for holder, blk, seg, _a, t, ex, _p in records:
         if ex:
             explicit_groups[(seg, t)].add((holder, blk))
     linked: dict[tuple[str, int], set[tuple[str, int]]] = defaultdict(set)
@@ -295,15 +299,16 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
         for hb in group:
             linked[hb] |= group
     self_groups: dict[str, set[tuple[str, int]]] = defaultdict(set)
-    for holder, blk, seg, _a, _t, ex in records:
+    for holder, blk, seg, _a, _t, ex, _p in records:
         if not ex:
             self_groups[seg].add((holder, blk))
-    for holder, blk, seg, a, t, ex in records:
+    for holder, blk, seg, a, t, ex, para in records:
         if ex:
             holders = {h for h, _b in explicit_groups[(seg, t)]}
         else:
             holders = {holder} | {h for h, b in self_groups[seg] if (h, b) in linked[(holder, blk)]}
-        preserved.setdefault((t, a), set()).update(holders)
+        # a whole-article clause covers every subdivision; a paragraph clause only its paragraph
+        preserved.setdefault((t, a, para) if para else (t, a), set()).update(holders)
     return preserved
 
 
@@ -740,6 +745,22 @@ def emit_upcoming_lean(
     return verified_cases, verified_fault_keys
 
 
+def incomplete_parity_future(future_srs, fut_by_lang: dict, catalog: dict) -> tuple[set[str], set[str]]:
+    """Acts whose scheduled trilingual comparison is incomplete, and the subset with mismatched dates.
+
+    Incomplete: an FR or IT future text is missing, or the three texts take effect on different dates
+    (Fedlex selects each language's earliest scheduled text on its own, so they can be different
+    consolidations). Such acts count neither as introducing nor as resolving a parity finding."""
+    missing = {sr for sr in future_srs if sr not in fut_by_lang["fr"] or sr not in fut_by_lang["it"]}
+    mismatched = set()
+    for sr in future_srs:
+        by_lang = catalog["active_by_sr"].get(sr, {}).get("future_date_by_lang") or {}
+        dates = [by_lang.get(lang) for lang in ("de", "fr", "it")]
+        if all(dates) and len(set(dates)) > 1:
+            mismatched.add(sr)
+    return missing | mismatched, mismatched
+
+
 def main():
     t0 = time.time()
     data_dir = ROOT / "data"
@@ -765,13 +786,10 @@ def main():
 
     future_srs = sorted(set(fut_by_lang["de"].keys()) & set(cur_by_lang["de"].keys()))
     future_srs_set = set(future_srs)
-    missing_lang_future = {
-        sr for sr in future_srs
-        if sr not in fut_by_lang["fr"] or sr not in fut_by_lang["it"]
-    }
+    missing_lang_future, mismatched_date_future = incomplete_parity_future(future_srs, fut_by_lang, catalog)
     print(
         f"Loaded {len(cur_by_lang['de'])} live DE acts and {len(future_srs)} acts with scheduled future consolidations "
-        f"(FR={len(fut_by_lang['fr'])}, IT={len(fut_by_lang['it'])}, missing-lang-future={sorted(missing_lang_future)})",
+        f"(FR={len(fut_by_lang['fr'])}, IT={len(fut_by_lang['it'])}, missing-lang-future={sorted(missing_lang_future)}, of which date-mismatched={sorted(mismatched_date_future)})",
         flush=True,
     )
 
@@ -818,6 +836,7 @@ def main():
         df.check_numbering_gaps_and_dups(doc, post_faults)
     _, _ = df.check_references(post_de, post_lookups, catalog, post_faults)
     # Skip trilingual parity for acts lacking a scheduled FR/IT future XML (e.g., AMZV 812.212.22, NBG 951.11)
+    # or whose three future texts take effect on different dates
     post_by_lang_parity = {
         lang: {sr: doc for sr, doc in post_by_lang[lang].items() if sr not in missing_lang_future}
         for lang in ("de", "fr", "it")
@@ -866,7 +885,7 @@ def main():
         ):
             excluded_sunsetting_callers += 1
             continue
-        if is_ref_like and f["sr"] in transitional_covered.get((dst_sr, dst_art), ()):
+        if is_ref_like and ri.savings_covers(transitional_covered, dst_sr, dst_art, ev.get("path", "") or "", f["sr"]):
             excluded_transitional_savings += 1
             continue
         if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:

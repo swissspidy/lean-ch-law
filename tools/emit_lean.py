@@ -6,6 +6,7 @@ import contextlib
 import json
 import re
 import shutil
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -75,7 +76,8 @@ def publish_outputs():
     replaced, a rename for a stale file being deleted) before it is changed. If any step fails,
     every changed destination is restored from its backup or removed if it is new, and every temp
     and backup file is removed, including a partly written one: each is tracked before its write
-    starts. Only the removal of the backups after a complete publish is best effort, since the new
+    starts. A backup whose restore fails is kept and named in the error, as it then holds the only
+    copy of that destination's previous output. Only the removal of the backups after a complete publish is best effort, since the new
     output set is already in place then."""
     changes = [(path, content) for path, content in sorted(_PENDING_WRITES.items())
                if not (path.exists() and path.read_text(encoding="utf-8") == content)]
@@ -106,16 +108,29 @@ def publish_outputs():
                 backups[path] = bak
                 path.replace(bak)
                 changed.append(path)
-    except BaseException:
+    except BaseException as exc:
+        unrestored: dict[Path, Path] = {}
         for path in reversed(changed):
-            with contextlib.suppress(OSError):
+            try:
                 if path in backups:
                     backups[path].replace(path)
                 else:
                     path.unlink(missing_ok=True)
+            except OSError:
+                if path in backups:
+                    unrestored[path] = backups[path]
+        kept = set(unrestored.values())
         for leftover in [*temps, *backups.values()]:
+            if leftover in kept:
+                continue  # the only copy of that destination's previous output
             with contextlib.suppress(OSError):
                 leftover.unlink(missing_ok=True)
+        if unrestored:
+            note = "rollback could not restore " + ", ".join(
+                f"{path} (previous output kept in {bak})" for path, bak in sorted(unrestored.items()))
+            if hasattr(exc, "add_note"):
+                exc.add_note(note)
+            print(f"[emit_lean] ERROR: {note}", file=sys.stderr)
         raise
     for bak in backups.values():
         with contextlib.suppress(OSError):

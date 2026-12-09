@@ -936,13 +936,13 @@ def _last_sentence_prefix(s: str) -> str:
 # Comma-separated article list continuing a citation: "Art. 3, 7 und 9 des …" (the citation pattern
 # itself stops at the comma, so the record covers Art. 3 only). Recorded as `list_arts` for the
 # repeal-impact scan; it does not create extra references. Only bare article numbers, ending in a
-# conjunction, and followed by an act designation, a verb or punctuation (not a unit or a noun).
-# An act abbreviation needs at least two capitals ("ZGB", "StGB"), checked case-sensitively in
-# every language.
+# conjunction, and followed by an act designation, a verb, punctuation (including a colon) or the
+# end of text, not a unit or a noun. A capitalized word after the list (group `ab`) counts only if
+# the act-abbreviation resolver knows it ("StGB", "Cst"; not "CHF").
 _ART_COMMA_LIST_RE = {
     lang: re.compile(
         rf"^((?:\s*,\s*{ART_NUM_PAT})+\s*,?\s*(?:{conj})\s+{ART_NUM_PAT})"
-        rf"(?=\s*(?:{follow}|\[\[SR:|[.;,)]|$|(?-i:[A-ZÄÖÜ][A-Za-zÄÖÜäöü]*[A-ZÄÖÜ][\w-]*\b)))",
+        rf"(?=\s*(?:{follow}|\[\[SR:|[.;:,)]|$|(?-i:(?P<ab>[A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöüéèêà0-9-]{{1,14}}))\b))",
         re.IGNORECASE if lang != "de" else 0,
     )
     for lang, conj, follow in (
@@ -1648,6 +1648,9 @@ def extract_citations_from_text(
         m_list = None
         if not dst_sub and not is_range:
             m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
+            if m_list and m_list.group("ab") and not _resolve_spaced_abbr(
+                    m_list.group("ab"), text[m.end() + m_list.end("ab"): m.end() + m_list.end("ab") + 12], local_abbrs):
+                m_list = None  # a unit or an ordinary noun after the numbers, not an act abbreviation
         if m_list and dst_sr == own_sr and not (same_m or (resolved_maybe and dst_sr == own_sr)):
             after_list = text[m.end() + m_list.end(1):]
             m_list_sr = _DIRECT_SR_RE[lang].match(after_list[:200]) if "[[SR:" in after_list[:200] else None
@@ -2566,6 +2569,21 @@ def build_global_abbr_map(catalog: dict, lang: str) -> dict[str, str]:
     return res
 
 
+def xml_matches_catalog(xml_path: Path, meta: dict, lang: str) -> bool:
+    """False if the XML carries a download marker (`<file>.url`, written by fetch_fedlex) for a URL
+    the catalog no longer lists for this act and language (live or scheduled text): a refresh
+    re-pointed the act and the replacement was not fetched. Files without a marker are accepted."""
+    marker = xml_path.with_name(xml_path.name + ".url")
+    try:
+        url = marker.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return True
+    except (OSError, UnicodeDecodeError):
+        return False
+    listed = {(meta.get("xml") or {}).get(lang), (meta.get("future_xml") or {}).get(lang)}
+    return url in listed
+
+
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser()
@@ -2600,18 +2618,34 @@ def main():
         total_cits = 0
         errors = 0
 
+        produced: set[str] = set()
+        stale_inputs = 0
         for f in files:
             sr = f.stem
             meta = catalog["active_by_sr"].get(sr, {"titles": {}, "abbrs": {}})
+            if not xml_matches_catalog(f, meta, lang):
+                stale_inputs += 1
+                print(f"  SKIP {lang}/{f.name}: downloaded from a URL the catalog no longer lists", file=sys.stderr)
+                continue
             try:
                 doc = parse_xml_file(f, sr, lang, abbr_map, meta)
                 (out_lang_dir / f"{sr}.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+                produced.add(sr)
                 total_arts += len(doc["articles"])
                 total_subs += sum(len(a["subs"]) for a in doc["articles"])
                 total_cits += sum(len(a["citations"]) for a in doc["articles"])
             except Exception as e:
                 errors += 1
                 print(f"  ERROR parsing {lang}/{f.name}: {e}", file=sys.stderr)
+        # Parsed output mirrors the XML just parsed: a JSON whose XML is gone (a failed replacement
+        # download), stale or unparsable would otherwise be read as the current text.
+        removed = 0
+        for old_json in out_lang_dir.glob("*.json"):
+            if old_json.stem not in produced:
+                old_json.unlink()
+                removed += 1
+        if removed or stale_inputs:
+            print(f"[{lang}] removed {removed} parsed file(s) without a current XML ({stale_inputs} stale download(s))", flush=True)
 
         print(f"[{lang}] parsed {len(files)} acts ({errors} err): {total_arts:,} articles, {total_subs:,} subdivisions, {total_cits:,} citations ({time.time()-t0:.1f}s)", flush=True)
 

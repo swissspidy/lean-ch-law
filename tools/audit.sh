@@ -688,7 +688,7 @@ def repeal_impact_lean_scan(text: str) -> tuple[set[tuple[str, str]], int]:
     pairs = set()
     for m_h in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", code, flags=re.S):
         for m_s in re.finditer(r'src := "([^"]+)"', m_h.group(2)):
-            pairs.add((m_h.group(1), re.sub(r" Abs\. \S+$", "", m_s.group(1))))
+            pairs.add((m_h.group(1), m_s.group(1)))
     n_thm = len(re.findall(r"^theorem repeal_impact_[0-9A-Za-z_]+_exact\b", code, flags=re.M))
     return pairs, n_thm
 

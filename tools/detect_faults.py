@@ -1662,14 +1662,15 @@ _INGRESS_ART_TOK = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octie
 _INGRESS_SUB_TOK = r"\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])?"
 _INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?\b"
 _INGRESS_BST_OPT = rf"(?:\s*(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
-_INGRESS_ZIFF_OPT = r"(?:\s*(?:Ziff\.|Ziffern|Ziffer)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+)*)?"
 # A listed number followed by its own subdivision ("…, 7 Abs. 1") is the next article, not a paragraph.
 # (letters or items may follow a listed paragraph: "Absätze 1 und 2 Buchstabe a")
 _INGRESS_NOT_SUBDIV = r"(?!\w|\s*(?:Abs\.|Absatz|Absätze))"
+# Item numbers: "Ziff. 3 und 7 Abs. 1" ends the list at 3 (7 is the next article, with its paragraph).
+_INGRESS_ZIFF_OPT = rf"(?:\s*(?:Ziff\.|Ziffern|Ziffer)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+{_INGRESS_NOT_SUBDIV})*)?"
 _INGRESS_ITEM_RE = re.compile(
     rf"\b({_INGRESS_ART_TOK})\b"
     rf"(?:\s+(?:"
-    rf"(Absätze)\s+({_INGRESS_SUB_TOK}{_INGRESS_BST_OPT}(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})+)"
+    rf"(Absätze)\s+({_INGRESS_SUB_TOK}{_INGRESS_BST_OPT}(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*)"
     rf"|(Absatz)\s+({_INGRESS_SUB_TOK})"
     rf"|(Abs\.)\s+({_INGRESS_SUB_TOK}(?:"
     rf"(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})+\s*(?:und|sowie)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}"
@@ -1768,7 +1769,7 @@ _INGRESS_LETTERS_RE = re.compile(
 )
 
 
-_INGRESS_ZIFF_TAIL_RE = re.compile(r"(?:Ziff\.|Ziffern|Ziffer)\s+(\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+)*)\s*$", re.IGNORECASE)
+_INGRESS_ZIFF_TAIL_RE = re.compile(rf"(?:Ziff\.|Ziffern|Ziffer)\s+(\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+{_INGRESS_NOT_SUBDIV})*)\s*$", re.IGNORECASE)
 
 
 def _ingress_letters(block: str) -> list[str]:

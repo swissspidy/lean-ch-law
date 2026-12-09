@@ -172,7 +172,7 @@ def test_audit_repeal_impact_scan_ignores_commented_sections():
     live = section.format(a="900_1", s="900.11")
     dead = "/-\n" + section.format(a="900_2", s="900.12") + "-/\n-- " + section.format(a="900_3", s="900.13").replace("\n", "\n-- ")
     pairs, n_thm = scan(live + dead)
-    assert pairs == {("900_1", "SR 900.11 Art. 1")}
+    assert pairs == {("900_1", "SR 900.11 Art. 1 Abs. 2")}  # the citing subdivision is part of the site
     assert n_thm == 1
 
 
@@ -304,3 +304,70 @@ def test_emit_lean_publish_rolls_back_every_failure(tmp_path, monkeypatch, fail_
     finally:
         el._PENDING_WRITES.clear()
         el._PENDING_DELETES.clear()
+
+
+def test_emit_lean_publish_keeps_backup_it_cannot_restore(tmp_path, monkeypatch, capsys):
+    """B's replacement fails after A was replaced; restoring A fails too. A's backup is then the
+    only copy of its previous output: it is kept and named, and every other leftover is removed."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    a, b = tmp_path / "A.lean", tmp_path / "B.lean"
+    a.write_text("old a\n", encoding="utf-8")
+    b.write_text("old b\n", encoding="utf-8")
+    real_replace = Path.replace
+
+    def replace(self, target):
+        if self.name == "B.lean.tmp":
+            raise OSError("busy")
+        if self.name == "A.lean.bak":
+            raise OSError("restore failed")
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    try:
+        el.write_if_changed(a, "new a\n")
+        el.write_if_changed(b, "new b\n")
+        with pytest.raises(OSError) as info:
+            el.publish_outputs()
+        monkeypatch.undo()
+        names = {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+        assert names == {"A.lean": "new a\n", "A.lean.bak": "old a\n", "B.lean": "old b\n"}
+        notes = " ".join(getattr(info.value, "__notes__", []))
+        assert "A.lean.bak" in notes
+        assert "A.lean.bak" in capsys.readouterr().err
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_fetch_cache_unreadable_marker_is_a_miss(tmp_path):
+    dest = tmp_path / "101.xml"
+    dest.write_text("<akomaNtoso><act/></akomaNtoso>", encoding="utf-8")
+    ff._url_marker(dest).write_bytes(b"\xff\xfe\x00bad")
+    assert ff.cached_xml_ok("https://x/a.xml", dest) is False
+    ff._url_marker(dest).unlink()
+    ff._url_marker(dest).mkdir()  # a directory in its place: reading raises OSError
+    assert ff.cached_xml_ok("https://x/a.xml", dest) is False
+
+
+def test_parse_output_mirrors_current_xml(tmp_path, monkeypatch):
+    """A failed replacement download leaves no XML; its old parsed JSON must not survive, and an XML
+    fetched from a URL the catalog no longer lists is not parsed."""
+    import sys as _sys
+    import parse_akn as pa
+    data = tmp_path / "data"
+    (data / "xml" / "de").mkdir(parents=True)
+    (data / "parsed" / "de").mkdir(parents=True)
+    (data / "parsed" / "de" / "900.1.json").write_text("{}", encoding="utf-8")  # its XML is gone
+    old = data / "xml" / "de" / "900.2.xml"
+    old.write_text("<akomaNtoso/>", encoding="utf-8")
+    (data / "xml" / "de" / "900.2.xml.url").write_text("https://x/old.xml\n", encoding="utf-8")
+    (data / "parsed" / "de" / "900.2.json").write_text("{}", encoding="utf-8")
+    cat = {"active_by_sr": {"900.2": {"domestic": True, "titles": {}, "abbrs": {},
+                                      "xml": {"de": "https://x/new.xml"}}}}
+    (data / "catalog.json").write_text(json.dumps(cat), encoding="utf-8")
+    assert pa.xml_matches_catalog(old, cat["active_by_sr"]["900.2"], "de") is False
+    assert pa.xml_matches_catalog(old, {"future_xml": {"de": "https://x/old.xml"}}, "de") is True
+    monkeypatch.setattr(_sys, "argv", ["parse_akn.py", "--data-dir", str(data), "--langs", "de"])
+    pa.main()
+    assert list((data / "parsed" / "de").glob("*.json")) == []

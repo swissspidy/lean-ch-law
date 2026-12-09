@@ -69,8 +69,14 @@ def _world(extra_cur=None, extra_fut=None, extra_meta=None, transitional=None):
     return diffs, cur, fut, {"active_by_sr": meta}, dict(transitional or {})
 
 
+def _art_site(site):
+    """A report row's citing site without the citing subdivision ("SR 1 Art. 2 Abs. 3" -> "SR 1 Art. 2")."""
+    return re.sub(r" Abs\. \S+$", "", site)
+
+
 def _status(res, src_site, target):
-    hits = [e["status"] for e in res["entries"] if e["src_site"] == src_site and e["target"] == target]
+    hits = [e["status"] for e in res["entries"]
+            if src_site in (e["src_site"], _art_site(e["src_site"])) and e["target"] == target]
     assert len(hits) == 1, (src_site, target, res["entries"])
     return hits[0]
 
@@ -300,7 +306,7 @@ def test_repeal_impact_lean_hits_match_json(future_amendments, repo_root):
     lean_pairs = set()
     for m in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", txt, flags=re.S):
         for s in re.finditer(r'src := "([^"]+)"', m.group(2)):
-            lean_pairs.add((m.group(1), re.sub(r" Abs\. \S+$", "", s.group(1))))
+            lean_pairs.add((m.group(1), s.group(1)))
     json_pairs = {(re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"])
                   for e in _entries(future_amendments) if e["via"] == "citation"}
     assert lean_pairs == json_pairs
@@ -698,3 +704,91 @@ def test_repeal_impact_review_round_six(tmp_path, monkeypatch):
     meta["900.2"] = _meta()
     res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
     assert [x["other_live_bases_at_repeal"] for x in res["entries"] if x["via"] == "ingress"] == [1]
+
+
+def test_repeal_impact_review_round_seven(tmp_path):
+    import detect_faults as df
+    import lint_upcoming as lu
+    import parse_akn
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    # Ingress lists stop before the next article: "Absätze 2 und 7 Abs. 1", "Ziff. 3 und 7 Abs. 1"
+    assert df.ingress_items_with_paths("5 Absätze 2 und 7 Abs. 1") == [("5", ["2"], ["2"]), ("7", ["1"], ["1"])]
+    assert df.ingress_items_with_paths("5 Absätze 2 und 3") == [("5", ["2", "3"], ["2", "3"])]
+    assert df.ingress_items_with_paths("5 Absatz 2 Ziff. 3 und 7 Abs. 1") == [("5", ["2"], ["2/3"]), ("7", ["1"], ["1"])]
+    assert df.ingress_items_with_paths("5 Absatz 2 Ziff. 3 und 7") == [("5", ["2"], ["2/3", "2/7"])]
+
+    # comma lists: a colon ends the list; an abbreviation counts only if the resolver knows it
+    def cites(text, lang="de", abbrs=None):
+        body = make_para_xml("art_1", "1", text)
+        xml_path = tmp_path / "l.xml"
+        xml_path.write_text(make_akn_xml(articles_xml=make_article_xml("art_1", "<b>Art. 1</b>", body_xml=body),
+                                         sr="900.60"), encoding="utf-8")
+        doc = parse_akn.parse_xml_file(xml_path, "900.60", lang, abbrs or {}, {})
+        return [(c["dst_sr"], c["dst_art"], c.get("list_arts")) for a in doc["articles"] for c in a["citations"]]
+    assert cites("Es gelten Art. 3, 7 und 9: Die Behörde prüft den Antrag.") == [("900.60", "3", ["7", "9"])]
+    assert cites("Les art. 3, 7 et 9 Cst s'appliquent.", "fr", {"Cst": "101"}) == [("101", "3", ["7", "9"])]
+    assert cites("Es gelten Art. 3, 7 und 9 CHF Gebühr.") == [("900.60", "3", None)]
+
+    # future texts with different effective dates per language are not compared
+    fut_by_lang = {lang: {"900.1": {}, "900.2": {}} for lang in ("de", "fr", "it")}
+    cat = {"active_by_sr": {"900.1": {"future_date_by_lang": {"de": "2027-01-01", "fr": "2027-01-01", "it": "2027-07-01"}},
+                            "900.2": {"future_date_by_lang": {"de": "2027-01-01", "fr": "2027-01-01", "it": "2027-01-01"}}}}
+    assert lu.incomplete_parity_future(["900.1", "900.2"], fut_by_lang, cat) == ({"900.1"}, {"900.1"})
+
+    # a savings clause for Abs. 1 is keyed by its paragraph and covers only that paragraph
+    xml_dir = tmp_path / "fut"
+    xml_dir.mkdir()
+    (xml_dir / "900.70.xml").write_text(
+        "<akomaNtoso><transitional><p>Artikel 5 Absatz 1 dieses Gesetzes in der Fassung vom 1. Januar 2020 "
+        "bleibt anwendbar.</p></transitional></akomaNtoso>", encoding="utf-8")
+    pres = lu._collect_transitional_preserved(xml_dir, {"active_by_sr": {}})
+    assert pres == {("900.70", "5", "1"): {"900.70"}}
+    cov = {("900.70", "5", "1"): {"900.71"}, ("900.70", "6"): {"900.71"}}
+    assert ri.savings_covers(cov, "900.70", "5", "1/a", "900.71")
+    assert not ri.savings_covers(cov, "900.70", "5", "2", "900.71")
+    assert not ri.savings_covers(cov, "900.70", "5", "", "900.71")
+    assert ri.savings_covers(cov, "900.70", "6", "3", "900.71")
+
+    # a caller re-pointed to a new live "1/a" of the target is updated, even though "1/a" aliased the
+    # removed direct letter "a" in the baseline; a caller still naming "a" breaks
+    tgt = _art("5")
+    tgt["subs"] = [("a", "inForce"), ("b", "inForce")]
+    fut_t = _art("5")
+    fut_t["subs"] = [("1", "inForce"), ("1/a", "inForce"), ("2", "inForce")]
+    cur = {"900.1": _doc("900.1", [tgt]),
+           "900.81": _doc("900.81", [_art("1", [_cit("900.1", "5", "a")])]),
+           "900.82": _doc("900.82", [_art("1", [_cit("900.1", "5", "a")])])}
+    fut = {"900.1": _doc("900.1", [fut_t]),
+           "900.81": _doc("900.81", [_art("1", [_cit("900.1", "5", "1/a")])]),
+           "900.82": _doc("900.82", [_art("1", [_cit("900.1", "5", "a")])])}
+    meta = {sr: _meta(future_date="2027-01-01") for sr in cur}
+    diffs = {"900.1": {"repealed_arts": [], "removed_arts": [], "repealed_subs": [("5", "a")]}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    assert sorted((e["src_sr"], e["status"]) for e in res["entries"]) == [("900.81", "caller_updated"), ("900.82", "breaks")]
+
+    # one row per citing subdivision; repeated mentions from one subdivision count once
+    c_a, c_a2, c_c = (dict(_cit(TARGET, "5"), src_path=p) for p in ("a", "a", "c"))
+    caller = _art("35", [c_a, c_a2, c_c])
+    caller["subs"] = [("a", "inForce"), ("c", "inForce")]
+    diffs, cur, fut, cat, trans = _world(extra_cur={"900.90": _doc("900.90", [caller])})
+    cat["active_by_sr"]["900.90"] = _meta()
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    assert sorted(e["src_site"] for e in res["entries"] if e["src_sr"] == "900.90") == [
+        "SR 900.90 Art. 35 Abs. a", "SR 900.90 Art. 35 Abs. c"]
+
+    # an Ingress base numbered only in the parent's final provisions counts as a live alternative
+    pre = "gestützt auf die Artikel 5 und 141 des Testgesetzes [[SR:900.1]], verordnet:"
+    cur = {"900.1": _doc("900.1", [_art("5"), _art("141", part="disp_u1")]),
+           "900.91": _doc("900.91", [_art("1")], pre, ["900.1"])}
+    for d in cur.values():
+        for a in d["articles"]:
+            a["expanded_nums"] = [a["num"]]
+    fut = {"900.1": _doc("900.1", [_art("5", status="repealed"), dict(_art("141", part="disp_u1"), expanded_nums=["141"])])}
+    meta = {sr: _meta() for sr in cur}
+    meta["900.1"] = _meta(future_date="2027-01-01")
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    ing = [e for e in res["entries"] if e["via"] == "ingress"]
+    assert [(e["target"], e["other_live_bases"], e["other_live_bases_at_repeal"]) for e in ing] == [
+        ("SR 900.1 Art. 5", 1, 1)]
