@@ -1882,7 +1882,7 @@ theorem repeal_impact_173_41_exact : impacted repealed_173_41 cands_173_41 = hit
 theorem repeal_impact_173_41_count : (impacted repealed_173_41 cands_173_41).length = 0 := by
   rw [repeal_impact_173_41_exact]; rfl
 
--- SR 232.14: 16 repealed provision(s), 249 candidate citation(s), 14 hit(s).
+-- SR 232.14: 16 repealed provision(s), 250 candidate citation(s), 14 hit(s).
 def repealed_232_14 : List Target := [
   { art := "25", sub := [] },
   { art := "64", sub := [] },
@@ -2147,6 +2147,7 @@ def cands_232_14_1 : List Cite := [
   { src := "SR 232.141 Art. 121 Abs. 1", art := "133", sub := ["2"] },
   { src := "SR 232.141 Art. 124 Abs. 3", art := "13", sub := [] },
   { src := "SR 232.141 Art. 125a Abs. 1", art := "138", sub := ["d"] },
+  { src := "SR 232.141 Art. 127b Abs. 2/b", art := "140n", sub := ["1", "a"] },
   { src := "SR 232.141 Art. 127b Abs. 2/c", art := "140n", sub := ["1", "a"] },
   { src := "SR 232.141 Art. 127b Abs. 2/d", art := "140n", sub := ["1", "b"] },
   { src := "SR 232.141 Art. 127c Abs. 2/a", art := "140n", sub := ["1", "a"] },
@@ -2184,7 +2185,7 @@ theorem repeal_impact_232_14_1 : impacted repealed_232_14 cands_232_14_1 = hits_
 def cands_232_14 : List Cite := cands_232_14_0 ++ cands_232_14_1
 def hits_232_14 : List Cite := hits_232_14_0 ++ hits_232_14_1
 
-/-- SR 232.14: exactly 14 of the 249 candidate citations hit a repealed provision. -/
+/-- SR 232.14: exactly 14 of the 250 candidate citations hit a repealed provision. -/
 theorem repeal_impact_232_14_exact : impacted repealed_232_14 cands_232_14 = hits_232_14 := by
   simp only [cands_232_14, hits_232_14, impacted_append, repeal_impact_232_14_0, repeal_impact_232_14_1]
 theorem repeal_impact_232_14_count : (impacted repealed_232_14 cands_232_14).length = 14 := by

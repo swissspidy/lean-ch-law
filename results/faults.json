@@ -572,7 +572,17 @@
       "dst_eid": "art_32_35",
       "dst_art": "32-35",
       "path": "",
-      "cited_path": "2/a"
+      "cited_path": "2/a",
+      "cited_paths": [
+        "",
+        "2/a",
+        "2/b"
+      ],
+      "src_paths": [
+        "b",
+        "c",
+        "d"
+      ]
     }
   },
   {
@@ -679,7 +689,11 @@
       "dst_eid": "art_8_9",
       "dst_art": "8und9",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1",
+        "2"
+      ]
     }
   },
   {
@@ -1309,7 +1323,15 @@
       "dst_eid": "art_27",
       "dst_art": "27",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "2"
+      ],
+      "src_paths": [
+        "",
+        "a"
+      ]
     }
   },
   {
@@ -1377,7 +1399,19 @@
       "dst_eid": "art_33_34",
       "dst_art": "33und34",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "1",
+        "1/c",
+        "2"
+      ],
+      "src_paths": [
+        "2",
+        "2/a",
+        "2/b",
+        "3"
+      ]
     }
   },
   {
@@ -1558,7 +1592,11 @@
       "dst_eid": "art_88_g_88_j",
       "dst_art": "88g-88j",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "2",
+        "3"
+      ]
     }
   },
   {
@@ -1708,7 +1746,15 @@
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "6"
+      ],
+      "src_paths": [
+        "3",
+        "4"
+      ]
     }
   },
   {
@@ -1731,7 +1777,15 @@
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "6"
+      ],
+      "src_paths": [
+        "3",
+        "4"
+      ]
     }
   },
   {
@@ -1777,7 +1831,15 @@
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "6"
+      ],
+      "src_paths": [
+        "3",
+        "4"
+      ]
     }
   },
   {
@@ -2431,26 +2493,6 @@
     "sr": "232.141",
     "dst_sr": "232.141",
     "abbr": "PatV",
-    "site": "SR 232.141 Art. 127b Abs. 2/b",
-    "art_eid": "art_127_b",
-    "art_num": "127b",
-    "part": "",
-    "quote": "den Nachweis, wann das Gesuch um Zulassung des Arzneimittels für die Schweiz mit dem Erzeugnis und dem zugehörigen pädiatrischen Prüfkonzept (Art. 140n Abs. 1 Bst a PatG) eingereicht wurde;",
-    "detail": "Cites 'Art. 140n Abs. 1 Bst' -> SR 232.141 Art. 140n, which does not exist in SR 232.141 (PatV).",
-    "evidence": {
-      "type": "missingArt",
-      "dst_sr": "232.141",
-      "dst_art": "140n",
-      "cited_path": "1"
-    }
-  },
-  {
-    "kind": "danglingRef",
-    "family": "reference",
-    "basis": "proved",
-    "sr": "232.141",
-    "dst_sr": "232.141",
-    "abbr": "PatV",
     "site": "SR 232.141 Art. 133 Abs. 2",
     "art_eid": "art_133",
     "art_num": "133",
@@ -3039,7 +3081,11 @@
       "dst_eid": "art_37_39",
       "dst_art": "37-39",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1/a",
+        "1/f"
+      ]
     }
   },
   {
@@ -3418,7 +3464,11 @@
       "dst_eid": "art_4_5",
       "dst_art": "4und5",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1/b",
+        "1/c"
+      ]
     }
   },
   {
@@ -4358,7 +4408,15 @@
       "dst_eid": "art_44",
       "dst_art": "44",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "3"
+      ],
+      "src_paths": [
+        "2",
+        "2/b"
+      ]
     }
   },
   {
@@ -4445,7 +4503,15 @@
       "dst_eid": "art_11",
       "dst_art": "11",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "cited_paths": [
+        "",
+        "3"
+      ],
+      "src_paths": [
+        "1",
+        "2"
+      ]
     }
   },
   {
@@ -4732,7 +4798,11 @@
       "dst_eid": "art_4",
       "dst_art": "4",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "2",
+        "5"
+      ]
     }
   },
   {
@@ -5021,7 +5091,16 @@
       "type": "missingArt",
       "dst_sr": "101",
       "dst_art": "36bis",
-      "cited_path": "4"
+      "cited_path": "4",
+      "src_paths": [
+        "1",
+        "1/a",
+        "2"
+      ],
+      "cited_paths": [
+        "",
+        "4"
+      ]
     }
   },
   {
@@ -5041,7 +5120,15 @@
       "type": "missingArt",
       "dst_sr": "101",
       "dst_art": "36ter",
-      "cited_path": "1/e"
+      "cited_path": "1/e",
+      "cited_paths": [
+        "1/e",
+        "1/f"
+      ],
+      "src_paths": [
+        "1/b",
+        "1/c"
+      ]
     }
   },
   {
@@ -5561,7 +5648,11 @@
       "dst_eid": "art_92",
       "dst_art": "92",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1/11",
+        "1/5"
+      ]
     }
   },
   {
@@ -6418,7 +6509,11 @@
       "dst_eid": "art_12",
       "dst_art": "12",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1",
+        "2"
+      ]
     }
   },
   {
@@ -6549,7 +6644,11 @@
       "type": "missingArt",
       "dst_sr": "220",
       "dst_art": "341bis",
-      "cited_path": "1"
+      "cited_path": "1",
+      "cited_paths": [
+        "1",
+        "2"
+      ]
     }
   },
   {
@@ -6706,7 +6805,11 @@
       "dst_eid": "art_54",
       "dst_art": "54",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1",
+        "2"
+      ]
     }
   },
   {
@@ -7251,7 +7354,12 @@
       "dst_eid": "art_50_d_50_g",
       "dst_art": "50d-50g",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1/d",
+        "1/e",
+        "1/f"
+      ]
     }
   },
   {
@@ -7456,7 +7564,11 @@
       "dst_eid": "art_82",
       "dst_art": "82",
       "path": "",
-      "cited_path": ""
+      "cited_path": "",
+      "src_paths": [
+        "1",
+        "4"
+      ]
     }
   },
   {
@@ -8505,7 +8617,11 @@
       "type": "missingArt",
       "dst_sr": "958.11",
       "dst_art": "73a",
-      "cited_path": "1/b"
+      "cited_path": "1/b",
+      "src_paths": [
+        "a",
+        "b"
+      ]
     }
   },
   {
