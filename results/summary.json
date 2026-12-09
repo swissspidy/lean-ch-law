@@ -2,7 +2,7 @@
   "acts_de": 2128,
   "acts_trilingual": 2128,
   "articles_de": 74408,
-  "subdivisions_de": 277357,
+  "subdivisions_de": 277356,
   "total_faults": 697,
   "by_basis": {
     "extracted": 134,
@@ -10,9 +10,9 @@
     "proved": 514
   },
   "by_family": {
-    "numbering": 110,
+    "numbering": 102,
     "outdated": 85,
-    "parity": 181,
+    "parity": 189,
     "reference": 303,
     "wording": 18
   },
@@ -22,7 +22,7 @@
     "designationGap": 2,
     "duplicateDesignation": 5,
     "expired": 24,
-    "labelMarkupDefect": 103,
+    "labelMarkupDefect": 95,
     "punctuation": 18,
     "refToInactive": 193,
     "staleName": 23,
@@ -33,7 +33,7 @@
     "trilingualNumMismatch": 11,
     "trilingualPenalMismatch": 2,
     "trilingualRefMismatch": 117,
-    "trilingualSubMismatch": 37
+    "trilingualSubMismatch": 45
   },
   "graph_stats": {
     "valid_refs": 52026,
@@ -64,10 +64,6 @@
       },
       {
         "target": "SR 220 Art. 752 (repealed)",
-        "count": 5
-      },
-      {
-        "target": "SR 832.10 Art. 11-15 (repealed)",
         "count": 5
       },
       {
@@ -111,6 +107,10 @@
         "count": 3
       },
       {
+        "target": "SR 832.10 Art. 11-15 (repealed)",
+        "count": 3
+      },
+      {
         "target": "SR 120 Art. 11-13 (repealed)",
         "count": 2
       },
@@ -124,22 +124,6 @@
       },
       {
         "target": "SR 172.010.58 (repealed)",
-        "count": 2
-      },
-      {
-        "target": "SR 172.220.111.3 Art. 33und34 (repealed)",
-        "count": 2
-      },
-      {
-        "target": "SR 172.220.111.3 Art. 88g-88j (repealed)",
-        "count": 2
-      },
-      {
-        "target": "SR 172.220.111.3 Art. 34a (repealed)",
-        "count": 2
-      },
-      {
-        "target": "SR 172.220.142.2 Art. 62und63 (repealed)",
         "count": 2
       },
       {
@@ -157,10 +141,26 @@
       {
         "target": "SR 173.41 Art. 16 (repealed)",
         "count": 2
+      },
+      {
+        "target": "SR 173.71 Art. 50 (repealed)",
+        "count": 2
+      },
+      {
+        "target": "SR 311.0 Art. 37-39 (repealed)",
+        "count": 2
+      },
+      {
+        "target": "SR 341.1 Art. 1 (2/i) (missing)",
+        "count": 2
+      },
+      {
+        "target": "SR 311.0 Art. 100bis (missing)",
+        "count": 2
       }
     ]
   },
-  "elapsed_sec": 57.75,
+  "elapsed_sec": 57.92,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,

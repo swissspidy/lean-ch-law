@@ -23,11 +23,11 @@
   },
   "resolved_by_kind": {
     "danglingRef": 3,
-    "labelMarkupDefect": 13,
+    "labelMarkupDefect": 11,
     "refToInactive": 9,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 1,
-    "trilingualSubMismatch": 2
+    "trilingualSubMismatch": 4
   },
   "cross_act_unmodified_callers": 9,
   "cross_act_breakages": 9,
@@ -445,7 +445,7 @@
       "dst_sr": "142.31",
       "site": "SR 142.31 Art. 111c (1bis)",
       "art_eid": "art_111_c",
-      "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[FR]: La demande d’asile formée dans les cinq ans suivant l’entrée en force d’une décision d’asile et de renvoi est déposée par écrit et dûment motivée. Il n’y a pas de phase préparatoire. Les motifs de non",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -525,7 +525,7 @@
       "dst_sr": "210",
       "site": "SR 210 Art. 301a (4)",
       "art_eid": "art_301_a",
-      "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: Dieselbe Informationspflicht hat ein Elternteil, der seinen eigenen Wohnsitz wechseln will.",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -541,7 +541,7 @@
       "dst_sr": "220",
       "site": "SR 220 Art. 643 (3)",
       "art_eid": "art_643",
-      "detail": "Subdivision label '3' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '3' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: Sind jedoch bei der Gründung gesetzliche oder statutarische Vorschriften missachtet und dadurch die Interessen von Gläubigern oder Aktionären in erheblichem Masse gefährdet oder verletzt worden, so ka",
       "impact_type": "modified_act",
       "src_date_end": "2027-06-30",
@@ -749,7 +749,7 @@
       "dst_sr": "914.11",
       "site": "SR 914.11 Art. 4 (4/a)",
       "art_eid": "art_4",
-      "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 2 other diverging subdivisions: 4/b, 4/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 4/b, 4/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: eine berufliche Grundbildung als Landwirtin/Landwirt mit einem eidgenössischen Fähigkeitszeugnis nach Artikel 38 des Berufsbildungsgesetzes vom 13. Dezember 2002 (BBG);",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -977,7 +977,7 @@
       "abbr": "PatGG",
       "site": "SR 173.41 Art. 35 (2)",
       "art_eid": "art_35",
-      "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 22). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 22). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/72/de#art_35"
     },
@@ -988,7 +988,7 @@
       "abbr": "RAG",
       "site": "SR 221.302 Art. 29 (c)",
       "art_eid": "art_29",
-      "detail": "Subdivision label 'c' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label 'c' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/533/de#art_29"
     },
@@ -999,7 +999,7 @@
       "abbr": "",
       "site": "SR 641.71 Art. 28g (1/a)",
       "art_eid": "art_28_g",
-      "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_g"
     },
@@ -1010,7 +1010,7 @@
       "abbr": "VVNF",
       "site": "SR 784.102.11 Art. 7 (3/a)",
       "art_eid": "art_7",
-      "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/914/de#art_7"
     },
@@ -1032,7 +1032,7 @@
       "abbr": "KLV",
       "site": "SR 832.112.31 Art. 7c (1/a)",
       "art_eid": "art_7_c",
-      "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 1/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 1/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_7_c"
     },
@@ -1043,7 +1043,7 @@
       "abbr": "LwG",
       "site": "SR 910.1 Art. 153a (2/a)",
       "art_eid": "art_153_a",
-      "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/3033_3033_3033/de#art_153_a"
     },
@@ -1065,7 +1065,7 @@
       "abbr": "",
       "site": "SR 916.151.1 Art. 39a (1/1)",
       "art_eid": "art_39_a",
-      "detail": "Subdivision label '1/1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1/1' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/121/de#art_39_a"
     },
@@ -1087,18 +1087,18 @@
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 61 (2)",
       "art_eid": "art_61",
-      "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_61"
     },
     {
-      "kind": "labelMarkupDefect",
-      "family": "numbering",
+      "kind": "trilingualSubMismatch",
+      "family": "parity",
       "sr": "958.11",
       "abbr": "FinfraV",
-      "site": "SR 958.11 Art. 66 (1/a)",
+      "site": "SR 958.11 Art. 66 (2/a)",
       "art_eid": "art_66",
-      "detail": "Subdivision label '1/a' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 4 other diverging subdivisions: 1/b, 2, 2/a, 2/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision '2/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 4 other diverging subdivisions: 1/a, 1/b, 2, 2/b).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_66"
     },
@@ -1109,7 +1109,7 @@
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 70 (1)",
       "art_eid": "art_70",
-      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 2, 3, 4). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: 2, 3, 4). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_70"
     },
@@ -1120,7 +1120,7 @@
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 75 (1)",
       "art_eid": "art_75",
-      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_75"
     },
@@ -1131,7 +1131,7 @@
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 96 (1)",
       "art_eid": "art_96",
-      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_96"
     },
@@ -1147,13 +1147,13 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_97"
     },
     {
-      "kind": "labelMarkupDefect",
-      "family": "numbering",
+      "kind": "trilingualSubMismatch",
+      "family": "parity",
       "sr": "958.11",
       "abbr": "FinfraV",
-      "site": "SR 958.11 Art. 98 (1)",
+      "site": "SR 958.11 Art. 98 (a)",
       "art_eid": "art_98",
-      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 6 other diverging subdivisions: 2, 2/a, 2/b, 3, a (+1 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+      "detail": "Subdivision 'a' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 6 other diverging subdivisions: 1, 2, 2/a, 2/b, 3 (+1 more)).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_98"
     }
@@ -8185,5 +8185,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.18
+  "elapsed_sec": 61.18
 }

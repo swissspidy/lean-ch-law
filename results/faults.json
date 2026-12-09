@@ -7014,7 +7014,7 @@
     "art_num": "11",
     "part": "",
     "quote": "[DE]: Die von den Kommissionen und Delegationen beigezogenen Experten und Auskunftspersonen erhalten in der Regel die gleiche Entschädigung wie die Ratsmitglieder, sofern sie nicht im eigenen Interesse Ausk",
-    "detail": "Subdivision label '2' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -7226,7 +7226,7 @@
     "art_num": "116",
     "part": "",
     "quote": "[FR]: art. 10b, al. 1, 2, let. d, 3 et 8: protection de la santé et temps de travail pour les engagements effectués dans le cadre de plans de service fixes,",
-    "detail": "Subdivision label '2/a/1bis' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a/1bis' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -7523,7 +7523,7 @@
     "art_num": "35",
     "part": "",
     "quote": "[FR]: Le juge instructeur peut à tout moment faire appel à un juge ayant une formation technique, lequel a voix consultative.",
-    "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 22). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 22). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -7573,7 +7573,7 @@
     "art_num": "19",
     "part": "",
     "quote": "[FR]: Les dispositions de l’art. 6 sont applicables en ce qui concerne la partie spéciale du registre.",
-    "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -7703,7 +7703,7 @@
     "art_num": "29",
     "part": "",
     "quote": "[DE]: die Revisionsstelle.",
-    "detail": "Subdivision label 'c' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'c' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -7727,7 +7727,7 @@
     "art_num": "11b",
     "part": "",
     "quote": "[DE]: Ein Revisionsunternehmen ist zur Prüfung nach den Finanzmarktgesetzen ausreichend organisiert (Art. 9a Abs. 1 Bst. b RAG), wenn es:",
-    "detail": "Subdivision label '1' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -7777,7 +7777,7 @@
     "art_num": "16",
     "part": "",
     "quote": "[DE]: Die Aufsichtsbehörde kann zur Überprüfung der Umsetzung und der Einhaltung von vereinbarten Massnahmen oder von Anweisungen der Aufsichtsbehörde zur Wiederherstellung des ordnungsgemässen Zustands jed",
-    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -7826,7 +7826,7 @@
     "art_num": "18d",
     "part": "",
     "quote": "[FR]: les informations du requérant, de l’expéditeur, du déclarant, du possesseur ou du propriétaire des produits, en particulier son nom et son prénom ou la raison sociale ainsi que l’adresse;",
-    "detail": "Subdivision label '1/a' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 1/b, 1/c, 1/d). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: 1/b, 1/c, 1/d). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -7875,7 +7875,7 @@
     "art_num": "45a",
     "part": "",
     "quote": "[DE]: wissenschaftliche Literatur.",
-    "detail": "Subdivision label '2/f' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/f' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -7899,7 +7899,7 @@
     "art_num": "56",
     "part": "",
     "quote": "[DE]: grundpfandgesicherte;",
-    "detail": "Subdivision label '1/1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 5 other diverging subdivisions: 1/2, 1/a, 1/a/1, 1/a/2, 1/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 5 other diverging subdivisions: 1/2, 1/a, 1/a/1, 1/a/2, 1/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8293,7 +8293,7 @@
     "art_num": "31a",
     "part": "",
     "quote": "[DE]: Mitteilungen erfolgen in Schriftform, soweit dieses Gesetz nichts Abweichendes bestimmt.",
-    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8360,7 +8360,7 @@
     "art_num": "35",
     "part": "",
     "quote": "[DE]: das Recht, vor der Einvernahme darüber belehrt zu werden, dass sie eines Verbrechens verdächtigt wird, das in die Zuständigkeit des Gerichtshofs fällt;",
-    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8460,18 +8460,18 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "362.0",
     "dst_sr": "362.0",
     "abbr": "",
-    "site": "SR 362.0 Art. 7 (1/hter/1)",
+    "site": "SR 362.0 Art. 7 (1/hter/2)",
     "art_eid": "art_7",
     "art_num": "7",
     "part": "",
-    "quote": "[IT]: per esaminare le domande di visto, per rilasciare titoli di soggiorno nonché per verificare le segnalazioni ai fini della non ammissione e del divieto di soggiorno nei confronti di cittadini di Stati ",
-    "detail": "Subdivision label '1/hter/1' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 1/hter/2). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[IT]: per consultare le segnalazioni ai fini del rimpatrio iscritte nel SIS e per controllare e diffondere nel SIS tali segnalazioni;",
+    "detail": "Subdivision '1/hter/2' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 1 other diverging subdivisions: 1/hter/1).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "it",
@@ -8480,7 +8480,7 @@
       "part": "",
       "eid": "art_7",
       "art_num": "7",
-      "path": "1/hter/1"
+      "path": "1/hter/2"
     }
   },
   {
@@ -8526,7 +8526,7 @@
     "art_num": "11",
     "part": "",
     "quote": "[DE]: Detailhandelsfachfrau oder Detailhandelsfachmann EFZ mit mindestens zwei Jahren beruflicher Praxis im Beruf;",
-    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8550,7 +8550,7 @@
     "art_num": "11",
     "part": "",
     "quote": "[DE]: Detailhandelsfachfrau oder Detailhandelsfachmann EFZ mit mindestens zwei Jahren beruflicher Praxis im Beruf;",
-    "detail": "Subdivision label 'a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8599,27 +8599,27 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "412.101.220.15",
     "dst_sr": "412.101.220.15",
     "abbr": "",
-    "site": "SR 412.101.220.15 Art. 1 (1)",
+    "site": "SR 412.101.220.15 Art. 1 (b/1)",
     "art_eid": "art_1",
     "art_num": "1",
     "part": "",
-    "quote": "[IT]: per i pazienti che non appartengono a nessuna categoria a rischio secondo quanto definito dall’Organizzazione Podologi Svizzera (OPS) si attengono alle diagnosi e prescrizioni mediche e stabiliscono a",
-    "detail": "Subdivision label '1' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 2, b/1, b/2). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[DE]: für Patientinnen und Patienten, die zu keiner Risikogruppe gemäss der Definition der Organisation Podologie Schweiz (OPS) gehören, interpretieren sie ärztliche Diagnosen und Verordnungen und erstellen",
+    "detail": "Subdivision 'b/1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: 1, 2, b/2).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
+      "langA": "de",
+      "langB": "it",
       "sr": "412.101.220.15",
       "part": "",
       "eid": "art_1",
       "art_num": "1",
-      "path": "1"
+      "path": "b/1"
     }
   },
   {
@@ -8634,7 +8634,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[DE]: Hausdienst: Handlungskompetenzen b6, b7 und c3,",
-    "detail": "Subdivision label '2/1' is used in ['de'] but not in ['fr', 'it'], although the text itself is present in all three languages (and 7 other diverging subdivisions: 2/2, 2/3, 2/a, 2/b, 2/b/1 (+2 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/1' is used in ['de'] but not in ['fr', 'it'], while the text appears to be present in all three languages (and 7 other diverging subdivisions: 2/2, 2/3, 2/a, 2/b, 2/b/1 (+2 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8658,7 +8658,7 @@
     "art_num": "16",
     "part": "",
     "quote": "[DE]: die nach Artikel 32 BBV erforderliche Erfahrung erworben hat,",
-    "detail": "Subdivision label 'c/1' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 2 other diverging subdivisions: c/2, c/3). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'c/1' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: c/2, c/3). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8682,7 +8682,7 @@
     "art_num": "19",
     "part": "",
     "quote": "[DE]: Note für die Bildung in beruflicher Praxis: 50 %;",
-    "detail": "Subdivision label '3/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8706,7 +8706,7 @@
     "art_num": "23",
     "part": "",
     "quote": "[DE]: Sie überprüft diese Verordnung und den Bildungsplan mindestens alle fünf Jahre auf wirtschaftliche, technologische, ökologische und didaktische Entwicklungen; dabei berücksichtigt sie allfällige neue ",
-    "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8730,7 +8730,7 @@
     "art_num": "25",
     "part": "",
     "quote": "[FR]: L’ordonnance du SEFRI du 6 décembre 2006 sur la formation professionnelle initiale de technologue en textile avec certificat fédéral de capacité (CFC) est abrogée.",
-    "detail": "Subdivision label '1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 2, a, b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: 2, a, b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -8754,7 +8754,7 @@
     "art_num": "9",
     "part": "",
     "quote": "[FR]: le profil de la profession,",
-    "detail": "Subdivision label '2/1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 8 other diverging subdivisions: 2/2, 2/3, 2/a, 2/a/1, 2/a/2 (+3 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/1' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 8 other diverging subdivisions: 2/2, 2/3, 2/a, 2/a/1, 2/a/2 (+3 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -8778,7 +8778,7 @@
     "art_num": "19",
     "part": "",
     "quote": "[FR]: enseignement des connaissances professionnelles: 70 %;",
-    "detail": "Subdivision label '3/a' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -8802,7 +8802,7 @@
     "art_num": "1",
     "part": "",
     "quote": "[DE]: Blasinstrumentenbauerin EFZ / Blasinstrumentenbauer EFZ;",
-    "detail": "Subdivision label '2/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 4 other diverging subdivisions: 2/b, 2/c, 3/a, 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 4 other diverging subdivisions: 2/b, 2/c, 3/a, 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8839,27 +8839,27 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "412.101.220.60",
     "dst_sr": "412.101.220.60",
     "abbr": "",
-    "site": "SR 412.101.220.60 Art. 4 (2/a/b)",
+    "site": "SR 412.101.220.60 Art. 4 (2/b)",
     "art_eid": "art_4",
     "art_num": "4",
     "part": "",
-    "quote": "[IT]: nel campo di competenze operative «manutenzione e regolazione di strumenti musicali» di cui al capoverso 1 lettera c: la competenza operativa 2.",
-    "detail": "Subdivision label '2/a/b' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[DE]: im Handlungskompetenzbereich «Warten und Regulieren von Musikinstrumenten» nach Absatz 1 Buchstabe c: die Handlungskompetenz 2.",
+    "detail": "Subdivision '2/b' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 2/a/b).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
+      "langA": "de",
+      "langB": "it",
       "sr": "412.101.220.60",
       "part": "",
       "eid": "art_4",
       "art_num": "4",
-      "path": "2/a/b"
+      "path": "2/b"
     }
   },
   {
@@ -8898,7 +8898,7 @@
     "art_num": "1",
     "part": "",
     "quote": "[DE]: Sie verbinden in ihrem Beruf Handwerk, Gestalten und Kunst; ihre floristischen Gestaltungen und Dienstleistungen realisieren sie für eine vielfältige Privat- und Geschäftskundschaft; sie denken und ha",
-    "detail": "Subdivision label 'a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 3 other diverging subdivisions: b, c, d). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: b, c, d). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -8946,7 +8946,7 @@
     "art_num": "19",
     "part": "",
     "quote": "[FR]: La note de l’enseignement des connaissances professionnelles correspond à la moyenne, arrondie à une note entière ou à une demi-note, des 6 notes semestrielles.",
-    "detail": "Subdivision label '4' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -8970,7 +8970,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[DE]: Umgebungsarbeiten verantwortungs- und umweltbewusst durchführen;",
-    "detail": "Subdivision label 'c/5' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'c/5' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9030,7 +9030,7 @@
     "art_num": "23",
     "part": "",
     "quote": "[FR]: proposer au SEFRI toute modification de la présente ordonnance induite par des développements constatés, pour autant que ceux-ci touchent aux dispositions de la présente ordonnance, notamment à celles",
-    "detail": "Subdivision label '4/b' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4/b' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -9091,7 +9091,7 @@
     "art_num": "19",
     "part": "",
     "quote": "[DE]: Note für den Unterricht in den Berufskenntnissen: 70 %;",
-    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9175,7 +9175,7 @@
     "art_num": "20",
     "part": "",
     "quote": "[DE]: den berufskundlichen Unterricht;",
-    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9235,7 +9235,7 @@
     "art_num": "12",
     "part": "",
     "quote": "[DE]: Industriepolsterin EFZ/Industriepolsterer EFZ mit mindestens 2 Jahren beruflicher Praxis im Lehrgebiet;",
-    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9286,7 +9286,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[IT]: manipolare gli strumenti di lavoro manuali,",
-    "detail": "Subdivision label 'b/1' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 21 other diverging subdivisions: b/2, b/3, b/4, b/5, b/6 (+16 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'b/1' is used in ['it'] but not in ['de', 'fr'], while the text appears to be present in all three languages (and 21 other diverging subdivisions: b/2, b/3, b/4, b/5, b/6 (+16 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "it",
@@ -9421,7 +9421,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[FR]: comprendre la branche et l’entreprise, comprendre les processus chimiques et physiques, mettre en place des techniques et des éléments décoratifs et créatifs, assurer la sécurité au travail et la prot",
-    "detail": "Subdivision label '1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 18 other diverging subdivisions: 2, 3, 4, a, a/1 (+13 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 18 other diverging subdivisions: 2, 3, 4, a, a/1 (+13 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -9445,7 +9445,7 @@
     "art_num": "10",
     "part": "",
     "quote": "[DE]: Fachfrau oder Fachmann Betriebsunterhalt EFZ mit mindestens 3 Jahren beruflicher Praxis im Lehrgebiet;",
-    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9469,7 +9469,7 @@
     "art_num": "19",
     "part": "",
     "quote": "[DE]: Note für den Unterricht in den Berufskenntnissen;",
-    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9493,7 +9493,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[DE]: Schwerpunkt Rhabillage: Handlungskompetenz gemäss Abs. 1 Bst. e Ziff. 4;",
-    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9543,7 +9543,7 @@
     "art_num": "6",
     "part": "",
     "quote": "[DE]: Sie führen Arbeiten in Lehre und Forschung aus.",
-    "detail": "Subdivision label '2' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 22). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 22). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9567,7 +9567,7 @@
     "art_num": "3",
     "part": "",
     "quote": "[DE]: Sie sichert den Lawinenwarndienst der Schweiz und informiert die Öffentlichkeit über die Lawinengefahr.",
-    "detail": "Subdivision label '2/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9640,7 +9640,7 @@
     "art_num": "2",
     "part": "",
     "quote": "[DE]: Das BAK kann bei Kulturgütern im Eigentum des Bundes, welche sich in Dauerleihgabe in einer kantonalen oder kommunalen Institution in der Schweiz befinden, sein Einverständnis zur Eintragung in das ka",
-    "detail": "Subdivision label '1bis' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1bis' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9747,7 +9747,7 @@
     "art_num": "6",
     "part": "",
     "quote": "[DE]: Die Aus- und Weiterbildung sowie das Training der Flugversuchsingenieure und Flugversuchsingenieurinnen werden vom Cheftestpiloten oder von der Cheftestpilotin festgelegt.",
-    "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 43). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 43). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9771,7 +9771,7 @@
     "art_num": "7",
     "part": "",
     "quote": "[DE]: Muss der Testpilot oder die Testpilotin aus medizinischen Gründen endgültig im Flugdienst eingestellt werden, so stellt das FAI Antrag an die armasuisse.",
-    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 33). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 33). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -9971,7 +9971,7 @@
     "art_num": "28g",
     "part": "",
     "quote": "[DE]: dem Bund einen Betrag entrichten; und",
-    "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10020,7 +10020,7 @@
     "art_num": "45",
     "part": "",
     "quote": "[DE]: einer Kürzung nach Artikel 46 Absatz 1bis,",
-    "detail": "Subdivision label '3/b/1bis' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/b/1bis' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10298,7 +10298,7 @@
     "art_num": "11",
     "part": "",
     "quote": "[DE]: Es regelt unter Einbezug der Notfallschutzpartner die Vorgaben für den Einsatz.",
-    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10322,7 +10322,7 @@
     "art_num": "56",
     "part": "",
     "quote": "[DE]: Verwendung von Langstabisolatoren oder von Isolatoren, bei denen ein Fehler während des Betriebes sicher erkennbar ist;",
-    "detail": "Subdivision label '2/e' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/e' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10346,7 +10346,7 @@
     "art_num": "10",
     "part": "",
     "quote": "[DE]: Sind die technischen Unterlagen nicht in einer Amtssprache der Schweiz oder in Englisch abgefasst, so kann das BAKOM die vollständige oder teilweise Übersetzung in eine der vorgenannten Sprachen verla",
-    "detail": "Subdivision label '5' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '5' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10370,7 +10370,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[DE]: mit Abnahme des Herkunftsnachweises im Falle von Photovoltaikanlagen ohne Eigenverbrauch mit einer Leistung von mindestens 100 kW und weniger als 150 kW: maximal die anrechenbaren Kosten nach Ziffer 1",
-    "detail": "Subdivision label '3/e/1bis' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/e/1bis' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10394,7 +10394,7 @@
     "art_num": "22",
     "part": "",
     "quote": "[FR]: des sanctions administratives et des remboursements de bénéfices prévus à l’art. 5b,",
-    "detail": "Subdivision label '2/b/1bis' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/b/1bis' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -10502,7 +10502,7 @@
     "art_num": "49d",
     "part": "",
     "quote": "[DE]: Die Auskunftsstelle erteilt geschädigten Personen und Sozialversicherungen folgende Auskünfte zum Fahrzeug, das den Unfall verursacht haben soll:",
-    "detail": "Subdivision label '1' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10550,7 +10550,7 @@
     "art_num": "9",
     "part": "",
     "quote": "[DE]: für ein dreirädriges Motorfahrzeug ein anderes dreirädriges Motorfahrzeug oder ein Kleinmotorfahrzeug;",
-    "detail": "Subdivision label '4/c' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4/c' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10602,7 +10602,7 @@
     "art_num": "6",
     "part": "",
     "quote": "[FR]: modifier les concessions, extensions mises à part;",
-    "detail": "Subdivision label '6/a' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 6/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '6/a' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 6/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -10663,7 +10663,7 @@
     "art_num": "16",
     "part": "",
     "quote": "[DE]: Leistungsprämien (Art. 49 BPV);",
-    "detail": "Subdivision label 'e' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: g). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'e' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: g). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10676,27 +10676,27 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "742.101.21",
     "dst_sr": "742.101.21",
     "abbr": "PVO-TVS",
-    "site": "SR 742.101.21 Art. 2 (1/1)",
+    "site": "SR 742.101.21 Art. 2 (1/a/1)",
     "art_eid": "art_2",
     "art_num": "2",
     "part": "",
-    "quote": "[IT]: la costituzione, la modifica e la risoluzione del rapporto di lavoro,",
-    "detail": "Subdivision label '1/1' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 19 other diverging subdivisions: 1/10, 1/2, 1/3, 1/4, 1/5 (+14 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[DE]: die Begründung, die Änderung und die Auflösung des Arbeitsverhältnisses,",
+    "detail": "Subdivision '1/a/1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 19 other diverging subdivisions: 1/1, 1/10, 1/2, 1/3, 1/4 (+14 more)).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
+      "langA": "de",
+      "langB": "it",
       "sr": "742.101.21",
       "part": "",
       "eid": "art_2",
       "art_num": "2",
-      "path": "1/1"
+      "path": "1/a/1"
     }
   },
   {
@@ -10711,7 +10711,7 @@
     "art_num": "IV",
     "part": "",
     "quote": "[DE]: Achswelle, auf der Bremsstangen oder andere Teile schleifen, wenn diese Teile nicht ohne Schwierigkeit abgenommen oder so hochgebunden werden können, dass ein weiteres Schleifen sowie ein Herabfallen ",
-    "detail": "Subdivision label '12' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '12' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -10786,7 +10786,7 @@
     "art_num": "10",
     "part": "",
     "quote": "[DE]: die Bescheinigung nach Artikel 4 Absätze 2 und 3 bei Rheinschiffen, die zur gewerbsmässigen Beförderung von Personen oder Gütern verwendet werden;",
-    "detail": "Subdivision label '2/7bis' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/7bis' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11248,7 +11248,7 @@
     "art_num": "46",
     "part": "",
     "quote": "[DE]: Bauten und Anlagen mit einer bestehenden Baubewilligung, die die Vorgaben der Artikel 39 und 40 nicht erfüllt;",
-    "detail": "Subdivision label '3/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11297,7 +11297,7 @@
     "art_num": "12",
     "part": "",
     "quote": "[DE]: Wird die Einsprache bestritten, so setzt das Bundesamt für Zivilluftfahrt dem Einsprecher eine Frist von 30 Tagen zur Anrufung des Eidgenössischen Departements für Umwelt, Verkehr, Energie und Kommuni",
-    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11321,7 +11321,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[FR]: possède une mention de compétences linguistiques de niveau 5 au moins;",
-    "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -11345,7 +11345,7 @@
     "art_num": "16",
     "part": "",
     "quote": "[FR]: Après la fin du voyage, de faire immédiatement un rapport écrit à l’OFAC sur le crime ou le délit et les mesures qu’il a prises.",
-    "detail": "Subdivision label '2/b' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/b' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -11369,7 +11369,7 @@
     "art_num": "7",
     "part": "",
     "quote": "[DE]: Fähigkeitszeugnisse nach Artikel 44 Absatz 1 Buchstabe a Ziffern 1–3 VNF: «HBØ/» (HB Null Schrägstrich);",
-    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11393,7 +11393,7 @@
     "art_num": "48",
     "part": "",
     "quote": "[DE]: Wird nach Artikel 56 Absatz 8bis VID ein Namenszuteilungsmandat aufgelöst, so erhebt das BAKOM eine Gebühr, die nach Zeitaufwand berechnet wird, ohne Mehrwertsteuer.",
-    "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11417,7 +11417,7 @@
     "art_num": "7",
     "part": "",
     "quote": "[FR]: révocation de ressources d’adressage au sens de l’art. 11, al. 1, let. b à dbis, de l’ordonnance du 6 octobre 1997 sur les ressources d’adressage dans le domaine des télécommunications (ORAT) ;",
-    "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -11466,7 +11466,7 @@
     "art_num": "42",
     "part": "",
     "quote": "[DE]: bei abgeschlossenen klinischen Versuchen mit Produkten, die bereits ein Konformitätskennzeichen tragen und gemäss Gebrauchsanweisung verwendet wurden sowie bei Abbruch oder Unterbruch eines klinischen",
-    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11490,7 +11490,7 @@
     "art_num": "6",
     "part": "",
     "quote": "[DE]: die Unterlagen vollständig sind;",
-    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 1/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 1/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11514,7 +11514,7 @@
     "art_num": "9",
     "part": "",
     "quote": "[DE]: die Unterlagen vollständig sind;",
-    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 2 other diverging subdivisions: 1/b, 1/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 1/b, 1/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11538,7 +11538,7 @@
     "art_num": "37",
     "part": "",
     "quote": "[DE]: Auf diesen Zeitpunkt werden das Bundesgesetz vom 2. Oktober 1924 betreffend Betäubungsmittel sowie die mit dem vorliegenden Gesetz in Widerspruch stehenden Bestimmungen eidgenössischer und kantonaler ",
-    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11562,7 +11562,7 @@
     "art_num": "23",
     "part": "",
     "quote": "[DE]: für kontrollierte Substanzen in Präparaten nach Verzeichnis c;",
-    "detail": "Subdivision label '2/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11586,7 +11586,7 @@
     "art_num": "39",
     "part": "",
     "quote": "[DE]: Kann eine von der Zollstelle zurückbehaltene Sendung nicht freigegeben werden, so entscheidet die Swissmedic über die Beschlagnahmung, die Verwendung und Entsorgung nach Artikel 70 und informiert die ",
-    "detail": "Subdivision label '4' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11610,7 +11610,7 @@
     "art_num": "47",
     "part": "",
     "quote": "[DE]: Name, Vorname, Geburtsdatum und Adresse der Patientin oder des Patienten;",
-    "detail": "Subdivision label '1/b' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/b' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11634,7 +11634,7 @@
     "art_num": "17",
     "part": "",
     "quote": "[DE]: Wer solche Cannabisprodukte weitergibt, wird durch den Inhaber der Bewilligung für den entsprechenden Pilotversuch mit geeigneten Massnahmen sanktioniert und im Wiederholungsfall vom Pilotversuch ausg",
-    "detail": "Subdivision label '2' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11822,7 +11822,7 @@
     "art_num": "25a",
     "part": "",
     "quote": "[DE]: die Methode, mit der die Erreichung der Ziele berechnet wird.",
-    "detail": "Subdivision label '2/c' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/c' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -11940,7 +11940,7 @@
     "art_num": "41a",
     "part": "",
     "quote": "[IT]: in cui le acque riempiono quasi interamente il fondovalle, e",
-    "detail": "Subdivision label '4/1' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 5 other diverging subdivisions: 4/2, 4/a, 4/b, 4/b/1, 4/b/2). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4/1' is used in ['it'] but not in ['de', 'fr'], while the text appears to be present in all three languages (and 5 other diverging subdivisions: 4/2, 4/a, 4/b, 4/b/1, 4/b/2). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "it",
@@ -12017,7 +12017,7 @@
     "art_num": "144",
     "part": "",
     "quote": "[DE]: die Instruktionsziele;",
-    "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 4 other diverging subdivisions: 1/b, 2/a, 2/b, 3). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 4 other diverging subdivisions: 1/b, 2/a, 2/b, 3). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12041,7 +12041,7 @@
     "art_num": "2",
     "part": "",
     "quote": "[DE]: Bewilligungsgrenze (LA): Wert, der der Grenze der absoluten Aktivität eines Materials entspricht, oberhalb welcher der Umgang mit diesem bewilligungspflichtig ist; die Werte sind in Anhang 3 Spalte 10",
-    "detail": "Subdivision label '1/l' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/l' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12065,7 +12065,7 @@
     "art_num": "51",
     "part": "",
     "quote": "[DE]: die bei ihrer Tätigkeit zu erwartenden Strahlendosen;",
-    "detail": "Subdivision label '4/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 4 other diverging subdivisions: 4/b, 4/c, 4/d, 4/e). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 4 other diverging subdivisions: 4/b, 4/c, 4/d, 4/e). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12142,7 +12142,7 @@
     "art_num": "14",
     "part": "",
     "quote": "[DE]: die Bezeichnungen in der jeweiligen Sprache nach Anhang 1 des Beschlusses 2010/791/EU;",
-    "detail": "Subdivision label '2/a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 2/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12190,7 +12190,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[DE]: Für den Zusatz sonstiger Stoffe mit ernährungsbezogener oder physiologischer Wirkung gelten pro Tagesration nach Anhang 7 die Höchstmengen nach Anhang 2.",
-    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12232,7 +12232,7 @@
     "art_num": "1",
     "part": "",
     "quote": "[DE]: Diese Verordnung regelt:",
-    "detail": "Subdivision label '1' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 2 other diverging subdivisions: a/1, a/2). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: a/1, a/2). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12310,7 +12310,7 @@
     "art_num": "41",
     "part": "",
     "quote": "[FR]: La compétence de décider de la nécessité d’une approbation des plans conformément aux art. 7 et 8 de la loi revient à l’office fédéral, en tant qu’autorité concernée au sens de la procédure fédérale c",
-    "detail": "Subdivision label '1' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -12323,42 +12323,42 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "822.115.2",
     "dst_sr": "822.115.2",
     "abbr": "",
-    "site": "SR 822.115.2 Art. 2 (1)",
+    "site": "SR 822.115.2 Art. 2 (a/1)",
     "art_eid": "art_2",
     "art_num": "2",
     "part": "",
-    "quote": "[FR]: le travail à la tâche, les travaux impliquant un rythme ou une cadence de travail constamment élevés et les travaux nécessitant une attention permanente ou impliquant une responsabilité trop grande,",
-    "detail": "Subdivision label '1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 2, a/1, a/2). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[DE]: die Akkordarbeit, Arbeiten, die mit ständigem Zeitdruck verbunden sind, sowie Arbeiten, die eine Daueraufmerksamkeit erfordern oder mit einer zu hohen Verantwortung verbunden sind,",
+    "detail": "Subdivision 'a/1' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 3 other diverging subdivisions: 1, 2, a/2).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "fr",
-      "langB": "de",
+      "langA": "de",
+      "langB": "fr",
       "sr": "822.115.2",
       "part": "",
       "eid": "art_2",
       "art_num": "2",
-      "path": "1"
+      "path": "a/1"
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "822.115.2",
     "dst_sr": "822.115.2",
     "abbr": "",
-    "site": "SR 822.115.2 Art. 4 (1)",
+    "site": "SR 822.115.2 Art. 4 (2)",
     "art_eid": "art_4",
     "art_num": "4",
     "part": "",
-    "quote": "[FR]: des substances radioactives ou des installations émettant des radiations ionisantes entrant dans le champ d’application de l’ordonnance du 26 avril 2017 sur la radioprotection ,",
-    "detail": "Subdivision label '1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 2, i/1, i/2). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[FR]: des rayons ultraviolets d’une longueur d’onde de 200 nm ou moins.",
+    "detail": "Subdivision '2' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 3 other diverging subdivisions: 1, i/1, i/2).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -12367,7 +12367,7 @@
       "part": "",
       "eid": "art_4",
       "art_num": "4",
-      "path": "1"
+      "path": "2"
     }
   },
   {
@@ -12486,7 +12486,7 @@
     "art_num": "14",
     "part": "",
     "quote": "[DE]: Sie vergütet den Leistungserbringern den Aufwand für das Verfassen der eingeforderten Berichte sowie für das Erfassen zusätzlicher Daten für das Ergebnis-Modell nach der Tarifstruktur für ärztliche Le",
-    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 3). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12510,7 +12510,7 @@
     "art_num": "2",
     "part": "",
     "quote": "[FR]: L’assuré a également droit à une prestation de sortie s’il quitte l’institution de prévoyance entre l’âge minimal pour la perception de la prestation de vieillesse et l’âge de référence réglementaire,",
-    "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -12534,7 +12534,7 @@
     "art_num": "25",
     "part": "",
     "quote": "[DE]: Pflegefachpersonen,",
-    "detail": "Subdivision label '2/a/2bis' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a/2bis' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12620,7 +12620,7 @@
     "art_num": "5",
     "part": "",
     "quote": "[DE]: Sie überprüfen die Höchstzahlen periodisch und passen sie wenn nötig an.",
-    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12676,7 +12676,7 @@
     "art_num": "34d",
     "part": "",
     "quote": "[DE]: Weitere Arzneimittel Komplementärmedizin (20),",
-    "detail": "Subdivision label '1bis/c/6a' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1bis/c/6a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12700,7 +12700,7 @@
     "art_num": "7c",
     "part": "",
     "quote": "[DE]: bei Beiträgen nach Artikel 7a Absatz 1 Buchstaben a, b und c: 76.90 Franken;",
-    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages (and 1 other diverging subdivisions: 1/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 1/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -12921,7 +12921,7 @@
     "art_num": "153a",
     "part": "",
     "quote": "[FR]: une surveillance phytosanitaire;",
-    "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -13048,7 +13048,7 @@
     "art_num": "27",
     "part": "",
     "quote": "[DE]: Ein Wein mit KUB/AOC kann immer deklassiert werden, auch wenn die Abweichung für Weine mit KUB/AOC, die in den önologischen Verfahren und Behandlungen erwähnt wird, die vom Eidgenössischen Departement",
-    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -13108,7 +13108,7 @@
     "art_num": "39a",
     "part": "",
     "quote": "[FR]: remplissent les exigences fixées à l’annexe 3, et",
-    "detail": "Subdivision label '1/1' is used in ['fr'] but not in ['de', 'it'], although the text itself is present in all three languages (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1/1' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -13216,7 +13216,7 @@
     "art_num": "105",
     "part": "",
     "quote": "[DE]: gewerblich mit Waren umgehen, die von besonders gefährlichen Schadorganismen befallen sein können.",
-    "detail": "Subdivision label '3/b' is used in ['de', 'it'] but not in ['fr'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/b' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -13481,7 +13481,7 @@
     "art_num": "34",
     "part": "",
     "quote": "[IT]: codice identificativo, localizzazione dell’identificazione, data dell’impianto o della lettura dell’identificazione;",
-    "detail": "Subdivision label '3/a' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 12 other diverging subdivisions: 3/b, 3/c, 3/d, 3/e, 3/f (+7 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '3/a' is used in ['it'] but not in ['de', 'fr'], while the text appears to be present in all three languages (and 12 other diverging subdivisions: 3/b, 3/c, 3/d, 3/e, 3/f (+7 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "it",
@@ -13825,7 +13825,7 @@
     "art_num": "4",
     "part": "",
     "quote": "[DE]: Die zuständigen Behörden ergreifen auf Anweisung des SECO die für die Sperrung wirtschaftlicher Ressourcen notwendigen Massnahmen, zum Beispiel die Anmerkung einer Verfügungssperre im Grundbuch oder d",
-    "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -13940,7 +13940,7 @@
     "art_num": "76",
     "part": "",
     "quote": "[DE]: das Verfahren, das zum Entzug der Zulassung führt.",
-    "detail": "Subdivision label 'c' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label 'c' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -13964,7 +13964,7 @@
     "art_num": "86",
     "part": "",
     "quote": "[DE]: Als Forderungspapiere mit derivativem Charakter gelten Derivate und Forderungspapiere, deren Auszahlungsprofil wie dasjenige eines Derivats nach Artikel 2 Buchstabe c FinfraG strukturiert ist.",
-    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -14164,7 +14164,7 @@
     "art_num": "2",
     "part": "",
     "quote": "[FR]: les informations au sens de l’art. 11a, al. 1, 2 et 2bis, LBA.",
-    "detail": "Subdivision label '2/i' is used in ['fr', 'it'] but not in ['de'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2/i' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "fr",
@@ -14213,7 +14213,7 @@
     "art_num": "61",
     "part": "",
     "quote": "[DE]: Die Daten müssen für die Öffentlichkeit leicht zugänglich sein.",
-    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -14226,27 +14226,27 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "958.11",
     "dst_sr": "958.11",
     "abbr": "FinfraV",
-    "site": "SR 958.11 Art. 66 (1/a)",
+    "site": "SR 958.11 Art. 66 (2/a)",
     "art_eid": "art_66",
     "art_num": "66",
     "part": "",
-    "quote": "[IT]: un ordine di pagamento non può più essere modificato o revocato;",
-    "detail": "Subdivision label '1/a' is used in ['it'] but not in ['de', 'fr'], although the text itself is present in all three languages (and 4 other diverging subdivisions: 1/b, 2, 2/a, 2/b). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[DE]: eine Weisung für eine Zahlung nicht mehr abgeändert oder widerrufen werden kann;",
+    "detail": "Subdivision '2/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 4 other diverging subdivisions: 1/a, 1/b, 2, 2/b).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "it",
-      "langB": "de",
+      "langA": "de",
+      "langB": "it",
       "sr": "958.11",
       "part": "",
       "eid": "art_66",
       "art_num": "66",
-      "path": "1/a"
+      "path": "2/a"
     }
   },
   {
@@ -14261,7 +14261,7 @@
     "art_num": "70",
     "part": "",
     "quote": "[DE]: Das Zahlungssystem muss über Liquidität gemäss Artikel 58 Absatz 1 verfügen, die ausreicht, um:",
-    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 3 other diverging subdivisions: 2, 3, 4). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: 2, 3, 4). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -14285,7 +14285,7 @@
     "art_num": "75",
     "part": "",
     "quote": "[DE]: Aufgeschoben werden können insbesondere:",
-    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages. Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -14309,7 +14309,7 @@
     "art_num": "96",
     "part": "",
     "quote": "[DE]: Die Modalitäten zur Abstimmung der Portfolios sind vor Abschluss eines OTC-Derivatgeschäfts zu vereinbaren.",
-    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
     "evidence": {
       "type": "langSubMismatch",
       "langA": "de",
@@ -14346,27 +14346,27 @@
     }
   },
   {
-    "kind": "labelMarkupDefect",
-    "family": "numbering",
+    "kind": "trilingualSubMismatch",
+    "family": "parity",
     "basis": "proved",
     "sr": "958.11",
     "dst_sr": "958.11",
     "abbr": "FinfraV",
-    "site": "SR 958.11 Art. 98 (1)",
+    "site": "SR 958.11 Art. 98 (a)",
     "art_eid": "art_98",
     "art_num": "98",
     "part": "",
-    "quote": "[DE]: Auf eine Portfoliokompression kann verzichtet werden, wenn sie zu keiner massgeblichen Verringerung des Gegenparteirisikos führen würde und die pflichtige Gegenpartei dies mindestens alle sechs Monate",
-    "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], although the text itself is present in all three languages (and 6 other diverging subdivisions: 2, 2/a, 2/b, 3, a (+1 more)). Low severity: an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text), not a difference in content.",
+    "quote": "[IT]: il portafoglio non comprende o comprende soltanto poche operazioni di pareggio («offset») effettuate con derivati OTC;",
+    "detail": "Subdivision 'a' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 6 other diverging subdivisions: 1, 2, 2/a, 2/b, 3 (+1 more)).",
     "evidence": {
       "type": "langSubMismatch",
-      "langA": "de",
-      "langB": "it",
+      "langA": "it",
+      "langB": "de",
       "sr": "958.11",
       "part": "",
       "eid": "art_98",
       "art_num": "98",
-      "path": "1"
+      "path": "a"
     }
   },
   {
@@ -16426,7 +16426,7 @@
     "sr": "946.231.176.72",
     "dst_sr": "946.231.176.72",
     "abbr": "",
-    "site": "SR 946.231.176.72 Art. 15 (9quinquies/a)",
+    "site": "SR 946.231.176.72 Art. 15 (9sexies)",
     "art_eid": "art_15",
     "art_num": "15",
     "part": "",
@@ -16516,7 +16516,7 @@
     "sr": "951.262",
     "dst_sr": "951.262",
     "abbr": "HFMV 20",
-    "site": "SR 951.262 Art. 10 (1)",
+    "site": "SR 951.262 Art. 10 (2)",
     "art_eid": "art_10",
     "art_num": "10",
     "part": "",

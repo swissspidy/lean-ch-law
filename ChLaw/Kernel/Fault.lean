@@ -42,8 +42,10 @@ inductive FaultKind where
   | danglingRef | refToInactive | wrongReference
   -- numbering
   | duplicateDesignation | designationGap
-  -- a subdivision label that differs across languages while the text itself is present in all of them
-  -- (empty / placeholder / mistyped `<num>`, label run into the text); same `langSubMismatch` certificate
+  -- a subdivision label that differs across languages while the text appears to be present in all of them
+  -- (empty / placeholder / mistyped `<num>`, label run into the text). The kernel certifies the label
+  -- difference with the same `langSubMismatch` certificate as `trilingualSubMismatch`; telling the two apart
+  -- (text present vs. text missing) is a severity classification made by the extractor, not a proved claim.
   | labelMarkupDefect
   -- wording
   | punctuation | figureSlip | wordingSlip

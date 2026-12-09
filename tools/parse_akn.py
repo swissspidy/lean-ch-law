@@ -5,6 +5,7 @@ import argparse
 import concurrent.futures
 import json
 import re
+from decimal import Decimal
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -168,8 +169,10 @@ def join_repealed_range(first: str, txt: str) -> list[str] | None:
     '−7 …' or text that repeats the label ('1 e 2 ...'). Returns the expanded numbers or None."""
     if not first.isdigit():
         return None
-    m = re.match(
-        rf"^(?:{re.escape(first)}\.?\s*)?{_RANGE_CONJ_RE}\s*(\d+)\.?\s*[;,.]?\s*{_DEAD_TAIL_RE}",
+    # the whole text must be the placeholder: a live sentence after it ('1 e 2 ... Si applica l'articolo 8.')
+    # is not a repealed range
+    m = re.fullmatch(
+        rf"(?:{re.escape(first)}\.?\s*)?{_RANGE_CONJ_RE}\s*(\d+)\.?\s*[;,.]?\s*{_DEAD_TAIL_RE}[\s.;,…]*",
         norm_ws(txt), re.IGNORECASE,
     )
     if not m:
@@ -186,7 +189,7 @@ def split_range_label(raw: str, txt: str) -> list[str] | None:
     m = re.fullmatch(rf"(\d+)\s*{_RANGE_CONJ_RE}", norm_ws(raw).strip(" ."), re.IGNORECASE)
     if not m:
         return None
-    m2 = re.match(rf"^(\d+)\.?\s*[;,.]?\s*(?:…|\.\.\.|aufgehoben|abrog\w*)", norm_ws(txt), re.IGNORECASE)
+    m2 = re.fullmatch(rf"(\d+)\.?\s*[;,.]?\s*(?:…|\.\.\.|aufgehoben|abrog\w*)[\s.;,…]*", norm_ws(txt), re.IGNORECASE)
     if not m2:
         return None
     a, b = int(m.group(1)), int(m2.group(1))
@@ -405,12 +408,14 @@ def parse_blocklist_items(
 
         # Joint-repeal split across item <num> and <p> (e.g. <num>e.</num><p>und f. …</p> or <num>1.</num><p>und 2. …</p>)
         if len(nums) == 1 and not nested_bls:
-            if nums[0].isdigit():
-                joined = join_repealed_range(nums[0], item_txt) or split_range_label(raw_num, item_txt)
-                if joined:
-                    nums = joined
-                    item_status = inactive_item_status
-                    item_txt = "…"
+            # a raw label '5 a' normalizes to '5a', so test the split range on the raw label first
+            joined = split_range_label(raw_num, item_txt) or (
+                join_repealed_range(nums[0], item_txt) if nums[0].isdigit() else None
+            )
+            if joined:
+                nums = joined
+                item_status = inactive_item_status
+                item_txt = "…"
             elif len(nums[0]) == 1 and "a" <= nums[0] <= "z":
                 m_lj = re.match(
                     r"^(?:und|et|e|bis|à|a|–|—|-)\s*([a-z])\.?\s*(?:…|\.\.\.|aufgehoben|abrogé|abrogée|abrogés|abrogées|abrogato|abrogata|abrogati|abrogate|$)",
@@ -440,6 +445,7 @@ def parse_blocklist_items(
                 top_subs_out.append((leading_sup_num, item_status))
                 para_texts[leading_sup_num] = item_txt
                 cur_parent = leading_sup_num
+                last_letter = None  # a new paragraph ends the previous paragraph's lettered list
                 for bi, nbl in enumerate(nested_bls):
                     np = leading_sup_num if bi == 0 else f"{leading_sup_num}/_l{bi+1}"
                     parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
@@ -854,13 +860,14 @@ def extract_quantities(text: str) -> list[str]:
         for m in pat.finditer(clean):
             raw_num = re.sub(r"['’\s\u2009\u202f]", "", m.group(1)).replace(",", ".")
             try:
-                val = float(raw_num)
-            except ValueError:
+                dval = Decimal(raw_num)
+            except ArithmeticError:
                 continue
             if unit == "chf" and m.lastindex and m.lastindex >= 2 and m.group(2):
-                mult = MULT_MAP.get(m.group(2).lower(), 1)
-                val *= mult
-            sval = str(int(val)) if val == int(val) else f"{val:.4f}".rstrip("0").rstrip(".")
+                dval *= MULT_MAP.get(m.group(2).lower(), 1)
+            # exact decimal: keeps every digit the text gave ('0.00001' and '0.00002' stay distinct)
+            # and reads '1,50' and '1.5' alike
+            sval = format(dval.normalize(), "f")
             found.add(f"{unit}:{sval}")
     # Unambiguous completed-age ordinal expressions in DE ("das 50. Altersjahr vollendet", "nach Vollendung des 20. Altersjahrs")
     # and IT ("compiuto il 50° anno di età", "compiono il 49° anno d'età"), avoiding ambiguous non-completed ordinals ("26. Altersjahr erreicht" == 25 ans)
@@ -1194,7 +1201,7 @@ def extract_citations_from_text(
     text = re.sub(r"(\d)[°º]([a-z])\b", r"\1\2", text)
     text = re.sub(r"\b(articol[oi]|articles?|Artikel[ns]?)(\d)", r"\1 \2", text, flags=re.IGNORECASE)
     if lang != "de":  # German 'Art' without a period is the noun ('anderer Art 100' in a fee table)
-        text = re.sub(r"\bart(?= \d)", "art.", text)
+        text = re.sub(r"\bart(?= \d)", "art.", text, flags=re.IGNORECASE)
     text, hist_as_offsets = _strip_hist_as_with_offsets(text)
 
     local_abbrs = abbr_to_sr
