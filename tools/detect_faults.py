@@ -1183,13 +1183,26 @@ _FOREIGN_INSTRUMENT_RE = re.compile(
 )
 
 
+_DOMESTIC_ACT_RE = re.compile(
+    r"\b(?:dies(?:es|er|em)\s+(?:Gesetz|Verordnung|Erlass)|de\s+la\s+présente\s+(?:loi|ordonnance)|"
+    r"du\s+présent\s+(?:règlement|arrêté)|della\s+presente\s+(?:legge|ordinanza)|del\s+presente\s+(?:decreto|regolamento))",
+    re.IGNORECASE,
+)
+
 def _cites_foreign_instrument(x: str, txt: str) -> bool:
     """True when some citation of article `x` in `txt` is followed, within the same citation, by the name of a
     treaty or EU act (not a Swiss act)."""
     m = re.fullmatch(r"(\d+)\s*([a-z]+)", x)
     pat = rf"\b{m.group(1)}\s*{m.group(2)}\b" if m else rf"\b{re.escape(x)}\b"
     for hit in re.finditer(pat, txt, re.IGNORECASE):
-        tail = re.split(r";|\.\s+[A-ZÄÖÜ]", txt[hit.end(): hit.end() + 160], maxsplit=1)[0]
+        # the citation ends at the next article citation ('und Art. 3 des Übereinkommens'), a semicolon or a
+        # sentence end; a domestic act named first ('dieses Gesetzes', 'de la présente loi') binds it to Swiss law
+        tail = re.split(
+            r";|\.\s+[A-ZÄÖÜ]|\b(?:Art(?:ikel|\.)|art(?:icle|icolo|\.))\s*\d", txt[hit.end(): hit.end() + 160], maxsplit=1,
+        )[0]
+        dom = _DOMESTIC_ACT_RE.search(tail)
+        if dom:
+            tail = tail[: dom.start()]
         if _FOREIGN_INSTRUMENT_RE.search(tail):
             return True
     return False

@@ -1022,6 +1022,9 @@ _EPC_FR = "(art. 134bis, al. 1, let. b, de la conv. du 5 oct. 1973 sur le brevet
     # a domestic article next to a convention cited for another article keeps its mismatch
     ("Art. 10a dieses Gesetzes; Art. 3 des Übereinkommens", "art. 10bis de la présente loi; art. 3 de la Convention", False),
     ("Art. 10a dieses Gesetzes", "art. 10bis de la présente loi", False),
+    # no separator: the convention belongs to the next citation, not to Art. 10a/10bis
+    ("Art. 10a dieses Gesetzes und Art. 3 des Übereinkommens", "art. 10bis de la présente loi et art. 3 de la Convention", False),
+    ("Art. 10a und Art. 3 des Übereinkommens", "art. 10bis et art. 3 de la Convention", False),
 ])
 def test_letter_latin_twin_needs_the_cited_instrument(minus_txt, plus_txt, dropped):
     minus, plus = ["10a"], ["10bis"]
