@@ -937,10 +937,12 @@ def _last_sentence_prefix(s: str) -> str:
 # itself stops at the comma, so the record covers Art. 3 only). Recorded as `list_arts` for the
 # repeal-impact scan; it does not create extra references. Only bare article numbers, ending in a
 # conjunction, and followed by an act designation, a verb or punctuation (not a unit or a noun).
+# An act abbreviation needs at least two capitals ("ZGB", "StGB"), checked case-sensitively in
+# every language.
 _ART_COMMA_LIST_RE = {
     lang: re.compile(
         rf"^((?:\s*,\s*{ART_NUM_PAT})+\s*,?\s*(?:{conj})\s+{ART_NUM_PAT})"
-        rf"(?=\s*(?:{follow}|\[\[SR:|[.;,)]|$|[A-ZÄÖÜ]{{2,}}))",
+        rf"(?=\s*(?:{follow}|\[\[SR:|[.;,)]|$|(?-i:[A-ZÄÖÜ][A-Za-zÄÖÜäöü]*[A-ZÄÖÜ][\w-]*\b)))",
         re.IGNORECASE if lang != "de" else 0,
     )
     for lang, conj, follow in (

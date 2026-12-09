@@ -2,6 +2,7 @@
 """Emit sharded Lean 4 modules (ChLaw/Catalog, ChLaw/Acts, ChLaw/Refs, ChLaw/Faults) from parsed Swiss federal law."""
 
 import argparse
+import contextlib
 import json
 import re
 import shutil
@@ -68,44 +69,57 @@ def clean_stale_lean(directory: Path, keep_names: set[str]):
 
 
 def publish_outputs():
-    """Publish every staged output as one set: write all temp files first, back up the files they
-    replace, then rename. If any step fails, restore the backups, remove files that did not exist
-    before and the temp files, so the previous output set stays in place; stale deletions happen
-    only after every write succeeded."""
+    """Publish every staged write and stale-file deletion as one set, or nothing.
+
+    All temp files are written first. Each destination is then backed up (a copy for a file being
+    replaced, a rename for a stale file being deleted) before it is changed. If any step fails,
+    every changed destination is restored from its backup or removed if it is new, and every temp
+    and backup file is removed, including a partly written one: each is tracked before its write
+    starts. Only the removal of the backups after a complete publish is best effort, since the new
+    output set is already in place then."""
     changes = [(path, content) for path, content in sorted(_PENDING_WRITES.items())
                if not (path.exists() and path.read_text(encoding="utf-8") == content)]
+    written = {path for path, _ in changes}
+    deletes = [path for path in sorted(_PENDING_DELETES) if path not in _PENDING_WRITES]
+    temps: list[Path] = []
     staged: list[tuple[Path, Path]] = []
     backups: dict[Path, Path] = {}
-    replaced: list[Path] = []
+    changed: list[Path] = []
     try:
         for path, content in changes:
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_name(path.name + ".tmp")
+            temps.append(tmp)
             tmp.write_text(content, encoding="utf-8")
             staged.append((tmp, path))
-        for _tmp, path in staged:
+        for path in sorted(written):
             if path.exists():
                 bak = path.with_name(path.name + ".bak")
-                shutil.copy2(path, bak)
                 backups[path] = bak
+                shutil.copy2(path, bak)
         for tmp, path in staged:
             tmp.replace(path)
-            replaced.append(path)
+            changed.append(path)
+        for path in deletes:
+            if path.exists():
+                bak = path.with_name(path.name + ".bak")
+                backups[path] = bak
+                path.replace(bak)
+                changed.append(path)
     except BaseException:
-        for path in replaced:
-            if path in backups:
-                backups[path].replace(path)
-            else:
-                path.unlink(missing_ok=True)
-        for tmp, _path in staged:
-            tmp.unlink(missing_ok=True)
-        for path, bak in backups.items():
-            bak.unlink(missing_ok=True)
+        for path in reversed(changed):
+            with contextlib.suppress(OSError):
+                if path in backups:
+                    backups[path].replace(path)
+                else:
+                    path.unlink(missing_ok=True)
+        for leftover in [*temps, *backups.values()]:
+            with contextlib.suppress(OSError):
+                leftover.unlink(missing_ok=True)
         raise
     for bak in backups.values():
-        bak.unlink(missing_ok=True)
-    for path in sorted(_PENDING_DELETES):
-        path.unlink(missing_ok=True)
+        with contextlib.suppress(OSError):
+            bak.unlink(missing_ok=True)
     _PENDING_WRITES.clear()
     _PENDING_DELETES.clear()
 

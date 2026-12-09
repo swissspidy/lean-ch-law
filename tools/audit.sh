@@ -631,8 +631,9 @@ else:
 proved_raw = [f for f in faults_raw if f.get("basis") == "proved"]
 bi_proved_raw = [f for f in proved_raw if f.get("kind") == "brokenIngress"]
 
-def _strip_lean(text: str) -> str:
-    """Remove `--` line comments and (nested) `/- ... -/` block comments; blank string literals."""
+def _strip_lean(text: str, keep_strings: bool = False) -> str:
+    """Remove `--` line comments and (nested) `/- ... -/` block comments; blank string literals
+    (or keep them verbatim with `keep_strings`, for scans that read string values)."""
     out: list[str] = []
     i, n, depth = 0, len(text), 0
     while i < n:
@@ -666,7 +667,7 @@ def _strip_lean(text: str) -> str:
             j = i + 1
             while j < n and text[j] != '"':
                 j += 2 if text[j] == "\\" else 1
-            out.append('""')
+            out.append(text[i:j + 1] if keep_strings else '""')
             i = j + 1
         else:
             out.append(text[i])
@@ -678,6 +679,18 @@ def lean_code(path: Path) -> str:
     """Lean source with comments removed and string literals blanked, so record counts only
     see real syntax (a commented-out row or a quote mentioning `kind :=` is not a record)."""
     return _strip_lean(path.read_text(encoding="utf-8"))
+
+
+def repeal_impact_lean_scan(text: str) -> tuple[set[tuple[str, str]], int]:
+    """(target SR, citing site) pairs of the hit lists and the number of `_exact` theorems in
+    RepealImpact.lean, read from live code only: a commented-out section counts for nothing."""
+    code = _strip_lean(text, keep_strings=True)
+    pairs = set()
+    for m_h in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", code, flags=re.S):
+        for m_s in re.finditer(r'src := "([^"]+)"', m_h.group(2)):
+            pairs.add((m_h.group(1), re.sub(r" Abs\. \S+$", "", m_s.group(1))))
+    n_thm = len(re.findall(r"^theorem repeal_impact_[0-9A-Za-z_]+_exact\b", code, flags=re.M))
+    return pairs, n_thm
 
 
 lean_ref_count = sum(
@@ -767,10 +780,7 @@ if fa_path.exists() and ri_path.exists():
     if fa_ri is None:
         errors.append("future_amendments.json has no repeal_impact section but RepealImpact.lean exists")
     else:
-        lean_pairs = set()
-        for m_h in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", ri_txt, flags=re.S):
-            for m_s in re.finditer(r'src := "([^"]+)"', m_h.group(2)):
-                lean_pairs.add((m_h.group(1), re.sub(r" Abs\. \S+$", "", m_s.group(1))))
+        lean_pairs, n_thm = repeal_impact_lean_scan(ri_txt)
         json_pairs = {
             (re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"])
             for e in fa_ri["entries"] if e["via"] == "citation"
@@ -780,7 +790,6 @@ if fa_path.exists() and ri_path.exists():
                 f"Repeal impact mismatch: only_in_json={sorted(json_pairs - lean_pairs)[:5]}, "
                 f"only_in_lean={sorted(lean_pairs - json_pairs)[:5]}"
             )
-        n_thm = len(re.findall(r"^theorem repeal_impact_[0-9A-Za-z_]+_exact\b", ri_txt, flags=re.M))
         if n_thm != fa_ri["summary"].get("lean_theorems"):
             errors.append(f"RepealImpact.lean has {n_thm} exact theorems != summary {fa_ri['summary'].get('lean_theorems')}")
         ri_checked = len(json_pairs)

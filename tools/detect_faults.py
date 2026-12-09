@@ -1660,7 +1660,7 @@ INGRESS_SINGLE_PARENT_RE = re.compile(
 # Left-to-right ingress item tokenizer (fixes Absatz-masking FN regex on UEV 133-138, JSFVV 10/20/25 + 8 new genuine broken ingresses)
 _INGRESS_ART_TOK = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?"
 _INGRESS_SUB_TOK = r"\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])?"
-_INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?"
+_INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?\b"
 _INGRESS_BST_OPT = rf"(?:\s*(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
 _INGRESS_ZIFF_OPT = r"(?:\s*(?:Ziff\.|Ziffern|Ziffer)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+)*)?"
 # A listed number followed by its own subdivision ("…, 7 Abs. 1") is the next article, not a paragraph.

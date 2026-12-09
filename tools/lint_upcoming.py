@@ -167,14 +167,19 @@ def _resolve_live_dst_art(
     return None
 
 
-def _extract_src_path(site: str, src_art: dict) -> str:
+def _extract_src_path(site: str, src_art: dict) -> str | None:
+    """Paragraph of the citing site, "" for an article-level site, None if that paragraph is not live.
+
+    A site in a paragraph that is not in force in the baseline is not a live citation: returning ""
+    would let the article-level baseline reference stand in for it and prove a break nobody cites.
+    """
     m = re.search(r"\bAbs\.\s+(\S+)$", site or "")
     if not m:
         return ""
     cand = m.group(1)
     if any(p == cand and st == "inForce" for p, st in src_art.get("subs", [])):
         return cand
-    return ""
+    return None
 
 
 def _build_title_index(catalog: dict) -> list[tuple[str, str]]:
@@ -211,8 +216,8 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
     preserved: dict[tuple[str, str], set[str]] = {}
     if not xml_fut_de.exists():
         return preserved
-    # (holder SR, normalized clause segment, article, target SR, resolved explicitly?)
-    records: list[tuple[str, str, str, str, bool]] = []
+    # (holder SR, transitional block index, normalized clause segment, article, target SR, explicit?)
+    records: list[tuple[str, int, str, str, str, bool]] = []
 
     def _replace_note(m: re.Match) -> str:
         note_txt = re.sub(r"<[^>]+>", "", m.group(0))
@@ -234,7 +239,7 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
             continue
         sr_f = xf.stem
         # Strictly scope to <transitional> blocks so substantive <article> carveouts (e.g. SR 730.01 Art. 80c) are never matched
-        for tb in re.findall(r"<transitional\b.*?</transitional>", raw_x, flags=re.S):
+        for b_idx, tb in enumerate(re.findall(r"<transitional\b.*?</transitional>", raw_x, flags=re.S)):
             if "in der Fassung vom" not in tb:
                 continue
             clean_tb = re.sub(r"<authorialNote\b.*?</authorialNote>", _replace_note, tb, flags=re.S)
@@ -271,18 +276,34 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
                 explicit = target_sr is not None
                 if target_sr is None:
                     target_sr = sr_f
-                records.append((sr_f, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit))
+                records.append((sr_f, b_idx, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit))
 
     # An amending decree's transitional clause is inserted verbatim into every act it amends, so an
-    # identical clause (same wording up to the full "in der Fassung vom <day month year>" date) is
-    # held by every act whose consolidation contains it. Such a copy can say "dieses Gesetzes" and so
-    # resolve to its own act, which is why the target is not part of the identity. Clauses that differ
-    # in wording or date stay with their own holder.
-    holders_by_seg: dict[str, set[str]] = defaultdict(set)
-    for holder, seg, _a, _t, _ex in records:
-        holders_by_seg[seg].add(holder)
-    for _holder, seg, a, t, _ex in records:
-        preserved.setdefault((t, a), set()).update(holders_by_seg[seg])
+    # identical clause (same wording up to the full "in der Fassung vom <day month year>" date) can be
+    # held by several acts. An explicit clause (footnote, abbreviation or title) shares its holders
+    # only with copies that resolve to the same target. A self-reference ("dieses Gesetzes") cannot
+    # show that two copies are one clause, since each copy resolves to its own act. Its holders are
+    # shared only between transitional blocks that also share an explicit clause (the common
+    # amending decree; e.g. the 2027 CO2/EnG decree in SR 641.71 and SR 730.0). Unrelated acts with
+    # the same self-referencing wording keep their own clause.
+    explicit_groups: dict[tuple[str, str], set[tuple[str, int]]] = defaultdict(set)
+    for holder, blk, seg, _a, t, ex in records:
+        if ex:
+            explicit_groups[(seg, t)].add((holder, blk))
+    linked: dict[tuple[str, int], set[tuple[str, int]]] = defaultdict(set)
+    for group in explicit_groups.values():
+        for hb in group:
+            linked[hb] |= group
+    self_groups: dict[str, set[tuple[str, int]]] = defaultdict(set)
+    for holder, blk, seg, _a, _t, ex in records:
+        if not ex:
+            self_groups[seg].add((holder, blk))
+    for holder, blk, seg, a, t, ex in records:
+        if ex:
+            holders = {h for h, _b in explicit_groups[(seg, t)]}
+        else:
+            holders = {holder} | {h for h, b in self_groups[seg] if (h, b) in linked[(holder, blk)]}
+        preserved.setdefault((t, a), set()).update(holders)
     return preserved
 
 
@@ -416,7 +437,7 @@ def emit_upcoming_lean(
                 continue
 
             src_path = _extract_src_path(f.get("site", ""), src_art)
-            if not _in_baseline(src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path):
+            if src_path is None or not _in_baseline(src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path):
                 skipped_not_in_baseline.append((src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path))
                 continue
             fut_dst_art = fut_t_lookup.get(dst_art["num"].lower())

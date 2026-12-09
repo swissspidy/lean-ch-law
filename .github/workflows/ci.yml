@@ -96,3 +96,9 @@ jobs:
       - name: Report differences between the regenerated and committed tree
         if: env.FULL_CORPUS == 'true'
         run: git diff --stat -- ChLaw results docs || true
+
+      # Fail on reproducible drift (e.g. a changed repeal-impact status_date), ignoring only
+      # run-specific fields such as elapsed_sec.
+      - name: Regenerated tree matches the committed one
+        if: env.FULL_CORPUS == 'true'
+        run: python3 tools/check_drift.py

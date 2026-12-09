@@ -467,10 +467,30 @@ def test_transitional_clauses_of_different_acts_keep_their_holders(tmp_path):
     note = "<authorialNote><p>SR 900.1</p></authorialNote>"
     (tmp_path / "900.52.xml").write_text(clause("1. März 2022", note), encoding="utf-8")
     (tmp_path / "900.53.xml").write_text(clause("1. März 2022", note), encoding="utf-8")
+    # unrelated acts with the same self-referencing wording and date: each keeps its own clause
+    (tmp_path / "900.54.xml").write_text(clause("1. Mai 2023"), encoding="utf-8")
+    (tmp_path / "900.55.xml").write_text(clause("1. Mai 2023"), encoding="utf-8")
+    # a self-reference copied by one decree into two acts, shown by an explicit clause of the same
+    # decree in the same block: the copies share holders (the CO2/EnG case)
+    both = ("<akomaNtoso><transitional><p>Artikel 7 dieses Gesetzes in der Fassung vom 1. Juni 2024 "
+            "bleibt anwendbar.</p><p>Artikel 8 des Testgesetzes" + note + " in der Fassung vom 1. Juni 2024 "
+            "bleibt anwendbar.</p></transitional></akomaNtoso>")
+    (tmp_path / "900.56.xml").write_text(both, encoding="utf-8")
+    (tmp_path / "900.57.xml").write_text(both, encoding="utf-8")
+    # same wording and date, different footnoted acts: different clauses
+    (tmp_path / "900.58.xml").write_text(clause("1. April 2025", note), encoding="utf-8")
+    (tmp_path / "900.59.xml").write_text(
+        clause("1. April 2025", "<authorialNote><p>SR 900.2</p></authorialNote>"), encoding="utf-8")
     pres = lu._collect_transitional_preserved(tmp_path, cat)
+    assert pres[("900.1", "5")] >= {"900.58"} and "900.59" not in pres[("900.1", "5")]
+    assert pres[("900.2", "5")] == {"900.59"}
     assert pres[("900.50", "5")] == {"900.50"}
     assert pres[("900.51", "5")] == {"900.51"}
-    assert pres[("900.1", "5")] == {"900.52", "900.53"}
+    assert pres[("900.1", "5")] == {"900.52", "900.53", "900.58"}
+    assert pres[("900.54", "5")] == {"900.54"}
+    assert pres[("900.55", "5")] == {"900.55"}
+    assert pres[("900.56", "7")] == pres[("900.57", "7")] == {"900.56", "900.57"}
+    assert pres[("900.1", "8")] == {"900.56", "900.57"}
 
 
 def test_ingress_clause_binding_stops_at_unfootnoted_acts():
@@ -516,3 +536,90 @@ def test_ingress_fault_identity_uses_cited_article():
     a = dict(base, evidence={"type": "inactiveSub", "dst_sr": "2", "dst_art": "27a-27c", "path": "", "cited_art": "27c"})
     b = dict(base, evidence={"type": "inactiveSub", "dst_sr": "2", "dst_art": "27b-27c", "path": "", "cited_art": "27c"})
     assert lu.fault_key(a) == lu.fault_key(b)
+
+
+def test_repeal_impact_review_round_five_ingress_counts(tmp_path):
+    import parse_akn
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    def caller(name, pre):
+        art = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml("art_1", "1", "Text."))
+        p = tmp_path / f"{name}.xml"
+        p.write_text(make_akn_xml(articles_xml=art, preamble_xml=pre, sr="900.30"), encoding="utf-8")
+        doc = parse_akn.parse_xml_file(p, "900.30", "de", {}, {})
+        doc.update({"sr": "900.30", "abbr": "TV"})
+        return doc
+
+    fn = "<authorialNote><p>SR {}</p></authorialNote>"
+    # bases: 900.1 Art. 5 (repealed 2027), 900.2 Art. 9 (repealed 2028), 900.3 Art. 1 (act no
+    # longer in force since 2026: never an alternative)
+    pre = ("<p>Der Schweizerische Bundesrat, gestützt auf Artikel 5 des Ersten Gesetzes vom 1. Januar 2000"
+           + fn.format("900.1") + ", auf Artikel 9 des Zweiten Gesetzes vom 2. Februar 2001" + fn.format("900.2")
+           + " und auf Artikel 1 des Dritten Gesetzes vom 3. März 2002" + fn.format("900.3") + ", verordnet:</p>")
+    cur = {"900.1": _doc("900.1", [_art("5")]), "900.2": _doc("900.2", [_art("9")]),
+           "900.3": _doc("900.3", [_art("1")]), "900.30": caller("cur", pre)}
+    fut = {"900.1": _doc("900.1", [_art("5", status="repealed")]),
+           "900.2": _doc("900.2", [_art("9", status="repealed")])}
+    meta = {sr: _meta() for sr in cur}
+    meta["900.1"] = _meta(future_date="2027-01-01")
+    meta["900.2"] = _meta(future_date="2028-01-01")
+    meta["900.3"] = _meta(gone="2026-06-01")
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []},
+             "900.2": {"repealed_arts": ["9"], "removed_arts": [], "repealed_subs": []}}
+    # the broken-Ingress detector, run on the state after both repeals, reports both parents ...
+    import detect_faults as df
+    after = {"900.1": fut["900.1"], "900.2": fut["900.2"], "900.3": cur["900.3"], "900.30": cur["900.30"]}
+    tmpl = cur["900.30"]["articles"][0]  # a parsed article: every field the detector reads
+    for d in after.values():
+        for k, v in cur["900.30"].items():
+            d.setdefault(k, type(v)() if isinstance(v, (list, dict, str)) else v)
+        for a in d["articles"]:
+            a.setdefault("expanded_nums", [a["num"]])
+            for k, v in tmpl.items():
+                a.setdefault(k, type(v)() if isinstance(v, (list, dict, str)) else v)
+    found: list[dict] = []
+    catalog = {"active_by_sr": meta, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    df.check_wording_and_outdated(after, {sr: df.build_art_lookup(d) for sr, d in after.items()}, catalog, found)
+    bi = [f for f in found if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
+    assert sorted((f["evidence"]["dst_sr"], f["evidence"].get("cited_art") or f["evidence"].get("dst_art")) for f in bi) == [
+        ("900.1", "5"), ("900.2", "9")]
+    # ... and the report credits each of its two rows to the matching finding
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=bi)
+    assert sorted((e["dst_sr"], e["caught_by_lint"]) for e in res["entries"] if e["via"] == "ingress") == [
+        ("900.1", True), ("900.2", True)]
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    ing = {e["dst_sr"]: e for e in res["entries"] if e["via"] == "ingress"}
+    assert set(ing) == {"900.1", "900.2"}
+    # in the final state both bases are gone and the expired act does not count
+    assert [(ing[s]["status"], ing[s]["other_live_bases"]) for s in ("900.1", "900.2")] == [("breaks", 0)] * 2
+    # on 1 Jan 2027 the 900.2 base (repealed only in 2028) still stands; on 1 Jan 2028 nothing does
+    assert ing["900.1"]["other_live_bases_at_repeal"] == 1
+    assert ing["900.2"]["other_live_bases_at_repeal"] == 0
+
+    # a caller whose 2027 text drops the 900.1 base: the remaining count is that of its final
+    # Ingress (here the 900.2 base, gone in 2028 -> 0; a live 900.4 base -> 1)
+    cur["900.4"] = _doc("900.4", [_art("2")])
+    meta["900.4"] = _meta()
+    meta["900.30"] = _meta(future_date="2026-12-31")
+    new_pre = ("<p>Der Schweizerische Bundesrat, gestützt auf Artikel 2 des Vierten Gesetzes vom 4. April 2003"
+               + fn.format("900.4") + ", verordnet:</p>")
+    fut["900.30"] = caller("fut", new_pre)
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    ing = {e["dst_sr"]: e for e in res["entries"] if e["via"] == "ingress"}
+    assert (ing["900.1"]["status"], ing["900.1"]["other_live_bases"]) == ("caller_updated", 1)
+
+
+def test_repeal_impact_review_round_five_tokens():
+    import detect_faults as df
+    import lint_upcoming as lu
+
+    # dotted article numbers ("Art. 2.1") are tokens of their own
+    assert ri._endpoints(_cit(TARGET, "2.1", raw="Art. 2.1 und 3.4")) == [("2.1", ""), ("3.4", "")]
+    # a letter list stops at a word boundary: "Bst. a sowie Anhang" lists one letter
+    assert re.match(df._INGRESS_LET_TOK, "a sowie") and re.match(df._INGRESS_LET_TOK, "abis,")
+    assert re.match(df._INGRESS_LET_TOK, "anhang") is None
+    # a citing site in a paragraph that is not live has no source path at all
+    art = {"subs": [("1", "inForce"), ("2", "repealed")]}
+    assert lu._extract_src_path("SR 1 Art. 3 Abs. 1", art) == "1"
+    assert lu._extract_src_path("SR 1 Art. 3 Abs. 2", art) is None
+    assert lu._extract_src_path("SR 1 Art. 3", art) == ""

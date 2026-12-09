@@ -48,7 +48,7 @@ _LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
 # Article token as the parser accepts it: "3", "3a", "3bis", and spaced "3 ter" / "3a bis". The
 # Latin suffix is tried before a single letter and the token must end there, so "5bis" is never
 # read as "5b".
-_ART_TOK = rf"\d+(?:\s*{_LATIN}\b|[a-z]\s*{_LATIN}\b|[a-z](?![a-z]))?(?![a-z])"
+_ART_TOK = rf"\d+(?:\.\d+)*(?:\s*{_LATIN}\b|[a-z]\s*{_LATIN}\b|[a-z](?![a-z]))?(?![a-z])"
 _RANGE_END_RE = re.compile(
     rf"({_ART_TOK})\s*(?:–|-|\bbis\b|\bà\b|\ba\b)\s*({_ART_TOK})",
     re.IGNORECASE,
@@ -416,19 +416,38 @@ def compute_repeal_impact(
                 out.append((t_art, t_sub))
         return out
 
+    def parent_expired(psr: str, at: str = "") -> bool:
+        """The parent act has ceased to apply by `at` (any recorded end for the final state): its
+        jolux:dateNoLongerInForce, or the end of its current consolidation when Fedlex lists no
+        successor text (a time-limited act). A consolidation end with a successor is not an end."""
+        meta = active.get(psr, {})
+        gone = meta.get("date_no_longer_in_force", "") or ""
+        if gone and (not at or gone <= at):
+            return True
+        end = meta.get("date_end", "") or ""
+        if end and not meta.get("next_consolidation_date") and psr not in fut_de and (not at or end < at):
+            return True
+        return False
+
     def base_live_at_repeal(b: dict, at: str = "") -> bool:
         """The enabling provision is in force and not itself repealed in the parent act's text. With
         no `at`, the final text (published future text if any, else current), like every status here
         ("after all scheduled consolidations apply"); with `at`, the text applicable on that date."""
-        hits = base_hits(b)
+        psr = b["parent_sr"]
+        if parent_expired(psr, at):
+            return False
+        # The repeal targets come from the parent's next text: on a day before that text applies
+        # the provision still stands (a base repealed later is still a live base on `at`).
+        pending = bool(at) and (fdate.get(psr, "") or "9999") > at
+        hits = [] if pending else base_hits(b)
         if any(not t_sub for _, t_sub in hits):
             return False
         paths = base_paths(b)
         remaining = [sp for sp in paths if not any(_sub_hit(t_sub, sp) for _, t_sub in hits)]
         if paths and not remaining:
             return False
-        pdoc = fut_de.get(b["parent_sr"])
-        if pdoc is None or (at and (fdate.get(b["parent_sr"], "") or "9999") > at):
+        pdoc = fut_de.get(psr)
+        if pdoc is None or pending:
             pdoc = cur_de.get(b["parent_sr"])
         if not pdoc:
             return False
@@ -460,7 +479,8 @@ def compute_repeal_impact(
             dst_sr = b["parent_sr"]
             tdate = fdate.get(dst_sr, "")
             when = ""
-            live_left = live_cur
+            # Alternatives left in the caller's final Ingress, whatever happens to this base there.
+            live_left = live_fut if src_sr in future_srs else live_cur
             gone = expired_before(src_sr, tdate)
             if src_sr in transitional_covered.get((dst_sr, t_art), ()):
                 status = "transitional_savings"
@@ -470,7 +490,6 @@ def compute_repeal_impact(
                 still = any((t_art, t_sub) in base_hits(fb) for fb in fut_bases.get(src_sr, [])
                             if fb["parent_sr"] == dst_sr)
                 if still:
-                    live_left = live_fut
                     status = "breaks" if live_left == 0 else "stale_basis"
                 else:
                     when = fdate.get(src_sr, "")

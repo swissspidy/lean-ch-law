@@ -148,13 +148,32 @@ def test_fetch_cache_tracks_source_url(tmp_path):
     assert [p.name for p in dest.parent.glob("*.xml")] == ["101.xml"]
 
 
-def _audit_lean_code():
+def _audit_ns():
     text = (ROOT / "tools/audit.sh").read_text(encoding="utf-8")
     start = text.index("def _strip_lean(")
     end = text.index("lean_ref_count = ")
     ns: dict = {"re": re, "Path": Path}
     exec(text[start:end], ns)
-    return ns["lean_code"]
+    return ns
+
+
+def _audit_lean_code():
+    return _audit_ns()["lean_code"]
+
+
+def test_audit_repeal_impact_scan_ignores_commented_sections():
+    scan = _audit_ns()["repeal_impact_lean_scan"]
+    section = (
+        "def hits_{a}_0 : List Cite := [\n"
+        "  {{ src := \"SR {s} Art. 1 Abs. 2\", art := \"5\" }}\n"
+        "]\n"
+        "theorem repeal_impact_{a}_exact : True := trivial\n"
+    )
+    live = section.format(a="900_1", s="900.11")
+    dead = "/-\n" + section.format(a="900_2", s="900.12") + "-/\n-- " + section.format(a="900_3", s="900.13").replace("\n", "\n-- ")
+    pairs, n_thm = scan(live + dead)
+    assert pairs == {("900_1", "SR 900.11 Art. 1")}
+    assert n_thm == 1
 
 
 def test_audit_counts_ignore_comments_and_strings(tmp_path):
@@ -237,3 +256,51 @@ def test_transitional_clause_copies_share_holders():
     # the 2027 CO2/EnG decree inserts the same clause into both acts
     assert pres[("641.71", "34")] == {"641.71", "730.0"}
     assert pres[("730.0", "50a")] == {"641.71", "730.0"}
+
+
+@pytest.mark.parametrize("fail_on", ["second_temp_write", "backup_copy", "stale_delete"])
+def test_emit_lean_publish_rolls_back_every_failure(tmp_path, monkeypatch, fail_on):
+    import shutil as _shutil
+
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    a, b, stale = tmp_path / "A.lean", tmp_path / "B.lean", tmp_path / "Stale.lean"
+    a.write_text("old a\n", encoding="utf-8")
+    b.write_text("old b\n", encoding="utf-8")
+    stale.write_text("stale\n", encoding="utf-8")
+    before = {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+    real_write, real_copy, real_replace = Path.write_text, _shutil.copy2, Path.replace
+
+    def write_text(self, data, *args, **kw):
+        if fail_on == "second_temp_write" and self.name == "B.lean.tmp":
+            real_write(self, data[:2], *args, **kw)  # partial temp file, then the disk fails
+            raise OSError("disk full")
+        return real_write(self, data, *args, **kw)
+
+    def copy2(src, dst, *args, **kw):
+        if fail_on == "backup_copy" and Path(dst).name == "B.lean.bak":
+            real_write(Path(dst), "par", encoding="utf-8")
+            raise OSError("copy failed")
+        return real_copy(src, dst, *args, **kw)
+
+    def replace(self, target):
+        if fail_on == "stale_delete" and self.name == "Stale.lean":
+            raise OSError("busy")
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "write_text", write_text)
+    monkeypatch.setattr(el.shutil, "copy2", copy2)
+    monkeypatch.setattr(Path, "replace", replace)
+    try:
+        el.write_if_changed(a, "new a\n")
+        el.write_if_changed(b, "new b\n")
+        el.write_if_changed(tmp_path / "Fresh.lean", "fresh\n")
+        el.clean_stale_lean(tmp_path, {"A.lean", "B.lean", "Fresh.lean"})
+        with pytest.raises(OSError):
+            el.publish_outputs()
+        monkeypatch.undo()
+        # the previous output set, byte for byte, with no temp or backup files left behind
+        assert {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()} == before
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
