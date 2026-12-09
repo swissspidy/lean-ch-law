@@ -2572,10 +2572,12 @@ def build_global_abbr_map(catalog: dict, lang: str) -> dict[str, str]:
     return res
 
 
-def xml_matches_catalog(xml_path: Path, meta: dict, lang: str) -> bool:
+def xml_matches_catalog(xml_path: Path, meta: dict, lang: str, role: str = "") -> bool:
     """False if the XML carries a download marker (`<file>.url`, written by fetch_fedlex) for a URL
-    the catalog no longer lists for this act and language (live or scheduled text): a refresh
-    re-pointed the act and the replacement was not fetched. Files without a marker are accepted."""
+    the catalog no longer lists for this act and language in the input's role: `role` "live" checks
+    the live text's URL (`xml`), "future" the scheduled text's (`future_xml`), "" either. A former
+    scheduled text that is now live is not a scheduled text any more. Files without a marker are
+    accepted."""
     marker = xml_path.with_name(xml_path.name + ".url")
     try:
         url = marker.read_text(encoding="utf-8").strip()
@@ -2583,7 +2585,8 @@ def xml_matches_catalog(xml_path: Path, meta: dict, lang: str) -> bool:
         return True
     except (OSError, UnicodeDecodeError):
         return False
-    listed = {(meta.get("xml") or {}).get(lang), (meta.get("future_xml") or {}).get(lang)}
+    keys = {"live": ("xml",), "future": ("future_xml",)}.get(role, ("xml", "future_xml"))
+    listed = {(meta.get(k) or {}).get(lang) for k in keys} - {None, ""}
     return url in listed
 
 
@@ -2594,6 +2597,9 @@ def main():
     ap.add_argument("--xml-dir", default=None, help="Override XML input directory (default: <data-dir>/xml)")
     ap.add_argument("--parsed-dir", default=None, help="Override parsed JSON output directory (default: <data-dir>/parsed)")
     ap.add_argument("--langs", default="de,fr,it")
+    ap.add_argument("--role", choices=("live", "future"), default=None,
+                    help="Which catalog URL the inputs must come from (default: future for an "
+                         "xml_future directory, else live)")
     args = ap.parse_args()
 
     data_dir = Path(args.data_dir)
@@ -2602,12 +2608,19 @@ def main():
     xml_dir = Path(args.xml_dir) if args.xml_dir else (data_dir / "xml")
     parsed_dir = Path(args.parsed_dir) if args.parsed_dir else (data_dir / "parsed")
     parsed_dir.mkdir(parents=True, exist_ok=True)
+    role = args.role or ("future" if xml_dir.name == "xml_future" else "live")
 
     t0 = time.time()
     for lang in langs:
         abbr_map = build_global_abbr_map(catalog, lang)
         lang_xml_dir = xml_dir / lang
         if not lang_xml_dir.exists():
+            # no inputs for this language: no parsed output either (old JSON would be read as current)
+            gone = list((parsed_dir / lang).glob("*.json")) if (parsed_dir / lang).is_dir() else []
+            for old_json in gone:
+                old_json.unlink()
+            if gone:
+                print(f"[{lang}] no XML directory: removed {len(gone)} parsed file(s)", flush=True)
             continue
         files = [f for f in sorted(lang_xml_dir.glob("*.xml")) if not f.stem.startswith("131.2")]
         out_lang_dir = parsed_dir / lang
@@ -2626,7 +2639,7 @@ def main():
         for f in files:
             sr = f.stem
             meta = catalog["active_by_sr"].get(sr, {"titles": {}, "abbrs": {}})
-            if not xml_matches_catalog(f, meta, lang):
+            if not xml_matches_catalog(f, meta, lang, role):
                 stale_inputs += 1
                 print(f"  SKIP {lang}/{f.name}: downloaded from a URL the catalog no longer lists", file=sys.stderr)
                 continue

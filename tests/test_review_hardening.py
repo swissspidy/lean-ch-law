@@ -371,3 +371,29 @@ def test_parse_output_mirrors_current_xml(tmp_path, monkeypatch):
     monkeypatch.setattr(_sys, "argv", ["parse_akn.py", "--data-dir", str(data), "--langs", "de"])
     pa.main()
     assert list((data / "parsed" / "de").glob("*.json")) == []
+
+
+def test_parse_output_reconciles_missing_dir_and_role(tmp_path, monkeypatch):
+    """A missing language XML directory leaves no parsed JSON; a former scheduled text that is now
+    the live text (its marker names the live URL) is not parsed as a scheduled text."""
+    import sys as _sys
+    import parse_akn as pa
+    data = tmp_path / "data"
+    (data / "xml_future" / "de").mkdir(parents=True)
+    (data / "parsed_future" / "de").mkdir(parents=True)
+    (data / "parsed_future" / "fr").mkdir(parents=True)
+    (data / "parsed_future" / "fr" / "900.3.json").write_text("{}", encoding="utf-8")  # no xml_future/fr
+    was_future = data / "xml_future" / "de" / "900.2.xml"
+    was_future.write_text("<akomaNtoso/>", encoding="utf-8")
+    (data / "xml_future" / "de" / "900.2.xml.url").write_text("https://x/2027.xml\n", encoding="utf-8")
+    (data / "parsed_future" / "de" / "900.2.json").write_text("{}", encoding="utf-8")
+    meta = {"domestic": True, "titles": {}, "abbrs": {}, "xml": {"de": "https://x/2027.xml"}}  # now live
+    (data / "catalog.json").write_text(json.dumps({"active_by_sr": {"900.2": meta}}), encoding="utf-8")
+    assert pa.xml_matches_catalog(was_future, meta, "de", "future") is False
+    assert pa.xml_matches_catalog(was_future, meta, "de", "live") is True
+    assert pa.xml_matches_catalog(was_future, meta, "de") is True
+    monkeypatch.setattr(_sys, "argv", ["parse_akn.py", "--data-dir", str(data), "--langs", "de,fr",
+                                       "--xml-dir", str(data / "xml_future"),
+                                       "--parsed-dir", str(data / "parsed_future")])
+    pa.main()
+    assert list((data / "parsed_future").rglob("*.json")) == []
