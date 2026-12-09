@@ -276,6 +276,11 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
     return []
 
 
+# An inactive provision whose note gives a time limit ("In Kraft bis 31. Dez. 2021") expired under a
+# sunset clause; it was not repealed. Same pattern as detect_faults._SUNSET_NOTE_RE.
+_SUNSET_NOTE_PA_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
+
+
 def parse_blocklist_items(
     bl: ET.Element,
     parent_path: str,
@@ -283,7 +288,9 @@ def parse_blocklist_items(
     para_texts: dict[str, str],
     inline_srs_out: list[str],
     top_subs_out: list[tuple[str, str]] | None = None,
+    sunset_out: set[str] | None = None,
 ):
+    """`sunset_out` collects the paths of inactive items whose note is a sunset ("In Kraft bis …")."""
     cur_parent = parent_path
     bullet_idx = 0
     for it in bl.findall("akn:item", NS):
@@ -363,7 +370,7 @@ def parse_blocklist_items(
                 cur_parent = leading_sup_num
                 for bi, nbl in enumerate(nested_bls):
                     np = leading_sup_num if bi == 0 else f"{leading_sup_num}/_l{bi+1}"
-                    parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
+                    parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
                 continue
             m_lead_num_join = re.match(
                 r"^(\d{1,3})\.?\s*(?:und|et|e|bis|à|a|–|—|-)\s*(\d{1,3})\.?\s*(?:…|\.\.\.|aufgehoben|abrog|$)",
@@ -403,16 +410,19 @@ def parse_blocklist_items(
                     b_prefix = f"{cur_parent}/_b{bullet_idx}" if cur_parent else f"_b{bullet_idx}"
                     for bi, nbl in enumerate(nested_bls):
                         np = b_prefix if bi == 0 else f"{b_prefix}/_l{bi+1}"
-                        parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
+                        parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
                 continue
 
+        item_sunset = item_status != "inForce" and bool(_SUNSET_NOTE_PA_RE.search(" ".join(item_notes)))
         for nm in nums:
             path = f"{cur_parent}/{nm}" if cur_parent else nm
             subs.append((path, item_status))
             para_texts[path] = item_txt
+            if item_sunset and sunset_out is not None:
+                sunset_out.add(path)
             for bi, nbl in enumerate(nested_bls):
                 np = path if bi == 0 else f"{path}/_l{bi+1}"
-                parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out)
+                parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
 
 
 # Citation regexes (DE, FR, IT)
@@ -1976,6 +1986,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             seen_part_num[pk] = 1
 
         subs: list[tuple[str, str]] = []
+        sunset_subs: set[str] = set()  # raw paths of subdivisions that expired under a sunset note
         para_texts: dict[str, str] = {}
         art_inline_srs: list[str] = []
         art_notes: list[str] = list(num_notes) + list(heading_notes)
@@ -2132,6 +2143,8 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                 if is_top_para and full_pnum:
                     seen_in_sec.add((base_pref, pnum))
                     subs.append((full_pnum, pr_status))
+                    if pr_status != "inForce" and _SUNSET_NOTE_PA_RE.search(" ".join(pr_local_notes)):
+                        sunset_subs.add(full_pnum)
                     if full_pnum not in para_texts:
                         para_texts[full_pnum] = pr_txt
                     elif pr_status == "inForce" and is_empty_or_repealed_text(para_texts[full_pnum]) and not is_empty_or_repealed_text(pr_txt):
@@ -2142,7 +2155,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                         para_texts[f"{full_pnum}_dup_{len(subs)}"] = pr_txt
                     for bi, bl in enumerate(bls):
                         bp = full_pnum if bi == 0 else f"{full_pnum}/_l{bi+1}"
-                        parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs)
+                        parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs, sunset_subs)
                     # Extract lettered rows ('a.', 'b.', ...) and nested numeric <blockList><item> / sibling <td> <listIntroduction> rows ('1.', '2.', ...) inside embedded tables
                     # (e.g. SR 142.209 Art. 8, SR 741.41 Art. 94, SR 512.43 Art. 2, SR 330 Art. 45/46; #15 & D-C9 & Cluster D)
                     for ti, tbl in enumerate(tables):
@@ -2192,7 +2205,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                     if is_top_para:
                         for bi, bl in enumerate(bls):
                             bp = base_pref if bi == 0 else (f"{base_pref}/_l{bi+1}" if base_pref else f"_l{bi+1}")
-                            parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs)
+                            parse_blocklist_items(bl, bp, subs, para_texts, art_inline_srs, subs, sunset_subs)
 
         # Sibling <level> recovery: Fedlex sometimes places a paragraph right after </article> as
         # <level><num><sup>2</sup></num><heading>...</heading></level> (fixes #3 & #9 CH-01 OR 644 IT!)
@@ -2495,7 +2508,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             or _COMM_HEADING_RE.search(heading)
         )
 
-        articles.append({
+        art_rec = {
             "eid": eid,
             "part": part,
             "num": art_num,
@@ -2514,7 +2527,12 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "citations": citations,
             "quantities": quantities,
             "notes": art_notes[:3],
-        })
+        }
+        if sunset_subs:
+            # the same path cleaning as `subs` (scope segments dropped)
+            art_rec["sunset_subs"] = sorted({"/".join(sg for sg in sp.split("/") if sg and not _SCOPE_SEG_RE.fullmatch(sg))
+                                             for sp in sunset_subs} - {""})
+        articles.append(art_rec)
 
     return {
         "sr": sr,

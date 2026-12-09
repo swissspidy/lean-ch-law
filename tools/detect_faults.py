@@ -2108,6 +2108,10 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 if sub_st == "notYetInForce":
                                     continue
                                 exact_sub_path = part_obj["subs"][sub_idx][0] if sub_idx is not None else sub_num
+                                # same sunset exemption as for a whole article: a subdivision that
+                                # expired under its time limit ("In Kraft bis …"), next to a live basis
+                                if has_live_companion and exact_sub_path in part_obj.get("sunset_subs", ()):
+                                    continue
                                 key_i = ("parent_rep_sub", parent_sr, anum, exact_sub_path)
                                 if key_i not in seen_ingress:
                                     seen_ingress.add(key_i)

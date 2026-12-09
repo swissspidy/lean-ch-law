@@ -798,3 +798,37 @@ def test_list_resolution_own_act_cue_and_footnote_override():
     sub = {"3": "311.0", "7": "311.0", "9": "311.0"}
     assert cites("Art. 3, 7 und 9 [[SR:210]]. Dessen Artikel 7 gilt.", subheading_art_to_sr=sub) == [
         ("210", "3", ["7", "9"]), ("210", "7", None)]
+
+
+@pytest.mark.parametrize("note,broken", [("In Kraft bis 31. Dez. 2021 (Art. 21 Abs. 2).", False),
+                                         ("Aufgehoben durch Ziff. I des BG vom 1. Jan. 2021.", True)])
+def test_ingress_letter_expired_under_sunset_is_not_broken(tmp_path, note, broken):
+    """Covid-19-Gesetz Art. 9 lit. a/b expired under their time limit ("In Kraft bis …"); an Ingress
+    citing "Artikel 9 Buchstaben a und c, 12 sowie 19" next to live bases is not broken (#20). The
+    same letters repealed outright are."""
+    import parse_akn
+    from helpers import make_akn_xml
+
+    art9 = ('<article eId="art_9"><num><b>Art. 9</b></num><paragraph eId="art_9/para"><content><blockList>'
+            '<listIntroduction>Der Bundesrat kann Bestimmungen erlassen über:</listIntroduction>'
+            f'<item eId="art_9/para/lbl_a_b"><num>a. und b.<authorialNote><p> {note}</p></authorialNote> </num>'
+            '<p>…</p></item><item eId="art_9/para/lbl_c"><num>c.</num><p>die Anzeigepflichten.</p></item>'
+            '</blockList></content></paragraph></article>')
+    art19 = ('<article eId="art_19"><num><b>Art. 19</b></num><paragraph eId="art_19/para_1"><num>1</num>'
+             '<content><p>Der Bundesrat regelt den Vollzug.</p></content></paragraph></article>')
+    pp = tmp_path / "parent.xml"
+    pp.write_text(make_akn_xml(articles_xml=art9 + art19, sr="900.1"), encoding="utf-8")
+    parent = parse_akn.parse_xml_file(pp, "900.1", "de", {}, {})
+    parent.update({"sr": "900.1", "abbr": "EG"})
+    a9 = next(a for a in parent["articles"] if a["num"] == "9")
+    assert a9.get("sunset_subs", []) == ([] if broken else ["a", "b"])
+
+    cur, _ = _ingress_world(tmp_path, _pre("Artikel 9 Buchstaben a und c sowie 19"), ([], []))
+    cur["900.1"] = parent
+    catalog = {"active_by_sr": {sr: {} for sr in cur}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    found: list[dict] = []
+    df.check_wording_and_outdated(cur, {sr: df.build_art_lookup(d) for sr, d in cur.items()}, catalog, found)
+    bi = [(f["evidence"]["dst_art"], f["evidence"]["path"]) for f in found
+          if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
+    assert bi == ([("9", "a")] if broken else [])
