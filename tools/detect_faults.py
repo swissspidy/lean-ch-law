@@ -1569,26 +1569,45 @@ _PUBLISHED_BY_REFERENCE_RE = re.compile(
 
 # a correction of one language's wording ('Le texte français de l'alinéa 1 a été corrigé') documents no structure
 _CORRECTION_NOTE_RE = re.compile(r"corrig|correct|Erratum|berichtigt|Berichtigung|rettific", re.IGNORECASE)
+_NOTE_LANG_WORDS = {
+    "de": r"\b(?:allemand|deutschen|tedesc[oa])\b",
+    "fr": r"\b(?:français|französischen|frances[ei])\b",
+    "it": r"\b(?:italien|italienischen|italian[oa])\b",
+}
 _WHOLE_ARTICLE_NOTE_RE = re.compile(r"\b(?:dieser\s+Art(?:ikel|\.)|cet\s+article|questo\s+art(?:icolo|\.))", re.IGNORECASE)
 # paragraph numbers a note names: 'Abs. 1 und 2', 'L'al. 2', 'capoverso 3'
 _NOTE_SUB_NUM_RE = re.compile(
     r"(?:\b(?:Abs\.|Absatz|al\.|alinéa|cpv\.|capoverso)\s+|(?<=\d)\s+(?:und|et|e)\s+)(\d+[a-z]?)\b", re.IGNORECASE)
 
 
+def _note_langs(note: str) -> set[str]:
+    """The language versions a structural note describes ('Dans les textes allemand et italien' -> {de, it})."""
+    m = _DOC_VARIANT_NOTE_RE.search(note)
+    head = note[: m.end()] if m else note
+    return {l for l, pat in _NOTE_LANG_WORDS.items() if re.search(pat, head, re.IGNORECASE)}
+
+
 def documented_sub_variant(arts: dict[str, dict], sp: str, absent: list[str]) -> bool:
-    """A footnote explains why subdivision `sp` is missing: the article documents its structural variant in
-    another language, or an absent language prints `sp` only by reference (elided, with a pointer to the AS)."""
+    """A footnote explains why subdivision `sp` is missing in every absent language: a structural note describes
+    exactly the languages that hold `sp` or exactly those that lack it, or each absent language prints `sp` only by
+    reference (elided, with a pointer to the AS)."""
     top = sp.split("/")[0]
+    absent_set = set(absent)
+    present_set = set(arts) - absent_set
     for a in arts.values():
         for n in a.get("notes", []):
             if not _DOC_VARIANT_NOTE_RE.search(n) or _CORRECTION_NOTE_RE.search(n):
+                continue
+            # the note may be written in another language than the versions it describes
+            # (SR 173.32 Art. 40: a French note on the DE/IT letters a and b)
+            if _note_langs(n) not in (absent_set, present_set):
                 continue
             # a note naming paragraphs ('bilden die Abs. 1 und 2 einen einzigen Absatz') covers only those
             # unless it describes the whole article ('cet article compte deux alinéas. L'al. 2 commence …')
             named = set(re.findall(_NOTE_SUB_NUM_RE, n))
             if not named or top in named or _WHOLE_ARTICLE_NOTE_RE.search(n):
                 return True
-    return any(
+    return bool(absent) and all(
         any(p_ == sp and st != "inForce" for p_, st in arts[la]["subs"])
         and any(_PUBLISHED_BY_REFERENCE_RE.search(n) for n in arts[la].get("notes", []))
         for la in absent

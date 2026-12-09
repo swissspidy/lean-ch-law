@@ -1148,13 +1148,20 @@ def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
     # a correction note for paragraph 1 does not explain a repealed paragraph 2
     (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français a été corrigé le 1er janvier 2020."],
            [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
-    (_arts([["1", "inForce"]], ["Im italienischen Text besteht dieser Artikel aus einem einzigen Absatz."]), "2", ["de"], True),
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Im italienischen Text besteht dieser Artikel aus einem einzigen Absatz."],
+           [["1", "inForce"]]), "2", ["it"], True),
     # SR 220 Art. 1033: notes describing the whole article in the other languages
     (_arts([["1", "inForce"], ["2", "inForce"]], ["Im französischen und italienischen Text besteht dieser Artikel aus einem einzigen Absatz."],
            [["1", "inForce"], ["2", "inForce"], ["3", "inForce"]]), "3", ["de"], True),
     (_arts([["1", "inForce"], ["2", "inForce"]], [],
            [["1", "inForce"], ["2", "inForce"], ["3", "inForce"]],
            ["Nel testo tedesco, questo art. ha due capoversi."]), "3", ["de"], True),
+    # an Italian note explains paragraph 2 missing in IT, not also in FR
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]],
+           ["Dans le texte italien, cet article est disposé en un alinéa."]) | {"fr": {"subs": [["1", "inForce"], ["2", "repealed"]], "notes": []}},
+     "2", ["fr", "it"], False),
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]],
+           ["Dans le texte italien, cet article est disposé en un alinéa."]), "2", ["it"], True),
     # a correction note naming a paragraph documents no structure
     (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français de l’alinéa 1 a été corrigé."],
            [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
