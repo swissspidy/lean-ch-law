@@ -38,8 +38,11 @@ def canonical_fedlex_url(meta: dict, art_eid: str = "", lang: str = "de") -> str
 
 def fault_key(f: dict) -> tuple:
     ev = f.get("evidence", {})
+    # a subdivision discrepancy keeps its identity when it is reclassified between a content mismatch and a
+    # label defect: that is a change of severity, not a fix plus a new finding
+    kind = "trilingualSubMismatch" if f["kind"] == "labelMarkupDefect" else f["kind"]
     return (
-        f["kind"],
+        kind,
         f["sr"],
         f.get("part", ""),
         f.get("art_num", ""),

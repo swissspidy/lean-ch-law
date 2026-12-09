@@ -1068,6 +1068,9 @@ _SR371_IT = (
     # both periods in one sentence: the first period's own starting event does not count against the second
     ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi.", "5", "3", True),
     ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi dalla registrazione.", "5", "3", False),
+    # an expiry of another obligation does not tie the second period to the first
+    ("La licenza A vale cinque anni. Dopo la scadenza del permesso B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    ("La licenza A vale cinque anni. Dopo la scadenza di questo termine, le tasse sono dovute nei tre anni successivi.", "5", "3", True),
     # a period running from the expiry of the first one continues it
     ("Das Gesuch ist innert fünf Jahren einzureichen. Nach Ablauf dieser Frist kann es in den drei weiteren Jahren eingereicht werden.", "5", "3", True),
 ])
@@ -1137,3 +1140,10 @@ def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
 ])
 def test_documented_sub_variant_is_tied_to_the_compared_subdivision(arts, sp, absent, expected):
     assert df.documented_sub_variant(arts, sp, absent) is expected
+
+
+def test_upcoming_lint_keys_a_reclassified_sub_mismatch_as_the_same_finding():
+    import lint_upcoming as lu
+    base = {"kind": "trilingualSubMismatch", "family": "parity", "sr": "832.312.12", "part": "", "art_num": "17",
+            "evidence": {"type": "langSubMismatch", "path": "1/a"}}
+    assert lu.fault_key(base) == lu.fault_key({**base, "kind": "labelMarkupDefect", "family": "numbering"})

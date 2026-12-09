@@ -1442,7 +1442,11 @@ _OTHER_START_RE = (
 # from the expiry of the first ('domande tardive … se il ritardo', 'nach Ablauf dieser Frist')
 _CONTINUATION_RE = (
     r"\b(?:tardiv\w*|ritard\w*|verspätet\w*|Verspätung\w*|retard\w*|"
-    r"(?:nach|dopo|après|apres)\s+(?:dem\s+|der\s+|il\s+|la\s+|l['’]\s*)?(?:Ablauf|scadenza|expiration|échéance)\w*|"
+    r"(?:nach|dopo|après|apres)\s+(?:dem\s+|der\s+|il\s+|la\s+|l['’]\s*)?(?:Ablauf|scadenza|expiration|échéance)\w*"
+    # the expiry must be that of the period itself ('nach Ablauf dieser Frist', 'dopo la scadenza di questo
+    # termine', 'après l'expiration du délai'), not of another obligation ('dopo la scadenza del permesso B')
+    r"\s+(?:dieser|der|des|di\s+(?:questo|tale)|del|dello|della|de\s+ce|du|de\s+la|de\s+cette)\s+"
+    r"(?:Frist|Zeitraum\w*|Periode|termine|periodo|délai|période)\b|"
     r"Fristablauf\w*)"
 )
 
