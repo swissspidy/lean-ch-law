@@ -1427,14 +1427,22 @@ _FOLLOW_ON_ANCHOR_RE = r"\s+(?:a|al|alla|allo|ai|agli|alle|all['’]|dal|dalla|d
 # another starting point named in the sentence of the second period
 _OTHER_START_RE = (
     r"\b(?:dal|dalla|dallo|dai|dalle|dall['’]|a\s+decorrere|a\s+partire|depuis|dès|à\s+compter|à\s+partir|"
-    r"ab|seit|nach)\b"
+    r"ab|seit|nach|dopo|après|apres)\b"
+)
+# positive evidence that the second period continues the first: it is a period for late filing or one that runs
+# from the expiry of the first ('domande tardive … se il ritardo', 'nach Ablauf dieser Frist')
+_CONTINUATION_RE = (
+    r"\b(?:tardiv\w*|ritard\w*|verspätet\w*|Verspätung\w*|retard\w*|"
+    r"(?:nach|dopo|après|apres)\s+(?:dem\s+|der\s+|il\s+|la\s+|l['’]\s*)?(?:Ablauf|scadenza|expiration|échéance)\w*|"
+    r"Fristablauf\w*)"
 )
 
 
 def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
     """True when `txt` states period `x` and, after it, period `y` qualified as a follow-on period
     ('entro cinque anni … domande tardive, presentate nei tre anni successivi'). A follow-on word elsewhere
-    in the text does not count: it must qualify the period `y` itself."""
+    in the text does not count: it must qualify the period `y` itself, and the sentence of `y` must show that it
+    continues the first period (late filing, or expiry of the first period) without naming another starting point."""
     if unit not in _ELLIP_UNIT_WORDS:
         return False
     u = _ELLIP_UNIT_WORDS[unit]
@@ -1452,7 +1460,10 @@ def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
         y_at = qx.end() + qy.start()
         s_start = max(txt.rfind(sep, 0, y_at) for sep in (". ", "; ", ": ")) + 1
         s_end = min((i for i in (txt.find(sep, y_at) for sep in (". ", "; ")) if i != -1), default=len(txt))
-        if re.search(_OTHER_START_RE, txt[s_start:s_end], re.IGNORECASE):
+        sent = txt[s_start:s_end]
+        if not re.search(_CONTINUATION_RE, sent, re.IGNORECASE):
+            continue
+        if re.search(_OTHER_START_RE, re.sub(_CONTINUATION_RE, " ", sent, flags=re.IGNORECASE), re.IGNORECASE):
             continue
         for fo in re.finditer(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):
             # 'nei tre anni successivi alla registrazione' follows another event, not the first period
