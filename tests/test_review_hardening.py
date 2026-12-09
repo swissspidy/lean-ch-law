@@ -1072,6 +1072,9 @@ def test_follow_on_period_must_qualify_the_second_period(txt, x, y, expected):
     # exactly four days vs fewer than five days, with an unrelated inclusive bound on a fee
     ("Le délai est de moins de cinq jours.", ["Die Frist beträgt vier Tage. Die Gebühr beträgt höchstens 4 Franken."], False),
     ("Le délai est de moins de cinq jours.", ["Die Frist beträgt vier Tage."], False),
+    # an inclusive marker on another quantity in the same sentence does not qualify the days
+    ("Le délai est de moins de cinq jours.", ["Die Gebühr beträgt höchstens 4 Franken und die Frist beträgt genau vier Tage."], False),
+    ("Le délai est de moins de cinq jours.", ["Die Gebühr beträgt höchstens vier Franken und die Frist beträgt genau vier Tage."], False),
 ])
 def test_inclusive_bound_must_bind_the_compared_unit(hi_txt, others, expected):
     hi_v, lo_v = ("50", "49") if "50" in hi_txt else ("8", "7") if "huit" in hi_txt else ("5", "4")

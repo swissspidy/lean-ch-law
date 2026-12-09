@@ -1475,7 +1475,9 @@ def _strict_inclusive_bound_pair(unit: str, hi_v: str, lo_v: str, hi_txt: str, o
     return any(
         re.search(
             rf"\b(?:bis(?:\s+zu[mr]?)?|fino\s+a|jusqu['’]?\s*(?:à|au)|höchstens|al\s+massimo|au\s+plus|"
-            rf"vollendet\w*|compiut\w*|révolu\w*)\b[^.;]{{0,40}}?\b(?:{lo_alt})\.?\s+(?:\w+\s+)?{u_pat}\b",
+            # the marker must qualify this quantity: no other number or coordinated clause in between
+            # ('höchstens 4 Franken und die Frist beträgt genau vier Tage' is not an inclusive bound on the days)
+            rf"vollendet\w*|compiut\w*|révolu\w*)\b(?:(?!\d|\b(?:und|sowie|et|e|ed)\b)[^.;,]){{0,40}}?\b(?:{lo_alt})\.?\s+(?:\w+\s+)?{u_pat}\b",
             t, re.IGNORECASE,
         )
         for t in other_txts
