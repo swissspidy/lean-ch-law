@@ -248,9 +248,9 @@ FEATURED = [
     },
     {
         "id": "CH-16",
-        "severity": "medium",
-        "family": "parity",
-        "kind": "trilingualSubMismatch",
+        "severity": "low",
+        "family": "numbering",
+        "kind": "labelMarkupDefect",
         "basis": "proved",
         "provenance": "Fedlex DE XML & HTML defect (PDF-A shows '2')",
         "sr": "173.41",

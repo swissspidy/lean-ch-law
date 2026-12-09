@@ -131,7 +131,6 @@ def extract_text_and_inline_srs(elem: ET.Element, keep_inline_sr_marker: bool = 
         if tag == "authorialNote":
             nt = norm_ws("".join(e.itertext()))
             notes.append(nt)
-            # Check if this footnote is purely an SR/RS reference (e.g., "SR 311.0" or "SR 0.518.12, 0.518.23")
             if nt and not HISTORY_NOTE_RE.search(nt):
                 m = INLINE_SR_RE.match(nt.rstrip("."))
                 if m:
@@ -250,9 +249,9 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
 
 
 VALID_SUB_NUM_RE = re.compile(
-    r"^(?:\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|"
-    r"bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|"
-    r"[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)$"
+    r"^(?:\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)?|"
+    r"bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)?|"
+    r"[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)?)$"
 )
 
 
@@ -271,8 +270,8 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
     # Normalize "2. a" / "2. b" sub-numbered items -> "2a" / "2b"
     s = re.sub(r"^(\d+)\.\s*([a-z](?:bis|ter|quater)?)$", r"\1\2", s, flags=re.IGNORECASE)
     # Normalize dotted/spaced Latin suffixes like "a.bis" or "1 bis" -> "abis", "1bis"
-    s = re.sub(r"(\w)\.(bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
-    s = re.sub(r"(\w)\s+(bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
+    s = re.sub(r"(\w)\.(bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
+    s = re.sub(r"(\w)\s+(bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
     # Expand joint-repeal / range labels like "1. und 2.", "2 und 3", "1 à 4", "2 et 3", "1 e 2"
     m_joint = re.fullmatch(r"(\d+)\.?\s*(?:und|et|e|à|a|bis|–|—|-)\s*(\d+)\.?", s, flags=re.IGNORECASE)
     if m_joint:
@@ -286,7 +285,7 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
         if ord(c1) <= ord(c2) and ord(c2) - ord(c1) <= 15:
             return [chr(c) for c in range(ord(c1), ord(c2) + 1)]
     # Expand joint-repeal labels with Latin ordinal suffixes ("1bis und 1ter", "7bis et 7ter", "5 e 5bis", "abis und ater")
-    _lat_sfx = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+    _lat_sfx = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)"
     m_lat_joint = re.fullmatch(
         rf"(?:(\d+(?:[a-z](?:{_lat_sfx})?|{_lat_sfx})?)\.?\s+(?:und|et|e)\s+(\d+(?:[a-z](?:{_lat_sfx})?|{_lat_sfx})?)\.?|"
         rf"([a-z](?:{_lat_sfx})?)\.?\s+(?:und|et|e)\s+([a-z](?:{_lat_sfx})?)\.?)",
@@ -454,7 +453,7 @@ def parse_blocklist_items(
                 item_txt, re.IGNORECASE,
             )
             # Latin-suffixed letters written 'a.bis …' or without the dot ('abis sulla vita', SR 641.10 Art. 6/7/22 IT)
-            _lat = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+            _lat = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)"
             lead_txt = re.sub(rf"^([a-z])\.({_lat})\b\.?\s*", r"\1\2. ", item_txt)
             lead_txt = re.sub(rf"^([a-z]{_lat})\s+(?=[a-zà-üA-ZÀ-Ü«])", r"\1. ", lead_txt)
             m_lead_num = re.match(r"^(\d{1,3})\.\s*(.*)", item_txt)
@@ -1963,6 +1962,46 @@ def extract_citations_from_text(
     return cits
 
 
+_BLOCK_TAGS = ("paragraph", "item")
+
+
+def _block_text(e: ET.Element) -> str:
+    """Visible text of a block without its <num> label and footnotes."""
+    out: list[str] = []
+
+    def rec(x: ET.Element, top: bool) -> None:
+        t = x.tag.split("}")[-1]
+        if t in ("authorialNote", "num") and not top:
+            if x.tail:
+                out.append(x.tail)
+            return
+        if x.text:
+            out.append(x.text)
+        for c in x:
+            rec(c, False)
+        if x.tail and not top:
+            out.append(x.tail)
+
+    rec(e, True)
+    return norm_ws("".join(out))
+
+
+def count_live_text_blocks(art_el: ET.Element) -> int:
+    """Number of innermost paragraphs/list items that carry live text, whatever their <num> says.
+
+    Two language versions with the same count hold the same blocks even when a label is empty, a placeholder
+    or mistyped, so a path present in one and absent in the other is a label defect, not missing text."""
+    n = 0
+    for e in art_el.iter():
+        if e.tag.split("}")[-1] not in _BLOCK_TAGS:
+            continue
+        if any(d is not e and d.tag.split("}")[-1] in _BLOCK_TAGS for d in e.iter()):
+            continue
+        if not is_empty_or_repealed_text(_block_text(e)):
+            n += 1
+    return n
+
+
 def derive_art_part(art_el: ET.Element, parent_map: dict[ET.Element, ET.Element]) -> str:
     """Derive a distinct `part` namespace for articles in separately numbered parts
     (Schlusstitel, transitional disp_* blocks, annexes/contracts) so they never collide
@@ -2417,6 +2456,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
         raw_full_with_markers = "\n".join(t for t in clean_para_texts.values() if t)
         full_text = norm_ws(_MARKER_STRIP_RE.sub("", raw_full_with_markers))
         parsed_subs = len(subs) > 0
+        live_blocks = count_live_text_blocks(art_el)
 
         # Determine overall article status (distinguishing .notYetInForce from .repealed per Issue #19!)
         sub_status_map = dict(subs)
@@ -2626,6 +2666,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "heading": heading,
             "status": art_status,
             "parsed_subs": parsed_subs,
+            "live_blocks": live_blocks,
             "has_top_sibling_bl": has_top_sibling_bl,
             "is_transitional": is_transitional,
             "is_commencement": is_commencement,

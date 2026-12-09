@@ -4,6 +4,7 @@
 import argparse
 import json
 import re
+import statistics
 import sys
 import time
 from collections import defaultdict
@@ -453,6 +454,46 @@ def citation_names_other_act(ctx: str, raw: str, art_num: str) -> bool:
     return False
 
 
+_TITLE_YEAR_RE = re.compile(r"\bvom\s+\d{1,2}\.\s*\w+\s+(\d{4})\b")
+
+
+def cites_old_constitution(doc: dict, dst_sr: str) -> bool:
+    """An act adopted before the 1999 Federal Constitution that cites a 'Bundesverfassung' article that does not
+    exist in SR 101 means the 1874 constitution (aBV: 'Artikel 116bis der Bundesverfassung', SR 116 Art. 5)."""
+    if dst_sr != "101":
+        return False
+    m = _TITLE_YEAR_RE.search(doc.get("title", ""))
+    return bool(m and int(m.group(1)) < 1999)
+
+
+def drop_transitional_refs(docs_de: dict[str, dict], faults: list[dict], start: int = 0) -> None:
+    """Drop reference faults raised from transitional, final or commencement provisions.
+
+    Such clauses mostly freeze old law on purpose ('Die Artikel 8–19 gelten für alle hängigen Verfahren',
+    'gelten weiterhin', a transitional rule of the amendment that repealed the target) or are spent by
+    their own terms, so a dead target there is not a defect a reader would act on. Kept: findings Fedlex
+    itself already flags in a footnote of the citing article, and an 'Artikel 3l' typo for an existing Art. 31."""
+    by_key: dict[tuple[str, str, str], dict] = {}
+    for sr, doc in docs_de.items():
+        for a in doc["articles"]:
+            by_key[(sr, a.get("part", ""), a["eid"])] = a
+    nums_by_sr = {sr: {a["num"] for a in doc["articles"]} for sr, doc in docs_de.items()}
+    kept = faults[:start]
+    for f in faults[start:]:
+        if f["kind"] in ("refToInactive", "danglingRef"):
+            a = by_key.get((f["sr"], f.get("part", ""), f.get("art_eid", "")))
+            ev = f.get("evidence", {})
+            glyph_typo = (
+                f["kind"] == "danglingRef"
+                and re.fullmatch(r"\d+l", str(ev.get("dst_art", "")))
+                and ev["dst_art"].replace("l", "1") in nums_by_sr.get(f.get("dst_sr", ""), set())
+            )
+            if a is not None and (a.get("is_transitional") or a.get("is_commencement")) and not ack_note(a) and not glyph_typo:
+                continue
+        kept.append(f)
+    faults[:] = kept
+
+
 def check_references(
     docs_de: dict[str, dict],
     lookups_de: dict[str, dict],
@@ -463,6 +504,7 @@ def check_references(
     """Validate all parsed citations across the DE corpus; return (valid_refs, graph_stats)."""
     if part_lookups_de is None:
         part_lookups_de = {sr: build_part_art_lookup(doc) for sr, doc in docs_de.items()}
+    n_faults_before = len(faults)
     active_srs = set(catalog["active_by_sr"].keys())
     repealed_srs = set(catalog["repealed_only_srs"])
     not_yet_srs = set(catalog.get("not_yet_in_force_srs", []))
@@ -611,6 +653,8 @@ def check_references(
                             continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr):
+                            continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
                             continue
                         # A bracketed '(Art. 11a …)' right after another act's abbreviation usually names the citing
@@ -638,7 +682,7 @@ def check_references(
                             "art_num": a["num"],
                             "part": src_part,
                             "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
-                            "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art_num}, which does not exist in SR {dst_sr} ({target_doc['abbr'] or target_doc['title'][:40]}).",
+                            "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art_num}, which does not exist in SR {dst_sr} ({target_doc['abbr'] or target_doc['title'][:40]}).{ack_note(a)}",
                             # cited_path: the path this citation names inside the missing article
                             "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num,
                                          "cited_path": (dst_sub or "").lower()},
@@ -714,6 +758,8 @@ def check_references(
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr):
+                            continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
                             continue
                         fkey = ("missingSub", sr, src_part, a["num"], dst_sr, dst_art["num"], dst_sub)
@@ -733,7 +779,7 @@ def check_references(
                             "art_num": a["num"],
                             "part": src_part,
                             "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
-                            "detail": f"Cites '{cit['raw']}' -> subdivision '{dst_sub}' does not exist in SR {dst_sr} Art. {dst_art['num']}.",
+                            "detail": f"Cites '{cit['raw']}' -> subdivision '{dst_sub}' does not exist in SR {dst_sr} Art. {dst_art['num']}.{ack_note(a)}",
                             "evidence": {"type": "missingSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": dst_sub},
                         })
                         continue
@@ -810,6 +856,8 @@ def check_references(
                 dst_art_key = f"{dst_sr}:{dst_art['num']}"
                 if src_art_key != dst_art_key:
                     art_edges[src_art_key].add(dst_art_key)
+
+    drop_transitional_refs(docs_de, faults, n_faults_before)
 
     # Graph analytics: Tarjan SCCs for citation cycles
     sccs = compute_sccs(art_edges)
@@ -1318,7 +1366,64 @@ def _is_elliptical_duration_pair(unit: str, v_maj: str, v_min: str, txts: dict[s
     return _sent_has_both(txts[l_odd], p_min, p_maj) and any(_sent_has_both(txts[lm], p_maj, p_min) for lm in maj_langs)
 
 
+_DOC_VARIANT_NOTE_RE = re.compile(
+    r"texte (?:allemand|français|italien)|im (?:deutschen|französischen|italienischen) Text|"
+    r"testo (?:tedesco|francese|italiano)|Änderung kann unter|modification peut être consultée|modifica può essere consultata",
+    re.IGNORECASE,
+)
+
+
+def act_len_ratio(docs_by_lang: dict[str, dict[str, dict]], sr: str, la: str, lb: str, cache: dict) -> float:
+    """Median text-length ratio la/lb over the act's articles: how much longer one language runs than another."""
+    k = (sr, la, lb)
+    if k not in cache:
+        b_by = {(b["eid"], b.get("part", "")): b for b in docs_by_lang[lb][sr]["articles"]}
+        xs = []
+        for a in docs_by_lang[la][sr]["articles"]:
+            b = b_by.get((a["eid"], a.get("part", "")))
+            if b and len(a["full_text"]) > 40 and len(b["full_text"]) > 40:
+                xs.append(len(a["full_text"]) / len(b["full_text"]))
+        cache[k] = statistics.median(xs) if xs else 1.0
+    return cache[k]
+
+
+def classify_sub_mismatch(arts: dict[str, dict], sp: str, present: list[str], absent: list[str], ratio) -> str:
+    """'content' (text really differs), 'label' (same text, label/markup differs) or 'drop' (equivalent).
+
+    - a footnote documenting the variant ('Dans le texte allemand, cet article compte deux alinéas') -> drop
+    - the path is repealed (not just absent) in an absent language -> content
+    - all languages hold the same number of live text blocks: the same leaf labels under other parents
+      (sole paragraph numbered in one language only, nesting) -> drop, otherwise -> label
+    - the label is run into the text of the absent language ('… der Kantoneb. Sie beantragt …') -> label
+    - the absent language is not shorter than expected by the subdivision's length -> label"""
+    if any(_DOC_VARIANT_NOTE_RE.search(n) for a in arts.values() for n in a.get("notes", [])):
+        return "drop"
+    if any(p_ == sp and st != "inForce" for la in absent for p_, st in arts[la]["subs"]):
+        return "content"
+    leaf = sp.split("/")[-1]
+
+    def leafseq(l: str) -> list[str]:
+        subs = arts[l]["subs"]
+        single_top = len({q.split("/")[0] for q, _ in subs}) == 1
+        return [q.split("/")[-1] for q, st in subs if st == "inForce" and not (q.isdigit() and single_top)]
+
+    blocks = {l: arts[l].get("live_blocks", -1) for l in arts}
+    if len(set(blocks.values())) == 1 and -1 not in blocks.values():
+        return "drop" if all(leafseq(la) == leafseq(present[0]) for la in absent) else "label"
+    for la in absent:
+        t = arts[la]["full_text"]
+        if re.search(rf"\w{re.escape(leaf)}\.\s+\w", t) or re.search(rf"[.;:]\s+{re.escape(leaf)}\.?\s+[A-ZÄÖÜÀ-Ü]", t):
+            return "label"
+    lp, la = present[0], absent[0]
+    sub_len = sum(len(t) for k, t in arts[lp]["para_texts"].items() if k == sp or k.startswith(sp + "/"))
+    expected = len(arts[lp]["full_text"]) * ratio(la, lp)
+    if sub_len and (expected - len(arts[la]["full_text"])) / sub_len < 0.2:
+        return "label"
+    return "content"
+
+
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
+    ratio_cache: dict[tuple[str, str, str], float] = {}
     """Compare DE, FR, and IT versions of every act by canonical (part, normalized article number)."""
     de_docs = docs_by_lang.get("de", {})
     fr_docs = docs_by_lang.get("fr", {})
@@ -1480,30 +1585,46 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         others = ", ".join(x[0] for x in divergent_entries[1:6])
                         more = f" (+{len(divergent_entries) - 6} more)" if len(divergent_entries) > 6 else ""
                         extra_note = f" (and {len(divergent_entries) - 1} other diverging subdivisions: {others}{more})"
-                    faults.append({
-                        "kind": "trilingualSubMismatch",
-                        "family": "parity",
-                        "basis": "proved",
-                        "sr": sr,
-                        "dst_sr": sr,
-                        "abbr": docs["de"]["abbr"],
-                        "site": format_site(sr, a_de["num"], part, f"({sp})"),
-                        "art_eid": eid,
-                        "art_num": a_de["num"],
-                        "part": part,
-                        "quote": f"[{l1.upper()}]: {ptxt[:200]}",
-                        "detail": f"Subdivision '{sp}' is live in {present} but absent/repealed in {absent}{extra_note}.",
-                        "evidence": {
-                            "type": "langSubMismatch",
-                            "langA": l1,
-                            "langB": l2,
+                    sub_class = classify_sub_mismatch(
+                        {l: by_key[l][key] for l in ("de", "fr", "it")}, sp, present, absent,
+                        lambda la, lb: act_len_ratio(docs_by_lang, sr, la, lb, ratio_cache),
+                    )
+                    if sub_class == "label":
+                        sub_kind, sub_family = "labelMarkupDefect", "numbering"
+                        sub_detail = (
+                            f"Subdivision label '{sp}' is used in {present} but not in {absent}, although the text "
+                            f"itself is present in all three languages{extra_note}. Low severity: an editorial label or "
+                            f"markup defect (empty, placeholder or mistyped number, or a label run into the text), "
+                            f"not a difference in content."
+                        )
+                    else:
+                        sub_kind, sub_family = "trilingualSubMismatch", "parity"
+                        sub_detail = f"Subdivision '{sp}' is live in {present} but absent/repealed in {absent}{extra_note}."
+                    if sub_class != "drop":
+                        faults.append({
+                            "kind": sub_kind,
+                            "family": sub_family,
+                            "basis": "proved",
                             "sr": sr,
-                            "part": part,
-                            "eid": eid,
+                            "dst_sr": sr,
+                            "abbr": docs["de"]["abbr"],
+                            "site": format_site(sr, a_de["num"], part, f"({sp})"),
+                            "art_eid": eid,
                             "art_num": a_de["num"],
-                            "path": sp,
-                        },
-                    })
+                            "part": part,
+                            "quote": f"[{l1.upper()}]: {ptxt[:200]}",
+                            "detail": sub_detail,
+                            "evidence": {
+                                "type": "langSubMismatch",
+                                "langA": l1,
+                                "langB": l2,
+                                "sr": sr,
+                                "part": part,
+                                "eid": eid,
+                                "art_num": a_de["num"],
+                                "path": sp,
+                            },
+                        })
 
             # Guard length alignment for text-level extracted comparisons (prevents SR 784.106 Art. 48 misalignment, Issue #3)
             lens = [len(a_de["full_text"]), len(a_fr["full_text"]), len(a_it["full_text"])]
@@ -1568,6 +1689,14 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     # a literal one-day divergence, but a gotcha rather than a substantive translation error
                     fortnight = unit == "days" and len(diff_maj) == 1 and len(diff_min) == 1 \
                         and {next(iter(diff_maj)), next(iter(diff_min))} == {"14", "15"}
+                    if fortnight:
+                        # only the idiom when both FR and IT say 15 or the 15 is spelled out; 'dans les 14 jours' vs
+                        # 'entro 15 giorni' (SR 747.201.1 Art. 84) is a real one-day divergence
+                        langs_15 = [l for l in ("de", "fr", "it") if "15" in vals[l]]
+                        fortnight = set(langs_15) == {"fr", "it"} or all(
+                            re.search(r"\b(?:quinze\s+jours|quindici\s+giorni)\b", by_key[l][key]["full_text"], re.IGNORECASE)
+                            for l in langs_15
+                        )
                     idiom_note = (
                         " Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage)."
                         if fortnight else ""

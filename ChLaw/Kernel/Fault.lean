@@ -42,6 +42,9 @@ inductive FaultKind where
   | danglingRef | refToInactive | wrongReference
   -- numbering
   | duplicateDesignation | designationGap
+  -- a subdivision label that differs across languages while the text itself is present in all of them
+  -- (empty / placeholder / mistyped `<num>`, label run into the text); same `langSubMismatch` certificate
+  | labelMarkupDefect
   -- wording
   | punctuation | figureSlip | wordingSlip
   -- outdated
@@ -57,7 +60,7 @@ inductive FaultKind where
 
 def FaultKind.family : FaultKind → Family
   | .danglingRef | .refToInactive | .wrongReference => .reference
-  | .duplicateDesignation | .designationGap => .numbering
+  | .duplicateDesignation | .designationGap | .labelMarkupDefect => .numbering
   | .punctuation | .figureSlip | .wordingSlip => .wording
   | .expired | .staleName | .brokenIngress => .outdated
   | .trilingualArtMissing | .trilingualSubMismatch | .trilingualRefMismatch
@@ -308,6 +311,7 @@ def Evidence.matchesKind : Evidence → FaultKind → Bool
   | .guillemets _ _, .punctuation => true
   | .langArtMismatch _ _ _ _, .trilingualArtMissing => true
   | .langSubMismatch _ _ _ _ _, .trilingualSubMismatch => true
+  | .langSubMismatch _ _ _ _ _, .labelMarkupDefect => true
   | _, _ => false
 
 /-- Check that `Fault.sr`, `Fault.dstSr`, and `Fault.site` are consistent with the attached evidence.

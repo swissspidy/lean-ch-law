@@ -209,7 +209,7 @@ def main():
                 mutations += [
                     (
                         "mut-kind-mismatch",
-                        r'kind := \.(danglingRef|refToInactive|brokenIngress|duplicateDesignation|designationGap|punctuation|trilingualArtMissing|trilingualSubMismatch)',
+                        r'kind := \.(danglingRef|refToInactive|brokenIngress|duplicateDesignation|designationGap|punctuation|trilingualArtMissing|trilingualSubMismatch|labelMarkupDefect)',
                         r'kind := .wordingSlip',
                     ),
                     ("mut-sr-mismatch", r'sr := "([^"]+)"', r'sr := "999.999"'),

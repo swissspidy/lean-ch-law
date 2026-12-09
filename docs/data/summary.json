@@ -2,28 +2,29 @@
   "acts_de": 2128,
   "acts_trilingual": 2128,
   "articles_de": 74408,
-  "subdivisions_de": 277354,
-  "total_faults": 800,
+  "subdivisions_de": 277357,
+  "total_faults": 697,
   "by_basis": {
     "extracted": 134,
     "mechanical": 49,
-    "proved": 617
+    "proved": 514
   },
   "by_family": {
-    "numbering": 9,
+    "numbering": 110,
     "outdated": 85,
-    "parity": 307,
-    "reference": 381,
+    "parity": 181,
+    "reference": 303,
     "wording": 18
   },
   "by_kind": {
     "brokenIngress": 38,
-    "danglingRef": 132,
+    "danglingRef": 110,
     "designationGap": 2,
-    "duplicateDesignation": 7,
+    "duplicateDesignation": 5,
     "expired": 24,
+    "labelMarkupDefect": 103,
     "punctuation": 18,
-    "refToInactive": 249,
+    "refToInactive": 193,
     "staleName": 23,
     "trilingualArtMissing": 10,
     "trilingualBoundFlip": 1,
@@ -32,7 +33,7 @@
     "trilingualNumMismatch": 11,
     "trilingualPenalMismatch": 2,
     "trilingualRefMismatch": 117,
-    "trilingualSubMismatch": 163
+    "trilingualSubMismatch": 37
   },
   "graph_stats": {
     "valid_refs": 52026,
@@ -159,19 +160,19 @@
       }
     ]
   },
-  "elapsed_sec": 57.87,
+  "elapsed_sec": 57.75,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,
   "featured_verified_count": 42,
   "mutation_test": {
-    "total_runs": 106,
+    "total_runs": 104,
     "controls_passed": 18,
     "controls_total": 18,
-    "neutrals_passed": 8,
-    "neutrals_total": 8,
-    "mutants_rejected": 80,
-    "mutants_total": 80,
+    "neutrals_passed": 7,
+    "neutrals_total": 7,
+    "mutants_rejected": 79,
+    "mutants_total": 79,
     "kill_rate_pct": 100.0
   }
 }
