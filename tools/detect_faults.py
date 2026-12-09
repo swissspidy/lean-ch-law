@@ -251,6 +251,24 @@ def sub_status(art: dict, path: str) -> tuple[bool, bool, int | None]:
     return (False, False, None)
 
 
+def retarget_grouped_fault(f: dict, endpoint: list, doc: dict | None) -> dict:
+    """A copy of grouped whole-article finding `f` that names `endpoint` ([citing path, cited path,
+    cited text], from `evidence.endpoints`) instead of the group's first citation: its site, detail,
+    quote and `cited_path`. Used when a savings clause covers the first citation but not this one,
+    so the report names (and the Lean case models) the citation that still breaks."""
+    src_path, cited, raw = endpoint
+    g = dict(f)
+    g["evidence"] = dict(f.get("evidence", {}), cited_path=cited)
+    g["site"] = format_site(f["sr"], f["art_num"], f.get("part", ""), f"Abs. {src_path}" if src_path else "")
+    if raw:
+        g["detail"] = re.sub(r"^Cites '.*?' ->", lambda _m: f"Cites '{raw}' ->", f.get("detail", ""), count=1)
+    art = next((a for a in (doc or {}).get("articles", [])
+                if a["num"] == f["art_num"] and a.get("part", "") == f.get("part", "")), None)
+    if art is not None:
+        g["quote"] = art.get("para_texts", {}).get(src_path, art.get("full_text", ""))[:280]
+    return g
+
+
 def format_site(sr: str, art_num: str, part: str = "", extra: str = "") -> str:
     p_tag = f" [{part}]" if part else ""
     ex = f" {extra}" if extra else ""
@@ -386,17 +404,21 @@ def check_references(
     # than one) so a savings clause suppresses the group only if it covers all of them
     grouped_art_faults: dict[tuple, dict] = {}
 
-    def _group_endpoint(fkey: tuple, cited: str, src_path_: str) -> None:
+    def _group_endpoint(fkey: tuple, cited: str, src_path_: str, raw: str) -> None:
         f_g = grouped_art_faults[fkey]
         ev = f_g["evidence"]
         paths = set(ev.get("cited_paths", [ev.get("cited_path", "")])) | {cited}
         if len(paths) > 1:
             ev["cited_paths"] = sorted(paths)
-        # the citing subdivisions of the group (the site names the first one)
+        # every citation of the group as [citing path, cited path, cited text]; the site, detail and
+        # quote name the first, and `retarget_grouped_fault` moves them to an unsaved one
         m_site = re.search(r"\bAbs\.\s+(\S+)$", f_g.get("site", ""))
-        srcs = set(ev.get("src_paths", [m_site.group(1).lower() if m_site else ""])) | {(src_path_ or "").lower()}
-        if len(srcs) > 1:
-            ev["src_paths"] = sorted(srcs)
+        m_raw = re.match(r"Cites '(.*?)' ->", f_g.get("detail", ""))
+        first = [m_site.group(1).lower() if m_site else "", ev.get("cited_path", ""), m_raw.group(1) if m_raw else ""]
+        eps = ev.get("endpoints") or [first]
+        ep = [(src_path_ or "").lower(), cited, raw]
+        if all(e[:2] != ep[:2] for e in eps):
+            ev["endpoints"] = eps + [ep]
     art_edges: dict[str, set[str]] = defaultdict(set)
     broken_target_counts: dict[str, int] = defaultdict(int)
 
@@ -519,7 +541,7 @@ def check_references(
                         fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
                         if fkey in seen_fault_keys:
                             if fkey in grouped_art_faults:
-                                _group_endpoint(fkey, (dst_sub or "").lower(), src_path)
+                                _group_endpoint(fkey, (dst_sub or "").lower(), src_path, cit["raw"])
                             continue
                         seen_fault_keys.add(fkey)
                         broken_target_counts[f"SR {dst_sr} Art. {dst_art_num} (missing)"] += 1
@@ -570,7 +592,7 @@ def check_references(
                     fkey = ("inactiveArt", sr, src_part, a["num"], dst_sr, dst_art["num"])
                     if fkey in seen_fault_keys:
                         if fkey in grouped_art_faults:
-                            _group_endpoint(fkey, (dst_sub or "").lower(), src_path)
+                            _group_endpoint(fkey, (dst_sub or "").lower(), src_path, cit["raw"])
                         continue
                     seen_fault_keys.add(fkey)
                     broken_target_counts[f"SR {dst_sr} Art. {dst_art['num']} (repealed)"] += 1
@@ -2023,10 +2045,18 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                 parsed_items = [(an, ps) for an, _, ps in ingress_items_with_paths(arts_chunk)]
 
                 # Check whether at least one cited enabling article in this ingress clause is currently inForce in parent_sr
+                # (a companion counts only if a path it actually cites is live: an inForce article
+                # whose cited paragraph has itself expired is no live enabling basis)
+                def _cites_live(an: str, paths: list[str]) -> bool:
+                    art_c = p_lookup.get(an)
+                    if art_c is None or art_c["status"] != "inForce":
+                        return False
+                    if not paths or not art_c.get("parsed_subs", True):
+                        return True
+                    return any(sub_status(art_c, pth)[1] for pth in paths)
+
                 has_live_companion = any(
-                    (an in p_lookup and p_lookup[an]["status"] == "inForce")
-                    for an, _ in parsed_items
-                )
+                    _cites_live(an, paths) for an, _, paths in ingress_items_with_paths(arts_chunk))
 
                 p_part_nums = {re.sub(r"\s+", "", n).lower() for a in p_doc.get("articles", []) if a.get("part", "")
                                for n in [a["num"], *a.get("expanded_nums", [])]}

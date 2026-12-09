@@ -648,12 +648,55 @@ def test_fetch_marker_failure_leaves_no_xml(tmp_path, monkeypatch):
             return False
 
     monkeypatch.setattr(ff.urllib.request, "urlopen", lambda *a, **k: _Resp(b"<akomaNtoso/>"))
-    monkeypatch.setattr(ff, "mark_downloaded", lambda url, dest: False)
+    monkeypatch.setattr(ff, "_write_marker", lambda dest, text: False)
     monkeypatch.setattr(ff.time, "sleep", lambda s: None)
     dest = tmp_path / "a.xml"
     name, ok, msg = ff.download_one("https://x/a.xml", dest)
     assert not ok and "marker" in msg
     assert not dest.exists()  # not left behind as if it were manually supplied XML
+
+
+def _fake_urlopen(monkeypatch, body):
+    import io
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(ff.urllib.request, "urlopen", lambda *a, **k: _Resp(body))
+    monkeypatch.setattr(ff.time, "sleep", lambda s: None)
+
+
+def test_fetch_pending_marker_failure_keeps_the_cached_file(tmp_path, monkeypatch):
+    """A refetch whose "pending" marker cannot be written leaves the old file and marker as they were."""
+    dest = tmp_path / "a.xml"
+    dest.write_text("<akomaNtoso>old</akomaNtoso>", encoding="utf-8")
+    ff.mark_downloaded("https://x/old.xml", dest)
+    _fake_urlopen(monkeypatch, b"<akomaNtoso>new</akomaNtoso>")
+    monkeypatch.setattr(ff, "_write_marker", lambda d, text: False)
+    name, ok, msg = ff.download_one("https://x/new.xml", dest)
+    assert not ok
+    assert "old" in dest.read_text(encoding="utf-8")
+    assert ff.cached_xml_ok("https://x/old.xml", dest)
+    assert not dest.with_suffix(".tmp").exists()
+
+
+def test_fetch_final_marker_failure_leaves_the_file_pending(tmp_path, monkeypatch):
+    """New bytes in place but the URL marker failed: the slot stays "pending", which neither the
+    cache nor the parser accepts, so it is fetched again rather than read as manual XML."""
+    import parse_akn as pa
+    dest = tmp_path / "a.xml"
+    _fake_urlopen(monkeypatch, b"<akomaNtoso>new</akomaNtoso>")
+    real = ff._write_marker
+    monkeypatch.setattr(ff, "_write_marker", lambda d, text: text == ff.PENDING_MARKER and real(d, text))
+    name, ok, msg = ff.download_one("https://x/new.xml", dest)
+    assert not ok and "pending" in msg
+    assert dest.exists()
+    assert not ff.cached_xml_ok("https://x/new.xml", dest)
+    assert not pa.xml_matches_catalog(dest, {"xml": {"de": "https://x/new.xml"}}, "de", "live")
 
 
 def _savings_xml(tmp_path, clause, name="900.70"):
@@ -736,7 +779,8 @@ def test_grouped_whole_article_finding_keeps_every_endpoint():
     df.check_references({"100": doc}, {"100": df.build_art_lookup(doc)}, catalog, faults)
     assert len(faults) == 1
     ev = faults[0]["evidence"]
-    assert ev["cited_path"] == "1" and ev["cited_paths"] == ["1", "2"] and ev["src_paths"] == ["1", "2"]
+    assert ev["cited_path"] == "1" and ev["cited_paths"] == ["1", "2"]
+    assert ev["endpoints"] == [["1", "1", "Art. 3"], ["2", "2", "Art. 3"]]
     assert not lu.savings_suppresses({("100", "3", "1"): {"100"}}, "100", "3", ev, "100")
     assert lu.savings_suppresses({("100", "3", "1"): {"100"}, ("100", "3", "2"): {"100"}}, "100", "3", ev, "100")
     assert lu.savings_suppresses({("100", "3"): {"100"}}, "100", "3", ev, "100")
@@ -832,3 +876,81 @@ def test_ingress_letter_expired_under_sunset_is_not_broken(tmp_path, note, broke
     bi = [(f["evidence"]["dst_art"], f["evidence"]["path"]) for f in found
           if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
     assert bi == ([("9", "a")] if broken else [])
+
+
+def test_partly_saved_group_is_retargeted_to_the_unsaved_citation():
+    """A clause saves Art. 3 Abs. 1 only: the grouped finding is kept and now names Abs. 2."""
+    c1, c2 = _ref_cit("1", "3"), _ref_cit("2", "3")
+    c1["dst_sub"], c2["dst_sub"] = "1", "2"
+    c2["raw"] = "Art. 3 Abs. 2"
+    doc = {"sr": "100", "abbr": "T", "title": "T", "preamble_text": "", "preamble_srs": [], "articles": [
+        _ref_art("1", [("1", "inForce"), ("2", "inForce")], [c1, c2]),
+        _ref_art("3", [("1", "repealed"), ("2", "repealed")], [], status="repealed"),
+    ]}
+    doc["articles"][0]["para_texts"] = {"1": "Abs eins", "2": "Abs zwei"}
+    catalog = {"active_by_sr": {"100": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    df.check_references({"100": doc}, {"100": df.build_art_lookup(doc)}, catalog, faults)
+    f = faults[0]
+    g = df.retarget_grouped_fault(f, f["evidence"]["endpoints"][1], doc)
+    assert g["evidence"]["cited_path"] == "2" and g["site"].endswith("Abs. 2")
+    assert g["detail"].startswith("Cites 'Art. 3 Abs. 2' ->") and g["quote"] == "Abs zwei"
+    assert f["evidence"]["cited_path"] == "1"  # the original is not modified
+
+
+@pytest.mark.parametrize("companion,broken", [("19 Absatz 1", False), ("19 Absatz 2", True)])
+def test_live_companion_must_cite_a_live_path(tmp_path, companion, broken):
+    """Art. 9 lit. a expired under its time limit. A companion citing the live Art. 19 Abs. 1
+    keeps the Ingress valid; one citing Art. 19 Abs. 2, repealed although Art. 19 is in force,
+    is no live enabling basis, so the expiry is reported."""
+    import parse_akn
+    from helpers import make_akn_xml
+
+    art9 = ('<article eId="art_9"><num><b>Art. 9</b></num><paragraph eId="art_9/para"><content><blockList>'
+            '<listIntroduction>Der Bundesrat kann Bestimmungen erlassen über:</listIntroduction>'
+            '<item eId="art_9/para/lbl_a"><num>a.<authorialNote><p> In Kraft bis 31. Dez. 2021.</p></authorialNote> </num>'
+            '<p>…</p></item><item eId="art_9/para/lbl_c"><num>c.</num><p>die Anzeigepflichten.</p></item>'
+            '</blockList></content></paragraph></article>')
+    art19 = ('<article eId="art_19"><num><b>Art. 19</b></num><paragraph eId="art_19/para_1"><num>1</num>'
+             '<content><p>Der Bundesrat regelt den Vollzug.</p></content></paragraph>'
+             '<paragraph eId="art_19/para_2"><num>2<authorialNote><p> Aufgehoben durch Ziff. I des BG vom '
+             '1. Jan. 2021.</p></authorialNote></num><content><p>…</p></content></paragraph></article>')
+    pp = tmp_path / "parent.xml"
+    pp.write_text(make_akn_xml(articles_xml=art9 + art19, sr="900.1"), encoding="utf-8")
+    parent = parse_akn.parse_xml_file(pp, "900.1", "de", {}, {})
+    parent.update({"sr": "900.1", "abbr": "EG"})
+    a19 = next(a for a in parent["articles"] if a["num"] == "19")
+    assert a19["status"] == "inForce" and not df.sub_status(a19, "2")[1]
+
+    cur, _ = _ingress_world(tmp_path, _pre(f"Artikel 9 Buchstabe a sowie {companion}"), ([], []))
+    cur["900.1"] = parent
+    catalog = {"active_by_sr": {sr: {} for sr in cur}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    found: list[dict] = []
+    df.check_wording_and_outdated(cur, {sr: df.build_art_lookup(d) for sr, d in cur.items()}, catalog, found)
+    bi = [(f["evidence"]["dst_art"], f["evidence"]["path"]) for f in found
+          if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
+    assert ("9", "a") in bi if broken else ("9", "a") not in bi
+
+
+@pytest.mark.parametrize("notes,expected", [
+    (["Eingefügt durch Ziff. I (AS 2020 1). In Kraft vom 1. Jan. 2020 bis 31. Dez. 2021."], True),
+    (["In Kraft vom 1. Jan. 2020 bis 31. Dez. 2021.", "Aufgehoben durch Ziff. I (AS 2021 5)."], False),
+    (["Aufgehoben durch Ziff. I (AS 2021 5)."], False),
+])
+def test_sunset_note_excludes_outright_repeal(notes, expected):
+    import parse_akn as pa
+    assert pa.is_sunset_note(notes) is expected
+
+
+@pytest.mark.parametrize("clause", [
+    "Artikel 5 Absatz 1 Buchstabe a Ziffern 1 und 2 dieses Gesetzes",
+    "Artikel 5 Absatz 1 Buchstabe a zweiter Satz dieses Gesetzes",
+    "Artikel 5 Absatz 1 erster Halbsatz dieses Gesetzes",
+    "Artikel 5 Absatz 1 Einleitungssatz dieses Gesetzes",
+])
+def test_savings_clause_below_the_path_saves_nothing(tmp_path, clause):
+    """A clause saving only items, sentences or half-sentences of a path cannot be recorded
+    without saving the whole path: it is skipped, like "Ziffer 2"."""
+    import lint_upcoming as lu
+    assert lu._collect_transitional_preserved(_savings_xml(tmp_path, clause), {"active_by_sr": {}}) == {}

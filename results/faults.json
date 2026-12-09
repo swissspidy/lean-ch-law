@@ -578,10 +578,22 @@
         "2/a",
         "2/b"
       ],
-      "src_paths": [
-        "b",
-        "c",
-        "d"
+      "endpoints": [
+        [
+          "b",
+          "2/a",
+          "Artikel 32 Absatz 2 Buchstabe a"
+        ],
+        [
+          "c",
+          "",
+          "Artikel 33"
+        ],
+        [
+          "d",
+          "2/b",
+          "Artikel 32 Absatz 2 Buchstabe b"
+        ]
       ]
     }
   },
@@ -690,9 +702,17 @@
       "dst_art": "8und9",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1",
-        "2"
+      "endpoints": [
+        [
+          "1",
+          "",
+          "Artikel 8–19"
+        ],
+        [
+          "2",
+          "",
+          "Artikel 9 Absätze"
+        ]
       ]
     }
   },
@@ -1328,9 +1348,17 @@
         "",
         "2"
       ],
-      "src_paths": [
-        "",
-        "a"
+      "endpoints": [
+        [
+          "",
+          "",
+          "Artikel 27"
+        ],
+        [
+          "a",
+          "2",
+          "Artikel 27 Absatz 2 AlkG"
+        ]
       ]
     }
   },
@@ -1406,11 +1434,27 @@
         "1/c",
         "2"
       ],
-      "src_paths": [
-        "2",
-        "2/a",
-        "2/b",
-        "3"
+      "endpoints": [
+        [
+          "2",
+          "",
+          "Artikel 34"
+        ],
+        [
+          "2/a",
+          "1",
+          "Artikel 33 Absatz 1 Buchstaben"
+        ],
+        [
+          "2/b",
+          "1/c",
+          "Artikel 33 Absatz 1 Buchstabe c"
+        ],
+        [
+          "3",
+          "2",
+          "Artikel 33 Absatz 2"
+        ]
       ]
     }
   },
@@ -1593,9 +1637,17 @@
       "dst_art": "88g-88j",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "2",
-        "3"
+      "endpoints": [
+        [
+          "2",
+          "",
+          "Artikel 88h BPV"
+        ],
+        [
+          "3",
+          "",
+          "Artikel 88h BPV"
+        ]
       ]
     }
   },
@@ -1751,9 +1803,17 @@
         "",
         "6"
       ],
-      "src_paths": [
-        "3",
-        "4"
+      "endpoints": [
+        [
+          "3",
+          "",
+          "Art. 62 und 51"
+        ],
+        [
+          "4",
+          "6",
+          "Artikel 62 Absatz 6 in Bezug"
+        ]
       ]
     }
   },
@@ -1782,9 +1842,17 @@
         "",
         "6"
       ],
-      "src_paths": [
-        "3",
-        "4"
+      "endpoints": [
+        [
+          "3",
+          "",
+          "Art. 62 und 51"
+        ],
+        [
+          "4",
+          "6",
+          "Art. 62 Abs. 6"
+        ]
       ]
     }
   },
@@ -1836,9 +1904,17 @@
         "",
         "6"
       ],
-      "src_paths": [
-        "3",
-        "4"
+      "endpoints": [
+        [
+          "3",
+          "",
+          "Art. 62 und 51"
+        ],
+        [
+          "4",
+          "6",
+          "Art. 62 Abs. 6"
+        ]
       ]
     }
   },
@@ -3082,9 +3158,17 @@
       "dst_art": "37-39",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1/a",
-        "1/f"
+      "endpoints": [
+        [
+          "1/a",
+          "",
+          "Art. 37 des Strafgesetzbuch"
+        ],
+        [
+          "1/f",
+          "",
+          "Art. 38"
+        ]
       ]
     }
   },
@@ -3465,9 +3549,17 @@
       "dst_art": "4und5",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1/b",
-        "1/c"
+      "endpoints": [
+        [
+          "1/b",
+          "",
+          "Art. 5"
+        ],
+        [
+          "1/c",
+          "",
+          "Art. 4"
+        ]
       ]
     }
   },
@@ -4413,9 +4505,17 @@
         "",
         "3"
       ],
-      "src_paths": [
-        "2",
-        "2/b"
+      "endpoints": [
+        [
+          "2",
+          "",
+          "Artikel 44 des Regierungs-"
+        ],
+        [
+          "2/b",
+          "3",
+          "Artikel 44 Absatz 3 RVOG"
+        ]
       ]
     }
   },
@@ -4508,9 +4608,17 @@
         "",
         "3"
       ],
-      "src_paths": [
-        "1",
-        "2"
+      "endpoints": [
+        [
+          "1",
+          "",
+          "Artikel 11 Absätze"
+        ],
+        [
+          "2",
+          "3",
+          "Artikel 11 Absatz 3"
+        ]
       ]
     }
   },
@@ -4799,9 +4907,17 @@
       "dst_art": "4",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "2",
-        "5"
+      "endpoints": [
+        [
+          "2",
+          "",
+          "Artikel 4"
+        ],
+        [
+          "5",
+          "",
+          "Artikel 4"
+        ]
       ]
     }
   },
@@ -5092,10 +5208,22 @@
       "dst_sr": "101",
       "dst_art": "36bis",
       "cited_path": "4",
-      "src_paths": [
-        "1",
-        "1/a",
-        "2"
+      "endpoints": [
+        [
+          "1",
+          "4",
+          "Artikel 36bis Absatz 4"
+        ],
+        [
+          "1/a",
+          "4",
+          "Art. 36bis Abs. 4 BV"
+        ],
+        [
+          "2",
+          "",
+          "Artikel 36bis und 36ter der Bundesverfassun"
+        ]
       ],
       "cited_paths": [
         "",
@@ -5125,9 +5253,17 @@
         "1/e",
         "1/f"
       ],
-      "src_paths": [
-        "1/b",
-        "1/c"
+      "endpoints": [
+        [
+          "1/b",
+          "1/e",
+          "Art. 36ter Abs. 1 Bst. e BV"
+        ],
+        [
+          "1/c",
+          "1/f",
+          "Art. 36ter Abs. 1 Bst. f BV"
+        ]
       ]
     }
   },
@@ -5649,9 +5785,17 @@
       "dst_art": "92",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1/11",
-        "1/5"
+      "endpoints": [
+        [
+          "1/5",
+          "",
+          "Artikel 92 dieses Gesetzes"
+        ],
+        [
+          "1/11",
+          "",
+          "Artikel 92 dieses Gesetzes"
+        ]
       ]
     }
   },
@@ -6510,9 +6654,17 @@
       "dst_art": "12",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1",
-        "2"
+      "endpoints": [
+        [
+          "1",
+          "",
+          "Artikel 12"
+        ],
+        [
+          "2",
+          "",
+          "Artikel 12"
+        ]
       ]
     }
   },
@@ -6648,6 +6800,18 @@
       "cited_paths": [
         "1",
         "2"
+      ],
+      "endpoints": [
+        [
+          "2",
+          "1",
+          "Artikel 341bis Absatz 1 des Obligationenrec"
+        ],
+        [
+          "2",
+          "2",
+          "Artikel 341bis Absatz 2 des Obligationenrec"
+        ]
       ]
     }
   },
@@ -6806,9 +6970,17 @@
       "dst_art": "54",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1",
-        "2"
+      "endpoints": [
+        [
+          "1",
+          "",
+          "Artikels 54"
+        ],
+        [
+          "2",
+          "",
+          "Artikels 54"
+        ]
       ]
     }
   },
@@ -7355,10 +7527,22 @@
       "dst_art": "50d-50g",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1/d",
-        "1/e",
-        "1/f"
+      "endpoints": [
+        [
+          "1/d",
+          "",
+          "Artikel 50d AHVG"
+        ],
+        [
+          "1/e",
+          "",
+          "Artikel 50f AHVG"
+        ],
+        [
+          "1/f",
+          "",
+          "Artikel 50g AHVG"
+        ]
       ]
     }
   },
@@ -7565,9 +7749,17 @@
       "dst_art": "82",
       "path": "",
       "cited_path": "",
-      "src_paths": [
-        "1",
-        "4"
+      "endpoints": [
+        [
+          "1",
+          "",
+          "Artikel 82"
+        ],
+        [
+          "4",
+          "",
+          "Artikel 82"
+        ]
       ]
     }
   },
@@ -8618,9 +8810,17 @@
       "dst_sr": "958.11",
       "dst_art": "73a",
       "cited_path": "1/b",
-      "src_paths": [
-        "a",
-        "b"
+      "endpoints": [
+        [
+          "a",
+          "1/b",
+          "Artikel 73a Absatz 1 Buchstabe b"
+        ],
+        [
+          "b",
+          "1/b",
+          "Artikel 73a Absatz 1 Buchstabe b"
+        ]
       ]
     }
   },

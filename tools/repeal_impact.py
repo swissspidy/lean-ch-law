@@ -229,7 +229,7 @@ def compute_repeal_impact(
         return out
 
     # keyed by the citing subdivision too: a finding at Art. 112 Abs. a credits the row of that
-    # citation, not one in Abs. b (a grouped whole-article finding lists its citing subdivisions)
+    # citation, not one in Abs. b (a grouped whole-article finding lists its citations in `endpoints`)
     intro_refs: dict[tuple[str, str, str, str, str], list[tuple[set[str], str]]] = defaultdict(list)
     for f in introduced:
         if f.get("family") != "reference":
@@ -237,7 +237,7 @@ def compute_repeal_impact(
         ev = f.get("evidence", {})
         d_sr = ev.get("dst_sr") or f.get("dst_sr", "")
         m_site = re.search(r"\bAbs\.\s+(\S+)$", f.get("site", "") or "")
-        for sp in ev.get("src_paths") or [m_site.group(1).lower() if m_site else ""]:
+        for sp in sorted({e[0] for e in ev.get("endpoints") or []}) or [m_site.group(1).lower() if m_site else ""]:
             intro_refs[(f["sr"], _norm(f.get("art_num", "")), f.get("part", ""), sp, d_sr)].append(
                 (_covered_arts(d_sr, ev.get("dst_art", "")), ev.get("path", "") or "")
             )

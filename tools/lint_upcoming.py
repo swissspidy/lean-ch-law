@@ -264,7 +264,10 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict,
         r"|(?-i:[a-z])(?![a-zäöü]))?)(?!\w)"
         r"(?:\s+(?:Buchstabe|Bst\.?|lit\.)\s+([a-z](?:bis|ter|quater)?)(?!\w))?)?"
         # a subdivision the key cannot hold (item, sentence) right after it: group 4, clause skipped
-        r"(\s+(?:Ziff\.|Ziffer|Satz|Sätze)\s)?"
+        # ("Ziffern 1 und 2", "zweiter Satz", "Halbsatz", ... too: none of them is the whole path)
+        r"(\s+(?:Ziff\.|Ziffern?|Sätze|Satz"
+        r"|(?:erst|zweit|dritt|viert|fünft|sechst|letzt)\w*\s+(?:Satz|Halbsatz|Teilsatz)"
+        r"|Einleitungssatz|Schlusssatz|Halbsatz|Teilsatz)(?!\w))?"
         r"(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,180}?"
         # the full date ("1. Januar 2020"), so two clauses only match if they name the same text
         r"in der Fassung vom\s+\d{1,2}\.(?:\s*(?:[A-ZÄÖÜa-zäöü]+|\d{1,2}\.)\s*\d{4})?",
@@ -980,6 +983,14 @@ def main():
         if is_ref_like and savings_suppresses(transitional_covered, dst_sr, saved_art, ev, f["sr"]):
             excluded_transitional_savings += 1
             continue
+        if is_ref_like and ev.get("endpoints") and ri.savings_covers(
+                transitional_covered, dst_sr, saved_art, ev.get("cited_path", "") or "", f["sr"]):
+            # a grouped finding whose reported citation is saved but another is not: report (and
+            # model) the first unsaved citation, not the saved one
+            unsaved = next(e for e in ev["endpoints"]
+                           if not ri.savings_covers(transitional_covered, dst_sr, saved_art, e[1], f["sr"]))
+            f = df.retarget_grouped_fault(f, unsaved, post_de.get(f["sr"]))
+            ev = f["evidence"]
         if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:
             f["impact_type"] = "cross_act_unmodified_caller"
         elif f["sr"] in future_srs_set:

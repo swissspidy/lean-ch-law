@@ -279,6 +279,14 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
 # An inactive provision whose note gives a time limit ("In Kraft bis 31. Dez. 2021") expired under a
 # sunset clause; it was not repealed. Same pattern as detect_faults._SUNSET_NOTE_RE.
 _SUNSET_NOTE_PA_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
+_REPEAL_NOTE_PA_RE = re.compile(r"\baufgehoben\b", re.IGNORECASE)
+
+
+def is_sunset_note(notes: list[str]) -> bool:
+    """A time-limited validity note ("in Kraft ... bis ...") with no outright repeal: a
+    provision that was first time-limited and later repealed by an act is not a mere expiry."""
+    joined = " ".join(notes)
+    return bool(_SUNSET_NOTE_PA_RE.search(joined)) and not _REPEAL_NOTE_PA_RE.search(joined)
 
 
 def parse_blocklist_items(
@@ -413,7 +421,7 @@ def parse_blocklist_items(
                         parse_blocklist_items(nbl, np, subs, para_texts, inline_srs_out, top_subs_out, sunset_out)
                 continue
 
-        item_sunset = item_status != "inForce" and bool(_SUNSET_NOTE_PA_RE.search(" ".join(item_notes)))
+        item_sunset = item_status != "inForce" and is_sunset_note(item_notes)
         for nm in nums:
             path = f"{cur_parent}/{nm}" if cur_parent else nm
             subs.append((path, item_status))
@@ -2143,7 +2151,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                 if is_top_para and full_pnum:
                     seen_in_sec.add((base_pref, pnum))
                     subs.append((full_pnum, pr_status))
-                    if pr_status != "inForce" and _SUNSET_NOTE_PA_RE.search(" ".join(pr_local_notes)):
+                    if pr_status != "inForce" and is_sunset_note(pr_local_notes):
                         sunset_subs.add(full_pnum)
                     if full_pnum not in para_texts:
                         para_texts[full_pnum] = pr_txt
