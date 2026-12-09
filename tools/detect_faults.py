@@ -684,7 +684,7 @@ def check_references(
                             continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
-                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art_num):
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art_num, dst_sub):
                             continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
                             continue

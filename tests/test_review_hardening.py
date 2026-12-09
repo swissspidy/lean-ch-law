@@ -1218,3 +1218,28 @@ def test_upcoming_lint_compares_the_whole_sub_divergence_of_an_article():
 def test_old_constitution_needs_a_subdivision_the_1874_constitution_could_hold(art_num, sub, expected):
     doc = {"title": "Bundesgesetz vom 4. Oktober 1985 über X"}
     assert df.cites_old_constitution(doc, "101", {"notes": []}, art_num, sub) is expected
+
+
+@pytest.mark.parametrize("dst_art, dst_sub, reported", [
+    ("116bis", "", False),        # SR 116 Art. 5: an 1874-constitution article
+    ("116bis", "99", True),       # but no 1874 article had 99 paragraphs
+    ("999", "", True),
+    ("5", "3/c", False),          # SR 518.52 Art. 3: 'Art. 89 Abs. 3 Bst. c BV'
+    ("5", "99", True),
+])
+def test_old_constitution_citations_end_to_end(dst_art, dst_sub, reported):
+    """A 1985 act citing BV articles or subdivisions the current SR 101 lacks: reported unless the 1874
+    constitution could have held the cited article and subdivision."""
+    cit = {"src_path": "1", "dst_sr": "101", "dst_art": dst_art, "dst_sub": dst_sub,
+           "raw": f"Art. {dst_art}{' Abs. ' + dst_sub if dst_sub else ''} BV", "kind": "external_art", "is_range": False}
+    src = {"sr": "200", "abbr": "T", "title": "Bundesgesetz vom 4. Oktober 1985 über T", "preamble_text": "",
+           "preamble_srs": [], "articles": [_ref_art("1", [("1", "inForce")], [cit])]}
+    src["articles"][0]["para_texts"] = {"1": f"nach {cit['raw']}"}
+    bv = {"sr": "101", "abbr": "BV", "title": "Bundesverfassung vom 18. April 1999", "preamble_text": "",
+          "preamble_srs": [], "articles": [_ref_art("5", [("1", "inForce"), ("2", "inForce")], [])]}
+    docs = {"200": src, "101": bv}
+    catalog = {"active_by_sr": {"200": {}, "101": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    faults: list[dict] = []
+    df.check_references(docs, {sr: df.build_art_lookup(d) for sr, d in docs.items()}, catalog, faults)
+    assert any(f["sr"] == "200" and f.get("dst_sr") == "101" for f in faults) is reported
