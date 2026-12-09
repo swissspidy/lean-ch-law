@@ -108,7 +108,7 @@ def test_fetch_cache_tracks_source_url(tmp_path):
 
 def _audit_lean_code():
     text = (ROOT / "tools/audit.sh").read_text(encoding="utf-8")
-    start = text.index("_LEAN_TOKEN_RE = ")
+    start = text.index("def _strip_lean(")
     end = text.index("lean_ref_count = ")
     ns: dict = {"re": re, "Path": Path}
     exec(text[start:end], ns)
@@ -121,6 +121,7 @@ def test_audit_counts_ignore_comments_and_strings(tmp_path):
     p.write_text(
         "-- { kind := .brokenIngress, ... }\n"
         "/- { kind := .brokenIngress }\n  { src := x } -/\n"
+        "/- outer\n  /- nested -/\n  { kind := .brokenIngress }\n  { src := y }\n-/\n"
         "def faults_0 : List Fault := [\n"
         "  { kind := .brokenIngress, quote := \"kind := .brokenIngress \\\" { kind := x\" }\n"
         "]\n",

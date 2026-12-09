@@ -631,13 +631,47 @@ else:
 proved_raw = [f for f in faults_raw if f.get("basis") == "proved"]
 bi_proved_raw = [f for f in proved_raw if f.get("kind") == "brokenIngress"]
 
-_LEAN_TOKEN_RE = re.compile(r'/-.*?-/|--[^\n]*|"(?:\\.|[^"\\])*"', re.S)
+def _strip_lean(text: str) -> str:
+    """Remove `--` line comments and (nested) `/- ... -/` block comments; blank string literals."""
+    out: list[str] = []
+    i, n, depth = 0, len(text), 0
+    while i < n:
+        two = text[i:i + 2]
+        if depth:
+            if two == "/-":
+                depth += 1
+                i += 2
+            elif two == "-/":
+                depth -= 1
+                i += 2
+                if not depth:
+                    out.append(" ")
+            else:
+                if text[i] == "\n":
+                    out.append("\n")
+                i += 1
+        elif two == "/-":
+            depth = 1
+            i += 2
+        elif two == "--":
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        elif text[i] == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            out.append('""')
+            i = j + 1
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
 
 
 def lean_code(path: Path) -> str:
     """Lean source with comments removed and string literals blanked, so record counts only
     see real syntax (a commented-out row or a quote mentioning `kind :=` is not a record)."""
-    return _LEAN_TOKEN_RE.sub(lambda m: '""' if m.group(0).startswith('"') else " ", path.read_text(encoding="utf-8"))
+    return _strip_lean(path.read_text(encoding="utf-8"))
 
 
 lean_ref_count = sum(
