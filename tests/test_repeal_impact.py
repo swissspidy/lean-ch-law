@@ -852,3 +852,32 @@ def test_repeal_impact_review_round_eight(tmp_path):
     meta["900.1"]["future_date"] = "2027-04-01"
     meta["900.95"] = _meta(nxt="2027-01-01")  # the caller's own January version is unpublished
     assert dated() == [None]
+
+
+def test_repeal_impact_paragraph_savings_on_whole_article_repeal():
+    """A whole-article repeal with a savings clause for Abs. 1 only: a caller citing Abs. 1 is
+    saved; callers citing Abs. 2 or the whole article still break (report and lint filter)."""
+    import lint_upcoming as lu
+    t5 = f"SR {TARGET} Art. 5"
+    extra = {
+        "900.31": _doc("900.31", [_art("1", [_cit(TARGET, "5", "1")])]),
+        "900.32": _doc("900.32", [_art("1", [_cit(TARGET, "5", "2")])]),
+        "900.33": _doc("900.33", [_art("1")], "gestützt auf Artikel 5 Absatz 1 des Testgesetzes, verordnet:", [TARGET]),
+        "900.34": _doc("900.34", [_art("1")], "gestützt auf Artikel 5 Absatz 2 des Testgesetzes, verordnet:", [TARGET]),
+    }
+    diffs, cur, fut, cat, _ = _world(extra_cur=extra, extra_meta={sr: _meta() for sr in extra})
+    callers = {"900.11", "900.31", "900.32", "900.33", "900.34"}
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, {(TARGET, "5", "1"): callers}, introduced=[])
+    assert _status(res, "SR 900.31 Art. 1", t5) == "transitional_savings"
+    assert _status(res, "SR 900.32 Art. 1", t5) == "breaks"
+    assert _status(res, "SR 900.11 Art. 1", t5) == "breaks"      # cites the whole article
+    assert _status(res, "SR 900.33 Ingress", t5) == "transitional_savings"
+    assert _status(res, "SR 900.34 Ingress", t5) == "breaks"
+
+    # the lint filter reads the cited path when the repealed article's evidence path is empty
+    assert lu.savings_path({"path": "", "cited_path": "1"}) == "1"
+    assert lu.savings_path({"path": "2/a", "cited_path": "1"}) == "2/a"
+    cov = {(TARGET, "5", "1"): {"900.31"}}
+    assert ri.savings_covers(cov, TARGET, "5", lu.savings_path({"path": "", "cited_path": "1"}), "900.31")
+    assert not ri.savings_covers(cov, TARGET, "5", lu.savings_path({"path": "", "cited_path": "2"}), "900.31")
+    assert not ri.savings_covers(cov, TARGET, "5", lu.savings_path({"path": "", "cited_path": ""}), "900.31")

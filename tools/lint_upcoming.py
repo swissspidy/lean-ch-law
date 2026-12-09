@@ -751,6 +751,13 @@ def emit_upcoming_lean(
     return verified_cases, verified_fault_keys
 
 
+def savings_path(ev: dict) -> str:
+    """The path a finding's citation names, for the savings-clause lookup: the evidence path, or
+    for a repealed whole article (empty path) the path the caller cites (`cited_path`), so a
+    paragraph-scoped clause still covers a caller citing that paragraph."""
+    return ((ev.get("path", "") or "") or (ev.get("cited_path", "") or "")).lower()
+
+
 def savings_article(ev: dict) -> str:
     """The article a finding's citation names, for the savings-clause lookup: `cited_art` when the
     detector reports one (a combined repeal stub "47und48" is the `dst_art` of a citation of
@@ -899,7 +906,7 @@ def main():
         ):
             excluded_sunsetting_callers += 1
             continue
-        if is_ref_like and ri.savings_covers(transitional_covered, dst_sr, saved_art, ev.get("path", "") or "", f["sr"]):
+        if is_ref_like and ri.savings_covers(transitional_covered, dst_sr, saved_art, savings_path(ev), f["sr"]):
             excluded_transitional_savings += 1
             continue
         if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:

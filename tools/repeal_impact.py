@@ -189,6 +189,17 @@ def savings_covers(covered: dict[tuple, set[str]], dst_sr: str, art: str, sub: s
     return bool(para) and src_sr in covered.get((dst_sr, art, para), ())
 
 
+def savings_cover_citation(covered: dict[tuple, set[str]], dst_sr: str, art: str, tgt_sub: str,
+                           cited_subs, src_sr: str) -> bool:
+    """`savings_covers` for a citation of the repealed provision `art`/`tgt_sub`: the clause covers
+    the repealed path itself, or every path the caller cites in it (a whole-article repeal with a
+    clause for Abs. 1 saves a caller citing Abs. 1, not one citing Abs. 2 or the whole article)."""
+    if savings_covers(covered, dst_sr, art, tgt_sub, src_sr):
+        return True
+    subs = list(cited_subs)
+    return bool(subs) and all(savings_covers(covered, dst_sr, art, s, src_sr) for s in subs)
+
+
 def compute_repeal_impact(
     diffs_by_sr: dict[str, dict],
     cur_de: dict[str, dict],
@@ -364,9 +375,9 @@ def compute_repeal_impact(
         return eps
 
     def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
-                      tgt_sub: str) -> tuple[str, str]:
+                      tgt_sub: str, cited_subs=()) -> tuple[str, str]:
         tdate = fdate.get(dst_sr, "")
-        if savings_covers(transitional_covered, dst_sr, tgt_art, tgt_sub, src_sr):
+        if savings_cover_citation(transitional_covered, dst_sr, tgt_art, tgt_sub, cited_subs, src_sr):
             return "transitional_savings", ""
         gone = expired_before(src_sr, tdate)
         if gone:
@@ -427,7 +438,8 @@ def compute_repeal_impact(
                         if ep_art == t_art and _sub_hit(t_sub, ep_sub):
                             per_target[(src_path, dst_sr, t_art, t_sub)].add((ep_art, ep_sub))
             for (src_path, dst_sr, t_art, t_sub), eps in sorted(per_target.items()):
-                status, when = caller_status(src_sr, src_art, part, dst_sr, t_art, t_sub)
+                status, when = caller_status(src_sr, src_art, part, dst_sr, t_art, t_sub,
+                                             sorted({e_sub for _e, e_sub in eps}))
                 entries.append({
                     "via": "citation",
                     "status": status,
@@ -565,7 +577,8 @@ def compute_repeal_impact(
             # Alternatives left in the caller's final Ingress, whatever happens to this base there.
             live_left = live_fut if src_sr in future_srs else live_cur
             gone = expired_before(src_sr, tdate)
-            if savings_covers(transitional_covered, dst_sr, t_art, t_sub, src_sr):
+            cited = [p for p in base_paths(b) if _sub_hit(t_sub, p)] or [""]
+            if savings_cover_citation(transitional_covered, dst_sr, t_art, t_sub, cited, src_sr):
                 status = "transitional_savings"
             elif gone:
                 status, when = "caller_expires_first", gone
