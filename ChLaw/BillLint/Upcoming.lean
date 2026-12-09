@@ -55,6 +55,24 @@ theorem upcoming_641_61_exact_findings :
       (.refToInactive, "SR 641.811 Art. 78 (2) -> repealed SR 641.61 Art. 18 (1bis)")
     ] := by decide
 
+/-- Real scheduled consolidation of SR 641.71 (SR 641.71, effective 2027-01-01; 1 cross-act [1 unmodified], 0 intra-act). -/
+def upcoming_641_71_arts : List Art := [
+  { id := "SR 641.71 Art. 34a", sr := "641.71", num := "34a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("2", .inForce), ("3", .inForce)] },
+  { id := "SR 641.711 Art. 112", sr := "641.711", num := "112", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("a/1", .inForce), ("a/2", .inForce), ("b", .inForce)] }
+]
+def upcoming_641_71_refs : List (String × String × String × String × String × String) := [
+  ("641.711", "112", "a", "641.71", "34a", "1/a")
+]
+def upcoming_641_71_ops : List BillOp := [
+  .repealArt "641.71" "34a"
+]
+theorem upcoming_641_71_baseline_clean : lintBill [] upcoming_641_71_arts upcoming_641_71_refs = [] := by decide
+theorem upcoming_641_71_catches_breakage : (lintBill upcoming_641_71_ops upcoming_641_71_arts upcoming_641_71_refs).length = 1 := by decide
+theorem upcoming_641_71_exact_findings :
+    lintBill upcoming_641_71_ops upcoming_641_71_arts upcoming_641_71_refs = [
+      (.refToInactive, "SR 641.711 Art. 112 (a) -> repealed SR 641.71 Art. 34a (1/a)")
+    ] := by decide
+
 /-- Real scheduled consolidation of SR 730.01 (EnV, effective 2027-01-01; 2 cross-act [1 unmodified], 0 intra-act). -/
 def upcoming_730_01_arts : List Art := [
   { id := "SR 730.01 Art. 12", sr := "730.01", num := "12", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1bis", .inForce), ("1bis/a", .inForce), ("1bis/b", .inForce), ("1bis/b/1", .inForce), ("1bis/b/2", .inForce), ("1bis/c", .inForce), ("1bis/d", .inForce), ("2", .inForce), ("3", .inForce)] },

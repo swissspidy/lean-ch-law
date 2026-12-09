@@ -681,16 +681,31 @@ def lean_code(path: Path) -> str:
     return _strip_lean(path.read_text(encoding="utf-8"))
 
 
-def repeal_impact_lean_scan(text: str) -> tuple[set[tuple[str, str]], int]:
-    """(target SR, citing site) pairs of the hit lists and the number of `_exact` theorems in
-    RepealImpact.lean, read from live code only: a commented-out section counts for nothing."""
+def repeal_impact_lean_scan(text: str) -> tuple[set[tuple[str, str, str]], int]:
+    """(target SR, citing site, repealed target) keys of the hit lists and the number of `_exact`
+    theorems in RepealImpact.lean, read from live code only: a commented-out section counts for
+    nothing. Each hit endpoint is paired with every repealed target of its act that it falls under
+    (one endpoint can hit a repealed paragraph and a repealed letter of it); the target is written
+    as in the JSON ("Art. 5 Abs. 2/a")."""
     code = _strip_lean(text, keep_strings=True)
-    pairs = set()
+
+    def path(raw: str) -> list[str]:
+        return re.findall(r'"([^"]*)"', raw)
+
+    repealed: dict[str, list[tuple[str, list[str]]]] = {}
+    for m_r in re.finditer(r"def repealed_([0-9A-Za-z_]+) : List Target := \[\n(.*?)\n\]", code, flags=re.S):
+        repealed[m_r.group(1)] = [(t.group(1), path(t.group(2)))
+                                  for t in re.finditer(r'\{ art := "([^"]+)", sub := \[([^\]]*)\] \}', m_r.group(2))]
+    keys = set()
     for m_h in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", code, flags=re.S):
-        for m_s in re.finditer(r'src := "([^"]+)"', m_h.group(2)):
-            pairs.add((m_h.group(1), m_s.group(1)))
+        sr = m_h.group(1)
+        for c in re.finditer(r'\{ src := "([^"]+)", art := "([^"]+)", sub := \[([^\]]*)\] \}', m_h.group(2)):
+            src, art, sub = c.group(1), c.group(2), path(c.group(3))
+            for t_art, t_sub in repealed.get(sr, []):
+                if t_art == art and sub[:len(t_sub)] == t_sub:
+                    keys.add((sr, src, f"Art. {art}" + (f" Abs. {'/'.join(t_sub)}" if t_sub else "")))
     n_thm = len(re.findall(r"^theorem repeal_impact_[0-9A-Za-z_]+_exact\b", code, flags=re.M))
-    return pairs, n_thm
+    return keys, n_thm
 
 
 lean_ref_count = sum(
@@ -782,7 +797,7 @@ if fa_path.exists() and ri_path.exists():
     else:
         lean_pairs, n_thm = repeal_impact_lean_scan(ri_txt)
         json_pairs = {
-            (re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"])
+            (re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"], e["target"][len(f"SR {e['dst_sr']} "):])
             for e in fa_ri["entries"] if e["via"] == "citation"
         }
         if lean_pairs != json_pairs:
@@ -821,6 +836,6 @@ if errors:
 print(
     f"OK: JSON <-> Lean parity verified ({lean_ref_count:,} Refs, {lean_fault_count:,} proved Faults "
     f"incl. {lean_bi_count} brokenIngress, {up_proved_count} exact-kind Upcoming proofs consistent, "
-    f"{ri_checked} repeal-impact citing provisions match RepealImpact.lean)."
+    f"{ri_checked} repeal-impact (citing site, repealed target) rows match RepealImpact.lean)."
 )
 EOF

@@ -4,7 +4,9 @@
 import argparse
 import contextlib
 import json
+import os
 import re
+import secrets
 import shutil
 import sys
 from collections import defaultdict
@@ -69,16 +71,53 @@ def clean_stale_lean(directory: Path, keep_names: set[str]):
             _PENDING_DELETES.add(p)
 
 
+@contextlib.contextmanager
+def _output_root_lock(paths):
+    """Hold an exclusive lock on the output root (the destinations' common directory) for a whole
+    publication, so two runs cannot interleave their commits or roll back each other's changes. The
+    lock is taken on the directory itself (no lock file among the outputs); without fcntl
+    (Windows) runs are not serialized."""
+    dirs = sorted({str(p.parent) for p in paths})
+    if not dirs:
+        yield
+        return
+    root = Path(os.path.commonpath(dirs))
+    root.mkdir(parents=True, exist_ok=True)
+    try:
+        import fcntl
+    except ImportError:  # pragma: no cover - non-POSIX
+        yield
+        return
+    fd = os.open(root, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)  # closing releases the lock
+
+
 def publish_outputs():
     """Publish every staged write and stale-file deletion as one set, or nothing.
 
-    All temp files are written first. Each destination is then backed up (a copy for a file being
-    replaced, a rename for a stale file being deleted) before it is changed. If any step fails,
-    every changed destination is restored from its backup or removed if it is new, and every temp
-    and backup file is removed, including a partly written one: each is tracked before its write
-    starts. A backup whose restore fails is kept and named in the error, as it then holds the only
-    copy of that destination's previous output. Only the removal of the backups after a complete publish is best effort, since the new
-    output set is already in place then."""
+    The run holds an exclusive lock on the output root from reading the destinations until its
+    cleanup. All temp files are written first. Each destination is then backed up (a copy for a
+    file being replaced, a rename for a stale file being deleted) before it is changed. Temp and
+    backup names are specific to the run (`<name>.<run>.tmp`, `<name>.<run>.bak`), so a recovery
+    copy kept by an earlier failed run is never overwritten. Each destination is recorded before
+    it is renamed, so an interrupt between the rename and the record cannot skip its rollback.
+    If any step fails, every changed destination is restored from its backup or removed if it is
+    new, and every temp and backup file is removed, including a partly written one: each is
+    tracked before its write starts. A backup whose restore fails is kept, and a new file that
+    cannot be removed is reported; both are named in the error. Only the removal of the backups
+    after a complete publish is best effort, since the new output set is already in place then."""
+    run = f"{os.getpid()}-{secrets.token_hex(3)}"
+    with _output_root_lock([*_PENDING_WRITES, *_PENDING_DELETES]):
+        _publish_locked(run)
+    _PENDING_WRITES.clear()
+    _PENDING_DELETES.clear()
+
+
+def _publish_locked(run: str):
     changes = [(path, content) for path, content in sorted(_PENDING_WRITES.items())
                if not (path.exists() and path.read_text(encoding="utf-8") == content)]
     written = {path for path, _ in changes}
@@ -86,48 +125,57 @@ def publish_outputs():
     temps: list[Path] = []
     staged: list[tuple[Path, Path]] = []
     backups: dict[Path, Path] = {}
-    changed: list[Path] = []
+    changed: list[tuple[Path, str]] = []  # (destination, "write" | "delete"), recorded before the rename
     try:
         for path, content in changes:
             path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_name(path.name + ".tmp")
+            tmp = path.with_name(f"{path.name}.{run}.tmp")
             temps.append(tmp)
             tmp.write_text(content, encoding="utf-8")
             staged.append((tmp, path))
         for path in sorted(written):
             if path.exists():
-                bak = path.with_name(path.name + ".bak")
+                bak = path.with_name(f"{path.name}.{run}.bak")
                 backups[path] = bak
                 shutil.copy2(path, bak)
         for tmp, path in staged:
+            changed.append((path, "write"))
             tmp.replace(path)
-            changed.append(path)
         for path in deletes:
             if path.exists():
-                bak = path.with_name(path.name + ".bak")
+                bak = path.with_name(f"{path.name}.{run}.bak")
                 backups[path] = bak
+                changed.append((path, "delete"))
                 path.replace(bak)
-                changed.append(path)
     except BaseException as exc:
         unrestored: dict[Path, Path] = {}
-        for path in reversed(changed):
+        unremoved: list[Path] = []
+        for path, how in reversed(changed):
+            bak = backups.get(path)
             try:
-                if path in backups:
-                    backups[path].replace(path)
+                if how == "delete":
+                    # restore only if the move to the backup completed; an unmoved file stays put
+                    if bak is not None and bak.exists() and not path.exists():
+                        bak.replace(path)
+                elif bak is not None:
+                    bak.replace(path)  # a copy: restoring an unreplaced file is a no-op
                 else:
                     path.unlink(missing_ok=True)
             except OSError:
-                if path in backups:
-                    unrestored[path] = backups[path]
+                if bak is not None:
+                    unrestored[path] = bak
+                else:
+                    unremoved.append(path)
         kept = set(unrestored.values())
         for leftover in [*temps, *backups.values()]:
             if leftover in kept:
                 continue  # the only copy of that destination's previous output
             with contextlib.suppress(OSError):
                 leftover.unlink(missing_ok=True)
-        if unrestored:
-            note = "rollback could not restore " + ", ".join(
-                f"{path} (previous output kept in {bak})" for path, bak in sorted(unrestored.items()))
+        parts = [f"{path} (previous output kept in {bak})" for path, bak in sorted(unrestored.items())]
+        parts += [f"{path} (new file from this run, could not be removed)" for path in sorted(unremoved)]
+        if parts:
+            note = "rollback could not restore " + ", ".join(parts)
             if hasattr(exc, "add_note"):
                 exc.add_note(note)
             print(f"[emit_lean] ERROR: {note}", file=sys.stderr)
@@ -135,8 +183,6 @@ def publish_outputs():
     for bak in backups.values():
         with contextlib.suppress(OSError):
             bak.unlink(missing_ok=True)
-    _PENDING_WRITES.clear()
-    _PENDING_DELETES.clear()
 
 
 def sr_safe(sr: str) -> str:

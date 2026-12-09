@@ -237,6 +237,11 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
     )
 
     for xf in sorted(xml_fut_de.glob("*.xml")):
+        # Only the scheduled texts the parser accepts: a file downloaded from a URL the catalog no
+        # longer lists as this act's scheduled German text (stale, or now the live text) holds no
+        # clause of the next consolidation.
+        if not pa.xml_matches_catalog(xf, catalog["active_by_sr"].get(xf.stem, {}), "de", "future"):
+            continue
         raw_x = xf.read_text(encoding="utf-8", errors="ignore")
         if "in der Fassung vom" not in raw_x:
             continue
@@ -751,6 +756,23 @@ def emit_upcoming_lean(
     return verified_cases, verified_fault_keys
 
 
+def caller_ceases_before(meta: dict, at: str) -> str:
+    """The date an unmodified caller ceases to apply if that is before `at` (the target's repeal),
+    else "": its jolux:dateNoLongerInForce on or before `at`, or the end of its current consolidation
+    when Fedlex lists no successor (a time-limited act). A consolidation end with a successor
+    (`next_consolidation_date`) is a boundary between texts, not an expiry: the finding stays, as
+    `repeal_impact.unchanged_caller_status` keeps such a caller visible."""
+    if not at:
+        return ""
+    gone = meta.get("date_no_longer_in_force", "") or ""
+    if gone and gone <= at:
+        return gone
+    end = meta.get("date_end", "") or ""
+    if end and not (meta.get("next_consolidation_date", "") or "") and end < at:
+        return end
+    return ""
+
+
 def savings_path(ev: dict) -> str:
     """The path a finding's citation names, for the savings-clause lookup: the evidence path, or
     for a repealed whole article (empty path) the path the caller cites (`cited_path`), so a
@@ -911,9 +933,7 @@ def main():
             and dst_sr
             and dst_sr != f["sr"]
             and f["sr"] not in future_srs_set
-            and src_end
-            and dst_fdate
-            and src_end < dst_fdate
+            and caller_ceases_before(src_meta, dst_fdate)
         ):
             excluded_sunsetting_callers += 1
             continue

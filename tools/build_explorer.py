@@ -867,7 +867,7 @@ def main(args: argparse.Namespace) -> None:
       }}
       if (/^CH-\\d+$/.test(h)) {{
         activateTab("featured");
-        activeFam = "all";
+        setFamily("all");
         searchQuery = "";
         const si = document.getElementById("search-input");
         if (si) si.value = "";
@@ -954,15 +954,19 @@ def main(args: argparse.Namespace) -> None:
       }}).join("");
     }}
 
+    // One place sets the family filter: the results and the button highlight always agree.
+    function setFamily(fam) {{
+      activeFam = fam;
+      document.querySelectorAll(".fam-btn").forEach(b => {{
+        const active = b.dataset.fam === activeFam;
+        b.className = "fam-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer " + (active
+          ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]");
+      }});
+    }}
     document.querySelectorAll(".fam-btn").forEach(btn => {{
       btn.addEventListener("click", () => {{
-        activeFam = btn.dataset.fam;
-        document.querySelectorAll(".fam-btn").forEach(b => {{
-          const active = b.dataset.fam === activeFam;
-          b.className = "fam-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer " + (active
-            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-            : "bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]");
-        }});
+        setFamily(btn.dataset.fam);
         renderFindings();
       }});
     }});
@@ -1125,7 +1129,7 @@ def main(args: argparse.Namespace) -> None:
         }}
         let note = e.status === "breaks" && !e.caught_by_lint ? " · not caught by reference detectors" : "";
         if (e.via === "ingress" && e.other_live_bases_at_repeal === null) {{
-          note += " · other live bases on the repeal date unknown (a parent text that applies then is not in this snapshot)";
+          note += " · other live bases on the repeal date unknown (the caller's or a parent's text that applies then is not in this snapshot)";
         }} else if (e.via === "ingress" && e.other_live_bases_at_repeal !== undefined) {{
           note += ` · ${{e.other_live_bases_at_repeal}} other live basis(es) on the repeal date`;
         }}

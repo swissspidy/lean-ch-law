@@ -5,8 +5,8 @@
   "total_added_arts": 179,
   "total_repealed_arts": 38,
   "total_modified_arts": 782,
-  "introduced_faults_count": 43,
-  "excluded_sunsetting_callers": 13,
+  "introduced_faults_count": 44,
+  "excluded_sunsetting_callers": 12,
   "excluded_transitional_savings": 2,
   "resolved_faults_count": 33,
   "introduced_by_kind": {
@@ -14,7 +14,7 @@
     "danglingRef": 5,
     "designationGap": 1,
     "duplicateDesignation": 1,
-    "refToInactive": 10,
+    "refToInactive": 11,
     "trilingualArtMissing": 8,
     "trilingualNumMismatch": 1,
     "trilingualRefMismatch": 5,
@@ -27,9 +27,9 @@
     "trilingualRefMismatch": 1,
     "trilingualSubMismatch": 17
   },
-  "cross_act_unmodified_callers": 8,
-  "cross_act_breakages": 8,
-  "cross_act_total": 16,
+  "cross_act_unmodified_callers": 9,
+  "cross_act_breakages": 9,
+  "cross_act_total": 17,
   "lean_verified_cases": [
     {
       "sr": "172.220.111.3",
@@ -48,6 +48,15 @@
       "count": 2,
       "cross_act_count": 2,
       "unmodified_cross_act_count": 2
+    },
+    {
+      "sr": "641.71",
+      "abbr": "SR 641.71",
+      "effective": "2027-01-01",
+      "kind": "catches_breakage",
+      "count": 1,
+      "cross_act_count": 1,
+      "unmodified_cross_act_count": 1
     },
     {
       "sr": "730.01",
@@ -264,6 +273,22 @@
       "src_date_end": "",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3393_3393_3393/de#art_49"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "641.711",
+      "abbr": "",
+      "dst_sr": "641.71",
+      "site": "SR 641.711 Art. 112 Abs. a",
+      "art_eid": "art_112",
+      "detail": "Cites 'Art. 34a Abs. 1 Bst. a CO2-Gesetz' -> SR 641.71 Art. 34a, which is repealed.",
+      "quote": "folgende Massnahmen im Rahmen von Projekten zur direkten Nutzung der Geothermie für die Wärmebereitstellung (Art. 34a Abs. 1 Bst. a CO2-Gesetz), die die Anforderungen nach Anhang 12 erfüllen:",
+      "impact_type": "cross_act_unmodified_caller",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
     },
     {
       "kind": "refToInactive",
@@ -7889,7 +7914,7 @@
         "target": "SR 641.71 Art. 34a",
         "future_date": "2027-01-01",
         "same_act": false,
-        "caught_by_lint": false,
+        "caught_by_lint": true,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
       },
       {
@@ -7906,7 +7931,7 @@
         "target": "SR 641.71 Art. 34a",
         "future_date": "2027-01-01",
         "same_act": false,
-        "caught_by_lint": false,
+        "caught_by_lint": true,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
       },
       {
@@ -8218,5 +8243,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.88
+  "elapsed_sec": 60.22
 }

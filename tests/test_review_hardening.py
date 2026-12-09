@@ -164,15 +164,22 @@ def _audit_lean_code():
 def test_audit_repeal_impact_scan_ignores_commented_sections():
     scan = _audit_ns()["repeal_impact_lean_scan"]
     section = (
+        "def repealed_{a} : List Target := [\n"
+        "  {{ art := \"5\", sub := [] }},\n"
+        "  {{ art := \"5\", sub := [\"2\"] }},\n"
+        "  {{ art := \"5\", sub := [\"3\"] }}\n"
+        "]\n"
         "def hits_{a}_0 : List Cite := [\n"
-        "  {{ src := \"SR {s} Art. 1 Abs. 2\", art := \"5\" }}\n"
+        "  {{ src := \"SR {s} Art. 1 Abs. 2\", art := \"5\", sub := [\"2\", \"a\"] }}\n"
         "]\n"
         "theorem repeal_impact_{a}_exact : True := trivial\n"
     )
     live = section.format(a="900_1", s="900.11")
     dead = "/-\n" + section.format(a="900_2", s="900.12") + "-/\n-- " + section.format(a="900_3", s="900.13").replace("\n", "\n-- ")
-    pairs, n_thm = scan(live + dead)
-    assert pairs == {("900_1", "SR 900.11 Art. 1 Abs. 2")}  # the citing subdivision is part of the site
+    keys, n_thm = scan(live + dead)
+    # the citing subdivision is part of the site; one endpoint hits the whole-article repeal and
+    # the repeal of its paragraph, not the repeal of another paragraph
+    assert keys == {("900_1", "SR 900.11 Art. 1 Abs. 2", "Art. 5"), ("900_1", "SR 900.11 Art. 1 Abs. 2", "Art. 5 Abs. 2")}
     assert n_thm == 1
 
 
@@ -272,13 +279,13 @@ def test_emit_lean_publish_rolls_back_every_failure(tmp_path, monkeypatch, fail_
     real_write, real_copy, real_replace = Path.write_text, _shutil.copy2, Path.replace
 
     def write_text(self, data, *args, **kw):
-        if fail_on == "second_temp_write" and self.name == "B.lean.tmp":
+        if fail_on == "second_temp_write" and _run_name(self.name) == "B.lean.tmp":
             real_write(self, data[:2], *args, **kw)  # partial temp file, then the disk fails
             raise OSError("disk full")
         return real_write(self, data, *args, **kw)
 
     def copy2(src, dst, *args, **kw):
-        if fail_on == "backup_copy" and Path(dst).name == "B.lean.bak":
+        if fail_on == "backup_copy" and _run_name(Path(dst).name) == "B.lean.bak":
             real_write(Path(dst), "par", encoding="utf-8")
             raise OSError("copy failed")
         return real_copy(src, dst, *args, **kw)
@@ -306,6 +313,11 @@ def test_emit_lean_publish_rolls_back_every_failure(tmp_path, monkeypatch, fail_
         el._PENDING_DELETES.clear()
 
 
+def _run_name(name: str) -> str:
+    """A publish temp/backup name without its run id ("A.lean.123-abc123.bak" -> "A.lean.bak")."""
+    return re.sub(r"\.\d+-[0-9a-f]{6}\.(tmp|bak)$", r".\1", name)
+
+
 def test_emit_lean_publish_keeps_backup_it_cannot_restore(tmp_path, monkeypatch, capsys):
     """B's replacement fails after A was replaced; restoring A fails too. A's backup is then the
     only copy of its previous output: it is kept and named, and every other leftover is removed."""
@@ -317,9 +329,9 @@ def test_emit_lean_publish_keeps_backup_it_cannot_restore(tmp_path, monkeypatch,
     real_replace = Path.replace
 
     def replace(self, target):
-        if self.name == "B.lean.tmp":
+        if _run_name(self.name) == "B.lean.tmp":
             raise OSError("busy")
-        if self.name == "A.lean.bak":
+        if _run_name(self.name) == "A.lean.bak":
             raise OSError("restore failed")
         return real_replace(self, target)
 
@@ -330,11 +342,116 @@ def test_emit_lean_publish_keeps_backup_it_cannot_restore(tmp_path, monkeypatch,
         with pytest.raises(OSError) as info:
             el.publish_outputs()
         monkeypatch.undo()
-        names = {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+        names = {_run_name(p.name): p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
         assert names == {"A.lean": "new a\n", "A.lean.bak": "old a\n", "B.lean": "old b\n"}
-        notes = " ".join(getattr(info.value, "__notes__", []))
-        assert "A.lean.bak" in notes
-        assert "A.lean.bak" in capsys.readouterr().err
+        kept = next(p.name for p in tmp_path.iterdir() if p.name.endswith(".bak"))
+        if hasattr(BaseException, "add_note"):  # exception notes: Python 3.11+
+            assert kept in " ".join(getattr(info.value, "__notes__", []))
+        assert kept in capsys.readouterr().err
+
+        # a later run does not overwrite that recovery copy, whether it succeeds or fails
+        el.write_if_changed(a, "newer a\n")
+        el.publish_outputs()
+        assert a.read_text(encoding="utf-8") == "newer a\n"
+        assert (tmp_path / kept).read_text(encoding="utf-8") == "old a\n"
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_emit_lean_publish_reports_new_file_it_cannot_remove(tmp_path, monkeypatch, capsys):
+    """A new file is installed, a later replacement fails and the new file cannot be removed: the
+    rollback names it."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    b = tmp_path / "B.lean"
+    b.write_text("old b\n", encoding="utf-8")
+    real_replace, real_unlink = Path.replace, Path.unlink
+
+    def replace(self, target):
+        if _run_name(self.name) == "B.lean.tmp":
+            raise OSError("busy")
+        return real_replace(self, target)
+
+    def unlink(self, *args, **kw):
+        if self.name == "A.lean":
+            raise OSError("read-only")
+        return real_unlink(self, *args, **kw)
+
+    monkeypatch.setattr(Path, "replace", replace)
+    monkeypatch.setattr(Path, "unlink", unlink)
+    try:
+        el.write_if_changed(tmp_path / "A.lean", "new a\n")
+        el.write_if_changed(b, "new b\n")
+        with pytest.raises(OSError):
+            el.publish_outputs()
+        monkeypatch.undo()
+        assert "A.lean (new file from this run, could not be removed)" in capsys.readouterr().err
+        assert b.read_text(encoding="utf-8") == "old b\n"
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+@pytest.mark.parametrize("interrupt_on", ["A.lean.tmp", "Stale.lean"])
+def test_emit_lean_publish_rolls_back_rename_interrupted_before_record(tmp_path, monkeypatch, interrupt_on):
+    """An interrupt right after a rename (before the next statement) still rolls that destination
+    back: each destination is recorded before it is renamed."""
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    a, stale = tmp_path / "A.lean", tmp_path / "Stale.lean"
+    a.write_text("old a\n", encoding="utf-8")
+    stale.write_text("stale\n", encoding="utf-8")
+    before = {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()}
+    real_replace = Path.replace
+
+    def replace(self, target):
+        out = real_replace(self, target)
+        if _run_name(self.name) == interrupt_on:
+            raise KeyboardInterrupt
+        return out
+
+    monkeypatch.setattr(Path, "replace", replace)
+    try:
+        el.write_if_changed(a, "new a\n")
+        el.clean_stale_lean(tmp_path, {"A.lean"})
+        with pytest.raises(KeyboardInterrupt):
+            el.publish_outputs()
+        monkeypatch.undo()
+        assert {p.name: p.read_text(encoding="utf-8") for p in tmp_path.iterdir()} == before
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+
+
+def test_emit_lean_publish_serializes_on_output_root(tmp_path):
+    """Publication holds an exclusive lock on the output root while it runs."""
+    fcntl = pytest.importorskip("fcntl")
+    import os as _os
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    seen = []
+    real = el._publish_locked
+
+    def probe(run):
+        fd = _os.open(tmp_path, _os.O_RDONLY)
+        try:
+            with pytest.raises(BlockingIOError):
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            seen.append(run)
+        finally:
+            _os.close(fd)
+        return real(run)
+
+    try:
+        el.write_if_changed(tmp_path / "A.lean", "a\n")
+        el._publish_locked, saved = probe, el._publish_locked
+        try:
+            el.publish_outputs()
+        finally:
+            el._publish_locked = saved
+        assert seen and (tmp_path / "A.lean").read_text(encoding="utf-8") == "a\n"
+        assert [p.name for p in tmp_path.iterdir()] == ["A.lean"]
     finally:
         el._PENDING_WRITES.clear()
         el._PENDING_DELETES.clear()

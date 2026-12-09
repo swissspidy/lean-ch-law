@@ -303,13 +303,25 @@ def test_repeal_impact_expiring_caller_uses_real_end_of_validity(future_amendmen
 
 def test_repeal_impact_lean_hits_match_json(future_amendments, repo_root):
     txt = (repo_root / "ChLaw/BillLint/RepealImpact.lean").read_text(encoding="utf-8")
-    lean_pairs = set()
+
+    def path(raw):
+        return re.findall(r'"([^"]*)"', raw)
+
+    # (target act, citing site, repealed target) from the certificate: every repealed target of the
+    # act that a hit endpoint falls under (one endpoint can hit a repealed paragraph and a letter of it)
+    repealed = {m.group(1): [(t.group(1), path(t.group(2))) for t in
+                             re.finditer(r'\{ art := "([^"]+)", sub := \[([^\]]*)\] \}', m.group(2))]
+                for m in re.finditer(r"def repealed_([0-9A-Za-z_]+) : List Target := \[\n(.*?)\n\]", txt, flags=re.S)}
+    lean_keys = set()
     for m in re.finditer(r"def hits_([0-9A-Za-z_]+)_\d+ : List Cite := \[\n(.*?)\n\]", txt, flags=re.S):
-        for s in re.finditer(r'src := "([^"]+)"', m.group(2)):
-            lean_pairs.add((m.group(1), s.group(1)))
-    json_pairs = {(re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"])
-                  for e in _entries(future_amendments) if e["via"] == "citation"}
-    assert lean_pairs == json_pairs
+        for c in re.finditer(r'\{ src := "([^"]+)", art := "([^"]+)", sub := \[([^\]]*)\] \}', m.group(2)):
+            sub = path(c.group(3))
+            for t_art, t_sub in repealed.get(m.group(1), []):
+                if t_art == c.group(2) and sub[:len(t_sub)] == t_sub:
+                    lean_keys.add((m.group(1), c.group(1), f"Art. {t_art}" + (f" Abs. {'/'.join(t_sub)}" if t_sub else "")))
+    json_keys = {(re.sub(r"[^0-9A-Za-z]", "_", e["dst_sr"]), e["src_site"], e["target"][len(f"SR {e['dst_sr']} "):])
+                 for e in _entries(future_amendments) if e["via"] == "citation"}
+    assert lean_keys == json_keys
     assert "sorry" not in txt and "native_decide" not in txt
 
 
@@ -822,14 +834,6 @@ def test_repeal_impact_review_round_eight(tmp_path):
     assert cd._stable_html('{"sec": 0.41, "id": 1}') == cd._stable_html('{"sec": 2.5e-1, "id": 1}')
     assert cd._stable_html('{"sec": 0.41, "id": 1}') != cd._stable_html('{"sec": 0.41, "id": 2}')
 
-    # one fetcher per data directory
-    first = ff.acquire_data_dir_lock(tmp_path)
-    assert first is not None and ff.acquire_data_dir_lock(tmp_path) is None
-    first.close()
-    second = ff.acquire_data_dir_lock(tmp_path)
-    assert second is not None
-    second.close()
-
     # dated basis counts: an unpublished January parent version stops mattering once the published
     # March German text applies; an unpublished caller version makes the count unknown
     pre = ("gestützt auf Artikel 5 des Testgesetzes [[SR:900.1]], auf Artikel 9 der Testverordnung "
@@ -931,3 +935,70 @@ def test_ingress_paragraph_savings_through_detector_and_lint_filter(tmp_path):
     # a whole-article clause covers every caller
     assert not {sr for sr, e in ev.items()
                 if not lu.savings_suppresses({("900.1", "5"): set(ev)}, "900.1", "5", e, sr)}
+
+
+def test_fetch_one_fetcher_per_data_dir(tmp_path):
+    """The data-directory lock excludes a second fetcher (POSIX only: without fcntl the fetcher
+    falls back to an unlocked handle)."""
+    pytest.importorskip("fcntl")
+    import fetch_fedlex as ff
+    first = ff.acquire_data_dir_lock(tmp_path)
+    assert first is not None and ff.acquire_data_dir_lock(tmp_path) is None
+    first.close()
+    second = ff.acquire_data_dir_lock(tmp_path)
+    assert second is not None
+    second.close()
+
+
+def test_lint_sunsetting_needs_an_expiry_not_a_consolidation_boundary():
+    import lint_upcoming as lu
+    at = "2027-04-01"
+    # a consolidation that ends before the repeal, with an (unpublished) successor: not an expiry
+    assert lu.caller_ceases_before({"date_end": "2026-12-31", "next_consolidation_date": "2027-01-01"}, at) == ""
+    # no successor: a time-limited act that ends first
+    assert lu.caller_ceases_before({"date_end": "2026-12-31"}, at) == "2026-12-31"
+    # dateNoLongerInForce on or before the repeal, whatever the consolidation dates say
+    assert lu.caller_ceases_before({"date_no_longer_in_force": "2027-04-01", "next_consolidation_date": "2027-01-01"}, at) == "2027-04-01"
+    assert lu.caller_ceases_before({"date_no_longer_in_force": "2027-05-01"}, at) == ""
+    assert lu.caller_ceases_before({"date_end": "2026-12-31"}, "") == ""
+
+
+def test_retained_citation_is_scoped_to_its_source_subdivision():
+    """Art. 1 Abs. 1 and Abs. 2 both cite repealed Art. 5; the caller's next text re-points only
+    Abs. 1: Abs. 1 is updated, Abs. 2 still breaks."""
+    def cit(path, art):
+        c = _cit(TARGET, art)
+        c["src_path"] = path
+        return c
+
+    def caller(*cits):
+        a = _art("1", list(cits))
+        a["subs"] = [["1", "inForce"], ["2", "inForce"]]
+        return _doc("900.51", [a])
+
+    diffs, cur, fut, cat, _ = _world(
+        extra_cur={"900.51": caller(cit("1", "5"), cit("2", "5"))},
+        extra_fut={"900.51": caller(cit("1", "6"), cit("2", "5"))},
+        extra_meta={"900.51": _meta(future_date="2027-01-01")})
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, {}, introduced=[])
+    t5 = f"SR {TARGET} Art. 5"
+    assert _status(res, "SR 900.51 Art. 1 Abs. 1", t5) == "caller_updated"
+    assert _status(res, "SR 900.51 Art. 1 Abs. 2", t5) == "breaks"
+
+
+def test_savings_scan_reads_only_accepted_future_inputs(tmp_path):
+    """A savings clause in a future XML the parser rejects (its download marker names a URL the
+    catalog no longer lists as the scheduled German text) is not used."""
+    import lint_upcoming as lu
+    xml_dir = tmp_path / "fut"
+    xml_dir.mkdir()
+    clause = ("<akomaNtoso><transitional><p>Artikel 5 dieses Gesetzes in der Fassung vom 1. Januar 2020 "
+              "bleibt anwendbar.</p></transitional></akomaNtoso>")
+    for sr in ("900.70", "900.71"):
+        (xml_dir / f"{sr}.xml").write_text(clause, encoding="utf-8")
+        (xml_dir / f"{sr}.xml.url").write_text(f"https://x/{sr}-2027.xml\n", encoding="utf-8")
+    cat = {"active_by_sr": {
+        "900.70": {"future_xml": {"de": "https://x/900.70-2027.xml"}},
+        "900.71": {"xml": {"de": "https://x/900.71-2027.xml"}},  # now the live text
+    }}
+    assert lu._collect_transitional_preserved(xml_dir, cat) == {("900.70", "5"): {"900.70"}}
