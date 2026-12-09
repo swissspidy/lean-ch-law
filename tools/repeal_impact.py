@@ -483,13 +483,17 @@ def compute_repeal_impact(
         return False
 
     def parent_text_unknown(psr: str, at: str) -> bool:
-        """On `at`, the parent's applicable text is not in the snapshot: Fedlex lists a consolidation
+        """On `at`, the act's applicable text is not in the snapshot: Fedlex lists a consolidation
         of it on or before `at` (next consolidation, or a text in another language) that starts
-        before its first published German text, or for which there is no German text at all."""
+        before its first published German text, or for which there is no German text at all. Once
+        the published German text has taken effect (on or before `at`), that text applies and the
+        earlier unpublished version no longer matters."""
         if not at:
             return False
         meta = active.get(psr, {})
         fd = fdate.get(psr, "") if psr in fut_de else ""
+        if fd and fd <= at:
+            return False
         return any(nxt and nxt <= at and (not fd or nxt < fd)
                    for nxt in (meta.get("next_consolidation_date", ""), meta.get("future_date", "")))
 
@@ -542,9 +546,14 @@ def compute_repeal_impact(
         live_fut = sum(1 for b in fut_bases.get(src_sr, []) if base_live_at_repeal(b))
 
         def live_on(day: str) -> int | None:
-            """Alternative bases on `day`, or None if a parent text that applies then is not in the
-            snapshot (an unpublished consolidation intervenes: the count would be a guess)."""
+            """Alternative bases on `day`, or None if the caller's or a parent's text that applies
+            then is not in the snapshot (an unpublished consolidation intervenes: the count would
+            be a guess)."""
             cdate = fdate.get(src_sr, "")
+            # the caller's own Ingress on `day` is unknown too if an unpublished consolidation of
+            # the caller applies by then (its published Ingress may differ from the baseline one)
+            if parent_text_unknown(src_sr, day):
+                return None
             ing = fut_bases.get(src_sr, []) if (src_sr in future_srs and cdate and day and cdate <= day) else bases
             if any(parent_text_unknown(b["parent_sr"], day) for b in ing):
                 return None

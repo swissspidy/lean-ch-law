@@ -211,7 +211,8 @@
       "dst_part": "",
       "dst_eid": "art_6_7",
       "dst_art": "6-7",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -230,7 +231,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "101",
-      "dst_art": "116bis"
+      "dst_art": "116bis",
+      "cited_path": ""
     }
   },
   {
@@ -252,7 +254,8 @@
       "dst_part": "",
       "dst_eid": "art_11_13",
       "dst_art": "11-13",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -274,7 +277,8 @@
       "dst_part": "",
       "dst_eid": "art_11_13",
       "dst_art": "11-13",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -296,7 +300,8 @@
       "dst_part": "",
       "dst_eid": "art_18_23",
       "dst_art": "18-23",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -384,7 +389,8 @@
       "dst_part": "",
       "dst_eid": "art_5_8",
       "dst_art": "5-8",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -406,7 +412,8 @@
       "dst_part": "",
       "dst_eid": "art_105_107",
       "dst_art": "105-107",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -428,7 +435,8 @@
       "dst_part": "",
       "dst_eid": "art_105_107",
       "dst_art": "105-107",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -472,7 +480,8 @@
       "dst_part": "",
       "dst_eid": "art_103",
       "dst_art": "103",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -494,7 +503,8 @@
       "dst_part": "",
       "dst_eid": "art_46_53",
       "dst_art": "46-53",
-      "path": ""
+      "path": "",
+      "cited_path": "3"
     }
   },
   {
@@ -516,7 +526,8 @@
       "dst_part": "",
       "dst_eid": "art_19",
       "dst_art": "19",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -560,7 +571,8 @@
       "dst_part": "",
       "dst_eid": "art_32_35",
       "dst_art": "32-35",
-      "path": ""
+      "path": "",
+      "cited_path": "2/a"
     }
   },
   {
@@ -623,7 +635,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "142.281",
-      "dst_art": "3b"
+      "dst_art": "3b",
+      "cited_path": ""
     }
   },
   {
@@ -642,7 +655,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "142.281",
-      "dst_art": "3b"
+      "dst_art": "3b",
+      "cited_path": ""
     }
   },
   {
@@ -664,7 +678,8 @@
       "dst_part": "",
       "dst_eid": "art_8_9",
       "dst_art": "8und9",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -730,7 +745,8 @@
       "dst_part": "",
       "dst_eid": "art_45",
       "dst_art": "45",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -814,7 +830,8 @@
       "dst_part": "",
       "dst_eid": "art_5_8",
       "dst_art": "5-8",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -880,7 +897,8 @@
       "dst_part": "",
       "dst_eid": "art_105_107",
       "dst_art": "105-107",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -899,7 +917,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "142.512",
-      "dst_art": "19a"
+      "dst_art": "19a",
+      "cited_path": ""
     }
   },
   {
@@ -918,7 +937,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "142.513",
-      "dst_art": "66a"
+      "dst_art": "66a",
+      "cited_path": ""
     }
   },
   {
@@ -940,7 +960,8 @@
       "dst_part": "",
       "dst_eid": "art_5_8",
       "dst_art": "5-8",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -962,7 +983,8 @@
       "dst_part": "",
       "dst_eid": "art_5_8",
       "dst_art": "5-8",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -1006,7 +1028,8 @@
       "dst_part": "",
       "dst_eid": "art_13",
       "dst_art": "13",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1028,7 +1051,8 @@
       "dst_part": "",
       "dst_eid": "art_17_a",
       "dst_art": "17a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1086,7 +1110,8 @@
       "dst_part": "",
       "dst_eid": "art_18",
       "dst_art": "18",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1174,7 +1199,8 @@
       "dst_part": "",
       "dst_eid": "art_97",
       "dst_art": "97",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1218,7 +1244,8 @@
       "dst_part": "",
       "dst_eid": "art_26",
       "dst_art": "26",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1240,7 +1267,8 @@
       "dst_part": "",
       "dst_eid": "art_15_18",
       "dst_art": "15-18",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1280,7 +1308,8 @@
       "dst_part": "",
       "dst_eid": "art_27",
       "dst_art": "27",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1302,7 +1331,8 @@
       "dst_part": "",
       "dst_eid": "art_663_b_bis",
       "dst_art": "663bbis",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1346,7 +1376,8 @@
       "dst_part": "",
       "dst_eid": "art_33_34",
       "dst_art": "33und34",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1368,7 +1399,8 @@
       "dst_part": "",
       "dst_eid": "art_88_g_88_j",
       "dst_art": "88g-88j",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1390,7 +1422,8 @@
       "dst_part": "",
       "dst_eid": "art_34_a",
       "dst_art": "34a",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -1412,7 +1445,8 @@
       "dst_part": "",
       "dst_eid": "art_33_34",
       "dst_art": "33und34",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -1434,7 +1468,8 @@
       "dst_part": "",
       "dst_eid": "art_34_a",
       "dst_art": "34a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1456,7 +1491,8 @@
       "dst_part": "",
       "dst_eid": "art_41_46",
       "dst_art": "41-46",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1478,7 +1514,8 @@
       "dst_part": "",
       "dst_eid": "art_26_28",
       "dst_art": "26-28",
-      "path": ""
+      "path": "",
+      "cited_path": "3"
     }
   },
   {
@@ -1497,7 +1534,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "172.220.111.35",
-      "dst_art": "17"
+      "dst_art": "17",
+      "cited_path": "3"
     }
   },
   {
@@ -1519,7 +1557,8 @@
       "dst_part": "",
       "dst_eid": "art_88_g_88_j",
       "dst_art": "88g-88j",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1541,7 +1580,8 @@
       "dst_part": "",
       "dst_eid": "art_31_a",
       "dst_art": "31a",
-      "path": ""
+      "path": "",
+      "cited_path": "1/b"
     }
   },
   {
@@ -1626,7 +1666,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "172.220.116",
-      "dst_art": "8"
+      "dst_art": "8",
+      "cited_path": "1"
     }
   },
   {
@@ -1666,7 +1707,8 @@
       "dst_part": "",
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1688,7 +1730,8 @@
       "dst_part": "",
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1710,7 +1753,8 @@
       "dst_part": "",
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
-      "path": ""
+      "path": "",
+      "cited_path": "10"
     }
   },
   {
@@ -1732,7 +1776,8 @@
       "dst_part": "",
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1754,7 +1799,8 @@
       "dst_part": "",
       "dst_eid": "art_53",
       "dst_art": "53",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -1776,7 +1822,8 @@
       "dst_part": "",
       "dst_eid": "art_35",
       "dst_art": "35",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -1878,7 +1925,8 @@
       "dst_part": "",
       "dst_eid": "art_14_a_14_c",
       "dst_art": "14a-14c",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1922,7 +1970,8 @@
       "dst_part": "",
       "dst_eid": "art_22",
       "dst_art": "22",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -1988,7 +2037,8 @@
       "dst_part": "",
       "dst_eid": "art_226_f_226_k",
       "dst_art": "226f-226k",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2010,7 +2060,8 @@
       "dst_part": "",
       "dst_eid": "art_227_a_227_i",
       "dst_art": "227a-227i",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2032,7 +2083,8 @@
       "dst_part": "",
       "dst_eid": "art_697_i",
       "dst_art": "697i",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2051,7 +2103,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "274"
+      "dst_art": "274",
+      "cited_path": ""
     }
   },
   {
@@ -2070,7 +2123,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "323ter"
+      "dst_art": "323ter",
+      "cited_path": ""
     }
   },
   {
@@ -2089,7 +2143,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "323quater"
+      "dst_art": "323quater",
+      "cited_path": ""
     }
   },
   {
@@ -2108,7 +2163,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "323ter"
+      "dst_art": "323ter",
+      "cited_path": "1/b"
     }
   },
   {
@@ -2127,7 +2183,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "323ter"
+      "dst_art": "323ter",
+      "cited_path": "1"
     }
   },
   {
@@ -2146,7 +2203,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "323ter"
+      "dst_art": "323ter",
+      "cited_path": "1/b"
     }
   },
   {
@@ -2165,7 +2223,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "336e"
+      "dst_art": "336e",
+      "cited_path": ""
     }
   },
   {
@@ -2187,7 +2246,8 @@
       "dst_part": "",
       "dst_eid": "art_55_56",
       "dst_art": "55und56",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2206,7 +2266,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "952.0",
-      "dst_art": "11a"
+      "dst_art": "11a",
+      "cited_path": "1/abis"
     }
   },
   {
@@ -2228,7 +2289,8 @@
       "dst_part": "",
       "dst_eid": "art_12",
       "dst_art": "12",
-      "path": ""
+      "path": "",
+      "cited_path": "3"
     }
   },
   {
@@ -2250,7 +2312,8 @@
       "dst_part": "",
       "dst_eid": "art_14_15",
       "dst_art": "14und15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2272,7 +2335,8 @@
       "dst_part": "",
       "dst_eid": "art_752",
       "dst_art": "752",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2316,7 +2380,8 @@
       "dst_part": "",
       "dst_eid": "art_165",
       "dst_art": "165",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2375,7 +2440,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "232.141",
-      "dst_art": "140n"
+      "dst_art": "140n",
+      "cited_path": "1"
     }
   },
   {
@@ -2394,7 +2460,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "232.141",
-      "dst_art": "140"
+      "dst_art": "140",
+      "cited_path": "4"
     }
   },
   {
@@ -2416,7 +2483,8 @@
       "dst_part": "",
       "dst_eid": "art_44",
       "dst_art": "44",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2438,7 +2506,8 @@
       "dst_part": "",
       "dst_eid": "art_79",
       "dst_art": "79",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2482,7 +2551,8 @@
       "dst_part": "",
       "dst_eid": "art_61_a",
       "dst_art": "61a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2504,7 +2574,8 @@
       "dst_part": "",
       "dst_eid": "art_11",
       "dst_art": "11",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2526,7 +2597,8 @@
       "dst_part": "",
       "dst_eid": "art_12",
       "dst_art": "12",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2548,7 +2620,8 @@
       "dst_part": "",
       "dst_eid": "art_16",
       "dst_art": "16",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2570,7 +2643,8 @@
       "dst_part": "",
       "dst_eid": "art_50",
       "dst_art": "50",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2611,7 +2685,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "91a"
+      "dst_art": "91a",
+      "cited_path": ""
     }
   },
   {
@@ -2630,7 +2705,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "91a"
+      "dst_art": "91a",
+      "cited_path": ""
     }
   },
   {
@@ -2649,7 +2725,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "91a"
+      "dst_art": "91a",
+      "cited_path": ""
     }
   },
   {
@@ -2668,7 +2745,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "91a"
+      "dst_art": "91a",
+      "cited_path": ""
     }
   },
   {
@@ -2690,7 +2768,8 @@
       "dst_part": "",
       "dst_eid": "art_135_149",
       "dst_art": "135-149",
-      "path": ""
+      "path": "",
+      "cited_path": "3"
     }
   },
   {
@@ -2712,7 +2791,8 @@
       "dst_part": "",
       "dst_eid": "art_238",
       "dst_art": "238",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2734,7 +2814,8 @@
       "dst_part": "",
       "dst_eid": "art_61_a",
       "dst_art": "61a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2756,7 +2837,8 @@
       "dst_part": "",
       "dst_eid": "art_11",
       "dst_art": "11",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2778,7 +2860,8 @@
       "dst_part": "",
       "dst_eid": "art_12",
       "dst_art": "12",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2800,7 +2883,8 @@
       "dst_part": "",
       "dst_eid": "art_16",
       "dst_art": "16",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2822,7 +2906,8 @@
       "dst_part": "",
       "dst_eid": "art_50",
       "dst_art": "50",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2844,7 +2929,8 @@
       "dst_part": "",
       "dst_eid": "art_37_39",
       "dst_art": "37-39",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2885,7 +2971,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "210",
-      "dst_art": "405a"
+      "dst_art": "405a",
+      "cited_path": ""
     }
   },
   {
@@ -2951,7 +3038,8 @@
       "dst_part": "",
       "dst_eid": "art_37_39",
       "dst_art": "37-39",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -2970,7 +3058,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "37bis"
+      "dst_art": "37bis",
+      "cited_path": ""
     }
   },
   {
@@ -2989,7 +3078,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "100bis"
+      "dst_art": "100bis",
+      "cited_path": ""
     }
   },
   {
@@ -3008,7 +3098,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "100bis"
+      "dst_art": "100bis",
+      "cited_path": ""
     }
   },
   {
@@ -3027,7 +3118,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "397bis"
+      "dst_art": "397bis",
+      "cited_path": "4"
     }
   },
   {
@@ -3046,7 +3138,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "75bis"
+      "dst_art": "75bis",
+      "cited_path": ""
     }
   },
   {
@@ -3065,7 +3158,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "321.0",
-      "dst_art": "56bis"
+      "dst_art": "56bis",
+      "cited_path": ""
     }
   },
   {
@@ -3087,7 +3181,8 @@
       "dst_part": "",
       "dst_eid": "art_365_369",
       "dst_art": "365-369",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3109,7 +3204,8 @@
       "dst_part": "",
       "dst_eid": "art_16",
       "dst_art": "16",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -3150,7 +3246,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "340bis"
+      "dst_art": "340bis",
+      "cited_path": ""
     }
   },
   {
@@ -3169,7 +3266,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "172.056.11",
-      "dst_art": "2c"
+      "dst_art": "2c",
+      "cited_path": ""
     }
   },
   {
@@ -3188,7 +3286,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "311.0",
-      "dst_art": "340bis"
+      "dst_art": "340bis",
+      "cited_path": ""
     }
   },
   {
@@ -3232,7 +3331,8 @@
       "dst_part": "",
       "dst_eid": "art_19_21",
       "dst_art": "19-21",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -3276,7 +3376,8 @@
       "dst_part": "",
       "dst_eid": "art_19_21",
       "dst_art": "19-21",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -3316,7 +3417,8 @@
       "dst_part": "",
       "dst_eid": "art_4_5",
       "dst_art": "4und5",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3663,7 +3765,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "412.101.221.17",
-      "dst_art": "2"
+      "dst_art": "2",
+      "cited_path": ""
     }
   },
   {
@@ -3729,7 +3832,8 @@
       "dst_part": "",
       "dst_eid": "art_5",
       "dst_art": "5",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3769,7 +3873,8 @@
       "dst_part": "",
       "dst_eid": "art_365_369",
       "dst_art": "365-369",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3791,7 +3896,8 @@
       "dst_part": "",
       "dst_eid": "art_4",
       "dst_art": "4",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3813,7 +3919,8 @@
       "dst_part": "",
       "dst_eid": "art_4",
       "dst_art": "4",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3835,7 +3942,8 @@
       "dst_part": "",
       "dst_eid": "art_4",
       "dst_art": "4",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -3929,7 +4037,8 @@
       "dst_part": "",
       "dst_eid": "art_16_a",
       "dst_art": "16a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4057,7 +4166,8 @@
       "dst_part": "",
       "dst_eid": "art_177_a",
       "dst_art": "177a",
-      "path": ""
+      "path": "",
+      "cited_path": "3"
     }
   },
   {
@@ -4247,7 +4357,8 @@
       "dst_part": "",
       "dst_eid": "art_44",
       "dst_art": "44",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4269,7 +4380,8 @@
       "dst_part": "",
       "dst_eid": "art_54",
       "dst_art": "54",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4291,7 +4403,8 @@
       "dst_part": "",
       "dst_eid": "art_54",
       "dst_art": "54",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4331,7 +4444,8 @@
       "dst_part": "",
       "dst_eid": "art_11",
       "dst_art": "11",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4353,7 +4467,8 @@
       "dst_part": "",
       "dst_eid": "art_662",
       "dst_art": "662",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4459,7 +4574,8 @@
       "dst_part": "",
       "dst_eid": "art_24_25",
       "dst_art": "24und25",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4478,7 +4594,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "101",
-      "dst_art": "41ter"
+      "dst_art": "41ter",
+      "cited_path": "3bis"
     }
   },
   {
@@ -4500,7 +4617,8 @@
       "dst_part": "",
       "dst_eid": "art_51",
       "dst_art": "51",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4522,7 +4640,8 @@
       "dst_part": "",
       "dst_eid": "art_51",
       "dst_art": "51",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4544,7 +4663,8 @@
       "dst_part": "",
       "dst_eid": "art_10_a_10_b",
       "dst_art": "10aund10b",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -4566,7 +4686,8 @@
       "dst_part": "",
       "dst_eid": "art_78",
       "dst_art": "78",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4610,7 +4731,8 @@
       "dst_part": "",
       "dst_eid": "art_4",
       "dst_art": "4",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4632,7 +4754,8 @@
       "dst_part": "",
       "dst_eid": "art_4",
       "dst_art": "4",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4654,7 +4777,8 @@
       "dst_part": "",
       "dst_eid": "art_37",
       "dst_art": "37",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4716,7 +4840,8 @@
       "dst_part": "",
       "dst_eid": "art_208_220",
       "dst_art": "208-220",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -4735,7 +4860,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "642.142.2",
-      "dst_art": "24"
+      "dst_art": "24",
+      "cited_path": ""
     }
   },
   {
@@ -4754,7 +4880,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "661",
-      "dst_art": "274"
+      "dst_art": "274",
+      "cited_path": ""
     }
   },
   {
@@ -4893,7 +5020,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "101",
-      "dst_art": "36bis"
+      "dst_art": "36bis",
+      "cited_path": "4"
     }
   },
   {
@@ -4912,7 +5040,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "101",
-      "dst_art": "36ter"
+      "dst_art": "36ter",
+      "cited_path": "1/e"
     }
   },
   {
@@ -4931,7 +5060,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "725.13",
-      "dst_art": "12f"
+      "dst_art": "12f",
+      "cited_path": ""
     }
   },
   {
@@ -4997,7 +5127,8 @@
       "dst_part": "",
       "dst_eid": "art_669",
       "dst_art": "669",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5095,7 +5226,8 @@
       "dst_part": "",
       "dst_eid": "art_61_72",
       "dst_art": "61-72",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5117,7 +5249,8 @@
       "dst_part": "",
       "dst_eid": "art_57",
       "dst_art": "57",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5205,7 +5338,8 @@
       "dst_part": "",
       "dst_eid": "art_9_10",
       "dst_art": "9und10",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5249,7 +5383,8 @@
       "dst_part": "",
       "dst_eid": "art_125_126",
       "dst_art": "125und126",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5425,7 +5560,8 @@
       "dst_part": "",
       "dst_eid": "art_92",
       "dst_art": "92",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5465,7 +5601,8 @@
       "dst_part": "",
       "dst_eid": "art_3",
       "dst_art": "3",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5484,7 +5621,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "101",
-      "dst_art": "36ter"
+      "dst_art": "36ter",
+      "cited_path": "1/c"
     }
   },
   {
@@ -5528,7 +5666,8 @@
       "dst_part": "",
       "dst_eid": "art_4",
       "dst_art": "4",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5572,7 +5711,8 @@
       "dst_part": "",
       "dst_eid": "art_15_m",
       "dst_art": "15m",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5594,7 +5734,8 @@
       "dst_part": "",
       "dst_eid": "art_8_b_8_c",
       "dst_art": "8bund8c",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5616,7 +5757,8 @@
       "dst_part": "",
       "dst_eid": "art_11",
       "dst_art": "11",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -5638,7 +5780,8 @@
       "dst_part": "",
       "dst_eid": "art_752",
       "dst_art": "752",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5657,7 +5800,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "743.011.11",
-      "dst_art": "54"
+      "dst_art": "54",
+      "cited_path": ""
     }
   },
   {
@@ -5679,7 +5823,8 @@
       "dst_part": "",
       "dst_eid": "art_56",
       "dst_art": "56",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5741,7 +5886,8 @@
       "dst_part": "",
       "dst_eid": "art_9",
       "dst_art": "9",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5763,7 +5909,8 @@
       "dst_part": "",
       "dst_eid": "art_37",
       "dst_art": "37",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5829,7 +5976,8 @@
       "dst_part": "",
       "dst_eid": "art_49",
       "dst_art": "49",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5848,7 +5996,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "747.224.022",
-      "dst_art": "24"
+      "dst_art": "24",
+      "cited_path": "2"
     }
   },
   {
@@ -5870,7 +6019,8 @@
       "dst_part": "",
       "dst_eid": "art_81",
       "dst_art": "81",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -5892,7 +6042,8 @@
       "dst_part": "",
       "dst_eid": "art_77_a_77_c",
       "dst_art": "77a-77c",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6002,7 +6153,8 @@
       "dst_part": "",
       "dst_eid": "art_27_33",
       "dst_art": "27-33",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6068,7 +6220,8 @@
       "dst_part": "",
       "dst_eid": "art_105",
       "dst_art": "105",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6131,7 +6284,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "814.318.142.1",
-      "dst_art": "3l"
+      "dst_art": "3l",
+      "cited_path": ""
     }
   },
   {
@@ -6263,7 +6417,8 @@
       "dst_part": "",
       "dst_eid": "art_12",
       "dst_art": "12",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6373,7 +6528,8 @@
       "dst_part": "",
       "dst_eid": "art_12",
       "dst_art": "12",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6392,7 +6548,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "220",
-      "dst_art": "341bis"
+      "dst_art": "341bis",
+      "cited_path": "1"
     }
   },
   {
@@ -6458,7 +6615,8 @@
       "dst_part": "",
       "dst_eid": "art_27",
       "dst_art": "27",
-      "path": ""
+      "path": "",
+      "cited_path": "d/1"
     }
   },
   {
@@ -6480,7 +6638,8 @@
       "dst_part": "",
       "dst_eid": "art_6",
       "dst_art": "6",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6546,7 +6705,8 @@
       "dst_part": "",
       "dst_eid": "art_54",
       "dst_art": "54",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6586,7 +6746,8 @@
       "dst_part": "",
       "dst_eid": "art_111",
       "dst_art": "111",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6608,7 +6769,8 @@
       "dst_part": "",
       "dst_eid": "art_54",
       "dst_art": "54",
-      "path": ""
+      "path": "",
+      "cited_path": "3"
     }
   },
   {
@@ -6670,7 +6832,8 @@
       "dst_part": "",
       "dst_eid": "art_71",
       "dst_art": "71",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6692,7 +6855,8 @@
       "dst_part": "",
       "dst_eid": "art_11_15",
       "dst_art": "11-15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6736,7 +6900,8 @@
       "dst_part": "",
       "dst_eid": "art_33",
       "dst_art": "33",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6780,7 +6945,8 @@
       "dst_part": "",
       "dst_eid": "art_22_a",
       "dst_art": "22a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6802,7 +6968,8 @@
       "dst_part": "",
       "dst_eid": "art_11_15",
       "dst_art": "11-15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6846,7 +7013,8 @@
       "dst_part": "",
       "dst_eid": "art_11_15",
       "dst_art": "11-15",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -6868,7 +7036,8 @@
       "dst_part": "",
       "dst_eid": "art_11_15",
       "dst_art": "11-15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6890,7 +7059,8 @@
       "dst_part": "",
       "dst_eid": "art_11_15",
       "dst_art": "11-15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -6909,7 +7079,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "832.112.31",
-      "dst_art": "50a"
+      "dst_art": "50a",
+      "cited_path": ""
     }
   },
   {
@@ -6989,7 +7160,8 @@
       "dst_part": "",
       "dst_eid": "art_12",
       "dst_art": "12",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7011,7 +7183,8 @@
       "dst_part": "",
       "dst_eid": "art_61_62",
       "dst_art": "61und62",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7077,7 +7250,8 @@
       "dst_part": "",
       "dst_eid": "art_50_d_50_g",
       "dst_art": "50d-50g",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7099,7 +7273,8 @@
       "dst_part": "",
       "dst_eid": "art_11",
       "dst_art": "11",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7121,7 +7296,8 @@
       "dst_part": "",
       "dst_eid": "art_55",
       "dst_art": "55",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7143,7 +7319,8 @@
       "dst_part": "",
       "dst_eid": "art_151",
       "dst_art": "151",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7165,7 +7342,8 @@
       "dst_part": "",
       "dst_eid": "art_145",
       "dst_art": "145",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7187,7 +7365,8 @@
       "dst_part": "",
       "dst_eid": "art_137_138",
       "dst_art": "137und138",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7209,7 +7388,8 @@
       "dst_part": "",
       "dst_eid": "art_10_quinquies",
       "dst_art": "10quinquies",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7275,7 +7455,8 @@
       "dst_part": "",
       "dst_eid": "art_82",
       "dst_art": "82",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7297,7 +7478,8 @@
       "dst_part": "",
       "dst_eid": "art_10_quinquies",
       "dst_art": "10quinquies",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7319,7 +7501,8 @@
       "dst_part": "",
       "dst_eid": "art_61_62",
       "dst_art": "61und62",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -7341,7 +7524,8 @@
       "dst_part": "",
       "dst_eid": "art_63_64",
       "dst_art": "63und64",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7363,7 +7547,8 @@
       "dst_part": "",
       "dst_eid": "art_82_a",
       "dst_art": "82a",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7451,7 +7636,8 @@
       "dst_part": "",
       "dst_eid": "art_82_b_82_c",
       "dst_art": "82bund82c",
-      "path": ""
+      "path": "",
+      "cited_path": "2"
     }
   },
   {
@@ -7473,7 +7659,8 @@
       "dst_part": "",
       "dst_eid": "art_14_a",
       "dst_art": "14a",
-      "path": ""
+      "path": "",
+      "cited_path": "1"
     }
   },
   {
@@ -7514,7 +7701,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "916.010",
-      "dst_art": "13b"
+      "dst_art": "13b",
+      "cited_path": ""
     }
   },
   {
@@ -7533,7 +7721,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "916.020.1",
-      "dst_art": "8"
+      "dst_art": "8",
+      "cited_path": ""
     }
   },
   {
@@ -7614,7 +7803,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "916.404.1",
-      "dst_art": "29b"
+      "dst_art": "29b",
+      "cited_path": ""
     }
   },
   {
@@ -7636,7 +7826,8 @@
       "dst_part": "",
       "dst_eid": "art_82_b_82_c",
       "dst_art": "82bund82c",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7680,7 +7871,8 @@
       "dst_part": "",
       "dst_eid": "art_4_bis",
       "dst_art": "4bis",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7699,7 +7891,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "922.01",
-      "dst_art": "8bis"
+      "dst_art": "8bis",
+      "cited_path": "5"
     }
   },
   {
@@ -7718,7 +7911,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "922.01",
-      "dst_art": "8bis"
+      "dst_art": "8bis",
+      "cited_path": "5"
     }
   },
   {
@@ -7802,7 +7996,8 @@
       "dst_part": "",
       "dst_eid": "art_752",
       "dst_art": "752",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7824,7 +8019,8 @@
       "dst_part": "",
       "dst_eid": "art_15",
       "dst_art": "15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7846,7 +8042,8 @@
       "dst_part": "",
       "dst_eid": "art_3",
       "dst_art": "3",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7868,7 +8065,8 @@
       "dst_part": "",
       "dst_eid": "art_16",
       "dst_art": "16",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7890,7 +8088,8 @@
       "dst_part": "",
       "dst_eid": "art_13_14",
       "dst_art": "13und14",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7912,7 +8111,8 @@
       "dst_part": "",
       "dst_eid": "art_3_6",
       "dst_art": "3-6",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7934,7 +8134,8 @@
       "dst_part": "",
       "dst_eid": "art_662",
       "dst_art": "662",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7956,7 +8157,8 @@
       "dst_part": "",
       "dst_eid": "art_651",
       "dst_art": "651",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -7978,7 +8180,8 @@
       "dst_part": "",
       "dst_eid": "art_752",
       "dst_art": "752",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -8000,7 +8203,8 @@
       "dst_part": "",
       "dst_eid": "art_23_sexies",
       "dst_art": "23sexies",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -8066,7 +8270,8 @@
       "dst_part": "",
       "dst_eid": "art_24",
       "dst_art": "24",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -8129,7 +8334,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "955.0",
-      "dst_art": "22b"
+      "dst_art": "22b",
+      "cited_path": "2"
     }
   },
   {
@@ -8148,7 +8354,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "955.0",
-      "dst_art": "22b"
+      "dst_art": "22b",
+      "cited_path": ""
     }
   },
   {
@@ -8167,7 +8374,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "955.0",
-      "dst_art": "22b"
+      "dst_art": "22b",
+      "cited_path": "2"
     }
   },
   {
@@ -8186,7 +8394,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "955.0",
-      "dst_art": "22b"
+      "dst_art": "22b",
+      "cited_path": ""
     }
   },
   {
@@ -8208,7 +8417,8 @@
       "dst_part": "",
       "dst_eid": "art_697_j",
       "dst_art": "697j",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -8252,7 +8462,8 @@
       "dst_part": "",
       "dst_eid": "art_697_j",
       "dst_art": "697j",
-      "path": ""
+      "path": "",
+      "cited_path": "5"
     }
   },
   {
@@ -8293,7 +8504,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "958.11",
-      "dst_art": "73a"
+      "dst_art": "73a",
+      "cited_path": "1/b"
     }
   },
   {
@@ -8315,7 +8527,8 @@
       "dst_part": "",
       "dst_eid": "art_752",
       "dst_art": "752",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -8334,7 +8547,8 @@
     "evidence": {
       "type": "missingArt",
       "dst_sr": "961.011.1",
-      "dst_art": "129b"
+      "dst_art": "129b",
+      "cited_path": "2/f"
     }
   },
   {
@@ -8400,7 +8614,8 @@
       "dst_part": "",
       "dst_eid": "art_12_15",
       "dst_art": "12-15",
-      "path": ""
+      "path": "",
+      "cited_path": ""
     }
   },
   {
@@ -18185,7 +18400,7 @@
     "art_eid": "preamble",
     "art_num": "Ingress",
     "part": "",
-    "quote": "Der Schweizerische Bundesrat, gestützt auf die Artikel 39b, 55 Absatz 2 und 78 des Urheberrechtsgesetzes vom 9. Oktober 1992 (URG), auf Artikel 2 Absatz 2 des Bundesgesetzes vom 24. März 1995 über Statut und Aufgaben des Eidgenössischen Instituts für Geistiges Eigentum (IGEG) und",
+    "quote": "Artikel 46a des Regierungs- und Verwaltungsorganisationsgesetzes vom 21. März 1997 (RVOV)",
     "detail": "Ingress names RVOV (SR 172.010.1) but its footnote links to SR 172.010 (RVOG).",
     "evidence": {
       "type": "mechanical",
@@ -19862,7 +20077,7 @@
     "art_eid": "preamble",
     "art_num": "Ingress",
     "part": "",
-    "quote": "Die Kommission für öffentliche Kaufangebote (Übernahmekommission), gestützt auf die Artikel 126, 131, 132 Absatz 3, 133 Absatz 2, 134 Absätze 3 und 5, 136 Absatz 1 und 138 des Finanzmarktinfrastrukturgesetzes vom 19. Juni 2015 (FinfraG), verordnet:",
+    "quote": "Artikel 126, 131, 132 Absatz 3, 133 Absatz 2, 134 Absätze 3 und 5, 136 Absatz 1 und 138 des Finanzmarktinfrastrukturgesetzes vom 19. Juni 2015 (FinfraG)",
     "detail": "Ingress names FinfraG (SR 958.1) but its footnote links to SR 954.1 (FINIG).",
     "evidence": {
       "type": "mechanical",

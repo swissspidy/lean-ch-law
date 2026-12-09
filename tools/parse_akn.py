@@ -1642,16 +1642,19 @@ def extract_citations_from_text(
             continue
 
         # A comma article list ("Art. 3, 7 und 9 [[SR:311.0]]") is followed by its act's footnote
-        # only after the list; act resolution stops at the first comma, so a list resolved to the
-        # citing act by default is bound to the footnote that ends the list. Lists with an explicit
-        # act name, or naming the citing act explicitly, keep their resolution.
+        # only after the list; act resolution stops at the first comma, so it resolved the list
+        # either to the citing act by default or to an act inherited from context (a lead-in
+        # naming another law, a subheading, an earlier mention). The list's own footnote is the
+        # more specific designation and wins over both. A list naming the citing act explicitly
+        # ("dieses Gesetzes") or by an abbreviation after the first article keeps its resolution,
+        # as does a list without a footnote.
         m_list = None
         if not dst_sub and not is_range:
             m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
             if m_list and m_list.group("ab") and not _resolve_spaced_abbr(
                     m_list.group("ab"), text[m.end() + m_list.end("ab"): m.end() + m_list.end("ab") + 12], local_abbrs):
                 m_list = None  # a unit or an ordinary noun after the numbers, not an act abbreviation
-        if m_list and dst_sr == own_sr and not (same_m or (resolved_maybe and dst_sr == own_sr)):
+        if m_list and not (same_m or resolved_maybe):
             after_list = text[m.end() + m_list.end(1):]
             m_list_sr = _DIRECT_SR_RE[lang].match(after_list[:200]) if "[[SR:" in after_list[:200] else None
             if m_list_sr:

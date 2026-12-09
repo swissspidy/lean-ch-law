@@ -792,3 +792,63 @@ def test_repeal_impact_review_round_seven(tmp_path):
     ing = [e for e in res["entries"] if e["via"] == "ingress"]
     assert [(e["target"], e["other_live_bases"], e["other_live_bases_at_repeal"]) for e in ing] == [
         ("SR 900.1 Art. 5", 1, 1)]
+
+
+def test_repeal_impact_review_round_eight(tmp_path):
+    import detect_faults as df
+    import lint_upcoming as lu
+    import parse_akn
+    import fetch_fedlex as ff
+    import check_drift as cd
+
+    # "Abs. 2 sowie 3" keeps both paragraphs under Art. 5; "sowie 7 Abs. 1" is the next article
+    assert df.ingress_items("5 Abs. 2 sowie 3") == [("5", ["2", "3"])]
+    assert df.ingress_items("5 Abs. 2 sowie 7 Abs. 1") == [("5", ["2"]), ("7", ["1"])]
+
+    # a list's own footnote wins over an act inherited from a lead-in; without one the inherited act stays
+    def cites(text):
+        return [(c["dst_sr"], c["dst_art"], c.get("list_arts"))
+                for c in parse_akn.extract_citations_from_text(text, "de", "900.60", "1", "", {}, parent_ext_sr="311.0")]
+    assert cites("Art. 3, 7 und 9 [[SR:210]]") == [("210", "3", ["7", "9"])]
+    assert cites("Art. 3, 7 und 9") == [("311.0", "3", ["7", "9"])]
+
+    # the savings lookup uses the article the citation names, not a combined repeal stub
+    assert lu.savings_article({"dst_art": "47und48", "cited_art": "48"}) == "48"
+    assert lu.savings_article({"dst_art": "5"}) == "5"
+
+    # drift: JSON compared type-aware; Explorer HTML with only the embedded timings masked
+    assert cd._canonical({"passed": True, "sec": 1.2}) != cd._canonical({"passed": 1, "sec": 3.4})
+    assert cd._canonical({"passed": True, "sec": 1.2}) == cd._canonical({"passed": True, "sec": 3.4})
+    assert cd._stable_html('{"sec": 0.41, "id": 1}') == cd._stable_html('{"sec": 2.5e-1, "id": 1}')
+    assert cd._stable_html('{"sec": 0.41, "id": 1}') != cd._stable_html('{"sec": 0.41, "id": 2}')
+
+    # one fetcher per data directory
+    first = ff.acquire_data_dir_lock(tmp_path)
+    assert first is not None and ff.acquire_data_dir_lock(tmp_path) is None
+    first.close()
+    second = ff.acquire_data_dir_lock(tmp_path)
+    assert second is not None
+    second.close()
+
+    # dated basis counts: an unpublished January parent version stops mattering once the published
+    # March German text applies; an unpublished caller version makes the count unknown
+    pre = ("gestützt auf Artikel 5 des Testgesetzes [[SR:900.1]], auf Artikel 9 der Testverordnung "
+           "[[SR:900.2]], verordnet:")
+    cur = {"900.1": _doc("900.1", [_art("5")]), "900.2": _doc("900.2", [_art("9")]),
+           "900.95": _doc("900.95", [_art("1")], pre, ["900.1", "900.2"])}
+    fut = {"900.1": _doc("900.1", [_art("5", status="repealed")]), "900.2": _doc("900.2", [_art("9")])}
+    meta = {sr: _meta() for sr in cur}
+    meta["900.1"] = _meta(future_date="2027-04-01")
+    meta["900.2"] = _meta(future_date="2027-01-01", nxt="2027-01-01")
+    meta["900.2"]["future_date_by_lang"] = {"de": "2027-03-01", "fr": "2027-01-01"}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+
+    def dated():
+        res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+        return [e["other_live_bases_at_repeal"] for e in res["entries"] if e["via"] == "ingress"]
+    assert dated() == [1]  # April repeal: the March text of 900.2 applies
+    meta["900.1"]["future_date"] = "2027-02-01"
+    assert dated() == [None]  # February repeal: the unpublished January version applies
+    meta["900.1"]["future_date"] = "2027-04-01"
+    meta["900.95"] = _meta(nxt="2027-01-01")  # the caller's own January version is unpublished
+    assert dated() == [None]

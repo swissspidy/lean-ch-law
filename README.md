@@ -96,7 +96,7 @@ Browse all **42** audited showcase cases (36 live detected + 4 upcoming pre-enac
 
 ## Reproducing
 
-Requires Python 3.10+, `curl` (with HTTP/2), and Lean 4.36.0 (pinned in [`lean-toolchain`](lean-toolchain)).
+Requires Python 3.10+ with `pytest` (for step 6: `python3 -m pip install pytest`), `curl` (with HTTP/2), and Lean 4.36.0 (pinned in [`lean-toolchain`](lean-toolchain)). Only one `fetch_fedlex.py` run may use a data directory at a time; a second concurrent run exits instead of mixing downloads.
 
 ```bash
 # 1. Fetch Fedlex SR catalog & Akoma Ntoso XML (2,128 federal acts + 214 future consolidations, DE/FR/IT)
@@ -121,6 +121,7 @@ python3 tools/build_explorer.py
 
 # 6. End-to-end test suite (tiers 1–4; corpus-dependent tests are skipped on a fresh
 #    checkout unless LEAN_CH_LAW_REQUIRE_CORPUS=1)
+python3 -m pip install pytest
 python3 -m pytest tests -q
 ```
 

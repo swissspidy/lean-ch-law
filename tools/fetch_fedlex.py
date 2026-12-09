@@ -634,6 +634,26 @@ def download_future_xmls(catalog: dict, xml_dir: Path, langs: list[str], workers
     curl_download_jobs(jobs, "future", parallel_max=max(16, workers))
 
 
+FETCH_LOCK = ".fetch.lock"
+
+
+def acquire_data_dir_lock(data_dir: Path):
+    """Exclusive, non-blocking lock on `<data_dir>/.fetch.lock`, released when the process exits.
+    Returns the open lock file (keep it open), or None if another process holds it. Where `fcntl`
+    is unavailable (Windows) no lock is taken and the one-run-per-directory rule is only documented."""
+    try:
+        import fcntl
+    except ImportError:
+        return open(data_dir / FETCH_LOCK, "a", encoding="utf-8")
+    fh = open(data_dir / FETCH_LOCK, "a", encoding="utf-8")
+    try:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
+
+
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser()
@@ -647,6 +667,13 @@ def main():
     args = ap.parse_args()
 
     data_dir = Path(args.data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    # One fetcher per data directory: two runs with different catalogs could otherwise publish one
+    # run's URL marker next to XML bytes the other run wrote. The lock is held until exit.
+    lock_fh = acquire_data_dir_lock(data_dir)
+    if lock_fh is None:
+        print(f"Another fetch_fedlex.py run holds {data_dir / FETCH_LOCK}; not starting a second one.", file=sys.stderr)
+        sys.exit(2)
     cat_path = data_dir / "catalog.json"
     if args.refresh_catalog or not cat_path.exists():
         catalog = fetch_catalog(cat_path, args.ref_date)

@@ -508,7 +508,9 @@ def check_references(
                             "part": src_part,
                             "quote": a["para_texts"].get(src_path, a["full_text"])[:280],
                             "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art_num}, which does not exist in SR {dst_sr} ({target_doc['abbr'] or target_doc['title'][:40]}).",
-                            "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num},
+                            # cited_path: the path this citation names inside the missing article
+                            "evidence": {"type": "missingArt", "dst_sr": dst_sr, "dst_art": dst_art_num,
+                                         "cited_path": (dst_sub or "").lower()},
                         })
                         continue
                     dst_art = target_lookup[dst_art_num]
@@ -555,7 +557,9 @@ def check_references(
                         "part": src_part,
                         "quote": q_ctx[:280],
                         "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art['num']}, which is repealed{range_note}.",
-                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": ""},
+                        # path "" (the whole article is inactive); cited_path: the path the citation names
+                        "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": "",
+                                     "cited_path": (dst_sub or "").lower()},
                     })
                     continue
 
@@ -1674,7 +1678,7 @@ _INGRESS_ITEM_RE = re.compile(
     rf"|(Absatz)\s+({_INGRESS_SUB_TOK})"
     rf"|(Abs\.)\s+({_INGRESS_SUB_TOK}(?:"
     rf"(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})+\s*(?:und|sowie)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}"
-    rf"|(?:\s*(?:und|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})*))"
+    rf"|(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})*))"
     rf"))?"
     rf"{_INGRESS_BST_OPT}{_INGRESS_ZIFF_OPT}",
     re.IGNORECASE,
@@ -1937,6 +1941,9 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                 # Skip multi-act preamble clauses that cite another act's abbreviation inside the chunk
                 if re.search(r"\b(?:Bundesverfassung|BV|OR|ZGB|StGB|VwVG)\b", arts_chunk):
                     continue
+                # Findings about this clause quote the clause itself (a multi-parent Ingress can name
+                # it well past the start of the preamble).
+                clause_quote = re.sub(r"\s+", " ", clause_ctx).strip()[:280] or pre[:280]
                 # Check if ingress names an unambiguous parent act abbreviation (e.g. UEV "(FinfraG)") that conflicts with the footnote SR ("SR 954.1")
                 # Only match immediately after the parent statute name in the same clause (don't chop at Swiss date periods like '19. Juni 2015'!)
                 after_der = re.split(r"\b(?:des|der)\s+", clause_ctx, maxsplit=1, flags=re.IGNORECASE)[-1]
@@ -1961,7 +1968,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 "art_eid": "preamble",
                                 "art_num": "Ingress",
                                 "part": "",
-                                "quote": pre[:280],
+                                "quote": clause_quote,
                                 "detail": f"Ingress names {named_ab} (SR {named_sr}) but its footnote links to SR {parent_sr} ({p_wrong['abbr'] or p_wrong['title'][:40]}).",
                                 "evidence": {
                                     "type": "mechanical",
@@ -1978,9 +1985,6 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
 
                 p_lookup = lookups_de[parent_sr]
                 p_doc = docs_de[parent_sr]
-                # Findings about a parent provision quote the clause that names it (a multi-parent
-                # Ingress can name it well past the start of the preamble).
-                clause_quote = re.sub(r"\s+", " ", clause_ctx).strip()[:280] or pre[:280]
 
                 # Parse all (article_num, [sub_nums]) pairs cleanly left-to-right without swallowing following article numbers
                 parsed_items = ingress_items(arts_chunk)

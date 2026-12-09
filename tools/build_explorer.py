@@ -3,6 +3,7 @@
 directly from live results/*.json exports, optionally writing an extra copy via --artifact-out."""
 
 import argparse
+import html as html_lib
 import json
 import shutil
 from collections import defaultdict
@@ -159,7 +160,8 @@ def main(args: argparse.Namespace) -> None:
     labels = []
     for cyc_sr in cyc_srs:
         cyc_abbr = catalog["active_by_sr"].get(cyc_sr, {}).get("abbrs", {}).get("de", "")
-        labels.append(f"SR {cyc_sr}" + (f" ({cyc_abbr})" if cyc_abbr else ""))
+        # Fedlex metadata, interpolated into raw HTML: encode it as text
+        labels.append(html_lib.escape(f"SR {cyc_sr}" + (f" ({cyc_abbr})" if cyc_abbr else "")))
     largest_scc_sr = " · ".join(labels)
 
     # Count featured by family bucket for filter buttons
@@ -1117,7 +1119,10 @@ def main(args: argparse.Namespace) -> None:
         transitional_savings: ["transitional clause", "text-[var(--muted-foreground)]"],
       }};
       document.getElementById("future-impact-body").innerHTML = (FUTURE.repeal_impact || []).map(e => {{
-        const [txt, cls] = label[e.status] || [e.status, ""];
+        let [txt, cls] = label[e.status] || [e.status, ""];
+        if (e.status === "caller_expires_first" && e.status_date && e.status_date === e.future_date) {{
+          txt = "caller ceases to apply on the repeal date";
+        }}
         let note = e.status === "breaks" && !e.caught_by_lint ? " · not caught by reference detectors" : "";
         if (e.via === "ingress" && e.other_live_bases_at_repeal === null) {{
           note += " · other live bases on the repeal date unknown (a parent text that applies then is not in this snapshot)";

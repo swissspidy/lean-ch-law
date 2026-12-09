@@ -341,17 +341,23 @@ def emit_upcoming_lean(
                 r.get("dst_path", "")
             )
 
-    def _baseline_path(src_sr_: str, src_art_: str, src_path_: str, dst_sr_: str, dst_art_: str, dst_path_: str) -> str | None:
+    def _baseline_path(src_sr_: str, src_art_: str, src_path_: str, dst_sr_: str, dst_art_: str, dst_path_: str,
+                       cited_path_: str | None = None) -> str | None:
         """The baseline reference the proof is about: the same source provision citing exactly the
         broken path. A finding at article level (the whole target article is repealed or removed,
-        so the detector reports the citation without its path) is about the citation the baseline
-        holds into that article, with that citation's own path (the smallest, for determinism). A
-        baseline citation of only a part of a broken paragraph (Abs. 2 lit. a, where the finding is
-        about all of Abs. 2) does not stand in for it: None, and the finding stays extracted."""
+        so the detector reports the citation without its path) is about the citation it names:
+        the baseline must hold that same endpoint (`cited_path_`, e.g. Abs. 1), not merely some
+        citation into the article (a caller that moved from Abs. 1 to Abs. 2 is not proved by its
+        old Abs. 1 citation). Findings without a recorded endpoint fall back to the smallest
+        baseline path. A baseline citation of only a part of a broken paragraph (Abs. 2 lit. a,
+        where the finding is about all of Abs. 2) does not stand in for it: None, and the finding
+        stays extracted."""
         paths = baseline_dst_paths.get((src_sr_, src_art_, src_path_, dst_sr_, dst_art_), set())
         if dst_path_ in paths:
             return dst_path_
         if not dst_path_ and paths:
+            if cited_path_ is not None:
+                return cited_path_ if cited_path_ in paths else None
             return sorted(paths)[0]
         return None
     skipped_not_in_baseline: list[tuple] = []
@@ -452,7 +458,7 @@ def emit_upcoming_lean(
 
             src_path = _extract_src_path(f.get("site", ""), src_art)
             base_path = None if src_path is None else _baseline_path(
-                src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path)
+                src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path, ev.get("cited_path"))
             if base_path is None:
                 skipped_not_in_baseline.append((src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path))
                 continue
@@ -745,6 +751,13 @@ def emit_upcoming_lean(
     return verified_cases, verified_fault_keys
 
 
+def savings_article(ev: dict) -> str:
+    """The article a finding's citation names, for the savings-clause lookup: `cited_art` when the
+    detector reports one (a combined repeal stub "47und48" is the `dst_art` of a citation of
+    Art. 48), else `dst_art`."""
+    return ((ev.get("cited_art", "") or "") or (ev.get("dst_art", "") or "")).lower()
+
+
 def incomplete_parity_future(future_srs, fut_by_lang: dict, catalog: dict) -> tuple[set[str], set[str]]:
     """Acts whose scheduled trilingual comparison is incomplete, and the subset with mismatched dates.
 
@@ -868,6 +881,7 @@ def main():
         ev = f.get("evidence", {})
         dst_sr = ev.get("dst_sr") or f.get("dst_sr", "")
         dst_art = (ev.get("dst_art", "") or "").lower()
+        saved_art = savings_article(ev)
         src_meta = catalog["active_by_sr"].get(f["sr"], {})
         dst_meta = catalog["active_by_sr"].get(dst_sr or f["sr"], {})
         src_end = src_meta.get("date_end", "") or ""
@@ -885,7 +899,7 @@ def main():
         ):
             excluded_sunsetting_callers += 1
             continue
-        if is_ref_like and ri.savings_covers(transitional_covered, dst_sr, dst_art, ev.get("path", "") or "", f["sr"]):
+        if is_ref_like and ri.savings_covers(transitional_covered, dst_sr, saved_art, ev.get("path", "") or "", f["sr"]):
             excluded_transitional_savings += 1
             continue
         if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:
