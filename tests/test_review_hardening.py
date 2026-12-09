@@ -833,6 +833,32 @@ def test_lint_credit_follows_a_renumbered_citing_subdivision():
         ("SR 900.2 Art. 112 Abs. a", "breaks", True)]
 
 
+@pytest.mark.parametrize("order", [("b", "c"), ("c", "b")])
+def test_lint_credit_collects_every_future_citing_subdivision(order):
+    """Lit. a is gone; the citation is retained in lit. b and lit. c, and lint reports lit. c.
+    The row is credited whichever of the two citations comes first."""
+    import repeal_impact as ri
+
+    def cit(sp):
+        return dict(_ref_cit(sp, "5"), dst_sr="900.1", kind="external_art")
+    tgt = {"num": "5", "part": "", "status": "inForce", "citations": [], "subs": []}
+    cur112 = {"num": "112", "part": "", "status": "inForce", "subs": [("a", "inForce")], "citations": [cit("a")]}
+    fut112 = {"num": "112", "part": "", "status": "inForce", "subs": [(x, "inForce") for x in ("b", "c")],
+              "citations": [cit(x) for x in order]}
+    cur = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [tgt]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [cur112]}}
+    fut = {"900.1": {"sr": "900.1", "abbr": "T", "articles": [dict(tgt, status="repealed")]},
+           "900.2": {"sr": "900.2", "abbr": "C", "articles": [fut112]}}
+    diffs = {"900.1": {"repealed_arts": ["5"], "removed_arts": [], "repealed_subs": []}}
+    meta = {"900.1": {"domestic": True, "future_date": "2027-01-01"},
+            "900.2": {"domestic": True, "future_date": "2027-01-01"}}
+    finding = {"kind": "refToInactive", "family": "reference", "sr": "900.2", "art_num": "112", "part": "",
+               "site": "SR 900.2 Art. 112 Abs. c", "dst_sr": "900.1",
+               "evidence": {"type": "inactiveSub", "dst_sr": "900.1", "dst_art": "5", "path": ""}}
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[finding])
+    assert [(e["status"], e["caught_by_lint"]) for e in res["entries"]] == [("breaks", True)]
+
+
 def test_annex_citation_of_own_act_does_not_fall_back_to_main_body():
     import repeal_impact as ri
     cit = dict(_ref_cit("", "5"), dst_sr="900.1")

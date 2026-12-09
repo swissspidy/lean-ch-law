@@ -424,9 +424,11 @@ def compute_repeal_impact(
                                if not live_in_future_target(dst_sr, e_art, raw_sub)]
                     if any(e_art == tgt_art and _sub_hit(tgt_sub, e_sub) for e_art, e_sub in fut_eps):
                         still = True
-                        if hit_paths is not None:
-                            hit_paths.add((c.get("src_path", "") or "").lower())
-                        break
+                        if hit_paths is None:
+                            break
+                        # every future citing subdivision that retains it (not just the first),
+                        # so the lint credit does not depend on citation order
+                        hit_paths.add((c.get("src_path", "") or "").lower())
             if still:
                 return "breaks", ""
             cdate = fdate.get(src_sr, "")
