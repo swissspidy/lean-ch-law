@@ -464,13 +464,22 @@ def citation_names_other_act(ctx: str, raw: str, art_num: str) -> bool:
 _TITLE_YEAR_RE = re.compile(r"\bvom\s+\d{1,2}\.\s*\w+\s+(\d{4})\b")
 
 
-def cites_old_constitution(doc: dict, dst_sr: str) -> bool:
+# an amendment note dating the citing provision after the 1999 Federal Constitution was adopted
+_POST_1999_AMENDMENT_RE = re.compile(
+    r"\b(?:Fassung\s+gemäss|Eingefügt\s+durch)\b[^()]*?\bvom\s+\d{1,2}\.\s*\w+\.?\s+(?:1999|20\d\d)\b")
+
+
+def cites_old_constitution(doc: dict, dst_sr: str, art: dict | None = None) -> bool:
     """An act adopted before the 1999 Federal Constitution that cites a 'Bundesverfassung' article that does not
-    exist in SR 101 means the 1874 constitution (aBV: 'Artikel 116bis der Bundesverfassung', SR 116 Art. 5)."""
+    exist in SR 101 means the 1874 constitution (aBV: 'Artikel 116bis der Bundesverfassung', SR 116 Art. 5).
+    The citing provision itself must date from before 1999 too: an article inserted or reworded since then cites
+    the current constitution, so a missing target there is still reported."""
     if dst_sr != "101":
         return False
     m = _TITLE_YEAR_RE.search(doc.get("title", ""))
-    return bool(m and int(m.group(1)) < 1999)
+    if not (m and int(m.group(1)) < 1999):
+        return False
+    return not (art and any(_POST_1999_AMENDMENT_RE.search(n) for n in art.get("notes", [])))
 
 
 def drop_transitional_refs(docs_de: dict[str, dict], faults: list[dict], start: int = 0) -> None:
@@ -660,7 +669,7 @@ def check_references(
                             continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
-                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr):
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a):
                             continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
                             continue
@@ -767,7 +776,7 @@ def check_references(
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
-                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr):
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a):
                             continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
                             continue
@@ -1463,7 +1472,16 @@ def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
         sent = txt[s_start:s_end]
         if not re.search(_CONTINUATION_RE, sent, re.IGNORECASE):
             continue
-        if re.search(_OTHER_START_RE, re.sub(_CONTINUATION_RE, " ", sent, flags=re.IGNORECASE), re.IGNORECASE):
+        # when both periods share the sentence, the starting event of the first one ('entro 5 anni dalla
+        # pubblicazione … oppure, se tardive, nei 3 anni successivi') is not another start for the second:
+        # look only from the clause break after the first period
+        own = sent
+        if qx.start() >= s_start:
+            brk = re.search(r",|;|\b(?:oppure|ovvero|oder|ou)\b", txt[qx.end():y_at])
+            if not brk:
+                continue
+            own = txt[qx.end() + brk.start(): s_end]
+        if re.search(_OTHER_START_RE, re.sub(_CONTINUATION_RE, " ", own, flags=re.IGNORECASE), re.IGNORECASE):
             continue
         for fo in re.finditer(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):
             # 'nei tre anni successivi alla registrazione' follows another event, not the first period
@@ -1517,11 +1535,37 @@ def _is_elliptical_duration_pair(unit: str, v_maj: str, v_min: str, txts: dict[s
     return _sent_has_both(txts[l_odd], p_min, p_maj) and any(_sent_has_both(txts[lm], p_maj, p_min) for lm in maj_langs)
 
 
+# a footnote documenting a structural variant of the article in another language ('Dans le texte italien, cet
+# article est disposé en un alinéa', 'Im italienischen Text bilden die Abs. 2 und 3 einen einzigen Absatz').
+# Errata and corrections ('ne concerne que le texte italien') explain no structure, so they do not excuse a
+# missing subdivision.
 _DOC_VARIANT_NOTE_RE = re.compile(
-    r"texte (?:allemand|français|italien)|im (?:deutschen|französischen|italienischen) Text|"
-    r"testo (?:tedesco|francese|italiano)|Änderung kann unter|modification peut être consultée|modifica può essere consultata",
+    r"(?:texte (?:allemand|français|italien)|im (?:deutschen|französischen|italienischen) Text|"
+    r"testo (?:tedesco|francese|italiano))"
+    r"(?:[^.]|\.(?!\s+[A-ZÄÖÜ]))*?\b(?:Abs(?:atz\b|ätzen?\b|\.)|al\.|alinéas?\b|capovers[oi]\b|cpv\.|Buchstaben?\b|"
+    r"lettres?\b|letter[ae]\b|Ziffern?\b|chiffres?\b|numer[oi]\b)",
     re.IGNORECASE,
 )
+
+
+# the subdivision is printed only by reference to the official compilation in this language: a spent amendment
+# of another act ('Die Änderung kann unter AS 1980 1819 konsultiert werden', SR 981 Art. 12 Abs. 1)
+_PUBLISHED_BY_REFERENCE_RE = re.compile(
+    r"Änderung kann unter (?:AS|BS)|mod(?:ification|\.) peut être consultée|mod(?:ifica|\.) può essere consultata",
+    re.IGNORECASE,
+)
+
+
+def documented_sub_variant(arts: dict[str, dict], sp: str, absent: list[str]) -> bool:
+    """A footnote explains why subdivision `sp` is missing: the article documents its structural variant in
+    another language, or an absent language prints `sp` only by reference (elided, with a pointer to the AS)."""
+    if any(_DOC_VARIANT_NOTE_RE.search(n) for a in arts.values() for n in a.get("notes", [])):
+        return True
+    return any(
+        any(p_ == sp and st != "inForce" for p_, st in arts[la]["subs"])
+        and any(_PUBLISHED_BY_REFERENCE_RE.search(n) for n in arts[la].get("notes", []))
+        for la in absent
+    )
 
 
 def act_len_ratio(docs_by_lang: dict[str, dict[str, dict]], sr: str, la: str, lb: str, cache: dict) -> float:
@@ -1541,13 +1585,15 @@ def act_len_ratio(docs_by_lang: dict[str, dict[str, dict]], sr: str, la: str, lb
 def classify_sub_mismatch(arts: dict[str, dict], sp: str, present: list[str], absent: list[str], ratio) -> str:
     """'content' (text really differs), 'label' (same text, label/markup differs) or 'drop' (equivalent).
 
-    - a footnote documenting the variant ('Dans le texte allemand, cet article compte deux alinéas') -> drop
+    - a footnote documenting the variant ('Dans le texte allemand, cet article compte deux alinéas'), or the
+      subdivision printed only by reference in an absent language ('Die Änderung kann unter AS … konsultiert
+      werden') -> drop; an erratum or correction note does not count
     - the path is repealed (not just absent) in an absent language -> content
     - all languages hold the same number of live text blocks: the same leaf labels under other parents
       (sole paragraph numbered in one language only, nesting) -> drop, otherwise -> label
     - the label is run into the text of the absent language ('… der Kantoneb. Sie beantragt …') -> label
     - the absent language is not shorter than expected by the subdivision's length -> label"""
-    if any(_DOC_VARIANT_NOTE_RE.search(n) for a in arts.values() for n in a.get("notes", [])):
+    if documented_sub_variant(arts, sp, absent):
         return "drop"
     if any(p_ == sp and st != "inForce" for la in absent for p_, st in arts[la]["subs"]):
         return "content"
@@ -1567,6 +1613,10 @@ def classify_sub_mismatch(arts: dict[str, dict], sp: str, present: list[str], ab
         return bool(sub_len) and (expected - len(arts[la0]["full_text"])) / sub_len < 0.2
 
     blocks = {l: arts[l].get("live_blocks", -1) for l in arts}
+    # a top-level subdivision a language prints only by reference to the AS is still a text block of the article
+    for l in arts:
+        if blocks[l] != -1 and any(_PUBLISHED_BY_REFERENCE_RE.search(n) for n in arts[l].get("notes", [])):
+            blocks[l] += sum(1 for q, st in arts[l]["subs"] if st != "inForce" and "/" not in q)
     if len(set(blocks.values())) == 1 and -1 not in blocks.values():
         if all(leafseq(la) == leafseq(present[0]) for la in absent):
             return "drop"

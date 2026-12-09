@@ -3,14 +3,14 @@
   "acts_trilingual": 2128,
   "articles_de": 74408,
   "subdivisions_de": 277356,
-  "total_faults": 697,
+  "total_faults": 698,
   "by_basis": {
     "extracted": 134,
     "mechanical": 49,
-    "proved": 514
+    "proved": 515
   },
   "by_family": {
-    "numbering": 102,
+    "numbering": 103,
     "outdated": 85,
     "parity": 189,
     "reference": 303,
@@ -22,7 +22,7 @@
     "designationGap": 2,
     "duplicateDesignation": 5,
     "expired": 24,
-    "labelMarkupDefect": 95,
+    "labelMarkupDefect": 96,
     "punctuation": 18,
     "refToInactive": 193,
     "staleName": 23,
@@ -160,7 +160,7 @@
       }
     ]
   },
-  "elapsed_sec": 58.06,
+  "elapsed_sec": 57.62,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,

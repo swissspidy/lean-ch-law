@@ -12776,6 +12776,30 @@
     }
   },
   {
+    "kind": "labelMarkupDefect",
+    "family": "numbering",
+    "basis": "proved",
+    "sr": "832.312.12",
+    "dst_sr": "832.312.12",
+    "abbr": "",
+    "site": "SR 832.312.12 Art. 17 (1/1)",
+    "art_eid": "art_17",
+    "art_num": "17",
+    "part": "",
+    "quote": "[DE]: Verordnung vom 9. April 1925 betreffend Aufstellung und Betrieb von Dampfkesseln und Dampfgefässen;",
+    "detail": "Subdivision label '1/1' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: 1/2, 1/a, 1/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
+    "evidence": {
+      "type": "langSubMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "sr": "832.312.12",
+      "part": "",
+      "eid": "art_17",
+      "art_num": "17",
+      "path": "1/1"
+    }
+  },
+  {
     "kind": "trilingualRefMismatch",
     "family": "parity",
     "basis": "extracted",

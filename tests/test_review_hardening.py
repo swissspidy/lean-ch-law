@@ -1065,6 +1065,9 @@ _SR371_IT = (
     # no evidence that the second period continues the first ('Dopo' names another event)
     ("La licenza A vale cinque anni. Dopo la registrazione del progetto B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
     ("La licenza A vale cinque anni. Le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    # both periods in one sentence: the first period's own starting event does not count against the second
+    ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi.", "5", "3", True),
+    ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi dalla registrazione.", "5", "3", False),
     # a period running from the expiry of the first one continues it
     ("Das Gesuch ist innert fünf Jahren einzureichen. Nach Ablauf dieser Frist kann es in den drei weiteren Jahren eingereicht werden.", "5", "3", True),
 ])
@@ -1087,3 +1090,50 @@ def test_inclusive_bound_must_bind_the_compared_unit(hi_txt, others, expected):
     hi_v, lo_v = ("50", "49") if "50" in hi_txt else ("8", "7") if "huit" in hi_txt else ("5", "4")
     unit = "years" if "ans" in hi_txt else "days"
     assert df._strict_inclusive_bound_pair(unit, hi_v, lo_v, hi_txt, others) is expected
+
+
+@pytest.mark.parametrize("notes, expected", [
+    (["Dans le texte italien, cet article est disposé en un alinéa."], True),
+    (["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."], True),
+    # a correction or an amendment note explains no subdivision structure
+    (["Le texte français a été corrigé le 1er janvier 2020."], False),
+    (["Erratum du 5 mars 2010, ne concerne que le texte italien (RO 2010 123)."], False),
+    (["Die Änderung kann unter AS 2008 5577 konsultiert werden."], False),
+])
+def test_variant_note_must_document_a_structural_variant(notes, expected):
+    assert any(df._DOC_VARIANT_NOTE_RE.search(n) for n in notes) is expected
+
+
+@pytest.mark.parametrize("title, notes, expected", [
+    ("Bundesgesetz vom 4. Oktober 1985 über X", [], True),
+    ("Bundesgesetz vom 4. Oktober 1985 über X", ["Fassung gemäss Ziff. I des BG vom 20. Juni 2003, in Kraft seit 1. Jan. 2004 (AS 2003 1234)."], False),
+    ("Bundesgesetz vom 4. Oktober 1985 über X", ["Eingefügt durch Ziff. II des BG vom 8. Okt. 1999 (AS 2000 123)."], False),
+    ("Bundesgesetz vom 4. Oktober 1985 über X", ["Fassung gemäss Ziff. I des BG vom 21. Juni 1991 (AS 1991 2000)."], True),
+    ("Bundesgesetz vom 4. Oktober 2005 über X", [], False),
+])
+def test_old_constitution_needs_a_pre_1999_citing_provision(title, notes, expected):
+    assert df.cites_old_constitution({"title": title}, "101", {"notes": notes}) is expected
+
+
+def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
+    live = [["1", "inForce"], ["2", "inForce"]]
+    return {"de": {"subs": de_subs, "notes": list(de_notes)}, "fr": {"subs": live, "notes": []},
+            "it": {"subs": it_subs or live, "notes": list(it_notes)}}
+
+
+@pytest.mark.parametrize("arts, sp, absent, expected", [
+    # SR 981 Art. 12: the spent amendment of another act is printed in DE only by reference to the AS
+    (_arts([["1", "repealed"], ["2", "inForce"]], ["Die Änderung kann unter AS 1980 1819 konsultiert werden."]), "1", ["de"], True),
+    # every subdivision elided in that language is printed by reference
+    (_arts([["1", "repealed"], ["2", "repealed"]], ["Die Änderung kann unter AS 1980 1819 konsultiert werden."],
+           [["1", "inForce"], ["2", "inForce"]]), "2", ["de"], True),
+    # the reference note is in DE, where paragraph 2 is live: it does not explain the repealed IT paragraph
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Die Änderung kann unter AS 1980 1819 konsultiert werden."],
+           [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
+    # a correction note for paragraph 1 does not explain a repealed paragraph 2
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français a été corrigé le 1er janvier 2020."],
+           [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
+    (_arts([["1", "inForce"]], ["Im italienischen Text besteht dieser Artikel aus einem einzigen Absatz."]), "2", ["de"], True),
+])
+def test_documented_sub_variant_is_tied_to_the_compared_subdivision(arts, sp, absent, expected):
+    assert df.documented_sub_variant(arts, sp, absent) is expected

@@ -374,6 +374,9 @@ def a_832_112_31_34d_it : Art :=
 def a_832_112_31_7c_fr : Art :=
   { id := "SR 832.112.31 Art. 7c", sr := "832.112.31", num := "7c", lang := .fr, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed)] }
 
+def a_832_312_12_17_fr : Art :=
+  { id := "SR 832.312.12 Art. 17", sr := "832.312.12", num := "17", lang := .fr, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
+
 def a_837_0_13_fr : Art :=
   { id := "SR 837.0 Art. 13", sr := "837.0", num := "13", lang := .fr, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2bis", .repealed), ("2ter", .repealed), ("3", .repealed), ("4", .inForce), ("5", .inForce)] }
 
