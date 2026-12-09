@@ -342,6 +342,8 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
             act = acts.get(uri)
             if act:
                 act["future_xml"][lang_code] = url
+                # each language's earliest published text can have its own date
+                act.setdefault("future_date_by_lang", {})[lang_code] = d
                 if not act["future_date"] or d < act["future_date"]:
                     act["future_date"] = d
 

@@ -2484,6 +2484,8 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
         "consolidation_date": meta.get("consolidation_date", ""),
         "eli": meta.get("eli", ""),
         "preamble_text": norm_ws(_MARKER_STRIP_RE.sub("", preamble_text)),
+        # same text with the inline [[SR:…]] footnote markers, to bind each Ingress clause to its act
+        "preamble_text_sr": norm_ws(preamble_text.replace("[[HIST_AS]]", "")),
         "preamble_srs": sorted(set(preamble_srs)),
         "all_inline_srs": sorted(all_inline_srs),
         "articles": articles,

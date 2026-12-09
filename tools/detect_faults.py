@@ -440,6 +440,10 @@ def check_references(
             src_art_key = f"{sr}:{src_part}:{a['num']}" if src_part else f"{sr}:{a['num']}"
             art_hist_as_targets: set[tuple[str, str]] = set()
             for _hc in a["citations"]:
+                # only historical citations in live text (same source-liveness rule as below)
+                _hp = _hc.get("src_path", "")
+                if _hp and not all(sub_status(a, _hp)[:2]):
+                    continue
                 if _hc.get("hist_as"):
                     _hdl = lookups_de.get(_hc["dst_sr"])
                     _hda = _hdl.get(_hc["dst_art"]) if _hdl else None
@@ -1659,12 +1663,17 @@ _INGRESS_SUB_TOK = r"\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies
 _INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?"
 _INGRESS_BST_OPT = rf"(?:\s*(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
 _INGRESS_ZIFF_OPT = r"(?:\s*(?:Ziff\.|Ziffern|Ziffer)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+)*)?"
+# A listed number followed by its own subdivision ("…, 7 Abs. 1") is the next article, not a paragraph.
+# (letters or items may follow a listed paragraph: "Absätze 1 und 2 Buchstabe a")
+_INGRESS_NOT_SUBDIV = r"(?!\w|\s*(?:Abs\.|Absatz|Absätze))"
 _INGRESS_ITEM_RE = re.compile(
     rf"\b({_INGRESS_ART_TOK})\b"
     rf"(?:\s+(?:"
-    rf"(Absätze)\s+({_INGRESS_SUB_TOK}{_INGRESS_BST_OPT}(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_BST_OPT})*(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_BST_OPT})+)"
+    rf"(Absätze)\s+({_INGRESS_SUB_TOK}{_INGRESS_BST_OPT}(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})*(?:\s*(?:und|sowie|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}{_INGRESS_BST_OPT})+)"
     rf"|(Absatz)\s+({_INGRESS_SUB_TOK})"
-    rf"|(Abs\.)\s+({_INGRESS_SUB_TOK}(?:\s*(?:und|–|-)\s*{_INGRESS_SUB_TOK})*)"
+    rf"|(Abs\.)\s+({_INGRESS_SUB_TOK}(?:"
+    rf"(?:\s*,\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})+\s*(?:und|sowie)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV}"
+    rf"|(?:\s*(?:und|–|-)\s*{_INGRESS_SUB_TOK}{_INGRESS_NOT_SUBDIV})*))"
     rf"))?"
     rf"{_INGRESS_BST_OPT}{_INGRESS_ZIFF_OPT}",
     re.IGNORECASE,
@@ -1672,14 +1681,53 @@ _INGRESS_ITEM_RE = re.compile(
 _SUNSET_NOTE_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
 
 
+_INGRESS_MARK_RE = re.compile(r"\[\[SR:([1-9]\d{2}(?:\.\d+)*)\]\]")
+# One clause per footnoted parent act: "Art./Artikel <chunk> des|der <act name, dates allowed>"
+# directly before the act's [[SR:…]] footnote, inside the segment since the previous footnote.
+# The act name may hold dates ("vom 1. Juni 2000") but no clause boundary: a comma, "sowie",
+# "in Ausführung", "i. V. m." or another "Artikel" means an un-footnoted act came first, and the
+# clause before it must not be bound to this footnote.
+_INGRESS_NAME = (r"(?:(?!,|;|\bsowie\b|\bin\s+Ausführung\b|\bgestützt\b|\bi\.\s*V\.|\bArt(?:ikel|\.))"
+                 r"[^\[\]]){3,160}?")
+_INGRESS_SEG_CLAUSE_RE = re.compile(
+    r"(?:Art\.|Artikeln?\b)\s*((?:(?!\b(?:des|der)\s)(?:[^.;]|(?<=\bAbs)\.|(?<=\bBst)\.|(?<=\bZiff)\.|(?<=\blit)\.)){1,180}?)"
+    r"\s+(?:des|der)\s+(" + _INGRESS_NAME + r")\s*$",
+    re.IGNORECASE,
+)
+_INGRESS_CTX_STOP_RE = re.compile(r"[,;]|\b(?:und|sowie|auf|gestützt|Artikel|Art\.)\b", re.IGNORECASE)
+
+
+def _ingress_marked_text(doc: dict) -> str:
+    """The Ingress with its inline [[SR:…]] footnote markers (`preamble_text_sr`; parsed
+    `preamble_text` has them stripped for display)."""
+    marked = doc.get("preamble_text_sr", "")
+    if marked:
+        return marked
+    pre = doc.get("preamble_text", "")
+    return pre if "[[SR:" in pre else ""
+
+
 def ingress_parent_clauses(doc: dict) -> list[tuple[str, str, str]]:
     """(cited-article chunk, parent SR, clause context) for each "gestützt auf Art. … des …" clause
-    of the Ingress whose parent act is footnoted ([[SR:…]]), or the single footnoted parent act."""
+    of the Ingress whose parent act is footnoted ([[SR:…]]), or the single footnoted parent act.
+    Each footnote binds the article clause right before it, so an Ingress resting on several acts
+    ("Artikel 19 des BBG [SR 412.10], auf Artikel 12 der BBV [SR 412.101] …") yields one clause per act."""
     pre = doc.get("preamble_text", "")
-    parent_clauses: list[tuple[str, str, str]] = [
-        (m_par.group(1), m_par.group(2), pre[m_par.start(): m_par.end() + 40])
-        for m_par in INGRESS_PARENT_CLAUSE_RE.finditer(pre)
-    ]
+    marked = _ingress_marked_text(doc)
+    parent_clauses: list[tuple[str, str, str]] = []
+    prev = 0
+    for m_mark in _INGRESS_MARK_RE.finditer(marked):
+        seg = marked[prev: m_mark.start()]
+        prev = m_mark.end()
+        m_cl = _INGRESS_SEG_CLAUSE_RE.search(seg)
+        if not m_cl or re.match(r"Schlusstitel", m_cl.group(2), re.IGNORECASE):
+            continue  # no article clause, or articles of the Schlusstitel (not the main body)
+        tail = marked[m_mark.end(): m_mark.end() + 40]
+        tail = _INGRESS_CTX_STOP_RE.split(tail, maxsplit=1)[0]
+        ctx = re.sub(r"\s+", " ", _INGRESS_MARK_RE.sub("", seg[m_cl.start():] + tail)).strip()
+        # "… sowie Schlusstitel Artikel 6a …": items after "Schlusstitel" are not main-body articles
+        chunk = re.split(r"\b(?:sowie\s+|und\s+)?Schlusstitel", m_cl.group(1), maxsplit=1, flags=re.IGNORECASE)[0]
+        parent_clauses.append((chunk, m_mark.group(1), ctx))
     pre_srs = [x for x in doc.get("preamble_srs", []) if x != "101"]
     if not parent_clauses and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
         for m_sp in INGRESS_SINGLE_PARENT_RE.finditer(pre):
@@ -1710,6 +1758,9 @@ _INGRESS_LETTERS_RE = re.compile(
     rf"({_INGRESS_LET_TOK}(?:\s*(?:,|\bund\b|\bsowie\b|–|-)\s*{_INGRESS_LET_TOK})*)",
     re.IGNORECASE,
 )
+
+
+_INGRESS_ZIFF_TAIL_RE = re.compile(r"(?:Ziff\.|Ziffern|Ziffer)\s+(\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+)*)\s*$", re.IGNORECASE)
 
 
 def _ingress_letters(block: str) -> list[str]:
@@ -1743,6 +1794,11 @@ def ingress_items_with_paths(arts_chunk: str) -> list[tuple[str, list[str], list
                 top.extend(lets)
         paths = [p for sp in subs for p in ([f"{sp}/{l}" for l in letters[sp]] if sp in letters else [sp])]
         paths += top
+        # "Absatz 2 Ziff. 3" / "Bst. a Ziff. 3" cites the numbered item below the last cited path
+        # (a "Ziffer" directly under the article keeps the whole-article path, as before)
+        m_z = _INGRESS_ZIFF_TAIL_RE.search(body)
+        if m_z and paths:
+            paths = paths[:-1] + [f"{paths[-1]}/{z}" for z in _ingress_sub_list(m_z.group(1))]
         out.append((anum, subs, paths))
     return out
 
@@ -1768,6 +1824,24 @@ def ingress_items(arts_chunk: str) -> list[tuple[str, list[str]]]:
     return parsed_items
 
 
+def _main_art_nums(doc: dict) -> set[str]:
+    return {re.sub(r"\s+", "", n).lower() for a in doc.get("articles", []) if not a.get("part", "")
+            for n in [a["num"], *a.get("expanded_nums", [])]}
+
+
+def ingress_named_parent_applies(arts_chunk: str, footnote_doc: dict | None, named_doc: dict) -> bool:
+    """Validate the clause against the act its abbreviation names ("… (FinfraG)") rather than the
+    footnoted one, unless the footnoted act has every cited article and the named act lacks one:
+    then the abbreviation is the slip (e.g. "Regierungs- und Verwaltungsorganisationsgesetz … (RVOV)"
+    with a correct RVOG footnote), and the footnote is kept."""
+    nums = [an for an, _ in ingress_items(arts_chunk)]
+    if not nums or footnote_doc is None:
+        return True
+    in_foot = _main_art_nums(footnote_doc)
+    in_named = _main_art_nums(named_doc)
+    return not (all(n in in_foot for n in nums) and not all(n in in_named for n in nums))
+
+
 def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dict[str, str]) -> list[dict]:
     """Enabling provisions an act's Ingress rests on: [{parent_sr, art, subs}], with the same skips as
     the brokenIngress detector (BV, historical "in der Fassung vom" ingresses, multi-act chunks) and
@@ -1786,7 +1860,8 @@ def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dic
         m_named_ab = re.search(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{2,14})\)", first_clause_tail)
         if m_named_ab:
             named_sr = de_abbr_map.get(m_named_ab.group(1))
-            if named_sr and named_sr != parent_sr and named_sr in docs_de:
+            if (named_sr and named_sr != parent_sr and named_sr in docs_de
+                    and ingress_named_parent_applies(arts_chunk, docs_de.get(parent_sr), docs_de[named_sr])):
                 parent_sr = named_sr
         if parent_sr not in docs_de or parent_sr == "101":
             continue
@@ -1887,8 +1962,10 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                     "named_abbr": named_ab,
                                 },
                             })
-                        # Validate cited articles against the ACT NAMED IN TEXT (named_sr), not the mislinked footnote SR!
-                        parent_sr = named_sr
+                        # Validate cited articles against the ACT NAMED IN TEXT (named_sr), not the mislinked
+                        # footnote SR, unless only the footnoted act has the cited articles
+                        if ingress_named_parent_applies(arts_chunk, docs_de.get(parent_sr), docs_de[named_sr]):
+                            parent_sr = named_sr
 
                 p_lookup = lookups_de[parent_sr]
                 p_doc = docs_de[parent_sr]
@@ -1902,8 +1979,14 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                     for an, _ in parsed_items
                 )
 
+                p_part_nums = {re.sub(r"\s+", "", n).lower() for a in p_doc.get("articles", []) if a.get("part", "")
+                               for n in [a["num"], *a.get("expanded_nums", [])]}
                 for anum, sub_nums in parsed_items:
                     if anum not in p_lookup:
+                        if anum in p_part_nums:
+                            # numbered on in a separate part of the parent (e.g. PatG Art. 141 among the
+                            # final provisions, disp_u1): it exists, so the Ingress is not broken
+                            continue
                         key_i = ("parent_missing", parent_sr, anum)
                         if key_i not in seen_ingress:
                             seen_ingress.add(key_i)
@@ -1956,6 +2039,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                     "dst_eid": part_obj["eid"],
                                     "dst_art": part_obj["num"],
                                     "path": "",
+                                    "cited_art": anum,
                                     "rule": "ingress_repealed_parent_art",
                                 },
                             })
@@ -1990,6 +2074,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                             "dst_eid": part_obj["eid"],
                                             "dst_art": part_obj["num"],
                                             "path": exact_sub_path,
+                                            "cited_art": anum,
                                             "rule": "ingress_repealed_parent_sub",
                                         },
                                     })

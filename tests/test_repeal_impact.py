@@ -369,3 +369,150 @@ def test_repeal_impact_ingress_counts_bases_on_the_repeal_date():
     e = next(x for x in res["entries"] if x["src_sr"] == "900.70")
     assert e["status"] == "breaks" and e["other_live_bases"] == 0
     assert e["other_live_bases_at_repeal"] == 1
+
+
+def test_repeal_impact_review_round_four_ingress_parsing(tmp_path):
+    import detect_faults as df
+    import parse_akn
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    # "Abs." takes a comma list ending in und/sowie; a number with its own subdivision is an article
+    assert df.ingress_items_with_paths("Artikel 5 Abs. 2, 3 und 4") == [("5", ["2", "3", "4"], ["2", "3", "4"])]
+    assert df.ingress_items("Artikel 5 Abs. 2, 7 Abs. 1") == [("5", ["2"]), ("7", ["1"])]
+    # "Ziff." stays in the path; a whole paragraph is still its number
+    assert df.ingress_items_with_paths("Artikel 5 Absatz 2 Ziff. 3") == [("5", ["2"], ["2/3"])]
+    assert df.ingress_items_with_paths("Artikel 5 Abs. 2 Bst. a Ziff. 3 und 4")[0][2] == ["2/a/3", "2/a/4"]
+    assert df.ingress_items_with_paths("Artikel 5 Absatz 2") == [("5", ["2"], ["2"])]
+
+    # XML -> parsed document -> one clause per footnoted parent act (markers survive parsing)
+    pre = ("<p>Der Schweizerische Bundesrat, gestützt auf Artikel 5 des Testgesetzes vom 1. Januar 2000"
+           "<authorialNote><p>SR 900.1</p></authorialNote> und auf Artikel 9 Absatz 2 der Testverordnung "
+           "vom 2. Februar 2001<authorialNote><p>SR 900.2</p></authorialNote>, verordnet:</p>")
+    art = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml("art_1", "1", "Text."))
+    xml_path = tmp_path / "two_parents.xml"
+    xml_path.write_text(make_akn_xml(articles_xml=art, preamble_xml=pre, sr="900.30"), encoding="utf-8")
+    parsed = parse_akn.parse_xml_file(xml_path, "900.30", "de", {}, {})
+    assert "[[SR:" not in parsed["preamble_text"]
+    clauses = df.ingress_parent_clauses(parsed)
+    assert [(c[0], c[1]) for c in clauses] == [("5", "900.1"), ("9 Absatz 2", "900.2")]
+
+    # ... and reaches the report; the lint credit needs the finding's own article
+    parsed.update({"sr": "900.30", "abbr": "TV"})
+    cur = {"900.1": _doc("900.1", [_art("5")]), "900.2": _doc("900.2", [_art("8"), _art("9")]), "900.30": parsed}
+    cur["900.2"]["articles"][1]["subs"] = [("1", "inForce"), ("2", "inForce")]
+    fut = {"900.2": _doc("900.2", [_art("8", status="repealed"), _art("9")])}
+    meta = {sr: _meta() for sr in cur}
+    meta["900.2"] = _meta(future_date="2027-01-01")
+    diffs = {"900.2": {"repealed_arts": ["8"], "removed_arts": [], "repealed_subs": [("9", "2")]}}
+    wrong = [{"kind": "brokenIngress", "sr": "900.30", "dst_sr": "900.2",
+              "evidence": {"dst_sr": "900.2", "dst_art": "8", "path": ""}}]
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=wrong)
+    ing = [e for e in res["entries"] if e["via"] == "ingress"]
+    assert [(e["target"], e["status"], e["caught_by_lint"]) for e in ing] == [
+        ("SR 900.2 Art. 9 Abs. 2", "stale_basis", False)]
+    right = [{"kind": "brokenIngress", "sr": "900.30", "dst_sr": "900.2",
+              "evidence": {"dst_sr": "900.2", "dst_art": "9", "path": "2"}}]
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=right)
+    assert [e["caught_by_lint"] for e in res["entries"] if e["via"] == "ingress"] == [True]
+
+
+def test_repeal_impact_review_round_four_citation_cases():
+    # a historical citation from a dead source path does not hide a live citation of the same article
+    dead_hist = dict(_cit(TARGET, "5"), src_path="3", hist_as=True)
+    extra = {"900.31": _doc("900.31", [_art("1", [dead_hist, _cit(TARGET, "5")])])}
+    diffs, cur, fut, cat, trans = _world(extra_cur=extra, extra_meta={"900.31": _meta()})
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    assert _status(res, "SR 900.31 Art. 1", "SR 900.1 Art. 5") == "breaks"
+
+    # cited "1/a" denotes the direct letter "a" of a single-paragraph article (and vice versa)
+    tgt = _art("3")
+    tgt["subs"] = [("a", "inForce"), ("b", "inForce")]
+    extra = {"900.40": _doc("900.40", [tgt]),
+             "900.41": _doc("900.41", [_art("1", [_cit("900.40", "3", "1/a")]), _art("2", [_cit("900.40", "3", "1/b")])])}
+    diffs, cur, fut, cat, trans = _world(extra_cur=extra, extra_meta={
+        "900.40": _meta(future_date="2027-01-01"), "900.41": _meta()})
+    diffs["900.40"] = {"repealed_arts": [], "removed_arts": [], "repealed_subs": [("3", "a")]}
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    hits = [(e["src_site"], e["target"]) for e in res["entries"] if e["dst_sr"] == "900.40"]
+    assert hits == [("SR 900.41 Art. 1", "SR 900.40 Art. 3 Abs. a")]
+    assert ("SR 900.41 Art. 1", "3", "a") in res["_candidates"]["900.40"]
+
+    # the German text's own date decides: FR/IT text from Jan 2027, German text only from July 2027,
+    # repeal in April 2027 -> the German text that applies in April is not in the snapshot
+    assert ri.de_future_date({"future_date": "2027-01-01", "future_xml": {
+        "de": "https://x/eli/cc/1/2/20270701/de/xml/f.xml"}}) == "2027-07-01"
+    meta14 = _meta(future_date="2027-01-01")
+    meta14["future_date_by_lang"] = {"de": "2027-07-01", "fr": "2027-01-01"}
+    diffs, cur, fut, cat, trans = _world(extra_meta={
+        "900.14": meta14, TARGET: _meta(future_date="2027-04-01", date_end="2027-03-31", nxt="2027-04-01")})
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    e = [x for x in res["entries"] if x["src_site"] == "SR 900.14 Art. 1" and x["target"] == "SR 900.1 Art. 5"]
+    assert [(x["status"], x["status_date"]) for x in e] == [("caller_amended_text_unpublished", "2027-01-01")]
+
+
+def test_transitional_clauses_of_different_acts_keep_their_holders(tmp_path):
+    import json as _json
+
+    import lint_upcoming as lu
+    cat = _json.loads((Path(__file__).resolve().parents[1] / "data/catalog.json").read_text(encoding="utf-8"))
+
+    def clause(date, note=""):
+        return (f"<akomaNtoso><transitional><p>Artikel 5{note} in der Fassung vom {date} "
+                "bleibt anwendbar.</p></transitional></akomaNtoso>")
+    # two acts each keep their own Art. 5, same wording up to the day but different dates: no
+    # cross-holding (the old segment ended at the day, "in der Fassung vom 1.")
+    (tmp_path / "900.50.xml").write_text(clause("1. Januar 2020"), encoding="utf-8")
+    (tmp_path / "900.51.xml").write_text(clause("1. Juli 2021"), encoding="utf-8")
+    # one amending decree's clause copied verbatim into two acts: shared holders
+    note = "<authorialNote><p>SR 900.1</p></authorialNote>"
+    (tmp_path / "900.52.xml").write_text(clause("1. März 2022", note), encoding="utf-8")
+    (tmp_path / "900.53.xml").write_text(clause("1. März 2022", note), encoding="utf-8")
+    pres = lu._collect_transitional_preserved(tmp_path, cat)
+    assert pres[("900.50", "5")] == {"900.50"}
+    assert pres[("900.51", "5")] == {"900.51"}
+    assert pres[("900.1", "5")] == {"900.52", "900.53"}
+
+
+def test_ingress_clause_binding_stops_at_unfootnoted_acts():
+    import detect_faults as df
+
+    def clauses(text):
+        return [(c[0].strip(), c[1]) for c in df.ingress_parent_clauses({"preamble_text_sr": text, "preamble_srs": []})]
+    # an un-footnoted act before the next footnote is not bound to it
+    assert clauses("gestützt auf Artikel 37 des Testgesetzes vom 1. Mai 2000 [[SR:900.1]] , Artikel 18 des "
+                   "Bundesbeschlusses vom 2. März 1995 über X sowie in Ausführung des Bundesgesetzes vom "
+                   "3. Dezember 2003 [[SR:900.2]] über Y, verordnet:") == [("37", "900.1")]
+    assert clauses("gestützt auf Artikel 9 des A vom 1. Mai 2000 [[SR:900.1]] , auf Artikel 936 des "
+                   "Obligationenrechts (OR) und auf Artikel 46a des Testgesetzes vom 21. März 1997 [[SR:900.2]] , "
+                   "verordnet:") == [("9", "900.1"), ("46a", "900.2")]
+    assert clauses("gestützt auf Artikel 14 der V vom 1. Mai 2000 [[SR:900.1]] i. V. m. den Artikeln 163 Absatz 2 "
+                   "des Bundesgesetzes vom 14. Dezember 1990 über X, Artikel 16 Absatz 2 des Y vom 13. Oktober "
+                   "1965 [[SR:900.2]] , verordnet:") == [("14", "900.1"), ("16 Absatz 2", "900.2")]
+    # Schlusstitel articles are not main-body articles
+    assert df.ingress_items(clauses("gestützt auf die Artikel 40 und 48 sowie Schlusstitel Artikel 6a Absatz 1 "
+                                    "des Zivilgesetzbuches [[SR:210]] (ZGB), verordnet:")[0][0]) == [("40", []), ("48", [])]
+    # "Absätze 5 und 6 sowie 37 Absätze 3 und 3bis": 37 is the next article
+    assert df.ingress_items("27 Absätze 5 und 6 sowie 37 Absätze 3 und 3bis") == [("27", ["5", "6"]), ("37", ["3", "3bis"])]
+
+    # a slip in the abbreviation does not move the check to the act it names, if only the footnoted
+    # act has the cited article; a mislinked footnote (UEV: FinfraG named, other act footnoted) still does
+    foot = {"articles": [{"num": "46a", "part": ""}]}
+    named = {"articles": [{"num": "1", "part": ""}]}
+    assert not df.ingress_named_parent_applies("46a", foot, named)
+    assert df.ingress_named_parent_applies("46a", named, foot)
+
+
+def test_ingress_article_numbered_in_final_provisions_is_not_missing(faults_raw):
+    # PatG Art. 141 sits in the final provisions (part disp_u1); SR 232.141 rests on it
+    assert not [f for f in faults_raw if f["kind"] == "brokenIngress" and f["sr"] == "232.141"]
+    # genuine: OR Art. 929a no longer exists (multi-parent Ingress of SR 211.435.1)
+    assert [f for f in faults_raw if f["kind"] == "brokenIngress" and f["sr"] == "211.435.1"
+            and f["evidence"].get("dst_art") == "929a"]
+
+
+def test_ingress_fault_identity_uses_cited_article():
+    import lint_upcoming as lu
+    base = {"kind": "brokenIngress", "sr": "1", "art_num": "Ingress", "dst_sr": "2"}
+    a = dict(base, evidence={"type": "inactiveSub", "dst_sr": "2", "dst_art": "27a-27c", "path": "", "cited_art": "27c"})
+    b = dict(base, evidence={"type": "inactiveSub", "dst_sr": "2", "dst_art": "27b-27c", "path": "", "cited_art": "27c"})
+    assert lu.fault_key(a) == lu.fault_key(b)

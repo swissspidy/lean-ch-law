@@ -45,7 +45,9 @@ def fault_key(f: dict) -> tuple:
         f.get("art_num", ""),
         ev.get("type", ""),
         ev.get("dst_sr") or f.get("dst_sr", ""),
-        ev.get("dst_art", ""),
+        # an Ingress names the article it cites; a repeal stub ("27a-27c") can be split or renumbered
+        # between the baseline and the future text while the cited article stays the same
+        ev.get("cited_art") or ev.get("dst_art", ""),
         ev.get("path", ""),
         ev.get("cited_sr", ""),
         ev.get("langA", ""),
@@ -221,7 +223,8 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
         r"(?:Artikel|Art\.)\s+(\d+(?:\s*(?-i:[a-z])(?![a-zäöü]))?)"
         r"(?:\s+Absatz\s+\d+(?:(?-i:[a-z])(?![a-zäöü]))?)?"
         r"(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,180}?"
-        r"in der Fassung vom\s+\d{1,2}\.",
+        # the full date ("1. Januar 2020"), so two clauses only match if they name the same text
+        r"in der Fassung vom\s+\d{1,2}\.(?:\s*(?:[A-ZÄÖÜa-zäöü]+|\d{1,2}\.)\s*\d{4})?",
         re.IGNORECASE,
     )
 
@@ -271,7 +274,10 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
                 records.append((sr_f, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit))
 
     # An amending decree's transitional clause is inserted verbatim into every act it amends, so an
-    # identical clause segment is held by every act whose consolidation contains it.
+    # identical clause (same wording up to the full "in der Fassung vom <day month year>" date) is
+    # held by every act whose consolidation contains it. Such a copy can say "dieses Gesetzes" and so
+    # resolve to its own act, which is why the target is not part of the identity. Clauses that differ
+    # in wording or date stay with their own holder.
     holders_by_seg: dict[str, set[str]] = defaultdict(set)
     for holder, seg, _a, _t, _ex in records:
         holders_by_seg[seg].add(holder)

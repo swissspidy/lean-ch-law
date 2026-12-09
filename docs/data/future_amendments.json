@@ -5,12 +5,12 @@
   "total_added_arts": 179,
   "total_repealed_arts": 38,
   "total_modified_arts": 782,
-  "introduced_faults_count": 41,
+  "introduced_faults_count": 43,
   "excluded_sunsetting_callers": 13,
   "excluded_transitional_savings": 2,
   "resolved_faults_count": 33,
   "introduced_by_kind": {
-    "brokenIngress": 2,
+    "brokenIngress": 4,
     "danglingRef": 5,
     "designationGap": 1,
     "duplicateDesignation": 1,
@@ -27,9 +27,9 @@
     "trilingualRefMismatch": 1,
     "trilingualSubMismatch": 17
   },
-  "cross_act_unmodified_callers": 7,
-  "cross_act_breakages": 7,
-  "cross_act_total": 14,
+  "cross_act_unmodified_callers": 8,
+  "cross_act_breakages": 8,
+  "cross_act_total": 16,
   "lean_verified_cases": [
     {
       "sr": "172.220.111.3",
@@ -760,6 +760,38 @@
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
+    },
+    {
+      "kind": "brokenIngress",
+      "family": "outdated",
+      "basis": "mechanical",
+      "sr": "172.010.59",
+      "abbr": "IAMV",
+      "dst_sr": "172.220.1",
+      "site": "SR 172.010.59 Ingress",
+      "art_eid": "preamble",
+      "detail": "Ingress cites enabling basis Art. 27 Abs. 6 of parent SR 172.220.1 (BPG), which is repealed.",
+      "quote": "Der Schweizerische Bundesrat, gestützt auf Artikel 26 und 84 Absatz 1 des Informationssicherheitsgesetzes vom 18. Dezember 2020 (ISG), auf das Bundesgesetz vom 17. März 2023 über den Einsatz elektronischer Mittel zur Erf",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de"
+    },
+    {
+      "kind": "brokenIngress",
+      "family": "outdated",
+      "basis": "mechanical",
+      "sr": "172.220.113.42",
+      "abbr": "PDV-ETH",
+      "dst_sr": "172.220.1",
+      "site": "SR 172.220.113.42 Ingress",
+      "art_eid": "preamble",
+      "detail": "Ingress cites enabling basis Art. 27 Abs. 6 of parent SR 172.220.1 (BPG), which is repealed.",
+      "quote": "Der ETH-Rat, gestützt auf die Artikel 27 Absätze 5 und 6 sowie 37 Absätze 3 und 3bis des Bundespersonalgesetzes vom 24. März 2000 (BPG) und Artikel 36a Absatz 4 des ETH-Gesetzes vom 4. Oktober 1991 , verordnet:",
+      "impact_type": "cross_act_unmodified_caller",
+      "src_date_end": "",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/124/de"
     },
     {
       "kind": "brokenIngress",
@@ -5951,20 +5983,20 @@
       "repealed_articles": 67,
       "repealed_subdivisions": 331,
       "target_acts": 76,
-      "targets_with_inbound": 51,
-      "impacted_provisions": 90,
-      "impacted_source_provisions": 79,
+      "targets_with_inbound": 52,
+      "impacted_provisions": 92,
+      "impacted_source_provisions": 81,
       "breaks_source_provisions": 16,
       "by_via": {
         "citation": 86,
-        "ingress": 4
+        "ingress": 6
       },
       "by_status": {
         "breaks": 19,
         "caller_amended_text_unpublished": 1,
         "caller_expires_first": 13,
         "caller_updated": 50,
-        "stale_basis": 2,
+        "stale_basis": 4,
         "transitional_savings": 5
       },
       "breaks": 19,
@@ -6149,6 +6181,14 @@
         "abbr": "PatG",
         "future_date": "2027-01-01",
         "impacted": 3,
+        "breaks": 0
+      },
+      {
+        "target": "SR 172.220.1 Art. 27 Abs. 6",
+        "sr": "172.220.1",
+        "abbr": "BPG",
+        "future_date": "2027-01-01",
+        "impacted": 2,
         "breaks": 0
       },
       {
@@ -6868,6 +6908,42 @@
         "same_act": true,
         "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/1498_1498_1498/de#art_17_b"
+      },
+      {
+        "via": "ingress",
+        "status": "stale_basis",
+        "status_date": "",
+        "src_sr": "172.010.59",
+        "src_abbr": "IAMV",
+        "src_site": "SR 172.010.59 Ingress",
+        "src_eid": "",
+        "dst_sr": "172.220.1",
+        "dst_abbr": "BPG",
+        "target": "SR 172.220.1 Art. 27 Abs. 6",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "other_live_bases": 4,
+        "other_live_bases_at_repeal": 4,
+        "caught_by_lint": true,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de"
+      },
+      {
+        "via": "ingress",
+        "status": "stale_basis",
+        "status_date": "",
+        "src_sr": "172.220.113.42",
+        "src_abbr": "PDV-ETH",
+        "src_site": "SR 172.220.113.42 Ingress",
+        "src_eid": "",
+        "dst_sr": "172.220.1",
+        "dst_abbr": "BPG",
+        "target": "SR 172.220.1 Art. 27 Abs. 6",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "other_live_bases": 3,
+        "other_live_bases_at_repeal": 3,
+        "caught_by_lint": true,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/124/de"
       },
       {
         "via": "ingress",
@@ -7835,5 +7911,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.23
+  "elapsed_sec": 61.7
 }

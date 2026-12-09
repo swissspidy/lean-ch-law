@@ -4,6 +4,7 @@
 import argparse
 import json
 import re
+import shutil
 from collections import defaultdict
 from pathlib import Path
 
@@ -67,13 +68,42 @@ def clean_stale_lean(directory: Path, keep_names: set[str]):
 
 
 def publish_outputs():
-    for path, content in sorted(_PENDING_WRITES.items()):
-        if path.exists() and path.read_text(encoding="utf-8") == content:
-            continue
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_name(path.name + ".tmp")
-        tmp.write_text(content, encoding="utf-8")
-        tmp.replace(path)
+    """Publish every staged output as one set: write all temp files first, back up the files they
+    replace, then rename. If any step fails, restore the backups, remove files that did not exist
+    before and the temp files, so the previous output set stays in place; stale deletions happen
+    only after every write succeeded."""
+    changes = [(path, content) for path, content in sorted(_PENDING_WRITES.items())
+               if not (path.exists() and path.read_text(encoding="utf-8") == content)]
+    staged: list[tuple[Path, Path]] = []
+    backups: dict[Path, Path] = {}
+    replaced: list[Path] = []
+    try:
+        for path, content in changes:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(path.name + ".tmp")
+            tmp.write_text(content, encoding="utf-8")
+            staged.append((tmp, path))
+        for _tmp, path in staged:
+            if path.exists():
+                bak = path.with_name(path.name + ".bak")
+                shutil.copy2(path, bak)
+                backups[path] = bak
+        for tmp, path in staged:
+            tmp.replace(path)
+            replaced.append(path)
+    except BaseException:
+        for path in replaced:
+            if path in backups:
+                backups[path].replace(path)
+            else:
+                path.unlink(missing_ok=True)
+        for tmp, _path in staged:
+            tmp.unlink(missing_ok=True)
+        for path, bak in backups.items():
+            bak.unlink(missing_ok=True)
+        raise
+    for bak in backups.values():
+        bak.unlink(missing_ok=True)
     for path in sorted(_PENDING_DELETES):
         path.unlink(missing_ok=True)
     _PENDING_WRITES.clear()

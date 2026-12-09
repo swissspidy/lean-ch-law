@@ -123,6 +123,22 @@ def repealed_targets(diffs_by_sr: dict[str, dict]) -> dict[str, list[tuple[str, 
     return out
 
 
+_URL_DATE_RE = re.compile(r"/(\d{4})(\d{2})(\d{2})/de/xml/")
+
+
+def de_future_date(meta: dict) -> str:
+    """Effective date of the German future text this report diffs. The catalog's `future_date` is
+    the earliest date over DE/FR/IT; the German text can start later, so prefer its own date
+    (`future_date_by_lang["de"]`, else the date in its ELI URL)."""
+    d = (meta.get("future_date_by_lang") or {}).get("de", "")
+    if d:
+        return d
+    m = _URL_DATE_RE.search((meta.get("future_xml") or {}).get("de", "") or "")
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    return meta.get("future_date", "") or ""
+
+
 def _art_index(doc: dict) -> dict[tuple[str, str], dict]:
     return {(_norm(a["num"]), a.get("part", "")): a for a in doc.get("articles", [])}
 
@@ -149,10 +165,10 @@ def transitional_scope(
                 implementing[psr].add(sr)
     out: dict[tuple[str, str], set[str]] = {}
     for (t_sr, art), hs in preserved.items():
-        t_date = active.get(t_sr, {}).get("future_date", "") or ""
+        t_date = de_future_date(active.get(t_sr, {}))
         cov: set[str] = set()
         for h in hs:
-            h_date = active.get(h, {}).get("future_date", "") or ""
+            h_date = de_future_date(active.get(h, {}))
             if not h_date or (t_date and h_date > t_date):
                 continue
             cov |= {h} | implementing.get(h, set())
@@ -173,7 +189,7 @@ def compute_repeal_impact(
     targets = repealed_targets(diffs_by_sr)
     active = catalog["active_by_sr"]
     future_srs = set(fut_de)
-    fdate = {sr: active.get(sr, {}).get("future_date", "") or "" for sr in active}
+    fdate = {sr: de_future_date(active.get(sr, {})) for sr in active}
     fut_index = {sr: _art_index(doc) for sr, doc in fut_de.items()}
 
     # Introduced reference faults (post-consolidation world), used to cross-check that every `breaks`
@@ -206,17 +222,31 @@ def compute_repeal_impact(
             if not t_sub or path == t_sub or path.startswith(t_sub + "/"):
                 return True
         return False
-    intro_ingress = {
-        (f["sr"], f.get("evidence", {}).get("dst_sr") or f.get("dst_sr", ""))
-        for f in introduced if f.get("kind") == "brokenIngress"
-    }
+    # Introduced brokenIngress findings that name the enabling article (and path) they report;
+    # a finding that cannot identify the repealed provision (e.g. a footnote mismatch) credits none.
+    intro_ingress: dict[tuple[str, str], list[tuple[set[str], str]]] = defaultdict(list)
+    for f in introduced:
+        if f.get("kind") != "brokenIngress":
+            continue
+        ev = f.get("evidence", {})
+        if not ev.get("dst_art"):
+            continue
+        d_sr = ev.get("dst_sr") or f.get("dst_sr", "")
+        intro_ingress[(f["sr"], d_sr)].append(
+            (_covered_arts(d_sr, ev["dst_art"]), (ev.get("path", "") or "").lower()))
+
+    def ingress_caught(src_sr: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
+        return any(t_art in arts and (not t_sub or p == t_sub or p.startswith(t_sub + "/"))
+                   for arts, p in intro_ingress.get((src_sr, dst_sr), []))
 
     def earlier_unpublished(src_sr: str, cdate: str, tdate: str) -> str:
-        """Date of a scheduled caller consolidation before its published future text (cdate) and on or
-        before the repeal (tdate) for which Fedlex has no text yet, else ''."""
-        nxt = active.get(src_sr, {}).get("next_consolidation_date", "") or ""
-        if nxt and cdate and tdate and nxt < cdate and nxt <= tdate:
-            return nxt
+        """Date of a scheduled caller consolidation before its published German future text (cdate)
+        and on or before the repeal (tdate) whose German text is not in this snapshot, else ''. That
+        is Fedlex's next consolidation date, or an earlier FR/IT-only text (catalog `future_date`)."""
+        meta = active.get(src_sr, {})
+        for nxt in sorted(x for x in (meta.get("next_consolidation_date", ""), meta.get("future_date", "")) if x):
+            if cdate and tdate and nxt < cdate and nxt <= tdate:
+                return nxt
         return ""
 
     def expired_before(src_sr: str, tdate: str) -> str:
@@ -244,30 +274,53 @@ def compute_repeal_impact(
         """Citations of `art` as the reference detector uses them: skip those from a subdivision path
         that is not live in the caller, and those naming an older text ("hist_as"), including other
         citations of the same article to an article it cites historically."""
-        hist = set()
-        for c in art.get("citations") or []:
-            if c.get("hist_as"):
-                hist.add((c.get("dst_sr", ""), _norm(c.get("dst_art", ""))))
-        out = []
+        live = []
         for c in art.get("citations") or []:
             sp = c.get("src_path", "") or ""
             if sp:
-                exists, live, _ = df.sub_status(art, sp)
-                if not (exists and live):
+                exists, is_live, _ = df.sub_status(art, sp)
+                if not (exists and is_live):
                     continue
-            if c.get("hist_as") or (c.get("dst_sr", ""), _norm(c.get("dst_art", ""))) in hist:
+            live.append(c)
+        # only a historical citation in live text marks its target as cited historically
+        hist = {(c.get("dst_sr", ""), _norm(c.get("dst_art", ""))) for c in live if c.get("hist_as")}
+        return [c for c in live
+                if not c.get("hist_as") and (c.get("dst_sr", ""), _norm(c.get("dst_art", ""))) not in hist]
+
+    # Main-body articles of each baseline act (by number and expanded numbers), to resolve cited
+    # paths the way the reference detector does.
+    base_arts: dict[str, dict[str, dict]] = {}
+    for sr, doc in cur_de.items():
+        lk: dict[str, dict] = {}
+        for a in doc.get("articles", []):
+            if a.get("part", ""):
                 continue
-            out.append(c)
-        return out
+            for n in [a["num"], *a.get("expanded_nums", [])]:
+                lk.setdefault(_norm(n), a)
+        base_arts[sr] = lk
+
+    def resolve_sub(dst_sr: str, art_num: str, sub: str) -> str:
+        """The stored path a cited path denotes in the baseline target article: exact first, then
+        the single-paragraph alias of `df.sub_status` (cited "1/a" for a direct "a", cited "a" for
+        "1/a"), so it compares with the repealed paths of the diff."""
+        if not sub:
+            return sub
+        art = base_arts.get(dst_sr, {}).get(art_num)
+        if art is None:
+            return sub
+        exists, _, idx = df.sub_status(art, sub)
+        return art["subs"][idx][0].lower() if exists and idx is not None else sub
 
     def hit_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
         """Endpoints of citation c that can denote a main-body article of c's target act. A same-act
         citation from a non-main part (Schlusstitel, annex) that names an article of its own part
-        resolves there first, like the reference detector, so it cannot hit a main-body repeal."""
+        resolves there first, like the reference detector, so it cannot hit a main-body repeal.
+        Paths are resolved against the baseline target article (`resolve_sub`)."""
         eps = _endpoints(c)
         if part and c.get("dst_sr") == src_sr:
             eps = [e for e in eps if (part, e[0]) not in part_lk]
-        return eps
+        dst = c.get("dst_sr", "")
+        return [(a, resolve_sub(dst, a, sp)) for a, sp in eps]
 
     def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
                       tgt_sub: str) -> tuple[str, str]:
@@ -445,7 +498,7 @@ def compute_repeal_impact(
                 "same_act": False,
                 "other_live_bases": live_left,
                 "other_live_bases_at_repeal": live_on(tdate),
-                "caught_by_lint": (src_sr, dst_sr) in intro_ingress,
+                "caught_by_lint": ingress_caught(src_sr, dst_sr, t_art, t_sub),
             })
 
     by_status: dict[str, int] = defaultdict(int)

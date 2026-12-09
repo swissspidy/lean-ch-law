@@ -2998,7 +2998,7 @@ def cands_412_101_3 : List Cite := [
   { src := "SR 412.108.1 Art. 1 Abs. 1/d", art := "38", sub := ["1"] },
   { src := "SR 412.108.1 Art. 3 Abs. c/1", art := "66b", sub := ["d"] },
   { src := "SR 412.108.1 Art. 3 Abs. c/2", art := "66b", sub := ["c"] },
-  { src := "SR 412.108.1 Art. 3 Abs. c/3", art := "66c", sub := ["a"] },
+  { src := "SR 412.108.1 Art. 3 Abs. c/3", art := "66c", sub := ["1", "a"] },
   { src := "SR 412.108.1 Art. 3 Abs. c/4", art := "66d", sub := [] },
   { src := "SR 412.108.1 Art. 3", art := "66d", sub := ["1", "e"] }
 ]
@@ -3421,8 +3421,8 @@ def cands_420_231_0 : List Cite := [
   { src := "SR 420.231 Art. 25 Abs. 2", art := "7", sub := ["2"] },
   { src := "SR 420.231 Art. 30 Abs. 1/a", art := "30", sub := ["2"] },
   { src := "SR 420.231 Art. 30 Abs. 2", art := "30", sub := ["1", "a"] },
-  { src := "SR 420.231 Art. 35 Abs. a", art := "34", sub := ["b"] },
-  { src := "SR 420.231 Art. 35 Abs. c", art := "34", sub := ["b"] },
+  { src := "SR 420.231 Art. 35 Abs. a", art := "34", sub := ["1", "b"] },
+  { src := "SR 420.231 Art. 35 Abs. c", art := "34", sub := ["1", "b"] },
   { src := "SR 420.231 Art. 36 Abs. 3", art := "36", sub := ["1", "a"] },
   { src := "SR 420.231 Art. 38 Abs. a", art := "37", sub := [] },
   { src := "SR 420.231 Art. 43 Abs. 4", art := "42", sub := ["2"] },
@@ -3444,8 +3444,8 @@ def cands_420_231_0 : List Cite := [
 ]
 
 def hits_420_231_0 : List Cite := [
-  { src := "SR 420.231 Art. 35 Abs. a", art := "34", sub := ["b"] },
-  { src := "SR 420.231 Art. 35 Abs. c", art := "34", sub := ["b"] },
+  { src := "SR 420.231 Art. 35 Abs. a", art := "34", sub := ["1", "b"] },
+  { src := "SR 420.231 Art. 35 Abs. c", art := "34", sub := ["1", "b"] },
   { src := "SR 420.231 Art. 36 Abs. 3", art := "36", sub := ["1", "a"] }
 ]
 
@@ -5967,7 +5967,7 @@ def cands_832_112_31_0 : List Cite := [
   { src := "SR 832.112.31 Art. 12 Abs. d", art := "12d", sub := [] },
   { src := "SR 832.112.31 Art. 12 Abs. e", art := "12e", sub := [] },
   { src := "SR 832.112.31 Art. 12a Abs. 5", art := "12a", sub := ["1"] },
-  { src := "SR 832.112.31 Art. 12b", art := "12d", sub := ["f"] },
+  { src := "SR 832.112.31 Art. 12b", art := "12d", sub := ["1", "f"] },
   { src := "SR 832.112.31 Art. 13", art := "14", sub := [] },
   { src := "SR 832.112.31 Art. 16 Abs. 1/a", art := "13", sub := ["a"] },
   { src := "SR 832.112.31 Art. 16 Abs. 1/b", art := "13", sub := [] },
@@ -6621,7 +6621,7 @@ def cands_916_121_10_0 : List Cite := [
   { src := "SR 916.121.100 Art. 2", art := "4", sub := ["1", "b"] },
   { src := "SR 916.121.100 Art. 3", art := "5", sub := [] },
   { src := "SR 916.121.100 Art. 4 Abs. a", art := "6", sub := ["1", "a"] },
-  { src := "SR 916.121.100 Art. 4 Abs. b", art := "11", sub := ["1", "b"] }
+  { src := "SR 916.121.100 Art. 4 Abs. b", art := "11", sub := ["b"] }
 ]
 
 def hits_916_121_10_0 : List Cite := [
