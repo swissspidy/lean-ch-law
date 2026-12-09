@@ -131,7 +131,7 @@ CI (`.github/workflows/ci.yml`) runs the Lean build, audit, mutation harness, an
 
 [`docs/influence.html`](https://swissspidy.github.io/lean-ch-law/influence.html) links each act to the people who shape it, built by [`tools/fetch_influence.py`](tools/fetch_influence.py) into [`results/influence.json`](results/influence.json):
 
-1. **Fedlex SPARQL**: SR act (`eli/cc`) ← enacting/amending AS act (`eli/oc`) ← draft with `jolux:parliamentDraftId` (Curia Vista number, e.g. `21.063`). This covers 822 active acts from 753 businesses, mostly 2019 onwards.
+1. **Fedlex SPARQL**: SR act (`eli/cc`) ← enacting/amending AS act (`eli/oc`) ← draft with `jolux:parliamentDraftId` (Curia Vista number, e.g. `21.063`). This covers 826 active acts from 755 businesses: about a quarter from 2019 on, most from 2000–2018, and some from the 1980s and 1990s. Pre-1993 businesses have no Curia Vista record, so they are listed without a link.
 2. **Parliament OData** (`Preconsultation`): business → pre-consulting committees (e.g. `SGK-N`, `SGK-S`).
 3. **[Lobbywatch.ch](https://lobbywatch.ch/datenexport/) weekly export**: the committees' current members, their declared mandates (with paid/unpaid status or amount where known), their access-badge holders and those holders' own mandates. A mandate is highlighted when Lobbywatch files the organisation under a sector that the committee oversees.
 4. **Final votes** (*Schlussabstimmung*) per member on each business's bill(s) for the act: National Council from Parliament OData (`Vote`/`Voting`), Council of States from [OpenParlData.ch](https://openparldata.ch) (`votings`/`votes`).
