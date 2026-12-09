@@ -1205,3 +1205,16 @@ def test_upcoming_lint_compares_the_whole_sub_divergence_of_an_article():
     post = lu.sub_divergence(world(full[:2], full[:3]), f)      # FR now also drops 2/a and 5/c
     assert base == {("5/c", "it")}
     assert base <= post and post - base == {("2/a", "fr"), ("5/c", "fr")}
+
+
+@pytest.mark.parametrize("art_num, sub, expected", [
+    # SR 518.52 Art. 3: 'Art. 89 Abs. 3 Bst. c BV' (1874 constitution: treaty referendum)
+    ("89", "3/c", True),
+    ("5", "2", True),
+    # subdivisions the 1874 constitution never had
+    ("5", "99", False),
+    ("5", "3/zz", False),
+])
+def test_old_constitution_needs_a_subdivision_the_1874_constitution_could_hold(art_num, sub, expected):
+    doc = {"title": "Bundesgesetz vom 4. Oktober 1985 über X"}
+    assert df.cites_old_constitution(doc, "101", {"notes": []}, art_num, sub) is expected

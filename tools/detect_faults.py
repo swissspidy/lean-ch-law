@@ -473,15 +473,23 @@ _POST_1999_AMENDMENT_RE = re.compile(
 _ABV_ART_RE = re.compile(r"(?:[1-9]\d?|1[01]\d|12[0-3])(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?")
 
 
-def cites_old_constitution(doc: dict, dst_sr: str, art: dict | None = None, art_num: str | None = None) -> bool:
+# a subdivision the 1874 constitution could have held: paragraph 1-9 (with a Latin insertion), then a letter or a
+# small number ('3/c' for 'Art. 89 Abs. 3 Bst. c BV', SR 518.52 Art. 3)
+_ABV_SUB_RE = re.compile(r"[1-9](?:bis|ter|quater)?(?:/(?:[a-z]|[1-9]|1\d|20))?")
+
+
+def cites_old_constitution(doc: dict, dst_sr: str, art: dict | None = None, art_num: str | None = None,
+                           sub: str | None = None) -> bool:
     """An act adopted before the 1999 Federal Constitution that cites a 'Bundesverfassung' article that does not
     exist in SR 101 means the 1874 constitution (aBV: 'Artikel 116bis der Bundesverfassung', SR 116 Art. 5).
     The citing provision itself must date from before 1999 too: an article inserted or reworded since then cites
     the current constitution, so a missing target there is still reported. The cited number must also be one the
-    1874 constitution could have held ('Artikel 999 BV' is reported)."""
+    1874 constitution could have held ('Artikel 999 BV' and 'Art. 5 Abs. 99 BV' are reported)."""
     if dst_sr != "101":
         return False
     if art_num is not None and not _ABV_ART_RE.fullmatch(art_num):
+        return False
+    if sub and not _ABV_SUB_RE.fullmatch(sub):
         return False
     m = _TITLE_YEAR_RE.search(doc.get("title", ""))
     if not (m and int(m.group(1)) < 1999):
@@ -783,7 +791,7 @@ def check_references(
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
-                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art["num"]):
+                        if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art["num"], dst_sub):
                             continue
                         if dst_sr == sr and citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
                             continue
