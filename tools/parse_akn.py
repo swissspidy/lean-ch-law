@@ -92,8 +92,22 @@ def norm_ws(s: str) -> str:
     return " ".join(s.replace("\u00ad", "").replace("\u00a0", " ").replace("\u2009", " ").split())
 
 
+# A bare designation or designation range left in front of an ellipsis ("2 …", "2–3 …", "1 e 2 ...", "−7 …"):
+# the visible remainder of a repealed paragraph whose number Fedlex wrote into the text instead of <num>.
+_DESIG_ONLY_RE = re.compile(
+    r"(?:\d+[a-z]?(?:bis|ter|quater)?|[a-z](?:bis|ter|quater)?)\.?"
+    r"(?:\s*(?:[–—\u2212-]|und|et|e|à|a|bis)\s*(?:\d+[a-z]?(?:bis|ter|quater)?|[a-z](?:bis|ter|quater)?)\.?)*",
+    re.IGNORECASE,
+)
+
+
 def is_empty_or_repealed_text(txt: str) -> bool:
-    t = norm_ws(_MARKER_STRIP_RE.sub("", txt)).strip(" .…–—-()*[]")
+    raw = norm_ws(_MARKER_STRIP_RE.sub("", txt))
+    if "…" in raw or "..." in raw:
+        rest = re.sub(r"…|\.\.\.", " ", raw).strip(" .;,:–—\u2212-()*[]")
+        if not rest or _DESIG_ONLY_RE.fullmatch(rest):
+            return True
+    t = raw.strip(" .;,:…–—\u2212-()*[]")
     if not t:
         return True
     tl = t.lower()
@@ -144,6 +158,42 @@ def extract_text_and_inline_srs(elem: ET.Element, keep_inline_sr_marker: bool = 
 
     walk(elem)
     return norm_ws("".join(parts)), inline_srs, notes
+
+
+_RANGE_CONJ_RE = r"(?:und|et|e|bis|à|a|–|—|\u2212|-)"
+_DEAD_TAIL_RE = r"(?:…|\.\.\.|aufgehoben|abrog\w*|$)"
+
+
+def join_repealed_range(first: str, txt: str) -> list[str] | None:
+    """Joint repeal split between a numeric label and its text: label '3' + text 'und 4 …', 'e 4 ...',
+    '−7 …' or text that repeats the label ('1 e 2 ...'). Returns the expanded numbers or None."""
+    if not first.isdigit():
+        return None
+    m = re.match(
+        rf"^(?:{re.escape(first)}\.?\s*)?{_RANGE_CONJ_RE}\s*(\d+)\.?\s*[;,.]?\s*{_DEAD_TAIL_RE}",
+        norm_ws(txt), re.IGNORECASE,
+    )
+    if not m:
+        return None
+    a, b = int(first), int(m.group(1))
+    if a < b and b - a <= 30:
+        return [str(i) for i in range(a, b + 1)]
+    return None
+
+
+def split_range_label(raw: str, txt: str) -> list[str] | None:
+    """Range split across a label that ends in a conjunction or dash and the text: <num>5 a</num> '7 …',
+    <num>2–</num> '6 …'. Returns the expanded numbers or None."""
+    m = re.fullmatch(rf"(\d+)\s*{_RANGE_CONJ_RE}", norm_ws(raw).strip(" ."), re.IGNORECASE)
+    if not m:
+        return None
+    m2 = re.match(rf"^(\d+)\.?\s*[;,.]?\s*(?:…|\.\.\.|aufgehoben|abrog\w*)", norm_ws(txt), re.IGNORECASE)
+    if not m2:
+        return None
+    a, b = int(m.group(1)), int(m2.group(1))
+    if a < b and b - a <= 30:
+        return [str(i) for i in range(a, b + 1)]
+    return None
 
 
 def _expand_art_piece(piece: str) -> list[str]:
@@ -218,6 +268,9 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
         s = ""
     # Strip French/Italian ordinals: 1er, 1ère, 1re, 1o, 1°, 2e, 2ème, 3e -> 1, 2, 3 (fixes #3)
     s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
+    # A single capital letter ('A.', 'B.') designates the same list item as 'a.', 'b.' in another language (SR 281.32 Art. 56)
+    if re.fullmatch(r"[A-Z]", s):
+        s = s.lower()
     # Normalize "2. a" / "2. b" sub-numbered items -> "2a" / "2b"
     s = re.sub(r"^(\d+)\.\s*([a-z](?:bis|ter|quater)?)$", r"\1\2", s, flags=re.IGNORECASE)
     # Normalize dotted/spaced Latin suffixes like "a.bis" or "1 bis" -> "abis", "1bis"
@@ -301,7 +354,19 @@ def parse_blocklist_items(
     """`sunset_out` collects the paths of inactive items whose note is a sunset ("In Kraft bis …")."""
     cur_parent = parent_path
     bullet_idx = 0
-    for it in bl.findall("akn:item", NS):
+    def _items(b: ET.Element):
+        # Items of a <blockList> nested directly in another <blockList> (no wrapping <item>) belong to the
+        # same list (SR 455.1 Art. 90 FR let. a, SR 412.101.220.48 Art. 19 DE ch. 5).
+        for ch in b:
+            ctag = ch.tag.split("}")[-1]
+            if ctag == "item":
+                yield ch
+            elif ctag == "blockList":
+                yield from _items(ch)
+
+    last_letter: tuple[str, str] | None = None  # (path, text) of the last lettered item at this level
+    for it in _items(bl):
+        item_parent = cur_parent
         eid = it.attrib.get("eId", "")
         last_part = eid.rsplit("/", 1)[-1] if eid else ""
         num_el = it.find("akn:num", NS)
@@ -345,16 +410,11 @@ def parse_blocklist_items(
         # Joint-repeal split across item <num> and <p> (e.g. <num>e.</num><p>und f. …</p> or <num>1.</num><p>und 2. …</p>)
         if len(nums) == 1 and not nested_bls:
             if nums[0].isdigit():
-                m_ij = re.match(
-                    r"^(?:und|et|e|bis|à|a|–|—|-)\s*(\d+)\.?\s*(?:…|\.\.\.|aufgehoben|abrogé|abrogée|abrogés|abrogées|abrogato|abrogata|abrogati|abrogate|$)",
-                    item_txt, re.IGNORECASE,
-                )
-                if m_ij:
-                    a_i, b_i = int(nums[0]), int(m_ij.group(1))
-                    if a_i < b_i and b_i - a_i <= 30:
-                        nums = [str(i) for i in range(a_i, b_i + 1)]
-                        item_status = inactive_item_status
-                        item_txt = "…"
+                joined = join_repealed_range(nums[0], item_txt) or split_range_label(raw_num, item_txt)
+                if joined:
+                    nums = joined
+                    item_status = inactive_item_status
+                    item_txt = "…"
             elif len(nums[0]) == 1 and "a" <= nums[0] <= "z":
                 m_lj = re.match(
                     r"^(?:und|et|e|bis|à|a|–|—|-)\s*([a-z])\.?\s*(?:…|\.\.\.|aufgehoben|abrogé|abrogée|abrogés|abrogées|abrogato|abrogata|abrogati|abrogate|$)",
@@ -373,6 +433,14 @@ def parse_blocklist_items(
             if leading_sup_num and top_subs_out is not None:
                 # Encoded paragraph inside a [tab] item (e.g. BÜPF 10 IT, SR 446.11 Art. 18, SR 631.0 Art. 112):
                 # Switch cur_parent so subsequent a., b., c. sibling items attach to this recovered paragraph!
+                # The <sup> number is part of the item text: '2 …' / '2–3 …' is a repealed paragraph (range).
+                sup_rest = re.sub(rf"^{re.escape(leading_sup_num)}\s*", "", norm_ws(item_txt))
+                sup_range = join_repealed_range(leading_sup_num, sup_rest)
+                if sup_range or (is_empty_or_repealed_text(sup_rest) and not nested_bls):
+                    item_status = inactive_item_status
+                for extra in (sup_range or [])[1:]:
+                    top_subs_out.append((extra, item_status))
+                    para_texts[extra] = "…"
                 top_subs_out.append((leading_sup_num, item_status))
                 para_texts[leading_sup_num] = item_txt
                 cur_parent = leading_sup_num
@@ -388,8 +456,12 @@ def parse_blocklist_items(
                 r"^([a-z])\.\s*(?:und|et|e|bis|à|a|–|—|-)\s*([a-z])\.?\s*(?:…|\.\.\.|aufgehoben|abrog|$)",
                 item_txt, re.IGNORECASE,
             )
+            # Latin-suffixed letters written 'a.bis …' or without the dot ('abis sulla vita', SR 641.10 Art. 6/7/22 IT)
+            _lat = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+            lead_txt = re.sub(rf"^([a-z])\.({_lat})\b\.?\s*", r"\1\2. ", item_txt)
+            lead_txt = re.sub(rf"^([a-z]{_lat})\s+(?=[a-zà-üA-ZÀ-Ü«])", r"\1. ", lead_txt)
             m_lead_num = re.match(r"^(\d{1,3})\.\s*(.*)", item_txt)
-            m_lead_let = re.match(r"^([a-z](?:bis|ter|quater)?)\.\s*(.*)", item_txt)
+            m_lead_let = re.match(rf"^([a-z](?:{_lat})?)\.\s*(.*)", lead_txt)
             if m_lead_num_join and int(m_lead_num_join.group(1)) <= int(m_lead_num_join.group(2)) <= int(m_lead_num_join.group(1)) + 30:
                 nums = [str(i) for i in range(int(m_lead_num_join.group(1)), int(m_lead_num_join.group(2)) + 1)]
                 item_status = inactive_item_status
@@ -401,6 +473,10 @@ def parse_blocklist_items(
             elif m_lead_num and m_lead_num.group(2):
                 # Encoded numbered list item inside [tab] (fixes ZPO 250 Ziff. 15!)
                 nums = [m_lead_num.group(1)]
+                # Unlabelled bullets '1. …' right after a lettered item that introduces a list ('b. … con:')
+                # are that item's numbers, not the paragraph's (SR 443.14 Art. 25 Abs. 2 IT)
+                if last_letter and last_letter[1].rstrip().endswith(":"):
+                    item_parent = last_letter[0]
                 if is_empty_or_repealed_text(m_lead_num.group(2)) and not nested_bls:
                     item_status = inactive_item_status
             elif m_lead_let and (m_lead_let.group(2) or nested_bls):
@@ -422,8 +498,10 @@ def parse_blocklist_items(
                 continue
 
         item_sunset = item_status != "inForce" and is_sunset_note(item_notes)
+        if len(nums) == 1 and re.fullmatch(r"[a-z]+", nums[0]) and item_parent == cur_parent:
+            last_letter = (f"{cur_parent}/{nums[0]}" if cur_parent else nums[0], item_txt)
         for nm in nums:
-            path = f"{cur_parent}/{nm}" if cur_parent else nm
+            path = f"{item_parent}/{nm}" if item_parent else nm
             subs.append((path, item_status))
             para_texts[path] = item_txt
             if item_sunset and sunset_out is not None:
@@ -640,16 +718,16 @@ def looks_like_external_abbr(tok: str, own_abbr: str) -> bool:
 
 # Numeric quantity extraction for trilingual parity (CHF amounts, percentages, durations, counts)
 NUM_QTY_PATTERNS = [
-    (re.compile(r"(?<!\d\s)\b(?:CHF|Fr\.?)\s*(\d{1,3}(?:['’\s]\d{3})+|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)(?!\s*(?:mm|cm|m|g|kg)\b)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
-    (re.compile(r"\b(?:Franken|francs?|franch[ie])\s+(\d{1,3}(?:['’\s]\d{3})+|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
-    (re.compile(r"(\d{1,3}(?:['’\s]\d{3})+|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?\s*(?:de\s+|di\s+)?(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
+    (re.compile(r"(?<!\d\s)\b(?:CHF|Fr\.?)\s*(\d{1,4}(?:['’\s  ]\d{3})+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)(?!\s*(?:mm|cm|m|g|kg)\b)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
+    (re.compile(r"\b(?:Franken|francs?|franch[ie])\s+(\d{1,4}(?:['’\s  ]\d{3})+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
+    (re.compile(r"(\d{1,4}(?:['’\s  ]\d{3})+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?\s*(?:de\s+|di\s+)?(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
     (re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:%|Prozent|pour\s*cent|per\s*cento)\b", re.IGNORECASE), "pct"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Tag(?:e[ns]?)?|jours?|giorn[io])\b", re.IGNORECASE), "days"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Wochen?|semaines?|settiman[ae])\b", re.IGNORECASE), "weeks"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Monat(?:e[ns]?)?|mois|mes[ie])\b", re.IGNORECASE), "months"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Jahr(?:e[ns]?)?|ans?|années?|ann[io])\b", re.IGNORECASE), "years"),
 ]
-_DE_ALTERSJAHR_RE = re.compile(r"\b(\d+)\.\s*Altersjahr(?:e[ns]?|s)?\b", re.IGNORECASE)
+_DE_ALTERSJAHR_RE = re.compile(r"\b(\d+)\.\s*(?:Alters|Lebens)jahr(?:e[ns]?|s)?\b", re.IGNORECASE)
 _IT_ANNO_ETA_RE = re.compile(r"\b(\d+)°?\s*anno\s+d(?:i\s+|['’])età\b", re.IGNORECASE)
 _DE_COMPLETED_AGE_RE = re.compile(r"\b(?:vollend\w*|zurückgeleg\w*)", re.IGNORECASE)
 _IT_COMPLETED_AGE_RE = re.compile(r"\bcompi(?:ut[oaie]|on[oa]|ment\w*)\b", re.IGNORECASE)
@@ -728,6 +806,15 @@ WORD_NUM_RE = re.compile(
 )
 
 
+# Elliptical word number whose unit follows a parallel clause: "verjähren nach fünf, andere nach zehn Jahren"
+_WN_MULTI_KEYS = "|".join(sorted((re.escape(k) for k, v in WORD_NUM_MAP.items() if v != "1"), key=len, reverse=True))
+WORD_NUM_ELLIPTIC_RE = re.compile(
+    rf"(?<![-–])\b({_WN_MULTI_KEYS}),(?=\s+[^\d.;,]{{1,25}}?\s(?:{_WN_MULTI_KEYS}|\d+)\s+"
+    rf"(Tag(?:e[ns]?)?|jours?|giorn[io]|Wochen?|semaines?|settiman[ae]|Monat(?:e[ns]?)?|mois|mes[ie]|Jahr(?:e[ns]?)?|ans|années|anni)\b)",
+    re.IGNORECASE,
+)
+
+
 _QTY_UNIT_HINT_RE = re.compile(
     r"(?:CHF|Fr\.?|Franken|francs?|franch[ie]|%|Prozent|pour\s*cent|per\s*cento|"
     r"Tag|jour|giorn|Woche|semaine|settiman|Monat|mois|mes[ie]|Jahr|Altersjahr|\bans?\b|années?|ann[io]|"
@@ -747,6 +834,11 @@ _HALF_UNIT_SUBS = [
 ]
 
 
+def _ellipsis_unit(m: re.Match) -> str:
+    """'fünf, andere nach zehn Jahren' -> '5 Jahren, andere nach zehn Jahren' (copy the parallel clause's unit)."""
+    return f"{WORD_NUM_MAP.get(m.group(1).lower(), m.group(1))} {m.group(2)},"
+
+
 def extract_quantities(text: str) -> list[str]:
     """Extract normalized numeric quantities like 'chf:10000', 'pct:5', 'days:30' from text."""
     if not _QTY_UNIT_HINT_RE.search(text):
@@ -759,11 +851,12 @@ def extract_quantities(text: str) -> list[str]:
     if "demi" in clean.lower() or "mezz" in clean.lower():
         for h_pat, h_rep in _HALF_UNIT_SUBS:
             clean = h_pat.sub(h_rep, clean)
+    clean = WORD_NUM_ELLIPTIC_RE.sub(_ellipsis_unit, clean)
     clean = WORD_NUM_RE.sub(lambda m: WORD_NUM_MAP.get(m.group(1).lower(), m.group(1)), clean)
     found: set[str] = set()
     for pat, unit in NUM_QTY_PATTERNS:
         for m in pat.finditer(clean):
-            raw_num = m.group(1).replace("'", "").replace("’", "").replace(" ", "").replace(",", ".")
+            raw_num = re.sub(r"['’\s\u2009\u202f]", "", m.group(1)).replace(",", ".")
             try:
                 val = float(raw_num)
             except ValueError:
@@ -771,11 +864,11 @@ def extract_quantities(text: str) -> list[str]:
             if unit == "chf" and m.lastindex and m.lastindex >= 2 and m.group(2):
                 mult = MULT_MAP.get(m.group(2).lower(), 1)
                 val *= mult
-            sval = str(int(val)) if val == int(val) else f"{val:g}"
+            sval = str(int(val)) if val == int(val) else f"{val:.4f}".rstrip("0").rstrip(".")
             found.add(f"{unit}:{sval}")
     # Unambiguous completed-age ordinal expressions in DE ("das 50. Altersjahr vollendet", "nach Vollendung des 20. Altersjahrs")
     # and IT ("compiuto il 50° anno di età", "compiono il 49° anno d'età"), avoiding ambiguous non-completed ordinals ("26. Altersjahr erreicht" == 25 ans)
-    if "altersjahr" in clean.lower():
+    if "altersjahr" in clean.lower() or "lebensjahr" in clean.lower():
         for m in _DE_ALTERSJAHR_RE.finditer(clean):
             pre_c = re.split(r"[,.;!?]|\bund\b|\bsowie\b", clean[max(0, m.start() - 40): m.start()], flags=re.IGNORECASE)[-1]
             post_c = re.split(r"[,.;!?]|\bund\b|\bsowie\b", clean[m.end(): m.end() + 55], maxsplit=1, flags=re.IGNORECASE)[0]
@@ -1093,6 +1186,11 @@ def extract_citations_from_text(
         text = _FF_SPACE_RE.sub(r"\1", text)
         text = _FF_NODOT_RE.sub(r"\1", text)
         text = _FF_TIGHT_RE.sub(r"\1", text)
+    # Repair official-text glitches that hide an article number: a stray degree sign ('l’articolo 84°a'),
+    # a missing space ('dell’articolo4a') and a missing period ('l’art 4', 'Art 12')
+    text = re.sub(r"(\d)[°º]([a-z])\b", r"\1\2", text)
+    text = re.sub(r"\b(articol[oi]|articles?|Artikel[ns]?)(\d)", r"\1 \2", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(art|Art)(?= \d)", r"\1.", text)
     text, hist_as_offsets = _strip_hist_as_with_offsets(text)
 
     local_abbrs = abbr_to_sr
@@ -2106,18 +2204,16 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             inactive_pr_status = "notYetInForce" if is_not_yet_in_force_notes(pr_local_notes) else "repealed"
             pr_status = inactive_pr_status if pr_is_repealed else "inForce"
 
-            # Joint-repeal split across paragraph <num> and <p> (e.g. <num>3</num><p>und 4 …</p>, <num>1.</num><p>et 2. …</p>)
-            if len(pr_nums) == 1 and pr_nums[0].isdigit() and not bls:
-                m_pjoin = re.match(
-                    r"^(?:und|et|e|bis|à|a|–|—|-)\s*(\d+)\.?\s*(?:…|\.\.\.|aufgehoben|abrogé|abrogée|abrogés|abrogées|abrogato|abrogata|abrogati|abrogate|$)",
-                    pr_txt, re.IGNORECASE,
+            # Joint-repeal split across paragraph <num> and <p> (e.g. <num>3</num><p>und 4 …</p>, <num>1.</num><p>et 2. …</p>,
+            # <num>1</num><p>1 e 2 ...</p>, <num>5</num><p>−7 …</p>, <num>5 a</num><p>7 …</p>, <num>2–</num><p>6 …</p>)
+            if len(pr_nums) == 1 and not bls:
+                joined = split_range_label(raw_pr_num, pr_txt) or (
+                    join_repealed_range(pr_nums[0], pr_txt) if pr_nums[0].isdigit() else None
                 )
-                if m_pjoin:
-                    a_i, b_i = int(pr_nums[0]), int(m_pjoin.group(1))
-                    if a_i < b_i and b_i - a_i <= 30:
-                        pr_nums = [str(i) for i in range(a_i, b_i + 1)]
-                        pr_status = inactive_pr_status
-                        pr_txt = "…"
+                if joined:
+                    pr_nums = joined
+                    pr_status = inactive_pr_status
+                    pr_txt = "…"
 
             is_top_para = pr in direct_paras
             base_pref = para_prefix_map.get(pr, "")

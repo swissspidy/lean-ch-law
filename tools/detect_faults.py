@@ -155,6 +155,13 @@ TRANSITIONAL_TEXT_RE = re.compile(
     re.IGNORECASE,
 )
 
+EDITORIAL_FOLDED_RE = re.compile(
+    r"eingefügt\s+hiervor|hiervor\s+eingefügt|konsultiert\s+werden|Text\s+eingefügt|"
+    r"insérée?s?\s+ci-(?:devant|dessus)|Texte\s+inséré|peuvent?\s+être\s+consultée?s?|"
+    r"inserit[oaie]\s+(?:qui\s+sopra|sopra)|Testo\s+inserito|può\s+essere\s+consultat|possono\s+essere\s+consultat",
+    re.IGNORECASE,
+)
+
 AMENDMENT_STUB_RE = re.compile(
     r"(?:wird|werden)\s+wie\s+folgt\s+geändert|est\s+modifiée?\s+comme\s+suit|sont\s+modifiées?\s+comme\s+suit|"
     r"è\s+modificat[ao]\s+come\s+segue|sono\s+modificat[ei]|"
@@ -380,6 +387,89 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
                             })
 
 
+_OBSOLETE_NOTE_RE = re.compile(r"gegenstandslos|sans\s+objet|privo\s+d['’]oggetto", re.IGNORECASE)
+_SUNSET_NOTE_DF_RE = re.compile(r"\bin\s+Kraft\s+(?:vom\s+[^;]+\s+)?bis\b", re.IGNORECASE)
+_ACK_NOTE_RE = re.compile(
+    r"\bHeute\b|heute\s+aufgehoben|stimmt\s+(?:der|dieser)\s+Verweis\s+nicht|Verweis\s+(?:ist\s+)?(?:überholt|gegenstandslos)|Berichtigung",
+    re.IGNORECASE,
+)
+_RANGE_RAW_RE = re.compile(r"(\d+)[a-z]*\s*(?:–|-|bis)\s*(\d+)[a-z]*")
+
+
+def inactive_reason(dst_art: dict, sub_path: str = "") -> str:
+    """Why an inactive target is not in force, from its official note: 'expired' (sunset clause: "In Kraft
+    bis …"), 'obsolete' ("gegenstandslos") or 'repealed'. A subdivision uses the act's sunset list."""
+    if sub_path:
+        if sub_path in dst_art.get("sunset_subs", ()):
+            return "expired"
+        return "repealed"
+    notes = " ".join(dst_art.get("notes", []))
+    if _OBSOLETE_NOTE_RE.search(notes):
+        return "obsolete"
+    if _SUNSET_NOTE_DF_RE.search(notes) and not re.search(r"\baufgehoben\b", notes, re.IGNORECASE):
+        return "expired"
+    return "repealed"
+
+
+_REASON_WORD = {"repealed": "repealed", "expired": "no longer in force (sunset clause expired)",
+                "obsolete": "obsolete ('gegenstandslos')"}
+
+
+def range_partly_live(raw: str, target_lookup: dict[str, dict]) -> bool:
+    """A cited range ('Artikel 752–760') whose other articles are still live: the dead endpoint is
+    imprecise drafting, not a reference to repealed law."""
+    m = _RANGE_RAW_RE.search(raw)
+    if not m:
+        return False
+    lo, hi = int(m.group(1)), int(m.group(2))
+    if not (lo < hi <= lo + 300):
+        return False
+    for num, art in target_lookup.items():
+        m_n = re.match(r"(\d+)", num)
+        if m_n and lo <= int(m_n.group(1)) <= hi and art.get("status") == "inForce":
+            return True
+    return False
+
+
+def ack_note(a: dict) -> str:
+    """' (Fedlex footnote already notes this)' when the citing article carries an official correction note."""
+    return " Fedlex already flags this in a footnote." if any(_ACK_NOTE_RE.search(n) for n in a.get("notes", [])) else ""
+
+
+_INSTRUMENT_WORD = (
+    r"(?:[A-ZÄÖÜ][\w-]*)?(?:gesetz(?:es|buch(?:es)?)?|verordnung|richtlinie|abkommens?|übereinkommens?|vertrag(?:es|s)?|"
+    r"konvention|reglement(?:es|s)?|protokoll(?:es|s)?|statut(?:es|s)?|charta)"
+)
+_FOREIGN_TAIL_RE = re.compile(
+    rf"^[^.;:()]{{0,12}}?(?:\b(?:und|sowie|oder)\s+(?:\d+\w*\s+)?)?\b(?:der|des)?\s*(?<!dieser\s)(?<!dieses\s){_INSTRUMENT_WORD}\b"
+    r"|^\s+(?:[A-ZÄÖÜ][\w-]*\s+){0,2}(?:Mil\s+Pers|[A-ZÄÖÜ][\w-]*(?:gesetzbuch|gesetz|verordnung)\b)",
+    re.IGNORECASE,
+)
+_POSSESSIVE_LEAD_RE = re.compile(r"\b(?:dessen|deren)\s+$", re.IGNORECASE)
+_INSTRUMENT_PAREN_LEAD_RE = re.compile(rf"\b(?:des|der)\s+{_INSTRUMENT_WORD}\s*\($", re.IGNORECASE)
+
+
+def citation_names_other_act(ctx: str, raw: str, art_num: str) -> bool:
+    """The citing text attributes the cited article to another instrument the parser did not resolve, so a
+    missing article or subdivision in the citing act is not a dangling reference:
+    'nach dem Verantwortlichkeitsgesetz …, insbesondere nach dessen Artikeln 19a–19c',
+    'Art. 17 Abs. 3 V Mil Pers', 'des Abkommens (Art. 24 Abs. 1)',
+    'Vorgaben nach Artikel 8 und der … Futtermittel-Verordnung',
+    'Artikel 2 der EU-Niederspannungsrichtlinie mit Ausnahme von Artikel 2 Ziffer 9'."""
+    raw_core = re.sub(r"\s+[A-ZÄÖÜ]\w*$", "", raw).strip()
+    for m in re.finditer(re.escape(raw_core), ctx):
+        lead = ctx[max(0, m.start() - 60): m.start()]
+        tail = ctx[m.end(): m.end() + 80]
+        if _POSSESSIVE_LEAD_RE.search(lead) or _INSTRUMENT_PAREN_LEAD_RE.search(lead):
+            return True
+        if _FOREIGN_TAIL_RE.search(tail) and not re.match(r"^[^.;:()]{0,40}?\b(?:dieser|dieses|der\s+vorliegenden|des\s+vorliegenden)\b", tail):
+            return True
+        sent_start = max(ctx.rfind(". ", 0, m.start()), 0)
+        if re.search(rf"\bArt(?:ikel|\.)\s+{re.escape(art_num)}\s+(?:der|des)\s+[\w-]*{_INSTRUMENT_WORD}", ctx[sent_start:m.start()], re.IGNORECASE):
+            return True
+    return False
+
+
 def check_references(
     docs_de: dict[str, dict],
     lookups_de: dict[str, dict],
@@ -538,6 +628,14 @@ def check_references(
                             continue
                         if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
                             continue
+                        if citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art_num):
+                            continue
+                        # A bracketed '(Art. 11a …)' right after another act's abbreviation usually names the citing
+                        # act's own article ('Personen nach Artikel 1b BankG (Art. 11a Abs. 1 Bst. abis)', SR 221.302.3)
+                        if dst_sr != sr and dst_art_num in lookups_de.get(sr, {}) and re.search(
+                            r"\(\s*" + re.escape(cit["raw"]), a["para_texts"].get(src_path, a["full_text"])
+                        ):
+                            continue
                         fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
                         if fkey in seen_fault_keys:
                             if fkey in grouped_art_faults:
@@ -589,6 +687,13 @@ def check_references(
                         or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d)\b", q_ctx, re.IGNORECASE)
                     ):
                         continue
+                    reason = inactive_reason(dst_art)
+                    # A same-act reference to a provision that expired under its own sunset clause is a deliberate
+                    # clawback / follow-up rule (SR 818.102 Art. 12a, 19 -> Art. 12), not a stale reference
+                    if reason == "expired" and dst_sr == sr:
+                        continue
+                    if cit.get("is_range") and range_partly_live(cit["raw"], target_lookup):
+                        continue
                     fkey = ("inactiveArt", sr, src_part, a["num"], dst_sr, dst_art["num"])
                     if fkey in seen_fault_keys:
                         if fkey in grouped_art_faults:
@@ -597,6 +702,7 @@ def check_references(
                     seen_fault_keys.add(fkey)
                     broken_target_counts[f"SR {dst_sr} Art. {dst_art['num']} (repealed)"] += 1
                     range_note = " (stale range endpoint)" if cit.get("is_range") else ""
+                    range_note += f".{ack_note(a)}" if ack_note(a) else ""
                     faults.append({
                         "kind": "refToInactive",
                         "family": "reference",
@@ -609,7 +715,7 @@ def check_references(
                         "art_num": a["num"],
                         "part": src_part,
                         "quote": q_ctx[:280],
-                        "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art['num']}, which is repealed{range_note}.",
+                        "detail": f"Cites '{cit['raw']}' -> SR {dst_sr} Art. {dst_art['num']}, which is {_REASON_WORD[reason]}{range_note}".rstrip(".") + ".",
                         # path "" (the whole article is inactive); cited_path: the path the citation names
                         "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": "",
                                      "cited_path": (dst_sub or "").lower()},
@@ -627,6 +733,8 @@ def check_references(
                         # Target article's subdivision structure was not parsed from XML (fixes Issue #5)
                         continue
                     else:
+                        if citation_names_other_act(a["para_texts"].get(src_path, a["full_text"]), cit["raw"], dst_art["num"]):
+                            continue
                         fkey = ("missingSub", sr, src_part, a["num"], dst_sr, dst_art["num"], dst_sub)
                         if fkey in seen_fault_keys:
                             continue
@@ -673,6 +781,9 @@ def check_references(
                     ):
                         continue
                     exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
+                    reason = inactive_reason(dst_art, exact_dst_path)
+                    if reason == "expired" and dst_sr == sr:
+                        continue
                     fkey = ("inactiveSub", sr, src_part, a["num"], dst_sr, dst_art["num"], exact_dst_path)
                     if fkey in seen_fault_keys:
                         continue
@@ -690,7 +801,7 @@ def check_references(
                         "art_num": a["num"],
                         "part": src_part,
                         "quote": q_ctx[:280],
-                        "detail": f"Cites '{cit['raw']}' -> subdivision '{exact_dst_path}' in SR {dst_sr} Art. {dst_art['num']} is repealed.",
+                        "detail": f"Cites '{cit['raw']}' -> subdivision '{exact_dst_path}' in SR {dst_sr} Art. {dst_art['num']} is {_REASON_WORD[reason]}.{ack_note(a)}",
                         "evidence": {"type": "inactiveSub", "dst_sr": dst_sr, "dst_part": dst_part, "dst_eid": dst_art["eid"], "dst_art": dst_art["num"], "path": exact_dst_path},
                     })
                     continue
@@ -928,6 +1039,11 @@ def extract_all_cited_art_nums(txt: str, lang: str, is_eu_hint: bool = False) ->
     is_eu = is_eu_hint or bool(_EU_ACT_CTX_RE.search(txt))
     # Normalize all Unicode dashes (U+2010..U+2015, U+2212, U+0336) and collapse repeated dashes
     clean = _norm_trm_dashes(txt)
+    # Repair official-text glitches that hide an article number: a stray degree sign ('l’articolo 84°a'),
+    # a missing space ('dell’articolo4a') and a missing period ('l’art 4')
+    clean = re.sub(r"(\d)[°º]([a-z])\b", r"\1\2", clean)
+    clean = re.sub(r"\b(articol[oi]|articles?|Artikel[ns]?)(\d)", r"\1 \2", clean, flags=re.IGNORECASE)
+    clean = re.sub(r"\b(art|Art)(?= \d)", r"\1.", clean)
     # Normalize known Fedlex Latin-suffix spelling typos ('134quarter' -> '134quater', '10quinqies' -> '10quinquies')
     if "quarter" in clean.lower():
         clean = _CITED_TYPO_QUARTER_RE.sub(r"\1quater", clean)
@@ -979,6 +1095,26 @@ _LET_RANGE_COVER_RE = re.compile(
 )
 _REF_LATIN_PARTS_RE = re.compile(rf"^(\d+[a-z]?)({_LATIN_SUF_RE})$", re.IGNORECASE)
 _REF_SINGLE_LET_RE = re.compile(r"^(\d+)([a-z])$", re.IGNORECASE)
+
+
+_LETTER_TO_LATIN = {"a": "bis", "b": "ter", "c": "quater", "d": "quinquies"}
+
+
+def _drop_letter_latin_pairs(minus: list[str], plus: list[str]) -> tuple[list[str], list[str]]:
+    """Treaties and EU acts number an inserted article '112a' in German but '112bis' in French and Italian
+    (European Patent Convention, Regulation (EEC) No 95/93). Swiss acts use the same suffix in all three
+    languages, so a one-for-one 'Na'/'Nbis' swap is a naming convention, not a divergence."""
+    def twin(x: str) -> str | None:
+        m = re.fullmatch(r"(\d+)([a-d])", x)
+        if m:
+            return m.group(1) + _LETTER_TO_LATIN[m.group(2)]
+        m = re.fullmatch(r"(\d+)(bis|ter|quater|quinquies)", x)
+        if m:
+            return m.group(1) + {v: k for k, v in _LETTER_TO_LATIN.items()}[m.group(2)]
+        return None
+    pairs = {x for x in minus if twin(x) in plus}
+    paired = pairs | {twin(x) for x in pairs}
+    return [x for x in minus if x not in paired], [x for x in plus if x not in paired]
 
 
 def _ref_present_in_text(x: str, txt: str) -> bool:
@@ -1212,6 +1348,13 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     m[k] = a
             by_key[lang] = m
         all_keys = sorted(set(by_key["de"]) | set(by_key["fr"]) | set(by_key["it"]))
+        # Article numbers per language regardless of container: one language may place an article in the main body
+        # and another in a final-provisions container (SR 281.42 Art. 135/136, SR 747.224.022 Art. 13)
+        nums_by_lang = {l: {k[1] for k in by_key[l]} for l in ("de", "fr", "it")}
+        eid_by_lang = {
+            l: {(a.get("part", ""), a["eid"]): a for a in docs[l]["articles"]}
+            for l in ("de", "fr", "it")
+        }
 
         for key in all_keys:
             part, _num_l = key
@@ -1232,7 +1375,32 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 ref_art = by_key[live_langs[0]][key]
                 if AMENDMENT_STUB_RE.search(ref_art["full_text"]):
                     continue
+                # Same article in another container of the "missing" language: a layout difference, not a missing article
+                if all(statuses[l] == "missing" and _num_l in nums_by_lang[l] for l in dead_langs):
+                    continue
+                # Editorial consolidation: one language prints "…" where an amending or coordination clause was
+                # folded into the amended act ("eingefügt hiervor", "können unter AS … konsultiert werden"), while
+                # the others still print the clause. Not a divergence in the law.
+                if any(
+                    statuses[l] != "missing" and EDITORIAL_FOLDED_RE.search(" ".join(by_key[l][key].get("notes", [])))
+                    for l in dead_langs
+                ):
+                    continue
+                # A dup-suffixed article whose eId the other languages hold under a different number is the second
+                # half of a label typo already reported from the other side (SR 142.312 IT 'Art. 24' for 24a)
+                if part.startswith("dup") and all(
+                    any(e == ref_art["eid"] for (_p, e) in eid_by_lang[l]) for l in dead_langs
+                ):
+                    continue
                 l1, l2 = live_langs[0], dead_langs[0]
+                mislabel = ""
+                if statuses[l2] == "missing":
+                    twin = next(
+                        (a for (p_, e_), a in eid_by_lang[l2].items() if e_ == ref_art["eid"] and a["num"].lower() != _num_l),
+                        None,
+                    )
+                    if twin is not None:
+                        mislabel = f" {l2.upper()} labels this article 'Art. {twin['num']}' (label typo)."
                 a2 = by_key[l2].get(key)
                 # Ensure matching article number if both exist (required by kernel Evidence.check)
                 if a2 is not None and a2["num"] != ref_art["num"]:
@@ -1249,7 +1417,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     "art_num": ref_art["num"],
                     "part": part,
                     "quote": f"[{l1.upper()}]: {ref_art['full_text'][:180]} | [{l2.upper()}]: {statuses[l2]}",
-                    "detail": f"Article status differs across official languages: DE={statuses['de']}, FR={statuses['fr']}, IT={statuses['it']}.",
+                    "detail": f"Article status differs across official languages: DE={statuses['de']}, FR={statuses['fr']}, IT={statuses['it']}.{mislabel}",
                     "evidence": {
                         "type": "langArtMismatch",
                         "langA": l1,
@@ -1375,8 +1543,9 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 diff_maj = set(maj) - set(mino)
                 diff_min = set(mino) - set(maj)
                 if diff_min and diff_maj:
-                    # Skip strict-vs-inclusive integer age phrasing equivalence ("< 50 ans" == "bis zum vollendeten 49. Altersjahr" / "fino a 49 anni")
-                    if unit == "years" and len(diff_maj) == 1 and len(diff_min) == 1:
+                    # Skip strict-vs-inclusive integer phrasing equivalence ("< 50 ans" == "bis zum vollendeten 49. Altersjahr" / "fino a 49 anni",
+                    # "bis zum Alter von sieben Tagen" == "moins de huit jours")
+                    if len(diff_maj) == 1 and len(diff_min) == 1:
                         v_maj = next(iter(diff_maj))
                         v_min = next(iter(diff_min))
                         if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
@@ -1393,8 +1562,22 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                             l_odd,
                         ):
                             continue
+                    # Skip a period split into a deadline plus a follow-on period ("entro cinque anni … nei tre anni successivi" == 8 years)
+                    if len(diff_maj) == 1 and len(diff_min) == 2 and all(v.isdigit() for v in diff_maj | diff_min):
+                        if sum(int(v) for v in diff_min) == int(next(iter(diff_maj))) and re.search(
+                            r"\b(?:successiv\w*|suivant\w*|weitere[nr]?|darauffolgend\w*)\b", by_key[l_odd][key]["full_text"], re.IGNORECASE
+                        ):
+                            continue
                     s_maj = [f"{unit}:{v}" for v in maj]
                     s_min = [f"{unit}:{v}" for v in mino]
+                    # "14 Tage" vs "quinze jours" / "quindici giorni" is the usual French/Italian way to say two weeks:
+                    # a literal one-day divergence, but a gotcha rather than a substantive translation error
+                    fortnight = unit == "days" and len(diff_maj) == 1 and len(diff_min) == 1 \
+                        and {next(iter(diff_maj)), next(iter(diff_min))} == {"14", "15"}
+                    idiom_note = (
+                        " Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage)."
+                        if fortnight else ""
+                    )
                     faults.append({
                         "kind": "trilingualNumMismatch",
                         "family": "parity",
@@ -1407,7 +1590,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         "art_num": a_de["num"],
                         "part": part,
                         "quote": f"[DE]: {a_de['full_text'][:140]} || [FR]: {a_fr['full_text'][:140]} || [IT]: {a_it['full_text'][:140]}",
-                        "detail": f"Numeric mismatch ({unit}): {l_odd.upper()} has {mino} while other two languages have {maj}.",
+                        "detail": f"Numeric mismatch ({unit}): {l_odd.upper()} has {mino} while other two languages have {maj}.{idiom_note}",
                         "evidence": {
                             "type": "langNumMismatch",
                             "langA": l_maj,
@@ -1446,6 +1629,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         if not _ref_present_in_text(x, maj_txt)
                         and not _covered_by_ff_or_range(x, maj_txt, odd_txt)
                     ]
+                    minus, plus = _drop_letter_latin_pairs(minus, plus)
                     if (minus and plus) or (minus and len(maj) >= 2) or (not minus and plus and _is_range_superset_divergence(maj, plus, odd_txt, l_odd)):
                         ref_flagged = True
                         faults.append({
@@ -1502,6 +1686,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                             if not _ref_present_in_text(x, t_p[l_maj])
                             and not _covered_by_ff_or_range(x, t_p[l_maj], t_p[l_odd])
                         ]
+                        minus, plus = _drop_letter_latin_pairs(minus, plus)
                         if minus and plus:
                             sp_clean = "" if ("_" in sp or sp.startswith("art_")) else f"({sp})"
                             faults.append({
@@ -2353,6 +2538,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                     if re.search(
                         r"\bab\s+dem\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b|"
                         r"\boder,\s*sofern\b|"
+                        r"\bfalls\s+dies\s+der\s+spätere\s+Zeitpunkt\s+ist\b|"
                         r"\bmindestens\s+bis\s+(?:zum|am)\b(?:[^.;]|\d\.){0,55}\boder\b",
                         sent,
                         re.IGNORECASE,
@@ -2360,6 +2546,11 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         continue
                     if TRANSITIONAL_TEXT_RE.search(ctx):
                         continue
+                    # Name the paragraph, so two deadlines of one article are not mistaken for duplicates
+                    para_key = next(
+                        (k for k, v in a.get("para_texts", {}).items() if k and "_dup_" not in k and "_tab_" not in k and m.group(0) in v),
+                        "",
+                    )
                     faults.append({
                         "kind": "expired",
                         "family": "outdated",
@@ -2367,7 +2558,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                         "sr": sr,
                         "dst_sr": sr,
                         "abbr": doc["abbr"],
-                        "site": format_site(sr, a["num"], part),
+                        "site": format_site(sr, a["num"], part, f"({para_key})" if para_key else ""),
                         "art_eid": a["eid"],
                         "art_num": a["num"],
                         "part": part,
