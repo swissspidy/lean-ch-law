@@ -1402,6 +1402,11 @@ _FOLLOW_ON_RE = r"(?:successiv\w*|suivant\w*|weitere[nr]?|darauffolgend\w*)"
 # a follow-on word tied to another reference point ('successivi alla registrazione', 'suivant la décision',
 # 'nach dem Entscheid') does not continue the first period
 _FOLLOW_ON_ANCHOR_RE = r"\s+(?:a|al|alla|allo|ai|agli|alle|all['’]|dal|dalla|dall['’]|à|au|aux|la|le|les|l['’]|de|du|des|dem|der|nach|ab)\b"
+# another starting point named in the sentence of the second period
+_OTHER_START_RE = (
+    r"\b(?:dal|dalla|dallo|dai|dalle|dall['’]|a\s+decorrere|a\s+partire|depuis|dès|à\s+compter|à\s+partir|"
+    r"ab|seit|nach)\b"
+)
 
 
 def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
@@ -1420,6 +1425,13 @@ def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
     for qy in re.finditer(rf"\b{qty(y)}\s+(?:\w+\s+)?{u}\b", txt[qx.end():], re.IGNORECASE):
         lo = qx.end() + max(0, qy.start() - 20)
         around = txt[lo: qx.end() + qy.end() + 20]
+        # the sentence holding the second period must not start it from another event, before or after it
+        # ('Dalla registrazione del progetto B, le tasse sono dovute nei tre anni successivi')
+        y_at = qx.end() + qy.start()
+        s_start = max(txt.rfind(sep, 0, y_at) for sep in (". ", "; ", ": ")) + 1
+        s_end = min((i for i in (txt.find(sep, y_at) for sep in (". ", "; ")) if i != -1), default=len(txt))
+        if re.search(_OTHER_START_RE, txt[s_start:s_end], re.IGNORECASE):
+            continue
         for fo in re.finditer(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):
             # 'nei tre anni successivi alla registrazione' follows another event, not the first period
             if not re.match(_FOLLOW_ON_ANCHOR_RE, txt[lo + fo.end():], re.IGNORECASE):

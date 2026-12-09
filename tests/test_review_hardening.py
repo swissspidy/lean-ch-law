@@ -1048,6 +1048,9 @@ _SR371_IT = (
     # the second period follows another event (registration), not the first period
     ("La licenza vale cinque anni. Le tasse sono dovute per tre anni successivi alla registrazione.", "5", "3", False),
     ("La licence est valable cinq ans. Les taxes sont dues pendant les trois ans suivant l’enregistrement.", "5", "3", False),
+    # the other event is named before the second period
+    ("La licenza A vale cinque anni. Dalla registrazione del progetto B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    ("La licence A est valable cinq ans. À compter de l’enregistrement du projet B, les taxes sont dues pendant les trois ans suivants.", "5", "3", False),
 ])
 def test_follow_on_period_must_qualify_the_second_period(txt, x, y, expected):
     assert df._follow_on_period_pair("years", x, y, txt) is expected
