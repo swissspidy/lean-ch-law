@@ -1025,11 +1025,20 @@ _EPC_FR = "(art. 134bis, al. 1, let. b, de la conv. du 5 oct. 1973 sur le brevet
     # no separator: the convention belongs to the next citation, not to Art. 10a/10bis
     ("Art. 10a dieses Gesetzes und Art. 3 des Übereinkommens", "art. 10bis de la présente loi et art. 3 de la Convention", False),
     ("Art. 10a und Art. 3 des Übereinkommens", "art. 10bis et art. 3 de la Convention", False),
+    # the EPC named without a date (SR 232.14 Art. 128)
+    ("Artikel 112a des Europäischen Patentübereinkommens", "l’art. 112bis de la Convention sur le brevet européen", True),
+    # two different treaties: no shared year or number
+    ("Art. 10a des Europäischen Patentübereinkommens vom 5. Okt. 1973",
+     "art. 10bis de la Convention du 20 novembre 1989 relative aux droits de l’enfant", False),
+    # an instrument without a date or number cannot be identified: the mismatch stays
+    ("Art. 10a des Übereinkommens", "art. 10bis de la Convention", False),
 ])
 def test_letter_latin_twin_needs_the_cited_instrument(minus_txt, plus_txt, dropped):
     minus, plus = ["10a"], ["10bis"]
     if "134" in minus_txt:
         minus, plus = ["134a"], ["134bis"]
+    elif "112" in minus_txt:
+        minus, plus = ["112a"], ["112bis"]
     assert df._drop_letter_latin_pairs(minus, plus, minus_txt, plus_txt) == (([], []) if dropped else (minus, plus))
 
 

@@ -1157,8 +1157,9 @@ def _drop_letter_latin_pairs(
     """Treaties and EU acts number an inserted article '112a' in German but '112bis' in French and Italian
     (European Patent Convention, Regulation (EEC) No 95/93). Swiss acts use the same suffix in all three
     languages, so a one-for-one 'Na'/'Nbis' swap is a naming convention, not a divergence. With the texts
-    given, a pair is dropped only where each citation is followed by the name of a foreign instrument
-    ('Art. 134a Abs. 1 Bst. b des Europäischen Patentübereinkommens' / 'art. 134bis … de la conv.')."""
+    given, a pair is dropped only where both citations name the same foreign instrument: the same year or act
+    number ('… vom 5. Okt. 1973' / '… du 5 oct. 1973'), or the same instrument recognised by name ('des
+    Europäischen Patentübereinkommens' / 'de la Convention sur le brevet européen')."""
     def twin(x: str) -> str | None:
         m = re.fullmatch(r"(\d+)([a-d])", x)
         if m:
@@ -1169,8 +1170,11 @@ def _drop_letter_latin_pairs(
         return None
     pairs = {
         x for x in minus if twin(x) in plus
-        and (minus_txt is None or _cites_foreign_instrument(x, minus_txt))
-        and (plus_txt is None or _cites_foreign_instrument(twin(x), plus_txt))
+        and (
+            minus_txt is None or plus_txt is None
+            # both citations must name the same instrument: they share its year or act number
+            or bool(_foreign_instrument_ids(x, minus_txt) & _foreign_instrument_ids(twin(x), plus_txt))
+        )
     }
     paired = pairs | {twin(x) for x in pairs}
     return [x for x in minus if x not in paired], [x for x in plus if x not in paired]
@@ -1189,23 +1193,40 @@ _DOMESTIC_ACT_RE = re.compile(
     re.IGNORECASE,
 )
 
-def _cites_foreign_instrument(x: str, txt: str) -> bool:
-    """True when some citation of article `x` in `txt` is followed, within the same citation, by the name of a
-    treaty or EU act (not a Swiss act)."""
+# instruments recognised by name in all three languages, for citations that give no date or number
+_NAMED_INSTRUMENTS = {
+    "EPC": re.compile(
+        r"Europäisch\w*\s+Patentübereinkommen\w*|\bEPÜ\b|\bCBE\b|brevet\s+européen|brevetto\s+europeo", re.IGNORECASE
+    ),
+}
+
+def _foreign_instrument_ids(x: str, txt: str) -> set[str]:
+    """Language-neutral identifiers (years, act numbers such as '1234/2007') of the treaties or EU acts that the
+    citations of article `x` in `txt` name, e.g. {'1973'} for 'Art. 134a … des Europäischen Patentübereinkommens
+    vom 5. Okt. 1973'), plus the names of instruments recognised in all three languages ('EPC'). Empty when no
+    citation of `x` names an identifiable foreign instrument."""
     m = re.fullmatch(r"(\d+)\s*([a-z]+)", x)
     pat = rf"\b{m.group(1)}\s*{m.group(2)}\b" if m else rf"\b{re.escape(x)}\b"
+    ids: set[str] = set()
     for hit in re.finditer(pat, txt, re.IGNORECASE):
         # the citation ends at the next article citation ('und Art. 3 des Übereinkommens'), a semicolon or a
         # sentence end; a domestic act named first ('dieses Gesetzes', 'de la présente loi') binds it to Swiss law
         tail = re.split(
-            r";|\.\s+[A-ZÄÖÜ]|\b(?:Art(?:ikel|\.)|art(?:icle|icolo|\.))\s*\d", txt[hit.end(): hit.end() + 160], maxsplit=1,
+            r";|(?<!\d)\.\s+[A-ZÄÖÜ]|\b(?:Art(?:ikel|\.)|art(?:icle|icolo|\.))\s*\d", txt[hit.end(): hit.end() + 200], maxsplit=1,
         )[0]
         dom = _DOMESTIC_ACT_RE.search(tail)
         if dom:
             tail = tail[: dom.start()]
-        if _FOREIGN_INSTRUMENT_RE.search(tail):
-            return True
-    return False
+        inst = _FOREIGN_INSTRUMENT_RE.search(tail)
+        if inst:
+            ids |= set(re.findall(r"\b\d{1,4}/\d{2,4}\b|\b(?:1[89]|20)\d{2}\b", tail[inst.start():]))
+        ids |= {name for name, rx in _NAMED_INSTRUMENTS.items() if rx.search(tail)}
+    return ids
+
+
+def _cites_foreign_instrument(x: str, txt: str) -> bool:
+    """True when some citation of article `x` in `txt` names an identifiable treaty or EU act."""
+    return bool(_foreign_instrument_ids(x, txt))
 
 
 def _ref_present_in_text(x: str, txt: str) -> bool:
