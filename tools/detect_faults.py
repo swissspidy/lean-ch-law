@@ -1408,6 +1408,28 @@ def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
     return False
 
 
+def _strict_inclusive_bound_pair(unit: str, hi_v: str, lo_v: str, hi_txt: str, other_txts: list[str]) -> bool:
+    """True for strict-vs-inclusive phrasing of the same whole-count bound: the higher number is a strict bound
+    ('moins de huit jours') and the lower one an inclusive bound in another language ('bis zum Alter von sieben
+    Tagen', 'bis zum vollendeten 49. Altersjahr'). Both bounds must be followed by the unit compared, so 'exactly
+    four days' vs 'moins de cinq jours' stays a mismatch even when the text also says 'höchstens 4 Franken'."""
+    if unit not in _ELLIP_UNIT_WORDS:
+        return False
+    hi_alt = "|".join([hi_v] + _SMALL_NUM_WORDS.get(int(hi_v), []))
+    lo_alt = "|".join([lo_v] + _SMALL_NUM_WORDS.get(int(lo_v), []))
+    u_pat = _ELLIP_UNIT_WORDS[unit] if unit != "years" else r"(?:Jahren?|ans?|années?|ann[io]|Altersjahr\w*)"
+    if not re.search(rf"\b(?:moins\s+de|weniger\s+als|unter|meno\s+di)\s+(?:{hi_alt})\s+(?:\w+\s+)?{u_pat}\b", hi_txt, re.IGNORECASE):
+        return False
+    return any(
+        re.search(
+            rf"\b(?:bis(?:\s+zu[mr]?)?|fino\s+a|jusqu['’]?\s*(?:à|au)|höchstens|al\s+massimo|au\s+plus|"
+            rf"vollendet\w*|compiut\w*|révolu\w*)\b[^.;]{{0,40}}?\b(?:{lo_alt})\.?\s+(?:\w+\s+)?{u_pat}\b",
+            t, re.IGNORECASE,
+        )
+        for t in other_txts
+    )
+
+
 def _is_elliptical_duration_pair(unit: str, v_maj: str, v_min: str, txts: dict[str, str], l_odd: str) -> bool:
     """True when a 1-vs-1 duration divergence is merely elliptical unit placement
     (e.g. DE '20, ausnahmsweise 25 Jahren' vs IT '20 anni, eccezionalmente 25' in SR 843 Art. 18)."""
@@ -1470,19 +1492,27 @@ def classify_sub_mismatch(arts: dict[str, dict], sp: str, present: list[str], ab
         single_top = len({q.split("/")[0] for q, _ in subs}) == 1
         return [q.split("/")[-1] for q, st in subs if st == "inForce" and not (q.isdigit() and single_top)]
 
+    lp, la0 = present[0], absent[0]
+    sub_len = sum(len(t) for k, t in arts[lp]["para_texts"].items() if k == sp or k.startswith(sp + "/"))
+
+    def no_shortfall() -> bool:
+        """The absent language is not shorter than expected by (most of) the subdivision's length."""
+        expected = len(arts[lp]["full_text"]) * ratio(la0, lp)
+        return bool(sub_len) and (expected - len(arts[la0]["full_text"])) / sub_len < 0.2
+
     blocks = {l: arts[l].get("live_blocks", -1) for l in arts}
     if len(set(blocks.values())) == 1 and -1 not in blocks.values():
-        return "drop" if all(leafseq(la) == leafseq(present[0]) for la in absent) else "label"
+        if all(leafseq(la) == leafseq(present[0]) for la in absent):
+            return "drop"
+        # equal block counts are the stronger signal here: an unlabelled or mislabelled item keeps its text block,
+        # while the length comparison is skewed by the unlabelled items themselves (checked against the PR #26
+        # review: adding it would have turned 27 reviewed label-only cases back into content mismatches)
+        return "label"
     for la in absent:
         t = arts[la]["full_text"]
         if re.search(rf"\w{re.escape(leaf)}\.\s+\w", t) or re.search(rf"[.;:]\s+{re.escape(leaf)}\.?\s+[A-ZÄÖÜÀ-Ü]", t):
             return "label"
-    lp, la = present[0], absent[0]
-    sub_len = sum(len(t) for k, t in arts[lp]["para_texts"].items() if k == sp or k.startswith(sp + "/"))
-    expected = len(arts[lp]["full_text"]) * ratio(la, lp)
-    if sub_len and (expected - len(arts[la]["full_text"])) / sub_len < 0.2:
-        return "label"
-    return "content"
+    return "label" if no_shortfall() else "content"
 
 
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
@@ -1734,19 +1764,9 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
                             hi_v = str(max(int(v_maj), int(v_min)))
                             hi_lang = l_odd if v_min == hi_v else l_maj
-                            hi_alt = "|".join([hi_v] + _SMALL_NUM_WORDS.get(int(hi_v), []))
-                            lo_v = str(min(int(v_maj), int(v_min)))
-                            lo_alt = "|".join([lo_v] + _SMALL_NUM_WORDS.get(int(lo_v), []))
-                            # only strict-vs-inclusive: the higher number is a strict bound ('moins de huit jours')
-                            # and the lower one an inclusive bound ('bis zum Alter von sieben Tagen'); 'exactly
-                            # four days' vs 'moins de cinq jours' stays a mismatch
-                            if re.search(rf"\b(?:moins\s+de|weniger\s+als|unter|meno\s+di)\s+(?:{hi_alt})\b", by_key[hi_lang][key]["full_text"], re.IGNORECASE) and any(
-                                re.search(
-                                    rf"\b(?:bis(?:\s+zu[mr]?)?|fino\s+a|jusqu['’]?\s*(?:à|au)|höchstens|al\s+massimo|au\s+plus|"
-                                    rf"vollendet\w*|compiut\w*|révolu\w*)\b[^.;]{{0,40}}?\b(?:{lo_alt})\b",
-                                    by_key[lg][key]["full_text"], re.IGNORECASE,
-                                )
-                                for lg in ("de", "fr", "it") if lg != hi_lang
+                            if _strict_inclusive_bound_pair(
+                                unit, hi_v, str(min(int(v_maj), int(v_min))), by_key[hi_lang][key]["full_text"],
+                                [by_key[lg][key]["full_text"] for lg in ("de", "fr", "it") if lg != hi_lang],
                             ):
                                 continue
                     if len(diff_maj) == 1 and len(diff_min) == 1:

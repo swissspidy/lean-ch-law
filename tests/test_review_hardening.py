@@ -1045,3 +1045,17 @@ _SR371_IT = (
 ])
 def test_follow_on_period_must_qualify_the_second_period(txt, x, y, expected):
     assert df._follow_on_period_pair("years", x, y, txt) is expected
+
+
+
+@pytest.mark.parametrize("hi_txt, others, expected", [
+    ("Les enfants de moins de huit jours sont exemptés.", ["Kinder bis zum Alter von sieben Tagen sind befreit."], True),
+    ("Les personnes de moins de 50 ans", ["Personen bis zum vollendeten 49. Altersjahr"], True),
+    # exactly four days vs fewer than five days, with an unrelated inclusive bound on a fee
+    ("Le délai est de moins de cinq jours.", ["Die Frist beträgt vier Tage. Die Gebühr beträgt höchstens 4 Franken."], False),
+    ("Le délai est de moins de cinq jours.", ["Die Frist beträgt vier Tage."], False),
+])
+def test_inclusive_bound_must_bind_the_compared_unit(hi_txt, others, expected):
+    hi_v, lo_v = ("50", "49") if "50" in hi_txt else ("8", "7") if "huit" in hi_txt else ("5", "4")
+    unit = "years" if "ans" in hi_txt else "days"
+    assert df._strict_inclusive_bound_pair(unit, hi_v, lo_v, hi_txt, others) is expected
