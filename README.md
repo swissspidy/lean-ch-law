@@ -127,6 +127,20 @@ python3 -m pytest tests -q
 
 CI (`.github/workflows/ci.yml`) runs the Lean build, audit, mutation harness, and tests on every push and pull request against the committed exports, and the full Fedlex fetch + pipeline weekly or on demand (`workflow_dispatch` with `full_corpus`).
 
+## Experimental: Who Oversees This Law?
+
+[`docs/influence.html`](https://swissspidy.github.io/lean-ch-law/influence.html) links each act to the people who shape it, built by [`tools/fetch_influence.py`](tools/fetch_influence.py) into [`results/influence.json`](results/influence.json):
+
+1. **Fedlex SPARQL**: SR act (`eli/cc`) ← enacting/amending AS act (`eli/oc`) ← draft with `jolux:parliamentDraftId` (Curia Vista number, e.g. `21.063`). This covers 822 active acts from 753 businesses, mostly 2019 onwards.
+2. **Parliament OData** (`Preconsultation`): business → pre-consulting committees (e.g. `SGK-N`, `SGK-S`).
+3. **[Lobbywatch.ch](https://lobbywatch.ch/datenexport/) weekly export**: the committees' current members, their declared mandates (with paid/unpaid status or amount where known), their access-badge holders and those holders' own mandates. A mandate is highlighted when Lobbywatch files the organisation under a sector that the committee oversees.
+
+```bash
+python3 tools/fetch_influence.py && cp results/influence.json docs/data/influence.json
+```
+
+Caveats: members and interests are today's, not those at the time of a debate. A declared interest is a disclosed fact, not evidence of improper influence. `results/influence.json` and `docs/data/influence.json` are derived from Lobbywatch's *current* data and are licensed **CC BY-SA 4.0**. Lobbywatch's historised records are copyrighted, so the script drops every row with an end date.
+
 ## Source Data & Disclaimer
 
 All statutory text and metadata come directly from the official Swiss federal publication platform **Fedlex** (`https://fedlex.data.admin.ch/sparqlendpoint` and `https://fedlex.data.admin.ch/filestore/`). Only official publications of the Swiss Federal Chancellery are legally authoritative.

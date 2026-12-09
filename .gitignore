@@ -11,3 +11,4 @@ tools/__pycache__/
 __pycache__/
 .pytest_cache/
 data/.fetch.lock
+data/influence/
