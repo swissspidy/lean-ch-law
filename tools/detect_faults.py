@@ -198,24 +198,42 @@ def build_part_art_lookup(doc: dict) -> dict[tuple[str, str], dict]:
 
 
 def sub_status(art: dict, path: str) -> tuple[bool, bool, int | None]:
-    """Return (exists, is_live, idx_in_subs) for subdivision path in art."""
+    """Return (exists, is_live, idx_in_subs) for subdivision path in art.
+
+    When the same path occurs more than once (e.g. a repealed paragraph 1 kept next to a new
+    live paragraph 1), the live occurrence wins, so the returned index is the one Ref.ok and
+    Evidence.check will see as live.
+    """
+    art_live = art["status"] == "inForce"
     if not path:
-        return (True, art["status"] == "inForce", None)
-    for idx, (p, st) in enumerate(art["subs"]):
-        if p.lower() == path.lower():
-            return (True, art["status"] == "inForce" and st == "inForce", idx)
+        return (True, art_live, None)
+
+    def pick(match) -> tuple[bool, bool, int | None] | None:
+        first = None
+        for idx, (p, st) in enumerate(art["subs"]):
+            if match(p.lower()):
+                if art_live and st == "inForce":
+                    return (True, True, idx)
+                if first is None:
+                    first = idx
+        return (True, False, first) if first is not None else None
+
+    pl = path.lower()
+    hit = pick(lambda p: p == pl)
+    if hit:
+        return hit
     # Single-paragraph article convenience (symmetric 1/a <-> a; D7):
     # - citing "a" when article has "1/a"
     # - citing "1/a" when article has unnumbered single paragraph with direct "a" (no "1" or "2" numbered paras)
     if "/" not in path:
-        for idx, (p, st) in enumerate(art["subs"]):
-            if p.lower() == f"1/{path.lower()}":
-                return (True, art["status"] == "inForce" and st == "inForce", idx)
-    elif path.lower().startswith("1/") and not any(p in ("1", "2") for p, _ in art["subs"]):
-        sub_tail = path[2:].lower()
-        for idx, (p, st) in enumerate(art["subs"]):
-            if p.lower() == sub_tail:
-                return (True, art["status"] == "inForce" and st == "inForce", idx)
+        hit = pick(lambda p: p == f"1/{pl}")
+        if hit:
+            return hit
+    elif pl.startswith("1/") and not any(p in ("1", "2") for p, _ in art["subs"]):
+        sub_tail = pl[2:]
+        hit = pick(lambda p: p == sub_tail)
+        if hit:
+            return hit
     return (False, False, None)
 
 

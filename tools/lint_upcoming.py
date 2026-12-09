@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import detect_faults as df
 import parse_akn as pa
 import repeal_impact as ri
-from emit_lean import lean_str, status_lean, write_if_changed
+from emit_lean import lean_str, status_lean, write_now_if_changed
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -653,7 +653,7 @@ def emit_upcoming_lean(
         })
 
     lines.append("end ChLaw.BillLint.Upcoming")
-    write_if_changed(out_path, "\n".join(lines) + "\n")
+    write_now_if_changed(out_path, "\n".join(lines) + "\n")
     return verified_cases, verified_fault_keys
 
 

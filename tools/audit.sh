@@ -631,16 +631,25 @@ else:
 proved_raw = [f for f in faults_raw if f.get("basis") == "proved"]
 bi_proved_raw = [f for f in proved_raw if f.get("kind") == "brokenIngress"]
 
+_LEAN_TOKEN_RE = re.compile(r'/-.*?-/|--[^\n]*|"(?:\\.|[^"\\])*"', re.S)
+
+
+def lean_code(path: Path) -> str:
+    """Lean source with comments removed and string literals blanked, so record counts only
+    see real syntax (a commented-out row or a quote mentioning `kind :=` is not a record)."""
+    return _LEAN_TOKEN_RE.sub(lambda m: '""' if m.group(0).startswith('"') else " ", path.read_text(encoding="utf-8"))
+
+
 lean_ref_count = sum(
-    len(re.findall(r"^\s*\{\s*src\s*:=\s*", p.read_text(encoding="utf-8"), re.M))
+    len(re.findall(r"^\s*\{\s*src\s*:=\s*", lean_code(p), re.M))
     for p in sorted(Path("ChLaw/Refs").glob("*.lean"))
 )
 lean_fault_count = sum(
-    len(re.findall(r"\{\s*kind\s*:=", p.read_text(encoding="utf-8")))
+    len(re.findall(r"\{\s*kind\s*:=", lean_code(p)))
     for p in sorted(Path("ChLaw/Faults").glob("*.lean"))
 )
 lean_bi_count = sum(
-    len(re.findall(r"kind\s*:=\s*\.brokenIngress\b", p.read_text(encoding="utf-8")))
+    len(re.findall(r"kind\s*:=\s*\.brokenIngress\b", lean_code(p)))
     for p in sorted(Path("ChLaw/Faults").glob("*.lean"))
 )
 

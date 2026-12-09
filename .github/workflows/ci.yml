@@ -63,6 +63,10 @@ jobs:
           python3 tools/detect_faults.py
           python3 tools/lint_upcoming.py
           python3 tools/emit_lean.py
+          # Rebuild the exports before pytest so the export/Explorer parity tests compare
+          # regenerated files with each other, not with the committed copies.
+          python3 tools/export_results.py
+          python3 tools/build_explorer.py
           echo "LEAN_CH_LAW_REQUIRE_CORPUS=1" >> "$GITHUB_ENV"
 
       # Without the (gitignored) Fedlex corpus, audit.sh checks Lean <-> JSON parity against the
@@ -71,18 +75,24 @@ jobs:
       - name: Lean build + static audit (no sorry / native_decide / axioms)
         run: bash tools/audit.sh
 
+      # Snapshot the Lean tree the harness receives (which a full-corpus run may have regenerated)
+      # and require the harness to leave exactly that tree behind.
       - name: Proof mutation harness
-        run: python3 tools/mutate_test.py
+        run: |
+          find ChLaw -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/chlaw-before.sha"
+          python3 tools/mutate_test.py
+          find ChLaw -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/chlaw-after.sha"
 
       - name: Mutation harness restored every Lean file
-        run: git diff --exit-code -- ChLaw
+        run: diff -u "$RUNNER_TEMP/chlaw-before.sha" "$RUNNER_TEMP/chlaw-after.sha"
 
       - name: Test suite
         run: python3 -m pytest tests -q -p no:cacheprovider -rs
 
-      - name: Report drift between fresh Fedlex data and the committed tree
+      # The scheduled run re-downloads the consolidations pinned in the committed data/catalog.json
+      # (reference date in the README) and regenerates everything from them, so it checks that the
+      # committed tree is reproducible. Moving to a newer Fedlex snapshot is a deliberate
+      # `fetch_fedlex.py --refresh-catalog` + commit, not something CI does on its own.
+      - name: Report differences between the regenerated and committed tree
         if: env.FULL_CORPUS == 'true'
-        run: |
-          python3 tools/export_results.py
-          python3 tools/build_explorer.py
-          git diff --stat -- ChLaw results docs || true
+        run: git diff --stat -- ChLaw results docs || true

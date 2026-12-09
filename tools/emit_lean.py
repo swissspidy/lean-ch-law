@@ -46,11 +46,24 @@ def lean_char_list(s: str) -> str:
     return "[" + ", ".join(chars) + "]"
 
 
-def write_if_changed(path: Path, content: str):
+# Outputs are staged and published only after every consistency gate in main() has passed, so a
+# rejected input (dropped ref/fault, count mismatch, duplicate key) leaves the previous generated
+# tree untouched instead of half-replaced.
+_PENDING_WRITES: dict[Path, str] = {}
+_PENDING_DELETES: set[Path] = set()
+
+
+def write_now_if_changed(path: Path, content: str):
+    """Immediate write, for single-file generators (lint_upcoming, repeal_impact)."""
     if path.exists() and path.read_text(encoding="utf-8") == content:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def write_if_changed(path: Path, content: str):
+    _PENDING_WRITES[path] = content
+    _PENDING_DELETES.discard(path)
 
 
 def clean_stale_lean(directory: Path, keep_names: set[str]):
@@ -58,7 +71,21 @@ def clean_stale_lean(directory: Path, keep_names: set[str]):
         return
     for p in directory.glob("*.lean"):
         if p.name not in keep_names:
-            p.unlink()
+            _PENDING_DELETES.add(p)
+
+
+def publish_outputs():
+    for path, content in sorted(_PENDING_WRITES.items()):
+        if path.exists() and path.read_text(encoding="utf-8") == content:
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(content, encoding="utf-8")
+        tmp.replace(path)
+    for path in sorted(_PENDING_DELETES):
+        path.unlink(missing_ok=True)
+    _PENDING_WRITES.clear()
+    _PENDING_DELETES.clear()
 
 
 def sr_safe(sr: str) -> str:
@@ -172,7 +199,14 @@ def main():
     for sr in other_known_all:
         other_by_b[sr_bucket(sr)].append(sr)
 
-    all_buckets = sorted(set(active_by_b) | set(repealed_by_b) | set(other_by_b))
+    # A proved .missingSr citation needs its bucket's catalog even when Fedlex knows no act with
+    # that 2-digit prefix (an empty catalog with the right bucket proves the absence).
+    missing_sr_buckets = {
+        sr_bucket(f["evidence"]["cited_sr"])
+        for f in proved_faults
+        if f.get("evidence", {}).get("type") == "missingSr"
+    }
+    all_buckets = sorted(set(active_by_b) | set(repealed_by_b) | set(other_by_b) | missing_sr_buckets)
     all_buckets_set = set(all_buckets)
     for b in all_buckets:
         act_l = ", ".join(lean_str(x) for x in active_by_b[b])
@@ -288,15 +322,9 @@ def main():
         doc_l = docs_by_lang.get(lang, {}).get(sr)
         found_art = None
         if doc_l:
+            # Exact (part, num) identity only, matching check_trilingual_parity: a range article
+            # (e.g. FR "37-39") must not stand in for a language the detector saw as missing.
             found_art = next((a for a in doc_l["articles"] if a.get("part", "") == part and a["num"].lower() == num_l), None)
-            if found_art is None:
-                found_art = next(
-                    (
-                        a for a in doc_l["articles"]
-                        if a.get("part", "") == part and num_l in [en.lower() for en in a.get("expanded_nums", [])]
-                    ),
-                    None,
-                )
         if found_art is None:
             found_art = {"num": art_num, "part": part, "status": "repealed", "subs": [], "parsed_subs": False}
         else:
@@ -618,6 +646,7 @@ def main():
             root_imports.append(f"import ChLaw.BillLint.{bp.stem}")
 
     write_if_changed(root / "ChLaw.lean", "\n".join(root_imports) + "\n")
+    publish_outputs()
     print(
         f"Emitted Lean 4 modules: {len(act_modules)} Act buckets + ParityLangs (0 duplicate (sr,part,num) keys), "
         f"{len(ref_modules)} Ref shards ({emitted_ref_count:,} verified Refs), "

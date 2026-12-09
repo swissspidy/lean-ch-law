@@ -36,7 +36,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import detect_faults as df
-from emit_lean import lean_str, write_if_changed
+from emit_lean import lean_str, write_now_if_changed
 
 _RANGE_END_RE = re.compile(
     r"(\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)\s*"
@@ -392,5 +392,5 @@ def emit_repeal_impact_lean(path: Path, impact: dict) -> int:
         lines.append("")
         n += 1
     lines.append("end ChLaw.BillLint.RepealImpact")
-    write_if_changed(path, "\n".join(lines) + "\n")
+    write_now_if_changed(path, "\n".join(lines) + "\n")
     return n

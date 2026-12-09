@@ -427,8 +427,23 @@ def xml_complete(path: Path) -> bool:
     return True
 
 
+def _url_marker(dest: Path) -> Path:
+    return dest.with_name(dest.name + ".url")
+
+
+def cached_xml_ok(url: str, dest: Path) -> bool:
+    """A cached file counts only if it is complete XML *and* was downloaded from `url`: when a
+    catalog refresh points an act at a new consolidation, the old revision must be re-fetched."""
+    marker = _url_marker(dest)
+    return xml_complete(dest) and marker.exists() and marker.read_text(encoding="utf-8").strip() == url
+
+
+def mark_downloaded(url: str, dest: Path):
+    _url_marker(dest).write_text(url + "\n", encoding="utf-8")
+
+
 def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
-    if xml_complete(dest):
+    if cached_xml_ok(url, dest):
         return (dest.name, True, "cached")
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -442,6 +457,7 @@ def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
                     tmp.unlink(missing_ok=True)
                     raise ValueError(f"incomplete XML ({len(content)}B)")
                 tmp.replace(dest)
+                mark_downloaded(url, dest)
                 return (dest.name, True, f"{len(content)}B")
         except Exception as e:
             if attempt == 2:
@@ -474,9 +490,12 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
     pending = []
     cached = 0
     for url, dest in jobs:
-        if xml_complete(dest):
+        if cached_xml_ok(url, dest):
             cached += 1
         else:
+            # Drop any stale revision first so a failed download cannot leave it looking current.
+            dest.unlink(missing_ok=True)
+            _url_marker(dest).unlink(missing_ok=True)
             dest.parent.mkdir(parents=True, exist_ok=True)
             pending.append((url, dest))
 
@@ -510,7 +529,10 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
         finally:
             cfg_path.unlink(missing_ok=True)
         done += len(batch)
-        ok_prev += sum(1 for _, d in batch if xml_complete(d))
+        for u, d in batch:
+            if xml_complete(d):
+                mark_downloaded(u, d)
+                ok_prev += 1
         ok_now = ok_prev
         dt = time.time() - t0
         rate = done / max(dt, 0.01)
