@@ -450,6 +450,13 @@ def check_references(
                 dst_sub = cit["dst_sub"]
                 src_path = cit["src_path"]
 
+                # Source liveness first: a citation is processed (as a valid ref *or* a fault) only
+                # if it sits in live text. With a subdivision path, that subdivision must resolve
+                # and be in force; an unresolved path is skipped rather than widened to the article.
+                src_exists, src_live, src_idx = sub_status(a, src_path)
+                if src_path and not (src_exists and src_live):
+                    continue
+
                 # Only resolve article targets for acts in our parsed corpus
                 if dst_sr not in lookups_de:
                     continue
@@ -627,13 +634,6 @@ def check_references(
                     continue
 
                 # Valid reference! Deduplicate by exact (src, path, dst, path) tuple (#15 Section 5)
-                src_exists, src_live, src_idx = sub_status(a, src_path)
-                if src_exists and not src_live:
-                    # Citation sits in a repealed subdivision of a live article: it is not live
-                    # text, so it is neither a valid reference nor a fault.
-                    continue
-                # An unresolved source path (not in the parsed subs) is attributed to the live
-                # article as a whole (empty path), which Ref.ok checks for liveness.
                 exact_src_path = a["subs"][src_idx][0] if src_idx is not None else ""
                 exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
                 rkey = ("validRef", sr, src_part, a["num"], exact_src_path, dst_sr, dst_part, dst_art["num"], exact_dst_path)

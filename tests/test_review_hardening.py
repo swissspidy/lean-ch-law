@@ -40,12 +40,37 @@ def test_sub_status_prefers_live_duplicate_path():
     assert df.sub_status(art, "9") == (False, False, None)
 
 
-def test_valid_ref_requires_live_source_subdivision():
-    src = (ROOT / "tools/detect_faults.py").read_text(encoding="utf-8")
-    i = src.index("src_exists, src_live, src_idx = sub_status(a, src_path)")
-    guard = src[i:i + 400]
-    assert "if src_exists and not src_live:" in guard and "continue" in guard
-    assert i < src.index('rkey = ("validRef"')
+def _ref_art(num, subs, cits, status="inForce"):
+    return {"num": num, "part": "", "eid": f"art_{num}", "status": status, "heading": "", "subs": subs,
+            "parsed_subs": True, "citations": cits, "full_text": "Text", "para_texts": {},
+            "expanded_nums": [num], "inline_srs": [], "hist_srs": []}
+
+
+def _ref_cit(src_path, dst_art):
+    return {"src_path": src_path, "dst_sr": "100", "dst_art": dst_art, "dst_sub": "",
+            "raw": f"Art. {dst_art}", "kind": "internal_art", "is_range": False}
+
+
+def test_check_references_only_processes_live_source_text():
+    """Behavioural: run check_references on a synthetic act (Art. 1 Abs. 1 live, Abs. 2 repealed)."""
+    doc = {"sr": "100", "abbr": "T", "title": "T", "preamble_text": "", "preamble_srs": [], "articles": [
+        _ref_art("1", [("1", "inForce"), ("2", "repealed")], [
+            _ref_cit("1", "2"),   # live paragraph -> live article: valid ref
+            _ref_cit("", "2"),    # article level -> live article: valid ref
+            _ref_cit("2", "2"),   # repealed paragraph: not live text, no ref
+            _ref_cit("9", "2"),   # unresolved paragraph: not widened to the article, no ref
+            _ref_cit("2", "3"),   # repealed paragraph -> repealed article: no fault either
+            _ref_cit("9", "3"),   # unresolved paragraph -> repealed article: no fault
+            _ref_cit("1", "3"),   # control: live paragraph -> repealed article IS a fault
+        ]),
+        _ref_art("2", [], []),
+        _ref_art("3", [], [], status="repealed"),
+    ]}
+    catalog = {"active_by_sr": {"100": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    refs, _ = df.check_references({"100": doc}, {"100": df.build_art_lookup(doc)}, catalog, faults)
+    assert sorted((r["src_path"], r["dst_art"]) for r in refs) == [("", "2"), ("1", "2")]
+    assert [(f["kind"], f["site"]) for f in faults] == [("refToInactive", "SR 100 Art. 1 Abs. 1")]
 
 
 def test_emit_lean_publishes_nothing_until_gates_pass(tmp_path):
