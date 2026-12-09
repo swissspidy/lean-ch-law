@@ -1683,7 +1683,9 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 if diff_min and diff_maj:
                     # Skip strict-vs-inclusive integer phrasing equivalence ("< 50 ans" == "bis zum vollendeten 49. Altersjahr" / "fino a 49 anni",
                     # "bis zum Alter von sieben Tagen" == "moins de huit jours")
-                    if len(diff_maj) == 1 and len(diff_min) == 1:
+                    # whole counts only (days, weeks, months, years): 'höchstens 4 Prozent' and 'moins de 5 pour cent'
+                    # differ for 4.5 percent, so percentages and CHF amounts keep the mismatch
+                    if unit in ("days", "weeks", "months", "years") and len(diff_maj) == 1 and len(diff_min) == 1:
                         v_maj = next(iter(diff_maj))
                         v_min = next(iter(diff_min))
                         if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
