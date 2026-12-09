@@ -1157,9 +1157,9 @@ def _drop_letter_latin_pairs(
     """Treaties and EU acts number an inserted article '112a' in German but '112bis' in French and Italian
     (European Patent Convention, Regulation (EEC) No 95/93). Swiss acts use the same suffix in all three
     languages, so a one-for-one 'Na'/'Nbis' swap is a naming convention, not a divergence. With the texts
-    given, a pair is dropped only where both citations name the same foreign instrument: the same year or act
-    number ('… vom 5. Okt. 1973' / '… du 5 oct. 1973'), or the same instrument recognised by name ('des
-    Europäischen Patentübereinkommens' / 'de la Convention sur le brevet européen')."""
+    given, a pair is dropped only where both citations name the same foreign instrument with that numbering
+    convention: the same EU act number ('(EG) Nr. 1234/2007' / '(CE) no 1234/2007'), or the same instrument
+    recognised by name ('des Europäischen Patentübereinkommens' / 'de la Convention sur le brevet européen')."""
     def twin(x: str) -> str | None:
         m = re.fullmatch(r"(\d+)([a-d])", x)
         if m:
@@ -1172,7 +1172,7 @@ def _drop_letter_latin_pairs(
         x for x in minus if twin(x) in plus
         and (
             minus_txt is None or plus_txt is None
-            # both citations must name the same instrument: they share its year or act number
+            # both citations must name the same instrument: the same EU act number or named instrument
             or bool(_foreign_instrument_ids(x, minus_txt) & _foreign_instrument_ids(twin(x), plus_txt))
         )
     }
@@ -1201,10 +1201,10 @@ _NAMED_INSTRUMENTS = {
 }
 
 def _foreign_instrument_ids(x: str, txt: str) -> set[str]:
-    """Language-neutral identifiers (years, act numbers such as '1234/2007') of the treaties or EU acts that the
-    citations of article `x` in `txt` name, e.g. {'1973'} for 'Art. 134a … des Europäischen Patentübereinkommens
-    vom 5. Okt. 1973'), plus the names of instruments recognised in all three languages ('EPC'). Empty when no
-    citation of `x` names an identifiable foreign instrument."""
+    """Language-neutral identifiers of the instruments that the citations of article `x` in `txt` name: EU act
+    numbers ('(EG) Nr. 1234/2007' -> '1234/2007') and instruments recognised by name in all three languages
+    ('des Europäischen Patentübereinkommens' -> 'EPC'). Empty when no citation of `x` names an identifiable
+    foreign instrument; a date alone does not identify one."""
     m = re.fullmatch(r"(\d+)\s*([a-z]+)", x)
     pat = rf"\b{m.group(1)}\s*{m.group(2)}\b" if m else rf"\b{re.escape(x)}\b"
     ids: set[str] = set()
@@ -1219,7 +1219,8 @@ def _foreign_instrument_ids(x: str, txt: str) -> set[str]:
             tail = tail[: dom.start()]
         inst = _FOREIGN_INSTRUMENT_RE.search(tail)
         if inst:
-            ids |= set(re.findall(r"\b\d{1,4}/\d{2,4}\b|\b(?:1[89]|20)\d{2}\b", tail[inst.start():]))
+            # act numbers ('(EG) Nr. 1234/2007') identify an EU act; a bare year does not identify an instrument
+            ids |= set(re.findall(r"\b\d{1,4}/\d{2,4}\b", tail[inst.start():]))
         ids |= {name for name, rx in _NAMED_INSTRUMENTS.items() if rx.search(tail)}
     return ids
 

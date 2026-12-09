@@ -1027,9 +1027,11 @@ _EPC_FR = "(art. 134bis, al. 1, let. b, de la conv. du 5 oct. 1973 sur le brevet
     ("Art. 10a und Art. 3 des Übereinkommens", "art. 10bis et art. 3 de la Convention", False),
     # the EPC named without a date (SR 232.14 Art. 128)
     ("Artikel 112a des Europäischen Patentübereinkommens", "l’art. 112bis de la Convention sur le brevet européen", True),
-    # two different treaties: no shared year or number
+    # two different treaties: no shared identifier
     ("Art. 10a des Europäischen Patentübereinkommens vom 5. Okt. 1973",
      "art. 10bis de la Convention du 20 novembre 1989 relative aux droits de l’enfant", False),
+    # the same year does not make two instruments the same
+    ("Art. 10a des Übereinkommens A vom 5. Oktober 1973", "art. 10bis de la Convention B du 20 novembre 1973", False),
     # an instrument without a date or number cannot be identified: the mismatch stays
     ("Art. 10a des Übereinkommens", "art. 10bis de la Convention", False),
 ])
