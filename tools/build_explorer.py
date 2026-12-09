@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the standalone interactive HTML Explorer for both GitHub Pages (docs/index.html)
-and the Antigravity artifact copy, directly from live results/*.json exports."""
+"""Generate the standalone interactive HTML Explorer for GitHub Pages (docs/index.html + docs/data/*)
+directly from live results/*.json exports, optionally writing an extra copy via --artifact-out."""
 
+import argparse
 import json
 import shutil
 from collections import defaultdict
@@ -9,7 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-ARTIFACT = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/23154e33-0430-4192-b05f-d8bcae889ee1/swiss_law_errors.html")
 
 DOMAIN_NAMES = {
     "1": "SR 1 · State, People & Authorities",
@@ -25,10 +25,36 @@ DOMAIN_NAMES = {
 
 
 def js_json(obj) -> str:
-    return json.dumps(obj, ensure_ascii=False).replace("</script>", "<\\/script>")
+    """JSON for embedding inside an inline <script>: escape every `<` (blocks `</script` in any
+    case and `<!--`) and the U+2028/U+2029 line terminators. All are valid JSON escapes."""
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
 
 
-def main():
+def public_fedlex_url(eli: str, lang: str = "de") -> str:
+    """Map a Fedlex data URI (fedlex.data.admin.ch/eli/...) to the public reader page."""
+    if not eli:
+        return ""
+    path = eli.replace("https://fedlex.data.admin.ch", "")
+    return f"https://www.fedlex.admin.ch{path}/{lang}"
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--artifact-out",
+        type=Path,
+        default=None,
+        help="Optional extra path to write a copy of the generated standalone HTML explorer.",
+    )
+    return ap.parse_args(argv)
+
+
+def main(args: argparse.Namespace) -> None:
     summary = json.loads((ROOT / "results/summary.json").read_text(encoding="utf-8"))
     featured = json.loads((ROOT / "results/featured.json").read_text(encoding="utf-8"))
     faults = json.loads((ROOT / "results/faults.json").read_text(encoding="utf-8"))
@@ -109,7 +135,7 @@ def main():
             "s": f["site"],
             "d": f["detail"][:180],
             "q": f.get("quote", "")[:180],
-            "u": catalog["active_by_sr"].get(f["sr"], {}).get("eli", ""),
+            "u": public_fedlex_url(catalog["active_by_sr"].get(f["sr"], {}).get("eli", "")),
         }
         for f in faults
     ]
@@ -128,10 +154,13 @@ def main():
     largest_scc = g.get("largest_cycle_size", 0)
     sample_cycle = g.get("largest_cycle_sample", [])
     largest_scc_sr = ""
-    if sample_cycle and ":" in sample_cycle[0]:
-        cyc_sr = sample_cycle[0].split(":", 1)[0]
+    # The SCC can span several acts: label every act it touches, not just the first sample entry.
+    cyc_srs = sorted({x.split(":", 1)[0] for x in sample_cycle if isinstance(x, str) and ":" in x})
+    labels = []
+    for cyc_sr in cyc_srs:
         cyc_abbr = catalog["active_by_sr"].get(cyc_sr, {}).get("abbrs", {}).get("de", "")
-        largest_scc_sr = f"SR {cyc_sr}" + (f" ({cyc_abbr})" if cyc_abbr else "")
+        labels.append(f"SR {cyc_sr}" + (f" ({cyc_abbr})" if cyc_abbr else ""))
+    largest_scc_sr = " · ".join(labels)
 
     # Count featured by family bucket for filter buttons
     fam_counts = defaultdict(int)
@@ -155,6 +184,12 @@ def main():
     # Prepare upcoming consolidations compact data
     fut_dates = [a.get("future_date", "")[:4] for a in future.get("acts", []) if a.get("future_date", "")[:4].isdigit()]
     future_year_span = f"{min(fut_dates)}–{max(fut_dates)}" if fut_dates else "2026–2033"
+    broken_targets = [
+        {"label": str(t.get("target", "")), "count": int(t.get("count", 0))}
+        for t in summary.get("graph_stats", {}).get("top_broken_targets", [])[:12]
+        if isinstance(t, dict)
+    ]
+
     future_summary = {
         "acts_de": future.get("acts_with_future_de", 0),
         "acts_trilingual": future.get("acts_with_future_trilingual", 0),
@@ -164,6 +199,8 @@ def main():
         "introduced_count": future.get("introduced_faults_count", 0),
         "resolved_count": future.get("resolved_faults_count", 0),
         "cross_act_breakages": future.get("cross_act_breakages", 0),
+        "cross_act_unmodified_callers": future.get("cross_act_unmodified_callers", 0),
+        "cross_act_total": future.get("cross_act_total", 0),
         "introduced_by_kind": future.get("introduced_by_kind", {}),
         "resolved_by_kind": future.get("resolved_by_kind", {}),
         "lean_verified_cases": future.get("lean_verified_cases", []),
@@ -179,7 +216,23 @@ def main():
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>lean-ch-law — Formal Verification of Swiss Federal Law in Lean 4</title>
   <meta name="description" content="Formally detecting logical, structural, and trilingual (DE/FR/IT) errors across {acts_de:,} Swiss federal enactments in pure Lean 4." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dc2626'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E" />
+  <script>
+    // Apply the persisted (or OS-preferred) theme before first paint.
+    (function () {{
+      try {{
+        var t = localStorage.getItem("lean-ch-law-theme");
+        if (t !== "dark" && t !== "light") {{
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }}
+        document.documentElement.setAttribute("data-theme", t);
+      }} catch (e) {{}}
+    }})();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {{ darkMode: ['selector', '[data-theme="dark"]'] }};
+  </script>
   <style>
     :root {{
       --background: #f8fafc;
@@ -260,6 +313,18 @@ def main():
            class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
           CSV ↓
         </a>
+        <a href="data/summary.json" download
+           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
+          Summary ↓
+        </a>
+        <a href="data/featured.json" download
+           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
+          Showcase ↓
+        </a>
+        <a href="data/future_amendments.json" download
+           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
+          Upcoming ↓
+        </a>
         <button id="theme-toggle" title="Toggle light/dark theme"
                 class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
           ◐
@@ -292,26 +357,26 @@ def main():
     </section>
 
     <!-- Navigation Tabs -->
-    <nav class="flex items-center gap-1 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-sm" role="tablist">
-      <button data-tab="featured" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">
+    <nav class="flex items-center gap-1 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-sm" role="tablist" aria-label="Explorer sections">
+      <button data-tab="featured" id="tabbtn-featured" role="tab" aria-controls="tab-featured" aria-selected="true" tabindex="0" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">
         Audited Showcase ({len(featured)})
       </button>
-      <button data-tab="allfaults" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-controls="tab-allfaults" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
         All Faults ({total_faults:,})
       </button>
-      <button data-tab="linter" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
         Upcoming Bills &amp; Linter ({future_summary["acts_de"]})
       </button>
-      <button data-tab="proofs" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="proofs" id="tabbtn-proofs" role="tab" aria-controls="tab-proofs" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
         Kernel &amp; Mutations
       </button>
-      <button data-tab="analytics" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="analytics" id="tabbtn-analytics" role="tab" aria-controls="tab-analytics" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
         Corpus &amp; Citation Graph
       </button>
     </nav>
 
     <!-- TAB 1: Featured Verified Findings -->
-    <section id="tab-featured" class="tab-panel space-y-4">
+    <section id="tab-featured" role="tabpanel" aria-labelledby="tabbtn-featured" tabindex="0" class="tab-panel space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5" id="family-filters">
           <button data-fam="all" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All ({len(featured)})</button>
@@ -327,7 +392,7 @@ def main():
     </section>
 
     <!-- TAB 2: All Proved, Extracted & Mechanical Faults Browser -->
-    <section id="tab-allfaults" class="tab-panel hidden space-y-4">
+    <section id="tab-allfaults" role="tabpanel" aria-labelledby="tabbtn-allfaults" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -377,47 +442,7 @@ def main():
     </section>
 
     <!-- TAB 3: Swiss Bill Linter & Upcoming Fedlex Consolidations -->
-    <section id="tab-linter" class="tab-panel hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-          <div>
-            <h2 class="text-base font-semibold">Illustrative Bill Linter Demo (<code class="font-mono text-xs">ChLaw/BillLint/Demo.lean</code>)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-              Self-contained toy model illustrating <code class="font-mono">lintBill</code> on a 4-article slice inspired by OR, KAG &amp; StG. Real upcoming consolidations verified in <code class="font-mono">ChLaw/BillLint/Upcoming.lean</code> appear below.
-            </p>
-          </div>
-          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs shrink-0">
-            <button id="btn-bill-draft" class="px-3 py-1.5 rounded-md font-medium bg-[var(--error)] text-white cursor-pointer">Draft Bill (4 Errors)</button>
-            <button id="btn-bill-revised" class="px-3 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] cursor-pointer">Revised Bill (Clean)</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="space-y-2">
-            <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide">Amendment Instructions (BillOp)</div>
-            <pre id="bill-ops-code" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed"></pre>
-          </div>
-          <div class="space-y-2">
-            <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide">Lean 4 Kernel Verdict (<code class="font-mono">lake env lean</code>)</div>
-            <pre id="bill-verdict-code" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed"></pre>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-                <th class="py-2 pr-3 font-medium">#</th>
-                <th class="py-2 pr-3 font-medium">Fault Kind</th>
-                <th class="py-2 pr-3 font-medium">What Broke</th>
-                <th class="py-2 font-medium">Swiss GTR Fix</th>
-              </tr>
-            </thead>
-            <tbody id="bill-fixes-body" class="divide-y divide-[var(--border)]"></tbody>
-          </table>
-        </div>
-      </div>
-
+    <section id="tab-linter" role="tabpanel" aria-labelledby="tabbtn-linter" tabindex="0" class="tab-panel hidden space-y-4">
       <!-- Live Upcoming Consolidations Summary -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
@@ -493,10 +518,94 @@ def main():
           </table>
         </div>
       </div>
+      <!-- Lean 4 verified upcoming cases (ChLaw/BillLint/Upcoming.lean) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 class="text-sm font-semibold">Lean 4 Verified Upcoming Cases (<code class="font-mono text-xs">ChLaw/BillLint/Upcoming.lean</code>)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Hand-extracted slices of real scheduled consolidations: <span class="font-mono">catches_breakage</span> cases are proved to produce lint findings, <span class="font-mono">clean_pass</span> cases are proved clean.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">SR</th>
+                <th class="py-2 pr-3 font-medium">Act</th>
+                <th class="py-2 pr-3 font-medium">Effective</th>
+                <th class="py-2 pr-3 font-medium">Lean Verdict</th>
+                <th class="py-2 font-medium">Findings</th>
+              </tr>
+            </thead>
+            <tbody id="future-lean-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Existing faults resolved by upcoming consolidations -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-semibold">Existing Faults Resolved by Upcoming Consolidations</h3>
+        <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Effective</th>
+                <th class="py-2 pr-3 font-medium">Kind</th>
+                <th class="py-2 pr-3 font-medium">Site</th>
+                <th class="py-2 font-medium">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="future-resolved-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Illustrative toy demo (collapsed, below the real upcoming consolidations) -->
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+        <summary class="cursor-pointer text-sm font-semibold">Illustrative toy model: <code class="font-mono text-xs">ChLaw/BillLint/Demo.lean</code> (not real legislation)</summary>
+      <div class="space-y-4 pt-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-base font-semibold">Illustrative Bill Linter Demo (<code class="font-mono text-xs">ChLaw/BillLint/Demo.lean</code>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Self-contained toy model illustrating <code class="font-mono">lintBill</code> on a 4-article slice inspired by OR, KAG &amp; StG. Real upcoming consolidations verified in <code class="font-mono">ChLaw/BillLint/Upcoming.lean</code> appear above.
+            </p>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs shrink-0">
+            <button id="btn-bill-draft" class="px-3 py-1.5 rounded-md font-medium bg-[var(--error)] text-white cursor-pointer">Draft Bill (4 Errors)</button>
+            <button id="btn-bill-revised" class="px-3 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] cursor-pointer">Revised Bill (Clean)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide">Amendment Instructions (BillOp)</div>
+            <pre id="bill-ops-code" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide">Lean 4 Kernel Verdict (<code class="font-mono">lake env lean</code>)</div>
+            <pre id="bill-verdict-code" class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">#</th>
+                <th class="py-2 pr-3 font-medium">Fault Kind</th>
+                <th class="py-2 pr-3 font-medium">What Broke</th>
+                <th class="py-2 font-medium">Swiss GTR Fix</th>
+              </tr>
+            </thead>
+            <tbody id="bill-fixes-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      </details>
     </section>
 
     <!-- TAB 4: Kernel & Proof Mutations -->
-    <section id="tab-proofs" class="tab-panel hidden space-y-4">
+    <section id="tab-proofs" role="tabpanel" aria-labelledby="tabbtn-proofs" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Unmutated Controls</div>
@@ -561,7 +670,7 @@ def main():
     </section>
 
     <!-- TAB 5: Corpus & Citation Graph -->
-    <section id="tab-analytics" class="tab-panel hidden space-y-4">
+    <section id="tab-analytics" role="tabpanel" aria-labelledby="tabbtn-analytics" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
           <h3 class="text-sm font-semibold">Faults by SR Top-Level Domain (SR 1–9)</h3>
@@ -571,6 +680,11 @@ def main():
           <h3 class="text-sm font-semibold">Most-Cited Swiss Federal Enactments (Cross-Act Incoming Refs)</h3>
           <div id="chart-cited" class="space-y-2"></div>
         </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-sm font-semibold">Most Frequent Broken Reference Targets (<code class="font-mono text-xs">danglingRef</code> / <code class="font-mono text-xs">refToInactive</code>)</h3>
+        <div id="chart-broken" class="space-y-2"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -619,6 +733,7 @@ def main():
     const DOMAINS = {js_json(domains)};
     const MOST_CITED = {js_json(most_cited)};
     const ACTORS = {js_json(actors)};
+    const BROKEN_TARGETS = {js_json(broken_targets)};
     const MUTATION_DATA = {js_json(mut)};
 
     const BILL_DATA = {{
@@ -670,24 +785,67 @@ def main():
       const cur = root.getAttribute("data-theme");
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       const isDark = cur === "dark" || (!cur && prefersDark);
-      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      const next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {{ localStorage.setItem("lean-ch-law-theme", next); }} catch (e) {{}}
     }});
 
-    // Tab switching
+    // Tab switching (ARIA tabs + URL hash routing: #tab-<name> or #CH-NN permalinks)
+    const TAB_NAMES = Array.from(document.querySelectorAll(".tab-btn")).map(b => b.dataset.tab);
+    function activateTab(t, opts) {{
+      if (!TAB_NAMES.includes(t)) return;
+      document.querySelectorAll(".tab-btn").forEach(b => {{
+        const active = b.dataset.tab === t;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.tabIndex = active ? 0 : -1;
+        b.className = "tab-btn px-3.5 py-2.5 font-medium border-b-2 cursor-pointer " + (active
+          ? "border-[var(--primary)] text-[var(--foreground)]"
+          : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      }});
+      document.querySelectorAll(".tab-panel").forEach(p => {{
+        p.classList.toggle("hidden", p.id !== "tab-" + t);
+      }});
+      if (opts && opts.updateHash && location.hash !== "#tab-" + t) {{
+        history.replaceState(null, "", "#tab-" + t);
+      }}
+    }}
     document.querySelectorAll(".tab-btn").forEach(btn => {{
-      btn.addEventListener("click", () => {{
-        const t = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach(b => {{
-          const active = b.dataset.tab === t;
-          b.className = "tab-btn px-3.5 py-2.5 font-medium border-b-2 cursor-pointer " + (active
-            ? "border-[var(--primary)] text-[var(--foreground)]"
-            : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
-        }});
-        document.querySelectorAll(".tab-panel").forEach(p => {{
-          p.classList.toggle("hidden", p.id !== "tab-" + t);
-        }});
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab, {{ updateHash: true }}));
+      btn.addEventListener("keydown", e => {{
+        const i = TAB_NAMES.indexOf(btn.dataset.tab);
+        let j = null;
+        if (e.key === "ArrowRight") j = (i + 1) % TAB_NAMES.length;
+        else if (e.key === "ArrowLeft") j = (i - 1 + TAB_NAMES.length) % TAB_NAMES.length;
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = TAB_NAMES.length - 1;
+        if (j === null) return;
+        e.preventDefault();
+        activateTab(TAB_NAMES[j], {{ updateHash: true }});
+        document.getElementById("tabbtn-" + TAB_NAMES[j]).focus();
       }});
     }});
+    function routeFromHash() {{
+      const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (!h) return;
+      if (h.startsWith("tab-")) {{
+        activateTab(h.slice(4));
+        return;
+      }}
+      if (/^CH-\\d+$/.test(h)) {{
+        activateTab("featured");
+        activeFam = "all";
+        searchQuery = "";
+        const si = document.getElementById("search-input");
+        if (si) si.value = "";
+        renderFindings();
+        const el = document.getElementById(h);
+        if (el) {{
+          el.scrollIntoView({{ block: "start" }});
+          el.classList.add("ring-2", "ring-[var(--primary)]");
+        }}
+      }}
+    }}
+    window.addEventListener("hashchange", routeFromHash);
 
     // TAB 1: Featured findings
     let activeFam = "all";
@@ -743,10 +901,10 @@ def main():
           </div>`;
 
         return `
-          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+          <article id="${{esc(f.id)}}" class="scroll-mt-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span class="font-mono font-semibold text-[var(--muted-foreground)]">${{esc(f.id)}}</span>
+                <a href="#${{esc(f.id)}}" title="Permalink" class="font-mono font-semibold text-[var(--muted-foreground)] hover:underline">${{esc(f.id)}}</a>
                 <span class="px-2 py-0.5 rounded-full border font-mono ${{badgeColor}}">${{badgeLabel}}</span>
                 <span class="px-2 py-0.5 rounded-full border font-mono ${{sevColor}}">${{esc(f.kind)}}</span>
                 <span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono">${{esc(f.site)}}</span>
@@ -897,6 +1055,35 @@ def main():
     }}
     document.getElementById("fut-act-search").addEventListener("input", renderFutureActs);
 
+    function renderFutureLean() {{
+      document.getElementById("future-lean-body").innerHTML = (FUTURE.lean_verified_cases || []).map(c => {{
+        const brk = c.kind === "catches_breakage";
+        const verdict = brk
+          ? `<span class="px-1.5 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 font-mono">catches_breakage</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono">clean_pass</span>`;
+        const findings = brk
+          ? `${{c.count}} lint finding(s)${{c.cross_act_count ? ` · ${{c.cross_act_count}} cross-act` : ""}}`
+          : `0 findings${{c.live_refs_checked ? ` · ${{c.live_refs_checked}} live refs checked` : ""}}`;
+        return `<tr>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">SR ${{esc(c.sr)}}</td>
+          <td class="py-2 pr-3">${{esc(c.abbr || "")}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(c.effective || "")}}</td>
+          <td class="py-2 pr-3 whitespace-nowrap">${{verdict}}</td>
+          <td class="py-2 text-[var(--muted-foreground)]">${{findings}}</td>
+        </tr>`;
+      }}).join("") || `<tr><td colspan="5" class="py-4 text-center text-[var(--muted-foreground)]">No Lean-verified cases.</td></tr>`;
+    }}
+
+    function renderFutureResolved() {{
+      document.getElementById("future-resolved-body").innerHTML = (FUTURE.resolved_faults || []).map(f => `
+        <tr>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(f.future_date || "—")}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(f.kind)}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(f.site)}}</td>
+          <td class="py-2 text-[var(--muted-foreground)]">${{esc(f.detail)}}</td>
+        </tr>`).join("") || `<tr><td colspan="4" class="py-4 text-center text-[var(--muted-foreground)]">No resolved faults.</td></tr>`;
+    }}
+
     // TAB 4: Mutations
     function renderMutations() {{
       const m = MUTATION_DATA;
@@ -937,6 +1124,10 @@ def main():
     renderBars("chart-domains", DOMAINS, "var(--primary)");
     renderBars("chart-cited", MOST_CITED, "var(--success)");
     renderBars("chart-actors", ACTORS, "var(--warning)");
+    renderBars("chart-broken", BROKEN_TARGETS, "var(--error)");
+    renderFutureLean();
+    renderFutureResolved();
+    routeFromHash();
   </script>
 </body>
 </html>
@@ -950,12 +1141,15 @@ def main():
     shutil.copyfile(ROOT / "results/featured.json", DOCS / "data/featured.json")
     shutil.copyfile(ROOT / "results/future_amendments.json", DOCS / "data/future_amendments.json")
 
-    # Also update Antigravity artifact copy if directory exists
-    if ARTIFACT.parent.exists():
-        ARTIFACT.write_text(html, encoding="utf-8")
+    extra = ""
+    if args.artifact_out is not None:
+        args.artifact_out.parent.mkdir(parents=True, exist_ok=True)
+        args.artifact_out.write_text(html, encoding="utf-8")
+        extra = f" + {args.artifact_out}"
 
-    print(f"Built docs/index.html ({len(html):,} bytes) + docs/data/* + updated artifact.")
+    print(f"Built docs/index.html ({len(html):,} bytes) + docs/data/*{extra}.")
 
 
 if __name__ == "__main__":
-    main()
+    cli_args = parse_args()  # argparse runs (and --help exits) before anything is written
+    main(cli_args)

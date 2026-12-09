@@ -8,3 +8,5 @@ results/summary_raw.json
 results/valid_refs.json
 tools/__pycache__/
 *.tmp
+__pycache__/
+.pytest_cache/

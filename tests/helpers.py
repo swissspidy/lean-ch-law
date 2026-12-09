@@ -11,12 +11,13 @@ import functools
 import json
 import os
 import re
+import shutil
 import subprocess
 import xml.sax.saxutils as saxutils
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path("/home/antigravity/lean-ch-law")
+REPO_ROOT = Path(os.environ.get("LEAN_CH_LAW_ROOT", Path(__file__).resolve().parent.parent))
 DATA_DIR = REPO_ROOT / "data"
 RESULTS_DIR = REPO_ROOT / "results"
 DOCS_DIR = REPO_ROOT / "docs"
@@ -24,7 +25,7 @@ CHLAW_DIR = REPO_ROOT / "ChLaw"
 TOOLS_DIR = REPO_ROOT / "tools"
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
 
-LEAN_BIN = Path("/home/antigravity/.local/lean4/bin/lean")
+LEAN_BIN = Path(os.environ.get("LEAN_BIN") or shutil.which("lean") or "lean")
 LEAN_LIB_PATH = REPO_ROOT / ".lake" / "build" / "lib" / "lean"
 
 AKN_NS = "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"

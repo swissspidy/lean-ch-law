@@ -13,721 +13,721 @@
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 1.79
+      "sec": 0.43
     },
     {
       "module": "Refs/Sr10.lean",
       "class": "mut-ref-path",
       "expected": "reject",
       "passed": true,
-      "sec": 1.49
+      "sec": 0.25
     },
     {
       "module": "Refs/Sr10.lean",
       "class": "mut-ref-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 0.94
+      "sec": 0.31
     },
     {
       "module": "Refs/Sr10.lean",
       "class": "mut-ref-src-path",
       "expected": "reject",
       "passed": true,
-      "sec": 1.13
+      "sec": 0.26
     },
     {
       "module": "Refs/Sr10.lean",
       "class": "mut-ref-src-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 1.0
+      "sec": 0.32
     },
     {
       "module": "Refs/Sr10.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 1.77
+      "sec": 0.38
     },
     {
       "module": "Refs/Sr11.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 0.93
+      "sec": 0.21
     },
     {
       "module": "Refs/Sr11.lean",
       "class": "mut-ref-path",
       "expected": "reject",
       "passed": true,
-      "sec": 1.01
+      "sec": 0.2
     },
     {
       "module": "Refs/Sr11.lean",
       "class": "mut-ref-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 0.99
+      "sec": 0.21
     },
     {
       "module": "Refs/Sr11.lean",
       "class": "mut-ref-src-path",
       "expected": "reject",
       "passed": true,
-      "sec": 1.11
+      "sec": 0.25
     },
     {
       "module": "Refs/Sr11.lean",
       "class": "mut-ref-src-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 1.06
+      "sec": 0.23
     },
     {
       "module": "Refs/Sr11.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 1.5
+      "sec": 0.23
     },
     {
       "module": "Refs/Sr12.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 13.27
+      "sec": 3.33
     },
     {
       "module": "Refs/Sr12.lean",
       "class": "mut-ref-path",
       "expected": "reject",
       "passed": true,
-      "sec": 12.11
+      "sec": 3.2
     },
     {
       "module": "Refs/Sr12.lean",
       "class": "mut-ref-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 13.11
+      "sec": 2.96
     },
     {
       "module": "Refs/Sr12.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 15.46
+      "sec": 3.34
     },
     {
       "module": "Refs/Sr14_0.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 17.98
+      "sec": 4.46
     },
     {
       "module": "Refs/Sr14_0.lean",
       "class": "mut-ref-path",
       "expected": "reject",
       "passed": true,
-      "sec": 16.36
+      "sec": 4.03
     },
     {
       "module": "Refs/Sr14_0.lean",
       "class": "mut-ref-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 13.36
+      "sec": 4.62
     },
     {
       "module": "Refs/Sr14_0.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 13.8
+      "sec": 4.25
     },
     {
       "module": "Refs/Sr14_1.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 8.36
+      "sec": 2.44
     },
     {
       "module": "Refs/Sr14_1.lean",
       "class": "mut-ref-path",
       "expected": "reject",
       "passed": true,
-      "sec": 7.52
+      "sec": 2.26
     },
     {
       "module": "Refs/Sr14_1.lean",
       "class": "mut-ref-idx",
       "expected": "reject",
       "passed": true,
-      "sec": 10.04
+      "sec": 2.43
     },
     {
       "module": "Refs/Sr14_1.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 10.94
+      "sec": 2.16
     },
     {
       "module": "Faults/Numbering.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 11.95
+      "sec": 3.08
     },
     {
       "module": "Faults/Numbering.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 11.98
+      "sec": 2.92
     },
     {
       "module": "Faults/Numbering.lean",
       "class": "mut-duplicate",
       "expected": "reject",
       "passed": true,
-      "sec": 1.58
+      "sec": 0.25
     },
     {
       "module": "Faults/Numbering.lean",
       "class": "mut-gap-order",
       "expected": "reject",
       "passed": true,
-      "sec": 2.09
+      "sec": 0.37
     },
     {
       "module": "Faults/Outdated.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 30.54
+      "sec": 6.3
     },
     {
       "module": "Faults/Outdated.lean",
       "class": "mut-inactive-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 3.64
+      "sec": 0.71
     },
     {
       "module": "Faults/Outdated.lean",
       "class": "mut-missing-art",
       "expected": "reject",
       "passed": true,
-      "sec": 4.91
+      "sec": 0.84
     },
     {
       "module": "Faults/Outdated.lean",
       "class": "mut-repealed-sr",
       "expected": "reject",
       "passed": true,
-      "sec": 5.15
+      "sec": 0.91
     },
     {
       "module": "Faults/Parity_2.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 3.87
+      "sec": 0.91
     },
     {
       "module": "Faults/Parity_2.lean",
       "class": "mut-lang-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 0.81
+      "sec": 0.22
     },
     {
       "module": "Faults/Parity_2.lean",
       "class": "mut-kind-mismatch",
       "expected": "reject",
       "passed": true,
-      "sec": 1.06
+      "sec": 0.34
     },
     {
       "module": "Faults/Parity_2.lean",
       "class": "mut-sr-mismatch",
       "expected": "reject",
       "passed": true,
-      "sec": 1.15
+      "sec": 0.29
     },
     {
       "module": "Faults/Parity_2.lean",
       "class": "mut-site-mismatch",
       "expected": "reject",
       "passed": true,
-      "sec": 1.03
+      "sec": 0.37
     },
     {
       "module": "Faults/RefSr5.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 8.93
+      "sec": 2.78
     },
     {
       "module": "Faults/RefSr5.lean",
       "class": "mut-missing-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 0.67
+      "sec": 0.21
     },
     {
       "module": "Faults/RefSr5.lean",
       "class": "mut-inactive-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 3.31
+      "sec": 1.0
     },
     {
       "module": "Faults/RefSr5.lean",
       "class": "mut-repealed-sr",
       "expected": "reject",
       "passed": true,
-      "sec": 1.04
+      "sec": 0.42
     },
     {
       "module": "Faults/RefSr5.lean",
       "class": "mut-dstsr-mismatch",
       "expected": "reject",
       "passed": true,
-      "sec": 0.95
+      "sec": 0.33
     },
     {
       "module": "Faults/RefSr6.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 22.09
+      "sec": 7.94
     },
     {
       "module": "Faults/RefSr6.lean",
       "class": "mut-missing-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 10.14
+      "sec": 2.83
     },
     {
       "module": "Faults/RefSr6.lean",
       "class": "mut-inactive-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 7.73
+      "sec": 2.72
     },
     {
       "module": "Faults/RefSr6.lean",
       "class": "mut-missing-art",
       "expected": "reject",
       "passed": true,
-      "sec": 11.67
+      "sec": 2.71
     },
     {
       "module": "Faults/RefSr6.lean",
       "class": "mut-repealed-sr",
       "expected": "reject",
       "passed": true,
-      "sec": 9.85
+      "sec": 3.22
     },
     {
       "module": "Faults/RefSr6.lean",
       "class": "mut-missing-sr",
       "expected": "reject",
       "passed": true,
-      "sec": 25.44
+      "sec": 13.47
     },
     {
       "module": "Faults/Wording_0.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 137.84
+      "sec": 44.92
     },
     {
       "module": "Faults/Wording_0.lean",
       "class": "mut-parens",
       "expected": "reject",
       "passed": true,
-      "sec": 83.39
+      "sec": 40.23
     },
     {
       "module": "Faults/Wording_0.lean",
       "class": "mut-guillemets",
       "expected": "reject",
       "passed": true,
-      "sec": 87.9
+      "sec": 39.62
     },
     {
       "module": "Faults/Parity_1.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 57.27
+      "sec": 22.38
     },
     {
       "module": "Faults/Parity_1.lean",
       "class": "mut-lang-art",
       "expected": "reject",
       "passed": true,
-      "sec": 43.8
+      "sec": 19.39
     },
     {
       "module": "Faults/Parity_1.lean",
       "class": "mut-lang-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 45.1
+      "sec": 21.08
     },
     {
       "module": "BillLint/Demo.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 1.43
+      "sec": 1.32
     },
     {
       "module": "BillLint/Demo.lean",
       "class": "mut-demo-revised",
       "expected": "reject",
       "passed": true,
-      "sec": 1.63
+      "sec": 1.06
     },
     {
       "module": "BillLint/Demo.lean",
       "class": "mut-demo-count",
       "expected": "reject",
       "passed": true,
-      "sec": 1.55
+      "sec": 1.53
     },
     {
       "module": "BillLint/Upcoming.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 20.51
+      "sec": 8.63
     },
     {
       "module": "BillLint/Upcoming.lean",
       "class": "neutral",
       "expected": "pass",
       "passed": true,
-      "sec": 20.24
+      "sec": 8.46
     },
     {
       "module": "BillLint/Upcoming.lean",
       "class": "mut-upcoming-count",
       "expected": "reject",
       "passed": true,
-      "sec": 19.37
+      "sec": 9.17
     },
     {
       "module": "BillLint/Upcoming.lean",
       "class": "mut-upcoming-exact",
       "expected": "reject",
       "passed": true,
-      "sec": 18.22
+      "sec": 8.28
     },
     {
       "module": "BillLint/Upcoming.lean",
       "class": "mut-upcoming-clean",
       "expected": "reject",
       "passed": true,
-      "sec": 17.03
+      "sec": 8.37
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 1.18
+      "sec": 0.35
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 4.0
+      "sec": 1.24
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 1.03
+      "sec": 0.39
     },
     {
       "module": "Kernel/Norm.lean",
       "class": "control",
       "expected": "pass",
       "passed": true,
-      "sec": 0.87
+      "sec": 0.29
     },
     {
       "module": "Kernel/Basic.lean",
       "class": "mut-kernel-ref-src-repealed",
       "expected": "reject",
       "passed": true,
-      "sec": 0.56
+      "sec": 0.23
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-mechanical",
       "expected": "reject",
       "passed": true,
-      "sec": 0.35
+      "sec": 0.21
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-reading",
       "expected": "reject",
       "passed": true,
-      "sec": 0.33
+      "sec": 0.23
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-lang-ref",
       "expected": "reject",
       "passed": true,
-      "sec": 0.56
+      "sec": 0.21
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-lang-num",
       "expected": "reject",
       "passed": true,
-      "sec": 0.34
+      "sec": 0.22
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-unparsed-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 0.34
+      "sec": 0.16
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-missing-sub-exists",
       "expected": "reject",
       "passed": true,
-      "sec": 0.42
+      "sec": 0.19
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-inactive-sub-live",
       "expected": "reject",
       "passed": true,
-      "sec": 0.35
+      "sec": 0.19
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-inactive-nyif-art",
       "expected": "reject",
       "passed": true,
-      "sec": 0.34
+      "sec": 0.23
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-inactive-nyif-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 0.37
+      "sec": 0.19
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-lang-relabel",
       "expected": "reject",
       "passed": true,
-      "sec": 0.35
+      "sec": 0.19
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-part-mismatch",
       "expected": "reject",
       "passed": true,
-      "sec": 0.36
+      "sec": 0.2
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-site-wrong-art",
       "expected": "reject",
       "passed": true,
-      "sec": 0.63
+      "sec": 0.25
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-dup-unparsed",
       "expected": "reject",
       "passed": true,
-      "sec": 0.34
+      "sec": 0.18
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-inact-unparsed",
       "expected": "reject",
       "passed": true,
-      "sec": 0.35
+      "sec": 0.2
     },
     {
       "module": "Kernel/Basic.lean",
       "class": "mut-kernel-missing-lang",
       "expected": "reject",
       "passed": true,
-      "sec": 0.33
+      "sec": 0.18
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-site-wrong-sub",
       "expected": "reject",
       "passed": true,
-      "sec": 0.48
+      "sec": 0.24
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-gap-reversed-digits",
       "expected": "reject",
       "passed": true,
-      "sec": 0.39
+      "sec": 0.18
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-gap-leading-zero",
       "expected": "reject",
       "passed": true,
-      "sec": 0.36
+      "sec": 0.19
     },
     {
       "module": "Kernel/Index.lean",
       "class": "mut-kernel-wrong-bucket",
       "expected": "reject",
       "passed": true,
-      "sec": 0.38
+      "sec": 0.18
     },
     {
       "module": "Kernel/Index.lean",
       "class": "mut-kernel-empty-bucket",
       "expected": "reject",
       "passed": true,
-      "sec": 0.34
+      "sec": 0.18
     },
     {
       "module": "Kernel/Index.lean",
       "class": "mut-kernel-other-known",
       "expected": "reject",
       "passed": true,
-      "sec": 0.37
+      "sec": 0.18
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-guillemet-not-parens",
       "expected": "reject",
       "passed": true,
-      "sec": 0.87
+      "sec": 0.39
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-parens-wrong-site",
       "expected": "reject",
       "passed": true,
-      "sec": 0.59
+      "sec": 0.25
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-parens-wrong-quote",
       "expected": "reject",
       "passed": true,
-      "sec": 0.46
+      "sec": 0.24
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-guillemets-wrong-art",
       "expected": "reject",
       "passed": true,
-      "sec": 0.43
+      "sec": 0.24
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-langart-part-omitted",
       "expected": "reject",
       "passed": true,
-      "sec": 0.52
+      "sec": 0.25
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-single-act-dstsr",
       "expected": "reject",
       "passed": true,
-      "sec": 0.42
+      "sec": 0.22
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-site-art-prefix",
       "expected": "reject",
       "passed": true,
-      "sec": 0.47
+      "sec": 0.26
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-broken-ingress-bad-site",
       "expected": "reject",
       "passed": true,
-      "sec": 0.59
+      "sec": 0.26
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-gap-leading-slash",
       "expected": "reject",
       "passed": true,
-      "sec": 0.36
+      "sec": 0.2
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-part-spoof",
       "expected": "reject",
       "passed": true,
-      "sec": 0.53
+      "sec": 0.24
     },
     {
       "module": "Kernel/Index.lean",
       "class": "mut-kernel-noncanonical-sr",
       "expected": "reject",
       "passed": true,
-      "sec": 0.38
+      "sec": 0.19
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-part-double-space",
       "expected": "reject",
       "passed": true,
-      "sec": 0.56
+      "sec": 0.28
     },
     {
       "module": "Kernel/Index.lean",
       "class": "mut-kernel-noncanonical-artnum",
       "expected": "reject",
       "passed": true,
-      "sec": 0.37
+      "sec": 0.17
     },
     {
       "module": "Kernel/Fault.lean",
       "class": "mut-kernel-site-tab",
       "expected": "reject",
       "passed": true,
-      "sec": 0.48
+      "sec": 0.24
     },
     {
       "module": "Kernel/Index.lean",
       "class": "mut-kernel-leading-zero-artnum",
       "expected": "reject",
       "passed": true,
-      "sec": 0.36
+      "sec": 0.17
     }
   ]
 }

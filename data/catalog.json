@@ -1,13 +1,13 @@
 {
-  "fetched_at": "2026-12-08T13:30:43.351380+00:00",
+  "fetched_at": "2026-12-09T10:00:26.808181+00:00",
   "ref_date": "2026-12-08",
   "stats": {
     "active_total": 5364,
     "active_domestic": 2163,
     "active_federal": 2137,
     "active_cantonal_constitutions": 26,
-    "active_federal_with_de_xml": 2126,
-    "active_federal_with_all3_xml": 2126,
+    "active_federal_with_de_xml": 2128,
+    "active_federal_with_all3_xml": 2128,
     "active_federal_with_future_xml": 214,
     "repealed_only_srs": 3609,
     "not_yet_in_force_srs": 70,
@@ -31236,9 +31236,9 @@
       },
       "consolidation_date": "2024-01-01",
       "future_xml": {
-        "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2001/487/20270101/de/xml/fedlex-data-admin-ch-eli-cc-2001-487-20270101-de-xml.xml",
-        "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2001/487/20270101/fr/xml/fedlex-data-admin-ch-eli-cc-2001-487-20270101-fr-xml.xml",
-        "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2001/487/20270101/it/xml/fedlex-data-admin-ch-eli-cc-2001-487-20270101-it-xml.xml"
+        "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2001/487/20270101/de/xml/fedlex-data-admin-ch-eli-cc-2001-487-20270101-de-xml-1.xml",
+        "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2001/487/20270101/fr/xml/fedlex-data-admin-ch-eli-cc-2001-487-20270101-fr-xml-1.xml",
+        "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2001/487/20270101/it/xml/fedlex-data-admin-ch-eli-cc-2001-487-20270101-it-xml-1.xml"
       },
       "future_date": "2027-01-01"
     },
@@ -52784,9 +52784,9 @@
         "it": "OIQ-DFGP"
       },
       "xml": {
-        "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2012/608/20250101/de/xml/fedlex-data-admin-ch-eli-cc-2012-608-20250101-de-xml-8.xml",
-        "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2012/608/20250101/fr/xml/fedlex-data-admin-ch-eli-cc-2012-608-20250101-fr-xml-8.xml",
-        "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2012/608/20250101/it/xml/fedlex-data-admin-ch-eli-cc-2012-608-20250101-it-xml-8.xml"
+        "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2012/608/20250101/de/xml/fedlex-data-admin-ch-eli-cc-2012-608-20250101-de-xml-9.xml",
+        "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2012/608/20250101/fr/xml/fedlex-data-admin-ch-eli-cc-2012-608-20250101-fr-xml-9.xml",
+        "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2012/608/20250101/it/xml/fedlex-data-admin-ch-eli-cc-2012-608-20250101-it-xml-9.xml"
       },
       "consolidation_date": "2025-01-01",
       "future_xml": {},
@@ -71586,15 +71586,19 @@
       "status": "inForce",
       "status_code": "0",
       "date_entry": "2022-03-04",
-      "date_end": "",
+      "date_end": "2026-12-31",
       "titles": {
         "de": "Verordnung vom 4. März 2022 über Massnahmen im Zusammenhang mit der Situation in der Ukraine",
         "fr": "Ordonnance du 4 mars 2022 instituant des mesures en lien avec la situation en Ukraine",
         "it": "Ordinanza del 4 marzo 2022 che istituisce provvedimenti in relazione alla situazione in Ucraina"
       },
       "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
+      "xml": {
+        "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/151/20261208/de/xml/fedlex-data-admin-ch-eli-cc-2022-151-20261208-de-xml.xml",
+        "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/151/20261208/fr/xml/fedlex-data-admin-ch-eli-cc-2022-151-20261208-fr-xml.xml",
+        "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/151/20261208/it/xml/fedlex-data-admin-ch-eli-cc-2022-151-20261208-it-xml.xml"
+      },
+      "consolidation_date": "2026-12-08",
       "future_xml": {},
       "future_date": ""
     },
@@ -121148,7 +121152,7 @@
       "status": "inForce",
       "status_code": "0",
       "date_entry": "1892-01-01",
-      "date_end": "",
+      "date_end": "2028-12-31",
       "titles": {
         "de": "Bundesgesetz vom 11. April 1889 über Schuldbetreibung und Konkurs (SchKG)",
         "fr": "Loi fédérale du 11 avril 1889 sur la poursuite pour dettes et la faillite (LP)",
@@ -121159,8 +121163,12 @@
         "fr": "LP",
         "it": "LEF"
       },
-      "xml": {},
-      "consolidation_date": "",
+      "xml": {
+        "de": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/11/529_488_529/20260101/de/xml/fedlex-data-admin-ch-eli-cc-11-529_488_529-20260101-de-xml-3.xml",
+        "fr": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/11/529_488_529/20260101/fr/xml/fedlex-data-admin-ch-eli-cc-11-529_488_529-20260101-fr-xml-3.xml",
+        "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/11/529_488_529/20260101/it/xml/fedlex-data-admin-ch-eli-cc-11-529_488_529-20260101-it-xml-3.xml"
+      },
+      "consolidation_date": "2026-01-01",
       "future_xml": {},
       "future_date": ""
     },

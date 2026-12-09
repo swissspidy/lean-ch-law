@@ -534,7 +534,21 @@ def test_f08_extract_all_cited_art_nums_joins_spaced_latin_suffixes():
 def test_f08_live_trilingual_ref_mismatch_fps_eliminated(faults_raw, sr: str, art_num: str, desc: str):
     """REQ-20.6: All documented trilingualRefMismatch false positives are eliminated."""
     hits = find_faults(faults_raw, sr=sr, kind="trilingualRefMismatch", art_num=art_num)
+    hits = [h for h in hits if h.get("site") not in _KNOWN_TRUE_POSITIVE_SITES]
     assert hits == [], f"trilingualRefMismatch FP still present ({desc}): {hits}"
+
+
+# Sites in the FP regression list above that later became genuine findings. SR 142.204 Art. 34
+# Abs. 1 Bst. e: AS 2026 240 amends only Art. 34b Abs. 1 (intro + Bst. e, Visa Code), but the
+# German SR consolidation of 2026-06-12 also wrote that text over Art. 34 Abs. 1 (EES list), so DE
+# cites Visa Code Art. 36 Abs. 2a where FR/IT correctly cite EES Art. 50 par. 4.
+_KNOWN_TRUE_POSITIVE_SITES = {"SR 142.204 Art. 34 (1/e)"}
+
+
+def test_f08_vev_art_34_de_consolidation_overwrite_detected(faults_raw):
+    """The VEV Art. 34 Abs. 1 Bst. e DE consolidation error (see above) is flagged."""
+    hits = find_faults(faults_raw, sr="142.204", kind="trilingualRefMismatch", art_num="34")
+    assert any(h.get("site") == "SR 142.204 Art. 34 (1/e)" for h in hits), hits
 
 
 def test_f08_ch04_sr_831_20_art_64a_live_detected(faults_public):

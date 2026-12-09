@@ -224,6 +224,13 @@ def test_t2_extract_all_cited_art_nums_empty_and_no_articles():
 # ============================================================================
 
 
+def test_t2_extract_quantities_skips_ambiguous_uncompleted_age_ordinal():
+    """F09 negative: "ab dem 18. Altersjahr" (from the start of the 18th year of life, i.e. age 17)
+    is deliberately not read as 18 years: FR/IT render it as "17 ans" / "17 anni", so extracting it
+    would create trilingualNumMismatch false positives."""
+    assert "years:18" not in parse_akn.extract_quantities("ab dem 18. Altersjahr")
+
+
 @pytest.mark.parametrize(
     ("text", "expected_exact", "forbidden"),
     [
@@ -232,7 +239,7 @@ def test_t2_extract_all_cited_art_nums_empty_and_no_articles():
         ("9 fr 60", "chf:9.6", ["chf:60"]),
         ("innerhalb von 1,5 Tagen", "days:1.5", []),
         ("pendant vingt-cinq ans", "years:25", []),
-        ("ab dem 18. Altersjahr", "years:18", []),
+        ("nach Vollendung des 18. Altersjahrs", "years:18", []),
         ("pendant quatre années", "years:4", []),
         ("fino a un milione di franchi", "chf:1000000", []),
     ],

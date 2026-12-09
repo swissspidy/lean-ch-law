@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "teamwork/**", "claude/**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_corpus:
+        description: "Fetch the full Fedlex corpus and run the complete pipeline + test suite"
+        type: boolean
+        default: false
+  schedule:
+    # Weekly full-corpus run (Fedlex changes over time).
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lean kernel, audit, mutation harness, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FULL_CORPUS: ${{ github.event_name == 'schedule' || inputs.full_corpus == true }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Install elan + Lean toolchain (from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake build
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'ChLaw/**/*.lean', 'ChLaw.lean') }}
+          restore-keys: |
+            lake-${{ runner.os }}-
+
+      - name: Fetch & regenerate full corpus (scheduled / on demand)
+        if: env.FULL_CORPUS == 'true'
+        run: |
+          python3 tools/fetch_fedlex.py --mode all --future --workers 32
+          python3 tools/parse_akn.py
+          python3 tools/parse_akn.py --xml-dir data/xml_future --parsed-dir data/parsed_future
+          python3 tools/detect_faults.py
+          python3 tools/lint_upcoming.py
+          python3 tools/emit_lean.py
+          echo "LEAN_CH_LAW_REQUIRE_CORPUS=1" >> "$GITHUB_ENV"
+
+      # Without the (gitignored) Fedlex corpus, audit.sh checks Lean <-> JSON parity against the
+      # committed exports and pytest skips the corpus-dependent tests. With FULL_CORPUS every
+      # check runs against freshly fetched data and a missing corpus is a hard failure.
+      - name: Lean build + static audit (no sorry / native_decide / axioms)
+        run: bash tools/audit.sh
+
+      - name: Proof mutation harness
+        run: python3 tools/mutate_test.py
+
+      - name: Mutation harness restored every Lean file
+        run: git diff --exit-code -- ChLaw
+
+      - name: Test suite
+        run: python3 -m pytest tests -q -p no:cacheprovider -rs
+
+      - name: Report drift between fresh Fedlex data and the committed tree
+        if: env.FULL_CORPUS == 'true'
+        run: |
+          python3 tools/export_results.py
+          python3 tools/build_explorer.py
+          git diff --stat -- ChLaw results docs || true

@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Callable
 
 import pytest
 
-REPO_ROOT = Path("/home/antigravity/lean-ch-law")
+REPO_ROOT = Path(os.environ.get("LEAN_CH_LAW_ROOT", Path(__file__).resolve().parent.parent))
 TOOLS_DIR = REPO_ROOT / "tools"
 TESTS_DIR = REPO_ROOT / "tests"
 
@@ -41,6 +42,48 @@ def pytest_configure(config: pytest.Config) -> None:
         "markers",
         "tier5: White-box Challenger adversarial tests (reserved for M4)",
     )
+
+
+_CORPUS_FIXTURES = {"faults_raw", "parsed_act_loader"}
+_CORPUS_MARKERS = ("faults_raw", "summary_raw", "valid_refs", "data/parsed", "data\" / \"parsed",
+                   "\"parsed", "parsed_future", "xml_future", "data/xml")
+
+
+def _corpus_available() -> bool:
+    return (REPO_ROOT / "results" / "faults_raw.json").exists() and (
+        REPO_ROOT / "data" / "parsed" / "de"
+    ).is_dir()
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    """Skip tests that need the gitignored Fedlex corpus when it has not been built.
+
+    The corpus (data/xml*, data/parsed*, results/faults_raw.json, ...) is produced by
+    the fetch/parse/detect pipeline and is not committed. On a fresh checkout (e.g. the
+    fast CI job) those tests are skipped; set LEAN_CH_LAW_REQUIRE_CORPUS=1 to turn the
+    skip into a hard failure (the full-corpus CI job and the M4 gate do this).
+    """
+    if _corpus_available():
+        return
+    if os.environ.get("LEAN_CH_LAW_REQUIRE_CORPUS") == "1":
+        raise pytest.UsageError(
+            "LEAN_CH_LAW_REQUIRE_CORPUS=1 but the Fedlex corpus is missing "
+            "(run fetch_fedlex.py / parse_akn.py / detect_faults.py first)"
+        )
+    import inspect
+
+    skip = pytest.mark.skip(reason="needs the gitignored Fedlex corpus (run the full pipeline)")
+    for item in items:
+        needs = bool(_CORPUS_FIXTURES & set(getattr(item, "fixturenames", ())))
+        if not needs:
+            fn = getattr(item, "function", None)
+            try:
+                src = inspect.getsource(fn) if fn else ""
+            except (OSError, TypeError):
+                src = ""
+            needs = any(m in src for m in _CORPUS_MARKERS)
+        if needs:
+            item.add_marker(skip)
 
 
 def _load_json_safe(path: Path) -> Any:
