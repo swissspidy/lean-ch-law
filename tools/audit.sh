@@ -656,6 +656,12 @@ def _strip_lean(text: str) -> str:
         elif two == "--":
             j = text.find("\n", i)
             i = n if j < 0 else j
+        elif text[i] == "'" and re.match(r"'(?:\\.|[^'\\\n])'", text[i:i + 4]):
+            # Lean character literal ('"', '\'', 'a'): copy verbatim so a quote inside it is not
+            # read as the start of a string literal
+            m_ch = re.match(r"'(?:\\.|[^'\\\n])'", text[i:i + 4])
+            out.append(m_ch.group(0))
+            i += len(m_ch.group(0))
         elif text[i] == '"':
             j = i + 1
             while j < n and text[j] != '"':

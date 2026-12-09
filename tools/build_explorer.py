@@ -565,8 +565,9 @@ def main(args: argparse.Namespace) -> None:
         <div>
           <h3 class="text-sm font-semibold">Repeal Impact: Who Still Points at Repealed Provisions</h3>
           <p class="text-xs text-[var(--muted-foreground)] mt-1">{ri_sum.get("repealed_targets", 0):,} provisions repealed by scheduled consolidations;
-            {ri_sum.get("impacted_provisions", 0):,} live provisions cite them or rest on them (Ingress), of which
-            <strong>{ri_sum.get("breaks", 0):,} still break</strong> once all scheduled consolidations apply
+            {ri_sum.get("impacted_provisions", 0):,} citations of them (citing provision × repealed target) from
+            {ri_sum.get("impacted_source_provisions", 0):,} live provisions or Ingresses, of which
+            <strong>{ri_sum.get("breaks", 0):,} still break</strong> ({ri_sum.get("breaks_source_provisions", 0):,} provisions) once all scheduled consolidations apply
             ({ri_sum.get("breaks_not_caught_by_lint", 0):,} not caught by the reference detectors above).
             The rest are updated by the caller's own consolidation, expire first, or are kept by transitional clauses.
             <code>RepealImpact.lean</code> checks the citation matching per act by <code>decide</code> ({ri_sum.get("lean_theorems", 0):,} theorems);

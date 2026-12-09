@@ -281,6 +281,22 @@ def emit_upcoming_lean(
     * Real strictly clean upcoming consolidations (0 introduced faults across ALL fault kinds,
       no repealed/removed provisions) checked against non-empty live cross-references.
     """
+    # Live baseline references (current corpus, main body). A breakage is only modelled as a proof
+    # if the citation it breaks already exists here; a citation the caller adds in its own future
+    # text is not a baseline reference and stays an extracted finding.
+    baseline_dst_paths: dict[tuple[str, str, str, str, str], set[str]] = defaultdict(set)
+    for r in valid_refs:
+        if r.get("src_part", "") == "" and r.get("dst_part", "") == "":
+            baseline_dst_paths[(r["src_sr"], r["src_art"], r.get("src_path", ""), r["dst_sr"], r["dst_art"])].add(
+                r.get("dst_path", "")
+            )
+
+    def _in_baseline(src_sr_: str, src_art_: str, src_path_: str, dst_sr_: str, dst_art_: str, dst_path_: str) -> bool:
+        """Same source provision already cites the broken target (the repealed path or a part of it)."""
+        paths = baseline_dst_paths.get((src_sr_, src_art_, src_path_, dst_sr_, dst_art_), set())
+        return any(p == dst_path_ or not dst_path_ or p.startswith(dst_path_ + "/") for p in paths)
+    skipped_not_in_baseline: list[tuple] = []
+
     broken_by_target: dict[str, list[dict]] = defaultdict(list)
     for f in introduced_refs:
         ev = f.get("evidence", {})
@@ -370,6 +386,9 @@ def emit_upcoming_lean(
                 continue
 
             src_path = _extract_src_path(f.get("site", ""), src_art)
+            if not _in_baseline(src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path):
+                skipped_not_in_baseline.append((src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path))
+                continue
             fut_dst_art = fut_t_lookup.get(dst_art["num"].lower())
             fut_sub_status = {p: st for p, st in fut_dst_art.get("subs", [])} if fut_dst_art else {}
 
@@ -654,6 +673,8 @@ def emit_upcoming_lean(
 
     lines.append("end ChLaw.BillLint.Upcoming")
     write_now_if_changed(out_path, "\n".join(lines) + "\n")
+    if skipped_not_in_baseline:
+        print(f"Upcoming.lean: {len(skipped_not_in_baseline)} breaking citations not in the live baseline (not modelled as proofs): {skipped_not_in_baseline[:5]}")
     return verified_cases, verified_fault_keys
 
 

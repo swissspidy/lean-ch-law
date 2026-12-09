@@ -3,21 +3,21 @@
   "acts_trilingual": 2128,
   "articles_de": 74408,
   "subdivisions_de": 277323,
-  "total_faults": 842,
+  "total_faults": 843,
   "by_basis": {
     "extracted": 146,
     "mechanical": 49,
-    "proved": 647
+    "proved": 648
   },
   "by_family": {
     "numbering": 9,
-    "outdated": 73,
+    "outdated": 74,
     "parity": 350,
     "reference": 392,
     "wording": 18
   },
   "by_kind": {
-    "brokenIngress": 25,
+    "brokenIngress": 26,
     "danglingRef": 139,
     "designationGap": 2,
     "duplicateDesignation": 7,
@@ -159,7 +159,7 @@
       }
     ]
   },
-  "elapsed_sec": 55.06,
+  "elapsed_sec": 55.27,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,

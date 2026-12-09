@@ -5953,6 +5953,8 @@
       "target_acts": 76,
       "targets_with_inbound": 51,
       "impacted_provisions": 89,
+      "impacted_source_provisions": 79,
+      "breaks_source_provisions": 16,
       "by_via": {
         "citation": 85,
         "ingress": 4
@@ -5968,8 +5970,8 @@
       "breaks": 19,
       "breaks_cross_act": 17,
       "ingress_loses_all_bases": 1,
-      "breaks_caught_by_lint": 18,
-      "breaks_not_caught_by_lint": 1,
+      "breaks_caught_by_lint": 16,
+      "breaks_not_caught_by_lint": 3,
       "lean_theorems": 74
     },
     "targets": [
@@ -6573,7 +6575,7 @@
         "target": "SR 741.013 Art. 44 Abs. 1",
         "future_date": "2027-01-01",
         "same_act": false,
-        "caught_by_lint": true,
+        "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
       },
       {
@@ -6589,7 +6591,7 @@
         "target": "SR 741.013 Art. 44 Abs. 1/d",
         "future_date": "2027-01-01",
         "same_act": false,
-        "caught_by_lint": true,
+        "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
       },
       {
@@ -7813,5 +7815,5 @@
       }
     ]
   },
-  "elapsed_sec": 58.56
+  "elapsed_sec": 57.44
 }

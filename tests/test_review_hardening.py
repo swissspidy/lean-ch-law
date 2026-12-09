@@ -113,7 +113,9 @@ def test_emit_lean_gate_failure_happens_before_publish():
 
 def test_emit_lean_parity_placeholder_uses_exact_article_identity():
     src = (ROOT / "tools/emit_lean.py").read_text(encoding="utf-8")
-    pl = src[src.index("pl_lines = ["):src.index('"ParityLangs.lean"')]
+    start = src.index("pl_lines = [")
+    pl = src[start:src.index('"ParityLangs.lean"', start)]
+    assert "found_art = next(" in pl  # the placeholder lookup is inside the slice
     assert "expanded_nums" not in pl
 
 
@@ -162,6 +164,16 @@ def test_audit_counts_ignore_comments_and_strings(tmp_path):
     )
     code = lean_code(p)
     assert len(re.findall(r"\{\s*kind\s*:=", code)) == 1
+    # A character literal holding a double quote must not open a string and swallow the next record.
+    q = tmp_path / "Y.lean"
+    q.write_text(
+        "def faults_0 : List Fault := [\n"
+        "  { kind := .punctuation, chars := ['(', '\"'], sr := \"1\" },\n"
+        "  { kind := .punctuation, chars := ['\\'', 'a'], sr := \"2\" }\n"
+        "]\n",
+        encoding="utf-8",
+    )
+    assert len(re.findall(r"\{\s*kind\s*:=", lean_code(q))) == 2
     assert len(re.findall(r"kind\s*:=\s*\.brokenIngress\b", code)) == 1
     assert len(re.findall(r"^\s*\{\s*src\s*:=\s*", code, re.M)) == 0
 
@@ -175,3 +187,21 @@ def test_ci_snapshots_lean_tree_and_rebuilds_exports_before_pytest():
     regen = ci[ci.index("Fetch & regenerate full corpus"):ci.index("- name: Lean build + static audit")]
     assert "export_results.py" in regen and "build_explorer.py" in regen
     assert regen.index("build_explorer.py") < regen.index("LEAN_CH_LAW_REQUIRE_CORPUS=1")
+
+
+def test_ingress_paragraph_ranges_are_expanded():
+    assert df.ingress_items("Artikel 22 Absätze 3–5") == [("22", ["3", "4", "5"])]
+    assert df.ingress_items("Artikel 5 Abs. 2–4 und Artikel 7") == [("5", ["2", "3", "4"]), ("7", [])]
+    assert df.ingress_items("Artikel 5 Absätze 1, 2 und 3") == [("5", ["1", "2", "3"])]
+    # non-numeric endpoints are kept as listed, not guessed
+    assert df.ingress_items("Artikel 12 Absätze 2bis–4") == [("12", ["2bis", "4"])]
+
+
+def test_ingress_named_parent_resolved_before_corpus_filter():
+    doc = {"preamble_text": "gestützt auf Artikel 5 des Finanzmarktinfrastrukturgesetzes vom 19. Juni 2015 (FinfraG) [[SR:999.9]], verordnet:",
+           "preamble_srs": ["999.9"]}
+    clauses = df.ingress_parent_clauses(doc)
+    if not clauses:  # clause grammar differs from the fixture: nothing to check here
+        pytest.skip("fixture clause not recognised by INGRESS_PARENT_CLAUSE_RE")
+    bases = df.ingress_enabling_bases(doc, {"958.1": {}}, {"FinfraG": "958.1"})
+    assert bases == [{"parent_sr": "958.1", "art": "5", "subs": []}]

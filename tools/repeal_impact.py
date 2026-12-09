@@ -38,12 +38,21 @@ from pathlib import Path
 import detect_faults as df
 from emit_lean import lean_str, write_now_if_changed
 
+_LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+# Article token as the parser accepts it: "3", "3a", "3bis", and spaced "3 ter" / "3a bis".
+_ART_TOK = rf"\d+[a-z]?(?:\s*{_LATIN}\b)?"
 _RANGE_END_RE = re.compile(
-    r"(\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)\s*"
-    r"(?:–|-|\bbis\b|\bà\b|\ba\b)\s*"
-    r"(\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)",
+    rf"({_ART_TOK})\s*(?:–|-|\bbis\b|\bà\b|\ba\b)\s*({_ART_TOK})",
     re.IGNORECASE,
 )
+# "Artikel 3 und 5", "Art. 3, 7 und 9", "articles 3 et 5", "articoli 3 e 5": explicitly listed
+# articles that the parser folds into one citation record (dst_art = first). Not used when the
+# citation names a paragraph (then "und 5" lists paragraphs, not articles).
+_ART_LIST_RE = re.compile(
+    rf"^\s*(?:Art(?:ikel|icles?|icoli|icolo|\.)?)\s*({_ART_TOK})((?:\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*{_ART_TOK})+)",
+    re.IGNORECASE,
+)
+_SUB_MARKER_RE = re.compile(r"\b(?:Abs\.|Absatz|Absätze|al\.|alinéa|cpv\.|capoverso|Bst\.|let\.|lett\.|Ziff\.|ch\.|n\.)", re.IGNORECASE)
 
 
 def _norm(x: str) -> str:
@@ -51,14 +60,23 @@ def _norm(x: str) -> str:
 
 
 def _endpoints(cit: dict) -> list[tuple[str, str]]:
-    """(article, sub-path) endpoints a citation names. A range adds its end article (no sub)."""
+    """(article, sub-path) endpoints a citation names. A range adds its end article (no sub); an
+    explicit article list ("Artikel 3 und 5") adds every listed article."""
     eps = [(_norm(cit.get("dst_art", "")), cit.get("dst_sub", "") or "")]
+    raw = cit.get("raw", "")
     if cit.get("is_range"):
-        m = _RANGE_END_RE.search(cit.get("raw", ""))
+        m = _RANGE_END_RE.search(raw)
         if m and _norm(m.group(1)) == eps[0][0]:
             end = _norm(m.group(2))
             if end != eps[0][0]:
                 eps.append((end, ""))
+    elif not eps[0][1] and not _SUB_MARKER_RE.search(raw):
+        m = _ART_LIST_RE.search(raw)
+        if m and _norm(m.group(1)) == eps[0][0]:
+            for tok in re.findall(_ART_TOK, m.group(2), re.IGNORECASE):
+                t = _norm(tok)
+                if t and (t, "") not in eps:
+                    eps.append((t, ""))
     return [e for e in eps if e[0]]
 
 
@@ -109,18 +127,48 @@ def compute_repeal_impact(
     fdate = {sr: active.get(sr, {}).get("future_date", "") or "" for sr in active}
     fut_index = {sr: _art_index(doc) for sr, doc in fut_de.items()}
 
-    # Introduced reference faults (post-consolidation world) keyed by caller article + target act,
-    # used to cross-check that every `breaks` citation is also caught by the reference detectors.
-    intro_keys: set[tuple[str, str, str, str]] = set()
+    # Introduced reference faults (post-consolidation world), used to cross-check that every `breaks`
+    # citation is also caught by the reference detectors. Keyed by caller article + target act, with
+    # the articles the fault's resolved target covers (a "47und48" repeal stub covers 47 and 48) and
+    # its subdivision path, so a finding only counts for the repealed provision it is actually about.
+    def _covered_arts(dst_sr: str, dst_art: str) -> set[str]:
+        out = {_norm(dst_art)}
+        for docs in (fut_de, cur_de):
+            for a in (docs.get(dst_sr) or {}).get("articles", []):
+                if _norm(a["num"]) == _norm(dst_art) and a.get("part", "") == "":
+                    out |= {_norm(x) for x in a.get("expanded_nums", [])}
+        return out
+
+    intro_refs: dict[tuple[str, str, str, str], list[tuple[set[str], str]]] = defaultdict(list)
     for f in introduced:
         if f.get("family") != "reference":
             continue
         ev = f.get("evidence", {})
-        intro_keys.add((f["sr"], _norm(f.get("art_num", "")), f.get("part", ""), ev.get("dst_sr") or f.get("dst_sr", "")))
+        d_sr = ev.get("dst_sr") or f.get("dst_sr", "")
+        intro_refs[(f["sr"], _norm(f.get("art_num", "")), f.get("part", ""), d_sr)].append(
+            (_covered_arts(d_sr, ev.get("dst_art", "")), ev.get("path", "") or "")
+        )
+
+    def caught_by_lint(src_sr: str, src_art: str, part: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
+        for arts, path in intro_refs.get((src_sr, src_art, part, dst_sr), []):
+            if t_art not in arts:
+                continue
+            # whole-article target; or the finding is on the repealed path or a part of it
+            if not t_sub or path == t_sub or path.startswith(t_sub + "/"):
+                return True
+        return False
     intro_ingress = {
         (f["sr"], f.get("evidence", {}).get("dst_sr") or f.get("dst_sr", ""))
         for f in introduced if f.get("kind") == "brokenIngress"
     }
+
+    def earlier_unpublished(src_sr: str, cdate: str, tdate: str) -> str:
+        """Date of a scheduled caller consolidation before its published future text (cdate) and on or
+        before the repeal (tdate) for which Fedlex has no text yet, else ''."""
+        nxt = active.get(src_sr, {}).get("next_consolidation_date", "") or ""
+        if nxt and cdate and tdate and nxt < cdate and nxt <= tdate:
+            return nxt
+        return ""
 
     def unchanged_caller_status(src_sr: str, tdate: str) -> tuple[str, str]:
         """Status of a caller that has no scheduled consolidation text of its own."""
@@ -137,32 +185,52 @@ def compute_repeal_impact(
             return "caller_amended_text_unpublished", nxt
         return "breaks", ""
 
-    def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, hit_eps: set[tuple[str, str]],
-                      tgt_art: str) -> tuple[str, str]:
+    def hit_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
+        """Endpoints of citation c that can denote a main-body article of c's target act. A same-act
+        citation from a non-main part (Schlusstitel, annex) that names an article of its own part
+        resolves there first, like the reference detector, so it cannot hit a main-body repeal."""
+        eps = _endpoints(c)
+        if part and c.get("dst_sr") == src_sr:
+            eps = [e for e in eps if (part, e[0]) not in part_lk]
+        return eps
+
+    def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
+                      tgt_sub: str) -> tuple[str, str]:
         tdate = fdate.get(dst_sr, "")
         if (dst_sr, tgt_art) in transitional_preserved:
             return "transitional_savings", ""
         if src_sr in future_srs:
             fa = fut_index[src_sr].get((src_art, part))
+            fut_part_lk = fut_part_lookups.get(src_sr, {})
             still = False
             if fa is not None and fa.get("status") == "inForce":
                 for c in fa.get("citations") or []:
                     if c.get("dst_sr") != dst_sr:
                         continue
-                    if hit_eps & set(_endpoints(c)):
+                    # still names the repealed provision (or a part of it), even if re-pointed
+                    # within it (Abs. 2/a -> Abs. 2/b while all of Abs. 2 is repealed)
+                    if any(e_art == tgt_art and _sub_hit(tgt_sub, e_sub)
+                           for e_art, e_sub in hit_endpoints(c, src_sr, part, fut_part_lk)):
                         still = True
                         break
             if still:
                 return "breaks", ""
             cdate = fdate.get(src_sr, "")
             if cdate and tdate and cdate > tdate:
+                early = earlier_unpublished(src_sr, cdate, tdate)
+                if early:
+                    return "caller_amended_text_unpublished", early
                 return "temporary_gap", cdate
             return "caller_updated", cdate
         return unchanged_caller_status(src_sr, tdate)
 
+    cur_part_lookups = {sr: df.build_part_art_lookup(doc) for sr, doc in cur_de.items()}
+    fut_part_lookups = {sr: df.build_part_art_lookup(doc) for sr, doc in fut_de.items()}
+
     entries: list[dict] = []
     candidates: dict[str, list[tuple[str, str, str]]] = defaultdict(list)  # dst_sr -> (src_site, art, sub)
     for src_sr, doc in sorted(cur_de.items()):
+        part_lk = cur_part_lookups.get(src_sr, {})
         for a in doc.get("articles", []):
             if a.get("status") != "inForce":
                 continue
@@ -173,13 +241,13 @@ def compute_repeal_impact(
                 dst_sr = c.get("dst_sr", "")
                 if dst_sr not in targets:
                     continue
-                for ep_art, ep_sub in _endpoints(c):
+                for ep_art, ep_sub in hit_endpoints(c, src_sr, part, part_lk):
                     candidates[dst_sr].append((_site(src_sr, a["num"], part, c.get("src_path", "")), ep_art, ep_sub))
                     for t_art, t_sub in targets[dst_sr]:
                         if ep_art == t_art and _sub_hit(t_sub, ep_sub):
                             per_target[(dst_sr, t_art, t_sub)].add((ep_art, ep_sub))
             for (dst_sr, t_art, t_sub), eps in sorted(per_target.items()):
-                status, when = caller_status(src_sr, src_art, part, dst_sr, eps, t_art)
+                status, when = caller_status(src_sr, src_art, part, dst_sr, t_art, t_sub)
                 entries.append({
                     "via": "citation",
                     "status": status,
@@ -193,7 +261,7 @@ def compute_repeal_impact(
                     "target": _site(dst_sr, t_art, "", t_sub),
                     "future_date": fdate.get(dst_sr, ""),
                     "same_act": src_sr == dst_sr,
-                    "caught_by_lint": (src_sr, src_art, part, dst_sr) in intro_keys,
+                    "caught_by_lint": caught_by_lint(src_sr, src_art, part, dst_sr, t_art, t_sub),
                 })
 
     # Enabling bases (Ingress)
@@ -201,35 +269,66 @@ def compute_repeal_impact(
     bases_by_sr = {sr: df.ingress_enabling_bases(doc, cur_de, abbr_map) for sr, doc in cur_de.items()}
     fut_bases = {sr: df.ingress_enabling_bases(doc, {**cur_de, **fut_de}, abbr_map) for sr, doc in fut_de.items()}
 
-    def base_hit(b: dict) -> tuple[str, str] | None:
+    def base_hits(b: dict) -> list[tuple[str, str]]:
+        """Every repeal target an enabling base names: the whole article, or each cited paragraph."""
+        out = []
         for t_art, t_sub in targets.get(b["parent_sr"], []):
             if b["art"] != t_art:
                 continue
             if not t_sub or ("/" not in t_sub and t_sub in b["subs"]):
-                return (t_art, t_sub)
-        return None
+                out.append((t_art, t_sub))
+        return out
+
+    def base_live_at_repeal(b: dict) -> bool:
+        """The enabling provision is in force in the parent act's text at the repeal date (its
+        published future text if it has one, else the current text) and is not itself repealed."""
+        hits = base_hits(b)
+        if any(not t_sub for _, t_sub in hits):
+            return False
+        remaining = [sp for sp in b["subs"] if sp not in {t_sub for _, t_sub in hits}]
+        if b["subs"] and not remaining:
+            return False
+        pdoc = fut_de.get(b["parent_sr"]) or cur_de.get(b["parent_sr"])
+        if not pdoc:
+            return False
+        art = next((a for a in pdoc.get("articles", [])
+                    if a.get("part", "") == "" and b["art"] in {_norm(x) for x in a.get("expanded_nums", [a["num"]])}), None)
+        if art is None or art.get("status") != "inForce":
+            return False
+        if not b["subs"]:
+            return True
+        return any(df.sub_status(art, sp)[1] for sp in remaining)
 
     for src_sr, bases in sorted(bases_by_sr.items()):
         if not bases:
             continue
-        hits = [(b, base_hit(b)) for b in bases]
-        hit_only = [(b, h) for b, h in hits if h]
+        hit_only = [(b, h) for b in bases for h in base_hits(b)]
         if not hit_only:
             continue
-        live_left = sum(1 for _, h in hits if h is None)
+        # Alternative bases: from the Ingress that applies at the repeal (published future Ingress of
+        # the caller if it has one), counting only provisions still in force then.
+        live_cur = sum(1 for b in bases if base_live_at_repeal(b))
+        live_fut = sum(1 for b in fut_bases.get(src_sr, []) if base_live_at_repeal(b))
         for b, (t_art, t_sub) in hit_only:
             dst_sr = b["parent_sr"]
             tdate = fdate.get(dst_sr, "")
             when = ""
+            live_left = live_cur
             if (dst_sr, t_art) in transitional_preserved:
                 status = "transitional_savings"
             elif src_sr in future_srs:
-                still = any(fb["parent_sr"] == dst_sr and fb["art"] == t_art for fb in fut_bases.get(src_sr, []))
+                still = any((t_art, t_sub) in base_hits(fb) for fb in fut_bases.get(src_sr, [])
+                            if fb["parent_sr"] == dst_sr)
                 if still:
+                    live_left = live_fut
                     status = "breaks" if live_left == 0 else "stale_basis"
                 else:
                     when = fdate.get(src_sr, "")
-                    status = "temporary_gap" if (when and tdate and when > tdate) else "caller_updated"
+                    early = earlier_unpublished(src_sr, when, tdate) if (when and tdate and when > tdate) else ""
+                    if early:
+                        status, when = "caller_amended_text_unpublished", early
+                    else:
+                        status = "temporary_gap" if (when and tdate and when > tdate) else "caller_updated"
             else:
                 status, when = unchanged_caller_status(src_sr, tdate)
                 if status == "breaks" and live_left:
@@ -276,7 +375,11 @@ def compute_repeal_impact(
         "repealed_subdivisions": sum(1 for v in targets.values() for _, s in v if s),
         "target_acts": len(targets),
         "targets_with_inbound": sum(1 for p in per_target.values() if p["impacted"]),
+        # one entry per (citing provision, repealed target); a provision citing several repealed
+        # targets yields several entries, so distinct citing provisions are counted separately
         "impacted_provisions": len(entries),
+        "impacted_source_provisions": len({e["src_site"] for e in entries}),
+        "breaks_source_provisions": len({e["src_site"] for e in breaks}),
         "by_via": dict(sorted(by_via.items())),
         "by_status": dict(sorted(by_status.items())),
         "breaks": len(breaks),

@@ -1684,6 +1684,24 @@ def ingress_parent_clauses(doc: dict) -> list[tuple[str, str, str]]:
     return parent_clauses
 
 
+_INGRESS_SUB_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
+
+
+def _ingress_sub_list(text: str) -> list[str]:
+    """Paragraph numbers in an Absätze/Abs. list; a plain numeric range "1–3" covers 1, 2 and 3
+    (one enabling article, so every paragraph in between is cited, unlike an article range)."""
+    out: list[str] = []
+    pos = 0
+    for m in _INGRESS_SUB_RANGE_RE.finditer(text):
+        out += [x.lower() for x in re.findall(_INGRESS_SUB_TOK, text[pos:m.start()], re.IGNORECASE)]
+        lo, hi = int(m.group(1)), int(m.group(2))
+        out += [str(n) for n in range(lo, hi + 1)] if lo < hi <= lo + 50 else [m.group(1), m.group(2)]
+        pos = m.end()
+    out += [x.lower() for x in re.findall(_INGRESS_SUB_TOK, text[pos:], re.IGNORECASE)]
+    seen: set[str] = set()
+    return [x for x in out if not (x in seen or seen.add(x))]
+
+
 def ingress_items(arts_chunk: str) -> list[tuple[str, list[str]]]:
     """Left-to-right (article number, [paragraph numbers]) pairs cited in one Ingress clause."""
     parsed_items: list[tuple[str, list[str]]] = []
@@ -1692,11 +1710,11 @@ def ingress_items(arts_chunk: str) -> list[tuple[str, list[str]]]:
         subs_list: list[str] = []
         if m_item.group(3):  # Absätze ...
             raw_subs = re.sub(r"\b(?:Bst\.|Buchstaben|Buchstabe|lit\.)\s+[a-z](?:bis|ter|quater)?(?:\s*(?:,|und|sowie|–|-)\s*[a-z](?:bis|ter|quater)?)*", " ", m_item.group(3), flags=re.IGNORECASE)
-            subs_list = [x.lower() for x in re.findall(_INGRESS_SUB_TOK, raw_subs, re.IGNORECASE)]
+            subs_list = _ingress_sub_list(raw_subs)
         elif m_item.group(5):  # Absatz N
             subs_list = [m_item.group(5).lower()]
-        elif m_item.group(7):  # Abs. N [und M]
-            subs_list = [x.lower() for x in re.findall(_INGRESS_SUB_TOK, m_item.group(7), re.IGNORECASE)]
+        elif m_item.group(7):  # Abs. N [und M | – M]
+            subs_list = _ingress_sub_list(m_item.group(7))
         parsed_items.append((anum, subs_list))
     return parsed_items
 
@@ -1710,10 +1728,10 @@ def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dic
         return []
     out: list[dict] = []
     for arts_chunk, parent_sr, clause_ctx in ingress_parent_clauses(doc):
-        if parent_sr not in docs_de or parent_sr == "101":
-            continue
         if re.search(r"\b(?:Bundesverfassung|BV|OR|ZGB|StGB|VwVG)\b", arts_chunk):
             continue
+        # Named-parent correction first ("… (FinfraG)" with a footnote to another SR), so a clause
+        # whose footnote SR is outside the corpus still resolves to the named act when that is in it.
         after_der = re.split(r"\b(?:des|der)\s+", clause_ctx, maxsplit=1, flags=re.IGNORECASE)[-1]
         first_clause_tail = re.split(r"(?<!\d)[.;]|,", after_der, maxsplit=1)[0]
         m_named_ab = re.search(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{2,14})\)", first_clause_tail)
@@ -1721,6 +1739,8 @@ def ingress_enabling_bases(doc: dict, docs_de: dict[str, dict], de_abbr_map: dic
             named_sr = de_abbr_map.get(m_named_ab.group(1))
             if named_sr and named_sr != parent_sr and named_sr in docs_de:
                 parent_sr = named_sr
+        if parent_sr not in docs_de or parent_sr == "101":
+            continue
         for anum, subs in ingress_items(arts_chunk):
             out.append({"parent_sr": parent_sr, "art": anum, "subs": subs})
     return out

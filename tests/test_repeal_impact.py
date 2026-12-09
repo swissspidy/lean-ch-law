@@ -98,12 +98,76 @@ def test_repeal_impact_statuses_synthetic():
 
 def test_repeal_impact_transitional_savings_and_lint_crosscheck():
     diffs, cur, fut, cat, _ = _world()
-    intro = [{"family": "reference", "sr": "900.11", "art_num": "1", "part": "", "dst_sr": TARGET, "evidence": {"dst_sr": TARGET}}]
+    intro = [{"family": "reference", "sr": "900.11", "art_num": "1", "part": "", "dst_sr": TARGET,
+              "evidence": {"dst_sr": TARGET, "dst_art": "5", "path": ""}},
+             # a finding on a different article of the same target act must not count for Art. 5
+             {"family": "reference", "sr": "900.14", "art_num": "1", "part": "", "dst_sr": TARGET,
+              "evidence": {"dst_sr": TARGET, "dst_art": "6", "path": ""}}]
     res = ri.compute_repeal_impact(diffs, cur, fut, cat, {(TARGET, "5")}, introduced=intro)
     assert _status(res, "SR 900.11 Art. 1", f"SR {TARGET} Art. 5") == "transitional_savings"
     res = ri.compute_repeal_impact(diffs, cur, fut, cat, set(), introduced=intro)
     caught = {e["src_site"]: e["caught_by_lint"] for e in res["entries"]}
     assert caught["SR 900.11 Art. 1"] is True and caught["SR 900.13 Art. 2"] is False
+    assert caught["SR 900.14 Art. 1"] is False
+
+
+def test_repeal_impact_review_round_two_cases():
+    """Paragraph-precise matching, article lists, spaced suffixes, own-part citations, unpublished
+    caller versions, and Ingress precision (every hit paragraph, re-pointed bases, live alternatives)."""
+    t5, t72 = f"SR {TARGET} Art. 5", f"SR {TARGET} Art. 7 Abs. 2"
+    sch = {"num": "5", "part": "schlt", "status": "inForce", "citations": [], "subs": [], "expanded_nums": ["5"]}
+    sch_caller = {"num": "6", "part": "schlt", "status": "inForce", "subs": [], "expanded_nums": ["6"],
+                  "citations": [_cit(TARGET, "5")]}
+    extra_cur = {
+        # re-pointed within the repealed Abs. 2 (2/a -> 2/b): still hits
+        "900.30": _doc("900.30", [_art("1", [_cit(TARGET, "7", "2/a")])]),
+        # explicit article list and spaced-suffix range
+        "900.31": _doc("900.31", [_art("1", [_cit(TARGET, "3", raw="Artikel 3 und 5 des Testgesetzes")]),
+                                  _art("2", [_cit(TARGET, "3ter", raw="Artikel 3 ter–5 des Testgesetzes", is_range=True)])]),
+        # unpublished January text before the published (post-repeal) caller text
+        "900.32": _doc("900.32", [_art("1", [_cit(TARGET, "5")])]),
+        # Ingress citing Abs. 1 und 2 of Art. 7 (only Abs. 2 repealed); future Ingress re-pointed to Abs. 1
+        "900.33": _doc("900.33", [_art("1")], "gestützt auf Artikel 7 Absätze 1 und 2 des Testgesetzes, verordnet:", [TARGET]),
+        # Ingress whose companion basis (Art. 8) is already repealed: no live alternative left
+        "900.34": _doc("900.34", [_art("1")], "gestützt auf die Artikel 5 und 8 des Testgesetzes, verordnet:", [TARGET]),
+    }
+    extra_fut = {
+        "900.30": _doc("900.30", [_art("1", [_cit(TARGET, "7", "2/b")])]),
+        "900.32": _doc("900.32", [_art("1")]),
+        "900.33": _doc("900.33", [_art("1")], "gestützt auf Artikel 7 Absatz 1 des Testgesetzes, verordnet:", [TARGET]),
+    }
+    extra_meta = {sr: _meta() for sr in extra_cur}
+    extra_meta["900.30"] = _meta(future_date="2027-01-01")
+    extra_meta["900.32"] = _meta(future_date="2027-07-01", nxt="2026-12-15")
+    extra_meta["900.33"] = _meta(future_date="2027-01-01")
+    diffs, cur, fut, cat, trans = _world(extra_cur, extra_fut, extra_meta)
+    # Art. 7 has Abs. 1 and 2 (only 2 repealed); Art. 8 already repealed; Schlusstitel with its own Art. 5
+    for docs in (cur, fut):
+        arts = docs[TARGET]["articles"]
+        for a in arts:
+            if a["num"] == "7":
+                a["subs"] = [["1", "inForce"], ["2", "repealed" if docs is fut else "inForce"]]
+        arts += [_art("8", status="repealed"), dict(sch), dict(sch_caller)]
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+
+    assert _status(res, "SR 900.30 Art. 1", t72) == "breaks"                       # 2/b still inside Abs. 2
+    assert _status(res, "SR 900.31 Art. 1", t5) == "breaks"                        # "Artikel 3 und 5"
+    assert _status(res, "SR 900.31 Art. 2", t5) == "breaks"                        # "3 ter–5" endpoint
+    assert _status(res, "SR 900.32 Art. 1", t5) == "caller_amended_text_unpublished"
+    assert _status(res, "SR 900.33 Ingress", t72) == "caller_updated"              # re-pointed to Abs. 1
+    assert _status(res, "SR 900.34 Ingress", t5) == "breaks"                       # Art. 8 is no live basis
+    # Schlusstitel Art. 6 cites "Art. 5" = its own part's Art. 5, not the repealed main-body Art. 5
+    assert not [e for e in res["entries"] if e["src_site"] == f"SR {TARGET} Art. 6 [schlt]"]
+
+
+def test_repeal_impact_ingress_reports_every_hit_paragraph():
+    extra_cur = {"900.35": _doc("900.35", [_art("1")], "gestützt auf Artikel 7 Absätze 2 und 3 des Testgesetzes, verordnet:", [TARGET])}
+    extra_meta = {"900.35": _meta()}
+    diffs, cur, fut, cat, trans = _world(extra_cur, None, extra_meta)
+    diffs[TARGET]["repealed_subs"] = [("7", "2"), ("7", "3")]
+    res = ri.compute_repeal_impact(diffs, cur, fut, cat, trans, introduced=[])
+    got = sorted(e["target"] for e in res["entries"] if e["src_site"] == "SR 900.35 Ingress")
+    assert got == [f"SR {TARGET} Art. 7 Abs. 2", f"SR {TARGET} Art. 7 Abs. 3"]
 
 
 def test_repeal_impact_lean_emitter_chunks_and_counts(tmp_path, monkeypatch):
