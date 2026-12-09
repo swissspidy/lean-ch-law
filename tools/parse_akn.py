@@ -1641,6 +1641,27 @@ def extract_citations_from_text(
         ):
             continue
 
+        # A comma article list ("Art. 3, 7 und 9 [[SR:311.0]]") is followed by its act's footnote
+        # only after the list; act resolution stops at the first comma, so a list resolved to the
+        # citing act by default is bound to the footnote that ends the list. Lists with an explicit
+        # act name, or naming the citing act explicitly, keep their resolution.
+        m_list = None
+        if not dst_sub and not is_range:
+            m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
+        if m_list and dst_sr == own_sr and not (same_m or (resolved_maybe and dst_sr == own_sr)):
+            after_list = text[m.end() + m_list.end(1):]
+            m_list_sr = _DIRECT_SR_RE[lang].match(after_list[:200]) if "[[SR:" in after_list[:200] else None
+            if m_list_sr:
+                cand_sr = m_list_sr.group(1)
+                after_lsr = after_list[m_list_sr.end():]
+                m_lsr_ab = re.match(r"^\s+([A-ZÄÖÜÉÈÊÀ][A-Za-zÄÖÜäöü0-9-]{1,14})\b", after_lsr)
+                if m_lsr_ab:
+                    r_lsr_ab = _resolve_spaced_abbr(m_lsr_ab.group(1), after_lsr[m_lsr_ab.end(): m_lsr_ab.end() + 12], local_abbrs)
+                    if r_lsr_ab:
+                        cand_sr = local_abbrs[r_lsr_ab]
+                dst_sr = cand_sr
+                kind = "external_art" if dst_sr != own_sr else "internal_art"
+
         # Record external binding for same-paragraph anaphora (including second article in "Artikel 57 und 58 ...")
         if dst_sr and dst_sr != own_sr and not resolved_via_subheading:
             last_ext_sr = dst_sr
@@ -1672,13 +1693,11 @@ def extract_citations_from_text(
         }
         if is_hist_as:
             cit_entry["hist_as"] = True
-        if not dst_sub and not is_range:
-            m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
-            if m_list:
-                cit_entry["list_arts"] = [
-                    re.sub(r"\s+", "", t).lower()
-                    for t in re.findall(ART_NUM_PAT, m_list.group(1), re.IGNORECASE)
-                ]
+        if m_list:
+            cit_entry["list_arts"] = [
+                re.sub(r"\s+", "", t).lower()
+                for t in re.findall(ART_NUM_PAT, m_list.group(1), re.IGNORECASE)
+            ]
         cits.append(cit_entry)
         cit_meta.append((m.end(), explicit_own))
 

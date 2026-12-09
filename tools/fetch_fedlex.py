@@ -440,8 +440,22 @@ def cached_xml_ok(url: str, dest: Path) -> bool:
     return xml_complete(dest) and marker.exists() and marker.read_text(encoding="utf-8").strip() == url
 
 
-def mark_downloaded(url: str, dest: Path):
-    _url_marker(dest).write_text(url + "\n", encoding="utf-8")
+def mark_downloaded(url: str, dest: Path) -> bool:
+    """Record the source URL next to a complete download. Returns False (and leaves no marker) if
+    the marker cannot be written: the file then does not count as cached and is fetched again."""
+    marker = _url_marker(dest)
+    tmp = marker.with_name(marker.name + ".tmp")
+    try:
+        tmp.write_text(url + "\n", encoding="utf-8")
+        tmp.replace(marker)
+        return True
+    except OSError:
+        for leftover in (tmp, marker):
+            try:
+                leftover.unlink(missing_ok=True)
+            except OSError:
+                pass
+        return False
 
 
 def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
@@ -459,7 +473,8 @@ def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
                     tmp.unlink(missing_ok=True)
                     raise ValueError(f"incomplete XML ({len(content)}B)")
                 tmp.replace(dest)
-                mark_downloaded(url, dest)
+                if not mark_downloaded(url, dest):
+                    raise OSError("could not write the URL marker")
                 return (dest.name, True, f"{len(content)}B")
         except Exception as e:
             if attempt == 2:
@@ -532,8 +547,7 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
             cfg_path.unlink(missing_ok=True)
         done += len(batch)
         for u, d in batch:
-            if xml_complete(d):
-                mark_downloaded(u, d)
+            if xml_complete(d) and mark_downloaded(u, d):
                 ok_prev += 1
         ok_now = ok_prev
         dt = time.time() - t0
@@ -543,7 +557,7 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
     # Single retry pass for any stragglers / empty / truncated files
     retry = []
     for url, dest in pending:
-        if not xml_complete(dest):
+        if not cached_xml_ok(url, dest):  # incomplete, or complete but its marker could not be written
             dest.unlink(missing_ok=True)
             retry.append((url, dest))
     if retry:

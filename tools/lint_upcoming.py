@@ -336,10 +336,19 @@ def emit_upcoming_lean(
                 r.get("dst_path", "")
             )
 
-    def _in_baseline(src_sr_: str, src_art_: str, src_path_: str, dst_sr_: str, dst_art_: str, dst_path_: str) -> bool:
-        """Same source provision already cites the broken target (the repealed path or a part of it)."""
+    def _baseline_path(src_sr_: str, src_art_: str, src_path_: str, dst_sr_: str, dst_art_: str, dst_path_: str) -> str | None:
+        """The baseline reference the proof is about: the same source provision citing exactly the
+        broken path. A finding at article level (the whole target article is repealed or removed,
+        so the detector reports the citation without its path) is about the citation the baseline
+        holds into that article, with that citation's own path (the smallest, for determinism). A
+        baseline citation of only a part of a broken paragraph (Abs. 2 lit. a, where the finding is
+        about all of Abs. 2) does not stand in for it: None, and the finding stays extracted."""
         paths = baseline_dst_paths.get((src_sr_, src_art_, src_path_, dst_sr_, dst_art_), set())
-        return any(p == dst_path_ or not dst_path_ or p.startswith(dst_path_ + "/") for p in paths)
+        if dst_path_ in paths:
+            return dst_path_
+        if not dst_path_ and paths:
+            return sorted(paths)[0]
+        return None
     skipped_not_in_baseline: list[tuple] = []
 
     broken_by_target: dict[str, list[dict]] = defaultdict(list)
@@ -437,7 +446,9 @@ def emit_upcoming_lean(
                 continue
 
             src_path = _extract_src_path(f.get("site", ""), src_art)
-            if src_path is None or not _in_baseline(src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path):
+            base_path = None if src_path is None else _baseline_path(
+                src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path)
+            if base_path is None:
                 skipped_not_in_baseline.append((src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path))
                 continue
             fut_dst_art = fut_t_lookup.get(dst_art["num"].lower())
@@ -489,7 +500,7 @@ def emit_upcoming_lean(
             slice_arts[(dst_sr, dst_art["num"])] = {
                 "sr": dst_sr, "num": dst_art["num"], "status": "inForce", "subs": _dedup_subs(dst_art["subs"])
             }
-            ref_tuple = (src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], dst_path)
+            ref_tuple = (src_sr, src_art["num"], src_path, dst_sr, dst_art["num"], base_path)
             if ref_tuple not in slice_refs:
                 slice_refs.append(ref_tuple)
                 ref_finding_mode[ref_tuple] = finding_mode

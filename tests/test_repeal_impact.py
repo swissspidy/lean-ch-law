@@ -583,6 +583,8 @@ def test_repeal_impact_review_round_five_ingress_counts(tmp_path):
     bi = [f for f in found if f["kind"] == "brokenIngress" and f["sr"] == "900.30"]
     assert sorted((f["evidence"]["dst_sr"], f["evidence"].get("cited_art") or f["evidence"].get("dst_art")) for f in bi) == [
         ("900.1", "5"), ("900.2", "9")]
+    # each finding quotes the clause that names its provision, not the start of the Ingress
+    assert sorted(f["quote"].split(" des ")[0] for f in bi) == ["Artikel 5", "Artikel 9"]
     # ... and the report credits each of its two rows to the matching finding
     res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=bi)
     assert sorted((e["dst_sr"], e["caught_by_lint"]) for e in res["entries"] if e["via"] == "ingress") == [
@@ -623,3 +625,76 @@ def test_repeal_impact_review_round_five_tokens():
     assert lu._extract_src_path("SR 1 Art. 3 Abs. 1", art) == "1"
     assert lu._extract_src_path("SR 1 Art. 3 Abs. 2", art) is None
     assert lu._extract_src_path("SR 1 Art. 3", art) == ""
+
+
+def test_repeal_impact_review_round_six(tmp_path, monkeypatch):
+    import detect_faults as df
+    import fetch_fedlex as ff
+    import parse_akn
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    # a comma article list is bound to the footnote that ends it, not to the citing act
+    body = make_para_xml("art_1", "1", "Es gelten die Art. 3, 7 und 9<authorialNote><p>SR 311.0</p></authorialNote>.")
+    xml_path = tmp_path / "list.xml"
+    xml_path.write_text(make_akn_xml(articles_xml=make_article_xml("art_1", "<b>Art. 1</b>", body_xml=body), sr="900.60"),
+                        encoding="utf-8")
+    parsed = parse_akn.parse_xml_file(xml_path, "900.60", "de", {}, {})
+    cits = [c for a in parsed["articles"] for c in a["citations"]]
+    assert [(c["dst_sr"], c["dst_art"], c.get("list_arts")) for c in cits] == [("311.0", "3", ["7", "9"])]
+
+    # an act name ends at a sentence: the footnote of the next sentence is not its footnote, and a
+    # marked Ingress whose clauses are all rejected does not fall back to the single parent
+    marked = "gestützt auf Artikel 5 des Testgesetzes. Die Verordnung [[SR:900.1]] gilt, verordnet:"
+    assert df.ingress_parent_clauses({"preamble_text": marked, "preamble_srs": ["900.1"]}) == []
+    schluss = "gestützt auf Artikel 5 des Schlusstitels des Zivilgesetzbuches [[SR:210]], verordnet:"
+    assert df.ingress_parent_clauses({"preamble_text": schluss, "preamble_srs": ["210"]}) == []
+    # ... while unmarked legacy input still uses the single-parent fallback
+    assert [c[:2] for c in df.ingress_parent_clauses(
+        {"preamble_text": "gestützt auf Artikel 5 des Testgesetzes, verordnet:", "preamble_srs": ["900.1"]})] == [("5", "900.1")]
+    assert [c[:2] for c in df.ingress_parent_clauses({"preamble_text": "gestützt auf Artikel 5 des Testgesetzes vom "
+                                                       "1. Juni 2000 [[SR:900.1]], verordnet:"})] == [("5", "900.1")]
+
+    # a URL marker that cannot be written leaves no marker: the download does not count as cached
+    dest = tmp_path / "x.xml"
+    dest.write_text("<akomaNtoso></akomaNtoso>", encoding="utf-8")
+    real = Path.write_text
+
+    def failing(self, *a, **kw):
+        if self.name.endswith(".url.tmp"):
+            raise OSError("read-only")
+        return real(self, *a, **kw)
+    monkeypatch.setattr(Path, "write_text", failing)
+    assert ff.mark_downloaded("https://x/a.xml", dest) is False
+    monkeypatch.undo()
+    assert not list(tmp_path.glob("x.xml.url*")) and not ff.cached_xml_ok("https://x/a.xml", dest)
+
+    # Ingress "Absatz 1 Buchstabe a" denotes the direct letter "a" of a single-paragraph article
+    tgt = _art("5")
+    tgt["subs"] = [("a", "inForce"), ("b", "inForce")]
+    pre = "gestützt auf Artikel 5 Absatz 1 Buchstabe a des Testgesetzes [[SR:900.1]], verordnet:"
+    cur = {"900.1": _doc("900.1", [tgt]), "900.61": _doc("900.61", [_art("1")], pre, ["900.1"])}
+    fut_t = _art("5")
+    fut_t["subs"] = [("a", "repealed"), ("b", "inForce")]
+    fut = {"900.1": _doc("900.1", [fut_t])}
+    meta = {sr: _meta() for sr in cur}
+    meta["900.1"] = _meta(future_date="2027-01-01")
+    diffs = {"900.1": {"repealed_arts": [], "removed_arts": [], "repealed_subs": [("5", "a")]}}
+    # the lint finding names the cited form "1/a": it still credits the repeal of "a"
+    lint = [{"kind": "brokenIngress", "sr": "900.61", "dst_sr": "900.1",
+             "evidence": {"dst_sr": "900.1", "dst_art": "5", "path": "1/a"}}]
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=lint)
+    assert [(e["target"], e["status"], e["caught_by_lint"]) for e in res["entries"] if e["via"] == "ingress"] == [
+        ("SR 900.1 Art. 5 Abs. a", "breaks", True)]
+
+    # a parent consolidation that applies before the repeal but has no German text in the snapshot
+    # makes the dated count unknown, not a guess from the older text
+    cur["900.2"] = _doc("900.2", [_art("9")])
+    cur["900.61"] = _doc("900.61", [_art("1")], pre.replace(", verordnet:", ", auf Artikel 9 der Testverordnung "
+                                                            "[[SR:900.2]], verordnet:"), ["900.1", "900.2"])
+    meta["900.2"] = _meta(nxt="2026-07-01")
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    e = [x for x in res["entries"] if x["via"] == "ingress"]
+    assert [(x["status"], x["other_live_bases"], x["other_live_bases_at_repeal"]) for x in e] == [("stale_basis", 1, None)]
+    meta["900.2"] = _meta()
+    res = ri.compute_repeal_impact(diffs, cur, fut, {"active_by_sr": meta}, {}, introduced=[])
+    assert [x["other_live_bases_at_repeal"] for x in res["entries"] if x["via"] == "ingress"] == [1]

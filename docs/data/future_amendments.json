@@ -771,7 +771,7 @@
       "site": "SR 172.010.59 Ingress",
       "art_eid": "preamble",
       "detail": "Ingress cites enabling basis Art. 27 Abs. 6 of parent SR 172.220.1 (BPG), which is repealed.",
-      "quote": "Der Schweizerische Bundesrat, gestützt auf Artikel 26 und 84 Absatz 1 des Informationssicherheitsgesetzes vom 18. Dezember 2020 (ISG), auf das Bundesgesetz vom 17. März 2023 über den Einsatz elektronischer Mittel zur Erf",
+      "quote": "Artikel 27 Absätze 5 und 6 des Bundespersonalgesetzes vom 24. März 2000",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
@@ -787,7 +787,7 @@
       "site": "SR 172.220.113.42 Ingress",
       "art_eid": "preamble",
       "detail": "Ingress cites enabling basis Art. 27 Abs. 6 of parent SR 172.220.1 (BPG), which is repealed.",
-      "quote": "Der ETH-Rat, gestützt auf die Artikel 27 Absätze 5 und 6 sowie 37 Absätze 3 und 3bis des Bundespersonalgesetzes vom 24. März 2000 (BPG) und Artikel 36a Absatz 4 des ETH-Gesetzes vom 4. Oktober 1991 , verordnet:",
+      "quote": "Artikel 27 Absätze 5 und 6 sowie 37 Absätze 3 und 3bis des Bundespersonalgesetzes vom 24. März 2000 (BPG)",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
@@ -803,7 +803,7 @@
       "site": "SR 172.220.116 Ingress",
       "art_eid": "preamble",
       "detail": "Ingress cites enabling basis Art. 39 Abs. 3 of parent SR 172.220.1 (BPG), which is repealed.",
-      "quote": "Der Schweizerische Bundesrat, gestützt auf die Artikel 39 Absatz 3 und 42 Absatz 2 des Bundespersonalgesetzes vom 24. März 2000 (BPG), verordnet:",
+      "quote": "Artikel 39 Absatz 3 und 42 Absatz 2 des Bundespersonalgesetzes vom 24. März 2000 (BPG)",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
@@ -819,7 +819,7 @@
       "site": "SR 172.222.15 Ingress",
       "art_eid": "preamble",
       "detail": "Ingress cites enabling basis Art. 19 of parent SR 172.222.1 (Bundesgesetz vom 20. Dezember 2006 über ), which is repealed.",
-      "quote": "Der Schweizerische Bundesrat, gestützt auf Artikel 19 Absatz 3 des PUBLICA-Gesetzes vom 20. Dezember 2006 (PUBLICA-Gesetz), verordnet:",
+      "quote": "Artikel 19 Absatz 3 des PUBLICA-Gesetzes vom 20. Dezember 2006 (PUBLICA-Gesetz)",
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
@@ -7911,5 +7911,5 @@
       }
     ]
   },
-  "elapsed_sec": 61.7
+  "elapsed_sec": 61.41
 }

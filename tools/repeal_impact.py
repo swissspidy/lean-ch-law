@@ -214,14 +214,19 @@ def compute_repeal_impact(
             (_covered_arts(d_sr, ev.get("dst_art", "")), ev.get("path", "") or "")
         )
 
-    def caught_by_lint(src_sr: str, src_art: str, part: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
-        for arts, path in intro_refs.get((src_sr, src_art, part, dst_sr), []):
-            if t_art not in arts:
-                continue
-            # whole-article target; or the finding is on the repealed path or a part of it
-            if not t_sub or path == t_sub or path.startswith(t_sub + "/"):
+    def _on_target(path: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
+        """A finding's path is on the repealed path or a part of it: exact first, then the path the
+        finding's cited form denotes in the baseline article (a finding on "1/a" for a direct "a")."""
+        if not t_sub:
+            return True
+        for p in (path, resolve_sub(dst_sr, t_art, path) if path else path):
+            if p == t_sub or p.startswith(t_sub + "/"):
                 return True
         return False
+
+    def caught_by_lint(src_sr: str, src_art: str, part: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
+        return any(t_art in arts and _on_target(path, dst_sr, t_art, t_sub)
+                   for arts, path in intro_refs.get((src_sr, src_art, part, dst_sr), []))
     # Introduced brokenIngress findings that name the enabling article (and path) they report;
     # a finding that cannot identify the repealed provision (e.g. a footnote mismatch) credits none.
     intro_ingress: dict[tuple[str, str], list[tuple[set[str], str]]] = defaultdict(list)
@@ -236,7 +241,7 @@ def compute_repeal_impact(
             (_covered_arts(d_sr, ev["dst_art"]), (ev.get("path", "") or "").lower()))
 
     def ingress_caught(src_sr: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
-        return any(t_art in arts and (not t_sub or p == t_sub or p.startswith(t_sub + "/"))
+        return any(t_art in arts and _on_target(p, dst_sr, t_art, t_sub)
                    for arts, p in intro_ingress.get((src_sr, dst_sr), []))
 
     def earlier_unpublished(src_sr: str, cdate: str, tdate: str) -> str:
@@ -401,7 +406,10 @@ def compute_repeal_impact(
     fut_bases = {sr: df.ingress_enabling_bases(doc, {**cur_de, **fut_de}, abbr_map) for sr, doc in fut_de.items()}
 
     def base_paths(b: dict) -> list[str]:
-        return b.get("paths", b["subs"])
+        """The base's cited paths as the baseline parent article stores them (exact first, then the
+        single-paragraph alias, as for ordinary citations: "Absatz 1 Buchstabe a" of an article
+        that stores its letters directly is "a")."""
+        return [resolve_sub(b["parent_sr"], b["art"], p) for p in b.get("paths", b["subs"])]
 
     def base_hits(b: dict) -> list[tuple[str, str]]:
         """Every repeal target an enabling base names: the whole article, or a cited path at or
@@ -428,6 +436,17 @@ def compute_repeal_impact(
         if end and not meta.get("next_consolidation_date") and psr not in fut_de and (not at or end < at):
             return True
         return False
+
+    def parent_text_unknown(psr: str, at: str) -> bool:
+        """On `at`, the parent's applicable text is not in the snapshot: Fedlex lists a consolidation
+        of it on or before `at` (next consolidation, or a text in another language) that starts
+        before its first published German text, or for which there is no German text at all."""
+        if not at:
+            return False
+        meta = active.get(psr, {})
+        fd = fdate.get(psr, "") if psr in fut_de else ""
+        return any(nxt and nxt <= at and (not fd or nxt < fd)
+                   for nxt in (meta.get("next_consolidation_date", ""), meta.get("future_date", "")))
 
     def base_live_at_repeal(b: dict, at: str = "") -> bool:
         """The enabling provision is in force and not itself repealed in the parent act's text. With
@@ -471,9 +490,13 @@ def compute_repeal_impact(
         live_cur = sum(1 for b in bases if base_live_at_repeal(b))
         live_fut = sum(1 for b in fut_bases.get(src_sr, []) if base_live_at_repeal(b))
 
-        def live_on(day: str) -> int:
+        def live_on(day: str) -> int | None:
+            """Alternative bases on `day`, or None if a parent text that applies then is not in the
+            snapshot (an unpublished consolidation intervenes: the count would be a guess)."""
             cdate = fdate.get(src_sr, "")
             ing = fut_bases.get(src_sr, []) if (src_sr in future_srs and cdate and day and cdate <= day) else bases
+            if any(parent_text_unknown(b["parent_sr"], day) for b in ing):
+                return None
             return sum(1 for b in ing if base_live_at_repeal(b, day or "9999"))
         for b, (t_art, t_sub) in hit_only:
             dst_sr = b["parent_sr"]

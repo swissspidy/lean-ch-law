@@ -1685,9 +1685,11 @@ _INGRESS_MARK_RE = re.compile(r"\[\[SR:([1-9]\d{2}(?:\.\d+)*)\]\]")
 # One clause per footnoted parent act: "Art./Artikel <chunk> des|der <act name, dates allowed>"
 # directly before the act's [[SR:…]] footnote, inside the segment since the previous footnote.
 # The act name may hold dates ("vom 1. Juni 2000") but no clause boundary: a comma, "sowie",
-# "in Ausführung", "i. V. m." or another "Artikel" means an un-footnoted act came first, and the
-# clause before it must not be bound to this footnote.
-_INGRESS_NAME = (r"(?:(?!,|;|\bsowie\b|\bin\s+Ausführung\b|\bgestützt\b|\bi\.\s*V\.|\bArt(?:ikel|\.))"
+# "in Ausführung", "i. V. m.", another "Artikel" or a sentence end (a period after a non-digit,
+# then a capital) means an un-footnoted act came first, and the clause before it must not be bound
+# to this footnote.
+_INGRESS_NAME = (r"(?:(?!,|;|\bsowie\b|\bin\s+Ausführung\b|\bgestützt\b|\bi\.\s*V\.|\bArt(?:ikel|\.)"
+                 r"|(?<!\d)\.\s+(?-i:[A-ZÄÖÜ]))"
                  r"[^\[\]]){3,160}?")
 _INGRESS_SEG_CLAUSE_RE = re.compile(
     r"(?:Art\.|Artikeln?\b)\s*((?:(?!\b(?:des|der)\s)(?:[^.;]|(?<=\bAbs)\.|(?<=\bBst)\.|(?<=\bZiff)\.|(?<=\blit)\.)){1,180}?)"
@@ -1720,8 +1722,10 @@ def ingress_parent_clauses(doc: dict) -> list[tuple[str, str, str]]:
         seg = marked[prev: m_mark.start()]
         prev = m_mark.end()
         m_cl = _INGRESS_SEG_CLAUSE_RE.search(seg)
-        if not m_cl or re.match(r"Schlusstitel", m_cl.group(2), re.IGNORECASE):
-            continue  # no article clause, or articles of the Schlusstitel (not the main body)
+        if not m_cl:
+            continue
+        if re.match(r"Schlusstitel", m_cl.group(2), re.IGNORECASE):
+            continue  # articles of the Schlusstitel, not of the main body
         tail = marked[m_mark.end(): m_mark.end() + 40]
         tail = _INGRESS_CTX_STOP_RE.split(tail, maxsplit=1)[0]
         ctx = re.sub(r"\s+", " ", _INGRESS_MARK_RE.sub("", seg[m_cl.start():] + tail)).strip()
@@ -1729,7 +1733,11 @@ def ingress_parent_clauses(doc: dict) -> list[tuple[str, str, str]]:
         chunk = re.split(r"\b(?:sowie\s+|und\s+)?Schlusstitel", m_cl.group(1), maxsplit=1, flags=re.IGNORECASE)[0]
         parent_clauses.append((chunk, m_mark.group(1), ctx))
     pre_srs = [x for x in doc.get("preamble_srs", []) if x != "101"]
-    if not parent_clauses and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
+    # The single-parent fallback is for input without footnote markers only. With markers, every
+    # footnote has been tried against the clause before it; binding the one parent to a clause the
+    # marked scan rejected (Schlusstitel, an un-footnoted act, a footnote in the next sentence)
+    # would attach the wrong articles to it.
+    if not parent_clauses and not marked and len(pre_srs) == 1 and "101" not in doc.get("preamble_srs", []) and not re.search(r"Bundesverfassung", pre, re.IGNORECASE):
         for m_sp in INGRESS_SINGLE_PARENT_RE.finditer(pre):
             parent_clauses.append((m_sp.group(1), pre_srs[0], pre[m_sp.start(): m_sp.end() + 180]))
     return parent_clauses
@@ -1969,6 +1977,9 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
 
                 p_lookup = lookups_de[parent_sr]
                 p_doc = docs_de[parent_sr]
+                # Findings about a parent provision quote the clause that names it (a multi-parent
+                # Ingress can name it well past the start of the preamble).
+                clause_quote = re.sub(r"\s+", " ", clause_ctx).strip()[:280] or pre[:280]
 
                 # Parse all (article_num, [sub_nums]) pairs cleanly left-to-right without swallowing following article numbers
                 parsed_items = ingress_items(arts_chunk)
@@ -2001,7 +2012,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 "art_eid": "preamble",
                                 "art_num": "Ingress",
                                 "part": "",
-                                "quote": pre[:280],
+                                "quote": clause_quote,
                                 "detail": f"Ingress cites Art. {anum} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which does not exist in SR {parent_sr}.",
                                 "evidence": {"type": "missingArt", "dst_sr": parent_sr, "dst_art": anum, "rule": "ingress_missing_parent_art"},
                             })
@@ -2030,7 +2041,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 "art_eid": "preamble",
                                 "art_num": "Ingress",
                                 "part": "",
-                                "quote": pre[:280],
+                                "quote": clause_quote,
                                 "detail": f"Ingress cites enabling basis Art. {anum} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
                                 "evidence": {
                                     "type": "inactiveSub",
@@ -2065,7 +2076,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                         "art_eid": "preamble",
                                         "art_num": "Ingress",
                                         "part": "",
-                                        "quote": pre[:280],
+                                        "quote": clause_quote,
                                         "detail": f"Ingress cites enabling basis Art. {anum} Abs. {exact_sub_path} of parent SR {parent_sr} ({p_doc['abbr'] or p_doc['title'][:40]}), which is repealed.",
                                         "evidence": {
                                             "type": "inactiveSub",
