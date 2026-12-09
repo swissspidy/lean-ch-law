@@ -418,13 +418,13 @@ def xml_complete(path: Path) -> bool:
     curl's --max-time can leave a truncated file behind (and --fail does not remove it), so a
     non-empty file is not proof of a complete download: parse it.
     """
-    if not path.exists() or path.stat().st_size == 0:
-        return False
     import xml.etree.ElementTree as ET
     try:
+        if not path.is_file() or path.stat().st_size == 0:
+            return False
         for _ in ET.iterparse(path, events=("end",)):
             pass
-    except ET.ParseError:
+    except (ET.ParseError, OSError):  # truncated, unreadable or not a file: not a complete download
         return False
     return True
 
@@ -463,6 +463,26 @@ def mark_downloaded(url: str, dest: Path) -> bool:
         return False
 
 
+PENDING_MARKER = "pending"
+
+
+def _write_marker(dest: Path, text: str) -> bool:
+    """Atomically set `dest`'s URL marker to `text`. On failure only the temporary file is
+    removed: the marker already in place is kept as it was."""
+    marker = _url_marker(dest)
+    tmp = marker.with_name(marker.name + ".tmp")
+    try:
+        tmp.write_text(text + "\n", encoding="utf-8")
+        tmp.replace(marker)
+        return True
+    except OSError:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return False
+
+
 def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
     if cached_xml_ok(url, dest):
         return (dest.name, True, "cached")
@@ -477,9 +497,16 @@ def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
                 if not xml_complete(tmp):
                     tmp.unlink(missing_ok=True)
                     raise ValueError(f"incomplete XML ({len(content)}B)")
-                tmp.replace(dest)
-                if not mark_downloaded(url, dest):
+                # Stage: mark the slot "pending" (a URL no catalog lists, so neither the parser nor
+                # the cache accepts what sits there) before the new bytes replace it. If that
+                # fails, nothing has changed; if the final marker fails, the file stays pending
+                # and is fetched again next time, never mistaken for manually supplied XML.
+                if not _write_marker(dest, PENDING_MARKER):
+                    tmp.unlink(missing_ok=True)
                     raise OSError("could not write the URL marker")
+                tmp.replace(dest)
+                if not _write_marker(dest, url):
+                    raise OSError("could not write the URL marker (file left pending)")
                 return (dest.name, True, f"{len(content)}B")
         except Exception as e:
             if attempt == 2:
