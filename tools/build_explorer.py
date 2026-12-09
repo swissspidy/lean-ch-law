@@ -134,7 +134,8 @@ def main(args: argparse.Namespace) -> None:
             "sr": f["sr"],
             "ab": f.get("abbr", ""),
             "s": f["site"],
-            "d": f["detail"][:180],
+            # label defects keep their full detail: its last sentence states what is proved and what is heuristic
+            "d": f["detail"] if f["kind"] == "labelMarkupDefect" else f["detail"][:180],
             "q": f.get("quote", "")[:180],
             "u": public_fedlex_url(catalog["active_by_sr"].get(f["sr"], {}).get("eli", "")),
         }

@@ -1007,3 +1007,41 @@ def test_savings_clause_below_the_path_saves_nothing(tmp_path, clause):
     without saving the whole path: it is skipped, like "Ziffer 2"."""
     import lint_upcoming as lu
     assert lu._collect_transitional_preserved(_savings_xml(tmp_path, clause), {"active_by_sr": {}}) == {}
+
+
+# PR #26 review: the letter/Latin twin rule is bound to the cited instrument, and the follow-on-period
+# sum exemption to the period it qualifies.
+
+_EPC_DE = "(Art. 134a Abs. 1 Bst. b des Europäischen Patentübereinkommens vom 5. Okt. 1973)"
+_EPC_FR = "(art. 134bis, al. 1, let. b, de la conv. du 5 oct. 1973 sur le brevet européen)"
+
+
+@pytest.mark.parametrize("minus_txt, plus_txt, dropped", [
+    (_EPC_DE, _EPC_FR, True),
+    ("Art. 10a der Verordnung (EG) Nr. 1234/2007", "art. 10bis du règlement (CE) no 1234/2007", True),
+    # a domestic article next to a convention cited for another article keeps its mismatch
+    ("Art. 10a dieses Gesetzes; Art. 3 des Übereinkommens", "art. 10bis de la présente loi; art. 3 de la Convention", False),
+    ("Art. 10a dieses Gesetzes", "art. 10bis de la présente loi", False),
+])
+def test_letter_latin_twin_needs_the_cited_instrument(minus_txt, plus_txt, dropped):
+    minus, plus = ["10a"], ["10bis"]
+    if "134" in minus_txt:
+        minus, plus = ["134a"], ["134bis"]
+    assert df._drop_letter_latin_pairs(minus, plus, minus_txt, plus_txt) == (([], []) if dropped else (minus, plus))
+
+
+_SR371_IT = (
+    "Le domande devono essere presentate entro cinque anni dall’entrata in vigore della presente legge. "
+    "La Commissione può esaminare anche domande tardive, presentate nei tre anni successivi, se il ritardo è dovuto a motivi scusabili."
+)
+
+
+@pytest.mark.parametrize("txt, x, y, expected", [
+    (_SR371_IT, "5", "3", True),
+    # the follow-on period must come after the first one
+    (_SR371_IT, "3", "5", False),
+    # a follow-on word elsewhere in the text does not link two unrelated periods
+    ("Die Bewilligung gilt fünf Jahre. Die Gebühr ist für drei Jahre zu entrichten. Die weiteren Bestimmungen bleiben vorbehalten.", "5", "3", False),
+])
+def test_follow_on_period_must_qualify_the_second_period(txt, x, y, expected):
+    assert df._follow_on_period_pair("years", x, y, txt) is expected

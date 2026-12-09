@@ -1151,10 +1151,14 @@ _SMALL_NUM_WORDS = {
 _LETTER_TO_LATIN = {"a": "bis", "b": "ter", "c": "quater", "d": "quinquies"}
 
 
-def _drop_letter_latin_pairs(minus: list[str], plus: list[str]) -> tuple[list[str], list[str]]:
+def _drop_letter_latin_pairs(
+    minus: list[str], plus: list[str], minus_txt: str | None = None, plus_txt: str | None = None
+) -> tuple[list[str], list[str]]:
     """Treaties and EU acts number an inserted article '112a' in German but '112bis' in French and Italian
     (European Patent Convention, Regulation (EEC) No 95/93). Swiss acts use the same suffix in all three
-    languages, so a one-for-one 'Na'/'Nbis' swap is a naming convention, not a divergence."""
+    languages, so a one-for-one 'Na'/'Nbis' swap is a naming convention, not a divergence. With the texts
+    given, a pair is dropped only where each citation is followed by the name of a foreign instrument
+    ('Art. 134a Abs. 1 Bst. b des Europäischen Patentübereinkommens' / 'art. 134bis … de la conv.')."""
     def twin(x: str) -> str | None:
         m = re.fullmatch(r"(\d+)([a-d])", x)
         if m:
@@ -1163,7 +1167,11 @@ def _drop_letter_latin_pairs(minus: list[str], plus: list[str]) -> tuple[list[st
         if m:
             return m.group(1) + {v: k for k, v in _LETTER_TO_LATIN.items()}[m.group(2)]
         return None
-    pairs = {x for x in minus if twin(x) in plus}
+    pairs = {
+        x for x in minus if twin(x) in plus
+        and (minus_txt is None or _cites_foreign_instrument(x, minus_txt))
+        and (plus_txt is None or _cites_foreign_instrument(twin(x), plus_txt))
+    }
     paired = pairs | {twin(x) for x in pairs}
     return [x for x in minus if x not in paired], [x for x in plus if x not in paired]
 
@@ -1173,6 +1181,18 @@ _FOREIGN_INSTRUMENT_RE = re.compile(
     r"Convention|\bconv\.|Accord|Directive|Convenzione|Accordo|Direttiva",
     re.IGNORECASE,
 )
+
+
+def _cites_foreign_instrument(x: str, txt: str) -> bool:
+    """True when some citation of article `x` in `txt` is followed, within the same citation, by the name of a
+    treaty or EU act (not a Swiss act)."""
+    m = re.fullmatch(r"(\d+)\s*([a-z]+)", x)
+    pat = rf"\b{m.group(1)}\s*{m.group(2)}\b" if m else rf"\b{re.escape(x)}\b"
+    for hit in re.finditer(pat, txt, re.IGNORECASE):
+        tail = re.split(r";|\.\s+[A-ZÄÖÜ]", txt[hit.end(): hit.end() + 160], maxsplit=1)[0]
+        if _FOREIGN_INSTRUMENT_RE.search(tail):
+            return True
+    return False
 
 
 def _ref_present_in_text(x: str, txt: str) -> bool:
@@ -1363,6 +1383,29 @@ _ELLIP_UNIT_WORDS = {
     "months": r"(?:Monaten?|mois|mes[ie])",
     "years": r"(?:Jahren?|ans?|années?|ann[io])",
 }
+
+
+_FOLLOW_ON_RE = r"(?:successiv\w*|suivant\w*|weitere[nr]?|darauffolgend\w*)"
+
+
+def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
+    """True when `txt` states period `x` and, after it, period `y` qualified as a follow-on period
+    ('entro cinque anni … domande tardive, presentate nei tre anni successivi'). A follow-on word elsewhere
+    in the text does not count: it must qualify the period `y` itself."""
+    if unit not in _ELLIP_UNIT_WORDS:
+        return False
+    u = _ELLIP_UNIT_WORDS[unit]
+    def qty(v: str) -> str:
+        n = v[:-2] if v.endswith(".0") else v
+        return _ELLIP_NUM_WORDS.get(n, re.escape(n))
+    qx = re.search(rf"\b{qty(x)}\s+(?:\w+\s+)?{u}\b", txt, re.IGNORECASE)
+    if not qx:
+        return False
+    for qy in re.finditer(rf"\b{qty(y)}\s+(?:\w+\s+)?{u}\b", txt[qx.end():], re.IGNORECASE):
+        around = txt[qx.end() + max(0, qy.start() - 20): qx.end() + qy.end() + 20]
+        if re.search(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):
+            return True
+    return False
 
 
 def _is_elliptical_duration_pair(unit: str, v_maj: str, v_min: str, txts: dict[str, str], l_odd: str) -> bool:
@@ -1718,12 +1761,10 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     # Skip a period split into a deadline plus a follow-on period ("entro cinque anni … nei tre anni successivi" == 8 years)
                     if unit in ("days", "weeks", "months", "years") and len(diff_maj) == 1 and all(v.replace(".", "").isdigit() for v in set(maj) | set(mino)) and any(
                         float(x) + float(y) == float(next(iter(diff_maj)))
+                        and _follow_on_period_pair(unit, x, y, by_key[l_odd][key]["full_text"])
                         for x in mino for y in mino if x != y
                     ):
-                        if re.search(
-                            r"\b(?:successiv\w*|suivant\w*|weitere[nr]?|darauffolgend\w*)\b", by_key[l_odd][key]["full_text"], re.IGNORECASE
-                        ):
-                            continue
+                        continue
                     s_maj = [f"{unit}:{v}" for v in maj]
                     s_min = [f"{unit}:{v}" for v in mino]
                     # "14 Tage" vs "quinze jours" / "quindici giorni" is the usual French/Italian way to say two weeks:
@@ -1794,8 +1835,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         and not _covered_by_ff_or_range(x, maj_txt, odd_txt)
                     ]
                     # 'Na' vs 'Nbis' only where the provision cites a treaty or EU act, whose numbering differs by language
-                    if _FOREIGN_INSTRUMENT_RE.search(maj_txt) and _FOREIGN_INSTRUMENT_RE.search(odd_txt):
-                        minus, plus = _drop_letter_latin_pairs(minus, plus)
+                    minus, plus = _drop_letter_latin_pairs(minus, plus, maj_txt, odd_txt)
                     if (minus and plus) or (minus and len(maj) >= 2) or (not minus and plus and _is_range_superset_divergence(maj, plus, odd_txt, l_odd)):
                         ref_flagged = True
                         faults.append({
@@ -1852,8 +1892,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                             if not _ref_present_in_text(x, t_p[l_maj])
                             and not _covered_by_ff_or_range(x, t_p[l_maj], t_p[l_odd])
                         ]
-                        if _FOREIGN_INSTRUMENT_RE.search(t_p[l_maj]) and _FOREIGN_INSTRUMENT_RE.search(t_p[l_odd]):
-                            minus, plus = _drop_letter_latin_pairs(minus, plus)
+                        minus, plus = _drop_letter_latin_pairs(minus, plus, t_p[l_maj], t_p[l_odd])
                         if minus and plus:
                             sp_clean = "" if ("_" in sp or sp.startswith("art_")) else f"({sp})"
                             faults.append({

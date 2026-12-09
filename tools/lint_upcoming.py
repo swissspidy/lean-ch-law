@@ -942,11 +942,11 @@ def main():
     post_keys = {fault_key(f) for f in post_faults}
 
     raw_introduced = [f for f in post_faults if fault_key(f) not in base_keys]
-    # Do not count skipped missing-language baseline parity faults as resolved
+    # Do not count skipped missing-language baseline parity faults (or the label defects that the parity check reports) as resolved
     resolved = [
         f for f in base_faults
         if fault_key(f) not in post_keys
-        and not (f["family"] == "parity" and f["sr"] in missing_lang_future)
+        and not ((f["family"] == "parity" or f["kind"] == "labelMarkupDefect") and f["sr"] in missing_lang_future)
     ]
 
     # Detect repealed/changed articles explicitly preserved by future <transitional> clauses
