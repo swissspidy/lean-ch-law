@@ -758,6 +758,17 @@ def savings_path(ev: dict) -> str:
     return ((ev.get("path", "") or "") or (ev.get("cited_path", "") or "")).lower()
 
 
+def savings_suppresses(covered: dict, dst_sr: str, art: str, ev: dict, src_sr: str) -> bool:
+    """A savings clause covers a finding's citation: its evidence path, or for a repealed whole
+    article every path the citation names (an Ingress `cited_paths` list: all of them must be
+    covered; an empty list is a citation of the whole article)."""
+    if not (ev.get("path", "") or "") and "cited_paths" in ev:
+        paths = [p.lower() for p in ev.get("cited_paths") or []] or [""]
+    else:
+        paths = [savings_path(ev)]
+    return all(ri.savings_covers(covered, dst_sr, art, p, src_sr) for p in paths)
+
+
 def savings_article(ev: dict) -> str:
     """The article a finding's citation names, for the savings-clause lookup: `cited_art` when the
     detector reports one (a combined repeal stub "47und48" is the `dst_art` of a citation of
@@ -906,7 +917,7 @@ def main():
         ):
             excluded_sunsetting_callers += 1
             continue
-        if is_ref_like and ri.savings_covers(transitional_covered, dst_sr, saved_art, savings_path(ev), f["sr"]):
+        if is_ref_like and savings_suppresses(transitional_covered, dst_sr, saved_art, ev, f["sr"]):
             excluded_transitional_savings += 1
             continue
         if is_ref_like and dst_sr and dst_sr != f["sr"] and dst_sr in future_srs_set and f["sr"] not in future_srs_set:

@@ -18150,6 +18150,9 @@
       "dst_art": "111",
       "path": "",
       "cited_art": "111",
+      "cited_paths": [
+        "6"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -18284,6 +18287,9 @@
       "dst_art": "34a",
       "path": "",
       "cited_art": "34a",
+      "cited_paths": [
+        "2"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -18308,6 +18314,9 @@
       "dst_art": "27a-27c",
       "path": "",
       "cited_art": "27c",
+      "cited_paths": [
+        "7"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -18431,6 +18440,9 @@
       "dst_art": "9",
       "path": "",
       "cited_art": "9",
+      "cited_paths": [
+        "1"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -18531,6 +18543,9 @@
       "dst_art": "27-29",
       "path": "",
       "cited_art": "27",
+      "cited_paths": [
+        "2"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -19084,6 +19099,9 @@
       "dst_art": "15h",
       "path": "",
       "cited_art": "15h",
+      "cited_paths": [
+        "3"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -19411,6 +19429,9 @@
       "dst_art": "63",
       "path": "",
       "cited_art": "63",
+      "cited_paths": [
+        "2"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -19455,6 +19476,9 @@
       "dst_art": "63",
       "path": "",
       "cited_art": "63",
+      "cited_paths": [
+        "2"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -19555,6 +19579,10 @@
       "dst_art": "54",
       "path": "",
       "cited_art": "54",
+      "cited_paths": [
+        "3",
+        "4"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -19681,6 +19709,9 @@
       "dst_art": "107a",
       "path": "",
       "cited_art": "107a",
+      "cited_paths": [
+        "2"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },
@@ -20063,6 +20094,9 @@
       "dst_art": "127-129",
       "path": "",
       "cited_art": "128",
+      "cited_paths": [
+        "2"
+      ],
       "rule": "ingress_repealed_parent_art"
     }
   },

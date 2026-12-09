@@ -881,3 +881,53 @@ def test_repeal_impact_paragraph_savings_on_whole_article_repeal():
     assert ri.savings_covers(cov, TARGET, "5", lu.savings_path({"path": "", "cited_path": "1"}), "900.31")
     assert not ri.savings_covers(cov, TARGET, "5", lu.savings_path({"path": "", "cited_path": "2"}), "900.31")
     assert not ri.savings_covers(cov, TARGET, "5", lu.savings_path({"path": "", "cited_path": ""}), "900.31")
+
+
+def test_ingress_paragraph_savings_through_detector_and_lint_filter(tmp_path):
+    """A repealed whole article cited by an Ingress for one paragraph: the detector's evidence keeps
+    the cited paragraphs, and the lint filter suppresses the finding only when a savings clause
+    covers every one of them."""
+    import detect_faults as df
+    import lint_upcoming as lu
+    import parse_akn
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    fn = "<authorialNote><p>SR 900.1</p></authorialNote>"
+
+    def caller(sr, cited):
+        art = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml("art_1", "1", "Text."))
+        pre = f"<p>Der Schweizerische Bundesrat, gestützt auf {cited} des Testgesetzes vom 1. Januar 2000{fn}, verordnet:</p>"
+        p = tmp_path / f"{sr}.xml"
+        p.write_text(make_akn_xml(articles_xml=art, preamble_xml=pre, sr=sr), encoding="utf-8")
+        doc = parse_akn.parse_xml_file(p, sr, "de", {}, {})
+        doc.update({"sr": sr, "abbr": f"T{sr}"})
+        return doc
+
+    docs = {"900.41": caller("900.41", "Artikel 5 Absatz 1"),
+            "900.42": caller("900.42", "Artikel 5 Absätze 1 und 2"),
+            "900.43": caller("900.43", "Artikel 5")}
+    tmpl_doc, tmpl_art = docs["900.41"], docs["900.41"]["articles"][0]
+    parent = _doc("900.1", [_art("5", status="repealed")])
+    for k, v in tmpl_doc.items():
+        parent.setdefault(k, type(v)() if isinstance(v, (list, dict, str)) else v)
+    for a in parent["articles"]:
+        a.setdefault("expanded_nums", [a["num"]])
+        for k, v in tmpl_art.items():
+            a.setdefault(k, type(v)() if isinstance(v, (list, dict, str)) else v)
+    docs["900.1"] = parent
+    catalog = {"active_by_sr": {sr: _meta() for sr in docs}, "repealed_only_srs": [],
+               "not_yet_in_force_srs": [], "other_known_srs": []}
+    found: list[dict] = []
+    df.check_wording_and_outdated(docs, {sr: df.build_art_lookup(d) for sr, d in docs.items()}, catalog, found)
+    ev = {f["sr"]: f["evidence"] for f in found if f["kind"] == "brokenIngress"}
+    assert ev["900.41"]["cited_paths"] == ["1"]
+    assert ev["900.42"]["cited_paths"] == ["1", "2"]
+    assert ev["900.43"]["cited_paths"] == []
+
+    cov = {("900.1", "5", "1"): {"900.41", "900.42", "900.43"}}
+    kept = {sr for sr, e in ev.items()
+            if not lu.savings_suppresses(cov, "900.1", lu.savings_article(e), e, sr)}
+    assert kept == {"900.42", "900.43"}  # Abs. 2 and the whole article are not saved
+    # a whole-article clause covers every caller
+    assert not {sr for sr, e in ev.items()
+                if not lu.savings_suppresses({("900.1", "5"): set(ev)}, "900.1", "5", e, sr)}

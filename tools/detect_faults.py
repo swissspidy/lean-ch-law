@@ -2056,6 +2056,9 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                     "dst_art": part_obj["num"],
                                     "path": "",
                                     "cited_art": anum,
+                                    # the paragraphs the Ingress names (empty: the whole article), so
+                                    # a paragraph-scoped savings clause can be matched downstream
+                                    "cited_paths": sorted({x.lower() for x in sub_nums}),
                                     "rule": "ingress_repealed_parent_art",
                                 },
                             })
