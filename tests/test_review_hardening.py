@@ -1042,6 +1042,9 @@ _SR371_IT = (
     (_SR371_IT, "3", "5", False),
     # a follow-on word elsewhere in the text does not link two unrelated periods
     ("Die Bewilligung gilt fünf Jahre. Die Gebühr ist für drei Jahre zu entrichten. Die weiteren Bestimmungen bleiben vorbehalten.", "5", "3", False),
+    # the second period follows another event (registration), not the first period
+    ("La licenza vale cinque anni. Le tasse sono dovute per tre anni successivi alla registrazione.", "5", "3", False),
+    ("La licence est valable cinq ans. Les taxes sont dues pendant les trois ans suivant l’enregistrement.", "5", "3", False),
 ])
 def test_follow_on_period_must_qualify_the_second_period(txt, x, y, expected):
     assert df._follow_on_period_pair("years", x, y, txt) is expected

@@ -1386,6 +1386,9 @@ _ELLIP_UNIT_WORDS = {
 
 
 _FOLLOW_ON_RE = r"(?:successiv\w*|suivant\w*|weitere[nr]?|darauffolgend\w*)"
+# a follow-on word tied to another reference point ('successivi alla registrazione', 'suivant la décision',
+# 'nach dem Entscheid') does not continue the first period
+_FOLLOW_ON_ANCHOR_RE = r"\s+(?:a|al|alla|allo|ai|agli|alle|all['’]|dal|dalla|dall['’]|à|au|aux|la|le|les|l['’]|de|du|des|dem|der|nach|ab)\b"
 
 
 def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
@@ -1402,9 +1405,12 @@ def _follow_on_period_pair(unit: str, x: str, y: str, txt: str) -> bool:
     if not qx:
         return False
     for qy in re.finditer(rf"\b{qty(y)}\s+(?:\w+\s+)?{u}\b", txt[qx.end():], re.IGNORECASE):
-        around = txt[qx.end() + max(0, qy.start() - 20): qx.end() + qy.end() + 20]
-        if re.search(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):
-            return True
+        lo = qx.end() + max(0, qy.start() - 20)
+        around = txt[lo: qx.end() + qy.end() + 20]
+        for fo in re.finditer(rf"\b{_FOLLOW_ON_RE}\b", around, re.IGNORECASE):
+            # 'nei tre anni successivi alla registrazione' follows another event, not the first period
+            if not re.match(_FOLLOW_ON_ANCHOR_RE, txt[lo + fo.end():], re.IGNORECASE):
+                return True
     return False
 
 
