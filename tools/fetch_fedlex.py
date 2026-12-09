@@ -418,13 +418,13 @@ def xml_complete(path: Path) -> bool:
     curl's --max-time can leave a truncated file behind (and --fail does not remove it), so a
     non-empty file is not proof of a complete download: parse it.
     """
-    if not path.exists() or path.stat().st_size == 0:
-        return False
     import xml.etree.ElementTree as ET
     try:
+        if not path.is_file() or path.stat().st_size == 0:
+            return False
         for _ in ET.iterparse(path, events=("end",)):
             pass
-    except ET.ParseError:
+    except (ET.ParseError, OSError):  # truncated, unreadable or not a file: not a complete download
         return False
     return True
 
@@ -479,6 +479,8 @@ def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
                     raise ValueError(f"incomplete XML ({len(content)}B)")
                 tmp.replace(dest)
                 if not mark_downloaded(url, dest):
+                    # an unmarked file would pass as manually supplied XML: leave none behind
+                    dest.unlink(missing_ok=True)
                     raise OSError("could not write the URL marker")
                 return (dest.name, True, f"{len(content)}B")
         except Exception as e:

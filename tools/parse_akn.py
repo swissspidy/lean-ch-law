@@ -33,7 +33,7 @@ INLINE_SR_RE = re.compile(
 SR_TOKEN_RE = re.compile(r"\b(?:SR|RS)\s+([0-9]+(?:\.[0-9]+)*(?:[a-z])?)\b")
 PURE_HIST_AS_RE = re.compile(
     r"^(?:AS|RO|RU|BS)\s+\d{1,4}\s+\d+"
-    r"(?:[\s,;/–-]+\d+|[\s,;]+(?:AS|RO|RU|BS)\s+\d{1,4}\s+\d+|[\s,;]+(?:Art\.|Ziff\.|Anhang|Bst\.|Abs\.)\s*[^\s,;/–-]+)*\.?$",
+    r"(?:[\s,;/–-]+\d+|[\s,;]+(?:AS|RO|RU|BS)\s+\d{1,4}\s+\d+|[\s,;]+(?:Art\.|Ziff\.|Anhang|Bst\.|Bst\b|Abs\.)\s*[^\s,;/–-]+)*\.?$",
     re.IGNORECASE,
 )
 _MARKER_STRIP_RE = re.compile(r"\[\[(?:SR:[^\]]+|HIST_AS)\]\]")
@@ -435,7 +435,7 @@ ART_NUM_PAT = (
     rf"\s+bis\b{_BIS_PREP_FOLLOW}|"
     rf"[a-z]\b)?)"
 )
-SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:Bst\.\s*|Buchstabe\s+|lit\.\s*)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?)"
+SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+|lit\.\s*)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?)"
 SUB_FR_PAT = r"(?:(?:\s*(?:al\.\s*|alinéa\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:let\.\s*|lettre\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?)"
 SUB_IT_PAT = r"(?:(?:\s*(?:cpv\.\s*|capoverso\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:lett\.\s*|lettera\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?)"
 
@@ -467,7 +467,7 @@ CIT_PATTERNS = {
 
 # Same-article subdivision reference: "Absatz 2", "Abs. 3 Bst. a", "al. 2 let. a", "cpv. 2 lett. a"
 SELF_SUB_PATTERNS = {
-    "de": re.compile(r"\b(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:Bst\.\s*|Buchstabe\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?"),
+    "de": re.compile(r"\b(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?"),
     "fr": re.compile(r"\b(?:al\.\s*|alinéa\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:let\.\s*|lettre\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?", re.IGNORECASE),
     "it": re.compile(r"\b(?:cpv\.\s*|capoverso\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:lett\.\s*|lettera\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?", re.IGNORECASE),
 }
@@ -475,7 +475,7 @@ SELF_SUB_PATTERNS = {
 # Context indicators that an Art. reference points to ANOTHER law (linear-time regex; longer plurals FIRST! fixes #4, #11, #15, #18 & #20)
 _WTOK_DE = (
     rf"(?:Art\.|Artikeln|Artikels|Artikel|Abs\.|Absätzen|Absätze|Absatz|"
-    rf"Bst\.|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|"
+    rf"Bst\.|Bst\b|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|"
     rf"Einleitungssatz|Schlusssatz|Halbsatz|Teilsatz|Satzteil|Sätzen|Sätze|Satz|"
     rf"erster|ersten|zweiter|zweiten|dritter|dritten|vierter|vierten|fünfter|fünften|letzter|letzten|"
     rf"i\.\s*V\.\s*m\.|bzw\.|resp\.|respektive|beziehungsweise|gegebenenfalls|ggf\.|sowie|und|oder|bis|"
@@ -998,7 +998,7 @@ _FF_NODOT_RE = re.compile(r"(\d+[a-z]?)\s+ff\b(?=\s+[A-ZÄÖÜ])")
 _FF_TIGHT_RE = re.compile(r"(\d+)ff\.")
 _HIST_AS_SPAN_RE = re.compile(
     r"^(?:[\s,–-]+(?:Art\.|Artikeln|Artikels|Artikel|Abs\.|Absätzen|Absätze|Absatz|"
-    r"Bst\.|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|sowie|und|oder|bis|"
+    r"Bst\.|Bst\b|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|sowie|und|oder|bis|"
     r"\d+(?:\.\d+)*(?:[a-z](?:bis|ter|quater)?|bis|ter|quater)?|[a-z](?:bis|ter)?\.?)){0,18}"
     r"(?:\s+(?:des|der|dieses|dieser))?"
     r"(?:\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,14}(?:\s+\d+)?)?\s*$",
@@ -1649,6 +1649,7 @@ def extract_citations_from_text(
         # ("dieses Gesetzes") or by an abbreviation after the first article keeps its resolution,
         # as does a list without a footnote.
         m_list = None
+        list_own = False
         if not dst_sub and not is_range:
             m_list = _ART_COMMA_LIST_RE[lang].match(text[m.end(): m.end() + 160])
             if m_list and m_list.group("ab") and not _resolve_spaced_abbr(
@@ -1667,6 +1668,18 @@ def extract_citations_from_text(
                         cand_sr = local_abbrs[r_lsr_ab]
                 dst_sr = cand_sr
                 kind = "external_art" if dst_sr != own_sr else "internal_art"
+                # the list's own footnote, not the subheading, designates the act: record it as the
+                # last external act for the anaphora that follow ("Dessen Artikel 7 …")
+                resolved_via_subheading = False
+            else:
+                # an own-act cue after the whole list ("Artikel 3, 7 und 9 dieses Gesetzes") binds
+                # every listed article to the citing act, over an act inherited from context
+                m_list_own = same_cue.search(after_list[:60])
+                if m_list_own and not after_list[:m_list_own.start()].strip():
+                    dst_sr = own_sr
+                    kind = "internal_art"
+                    resolved_via_subheading = False
+                    list_own = True
 
         # Record external binding for same-paragraph anaphora (including second article in "Artikel 57 und 58 ...")
         if dst_sr and dst_sr != own_sr and not resolved_via_subheading:
@@ -1687,7 +1700,7 @@ def extract_citations_from_text(
                 for o in hist_as_offsets
             )
         )
-        explicit_own = bool(same_m or (resolved_maybe and dst_sr == own_sr))
+        explicit_own = bool(same_m or list_own or (resolved_maybe and dst_sr == own_sr))
         cit_entry = {
             "src_path": src_path,
             "dst_sr": dst_sr,
@@ -1738,7 +1751,7 @@ def extract_citations_from_text(
         if re.search(rf"(?:^|[\s,(;/–-])\d+(?:\.\d+)*(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?\s*$", pre_short, re.IGNORECASE):
             continue
         # Skip aviation/EASA/technical subparts where "Buchstabe a" precedes "Absatz 5" (e.g. FCL.1005.TRE Buchstabe a Absatz 5)
-        if re.search(r"\b(?:Buchstabe|Bst\.)\s+[a-z]\s*$", pre_short, re.IGNORECASE):
+        if re.search(r"\b(?:Buchstabe|Bst\.?)\s+[a-z]\s*$", pre_short, re.IGNORECASE):
             continue
         if re.search(r"\b(?:bisherig|vorherig|nachfolgend|vorangehend|ancien|précédent|suivant|precedente|seguente)\w*\s*$", pre_short, re.IGNORECASE):
             continue

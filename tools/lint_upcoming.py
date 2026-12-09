@@ -182,6 +182,31 @@ def _extract_src_path(site: str, src_art: dict) -> str | None:
     return None
 
 
+def baseline_endpoint(paths: set[str], dst_path: str, cited_path: str | None) -> str | None:
+    """The baseline path (among `paths`, the target paths the same source provision cites) that a
+    finding is about. A finding at article level (`dst_path` "") with a recorded endpoint
+    (`cited_path`, "" for the whole article) is about exactly that endpoint: a baseline citation
+    of the whole article does not stand in for a finding about Abs. 2, nor the other way round.
+    Otherwise the exact path, or for an article-level finding without an endpoint the smallest
+    baseline path; None if the baseline has no matching citation."""
+    if not dst_path and cited_path is not None:
+        return cited_path if cited_path in paths else None
+    if dst_path in paths:
+        return dst_path
+    if not dst_path and paths:
+        return sorted(paths)[0]
+    return None
+
+
+def finding_dates(is_ref_like: bool, dst_meta: dict, src_meta: dict) -> tuple[str, str]:
+    """(target date, source date) a finding takes effect on. Reference and Ingress findings come
+    from the German texts, so they use the German text's own date (`de_future_date`), which can be
+    later than the catalog's earliest DE/FR/IT date; parity findings keep the cross-language date."""
+    if is_ref_like:
+        return ri.de_future_date(dst_meta), ri.de_future_date(src_meta)
+    return dst_meta.get("future_date", "") or "", src_meta.get("future_date", "") or ""
+
+
 def _build_title_index(catalog: dict) -> list[tuple[str, str]]:
     """Build normalized German short/base title -> SR index for generic transitional resolution."""
     entries: dict[str, set[str]] = defaultdict(set)
@@ -206,13 +231,18 @@ def _build_title_index(catalog: dict) -> list[tuple[str, str]]:
     return unique_titles
 
 
-def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tuple, set[str]]:
+def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict,
+                                    accepted: set[str] | None = None) -> dict[tuple, set[str]]:
     """Detect repealed/changed articles explicitly preserved in effect by a future consolidation's
     <transitional> 'in der Fassung vom ...' clause using generic SR/abbreviation/catalog resolution.
     Returns (target SR, article) -> SRs of the acts whose consolidation holds the clause, keyed
     (target SR, article, paragraph) when the clause names one paragraph ("Artikel 5 Absatz 1 … in
     der Fassung vom …"); which callers a clause covers is decided by
-    `repeal_impact.transitional_scope`."""
+    `repeal_impact.transitional_scope`.
+
+    `accepted`: the SRs whose scheduled German text the parser accepted in this snapshot (the
+    parsed future corpus). A file it rejected (e.g. truncated after a complete <transitional>
+    block) is not read, even if its URL marker matches the catalog."""
     abbr_map = pa.build_global_abbr_map(catalog, "de")
     title_index = _build_title_index(catalog)
     preserved: dict[tuple[str, str], set[str]] = {}
@@ -229,7 +259,12 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
 
     art_pat = re.compile(
         r"(?:Artikel|Art\.)\s+(\d+(?:\s*(?-i:[a-z])(?![a-zäöü]))?)"
-        r"(?:\s+(?:Absatz|Abs\.)\s+(\d+(?:(?-i:[a-z])(?![a-zäöü]))?))?"
+        # the full paragraph token ("1bis", "2a") and a letter below it ("Abs. 1 Bst. a" -> "1/a")
+        r"(?:\s+(?:Absatz|Abs\.)\s+(\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies"
+        r"|(?-i:[a-z])(?![a-zäöü]))?)(?!\w)"
+        r"(?:\s+(?:Buchstabe|Bst\.?|lit\.)\s+([a-z](?:bis|ter|quater)?)(?!\w))?)?"
+        # a subdivision the key cannot hold (item, sentence) right after it: group 4, clause skipped
+        r"(\s+(?:Ziff\.|Ziffer|Satz|Sätze)\s)?"
         r"(?:(?!\b(?:Artikel|Art\.)\b)(?:[^.;]|\d\.)){0,180}?"
         # the full date ("1. Januar 2020"), so two clauses only match if they name the same text
         r"in der Fassung vom\s+\d{1,2}\.(?:\s*(?:[A-ZÄÖÜa-zäöü]+|\d{1,2}\.)\s*\d{4})?",
@@ -241,6 +276,8 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
         # longer lists as this act's scheduled German text (stale, or now the live text) holds no
         # clause of the next consolidation.
         if not pa.xml_matches_catalog(xf, catalog["active_by_sr"].get(xf.stem, {}), "de", "future"):
+            continue
+        if accepted is not None and xf.stem not in accepted:
             continue
         raw_x = xf.read_text(encoding="utf-8", errors="ignore")
         if "in der Fassung vom" not in raw_x:
@@ -284,7 +321,13 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
                 explicit = target_sr is not None
                 if target_sr is None:
                     target_sr = sr_f
+                if m_f.group(4):
+                    # a clause for a single item or sentence: recording its paragraph (or article)
+                    # would save more than the clause does, so it saves nothing here
+                    continue
                 para = (m_f.group(2) or "").lower()
+                if para and m_f.group(3):
+                    para = f"{para}/{m_f.group(3).lower()}"
                 records.append((sr_f, b_idx, " ".join(re.sub(r"\[\[SR:[^\]]*\]\]", " ", seg).split()), anum_p, target_sr, explicit, para))
 
     # An amending decree's transitional clause is inserted verbatim into every act it amends, so an
@@ -312,7 +355,8 @@ def _collect_transitional_preserved(xml_fut_de: Path, catalog: dict) -> dict[tup
             holders = {h for h, _b in explicit_groups[(seg, t)]}
         else:
             holders = {holder} | {h for h, b in self_groups[seg] if (h, b) in linked[(holder, blk)]}
-        # a whole-article clause covers every subdivision; a paragraph clause only its paragraph
+        # a whole-article clause covers every subdivision; a paragraph (or letter) clause only
+        # that path and what lies below it
         preserved.setdefault((t, a, para) if para else (t, a), set()).update(holders)
     return preserved
 
@@ -357,14 +401,8 @@ def emit_upcoming_lean(
         baseline path. A baseline citation of only a part of a broken paragraph (Abs. 2 lit. a,
         where the finding is about all of Abs. 2) does not stand in for it: None, and the finding
         stays extracted."""
-        paths = baseline_dst_paths.get((src_sr_, src_art_, src_path_, dst_sr_, dst_art_), set())
-        if dst_path_ in paths:
-            return dst_path_
-        if not dst_path_ and paths:
-            if cited_path_ is not None:
-                return cited_path_ if cited_path_ in paths else None
-            return sorted(paths)[0]
-        return None
+        return baseline_endpoint(baseline_dst_paths.get((src_sr_, src_art_, src_path_, dst_sr_, dst_art_), set()),
+                                 dst_path_, cited_path_)
     skipped_not_in_baseline: list[tuple] = []
 
     broken_by_target: dict[str, list[dict]] = defaultdict(list)
@@ -571,7 +609,7 @@ def emit_upcoming_lean(
                     ops.append(f"  .repealArt {lean_str(sr_)} {lean_str(num_)}")
 
         cname = f"upcoming_{re.sub(r'[^0-9A-Za-z]', '_', dst_sr)}"
-        fdate = catalog["active_by_sr"].get(dst_sr, {}).get("future_date", "")
+        fdate = ri.de_future_date(catalog["active_by_sr"].get(dst_sr, {}))  # the German text diffed here
         abbr = catalog["active_by_sr"].get(dst_sr, {}).get("abbrs", {}).get("de", f"SR {dst_sr}")
         cross_n = sum(1 for r in slice_refs if r[0] != r[3])
         unmod_cross_n = sum(1 for r in slice_refs if r[0] != r[3] and r[0] not in future_srs_set)
@@ -712,7 +750,7 @@ def emit_upcoming_lean(
 
         clean_emitted += 1
         cname = f"clean_{re.sub(r'[^0-9A-Za-z]', '_', sr)}"
-        fdate = catalog["active_by_sr"].get(sr, {}).get("future_date", "")
+        fdate = ri.de_future_date(catalog["active_by_sr"].get(sr, {}))  # the German text diffed here
         abbr = catalog["active_by_sr"].get(sr, {}).get("abbrs", {}).get("de", f"SR {sr}")
         lines.append(
             f"/-- Real clean scheduled consolidation of SR {sr} ({abbr}, effective {fdate}; "
@@ -781,9 +819,10 @@ def savings_path(ev: dict) -> str:
 
 
 def savings_suppresses(covered: dict, dst_sr: str, art: str, ev: dict, src_sr: str) -> bool:
-    """A savings clause covers a finding's citation: its evidence path, or for a repealed whole
-    article every path the citation names (an Ingress `cited_paths` list: all of them must be
-    covered; an empty list is a citation of the whole article)."""
+    """A savings clause covers a finding's citation: its evidence path, or for a repealed or missing
+    whole article every path the finding names (`cited_paths`: an Ingress's cited paths, or every
+    endpoint of a grouped reference finding; all of them must be covered, and an empty list or an
+    empty path is a citation of the whole article)."""
     if not (ev.get("path", "") or "") and "cited_paths" in ev:
         paths = [p.lower() for p in ev.get("cited_paths") or []] or [""]
     else:
@@ -908,7 +947,8 @@ def main():
     ]
 
     # Detect repealed/changed articles explicitly preserved by future <transitional> clauses
-    transitional_preserved = _collect_transitional_preserved(data_dir / "xml_future" / "de", catalog)
+    transitional_preserved = _collect_transitional_preserved(data_dir / "xml_future" / "de", catalog,
+                                                            accepted=set(fut_by_lang["de"]))
     # A savings clause suppresses a break only for the callers it covers (holder act and the
     # ordinances resting on it, taking effect by the repeal); other callers keep their finding.
     transitional_covered = ri.transitional_scope(transitional_preserved, cur_by_lang["de"], catalog)
@@ -925,8 +965,8 @@ def main():
         src_meta = catalog["active_by_sr"].get(f["sr"], {})
         dst_meta = catalog["active_by_sr"].get(dst_sr or f["sr"], {})
         src_end = src_meta.get("date_end", "") or ""
-        dst_fdate = dst_meta.get("future_date", "") or ""
         is_ref_like = (f["family"] == "reference" or f["kind"] == "brokenIngress")
+        dst_fdate, src_fdate = finding_dates(is_ref_like, dst_meta, src_meta)
 
         if (
             is_ref_like
@@ -948,7 +988,7 @@ def main():
             f["impact_type"] = "other"
         f["src_date_end"] = src_end
         f["_resolved_dst_sr"] = dst_sr
-        f["_resolved_future_date"] = dst_fdate or src_meta.get("future_date", "") or ""
+        f["_resolved_future_date"] = dst_fdate or src_fdate
         introduced.append(f)
 
     intro_by_kind = defaultdict(int)

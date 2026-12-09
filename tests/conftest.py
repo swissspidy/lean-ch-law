@@ -40,6 +40,10 @@ def pytest_configure(config: pytest.Config) -> None:
     )
     config.addinivalue_line(
         "markers",
+        "corpus_free: uses only temporary inputs or committed sources; never skipped for a missing corpus",
+    )
+    config.addinivalue_line(
+        "markers",
         "tier5: White-box Challenger adversarial tests (reserved for M4)",
     )
 
@@ -74,6 +78,8 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 
     skip = pytest.mark.skip(reason="needs the gitignored Fedlex corpus (run the full pipeline)")
     for item in items:
+        if item.get_closest_marker("corpus_free"):
+            continue
         needs = bool(_CORPUS_FIXTURES & set(getattr(item, "fixturenames", ())))
         if not needs:
             fn = getattr(item, "function", None)

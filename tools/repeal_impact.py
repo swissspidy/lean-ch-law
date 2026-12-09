@@ -60,7 +60,7 @@ _ART_LIST_RE = re.compile(
     rf"^\s*(?:Art(?:ikel[ns]?|icles?|icoli|icolo|\.)?)\s*({_ART_TOK})((?:\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*{_ART_TOK})+)",
     re.IGNORECASE,
 )
-_SUB_MARKER_RE = re.compile(r"\b(?:Abs\.|Absatz|Absätze|al\.|alinéa|cpv\.|capoverso|Bst\.|let\.|lett\.|Ziff\.|ch\.|n\.)", re.IGNORECASE)
+_SUB_MARKER_RE = re.compile(r"\b(?:Abs\.|Absatz|Absätze|al\.|alinéa|cpv\.|capoverso|Bst\.|Bst(?=\s+[a-z]\b)|let\.|lett\.|Ziff\.|ch\.|n\.)", re.IGNORECASE)
 
 
 def _norm(x: str) -> str:
@@ -180,13 +180,14 @@ def transitional_scope(
 
 def savings_covers(covered: dict[tuple, set[str]], dst_sr: str, art: str, sub: str, src_sr: str) -> bool:
     """Whether a savings clause covers caller `src_sr`'s citation of `dst_sr` Art. `art` at path `sub`.
-    A whole-article clause (key (SR, article)) covers every subdivision; a paragraph clause (key
-    (SR, article, paragraph)) covers that paragraph and what lies below it, not the rest of the
-    article and not a citation of the whole article."""
+    A whole-article clause (key (SR, article)) covers every subdivision; a paragraph or letter clause
+    (key (SR, article, path), e.g. "1bis" or "1/a") covers that path and what lies below it, not the
+    rest of the article and not a citation of the whole article or of the enclosing paragraph."""
     if src_sr in covered.get((dst_sr, art), ()):
         return True
-    para = (sub or "").split("/")[0]
-    return bool(para) and src_sr in covered.get((dst_sr, art, para), ())
+    parts = (sub or "").lower().split("/") if sub else []
+    # a clause for "1/a" covers 1/a and 1/a/…; a clause for "1" covers all of paragraph 1
+    return any(src_sr in covered.get((dst_sr, art, "/".join(parts[:i])), ()) for i in range(1, len(parts) + 1))
 
 
 def savings_cover_citation(covered: dict[tuple, set[str]], dst_sr: str, art: str, tgt_sub: str,
@@ -227,15 +228,19 @@ def compute_repeal_impact(
                     out |= {_norm(x) for x in a.get("expanded_nums", [])}
         return out
 
-    intro_refs: dict[tuple[str, str, str, str], list[tuple[set[str], str]]] = defaultdict(list)
+    # keyed by the citing subdivision too: a finding at Art. 112 Abs. a credits the row of that
+    # citation, not one in Abs. b (a grouped whole-article finding lists its citing subdivisions)
+    intro_refs: dict[tuple[str, str, str, str, str], list[tuple[set[str], str]]] = defaultdict(list)
     for f in introduced:
         if f.get("family") != "reference":
             continue
         ev = f.get("evidence", {})
         d_sr = ev.get("dst_sr") or f.get("dst_sr", "")
-        intro_refs[(f["sr"], _norm(f.get("art_num", "")), f.get("part", ""), d_sr)].append(
-            (_covered_arts(d_sr, ev.get("dst_art", "")), ev.get("path", "") or "")
-        )
+        m_site = re.search(r"\bAbs\.\s+(\S+)$", f.get("site", "") or "")
+        for sp in ev.get("src_paths") or [m_site.group(1).lower() if m_site else ""]:
+            intro_refs[(f["sr"], _norm(f.get("art_num", "")), f.get("part", ""), sp, d_sr)].append(
+                (_covered_arts(d_sr, ev.get("dst_art", "")), ev.get("path", "") or "")
+            )
 
     def _on_target(path: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
         """A finding's path is on the repealed path or a part of it: exact first, then the path the
@@ -247,9 +252,10 @@ def compute_repeal_impact(
                 return True
         return False
 
-    def caught_by_lint(src_sr: str, src_art: str, part: str, dst_sr: str, t_art: str, t_sub: str) -> bool:
+    def caught_by_lint(src_sr: str, src_art: str, part: str, dst_sr: str, t_art: str, t_sub: str,
+                       src_path: str = "") -> bool:
         return any(t_art in arts and _on_target(path, dst_sr, t_art, t_sub)
-                   for arts, path in intro_refs.get((src_sr, src_art, part, dst_sr), []))
+                   for arts, path in intro_refs.get((src_sr, src_art, part, (src_path or "").lower(), dst_sr), []))
     # Introduced brokenIngress findings that name the enabling article (and path) they report;
     # a finding that cannot identify the repealed provision (e.g. a footnote mismatch) credits none.
     intro_ingress: dict[tuple[str, str], list[tuple[set[str], str]]] = defaultdict(list)
@@ -359,19 +365,22 @@ def compute_repeal_impact(
             return False
         return any(p.lower() == sub.lower() and st == "inForce" for p, st in art.get("subs", []))
 
-    def hit_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
+    def hit_endpoints(c: dict, src_sr: str, part: str, part_lk: dict, ctx: str = "") -> list[tuple[str, str]]:
         """Endpoints of citation c that can denote a main-body article of c's target act. A same-act
         citation from a non-main part (Schlusstitel, annex) that names an article of its own part
         resolves there first, like the reference detector, so it cannot hit a main-body repeal.
         Paths are resolved against the baseline target article (`resolve_sub`)."""
         dst = c.get("dst_sr", "")
-        return [(a, resolve_sub(dst, a, sp)) for a, sp in raw_endpoints(c, src_sr, part, part_lk)]
+        return [(a, resolve_sub(dst, a, sp)) for a, sp in raw_endpoints(c, src_sr, part, part_lk, ctx)]
 
-    def raw_endpoints(c: dict, src_sr: str, part: str, part_lk: dict) -> list[tuple[str, str]]:
-        """`hit_endpoints` before path resolution: the paths as cited."""
+    def raw_endpoints(c: dict, src_sr: str, part: str, part_lk: dict, ctx: str = "") -> list[tuple[str, str]]:
+        """`hit_endpoints` before path resolution: the paths as cited. `ctx`: the citing text, for
+        the detector's rule on when a part's citation falls back to the main body."""
         eps = _endpoints(c)
         if part and c.get("dst_sr") == src_sr:
             eps = [e for e in eps if (part, e[0]) not in part_lk]
+            if eps and not df.part_citation_falls_back(part, ctx):
+                return []
         return eps
 
     def caller_status(src_sr: str, src_art: str, part: str, dst_sr: str, tgt_art: str,
@@ -387,6 +396,8 @@ def compute_repeal_impact(
             fut_part_lk = fut_part_lookups.get(src_sr, {})
             still = False
             if fa is not None and fa.get("status") == "inForce":
+                def fut_ctx(c: dict, fa: dict = fa) -> str:
+                    return fa.get("para_texts", {}).get(c.get("src_path", "") or "", fa.get("full_text", ""))
                 fut_cits = usable_citations(fa)
                 # Only the row's own source subdivision counts (Abs. 1 updated, Abs. 2 still citing
                 # the repealed article: Abs. 1 is updated). If that subdivision is gone from the
@@ -403,7 +414,8 @@ def compute_repeal_impact(
                     # target's text on the repeal date, an exact live path first (only a path
                     # that is not live there falls back to the baseline alias).
                     fut_eps = [(e_art, e_sub) for (e_art, e_sub), (_ra, raw_sub)
-                               in zip(hit_endpoints(c, src_sr, part, fut_part_lk), raw_endpoints(c, src_sr, part, fut_part_lk))
+                               in zip(hit_endpoints(c, src_sr, part, fut_part_lk, fut_ctx(c)),
+                                      raw_endpoints(c, src_sr, part, fut_part_lk, fut_ctx(c)))
                                if not live_in_future_target(dst_sr, e_art, raw_sub)]
                     if any(e_art == tgt_art and _sub_hit(tgt_sub, e_sub) for e_art, e_sub in fut_eps):
                         still = True
@@ -439,7 +451,8 @@ def compute_repeal_impact(
                 if dst_sr not in targets:
                     continue
                 src_path = (c.get("src_path", "") or "").lower()
-                for ep_art, ep_sub in hit_endpoints(c, src_sr, part, part_lk):
+                ctx = a.get("para_texts", {}).get(c.get("src_path", "") or "", a.get("full_text", ""))
+                for ep_art, ep_sub in hit_endpoints(c, src_sr, part, part_lk, ctx):
                     candidates[dst_sr].append((_site(src_sr, a["num"], part, src_path), ep_art, ep_sub))
                     for t_art, t_sub in targets[dst_sr]:
                         if ep_art == t_art and _sub_hit(t_sub, ep_sub):
@@ -461,19 +474,24 @@ def compute_repeal_impact(
                     "target": _site(dst_sr, t_art, "", t_sub),
                     "future_date": fdate.get(dst_sr, ""),
                     "same_act": src_sr == dst_sr,
-                    "caught_by_lint": caught_by_lint(src_sr, src_art, part, dst_sr, t_art, t_sub),
+                    "caught_by_lint": caught_by_lint(src_sr, src_art, part, dst_sr, t_art, t_sub, src_path),
                 })
 
     # Enabling bases (Ingress)
     abbr_map = df._build_de_abbr_map(catalog)
     bases_by_sr = {sr: df.ingress_enabling_bases(doc, cur_de, abbr_map) for sr, doc in cur_de.items()}
-    fut_bases = {sr: df.ingress_enabling_bases(doc, {**cur_de, **fut_de}, abbr_map) for sr, doc in fut_de.items()}
+    fut_bases = {sr: [dict(b, future=True) for b in df.ingress_enabling_bases(doc, {**cur_de, **fut_de}, abbr_map)]
+                 for sr, doc in fut_de.items()}
 
     def base_paths(b: dict) -> list[str]:
         """The base's cited paths as the baseline parent article stores them (exact first, then the
         single-paragraph alias, as for ordinary citations: "Absatz 1 Buchstabe a" of an article
-        that stores its letters directly is "a")."""
-        return [resolve_sub(b["parent_sr"], b["art"], p) for p in b.get("paths", b["subs"])]
+        that stores its letters directly is "a"). A base of a future Ingress names, first, an exact
+        live path of the parent's scheduled text (a new "1/a" that replaces a removed direct "a" is
+        the new provision), like a retained ordinary citation; any other path is resolved in the
+        baseline, so an Ingress still naming the removed letter is still hit."""
+        return [p if b.get("future") and live_in_future_target(b["parent_sr"], b["art"], p)
+                else resolve_sub(b["parent_sr"], b["art"], p) for p in b.get("paths", b["subs"])]
 
     def base_hits(b: dict) -> list[tuple[str, str]]:
         """Every repeal target an enabling base names: the whole article, or a cited path at or
