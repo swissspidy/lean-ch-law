@@ -1,0 +1,515 @@
+{
+ "scope": {
+  "formal_statutes": 412,
+  "statutes_with_orders": 254,
+  "orders": 1247,
+  "ordinances": 1715
+ },
+ "by_kind": {
+  "statuteWithoutOrdinance": 14,
+  "delegationUncited": 12
+ },
+ "by_review": {
+  "not_an_error": 20,
+  "open": 2,
+  "confirmed": 3,
+  "false_positive": 1
+ },
+ "candidates": [
+  {
+   "sr": "150.1",
+   "abbr": "",
+   "title": "Bundesgesetz vom 20. März 2009 über die Kommission zur Verhütung von Folter",
+   "site": "SR 150.1",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "12",
+     "heading": "Finanzierung",
+     "quote": "Der Bundesrat regelt den Anspruch auf Entschädigung."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 12; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "The compensation of the members of the Commission for the Prevention of Torture is regulated in OV-EJPD (SR 172.213.1) Art. 4, which does not cite the Act.",
+   "rechecked": false
+  },
+  {
+   "sr": "172.023",
+   "abbr": "BEKJ",
+   "title": "Bundesgesetz vom 20. Dezember 2024 über die Plattformen für die elektronische Kommunikation in der Justiz (BEKJ)",
+   "site": "SR 172.023",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "35",
+     "heading": "Vollzug",
+     "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 35; no act in the corpus names this statute in its Ingress.",
+   "review": "open",
+   "significance": null,
+   "review_note": "BEKJ (electronic communication platforms in the judiciary) entered into force in stages from 1 Oct 2025; the platform provisions are not yet consolidated as in force. Art. 35 orders implementing rules, and none exist yet. Whether the in-force part needs them before the platform starts was not established.",
+   "rechecked": false
+  },
+  {
+   "sr": "211.412.11",
+   "abbr": "BGBB",
+   "title": "Bundesgesetz vom 4. Oktober 1991 über das bäuerliche Bodenrecht (BGBB)",
+   "site": "SR 211.412.11 Art. 91",
+   "kind": "delegationUncited",
+   "heading": "Zuständigkeit des Bundes",
+   "quote": "Der Bundesrat erlässt die Vollzugsbestimmungen zu den Artikeln 10 Absatz 2 und 86 Absatz 2. … Das Eidgenössische Justiz- und Polizeidepartement entscheidet über die Anerkennung von Genossenschaften und Stiftungen des Privatrechts und von kantonalen Institutionen im Sinne von Artikel 79.",
+   "ordinances": [
+    "211.412.110"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "Art. 91 orders implementing provisions for Art. 10 Abs. 2 and 86 Abs. 2; VBB (SR 211.412.110) cites exactly those articles in its Ingress.",
+   "rechecked": false
+  },
+  {
+   "sr": "221.229.1",
+   "abbr": "VVG",
+   "title": "Bundesgesetz vom 2. April 1908 über den Versicherungsvertrag (Versicherungsvertragsgesetz, VVG)",
+   "site": "SR 221.229.1 Art. 39a",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt die Einzelheiten.",
+   "ordinances": [
+    "221.229.11",
+    "831.425",
+    "831.461.3"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 3 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "Reports by private insurers to the IV office for early detection follow IVG Art. 3b; the procedure is set in IVV (SR 831.201) Art. 1ter-1quater. Thin, but the details exist.",
+   "rechecked": false
+  },
+  {
+   "sr": "232.14",
+   "abbr": "PatG",
+   "title": "Bundesgesetz vom 25. Juni 1954 über die Erfindungspatente (Patentgesetz, PatG)",
+   "site": "SR 232.14 Art. 140s",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt das Verfahren zur Verlängerung der Schutzdauer der Zertifikate, deren Eintragung in das Patentregister sowie die Veröffentlichungen des IGE.",
+   "ordinances": [
+    "232.141"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "PatV (SR 232.141) Art. 127b ff regulate the paediatric extension of certificates, their registration and publication.",
+   "rechecked": false
+  },
+  {
+   "sr": "291",
+   "abbr": "IPRG",
+   "title": "Bundesgesetz vom 18. Dezember 1987 über das Internationale Privatrecht (IPRG)",
+   "site": "SR 291",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "160",
+     "heading": "",
+     "quote": "Der Bundesrat erlässt die näheren Vorschriften über die Pflicht zur Eintragung in das Handelsregister."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 160; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "The registration of Swiss branches of foreign companies (IPRG Art. 160 Abs. 3) is regulated in HRegV (SR 221.411) Art. 113-114, which rests on the OR and does not name the IPRG.",
+   "rechecked": false
+  },
+  {
+   "sr": "311.0",
+   "abbr": "StGB",
+   "title": "Schweizerisches Strafgesetzbuch vom 21. Dezember 1937",
+   "site": "SR 311.0 Art. 349e",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt die Einzelheiten.",
+   "ordinances": [
+    "151.21",
+    "311.01",
+    "311.039.1",
+    "311.039.2",
+    "311.039.3",
+    "311.039.4",
+    "311.039.5",
+    "311.039.6",
+    "311.039.7",
+    "361.3",
+    "362.0",
+    "366.1",
+    "946.202.8"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 13 act(s) resting on this statute cite other articles only.",
+   "review": "open",
+   "significance": null,
+   "review_note": "Art. 349e (in force since 2019, Schengen data-protection directive) lets authorities disclose personal data in emergencies to private recipients in third states, and the Federal Council 'regelt die Einzelheiten'. No ordinance in the corpus cites Art. 349e or regulates such disclosures; the police and Schengen ordinances searched (e.g. N-SIS-Verordnung, IRSG rules) cover other channels. Not every police-data ordinance was read, so this stays open.",
+   "rechecked": false
+  },
+  {
+   "sr": "510.91",
+   "abbr": "MIG",
+   "title": "Bundesgesetz vom 3. Oktober 2008 über militärische und andere Informationssysteme im VBS (MIG)",
+   "site": "SR 510.91 Art. 2a",
+   "kind": "delegationUncited",
+   "heading": "Bearbeitung biometrischer Daten",
+   "quote": "Der Bundesrat regelt, für welche Informationssysteme welche biometrischen Daten bearbeitet werden dürfen.",
+   "ordinances": [
+    "172.010.59",
+    "510.911"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 2 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "MIV (SR 510.911) sets out per information system which data are processed, including biometric data (e.g. Art. 2d, 70q).",
+   "rechecked": false
+  },
+  {
+   "sr": "672.933.6",
+   "abbr": "",
+   "title": "Bundesgesetz vom 27. September 2013 über die Umsetzung des FATCA-Abkommens zwischen der Schweiz und den Vereinigten Staaten (FATCA-Gesetz)",
+   "site": "SR 672.933.6",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "23",
+     "heading": "Ausführungsbestimmungen",
+     "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 23; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "A general order to issue implementing provisions (Art. 23). The Act works through the FATCA agreement and the US rules it incorporates; its only ordinance, the FATCA-Verordnung of 6 June 2014 (SR 672.933.60), ceased to apply on 31 Mar 2015 (Fedlex metadata). An unexercised general clause is no gap where the Act needs no further rules.",
+   "rechecked": false
+  },
+  {
+   "sr": "680",
+   "abbr": "AlkG",
+   "title": "Bundesgesetz vom 21. Juni 1932 über die gebrannten Wasser (Alkoholgesetz, AlkG)",
+   "site": "SR 680 Art. 23",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt das Veranlagungsverfahren.",
+   "ordinances": [
+    "680.11",
+    "681.41",
+    "689.3"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 3 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "AlkV (SR 680.11) Art. 31 and 55-56 regulate the assessment procedure.",
+   "rechecked": false
+  },
+  {
+   "sr": "705",
+   "abbr": "",
+   "title": "Bundesgesetz vom 18. März 2022 über Velowege (Veloweggesetz)",
+   "site": "SR 705",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "19",
+     "heading": "Fristen für die Erstellung und Umsetzung der Pläne",
+     "quote": "Der Bundesrat regelt die Voraussetzungen für die Verlängerung der Fristen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 19; no act in the corpus names this statute in its Ingress.",
+   "review": "confirmed",
+   "significance": "substantive",
+   "review_note": "Cycle Paths Act (Veloweggesetz) Art. 19: the cantons must draw up their cycle-path plans within five years of 1 Jan 2023 (by 31 Dec 2027) and carry them out within twenty; DETEC may extend these deadlines 'ausnahmsweise', and Abs. 3 orders the Federal Council to set the conditions for an extension. No ordinance rests on the Act: no Ingress names it, no ordinance text mentions cycle-path deadlines (DE 'Veloweg', FR 'voies cyclables' searched across the corpus; only the signalling and 30-zone ordinances use the term), and Fedlex lists no act with 'Velo' in its title besides the Act itself. Re-checked in the French ('Le Conseil fédéral fixe les conditions…') and Italian texts, which carry the same order. Once the first deadline passes, DETEC would decide extensions without the conditions the Act requires the Federal Council to lay down.",
+   "rechecked": true
+  },
+  {
+   "sr": "742.140.2",
+   "abbr": "ZEBG",
+   "title": "Bundesgesetz vom 20. März 2009 über die zukünftige Entwicklung der Bahninfrastruktur (ZEBG)",
+   "site": "SR 742.140.2",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "16",
+     "heading": "Vollzug",
+     "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 16; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "General order to issue implementing provisions in a rail-infrastructure financing act; it is carried out through financing decrees and agreements with the railways, and SR 742.140.4 Art. 6 applies the ZEBG by reference.",
+   "rechecked": false
+  },
+  {
+   "sr": "742.140.3",
+   "abbr": "HGVAnG",
+   "title": "Bundesgesetz vom 18. März 2005 über den Anschluss der Ost- und der Westschweiz an das europäische Eisenbahn-Hochleistungsnetz (HGV-Anschluss-Gesetz, HGVAnG)",
+   "site": "SR 742.140.3",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "12",
+     "heading": "Vollzug",
+     "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 12; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "General order to issue implementing provisions in a rail-infrastructure financing act (HGV connection); carried out through financing decisions and agreements, no rules for private persons needed.",
+   "rechecked": false
+  },
+  {
+   "sr": "744.21",
+   "abbr": "TrG",
+   "title": "Bundesgesetz vom 29. März 1950 über die Trolleybusunternehmen (Trolleybus-Gesetz, TrG)",
+   "site": "SR 744.21 Art. 7",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt die Zusammenarbeit der beteiligten Behörden.",
+   "ordinances": [
+    "742.141.1",
+    "744.211"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 2 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "The Trolleybus Ordinance (SR 744.211) Art. 11 and 15 regulate the cooperation between the BAV and the cantonal motor-vehicle authorities.",
+   "rechecked": false
+  },
+  {
+   "sr": "744.21",
+   "abbr": "TrG",
+   "title": "Bundesgesetz vom 29. März 1950 über die Trolleybusunternehmen (Trolleybus-Gesetz, TrG)",
+   "site": "SR 744.21 Art. 14",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat erlässt Vorschriften über die Ausbildung und Prüfung von Trolleybusführern.",
+   "ordinances": [
+    "742.141.1",
+    "744.211"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 2 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "The Trolleybus Ordinance (SR 744.211) Art. 17-18 and VZV (SR 741.51) Art. 4 and 24c regulate the training, testing and licensing of trolleybus drivers.",
+   "rechecked": false
+  },
+  {
+   "sr": "749.1",
+   "abbr": "UGüTG",
+   "title": "Bundesgesetz vom 17. Dezember 2021 über den unterirdischen Gütertransport (UGüTG)",
+   "site": "SR 749.1",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "35",
+     "heading": "Datenbearbeitung durch das BAV",
+     "quote": "Der Bundesrat regelt die Einzelheiten, insbesondere die Form der Bekanntgabe."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 35; no act in the corpus names this statute in its Ingress.",
+   "review": "confirmed",
+   "significance": "minor",
+   "review_note": "Underground Freight Transport Act (UGüTG), in force since 1 Aug 2022, Art. 35: the BAV may publish data on operators, including sensitive data on their compliance with safety rules, and the Federal Council 'regelt die Einzelheiten, insbesondere die Form der Bekanntgabe' (FR 'Le Conseil fédéral règle les modalités'). No ordinance under the Act exists in the corpus or in Fedlex's titles; the Act's other powers to make rules (Art. 8, 27, 39) are 'kann' clauses. Minor because no underground freight operator exists yet, so there are no data to publish.",
+   "rechecked": true
+  },
+  {
+   "sr": "818.21",
+   "abbr": "",
+   "title": "Bundesgesetz vom 22. Juni 1962 über Bundesbeiträge an die Bekämpfung der rheumatischen Krankheiten",
+   "site": "SR 818.21",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "8",
+     "heading": "",
+     "quote": "Der Bundesrat bestimmt durch Verordnung die näheren Voraussetzungen zur Ausrichtung der Bundesbeiträge und ihre Berechnung sowie die nach Artikel 4 anrechenbaren Ausgaben."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 8; no act in the corpus names this statute in its Ingress.",
+   "review": "confirmed",
+   "significance": "minor",
+   "review_note": "Federal Act of 1962 on subsidies for fighting rheumatic diseases, Art. 8: 'Der Bundesrat bestimmt durch Verordnung' the conditions and calculation of the subsidies and the costs that count under Art. 4 (FR 'règle par voie d'ordonnance'). Its only implementing ordinance (SR 818.211, 1963) was repealed with effect from 1 Jan 1986 (Fedlex metadata); none replaced it. The subsidies are 'kann' grants (Art. 2), so without an ordinance the Act is a dead letter that stays in force. Minor: no one is harmed, but the Act should be repealed or the order dropped.",
+   "rechecked": true
+  },
+  {
+   "sr": "823.20",
+   "abbr": "EntsG",
+   "title": "Bundesgesetz vom 8. Oktober 1999 über die flankierenden Massnahmen bei entsandten Arbeitnehmerinnen und Arbeitnehmern und über die Kontrolle der in Normalarbeitsverträgen vorgesehenen Mindestlöhne (Entsendegesetz, EntsG)",
+   "site": "SR 823.20 Art. 7a",
+   "kind": "delegationUncited",
+   "heading": "Inspektoren",
+   "quote": "Der Bundesrat regelt die Einzelheiten.",
+   "ordinances": [
+    "823.201"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "EntsV (SR 823.201) Art. 16b-16e regulate the performance agreements, inspection tasks and the number of controls; they cite 'Artikel 7a … des Gesetzes', which the citation parser does not resolve.",
+   "rechecked": false
+  },
+  {
+   "sr": "823.20",
+   "abbr": "EntsG",
+   "title": "Bundesgesetz vom 8. Oktober 1999 über die flankierenden Massnahmen bei entsandten Arbeitnehmerinnen und Arbeitnehmern und über die Kontrolle der in Normalarbeitsverträgen vorgesehenen Mindestlöhne (Entsendegesetz, EntsG)",
+   "site": "SR 823.20 Art. 8a",
+   "kind": "delegationUncited",
+   "heading": "Plattform für die elektronische Kommunikation",
+   "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen zur Datensicherheit; insbesondere legt er die technischen Anforderungen an die Plattform und an die Schnittstelle fest.",
+   "ordinances": [
+    "823.201"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "EntsV (SR 823.201) Art. 13a regulates responsibility for data security on the electronic communication platform.",
+   "rechecked": false
+  },
+  {
+   "sr": "831.131.11",
+   "abbr": "",
+   "title": "Bundesbeschluss vom 4. Oktober 1962 über die Rechtsstellung der Flüchtlinge und Staatenlosen in der Alters-, Hinterlassenen- und Invalidenversicherung",
+   "site": "SR 831.131.11",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "2",
+     "heading": "2. Anspruch auf Eingliederungsmassnahmen der Invalidenversicherung",
+     "quote": "Der Bundesrat regelt, in welchem Umfang die Invalidenversicherung die Kosten zu übernehmen hat, die sich im Ausland wegen der Invalidität ergeben haben."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 2; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "The order repeats IVG Art. 9: the costs of integration measures abroad are regulated in IVV (SR 831.201) Art. 23bis-23ter.",
+   "rechecked": false
+  },
+  {
+   "sr": "930.31",
+   "abbr": "UEG",
+   "title": "Bundesgesetz vom 29. September 2023 über die Entlastung der Unternehmen von Regulierungskosten (Unternehmensentlastungsgesetz, UEG)",
+   "site": "SR 930.31",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "20",
+     "heading": "Ausführungsbestimmungen",
+     "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 20; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "General order to issue implementing provisions (Art. 20). The Act's duties fall on the federal administration (cost estimates, area studies, reports) and on the federal e-government platform, which TJPV Art. 26 already uses; no rule for private persons is missing.",
+   "rechecked": false
+  },
+  {
+   "sr": "934.21",
+   "abbr": "BGRB",
+   "title": "Bundesgesetz vom 10. Oktober 1997 über die Rüstungsunternehmen des Bundes (BGRB)",
+   "site": "SR 934.21",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "5",
+     "heading": "Überführung bestehender Betriebe",
+     "quote": "Der Bundesrat regelt die Einzelheiten."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 5; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "Spent: Art. 5 orders details of the one-off conversion of the federal armaments works into companies (carried out in 1998-1999).",
+   "rechecked": false
+  },
+  {
+   "sr": "941.31",
+   "abbr": "EMKG",
+   "title": "Bundesgesetz vom 20. Juni 1933 über die Kontrolle des Verkehrs mit Edelmetallen und Edelmetallwaren (Edelmetallkontrollgesetz, EMKG)",
+   "site": "SR 941.31 Art. 8b",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat erlässt die näheren Bestimmungen über die Anforderungen an Edelmetall-, Mehrmetall- und Plaquéwaren.",
+   "ordinances": [
+    "631.061",
+    "941.311",
+    "941.319",
+    "955.023"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 4 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "EMKV (SR 941.311) regulates the requirements for multi-metal and plaqué wares (e.g. Art. 35a, 37, 41-50).",
+   "rechecked": false
+  },
+  {
+   "sr": "941.31",
+   "abbr": "EMKG",
+   "title": "Bundesgesetz vom 20. Juni 1933 über die Kontrolle des Verkehrs mit Edelmetallen und Edelmetallwaren (Edelmetallkontrollgesetz, EMKG)",
+   "site": "SR 941.31 Art. 35",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt die Organisation des Zentralamtes.",
+   "ordinances": [
+    "631.061",
+    "941.311",
+    "941.319",
+    "955.023"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 4 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "EMKV (SR 941.311) Art. 3-4 regulate the organisation and tasks of the Central Office.",
+   "rechecked": false
+  },
+  {
+   "sr": "942.20",
+   "abbr": "PüG",
+   "title": "Preisüberwachungsgesetz vom 20. Dezember 1985 (PüG)",
+   "site": "SR 942.20",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "26",
+     "heading": "Vollzug",
+     "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen."
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 26; no act in the corpus names this statute in its Ingress.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "General order to issue implementing provisions (Art. 26). The Price Supervisor has worked under the PüG alone since 1986; the earlier price-supervision ordinances (SR 942.201) were repealed. No gap where the Act needs no further rules.",
+   "rechecked": false
+  },
+  {
+   "sr": "951.26",
+   "abbr": "Covid-19-SBüG",
+   "title": "Bundesgesetz vom 18. Dezember 2020 über Kredite mit Solidarbürgschaft infolge des Coronavirus (Covid-19-Solidarbürgschaftsgesetz, Covid-19-SBüG)",
+   "site": "SR 951.26",
+   "kind": "statuteWithoutOrdinance",
+   "orders": [
+    {
+     "art": "26",
+     "heading": "",
+     "quote": "Der Bundesrat regelt die Einzelheiten, insbesondere: den detaillierten Zweck der Solidarbürgschaften, die Voraussetzungen für deren Gewährung, insbesondere die Vermögens-und Kapitalsituation der Gesuchstellerin oder des Gesuchstellers, sowie den Beginn und das Ende der Fristen für die Gesuchseinreichung; welche Verwendungen von Mitteln unzulässig sind; die Dauer der Solidarbürgschaften und die Vor"
+    }
+   ],
+   "detail": "Orders the Federal Council to make rules in Art. 26; no act in the corpus names this statute in its Ingress.",
+   "review": "false_positive",
+   "significance": null,
+   "review_note": "Art. 26 Abs. 1 lets the Federal Council issue rules for further guaranteed loans ('kann … erlassen'); Abs. 2-3 say what such rules must contain. The order applies only if the option is used, and it was not.",
+   "rechecked": false
+  }
+ ]
+}

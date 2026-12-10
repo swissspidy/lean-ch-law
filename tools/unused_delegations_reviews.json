@@ -1,0 +1,187 @@
+[
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 705",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "rechecked": true,
+  "note": "Cycle Paths Act (Veloweggesetz) Art. 19: the cantons must draw up their cycle-path plans within five years of 1 Jan 2023 (by 31 Dec 2027) and carry them out within twenty; DETEC may extend these deadlines 'ausnahmsweise', and Abs. 3 orders the Federal Council to set the conditions for an extension. No ordinance rests on the Act: no Ingress names it, no ordinance text mentions cycle-path deadlines (DE 'Veloweg', FR 'voies cyclables' searched across the corpus; only the signalling and 30-zone ordinances use the term), and Fedlex lists no act with 'Velo' in its title besides the Act itself. Re-checked in the French ('Le Conseil fédéral fixe les conditions…') and Italian texts, which carry the same order. Once the first deadline passes, DETEC would decide extensions without the conditions the Act requires the Federal Council to lay down."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 749.1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "rechecked": true,
+  "note": "Underground Freight Transport Act (UGüTG), in force since 1 Aug 2022, Art. 35: the BAV may publish data on operators, including sensitive data on their compliance with safety rules, and the Federal Council 'regelt die Einzelheiten, insbesondere die Form der Bekanntgabe' (FR 'Le Conseil fédéral règle les modalités'). No ordinance under the Act exists in the corpus or in Fedlex's titles; the Act's other powers to make rules (Art. 8, 27, 39) are 'kann' clauses. Minor because no underground freight operator exists yet, so there are no data to publish."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 818.21",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "rechecked": true,
+  "note": "Federal Act of 1962 on subsidies for fighting rheumatic diseases, Art. 8: 'Der Bundesrat bestimmt durch Verordnung' the conditions and calculation of the subsidies and the costs that count under Art. 4 (FR 'règle par voie d'ordonnance'). Its only implementing ordinance (SR 818.211, 1963) was repealed with effect from 1 Jan 1986 (Fedlex metadata); none replaced it. The subsidies are 'kann' grants (Art. 2), so without an ordinance the Act is a dead letter that stays in force. Minor: no one is harmed, but the Act should be repealed or the order dropped."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 172.023",
+  "verdict": "open",
+  "significance": null,
+  "note": "BEKJ (electronic communication platforms in the judiciary) entered into force in stages from 1 Oct 2025; the platform provisions are not yet consolidated as in force. Art. 35 orders implementing rules, and none exist yet. Whether the in-force part needs them before the platform starts was not established."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 150.1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "The compensation of the members of the Commission for the Prevention of Torture is regulated in OV-EJPD (SR 172.213.1) Art. 4, which does not cite the Act."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 291",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "The registration of Swiss branches of foreign companies (IPRG Art. 160 Abs. 3) is regulated in HRegV (SR 221.411) Art. 113-114, which rests on the OR and does not name the IPRG."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 672.933.6",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "A general order to issue implementing provisions (Art. 23). The Act works through the FATCA agreement and the US rules it incorporates; its only ordinance, the FATCA-Verordnung of 6 June 2014 (SR 672.933.60), ceased to apply on 31 Mar 2015 (Fedlex metadata). An unexercised general clause is no gap where the Act needs no further rules."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 742.140.2",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "General order to issue implementing provisions in a rail-infrastructure financing act; it is carried out through financing decrees and agreements with the railways, and SR 742.140.4 Art. 6 applies the ZEBG by reference."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 742.140.3",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "General order to issue implementing provisions in a rail-infrastructure financing act (HGV connection); carried out through financing decisions and agreements, no rules for private persons needed."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 831.131.11",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "The order repeats IVG Art. 9: the costs of integration measures abroad are regulated in IVV (SR 831.201) Art. 23bis-23ter."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 930.31",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "General order to issue implementing provisions (Art. 20). The Act's duties fall on the federal administration (cost estimates, area studies, reports) and on the federal e-government platform, which TJPV Art. 26 already uses; no rule for private persons is missing."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 934.21",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "Spent: Art. 5 orders details of the one-off conversion of the federal armaments works into companies (carried out in 1998-1999)."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 942.20",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "General order to issue implementing provisions (Art. 26). The Price Supervisor has worked under the PüG alone since 1986; the earlier price-supervision ordinances (SR 942.201) were repealed. No gap where the Act needs no further rules."
+ },
+ {
+  "kind": "statuteWithoutOrdinance",
+  "site": "SR 951.26",
+  "verdict": "false_positive",
+  "significance": null,
+  "note": "Art. 26 Abs. 1 lets the Federal Council issue rules for further guaranteed loans ('kann … erlassen'); Abs. 2-3 say what such rules must contain. The order applies only if the option is used, and it was not."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 221.229.1 Art. 39a",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "Reports by private insurers to the IV office for early detection follow IVG Art. 3b; the procedure is set in IVV (SR 831.201) Art. 1ter-1quater. Thin, but the details exist."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 232.14 Art. 140s",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "PatV (SR 232.141) Art. 127b ff regulate the paediatric extension of certificates, their registration and publication."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 680 Art. 23",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "AlkV (SR 680.11) Art. 31 and 55-56 regulate the assessment procedure."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 744.21 Art. 7",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "The Trolleybus Ordinance (SR 744.211) Art. 11 and 15 regulate the cooperation between the BAV and the cantonal motor-vehicle authorities."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 744.21 Art. 14",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "The Trolleybus Ordinance (SR 744.211) Art. 17-18 and VZV (SR 741.51) Art. 4 and 24c regulate the training, testing and licensing of trolleybus drivers."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 823.20 Art. 7a",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "EntsV (SR 823.201) Art. 16b-16e regulate the performance agreements, inspection tasks and the number of controls; they cite 'Artikel 7a … des Gesetzes', which the citation parser does not resolve."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 941.31 Art. 8b",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "EMKV (SR 941.311) regulates the requirements for multi-metal and plaqué wares (e.g. Art. 35a, 37, 41-50)."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 941.31 Art. 35",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "EMKV (SR 941.311) Art. 3-4 regulate the organisation and tasks of the Central Office."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 211.412.11 Art. 91",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "Art. 91 orders implementing provisions for Art. 10 Abs. 2 and 86 Abs. 2; VBB (SR 211.412.110) cites exactly those articles in its Ingress."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 311.0 Art. 349e",
+  "verdict": "open",
+  "significance": null,
+  "note": "Art. 349e (in force since 2019, Schengen data-protection directive) lets authorities disclose personal data in emergencies to private recipients in third states, and the Federal Council 'regelt die Einzelheiten'. No ordinance in the corpus cites Art. 349e or regulates such disclosures; the police and Schengen ordinances searched (e.g. N-SIS-Verordnung, IRSG rules) cover other channels. Not every police-data ordinance was read, so this stays open."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 510.91 Art. 2a",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "MIV (SR 510.911) sets out per information system which data are processed, including biometric data (e.g. Art. 2d, 70q)."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 823.20 Art. 8a",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "EntsV (SR 823.201) Art. 13a regulates responsibility for data security on the electronic communication platform."
+ }
+]
