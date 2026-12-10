@@ -56,6 +56,20 @@ def whole(v: float) -> int | None:
     return int(v) if v == int(v) else None
 
 
+def pension_equalities(f: dict, prev_min: int | None) -> list[tuple[str, list[int]]]:
+    """Equalities between the increase formula of Art. 3 Abs. 2 ("1280 – 1260 = 1.587 %") and the minimum
+    pensions read: only figures actually read are compared (an unread one is a gap, never 0)."""
+    if "pct" not in f:
+        return []
+    new, old, _ = f["pct"]
+    out = []
+    if prev_min is not None:
+        out.append(("previous minimum pension", [old, prev_min]))
+    if f.get("minPension") is not None:
+        out.append(("new minimum pension", [new, f["minPension"]]))
+    return out
+
+
 def ordinances() -> list[tuple[str, str]]:
     """(start date, ELI) of the adjustment ordinances classified as SR 831.108, oldest first."""
     rows = cc.cached_json("ordinances_831_108", lambda: sparql(cc.JOLUX + """
@@ -158,12 +172,9 @@ def main():
                 new, old, pc = f["pct"]
                 add("pct", f"{site} Art. 3 Abs. 2", lang, p["start"], [pc, new, old], leaf(o, "3", "2"))
                 prev = [q for q in periods if q["start"] < p["start"]]
-                if prev and facts.get((prev[-1]["start"], lang), {}).get("minPension"):
-                    add("eq", f"{site} Art. 3 Abs. 2 (previous minimum pension)", lang, p["start"],
-                        [old, facts[(prev[-1]["start"], lang)]["minPension"]], leaf(o, "3", "2"))
-                if "minPension" in f:  # otherwise reported as a gap below, not compared against 0
-                    add("eq", f"{site} Art. 3 Abs. 2 (new minimum pension)", lang, p["start"],
-                        [new, f["minPension"]], leaf(o, "3", "2"))
+                prev_min = facts.get((prev[-1]["start"], lang), {}).get("minPension") if prev else None
+                for label, args in pension_equalities(f, prev_min):
+                    add("eq", f"{site} Art. 3 Abs. 2 ({label})", lang, p["start"], args, leaf(o, "3", "2"))
             if "minPension" not in f:
                 gaps.append(f"{site} Art. 3 Abs. 1 [{lang}]: minimum pension not read")
 

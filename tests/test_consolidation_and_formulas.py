@@ -176,6 +176,15 @@ def test_fractional_amounts_are_not_truncated():
     assert cf.whole(23040.5) is None
 
 
+def test_unread_minimum_pension_is_not_compared_against_zero():
+    pct = {"pct": (1280, 1260, 1587)}
+    assert cf.pension_equalities({**pct, "minPension": 1280}, 1260) == [
+        ("previous minimum pension", [1260, 1260]), ("new minimum pension", [1280, 1280])]
+    # Art. 3 Abs. 1 stated a fractional amount (rejected): no equality against an invented 0
+    assert cf.pension_equalities(pct, None) == []
+    assert cf.pension_equalities({"minPension": 1280}, 1260) == []
+
+
 def test_currency_amounts_read_in_all_languages():
     assert cf.nums("auf 435 Franken im Jahr ... 870 Franken", True) == [435, 870]
     assert cf.nums("est fixée à 70 francs par an, 140 francs", True) == [70, 140]
