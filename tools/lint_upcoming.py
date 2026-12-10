@@ -66,18 +66,15 @@ def is_sub_mismatch(f: dict) -> bool:
     return f.get("evidence", {}).get("type") == "langSubMismatch"
 
 
-def sub_divergence(by_lang: dict[str, dict[str, dict]], f: dict) -> frozenset:
-    """The (path, language) pairs of the fault's article where a subdivision is live in some language but not in
-    this one: the whole discrepancy, of which the fault record displays one path."""
-    ev = f.get("evidence", {})
-    live: dict[str, set[str]] = {}
-    for lang in ("de", "fr", "it"):
-        doc = by_lang.get(lang, {}).get(f["sr"])
-        art = next((a for a in (doc or {}).get("articles", [])
-                    if a.get("eid") == ev.get("eid", f.get("art_eid")) and a.get("part", "") == f.get("part", "")), None)
-        live[lang] = {p for p, st in art["subs"] if st == "inForce"} if art else set()
-    every = set().union(*live.values())
-    return frozenset((p, lang) for lang, paths in live.items() for p in every - paths)
+def sub_divergence(f: dict) -> frozenset:
+    """The (path, language lacking it) pairs of the fault's article that the detector reports: the whole
+    discrepancy, of which the fault record displays one path. The detector pairs the languages by part and
+    normalised article number and leaves out the gaps it explains (equivalent labels, documented variants), so
+    the linter compares exactly the gaps that are reportable rather than rebuilding them from the XML."""
+    if "sub_gaps" not in f:
+        raise KeyError(f"{f['sr']} Art. {f.get('art_num', '')}: subdivision finding without 'sub_gaps' "
+                       "(results/faults_raw.json predates the detector; rerun tools/detect_faults.py)")
+    return frozenset(tuple(g.rsplit("@", 1)) for g in f["sub_gaps"])
 
 
 def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
@@ -969,8 +966,8 @@ def main():
     # A subdivision discrepancy is keyed by article (see fault_key); whether it changed is decided by the set of
     # (path, language lacking it) pairs, so a new gap in an article that already had another one still counts
     # (SR 814.201 Art. 58: FR drops 2/a-5/c in 2028 while IT has lacked 5/c all along)
-    base_div = {fault_key(f): sub_divergence(cur_by_lang, f) for f in base_faults if is_sub_mismatch(f)}
-    post_div = {fault_key(f): sub_divergence(post_by_lang, f) for f in post_faults if is_sub_mismatch(f)}
+    base_div = {fault_key(f): sub_divergence(f) for f in base_faults if is_sub_mismatch(f)}
+    post_div = {fault_key(f): sub_divergence(f) for f in post_faults if is_sub_mismatch(f)}
 
     # introduced: the article gains a gap it did not have; resolved: the article has no subdivision gap left
     # (a gap closed in one language while another language still diverges is not a fix: SR 742.101 Art. 6)

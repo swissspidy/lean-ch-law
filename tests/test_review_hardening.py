@@ -1170,6 +1170,15 @@ def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
            [["1", "inForce"], ["3", "inForce"]], ["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."]), "2", ["it"], True),
     (_arts([["1", "inForce"], ["2", "inForce"], ["3", "inForce"]], [],
            [["1", "inForce"], ["2", "inForce"]], ["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."]), "3", ["it"], False),
+    # FR and IT each merge paragraphs 1 and 2, each in its own note: together they explain both absent languages
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]],
+           ["Nel testo italiano, questo articolo è disposto in un capoverso."])
+     | {"fr": {"subs": [["1", "inForce"]], "notes": ["Dans le texte français, cet article est disposé en un alinéa."]}},
+     "2", ["fr", "it"], True),
+    # but a note on the French text alone leaves the Italian gap unexplained
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]], [])
+     | {"fr": {"subs": [["1", "inForce"]], "notes": ["Dans le texte français, cet article est disposé en un alinéa."]}},
+     "2", ["fr", "it"], False),
 ])
 def test_documented_sub_variant_is_tied_to_the_compared_subdivision(arts, sp, absent, expected):
     assert df.documented_sub_variant(arts, sp, absent) is expected
@@ -1192,19 +1201,69 @@ def test_upcoming_lint_keys_a_sub_mismatch_by_article_not_by_displayed_path():
     assert lu.fault_key(base) != lu.fault_key(other_article)
 
 
-def test_upcoming_lint_compares_the_whole_sub_divergence_of_an_article():
+def _parity_world(subs_by_lang, eid_by_lang=None):
+    """One act with one article, Art. 58, in DE/FR/IT, for check_trilingual_parity."""
+    def art(lang, subs):
+        text = {"de": "Der Bund regelt die Einzelheiten.", "fr": "La Confédération règle les détails.",
+                "it": "La Confederazione disciplina i dettagli."}[lang]
+        return {"num": "58", "eid": (eid_by_lang or {}).get(lang, "art_58"), "part": "", "status": "inForce",
+                "full_text": " ".join([text] * len(subs)), "subs": [[p, "inForce"] for p in subs],
+                "parsed_subs": True, "para_texts": {p: f"{text} ({p})" for p in subs}, "notes": [],
+                "quantities": {}}
+    return {lang: {"814.201": {"abbr": "GSchV", "articles": [art(lang, subs)]}}
+            for lang, subs in subs_by_lang.items()}
+
+
+def _sub_faults(world):
+    faults = []
+    df.check_trilingual_parity(world, faults)
+    return [f for f in faults if f["evidence"]["type"] == "langSubMismatch"]
+
+
+FULL_58 = ["1", "2", "2/a", "5", "5/c"]
+
+
+def test_detector_records_every_reportable_gap_of_a_sub_mismatch():
+    # SR 814.201 Art. 58: FR drops 2/a and 5/c while IT has lacked 5/c all along; the FR article carries another
+    # XML eId, but the detector pairs the languages by article number, and so do the gaps it records
+    world = _parity_world({"de": FULL_58, "fr": ["1", "2", "5"], "it": ["1", "2", "2/a", "5"]},
+                          {"fr": "art_58_fr"})
+    (f,) = _sub_faults(world)
+    assert set(f["sub_gaps"]) == {"2/a@fr", "5/c@fr", "5/c@it"}
+
+
+def test_detector_leaves_equivalent_single_paragraph_letters_out_of_the_gaps():
+    # IT writes the letters of a single-paragraph article as '1/a' where DE and FR write 'a': no IT gap; FR really
+    # lacks letter b (in both spellings)
+    world = _parity_world({"de": ["a", "b"], "fr": ["a"], "it": ["1/a", "1/b"]})
+    (f,) = _sub_faults(world)
+    assert set(f["sub_gaps"]) == {"b@fr", "1/b@fr"}
+
+
+def test_upcoming_lint_compares_the_detectors_gaps_of_an_article():
     import lint_upcoming as lu
-    full = [["1", "inForce"], ["2", "inForce"], ["2/a", "inForce"], ["5/c", "inForce"]]
+    base_world = _parity_world({"de": FULL_58, "fr": FULL_58, "it": ["1", "2", "2/a", "5"]})
+    post_world = _parity_world({"de": FULL_58, "fr": ["1", "2", "5"], "it": ["1", "2", "2/a", "5"]})
+    (base,) = _sub_faults(base_world)
+    (post,) = _sub_faults(post_world)
+    assert lu.fault_key(base) == lu.fault_key(post)
+    assert lu.sub_divergence(base) == {("5/c", "it")}
+    assert lu.sub_divergence(post) - lu.sub_divergence(base) == {("2/a", "fr"), ("5/c", "fr")}
+    # the same gaps under a new FR eId are not a new gap
+    (moved,) = _sub_faults(_parity_world({"de": FULL_58, "fr": FULL_58, "it": ["1", "2", "2/a", "5"]},
+                                         {"fr": "art_58_new"}))
+    assert lu.sub_divergence(moved) == lu.sub_divergence(base)
 
-    def world(fr_subs, it_subs):
-        doc = lambda subs: {"articles": [{"eid": "art_58", "part": "", "subs": subs}]}
-        return {"de": {"814.201": doc(full)}, "fr": {"814.201": doc(fr_subs)}, "it": {"814.201": doc(it_subs)}}
 
-    f = {"sr": "814.201", "part": "", "art_eid": "art_58", "evidence": {"type": "langSubMismatch", "eid": "art_58"}}
-    base = lu.sub_divergence(world(full, full[:3]), f)          # IT has always lacked 5/c
-    post = lu.sub_divergence(world(full[:2], full[:3]), f)      # FR now also drops 2/a and 5/c
-    assert base == {("5/c", "it")}
-    assert base <= post and post - base == {("2/a", "fr"), ("5/c", "fr")}
+def test_upcoming_lint_refuses_a_sub_mismatch_without_gaps():
+    import lint_upcoming as lu
+    with pytest.raises(KeyError, match="sub_gaps"):
+        lu.sub_divergence({"sr": "814.201", "art_num": "58", "evidence": {"type": "langSubMismatch"}})
+
+
+def test_export_does_not_publish_internal_fault_fields():
+    import export_results as er
+    assert "sub_gaps" in er.INTERNAL_FAULT_FIELDS
 
 
 @pytest.mark.parametrize("art_num, sub, expected", [

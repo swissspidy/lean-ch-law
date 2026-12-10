@@ -1596,25 +1596,33 @@ def _note_langs(note: str) -> set[str]:
 
 
 def documented_sub_variant(arts: dict[str, dict], sp: str, absent: list[str]) -> bool:
-    """A footnote explains why subdivision `sp` is missing in every absent language: a structural note describes
-    exactly the languages that hold `sp` or exactly those that lack it, or each absent language prints `sp` only by
+    """Footnotes explain why subdivision `sp` is missing in every absent language: structural notes, together,
+    describe exactly the languages that hold `sp` or exactly those that lack it (one note on 'les textes français et
+    italien', or one on the French and one on the Italian text), or each absent language prints `sp` only by
     reference (elided, with a pointer to the AS)."""
     top = sp.split("/")[0]
     absent_set = set(absent)
     present_set = set(arts) - absent_set
+    covered_absent: set[str] = set()
+    covered_present: set[str] = set()
     for a in arts.values():
         for n in a.get("notes", []):
             if not _DOC_VARIANT_NOTE_RE.search(n) or _CORRECTION_NOTE_RE.search(n):
                 continue
             # the note may be written in another language than the versions it describes
-            # (SR 173.32 Art. 40: a French note on the DE/IT letters a and b)
-            if _note_langs(n) not in (absent_set, present_set):
+            # (SR 173.32 Art. 40: a French note on the DE/IT letters a and b); a note that also describes a
+            # language on the other side explains nothing here
+            langs = _note_langs(n)
+            if not langs or not (langs <= absent_set or langs <= present_set):
                 continue
             # a note naming paragraphs ('bilden die Abs. 1 und 2 einen einzigen Absatz') covers only those
             # unless it describes the whole article ('cet article compte deux alinéas. L'al. 2 commence …')
             named = set(re.findall(_NOTE_SUB_NUM_RE, n))
             if not named or top in named or _WHOLE_ARTICLE_NOTE_RE.search(n):
-                return True
+                (covered_absent if langs <= absent_set else covered_present).update(langs)
+    # every absent language (or every language holding `sp`) must be explained; one unexplained language is a gap
+    if absent_set and present_set and (covered_absent == absent_set or covered_present == present_set):
+        return True
     return bool(absent) and all(
         any(p_ == sp and st != "inForce" for p_, st in arts[la]["subs"])
         and any(_PUBLISHED_BY_REFERENCE_RE.search(n) for n in arts[la].get("notes", []))
@@ -1870,6 +1878,12 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     else:
                         sub_kind, sub_family = "trilingualSubMismatch", "parity"
                         sub_detail = f"Subdivision '{sp}' is live in {present} but absent/repealed in {absent}{extra_note}."
+                    # every reportable (path, language lacking it) pair of the article, not only the displayed
+                    # one: the upcoming linter compares these canonical gaps between baseline and future text
+                    sub_gaps = sorted(
+                        f"{e[0]}@{la}" for c, e in classed if c != "drop"
+                        for la in e[2] if not _equiv_single_para_sub(e[0], live_subs[la])
+                    )
                     if sub_class != "drop":
                         faults.append({
                             "kind": sub_kind,
@@ -1894,6 +1908,8 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                                 "art_num": a_de["num"],
                                 "path": sp,
                             },
+                            # internal: stripped from the published faults.json by export_results
+                            "sub_gaps": sub_gaps,
                         })
 
             # Guard length alignment for text-level extracted comparisons (prevents SR 784.106 Art. 48 misalignment, Issue #3)
