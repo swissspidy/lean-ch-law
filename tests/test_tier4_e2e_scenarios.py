@@ -353,10 +353,19 @@ def test_t4_lean_kernel_axioms_and_soundness_e2e(mutation_results, repo_root: Pa
     assert m_ref is not None, f"Could not find a theorem in ChLaw/Refs/{ref_mod}.lean"
     ref_thm = f"ChLaw.Refs.{ref_mod}.{m_ref.group(1)}"
 
+    # numbering faults are split into shards (Numbering_0, Numbering_1, …): take the first one on disk
+    num_files = sorted((repo_root / "ChLaw" / "Faults").glob("Numbering*.lean"))
+    assert len(num_files) > 0, "No ChLaw/Faults/Numbering*.lean shards found"
+    num_mod = num_files[0].stem
+    num_txt = strip_lean_comments_and_strings(num_files[0].read_text(encoding="utf-8"))
+    m_num = re.search(r"\btheorem\s+(\w+_proved)", num_txt)
+    assert m_num is not None, f"Could not find a *_proved theorem in ChLaw/Faults/{num_mod}.lean"
+    num_thm = f"ChLaw.Faults.{num_mod}.{m_num.group(1)}"
+
     expected_theorems = {
         "ChLaw.Ref.all_sound",
         "ChLaw.Fault.all_ok",
-        "ChLaw.Faults.Numbering.faults_0_proved",
+        num_thm,
         ref_thm,
         upcoming_thm,
     }
@@ -365,12 +374,12 @@ def test_t4_lean_kernel_axioms_and_soundness_e2e(mutation_results, repo_root: Pa
 import ChLaw.Kernel.Basic
 import ChLaw.Kernel.Index
 import ChLaw.Kernel.Fault
-import ChLaw.Faults.Numbering
+import ChLaw.Faults.{num_mod}
 import ChLaw.Refs.{ref_mod}
 import ChLaw.BillLint.Upcoming
 #print axioms ChLaw.Ref.all_sound
 #print axioms ChLaw.Fault.all_ok
-#print axioms ChLaw.Faults.Numbering.faults_0_proved
+#print axioms {num_thm}
 #print axioms {ref_thm}
 #print axioms {upcoming_thm}
 """

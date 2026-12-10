@@ -13241,7 +13241,7 @@ def a_747_223_1_16_02 : Art :=
   { id := "SR 747.223.1 Art. 16.02", sr := "747.223.1", num := "16.02", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)] }
 
 def a_747_223_1_16_03 : Art :=
-  { id := "SR 747.223.1 Art. 16.03", sr := "747.223.1", num := "16.03", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+  { id := "SR 747.223.1 Art. 16.03", sr := "747.223.1", num := "16.03", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .repealed), ("3", .repealed), ("4", .repealed), ("5", .repealed), ("6", .repealed)] }
 
 def a_747_223_1_16_03a : Art :=
   { id := "SR 747.223.1 Art. 16.03a", sr := "747.223.1", num := "16.03a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce)] }
@@ -15474,7 +15474,7 @@ def a_748_01_102 : Art :=
   { id := "SR 748.01 Art. 102", sr := "748.01", num := "102", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("c", .inForce)] }
 
 def a_748_01_103 : Art :=
-  { id := "SR 748.01 Art. 103", sr := "748.01", num := "103", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 748.01 Art. 103", sr := "748.01", num := "103", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .repealed), ("1/i", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_748_01_103a : Art :=
   { id := "SR 748.01 Art. 103a", sr := "748.01", num := "103a", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }

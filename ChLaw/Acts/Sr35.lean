@@ -457,7 +457,7 @@ def a_351_1_108 : Art :=
   { id := "SR 351.1 Art. 108", sr := "351.1", num := "108", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
 
 def a_351_1_109 : Art :=
-  { id := "SR 351.1 Art. 109", sr := "351.1", num := "109", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+  { id := "SR 351.1 Art. 109", sr := "351.1", num := "109", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("3", .repealed), ("2", .repealed)] }
 
 def a_351_1_110 : Art :=
   { id := "SR 351.1 Art. 110", sr := "351.1", num := "110", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }

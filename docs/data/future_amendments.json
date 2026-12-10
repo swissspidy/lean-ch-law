@@ -5,27 +5,29 @@
   "total_added_arts": 179,
   "total_repealed_arts": 38,
   "total_modified_arts": 782,
-  "introduced_faults_count": 44,
-  "excluded_sunsetting_callers": 12,
+  "introduced_faults_count": 43,
+  "excluded_sunsetting_callers": 10,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 33,
+  "resolved_faults_count": 28,
   "introduced_by_kind": {
     "brokenIngress": 4,
     "danglingRef": 5,
     "designationGap": 1,
     "duplicateDesignation": 1,
+    "labelMarkupDefect": 4,
     "refToInactive": 11,
-    "trilingualArtMissing": 8,
+    "trilingualArtMissing": 7,
     "trilingualNumMismatch": 1,
     "trilingualRefMismatch": 5,
-    "trilingualSubMismatch": 8
+    "trilingualSubMismatch": 4
   },
   "resolved_by_kind": {
     "danglingRef": 3,
-    "refToInactive": 11,
+    "labelMarkupDefect": 11,
+    "refToInactive": 9,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 1,
-    "trilingualSubMismatch": 17
+    "trilingualSubMismatch": 3
   },
   "cross_act_unmodified_callers": 9,
   "cross_act_breakages": 9,
@@ -435,17 +437,20 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_57"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "basis": "extracted",
       "sr": "142.31",
       "abbr": "AsylG",
       "dst_sr": "142.31",
       "site": "SR 142.31 Art. 111c (1bis)",
       "art_eid": "art_111_c",
-      "detail": "Subdivision '1bis' is live in ['fr', 'it'] but absent/repealed in ['de'].",
+      "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[FR]: La demande d’asile formée dans les cinq ans suivant l’entrée en force d’une décision d’asile et de renvoi est déposée par écrit et dûment motivée. Il n’y a pas de phase préparatoire. Les motifs de non",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1bis@de"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_111_c"
@@ -515,33 +520,39 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/352/de#art_23"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "basis": "extracted",
       "sr": "210",
       "abbr": "ZGB",
       "dst_sr": "210",
       "site": "SR 210 Art. 301a (4)",
       "art_eid": "art_301_a",
-      "detail": "Subdivision '4' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+      "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: Dieselbe Informationspflicht hat ein Elternteil, der seinen eigenen Wohnsitz wechseln will.",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "4@it"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_301_a"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "basis": "extracted",
       "sr": "220",
       "abbr": "OR",
       "dst_sr": "220",
       "site": "SR 220 Art. 643 (3)",
       "art_eid": "art_643",
-      "detail": "Subdivision '3' is live in ['de', 'it'] but absent/repealed in ['fr'].",
+      "detail": "Subdivision label '3' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: Sind jedoch bei der Gründung gesetzliche oder statutarische Vorschriften missachtet und dadurch die Interessen von Gläubigern oder Aktionären in erheblichem Masse gefährdet oder verletzt worden, so ka",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "3@fr"
+      ],
       "src_date_end": "2027-06-30",
       "future_date": "2027-07-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_643"
@@ -571,24 +582,8 @@
       "dst_sr": "414.205.7",
       "site": "SR 414.205.7 Art. 12bquater (art_12_b_quater)",
       "art_eid": "art_12_b_quater",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
+      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce. FR labels this article 'Art. 12b' (label typo).",
       "quote": "[DE]: Der Hochschulrat erstattet dem Eidgenössischen Departement für Wirtschaft, Bildung und Forschung zuhanden des Bundesrats für die Botschaft zur Förderung von Bildung, Forschung und  | [FR]: missing",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de#art_12_b_quater"
-    },
-    {
-      "kind": "trilingualArtMissing",
-      "family": "parity",
-      "basis": "extracted",
-      "sr": "414.205.7",
-      "abbr": "",
-      "dst_sr": "414.205.7",
-      "site": "SR 414.205.7 Art. 12b [dup2] (art_12_b_quater)",
-      "art_eid": "art_12_b_quater",
-      "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=missing.",
-      "quote": "[FR]: Tous les quatre ans, le Conseil des hautes écoles remet au Département fédéral de l’économie, de la formation et de la recherche, à l’intention du Conseil fédéral, un rapport sur l | [DE]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
@@ -606,6 +601,9 @@
       "detail": "Subdivision '1/e' is live in ['de', 'fr'] but absent/repealed in ['it'].",
       "quote": "[DE]: dem Namen und der Kontaktstelle des kennzeichnungspflichtigen Unternehmens.",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1/e@it"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_8"
@@ -651,7 +649,7 @@
       "dst_sr": "814.201",
       "site": "SR 814.201 Art. 41cter (art_41_c_ter)",
       "art_eid": "art_41_c_ter",
-      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce.",
+      "detail": "Article status differs across official languages: DE=inForce, FR=missing, IT=inForce. FR labels this article 'Art. 41d' (label typo).",
       "quote": "[DE]: Bei Eingriffen in das oberirdische Gewässer ist der natürliche Verlauf des Fliessgewässers, charakterisiert durch seine Lage im Talquerschnitt, sein Längsgefälle, seine Gerinneform | [FR]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
@@ -667,9 +665,25 @@
       "dst_sr": "814.201",
       "site": "SR 814.201 Art. 58 (2/a)",
       "art_eid": "art_58",
-      "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 13 other diverging subdivisions: 2/b, 2/c, 2/d, 3, 4 (+8 more)).",
+      "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 13 other diverging subdivisions: 2/b, 2/c, 2/d, 3, 4 (+8 more)). The article already diverged before this consolidation; it newly lacks: 2/a, 2/b, 2/c, 2/d, 3, 4, 4/a, 4/b, 4/c, 4/d, 5, 5/a, 5/b, 5/c (FR) (the subdivision shown above may be a pre-existing gap).",
       "quote": "[DE]: die Errichtung von Anlagen und Einrichtungen zur Stickstoffelimination;",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "2/a@fr",
+        "2/b@fr",
+        "2/c@fr",
+        "2/d@fr",
+        "3@fr",
+        "4@fr",
+        "4/a@fr",
+        "4/b@fr",
+        "4/c@fr",
+        "4/d@fr",
+        "5@fr",
+        "5/a@fr",
+        "5/b@fr",
+        "5/c@fr"
+      ],
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
@@ -702,6 +716,14 @@
       "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 2 other diverging subdivisions: 2, 4).",
       "quote": "[IT]: La persona soggetta al servizio civile cerca gli istituti d’impiego e concorda con essi i propri periodi d’impiego. Sono fatti salvi gli articoli 8a capoverso 2, 8b capoverso 3, 8c capoverso 2 e 8cbis",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1@de",
+        "1@fr",
+        "2@de",
+        "2@fr",
+        "4@de",
+        "4@fr"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31"
@@ -715,7 +737,7 @@
       "dst_sr": "824.01",
       "site": "SR 824.01 Art. 31a (art_31_a)",
       "art_eid": "art_31_a",
-      "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing.",
+      "detail": "Article status differs across official languages: DE=inForce, FR=inForce, IT=missing. IT labels this article 'Art. 32' (label typo).",
       "quote": "[DE]: Die zivildienstpflichtige Person sucht Einsatzbetriebe und spricht ihre Einsätze mit ihnen ab. Die Artikel 8a Absatz 2, 8b Absatz 3, 8c Absatz 2 und 8cbis bleiben vorbehalten. Das  | [IT]: missing",
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
@@ -755,17 +777,22 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de#art_5"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "basis": "extracted",
       "sr": "914.11",
       "abbr": "SBMV",
       "dst_sr": "914.11",
       "site": "SR 914.11 Art. 4 (4/a)",
       "art_eid": "art_4",
-      "detail": "Subdivision '4/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 2 other diverging subdivisions: 4/b, 4/c).",
+      "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 4/b, 4/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: eine berufliche Grundbildung als Landwirtin/Landwirt mit einem eidgenössischen Fähigkeitszeugnis nach Artikel 38 des Berufsbildungsgesetzes vom 13. Dezember 2002 (BBG);",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "4/a@fr",
+        "4/b@fr",
+        "4/c@fr"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_4"
@@ -782,6 +809,10 @@
       "detail": "Subdivision '1/b' is live in ['de'] but absent/repealed in ['fr', 'it'].",
       "quote": "[DE]: Support für das Hoduflu;",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1/b@fr",
+        "1/b@it"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
@@ -862,28 +893,6 @@
       "detail": "Cites 'Artikel 663bbis und 663c Absatz 3 OR' -> SR 220 Art. 663bbis, which is repealed.",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_6_a"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "172.220.111.3",
-      "abbr": "BPV",
-      "site": "SR 172.220.111.3 Art. 116c Abs. 2",
-      "art_eid": "art_116_c",
-      "detail": "Cites 'Artikel 88h' -> SR 172.220.111.3 Art. 88g-88j, which is repealed.",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_116_c"
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "sr": "172.220.111.35",
-      "abbr": "VPABP",
-      "site": "SR 172.220.111.35 Art. 10 Abs. 2",
-      "art_eid": "art_10",
-      "detail": "Cites 'Artikel 88h BPV' -> SR 172.220.111.3 Art. 88g-88j, which is repealed.",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/154/de#art_10"
     },
     {
       "kind": "refToInactive",
@@ -1007,101 +1016,68 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/749/de#art_3"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "173.41",
       "abbr": "PatGG",
       "site": "SR 173.41 Art. 35 (2)",
       "art_eid": "art_35",
-      "detail": "Subdivision '2' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 1 other diverging subdivisions: 22).",
+      "detail": "Subdivision label '2' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 22). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/72/de#art_35"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "221.302",
       "abbr": "RAG",
       "site": "SR 221.302 Art. 29 (c)",
       "art_eid": "art_29",
-      "detail": "Subdivision 'c' is live in ['de', 'it'] but absent/repealed in ['fr'].",
+      "detail": "Subdivision label 'c' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/533/de#art_29"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "641.71",
       "abbr": "",
       "site": "SR 641.71 Art. 28g (1/a)",
       "art_eid": "art_28_g",
-      "detail": "Subdivision '1/a' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+      "detail": "Subdivision label '1/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_28_g"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "784.102.11",
       "abbr": "VVNF",
       "site": "SR 784.102.11 Art. 7 (3/a)",
       "art_eid": "art_7",
-      "detail": "Subdivision '3/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 1 other diverging subdivisions: 3/b).",
+      "detail": "Subdivision label '3/a' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 3/b). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/914/de#art_7"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "814.201",
-      "abbr": "GSchV",
-      "site": "SR 814.201 Art. 58 (5/c)",
-      "art_eid": "art_58",
-      "detail": "Subdivision '5/c' is live in ['de', 'fr'] but absent/repealed in ['it'].",
-      "future_date": "2028-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "831.301",
-      "abbr": "ELV",
-      "site": "SR 831.301 Art. 53 (1)",
-      "art_eid": "art_53",
-      "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_53"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
-      "sr": "831.441.1",
-      "abbr": "BVV 2",
-      "site": "SR 831.441.1 Art. 48f (5a)",
-      "art_eid": "art_48_f",
-      "detail": "Subdivision '5a' is live in ['it'] but absent/repealed in ['de', 'fr'].",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de#art_48_f"
-    },
-    {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "832.112.31",
       "abbr": "KLV",
       "site": "SR 832.112.31 Art. 7c (1/a)",
       "art_eid": "art_7_c",
-      "detail": "Subdivision '1/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 1 other diverging subdivisions: 1/c).",
+      "detail": "Subdivision label '1/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: 1/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_7_c"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "910.1",
       "abbr": "LwG",
       "site": "SR 910.1 Art. 153a (2/a)",
       "art_eid": "art_153_a",
-      "detail": "Subdivision '2/a' is live in ['fr', 'it'] but absent/repealed in ['de'] (and 2 other diverging subdivisions: 2/b, 2/c).",
+      "detail": "Subdivision label '2/a' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 2/b, 2/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/3033_3033_3033/de#art_153_a"
     },
@@ -1117,13 +1093,13 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_28"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "916.151.1",
       "abbr": "",
       "site": "SR 916.151.1 Art. 39a (1/1)",
       "art_eid": "art_39_a",
-      "detail": "Subdivision '1/1' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)).",
+      "detail": "Subdivision label '1/1' is used in ['fr'] but not in ['de', 'it'], while the text appears to be present in all three languages (and 7 other diverging subdivisions: 1/2, 1/a, 1/b, 1/b/1, 1/b/2 (+2 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/121/de#art_39_a"
     },
@@ -1139,13 +1115,13 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/390/de#art_62"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 61 (2)",
       "art_eid": "art_61",
-      "detail": "Subdivision '2' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+      "detail": "Subdivision label '2' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_61"
     },
@@ -1154,42 +1130,42 @@
       "family": "parity",
       "sr": "958.11",
       "abbr": "FinfraV",
-      "site": "SR 958.11 Art. 66 (1/a)",
+      "site": "SR 958.11 Art. 66 (2/a)",
       "art_eid": "art_66",
-      "detail": "Subdivision '1/a' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 4 other diverging subdivisions: 1/b, 2, 2/a, 2/b).",
+      "detail": "Subdivision '2/a' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 4 other diverging subdivisions: 1/a, 1/b, 2, 2/b).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_66"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 70 (1)",
       "art_eid": "art_70",
-      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 3 other diverging subdivisions: 2, 3, 4).",
+      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 3 other diverging subdivisions: 2, 3, 4). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_70"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 75 (1)",
       "art_eid": "art_75",
-      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_75"
     },
     {
-      "kind": "trilingualSubMismatch",
-      "family": "parity",
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
       "sr": "958.11",
       "abbr": "FinfraV",
       "site": "SR 958.11 Art. 96 (1)",
       "art_eid": "art_96",
-      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)).",
+      "detail": "Subdivision label '1' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages (and 10 other diverging subdivisions: 2, 3, 4, 4/a, 4/b (+5 more)). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_96"
     },
@@ -1209,9 +1185,9 @@
       "family": "parity",
       "sr": "958.11",
       "abbr": "FinfraV",
-      "site": "SR 958.11 Art. 98 (1)",
+      "site": "SR 958.11 Art. 98 (a)",
       "art_eid": "art_98",
-      "detail": "Subdivision '1' is live in ['de', 'fr'] but absent/repealed in ['it'] (and 6 other diverging subdivisions: 2, 2/a, 2/b, 3, a (+1 more)).",
+      "detail": "Subdivision 'a' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 6 other diverging subdivisions: 1, 2, 2/a, 2/b, 3 (+1 more)).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_98"
     }
@@ -8243,5 +8219,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.22
+  "elapsed_sec": 71.94
 }

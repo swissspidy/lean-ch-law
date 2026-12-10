@@ -248,9 +248,9 @@ FEATURED = [
     },
     {
         "id": "CH-16",
-        "severity": "medium",
-        "family": "parity",
-        "kind": "trilingualSubMismatch",
+        "severity": "low",
+        "family": "numbering",
+        "kind": "labelMarkupDefect",
         "basis": "proved",
         "provenance": "Fedlex DE XML & HTML defect (PDF-A shows '2')",
         "sr": "173.41",
@@ -771,6 +771,9 @@ FEATURED = [
 ]
 
 
+INTERNAL_FAULT_FIELDS = ("sub_gaps",)
+
+
 def main():
     catalog = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
     active_by_sr = catalog["active_by_sr"]
@@ -785,6 +788,8 @@ def main():
         )
 
     raw = json.loads((ROOT / "results/faults_raw.json").read_text(encoding="utf-8"))
+    # internal detector fields (the subdivision gap set the upcoming linter compares) are not published
+    raw = [{k: v for k, v in f.items() if k not in INTERNAL_FAULT_FIELDS} for f in raw]
     summary = json.loads((ROOT / "results/summary_raw.json").read_text(encoding="utf-8"))
     mut_path = ROOT / "results/mutation_results.json"
     mut = json.loads(mut_path.read_text(encoding="utf-8")) if mut_path.exists() else {}

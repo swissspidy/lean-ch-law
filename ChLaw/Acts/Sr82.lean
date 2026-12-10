@@ -1098,7 +1098,7 @@ def a_822_114_8 : Art :=
   { id := "SR 822.114 Art. 8", sr := "822.114", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)] }
 
 def a_822_114_9 : Art :=
-  { id := "SR 822.114 Art. 9", sr := "822.114", num := "9", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)] }
+  { id := "SR 822.114 Art. 9", sr := "822.114", num := "9", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .repealed), ("6", .repealed), ("7", .repealed)] }
 
 def a_822_114_10 : Art :=
   { id := "SR 822.114 Art. 10", sr := "822.114", num := "10", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }

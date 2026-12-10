@@ -1007,3 +1007,321 @@ def test_savings_clause_below_the_path_saves_nothing(tmp_path, clause):
     without saving the whole path: it is skipped, like "Ziffer 2"."""
     import lint_upcoming as lu
     assert lu._collect_transitional_preserved(_savings_xml(tmp_path, clause), {"active_by_sr": {}}) == {}
+
+
+# PR #26 review: the letter/Latin twin rule is bound to the cited instrument, and the follow-on-period
+# sum exemption to the period it qualifies.
+
+_EPC_DE = "(Art. 134a Abs. 1 Bst. b des Europäischen Patentübereinkommens vom 5. Okt. 1973)"
+_EPC_FR = "(art. 134bis, al. 1, let. b, de la conv. du 5 oct. 1973 sur le brevet européen)"
+
+
+@pytest.mark.parametrize("minus_txt, plus_txt, dropped", [
+    (_EPC_DE, _EPC_FR, True),
+    ("Art. 10a der Verordnung (EG) Nr. 1234/2007", "art. 10bis du règlement (CE) no 1234/2007", True),
+    # a domestic article next to a convention cited for another article keeps its mismatch
+    ("Art. 10a dieses Gesetzes; Art. 3 des Übereinkommens", "art. 10bis de la présente loi; art. 3 de la Convention", False),
+    ("Art. 10a dieses Gesetzes", "art. 10bis de la présente loi", False),
+    # no separator: the convention belongs to the next citation, not to Art. 10a/10bis
+    ("Art. 10a dieses Gesetzes und Art. 3 des Übereinkommens", "art. 10bis de la présente loi et art. 3 de la Convention", False),
+    ("Art. 10a und Art. 3 des Übereinkommens", "art. 10bis et art. 3 de la Convention", False),
+    # the EPC named without a date (SR 232.14 Art. 128)
+    ("Artikel 112a des Europäischen Patentübereinkommens", "l’art. 112bis de la Convention sur le brevet européen", True),
+    # two different treaties: no shared identifier
+    ("Art. 10a des Europäischen Patentübereinkommens vom 5. Okt. 1973",
+     "art. 10bis de la Convention du 20 novembre 1989 relative aux droits de l’enfant", False),
+    # the same year does not make two instruments the same
+    ("Art. 10a des Übereinkommens A vom 5. Oktober 1973", "art. 10bis de la Convention B du 20 novembre 1973", False),
+    # an instrument without a date or number cannot be identified: the mismatch stays
+    ("Art. 10a des Übereinkommens", "art. 10bis de la Convention", False),
+])
+def test_letter_latin_twin_needs_the_cited_instrument(minus_txt, plus_txt, dropped):
+    minus, plus = ["10a"], ["10bis"]
+    if "134" in minus_txt:
+        minus, plus = ["134a"], ["134bis"]
+    elif "112" in minus_txt:
+        minus, plus = ["112a"], ["112bis"]
+    assert df._drop_letter_latin_pairs(minus, plus, minus_txt, plus_txt) == (([], []) if dropped else (minus, plus))
+
+
+_SR371_IT = (
+    "Le domande devono essere presentate entro cinque anni dall’entrata in vigore della presente legge. "
+    "La Commissione può esaminare anche domande tardive, presentate nei tre anni successivi, se il ritardo è dovuto a motivi scusabili."
+)
+
+
+@pytest.mark.parametrize("txt, x, y, expected", [
+    (_SR371_IT, "5", "3", True),
+    # the follow-on period must come after the first one
+    (_SR371_IT, "3", "5", False),
+    # a follow-on word elsewhere in the text does not link two unrelated periods
+    ("Die Bewilligung gilt fünf Jahre. Die Gebühr ist für drei Jahre zu entrichten. Die weiteren Bestimmungen bleiben vorbehalten.", "5", "3", False),
+    # the second period follows another event (registration), not the first period
+    ("La licenza vale cinque anni. Le tasse sono dovute per tre anni successivi alla registrazione.", "5", "3", False),
+    ("La licence est valable cinq ans. Les taxes sont dues pendant les trois ans suivant l’enregistrement.", "5", "3", False),
+    # the other event is named before the second period
+    ("La licenza A vale cinque anni. Dalla registrazione del progetto B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    ("La licence A est valable cinq ans. À compter de l’enregistrement du projet B, les taxes sont dues pendant les trois ans suivants.", "5", "3", False),
+    # no evidence that the second period continues the first ('Dopo' names another event)
+    ("La licenza A vale cinque anni. Dopo la registrazione del progetto B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    ("La licenza A vale cinque anni. Le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    # both periods in one sentence: the first period's own starting event does not count against the second
+    ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi.", "5", "3", True),
+    ("Le domande sono presentate entro 5 anni dalla pubblicazione della legge oppure, se tardive, nei 3 anni successivi dalla registrazione.", "5", "3", False),
+    # no clause break between the periods
+    ("Le domande devono essere presentate entro cinque anni e le domande tardive nei tre anni successivi.", "5", "3", True),
+    ("Le domande devono essere presentate entro cinque anni e le domande tardive nei tre anni successivi dalla registrazione.", "5", "3", False),
+    # an expiry of another obligation does not tie the second period to the first
+    ("La licenza A vale cinque anni. Dopo la scadenza del permesso B, le tasse sono dovute nei tre anni successivi.", "5", "3", False),
+    ("La licenza A vale cinque anni. Dopo la scadenza di questo termine, le tasse sono dovute nei tre anni successivi.", "5", "3", True),
+    # a period running from the expiry of the first one continues it
+    ("Das Gesuch ist innert fünf Jahren einzureichen. Nach Ablauf dieser Frist kann es in den drei weiteren Jahren eingereicht werden.", "5", "3", True),
+])
+def test_follow_on_period_must_qualify_the_second_period(txt, x, y, expected):
+    assert df._follow_on_period_pair("years", x, y, txt) is expected
+
+
+
+@pytest.mark.parametrize("hi_txt, others, expected", [
+    ("Les enfants de moins de huit jours sont exemptés.", ["Kinder bis zum Alter von sieben Tagen sind befreit."], True),
+    ("Les personnes de moins de 50 ans", ["Personen bis zum vollendeten 49. Altersjahr"], True),
+    # exactly four days vs fewer than five days, with an unrelated inclusive bound on a fee
+    ("Le délai est de moins de cinq jours.", ["Die Frist beträgt vier Tage. Die Gebühr beträgt höchstens 4 Franken."], False),
+    ("Le délai est de moins de cinq jours.", ["Die Frist beträgt vier Tage."], False),
+    # an inclusive marker on another quantity in the same sentence does not qualify the days
+    ("Le délai est de moins de cinq jours.", ["Die Gebühr beträgt höchstens 4 Franken und die Frist beträgt genau vier Tage."], False),
+    ("Le délai est de moins de cinq jours.", ["Die Gebühr beträgt höchstens vier Franken und die Frist beträgt genau vier Tage."], False),
+])
+def test_inclusive_bound_must_bind_the_compared_unit(hi_txt, others, expected):
+    hi_v, lo_v = ("50", "49") if "50" in hi_txt else ("8", "7") if "huit" in hi_txt else ("5", "4")
+    unit = "years" if "ans" in hi_txt else "days"
+    assert df._strict_inclusive_bound_pair(unit, hi_v, lo_v, hi_txt, others) is expected
+
+
+@pytest.mark.parametrize("notes, expected", [
+    (["Dans le texte italien, cet article est disposé en un alinéa."], True),
+    (["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."], True),
+    # a correction or an amendment note explains no subdivision structure
+    (["Le texte français a été corrigé le 1er janvier 2020."], False),
+    (["Erratum du 5 mars 2010, ne concerne que le texte italien (RO 2010 123)."], False),
+    (["Die Änderung kann unter AS 2008 5577 konsultiert werden."], False),
+])
+def test_variant_note_must_document_a_structural_variant(notes, expected):
+    assert any(df._DOC_VARIANT_NOTE_RE.search(n) for n in notes) is expected
+
+
+@pytest.mark.parametrize("title, notes, expected", [
+    ("Bundesgesetz vom 4. Oktober 1985 über X", [], True),
+    ("Bundesgesetz vom 4. Oktober 1985 über X", ["Fassung gemäss Ziff. I des BG vom 20. Juni 2003, in Kraft seit 1. Jan. 2004 (AS 2003 1234)."], False),
+    ("Bundesgesetz vom 4. Oktober 1985 über X", ["Eingefügt durch Ziff. II des BG vom 8. Okt. 1999 (AS 2000 123)."], False),
+    ("Bundesgesetz vom 4. Oktober 1985 über X", ["Fassung gemäss Ziff. I des BG vom 21. Juni 1991 (AS 1991 2000)."], True),
+    ("Bundesgesetz vom 4. Oktober 2005 über X", [], False),
+])
+def test_old_constitution_needs_a_pre_1999_citing_provision(title, notes, expected):
+    assert df.cites_old_constitution({"title": title}, "101", {"notes": notes}) is expected
+
+
+@pytest.mark.parametrize("art_num, expected", [
+    ("116bis", True), ("24octies", True), ("123", True),
+    # numbers the 1874 constitution never had
+    ("999", False), ("124", False), ("5a", False),
+])
+def test_old_constitution_needs_a_number_the_1874_constitution_could_hold(art_num, expected):
+    assert df.cites_old_constitution({"title": "Bundesgesetz vom 4. Oktober 1985 über X"}, "101", {"notes": []}, art_num) is expected
+
+
+def _arts(de_subs, de_notes, it_subs=None, it_notes=()):
+    live = [["1", "inForce"], ["2", "inForce"]]
+    return {"de": {"subs": de_subs, "notes": list(de_notes)}, "fr": {"subs": live, "notes": []},
+            "it": {"subs": it_subs or live, "notes": list(it_notes)}}
+
+
+@pytest.mark.parametrize("arts, sp, absent, expected", [
+    # SR 981 Art. 12: the spent amendment of another act is printed in DE only by reference to the AS
+    (_arts([["1", "repealed"], ["2", "inForce"]], ["Die Änderung kann unter AS 1980 1819 konsultiert werden."]), "1", ["de"], True),
+    # every subdivision elided in that language is printed by reference
+    (_arts([["1", "repealed"], ["2", "repealed"]], ["Die Änderung kann unter AS 1980 1819 konsultiert werden."],
+           [["1", "inForce"], ["2", "inForce"]]), "2", ["de"], True),
+    # the reference note is in DE, where paragraph 2 is live: it does not explain the repealed IT paragraph
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Die Änderung kann unter AS 1980 1819 konsultiert werden."],
+           [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
+    # a correction note for paragraph 1 does not explain a repealed paragraph 2
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français a été corrigé le 1er janvier 2020."],
+           [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Im italienischen Text besteht dieser Artikel aus einem einzigen Absatz."],
+           [["1", "inForce"]]), "2", ["it"], True),
+    # SR 220 Art. 1033: notes describing the whole article in the other languages
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Im französischen und italienischen Text besteht dieser Artikel aus einem einzigen Absatz."],
+           [["1", "inForce"], ["2", "inForce"], ["3", "inForce"]]), "3", ["de"], True),
+    (_arts([["1", "inForce"], ["2", "inForce"]], [],
+           [["1", "inForce"], ["2", "inForce"], ["3", "inForce"]],
+           ["Nel testo tedesco, questo art. ha due capoversi."]), "3", ["de"], True),
+    # an Italian note explains paragraph 2 missing in IT, not also in FR
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]],
+           ["Dans le texte italien, cet article est disposé en un alinéa."]) | {"fr": {"subs": [["1", "inForce"], ["2", "repealed"]], "notes": []}},
+     "2", ["fr", "it"], False),
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]],
+           ["Dans le texte italien, cet article est disposé en un alinéa."]), "2", ["it"], True),
+    # a correction note naming a paragraph documents no structure
+    (_arts([["1", "inForce"], ["2", "inForce"]], ["Le texte français de l’alinéa 1 a été corrigé."],
+           [["1", "inForce"], ["2", "repealed"]]), "2", ["it"], False),
+    # a structural note naming paragraphs covers those paragraphs only
+    (_arts([["1", "inForce"], ["2", "inForce"], ["3", "inForce"]], [],
+           [["1", "inForce"], ["3", "inForce"]], ["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."]), "2", ["it"], True),
+    (_arts([["1", "inForce"], ["2", "inForce"], ["3", "inForce"]], [],
+           [["1", "inForce"], ["2", "inForce"]], ["Im italienischen Text bilden die Abs. 1 und 2 einen einzigen Absatz."]), "3", ["it"], False),
+    # FR and IT each merge paragraphs 1 and 2, each in its own note: together they explain both absent languages
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]],
+           ["Nel testo italiano, questo articolo è disposto in un capoverso."])
+     | {"fr": {"subs": [["1", "inForce"]], "notes": ["Dans le texte français, cet article est disposé en un alinéa."]}},
+     "2", ["fr", "it"], True),
+    # but a note on the French text alone leaves the Italian gap unexplained
+    (_arts([["1", "inForce"], ["2", "inForce"]], [], [["1", "inForce"]], [])
+     | {"fr": {"subs": [["1", "inForce"]], "notes": ["Dans le texte français, cet article est disposé en un alinéa."]}},
+     "2", ["fr", "it"], False),
+])
+def test_documented_sub_variant_is_tied_to_the_compared_subdivision(arts, sp, absent, expected):
+    assert df.documented_sub_variant(arts, sp, absent) is expected
+
+
+def test_upcoming_lint_keys_a_reclassified_sub_mismatch_as_the_same_finding():
+    import lint_upcoming as lu
+    base = {"kind": "trilingualSubMismatch", "family": "parity", "sr": "832.312.12", "part": "", "art_num": "17",
+            "evidence": {"type": "langSubMismatch", "path": "1/a"}}
+    assert lu.fault_key(base) == lu.fault_key({**base, "kind": "labelMarkupDefect", "family": "numbering"})
+
+
+def test_upcoming_lint_keys_a_sub_mismatch_by_article_not_by_displayed_path():
+    import lint_upcoming as lu
+    base = {"kind": "trilingualSubMismatch", "family": "parity", "sr": "220", "part": "", "art_num": "1033",
+            "evidence": {"type": "langSubMismatch", "path": "2/1", "langA": "de", "langB": "fr"}}
+    moved = {**base, "evidence": {"type": "langSubMismatch", "path": "3", "langA": "fr", "langB": "de"}}
+    assert lu.fault_key(base) == lu.fault_key(moved)
+    other_article = {**base, "art_num": "1034"}
+    assert lu.fault_key(base) != lu.fault_key(other_article)
+
+
+def _parity_world(subs_by_lang, eid_by_lang=None):
+    """One act with one article, Art. 58, in DE/FR/IT, for check_trilingual_parity."""
+    def art(lang, subs):
+        text = {"de": "Der Bund regelt die Einzelheiten.", "fr": "La Confédération règle les détails.",
+                "it": "La Confederazione disciplina i dettagli."}[lang]
+        return {"num": "58", "eid": (eid_by_lang or {}).get(lang, "art_58"), "part": "", "status": "inForce",
+                "full_text": " ".join([text] * len(subs)), "subs": [[p, "inForce"] for p in subs],
+                "parsed_subs": True, "para_texts": {p: f"{text} ({p})" for p in subs}, "notes": [],
+                "quantities": {}}
+    return {lang: {"814.201": {"abbr": "GSchV", "articles": [art(lang, subs)]}}
+            for lang, subs in subs_by_lang.items()}
+
+
+def _sub_faults(world):
+    faults = []
+    df.check_trilingual_parity(world, faults)
+    return [f for f in faults if f["evidence"]["type"] == "langSubMismatch"]
+
+
+FULL_58 = ["1", "2", "2/a", "5", "5/c"]
+
+
+def test_detector_records_every_reportable_gap_of_a_sub_mismatch():
+    # SR 814.201 Art. 58: FR drops 2/a and 5/c while IT has lacked 5/c all along; the FR article carries another
+    # XML eId, but the detector pairs the languages by article number, and so do the gaps it records
+    world = _parity_world({"de": FULL_58, "fr": ["1", "2", "5"], "it": ["1", "2", "2/a", "5"]},
+                          {"fr": "art_58_fr"})
+    (f,) = _sub_faults(world)
+    assert set(f["sub_gaps"]) == {"2/a@fr", "5/c@fr", "5/c@it"}
+
+
+def test_detector_leaves_equivalent_single_paragraph_letters_out_of_the_gaps():
+    # IT writes the letters of a single-paragraph article as '1/a' where DE and FR write 'a': no IT gap; FR really
+    # lacks letter b (in both spellings)
+    world = _parity_world({"de": ["a", "b"], "fr": ["a"], "it": ["1/a", "1/b"]})
+    (f,) = _sub_faults(world)
+    assert set(f["sub_gaps"]) == {"b@fr", "1/b@fr"}
+
+
+def test_upcoming_lint_compares_the_detectors_gaps_of_an_article():
+    import lint_upcoming as lu
+    base_world = _parity_world({"de": FULL_58, "fr": FULL_58, "it": ["1", "2", "2/a", "5"]})
+    post_world = _parity_world({"de": FULL_58, "fr": ["1", "2", "5"], "it": ["1", "2", "2/a", "5"]})
+    (base,) = _sub_faults(base_world)
+    (post,) = _sub_faults(post_world)
+    assert lu.fault_key(base) == lu.fault_key(post)
+    assert lu.sub_divergence(base) == {("5/c", "it")}
+    assert lu.sub_divergence(post) - lu.sub_divergence(base) == {("2/a", "fr"), ("5/c", "fr")}
+    # the same gaps under a new FR eId are not a new gap
+    (moved,) = _sub_faults(_parity_world({"de": FULL_58, "fr": FULL_58, "it": ["1", "2", "2/a", "5"]},
+                                         {"fr": "art_58_new"}))
+    assert lu.sub_divergence(moved) == lu.sub_divergence(base)
+
+
+_LABEL_DETAIL = ("Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'] … the label difference is proved, "
+                 "the text match is a heuristic.")
+
+
+def test_upcoming_alert_detail_claims_a_proof_only_when_verified():
+    import lint_upcoming as lu
+    f = {"detail": _LABEL_DETAIL}
+    assert "is proved" in lu.public_detail(f, "proved")
+    unverified = lu.public_detail(f, "extracted")
+    assert "is proved" not in unverified and "not kernel-checked" in unverified
+
+
+def test_upcoming_alert_names_the_gaps_a_consolidation_adds_to_a_diverging_article():
+    import lint_upcoming as lu
+    # SR 814.201 Art. 58: the displayed path can be a gap the article had all along
+    f = {"detail": "Subdivision '5/c' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+         "_added_gaps": [("2/a", "fr"), ("5/c", "fr")], "_had_gaps": True}
+    assert lu.public_detail(f, "extracted").endswith(
+        "it newly lacks: 2/a, 5/c (FR) (the subdivision shown above may be a pre-existing gap).")
+    # an article that did not diverge before shows its own new gap; nothing to add
+    assert lu.public_detail({**f, "_had_gaps": False}, "extracted") == f["detail"]
+
+
+def test_upcoming_lint_refuses_a_sub_mismatch_without_gaps():
+    import lint_upcoming as lu
+    with pytest.raises(KeyError, match="sub_gaps"):
+        lu.sub_divergence({"sr": "814.201", "art_num": "58", "evidence": {"type": "langSubMismatch"}})
+
+
+def test_export_does_not_publish_internal_fault_fields():
+    import export_results as er
+    assert "sub_gaps" in er.INTERNAL_FAULT_FIELDS
+
+
+@pytest.mark.parametrize("art_num, sub, expected", [
+    # SR 518.52 Art. 3: 'Art. 89 Abs. 3 Bst. c BV' (1874 constitution: treaty referendum)
+    ("89", "3/c", True),
+    ("5", "2", True),
+    # subdivisions the 1874 constitution never had
+    ("5", "99", False),
+    ("5", "3/zz", False),
+])
+def test_old_constitution_needs_a_subdivision_the_1874_constitution_could_hold(art_num, sub, expected):
+    doc = {"title": "Bundesgesetz vom 4. Oktober 1985 über X"}
+    assert df.cites_old_constitution(doc, "101", {"notes": []}, art_num, sub) is expected
+
+
+@pytest.mark.parametrize("dst_art, dst_sub, reported", [
+    ("116bis", "", False),        # SR 116 Art. 5: an 1874-constitution article
+    ("116bis", "99", True),       # but no 1874 article had 99 paragraphs
+    ("999", "", True),
+    ("5", "3/c", False),          # SR 518.52 Art. 3: 'Art. 89 Abs. 3 Bst. c BV'
+    ("5", "99", True),
+])
+def test_old_constitution_citations_end_to_end(dst_art, dst_sub, reported):
+    """A 1985 act citing BV articles or subdivisions the current SR 101 lacks: reported unless the 1874
+    constitution could have held the cited article and subdivision."""
+    cit = {"src_path": "1", "dst_sr": "101", "dst_art": dst_art, "dst_sub": dst_sub,
+           "raw": f"Art. {dst_art}{' Abs. ' + dst_sub if dst_sub else ''} BV", "kind": "external_art", "is_range": False}
+    src = {"sr": "200", "abbr": "T", "title": "Bundesgesetz vom 4. Oktober 1985 über T", "preamble_text": "",
+           "preamble_srs": [], "articles": [_ref_art("1", [("1", "inForce")], [cit])]}
+    src["articles"][0]["para_texts"] = {"1": f"nach {cit['raw']}"}
+    bv = {"sr": "101", "abbr": "BV", "title": "Bundesverfassung vom 18. April 1999", "preamble_text": "",
+          "preamble_srs": [], "articles": [_ref_art("5", [("1", "inForce"), ("2", "inForce")], [])]}
+    docs = {"200": src, "101": bv}
+    catalog = {"active_by_sr": {"200": {}, "101": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [],
+               "other_known_srs": []}
+    faults: list[dict] = []
+    df.check_references(docs, {sr: df.build_art_lookup(d) for sr, d in docs.items()}, catalog, faults)
+    assert any(f["sr"] == "200" and f.get("dst_sr") == "101" for f in faults) is reported

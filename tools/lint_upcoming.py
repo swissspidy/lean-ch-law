@@ -38,8 +38,15 @@ def canonical_fedlex_url(meta: dict, art_eid: str = "", lang: str = "de") -> str
 
 def fault_key(f: dict) -> tuple:
     ev = f.get("evidence", {})
+    # a subdivision discrepancy keeps its identity when it is reclassified between a content mismatch and a
+    # label defect: that is a change of severity, not a fix plus a new finding
+    kind = "trilingualSubMismatch" if f["kind"] == "labelMarkupDefect" else f["kind"]
+    # the detector reports one subdivision discrepancy per article and picks which diverging path represents it
+    # (a content mismatch wins over a label defect), so the article, not the displayed path or language pair,
+    # identifies it across the baseline and the future text
+    per_article = ev.get("type") == "langSubMismatch"
     return (
-        f["kind"],
+        kind,
         f["sr"],
         f.get("part", ""),
         f.get("art_num", ""),
@@ -48,11 +55,47 @@ def fault_key(f: dict) -> tuple:
         # an Ingress names the article it cites; a repeal stub ("27a-27c") can be split or renumbered
         # between the baseline and the future text while the cited article stays the same
         ev.get("cited_art") or ev.get("dst_art", ""),
-        ev.get("path", ""),
+        "" if per_article else ev.get("path", ""),
         ev.get("cited_sr", ""),
-        ev.get("langA", ""),
-        ev.get("langB", ""),
+        "" if per_article else ev.get("langA", ""),
+        "" if per_article else ev.get("langB", ""),
     )
+
+
+def is_sub_mismatch(f: dict) -> bool:
+    return f.get("evidence", {}).get("type") == "langSubMismatch"
+
+
+def sub_divergence(f: dict) -> frozenset:
+    """The (path, language lacking it) pairs of the fault's article that the detector reports: the whole
+    discrepancy, of which the fault record displays one path. The detector pairs the languages by part and
+    normalised article number and leaves out the gaps it explains (equivalent labels, documented variants), so
+    the linter compares exactly the gaps that are reportable rather than rebuilding them from the XML."""
+    if "sub_gaps" not in f:
+        raise KeyError(f"{f['sr']} Art. {f.get('art_num', '')}: subdivision finding without 'sub_gaps' "
+                       "(results/faults_raw.json predates the detector; rerun tools/detect_faults.py)")
+    return frozenset(tuple(g.rsplit("@", 1)) for g in f["sub_gaps"])
+
+
+def public_detail(f: dict, basis: str) -> str:
+    """The detail published for an upcoming alert, worded to match its basis there and naming what the
+    consolidation adds to a subdivision discrepancy the article already had."""
+    detail = f["detail"]
+    if basis != "proved":
+        # the detector's wording claims a kernel-checked label difference; in the future snapshot only the alerts
+        # in ChLaw/BillLint/Upcoming.lean are checked, so the rest are detector observations
+        detail = detail.replace(
+            "the label difference is proved",
+            "the label difference is a detector observation in the future text (not kernel-checked)")
+    added = f.get("_added_gaps") or []
+    if added and f.get("_had_gaps"):
+        by_lang: dict[str, list[str]] = {}
+        for p, lang in added:
+            by_lang.setdefault(lang, []).append(p)
+        what = "; ".join(f"{', '.join(ps)} ({lang.upper()})" for lang, ps in sorted(by_lang.items()))
+        detail += (f" The article already diverged before this consolidation; it newly lacks: {what}"
+                   " (the subdivision shown above may be a pre-existing gap).")
+    return detail
 
 
 def diff_act_structure(cur_doc: dict, fut_doc: dict) -> dict:
@@ -941,12 +984,34 @@ def main():
 
     post_keys = {fault_key(f) for f in post_faults}
 
-    raw_introduced = [f for f in post_faults if fault_key(f) not in base_keys]
-    # Do not count skipped missing-language baseline parity faults as resolved
+    # A subdivision discrepancy is keyed by article (see fault_key); whether it changed is decided by the set of
+    # (path, language lacking it) pairs, so a new gap in an article that already had another one still counts
+    # (SR 814.201 Art. 58: FR drops 2/a-5/c in 2028 while IT has lacked 5/c all along)
+    base_div = {fault_key(f): sub_divergence(f) for f in base_faults if is_sub_mismatch(f)}
+    post_div = {fault_key(f): sub_divergence(f) for f in post_faults if is_sub_mismatch(f)}
+
+    # introduced: the article gains a gap it did not have; resolved: the article has no subdivision gap left
+    # (a gap closed in one language while another language still diverges is not a fix: SR 742.101 Art. 6)
+    def gains_gap(k: tuple) -> bool:
+        return k not in base_div or bool(post_div[k] - base_div[k])
+
+    # what the consolidation itself adds to an article's subdivision discrepancy: the representative path the
+    # detector displays can be a gap the article had all along (a content gap outranks a newly added label gap)
+    for f in post_faults:
+        if is_sub_mismatch(f):
+            k = fault_key(f)
+            f["_added_gaps"] = sorted(post_div[k] - base_div.get(k, frozenset()))
+            f["_had_gaps"] = k in base_div
+
+    raw_introduced = [
+        f for f in post_faults
+        if (gains_gap(fault_key(f)) if is_sub_mismatch(f) else fault_key(f) not in base_keys)
+    ]
+    # Do not count skipped missing-language baseline parity faults (or the label defects that the parity check reports) as resolved
     resolved = [
         f for f in base_faults
         if fault_key(f) not in post_keys
-        and not (f["family"] == "parity" and f["sr"] in missing_lang_future)
+        and not ((f["family"] == "parity" or f["kind"] == "labelMarkupDefect") and f["sr"] in missing_lang_future)
     ]
 
     # Detect repealed/changed articles explicitly preserved by future <transitional> clauses
@@ -1077,9 +1142,12 @@ def main():
                 "dst_sr": f.get("_resolved_dst_sr", ""),
                 "site": f["site"],
                 "art_eid": f.get("art_eid", ""),
-                "detail": f["detail"],
+                "detail": public_detail(f, _honest_basis(f)),
                 "quote": f.get("quote", "")[:220],
                 "impact_type": f.get("impact_type", ""),
+                # (path, language) gaps the consolidation adds to a subdivision discrepancy
+                **({"added_gaps": [f"{p}@{lang}" for p, lang in f["_added_gaps"]]}
+                   if f.get("_added_gaps") else {}),
                 "src_date_end": f.get("src_date_end", ""),
                 "future_date": f.get("_resolved_future_date", ""),
                 "fedlex": canonical_fedlex_url(
