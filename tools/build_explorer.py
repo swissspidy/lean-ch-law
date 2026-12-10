@@ -1150,6 +1150,13 @@ def main(args: argparse.Namespace) -> None:
 </html>
 """
 
+    # Prepare the standalone copy first, so a missing stylesheet changes no file.
+    standalone = None
+    if args.artifact_out is not None:
+        if not STYLESHEET_PATH.exists():
+            raise SystemExit(f"{STYLESHEET_PATH} is missing; run `npm ci && npm run build:css` first.")
+        standalone = inline_stylesheet(html, STYLESHEET_PATH.read_text(encoding="utf-8"))
+
     DOCS.mkdir(parents=True, exist_ok=True)
     (DOCS / "data").mkdir(parents=True, exist_ok=True)
     (DOCS / "index.html").write_text(html, encoding="utf-8")
@@ -1161,9 +1168,6 @@ def main(args: argparse.Namespace) -> None:
     extra = ""
     if args.artifact_out is not None:
         args.artifact_out.parent.mkdir(parents=True, exist_ok=True)
-        if not STYLESHEET_PATH.exists():
-            raise SystemExit(f"{STYLESHEET_PATH} is missing; run `npm ci && npm run build:css` first.")
-        standalone = inline_stylesheet(html, STYLESHEET_PATH.read_text(encoding="utf-8"))
         args.artifact_out.write_text(standalone, encoding="utf-8")
         extra = f" + {args.artifact_out}"
 
