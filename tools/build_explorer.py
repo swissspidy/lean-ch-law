@@ -58,13 +58,25 @@ def display_detail(f: dict) -> str:
     return d
 
 
+STYLESHEET_LINK = '<link rel="stylesheet" href="assets/explorer.css" />'
+STYLESHEET_PATH = DOCS / "assets/explorer.css"  # built by `npm run build:css`
+
+
+def inline_stylesheet(html: str, css: str) -> str:
+    """Return a single-file copy of the explorer: the linked stylesheet embedded in a <style> element."""
+    if STYLESHEET_LINK not in html:
+        raise ValueError("explorer HTML does not link assets/explorer.css")
+    css = css.replace("</style", "<\\/style")  # cannot close the element early
+    return html.replace(STYLESHEET_LINK, f"<style>\n{css}\n</style>", 1)
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--artifact-out",
         type=Path,
         default=None,
-        help="Optional extra path to write a copy of the generated standalone HTML explorer.",
+        help="Optional extra path to write a standalone copy of the HTML explorer (stylesheet embedded).",
     )
     return ap.parse_args(argv)
 
@@ -254,7 +266,7 @@ def main(args: argparse.Namespace) -> None:
       document.documentElement.setAttribute("data-theme", t);
     }})();
   </script>
-  <link rel="stylesheet" href="assets/explorer.css" />
+  {STYLESHEET_LINK}
 </head>
 <body class="antialiased p-0 m-0">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -1149,7 +1161,10 @@ def main(args: argparse.Namespace) -> None:
     extra = ""
     if args.artifact_out is not None:
         args.artifact_out.parent.mkdir(parents=True, exist_ok=True)
-        args.artifact_out.write_text(html, encoding="utf-8")
+        if not STYLESHEET_PATH.exists():
+            raise SystemExit(f"{STYLESHEET_PATH} is missing; run `npm ci && npm run build:css` first.")
+        standalone = inline_stylesheet(html, STYLESHEET_PATH.read_text(encoding="utf-8"))
+        args.artifact_out.write_text(standalone, encoding="utf-8")
         extra = f" + {args.artifact_out}"
 
     print(f"Built docs/index.html ({len(html):,} bytes) + docs/data/*{extra}.")

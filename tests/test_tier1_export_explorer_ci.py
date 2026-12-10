@@ -660,3 +660,16 @@ def test_explorer_drops_footnote_hint_rejected_by_hand_review(explorer_html, fau
     assert hinted, "the exported data must keep the detector's original detail"
     shown = explorer_html.count(suffix)
     assert shown == sum(1 for f in hinted if f.get("review") == "known") < len(hinted)
+
+
+def test_f17_artifact_out_copy_embeds_the_stylesheet(explorer_html, repo_root: Path):
+    """F17: the `--artifact-out` copy is standalone: the built stylesheet is embedded, not linked."""
+    import build_explorer
+
+    css = (repo_root / "docs" / "assets" / "explorer.css").read_text(encoding="utf-8")
+    standalone = build_explorer.inline_stylesheet(explorer_html, css)
+    assert build_explorer.STYLESHEET_LINK in explorer_html
+    assert build_explorer.STYLESHEET_LINK not in standalone
+    assert f"<style>\n{css}\n</style>" in standalone
+    with pytest.raises(ValueError):
+        build_explorer.inline_stylesheet("<html></html>", css)
