@@ -780,7 +780,8 @@ def test_commencement_clause_naming_its_act(tmp_path):
 
 
 @pytest.mark.parametrize("out", ["results/consolidation_check.json", "ChLaw/Consolidation/Steps.lean",
-                                 "tools/consolidation_steps.json"])
+                                 "tools/consolidation_steps.json", "data/catalog.json",
+                                 "data/consol/sparql/mutants.json"])
 def test_consolidation_mutants_never_overwrite_the_check(monkeypatch, out):
     import mutate_consolidations as mc
     monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(ROOT / out)])

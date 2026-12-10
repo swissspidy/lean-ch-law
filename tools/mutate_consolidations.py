@@ -185,8 +185,11 @@ def main():
     if args.out:
         # its own report format: never in place of the check's committed report, proofs or step list
         dest = Path(args.out).resolve()
-        if dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()} or dest.suffix != ".json":
-            ap.error("--out must be a separate .json file, not the check's report, Steps.lean or the step list")
+        inputs = (cc.ROOT / "data").resolve()  # the catalog and the cached corpus the check reads
+        if (dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()} or dest.suffix != ".json"
+                or dest.is_relative_to(inputs)):
+            ap.error("--out must be a separate .json file, not the check's report, Steps.lean, the step list "
+                     "or anything under data/")
     if not (cc.CACHE / "cc").is_dir():
         sys.exit("no cached corpus under data/consol: run tools/check_consolidations.py first")
     _install_memos()
@@ -197,7 +200,7 @@ def main():
         wanted += [(sr, "future") for sr, m in sorted(cat.items()) if m.get("future_date")]
     if args.sr:
         wanted = [w for w in wanted if w[0] in args.sr]
-    seen, results, clean, not_clean, errors = set(), [], 0, 0, []
+    seen, results, clean, not_clean, errors, unexercised = set(), [], 0, 0, [], []
     for sr, nxt in wanted:
         meta = cat.get(sr) or {}
         if not meta.get("eli"):
@@ -231,6 +234,8 @@ def main():
                 not_clean += 1  # a step with findings of its own: left out on purpose
             elif not ok:
                 errors.append(f"SR {sr} → {d}: no language with both versions to compare")
+            elif not res:
+                unexercised.append(f"SR {sr} → {d}")  # clean, but nothing in it to mutate: no fault tried
             else:
                 clean += 1
                 results += res
@@ -240,17 +245,21 @@ def main():
         k = by_kind.setdefault(r["kind"], [0, 0])
         k[0] += r["caught"]
         k[1] += 1
-    print(f"{clean} clean step(s) mutated, {not_clean} with findings left out, {len(errors)} not run; "
+    print(f"{clean} clean step(s) mutated, {len(unexercised)} clean with nothing to mutate, "
+          f"{not_clean} with findings left out, {len(errors)} not run; "
           f"{len(results)} mutant(s), {len(survivors)} survivor(s)")
     for kind, (caught, total) in sorted(by_kind.items()):
         print(f"  {kind:9} {caught}/{total} caught")
     for r in survivors:
         print(f"SURVIVED {r['kind']:9} SR {r['sr']} {r['next']} {r['lang']} Art. {r['art']} {r['path']}: "
               f"\"{r['was']}\" -> \"{r['now']}\"")
+    for u in unexercised:
+        print(f"NO MUTANTS {u}")
     for e in errors:
         print(f"ERROR {e}", file=sys.stderr)
     if args.out:
-        Path(args.out).write_text(json.dumps({"results": results, "errors": errors}, ensure_ascii=False, indent=1))
+        Path(args.out).write_text(json.dumps({"results": results, "errors": errors, "no_mutants": unexercised},
+                                             ensure_ascii=False, indent=1))
     if not results:
         sys.exit("no mutants: no clean step to mutate")
     sys.exit(1 if survivors or errors else 0)
