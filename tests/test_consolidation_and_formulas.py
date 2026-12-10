@@ -335,3 +335,315 @@ def test_words_split_across_inline_markup_are_joined():
 @pytest.mark.parametrize("text, want", [("1.587", 1587), ("1,587", 1587), ("2.5", 2500), ("1.5875", None)])
 def test_percentage_scaled_only_when_exact(text, want):
     assert cf.scaled_pct(text) == want
+
+
+# ---------------------------------------------------------------------------------------- extractor refinements
+
+def _qs(inner: str) -> ET.Element:
+    return ET.fromstring(_xml(f'<quotedStructure eId="mod_u1">{inner}</quotedStructure>')).find(
+        f".//{{{AKN}}}quotedStructure")
+
+
+def test_restructured_article_is_not_a_change():
+    before = {"1": "Erster Satz. 2 Zweiter Satz.", "heading": "T"}
+    after = {"1": "Erster Satz.", "2": "2 Zweiter Satz.", "heading": "T"}
+    assert cc.restructured(before, after)
+    assert not cc.restructured(before, {"1": "Erster Satz.", "2": "2 Anderer Satz.", "heading": "T"})
+    assert not cc.restructured(before, dict(before))  # same units: compared unit by unit instead
+
+
+def test_relabelled_list_and_placeholders_are_not_changes():
+    before = {"4/a": "eine Ausbildung;", "4/b": "eine Prüfung.", "5": "Text."}
+    after = {"4/bullu1": "eine Ausbildung;", "4/bullu2": "eine Prüfung.", "5": "Text."}
+    assert cc.relabelled_units(before, after) == {"4"}
+    assert cc.relabelled_units(before, {**after, "4/bullu2": "keine Prüfung."}) == set()
+    for t in ("et 3....", "a 4...", "e. e f....", "b.–c....", "– 4...", "…"):
+        assert cc.placeholder(t), t
+    assert not cc.placeholder("Die Abgabe beträgt 300 Franken.")
+    assert cc.fold_caps("Etablissement de type fermé") == cc.fold_caps("Établissement de type fermé")
+    assert cc.fold_caps("état") != cc.fold_caps("etat")  # only capitals
+
+
+def test_run_in_headings_and_trailing_titles_are_not_unit_text():
+    qs = _qs('<paragraph eId="mod_u1/para"><content><p>A. Grundsatz</p><p>Der Text des Artikels.</p>'
+             '<p>Abschnitt 3: Pflichten</p></content></paragraph>')
+    assert cc.mod_leaves(qs) == {"heading": "A. Grundsatz", "p": "Der Text des Artikels."}
+    # a structural title quoted as a unit of its own
+    qs = _qs('<paragraph eId="mod_u1/para_1"><content><p>Abschnitt: Registrierung</p></content></paragraph>')
+    assert cc.mod_leaves(qs) == {}
+
+
+def test_split_latin_number_is_rejoined():
+    qs = _qs('<paragraph eId="mod_u1/para_5"><num>5</num><content><p><i><sup>quater</sup></i> L’OFAG peut '
+             'autoriser des modifications.</p></content></paragraph>')
+    assert cc.mod_leaves(qs) == {"5quater": "L'OFAG peut autoriser des modifications."}
+
+
+def test_table_periods_set_as_labels_are_text():
+    qs = _qs('<paragraph eId="mod_u1/para"><content><p>Die Abgabe beträgt:</p><table><tr><td><blockList><item>'
+             '<num>a. </num><p>für Privathaushalte:</p></item></blockList></td></tr><tr><td><blockList><item>'
+             '<num>vom 1.1.2027 bis 31.12.2028</num><p/></item></blockList></td><td><p>312.–</p></td></tr>'
+             '</table></content></paragraph>')
+    text = cc.mod_leaves(qs)["p"]
+    assert "vom 1.1.2027 bis 31.12.2028" in text and "a." not in text.split()
+
+
+def test_commencement_table_is_not_article_text(tmp_path):
+    body = ('<article eId="art_9"><num>Art. 9</num><paragraph eId="art_9/para_1"><num>1</num><content>'
+            '<p>Diese Verordnung tritt in Kraft.</p><p>Datum des Inkrafttretens: 1. Januar 2027</p>'
+            '<p>Art. 1: 1. Januar 2027</p></content></paragraph></article>')
+    p = tmp_path / "cc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    assert cc.parse_consolidation(p)["9"]["leaves"]["1"] == "Diese Verordnung tritt in Kraft."
+
+
+def test_article_number_label_footnote_and_run_in_text(tmp_path):
+    body = ('<article eId="art_12"><num><ref href="x"><b>Art. 12</b><authorialNote><p> Fassung gemäss Ziff. I '
+            'der V vom 27. Mai 2026 (AS 2026 298).</p></authorialNote></ref></num><heading>Vergütung</heading>'
+            '<paragraph eId="art_12/para_1"><num>1</num><content><p>Text.</p></content></paragraph></article>'
+            '<article eId="art_7"><num>7Übergangsbestimmung</num>'
+            '<paragraph eId="art_7/para_1"><num>1</num><content><p>Alt.</p></content></paragraph></article>')
+    p = tmp_path / "cc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    arts = cc.parse_consolidation(p)
+    assert arts["12"]["leaves"]["1"] == "Text."
+    assert "7" in arts
+
+
+def test_coordination_provisions_are_not_instructions_for_the_act():
+    root = ET.fromstring(_xml(
+        '<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p></authorialNote>'
+        ' wird wie folgt geändert:</p>'
+        '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 1 Abs. 1</ref><quotedStructure>'
+        '<paragraph eId="mod_u1/para_1"><num>1</num><content><p>Neu.</p></content></paragraph>'
+        '</quotedStructure></mod></p>'
+        '<p>Mit Inkrafttreten der Änderung vom 3. März 2026 lauten die folgenden Bestimmungen:</p>'
+        '<p><mod eId="mod_u2"><ref fedlex:role="modification-reference">Art. 2 Abs. 1</ref><quotedStructure>'
+        '<paragraph eId="mod_u2/para_1"><num>1</num><content><p>Koordiniert.</p></content></paragraph>'
+        '</quotedStructure></mod></p>'))
+    acts = [a for a, _ in cc.mods_by_act(root)]
+    assert acts == ["100.1", "(coordination)"]
+
+
+@pytest.mark.parametrize("txt", [
+    "Betrifft nur den italienischen Text.", "... Ne concerne que le texte allemand.",
+    "und 2bis Betrifft nur den italienischen Text.",
+])
+def test_language_only_units(txt):
+    assert cc.LANG_ONLY_RE.match(txt)
+
+
+@pytest.mark.parametrize("txt", ["Bisheriger Abs. 1quater", "Ex-art. 5", "ancien al. 2"])
+def test_renumbering_units(txt):
+    assert cc.RENUMBER_RE.match(txt)
+
+
+def test_run_in_renumbering_keeps_the_quoted_text_as_a_prefix():
+    txt = cc.RUNIN_RENUMBER_RE.sub(" …", "Das SEM schreibt Gesuche ab. 1 bis Bisheriger Abs. 1")
+    assert cc.leaf_fingerprints(txt, "Das SEM schreibt Gesuche ab. 1 bis Bei Asylgesuchen …")[1] == \
+        cc.leaf_fingerprints(txt, "Das SEM schreibt Gesuche ab. 1 bis Bei Asylgesuchen …")[0]
+
+
+def test_list_item_in_running_text():
+    got = "Es werden folgende Gebühren verrechnet: Reproduktion: 50 Rappen; Eintragung: 120 Franken."
+    assert cc.listed_item_applied("Es werden folgende Gebühren verrechnet: Eintragung: 120 Franken.", got)
+    assert not cc.listed_item_applied("Es werden folgende Gebühren verrechnet: Eintragung: 150 Franken.", got)
+
+
+def test_hyphen_variants_are_normalised():
+    assert cc.norm_text("Arbeits‐markt und Lohn‑zulage") == "Arbeits-markt und Lohn-zulage"
+
+
+@pytest.mark.parametrize("lst,units", [
+    ("53 Absatz 1 Buchstabe b, 80a–81e und 118c Absatz 3", [("53", "1/b"), ("80a–81e", ""), ("118c", "3")]),
+    ("53, al. 1, let. b, et 118c, al. 3", [("53", "1/b"), ("118c", "3")]),
+    ("12 Absatz 2 und 3", [("12", "2"), ("12", "3")]),
+    ("10a–10f, 98 Absatz 3 Buchstabe h und 115h Absatz 2, Anhang 1 Ziffern 1.1, 2.1.1",
+     [("10a–10f", ""), ("98", "3/h"), ("115h", "2")]),
+])
+def test_commenced_units(lst, units):
+    assert sorted(cc.commenced_units(lst, [])) == sorted(units)
+
+
+def test_staged_commencement(tmp_path):
+    body = ('<level eId="lvl_III"><num>III</num><paragraph eId="lvl_III/para_1"><num>1</num><content><p>Diese '
+            'Verordnung tritt unter Vorbehalt von Absatz 2 am 1. Januar 2025 in Kraft.</p></content></paragraph>'
+            '<paragraph eId="lvl_III/para_2"><num>2</num><content><p>Die Artikel 10a–10f und 98 Absatz 3 '
+            'Buchstabe h treten am 1. Januar 2027 in Kraft.</p></content></paragraph></level>')
+    p = tmp_path / "oc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    assert cc.main_commencement(p) == "2025-01-01"
+    staged = cc.staged_units(p, [])
+    assert staged == [("2027-01-01", "10a–10f", ""), ("2027-01-01", "98", "3/h")]
+    units = [(a, q) for _, a, q in staged]
+    assert cc.in_units("10c", "", units) and cc.in_units("98", "3/h", units)
+    assert not cc.in_units("98", "3/g", units) and not cc.in_units("11", "", units)
+
+
+def test_heading_only_reference_and_repeal_of_named_units(tmp_path):
+    intro = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p>'
+             '</authorialNote> wird wie folgt geändert:</p>')
+    body = (intro +
+            '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 3 Sachüberschrift</ref>'
+            '<quotedStructure><paragraph eId="mod_u1/para"><content><p>Neuer Titel</p></content></paragraph>'
+            '</quotedStructure></mod></p>'
+            '<p><mod eId="mod_u2"><ref fedlex:role="modification-reference">Art. 4 Abs. 2 und 3</ref>'
+            '<quotedStructure><paragraph eId="mod_u2/para"><content><p><i>Aufgehoben</i></p></content></paragraph>'
+            '</quotedStructure></mod></p>')
+    p = tmp_path / "oc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    got = {t["art"]: t["leaves"] for m in cc.parse_mods(p, "", "100.1") for t in m["targets"]}
+    assert got["3"] == {"heading": "Neuer Titel"}
+    assert got["4"] == {"2": "Aufgehoben", "3": "Aufgehoben"}
+
+
+def test_review_guards():
+    # swapped amounts are a change, not a relabelling
+    before = {"1/a": "Die Gebühr beträgt 100 Franken für die Eintragung;", "1/b": "Die Gebühr beträgt 200 Franken für den Auszug."}
+    after = {"1/bullu1": "Die Gebühr beträgt 200 Franken für die Eintragung;", "1/bullu2": "Die Gebühr beträgt 100 Franken für den Auszug."}
+    assert cc.relabelled_units(before, after) == set()
+    assert not cc.restructured(before, after)
+    # ordinary short text is no placeholder
+    assert not cc.placeholder("à vue") and not cc.placeholder("à terme")
+    # a two-digit paragraph continues the paragraph list
+    assert sorted(cc.commenced_units("12 Absatz 10 und 11", [])) == [("12", "10"), ("12", "11")]
+    # an item must stand whole
+    intro = "Es werden folgende Gebühren verrechnet:"
+    assert not cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} 150 Rappen pro Seite.")
+    assert cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} Kopien; 50 Rappen pro Seite.")
+    assert not cc.listed_item_applied(f"{intro} 50 Franken.", f"{intro} 50 Franken pro Stunde.")
+    # amounts equal to unit labels, or after a colon, are text
+    before = {"1/1": "Die Gebühr beträgt 1 Franken für die Eintragung;", "1/2": "Die Gebühr beträgt 2 Franken für den Auszug."}
+    after = {"1/a": "Die Gebühr beträgt 2 Franken für die Eintragung;", "1/b": "Die Gebühr beträgt 1 Franken für den Auszug."}
+    assert cc.relabelled_units(before, after) == set() and not cc.restructured(before, after)
+    # amounts opening a unit, numbered like the units
+    before = {"1/1": "1 Franken für die Eintragung;", "1/2": "2 Franken für den Auszug."}
+    after = {"1/a": "2 Franken für die Eintragung;", "1/b": "1 Franken für den Auszug."}
+    assert cc.relabelled_units(before, after) == set() and not cc.restructured(before, after)
+    # amounts after a colon stay with what they are for
+    swapped = ({"1": "Eintragung: 100 Franken;", "2": "Auszug: 200 Franken; Weitere Regeln."},
+               {"1": "Eintragung: 200 Franken; Auszug: 100 Franken; Weitere Regeln."})
+    assert not cc.restructured(*swapped)
+    assert not cc.same_words("Eintragung: 100 Franken; Auszug: 200 Franken; Weitere Regeln.",
+                             "Eintragung: 200 Franken; Auszug: 100 Franken; Weitere Regeln.")
+    # a paragraph run into the one before is the same text
+    merged, split = {"1": "Erster Satz. 2 Zweiter Satz."}, {"1": "Erster Satz.", "2": "Zweiter Satz."}
+    assert cc.run_in_labels(merged, split) == {"2"} and cc.restructured(merged, split)
+
+
+def test_unlabelled_list_lines_are_not_a_heading():
+    qs = _qs('<paragraph eId="mod_u1/para_3"><num>3</num><content><p>a. für die Eintragung 100 Franken</p>'
+             '<p>b. für den Auszug 200 Franken</p></content></paragraph>')
+    assert cc.mod_leaves(qs) == {"3": "a. für die Eintragung 100 Franken b. für den Auszug 200 Franken"}
+
+
+def test_staging_only_for_an_act_amending_one_act(tmp_path):
+    def act(n_main):
+        mods = "".join(
+            f'<p>Die V {k}<authorialNote><p><ref fedlex:rs="{k}">SR {k}</ref></p></authorialNote> wird wie folgt '
+            f'geändert:</p><p><mod eId="mod_u{i}"><ref fedlex:role="modification-reference">Art. 3 Abs. 1</ref>'
+            f'<quotedStructure><paragraph eId="mod_u{i}/para_1"><num>1</num><content><p>Neu.</p></content>'
+            f'</paragraph></quotedStructure></mod></p>' for i, k in enumerate(["100.1", "200.2"][:n_main]))
+        p = tmp_path / f"oc{n_main}.xml"
+        p.write_text(_xml(mods), encoding="utf-8")
+        return p
+    assert cc.main_text_acts(act(1)) == {"100.1"}
+    assert cc.main_text_acts(act(2)) == {"100.1", "200.2"}
+    assert cc.staging_applies(act(1), "100.1") and not cc.staging_applies(act(2), "100.1")
+    # a new act that amends another act only in its annex: its commencement clause dates its own articles
+    annex_only = tmp_path / "annex_only.xml"
+    annex_only.write_text(_xml(
+        '<article eId="art_3"><num>Art. 3</num><paragraph eId="art_3/para_1"><num>1</num><content><p>Eigene '
+        'Bestimmung.</p></content></paragraph></article>'
+        '<annex eId="annex_"><level eId="annex_u1/lvl_1"><heading>V<authorialNote><p><ref fedlex:rs="200.2">SR '
+        '200.2</ref></p></authorialNote></heading><p><mod eId="annex_u1/lvl_1/mod_u1"><ref '
+        'fedlex:role="modification-reference">Art. 3 Abs. 1</ref><quotedStructure><paragraph '
+        'eId="annex_u1/lvl_1/mod_u1/para_1"><num>1</num><content><p>Neu.</p></content></paragraph>'
+        '</quotedStructure></mod></p></level></annex>'), encoding="utf-8")
+    assert cc.main_text_acts(annex_only) == set()
+    assert not cc.staging_applies(annex_only, "200.2")
+
+
+def test_heading_chain_is_kept_apart_from_lists():
+    assert cc.next_label("a. für die Eintragung", "b. für den Auszug")
+    assert cc.next_label("I. Effets", "II. Procédure")
+    assert not cc.next_label("A. Principe", "I. Effets")
+    qs = _qs('<paragraph eId="mod_u1/para"><content><p>A. Principe</p><p>I. Effets</p><p>Le texte.</p>'
+             '</content></paragraph>')
+    assert cc.mod_leaves(qs) == {"heading": "I. Effets", "p": "Le texte."}
+
+
+def test_stage_target():
+    only = [("98", "3/h"), ("101", "2")]
+    repeal = {"art": "98", "whole": True, "paths": [], "leaves": {}}
+    # a whole-article repeal of which one unit is due: that unit is checked as repealed
+    assert cc.stage_target(repeal, "98", only, True) == {"art": "98", "whole": False, "paths": ["3/h"],
+                                                         "leaves": {"3/h": "Aufgehoben"}}
+    quoted = {"art": "98", "whole": True, "paths": [], "leaves": {"1": "Alt.", "3/h": "Neu."}}
+    assert cc.stage_target(quoted, "98", only, False)["leaves"] == {"3/h": "Neu."}
+    assert cc.stage_target({"art": "99", "whole": True, "paths": [], "leaves": {"1": "x"}}, "99", only, False) is None
+
+
+
+def test_repealed_unit_shown_through_its_items():
+    # "Abs. 3 Aufgehoben" where the consolidation has no leaf 3, only its items: repealed only if they are
+    leaves = {"1": "Eins.", "3/a": "Aufgehoben", "3/b": "…", "30": "Dreissig."}
+    assert cc.repealed_subtree_text(leaves, "3") is None
+    assert cc.leaf_fingerprints("Aufgehoben", cc.repealed_subtree_text(leaves, "3")) == ("repealed", "repealed")
+    leaves["3/b"] = "die Kantone."
+    got = cc.repealed_subtree_text(leaves, "3")
+    assert got == "die Kantone."
+    expected, actual = cc.leaf_fingerprints("Aufgehoben", got)
+    assert expected == "repealed" and actual != expected
+
+
+
+def test_repealed_paragraph_with_items_still_in_force(monkeypatch, tmp_path):
+    # "Art. 4 Abs. 3 Aufgehoben": the consolidation keeps the introduction as repealed but an item in force
+    body = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p>'
+            '</authorialNote> wird wie folgt geändert:</p>'
+            '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 4 Abs. 3</ref>'
+            '<quotedStructure><paragraph eId="mod_u1/para_3"><num>3</num><content><p><i>Aufgehoben</i></p>'
+            '</content></paragraph></quotedStructure></mod></p>')
+    oc = tmp_path / "oc.xml"
+    oc.write_text(_xml(body), encoding="utf-8")
+    before = {"4": {"eid": "art_4", "leaves": {"1": "Eins.", "3/intro": "Die Kantone:", "3/a": "melden;",
+                                                "3/b": "prüfen."}}}
+    def run(after_leaves):
+        versions = {"before": before, "after": {"4": {"eid": "art_4", "leaves": after_leaves}}}
+        monkeypatch.setattr(cc, "LANGS", ("de",))
+        monkeypatch.setattr(cc, "http_get", lambda url, path, **kw: url)
+        monkeypatch.setattr(cc, "parse_consolidation", lambda p: versions[p])
+        monkeypatch.setattr(cc, "oc_xml", lambda o, lang: oc)
+        imps = [{"date": "2026-01-01", "from": cc.FEDLEX + "eli/oc/2025/1", "to": "art_4", "langs": ["de"]}]
+        step = cc.check_step("100.1", "cc", "2025-01-01", "2026-01-01",
+                             {"2025-01-01": {"de": "before"}, "2026-01-01": {"de": "after"}}, imps)
+        return {(c["art"], c["path"]): (c["expected"], c["actual"]) for c in step["langs"]["de"]["checks"]}
+    expected, actual = run({"1": "Eins.", "3/intro": "Aufgehoben", "3/a": "melden;"})[("4", "3")]
+    assert expected == "repealed" and actual != expected
+    assert run({"1": "Eins.", "3": "Aufgehoben"})[("4", "3")] == ("repealed", "repealed")
+    assert run({"1": "Eins."})[("4", "3")] == ("repealed", "repealed")
+
+def test_due_units_of_a_partly_deferred_repeal():
+    # "Art. 98 Aufgehoben" with Abs. 3 Bst. h commencing later: the rest is checked as repealed now
+    art = {"leaves": {"heading": "H", "1": "Eins.", "3/intro": "Die:", "3/a": "x;", "3/h": "y.", "4": "z."}}
+    assert cc.due_units(art, "98", [("98", "3/h")]) == ["1", "3/a", "4"]
+    assert cc.due_units(art, "98", [("98", "3")]) == ["1", "4"]
+    assert cc.due_units(None, "98", [("98", "3")]) == []
+    # the introduction held by the paragraph itself (no identified listintro) stays for the waiting item
+    art = {"leaves": {"1": "Eins.", "3": "Die:", "3/a": "x;", "3/h": "y.", "4": "z."}}
+    assert cc.due_units(art, "98", [("98", "3/h")]) == ["1", "3/a", "4"]
+
+def test_coordination_is_not_a_second_act(tmp_path):
+    body = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p></authorialNote>'
+            ' wird wie folgt geändert:</p>'
+            '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 1 Abs. 1</ref><quotedStructure>'
+            '<paragraph eId="mod_u1/para_1"><num>1</num><content><p>Neu.</p></content></paragraph>'
+            '</quotedStructure></mod></p>'
+            '<p>Mit Inkrafttreten der Änderung vom 3. März 2026 lauten die folgenden Bestimmungen:</p>'
+            '<p><mod eId="mod_u2"><ref fedlex:role="modification-reference">Art. 2 Abs. 1</ref><quotedStructure>'
+            '<paragraph eId="mod_u2/para_1"><num>1</num><content><p>Koordiniert.</p></content></paragraph>'
+            '</quotedStructure></mod></p>')
+    p = tmp_path / "oc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    assert cc.main_text_acts(p) == {"100.1"} and cc.staging_applies(p, "100.1")
