@@ -158,6 +158,15 @@ def test_sensitive_data_without_any_statutory_parent():
     assert _run([ordn]) == [("sensitiveDataNoBasis", "SR 10.3 Art. 5")]
 
 
+def test_unresolved_statute_detail_does_not_claim_none_is_named():
+    # the Ingress names a statute (SR 99) that is not in the corpus: it cannot be resolved
+    ordn = _doc("10.4", [_art("5", SENS), _art("6", FINE)], srs=["99"])
+    cands = lb.compute({"10.4": ordn})
+    assert {c["kind"] for c in cands} == {"sensitiveDataNoBasis", "penaltyIndependent"}
+    for c in cands:
+        assert "could be resolved" in c["detail"] and "names no" not in c["detail"]
+
+
 def test_sensitive_data_with_basis():
     law = _statute("10", [_art("9", "Das Bundesamt bearbeitet Daten über die Gesundheit der Versicherten.")])
     assert _run([law, _doc("10.1", [_art("5", SENS)], srs=["10"])]) == []
