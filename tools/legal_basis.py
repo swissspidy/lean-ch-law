@@ -57,8 +57,6 @@ PENAL_RE = re.compile(
     r"\b(?:mit\s+Busse|Busse\s+bis|mit\s+Freiheitsstrafe|mit\s+Geldstrafe)\b"
     rf"|\b(?:wird|werden)\b{IN_SENT}{{0,160}}?\bbestraft\b"
 )
-# Where a clause describing the conduct starts, after the penal citation of a pointer.
-CONDUCT_CLAUSE_RE = re.compile(r",|\b(?:wenn|sofern|falls|soweit|wer|gegen|weil)\b")
 # A complete penal clause, as opposed to a bare list item naming a sanction.
 STANDALONE_PENAL_RE = re.compile(r"\b(?:bestraft|geahndet)\b|\bwer\b")
 # Wording that marks a sanction as disciplinary or administrative, not criminal.
@@ -242,6 +240,40 @@ def sensitive_mentions(text: str) -> list[re.Match]:
     return out
 
 
+COORD_GAP_RE = re.compile(r"\s*(?:,|\bund\b|\bsowie\b|\boder\b)\s*")
+COORD_NUMS_RE = re.compile(r"^Art(?:ikel[ns]?|\.)\s*(\d+[a-z]*(?:\s*(?:,|und|sowie|oder)\s*\d+[a-z]*)*)")
+
+
+def expand_coordinated(c: dict) -> list[dict]:
+    """One citation record per article in a coordinated list: the parser stores "Artikel 50 und 51 XG"
+    as one record targeting Art. 50. Numbers after "Abs." belong to the paragraph and are not
+    expanded ("Art. 15 Abs. 2 und 3" stays one record)."""
+    m = COORD_NUMS_RE.match(c.get("raw", ""))
+    if not m or c.get("is_range"):
+        return [c]
+    nums = re.findall(r"\d+[a-z]*", m.group(1))
+    if len(nums) < 2:
+        return [c]
+    return [c] + [{**c, "dst_art": n, "dst_sub": ""} for n in nums if n != str(c.get("dst_art"))]
+
+
+def pointer_targets(span: str, statute_cits: list[dict]) -> list[dict]:
+    """The penal provisions a pointer names: the first citation after "nach" and the citations
+    coordinated with it ("nach Art. 50 XG und Art. 51 XG", "nach Artikel 50 und 51 XG"). A later
+    citation joined by anything else describes the conduct ("bestraft nach Art. 50 XG bei Verletzung
+    von Art. 9 XG", "..., wenn er gegen Art. 9 XG verstösst") and is left out."""
+    found = sorted(((span.index(c["raw"]), c) for c in statute_cits if c.get("raw") and c["raw"] in span),
+                   key=lambda x: x[0])
+    out: list[dict] = []
+    end = None
+    for pos, c in found:
+        if end is not None and not (pos <= end or COORD_GAP_RE.fullmatch(span[end:pos])):
+            break
+        out.extend(expand_coordinated(c))
+        end = max(end or 0, pos + len(c["raw"]))
+    return out
+
+
 def penal_sentences(text: str) -> list[str]:
     return [s for s in SENTENCE_SPLIT_RE.split(text) if PENAL_RE.search(s)]
 
@@ -291,18 +323,7 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
             if m_ptr:
                 # only the citation inside "nach Art. X ... bestraft" names the penal provision; other
                 # citations in the sentence describe the conduct ("wer gegen Art. 44 verstösst")
-                # the penal provisions are the citations after "nach", coordinated ones included ("nach
-                # Art. 50 und 51 XG"); citations after a conduct clause starts describe the conduct
-                # ("bestraft nach Art. 50 XG, wenn er gegen Art. 9 XG verstösst") and are left out
-                span = m_ptr.group(0)
-                inside = [c for c in statute_cits if c.get("raw") and c["raw"] in span]
-                if inside:
-                    first = min(inside, key=lambda c: span.index(c["raw"]))
-                    after = span.index(first["raw"]) + len(first["raw"])
-                    m_cl = CONDUCT_CLAUSE_RE.search(span, after)
-                    end = m_cl.start() if m_cl else len(span)
-                    span = span[:end]
-                cits = [c for c in inside if c["raw"] in span]
+                cits = pointer_targets(m_ptr.group(0), statute_cits)
                 pointer_hits.extend(cits)
                 if not cits:
                     own_penalty = True  # pointer to an ordinance article or unresolved: judge as own penalty
@@ -432,7 +453,11 @@ def main() -> None:
         "by_review": dict(Counter(c["review"] for c in cands)),
         "candidates": cands,
     }
-    Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    # write to a temporary file and swap it in, so an interrupted run never leaves a partial report
+    out = Path(args.out)
+    tmp = out.with_suffix(out.suffix + ".tmp")
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(out)
     print(f"legal_basis: {len(cands)} candidates {report['by_kind']} reviews {report['by_review']}")
 
 

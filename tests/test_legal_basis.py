@@ -140,6 +140,27 @@ def test_coordinated_pointer_targets_are_all_checked():
     assert _run([law, _doc("10.2", [_art("5", text, cits)], srs=["10"])]) == [("penaltyRefNotPenal", "SR 10.2 Art. 5")]
 
 
+def test_pointer_ignores_conduct_citation_without_comma():
+    law = _statute("10", [_art("9", "Daten dürfen nicht gefälscht werden."),
+                          _art("50", "Mit Busse wird bestraft, wer Daten fälscht.")])
+    cits = [_cit("10", "50", "Artikel 50 des Gesetzes"), _cit("10", "9", "Artikel 9 des Gesetzes")]
+    text = "Wird bestraft nach Artikel 50 des Gesetzes bei Verletzung von Artikel 9 des Gesetzes."
+    assert _run([law, _doc("10.2", [_art("5", text, cits)], srs=["10"])]) == []
+
+
+def test_coordinated_numbers_in_one_citation_record():
+    law = _statute("10", [_art("50", "Mit Busse wird bestraft, wer Daten fälscht."),
+                          _art("51", "Der Bundesrat regelt den Zugang.")])
+    cit = _cit("10", "50", "Artikel 50 und 51 des Gesetzes")
+    text = "Wer Daten fälscht, wird nach Artikel 50 und 51 des Gesetzes bestraft."
+    out = lb.compute({"10": law, "10.2": _doc("10.2", [_art("5", text, [cit])], srs=["10"])})
+    assert [(c["kind"], c["cited"]["art"]) for c in out] == [("penaltyRefNotPenal", "51")]
+
+
+def test_paragraph_numbers_are_not_expanded():
+    assert len(lb.expand_coordinated(_cit("10", "15", "Art. 15 Abs. 2 und 3 des Gesetzes", sub="2"))) == 1
+
+
 def test_disciplinary_mention_elsewhere_does_not_excuse_penalty():
     law = _statute("10", [_art("9", "Text.")])
     text = "Disziplinarmassnahmen bleiben vorbehalten. " + FINE
