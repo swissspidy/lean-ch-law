@@ -132,6 +132,14 @@ def test_reverse_order_pointer_ignores_conduct_citation():
     assert _run([law, _doc("10.2", [_art("5", text, cits)], srs=["10"])]) == []
 
 
+def test_coordinated_pointer_targets_are_all_checked():
+    law = _statute("10", [_art("50", "Mit Busse wird bestraft, wer Daten fälscht."),
+                          _art("51", "Der Bundesrat regelt den Zugang.")])
+    cits = [_cit("10", "50", "Artikel 50 des Gesetzes"), _cit("10", "51", "Artikel 51 des Gesetzes")]
+    text = "Wer Daten fälscht, wird nach Artikel 50 des Gesetzes und Artikel 51 des Gesetzes bestraft."
+    assert _run([law, _doc("10.2", [_art("5", text, cits)], srs=["10"])]) == [("penaltyRefNotPenal", "SR 10.2 Art. 5")]
+
+
 def test_disciplinary_mention_elsewhere_does_not_excuse_penalty():
     law = _statute("10", [_art("9", "Text.")])
     text = "Disziplinarmassnahmen bleiben vorbehalten. " + FINE
