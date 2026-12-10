@@ -177,12 +177,15 @@ def test_fractional_amounts_are_not_truncated():
 
 
 def test_unread_minimum_pension_is_not_compared_against_zero():
-    pct = {"pct": (1280, 1260, 1587)}
+    pct = {"pensions": (1280, 1260)}
     assert cf.pension_equalities({**pct, "minPension": 1280}, 1260) == [
         ("previous minimum pension", [1260, 1260]), ("new minimum pension", [1280, 1280])]
     # Art. 3 Abs. 1 stated a fractional amount (rejected): no equality against an invented 0
     assert cf.pension_equalities(pct, None) == []
     assert cf.pension_equalities({"minPension": 1280}, 1260) == []
+    # a percentage that cannot be checked (not exact in thousandths) still leaves the pensions to compare
+    assert cf.pension_equalities({"pensions": (1280, 1260), "minPension": 1280}, None) == [
+        ("new minimum pension", [1280, 1280])]
 
 
 def test_currency_amounts_read_in_all_languages():
@@ -312,9 +315,11 @@ def test_scan_modes_require_out(monkeypatch, capsys):
     assert e.value.code == 2
 
 
-@pytest.mark.parametrize("out", ["results/consolidation_check.json", "ChLaw/Consolidation/Steps.lean"])
-def test_scan_modes_refuse_committed_outputs(monkeypatch, out):
-    monkeypatch.setattr("sys.argv", ["check_consolidations.py", "--sr", "142.204", "--out", str(ROOT / out)])
+@pytest.mark.parametrize("argv, out", [(["--sr", "142.204"], "results/consolidation_check.json"),
+                                       (["--sr", "142.204"], "ChLaw/Consolidation/Steps.lean"),
+                                       ([], "ChLaw/Consolidation/Steps.lean")])
+def test_runs_refuse_committed_outputs(monkeypatch, argv, out):
+    monkeypatch.setattr("sys.argv", ["check_consolidations.py", *argv, "--out", str(ROOT / out)])
     with pytest.raises(SystemExit) as e:
         cc.main()
     assert e.value.code == 2

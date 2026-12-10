@@ -62,9 +62,9 @@ def whole(v: float) -> int | None:
 def pension_equalities(f: dict, prev_min: int | None) -> list[tuple[str, list[int]]]:
     """Equalities between the increase formula of Art. 3 Abs. 2 ("1280 – 1260 = 1.587 %") and the minimum
     pensions read: only figures actually read are compared (an unread one is a gap, never 0)."""
-    if "pct" not in f:
+    if "pensions" not in f:
         return []
-    new, old, _ = f["pct"]
+    new, old = f["pensions"]
     out = []
     if prev_min is not None:
         out.append(("previous minimum pension", [old, prev_min]))
@@ -176,12 +176,15 @@ def main():
             if idx and pa and wa:
                 f["index"], f["price"], f["wage"] = (round(idx[0] * 10), round(pa[0] * 10), round(wa[0] * 10))
             pct = re.search(r"(\d+)\s*[–-]\s*(\d+)\s*=\s*(\d+[.,]\d+)\s*%", leaf(o, "3", "2"))
-            pc = scaled_pct(pct.group(3)) if pct else None
-            if pct and pc is None:
-                gaps.append(f"SR 831.108 ({p['start'][:4]}) Art. 3 Abs. 2 [{lang}]: percentage {pct.group(3)} "
-                            "not exact in thousandths")
-            elif pct:
-                f["pct"] = (int(pct.group(1)), int(pct.group(2)), pc)
+            if pct:
+                # the two pensions are compared with Art. 3 Abs. 1 whether or not the percentage can be checked
+                f["pensions"] = (int(pct.group(1)), int(pct.group(2)))
+                pc = scaled_pct(pct.group(3))
+                if pc is None:
+                    gaps.append(f"SR 831.108 ({p['start'][:4]}) Art. 3 Abs. 2 [{lang}]: percentage "
+                                f"{pct.group(3)} not exact in thousandths")
+                else:
+                    f["pct"] = (*f["pensions"], pc)
             facts[(p["start"], lang)] = f
             site = f"SR 831.108 ({p['start'][:4]})"
             if "index" in f:
@@ -192,6 +195,7 @@ def main():
             if "pct" in f:
                 new, old, pc = f["pct"]
                 add("pct", f"{site} Art. 3 Abs. 2", lang, p["start"], [pc, new, old], leaf(o, "3", "2"))
+            if "pensions" in f:
                 prev = [q for q in periods if q["start"] < p["start"]]
                 prev_min = facts.get((prev[-1]["start"], lang), {}).get("minPension") if prev else None
                 for label, args in pension_equalities(f, prev_min):

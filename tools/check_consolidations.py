@@ -928,8 +928,10 @@ def main():
         # the committed report and proofs are those of exactly the configured steps
         ap.error("--future and --sr runs need --out; the committed report and Steps.lean come from full "
                  "runs of tools/consolidation_steps.json")
-    if (args.future or args.sr) and Path(args.out).resolve() in (OUT_JSON.resolve(), OUT_LEAN.resolve()):
-        ap.error("--future and --sr runs must not write to the committed report or Steps.lean")
+    if args.out and Path(args.out).resolve() == OUT_LEAN.resolve():
+        ap.error("--out must be a JSON file, not Steps.lean")
+    if (args.future or args.sr) and Path(args.out).resolve() == OUT_JSON.resolve():
+        ap.error("--future and --sr runs must not write to the committed report")
     cat = load_catalog()
     cfg = json.loads(STEPS_CFG.read_text())
     wanted: list[tuple[str, str]] = [(s["sr"], s["next"]) for s in cfg["steps"]]
