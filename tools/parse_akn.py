@@ -720,9 +720,9 @@ def looks_like_external_abbr(tok: str, own_abbr: str) -> bool:
 
 # Numeric quantity extraction for trilingual parity (CHF amounts, percentages, durations, counts)
 NUM_QTY_PATTERNS = [
-    (re.compile(r"(?<!\d\s)\b(?:CHF|Fr\.?)\s*(\d{1,4}(?:['’\s  ]\d{3})+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)(?!\s*(?:mm|cm|m|g|kg)\b)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
-    (re.compile(r"\b(?:Franken|francs?|franch[ie])\s+(\d{1,4}(?:['’\s  ]\d{3})+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
-    (re.compile(r"(\d{1,4}(?:['’\s  ]\d{3})+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?\s*(?:de\s+|di\s+)?(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
+    (re.compile(r"(?<!\d\s)\b(?:CHF|Fr\.?)\s*(\d{1,4}(?:['’\s  ]\d{3}(?!\d))+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)(?!\s*(?:mm|cm|m|g|kg)\b)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
+    (re.compile(r"\b(?:Franken|francs?|franch[ie])\s+(\d{1,4}(?:['’\s  ]\d{3}(?!\d))+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
+    (re.compile(r"(\d{1,4}(?:['’\s  ]\d{3}(?!\d))+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?\s*(?:de\s+|di\s+)?(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
     (re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:%|Prozent|pour\s*cent|per\s*cento)\b", re.IGNORECASE), "pct"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Tag(?:e[ns]?)?|jours?|giorn[io])\b", re.IGNORECASE), "days"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Wochen?|semaines?|settiman[ae])\b", re.IGNORECASE), "weeks"),

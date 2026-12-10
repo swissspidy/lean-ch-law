@@ -773,6 +773,23 @@ FEATURED = [
 
 INTERNAL_FAULT_FIELDS = ("sub_gaps",)
 
+# Kinds that describe editorial or markup issues rather than a difference in legal content: a label or
+# <num> markup defect, an unbalanced bracket, an old agency name (the Federal Chancellery updates these under
+# Art. 20 Abs. 2 PublV), a transitional deadline that has simply passed, or an Ingress footnote that links the
+# wrong SR number while the text names the right act.
+EDITORIAL_KINDS = frozenset({"labelMarkupDefect", "punctuation", "staleName", "expired"})
+
+
+def review_tier(f: dict, resolved_sites: set[str]) -> str:
+    """How a reader should weigh a finding: 'known' when Fedlex already notes it in a footnote of the citing
+    provision or a scheduled consolidation already fixes it, 'editorial' for markup and wording-only issues,
+    otherwise 'lead' (an unreviewed detector finding)."""
+    if "Fedlex already flags" in f.get("detail", "") or f.get("site") in resolved_sites:
+        return "known"
+    if f["kind"] in EDITORIAL_KINDS or (f["kind"] == "brokenIngress" and f.get("basis") == "mechanical"):
+        return "editorial"
+    return "lead"
+
 
 def main():
     catalog = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
@@ -794,6 +811,13 @@ def main():
     mut_path = ROOT / "results/mutation_results.json"
     mut = json.loads(mut_path.read_text(encoding="utf-8")) if mut_path.exists() else {}
 
+    fut_path = ROOT / "results/future_amendments.json"
+    future = json.loads(fut_path.read_text(encoding="utf-8")) if fut_path.exists() else {}
+    resolved_sites = {r["site"] for r in future.get("resolved_faults", [])}
+    for f in raw:
+        f["review"] = review_tier(f, resolved_sites)
+    summary["by_review"] = {t: sum(f["review"] == t for f in raw) for t in ("lead", "known", "editorial")}
+
     # Export clean faults.json & faults.csv
     (ROOT / "results/faults.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
     (ROOT / "results/featured.json").write_text(json.dumps(FEATURED, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -801,7 +825,7 @@ def main():
     with (ROOT / "results/faults.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote"],
+            fieldnames=["review", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote"],
         )
         w.writeheader()
         for f in raw:
