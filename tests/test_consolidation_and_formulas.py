@@ -220,7 +220,12 @@ def test_water_protection_french_regression_is_flagged():
 
 def test_formula_check_finds_only_the_french_2027_entry_threshold():
     d = _load("formula_check.json")
-    assert d["gaps"] == []
+    # the only gaps: BVV 2 Art. 5 of 2021 and 2022 also states the previous period's amounts, whose base
+    # (the 2019 minimum pension) comes from an ordinance with no XML on Fedlex
+    assert d["gaps"] and all(re.fullmatch(r"SR 831\.441\.1 \(BVV 2\) Art\. 5 \[(de|fr|it), 202[12]-01-01\]: "
+                                          r"no base amount", g) for g in d["gaps"])
+    # the versions in force from 2021 on are checked, not only those from the second period on
+    assert "2021-01-01" in (ROOT / "ChLaw" / "Formulas" / "Amounts.lean").read_text()
     assert [(v["site"], v["lang"], v["date"]) for v in d["violations"]] == [
         ("SR 831.441.1 (BVV 2) Art. 5: entry threshold", "fr", "2027-01-01")]
 
@@ -305,3 +310,18 @@ def test_scan_modes_require_out(monkeypatch, capsys):
     with pytest.raises(SystemExit) as e:
         cc.main()
     assert e.value.code == 2
+
+
+@pytest.mark.parametrize("out", ["results/consolidation_check.json", "ChLaw/Consolidation/Steps.lean"])
+def test_scan_modes_refuse_committed_outputs(monkeypatch, out):
+    monkeypatch.setattr("sys.argv", ["check_consolidations.py", "--sr", "142.204", "--out", str(ROOT / out)])
+    with pytest.raises(SystemExit) as e:
+        cc.main()
+    assert e.value.code == 2
+
+
+def test_words_split_across_inline_markup_are_joined():
+    a = cc.A
+    p = ET.fromstring(f'<p xmlns="{a[1:-1]}">Mindestbeitrag von 826 <inline>Frank</inline><inline>en</inline> im Jahr'
+                      f'<sup>2</sup> Weiter</p>')
+    assert cc.own_text(p) == "Mindestbeitrag von 826 Franken im Jahr 2 Weiter"

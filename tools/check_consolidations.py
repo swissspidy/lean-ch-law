@@ -231,26 +231,34 @@ def norm_text(s: str) -> str:
     return s
 
 
+INLINE_TAGS = {A + t for t in ("inline", "i", "b", "u", "span")}  # not <sup>: it carries labels
+
+
 def own_text(e: ET.Element, skip_heading: bool = False) -> str:
     """Text of an element without footnotes, labels, and sub-elements that carry their own eId."""
     out: list[str] = []
 
+    def add(t: str | None, glue: bool):
+        # text inside or right after inline markup continues the word: Fedlex splits words across
+        # <inline> elements ("Frank</inline><inline>en"); elsewhere an element boundary separates words
+        if t:
+            out.append(t if glue or not out else " " + t)
+
     def walk(x: ET.Element, top: bool):
+        inline = not top and x.tag in INLINE_TAGS
         if not top:
             if (x.tag in (A + "authorialNote", A + "num", A + "subheading") or x.get("eId")
                     or (skip_heading and x.tag == A + "heading")):
-                if x.tail:
-                    out.append(x.tail)
+                add(x.tail, False)
                 return
-        if x.text:
-            out.append(x.text)
+        add(x.text, inline)
         for c in x:
             walk(c, False)
-        if not top and x.tail:
-            out.append(x.tail)
+        if not top:
+            add(x.tail, inline)
 
     walk(e, True)
-    return norm_text(" ".join(out))
+    return norm_text("".join(out))
 
 
 def fp(s: str) -> str:
@@ -920,6 +928,8 @@ def main():
         # the committed report and proofs are those of exactly the configured steps
         ap.error("--future and --sr runs need --out; the committed report and Steps.lean come from full "
                  "runs of tools/consolidation_steps.json")
+    if (args.future or args.sr) and Path(args.out).resolve() in (OUT_JSON.resolve(), OUT_LEAN.resolve()):
+        ap.error("--future and --sr runs must not write to the committed report or Steps.lean")
     cat = load_catalog()
     cfg = json.loads(STEPS_CFG.read_text())
     wanted: list[tuple[str, str]] = [(s["sr"], s["next"]) for s in cfg["steps"]]

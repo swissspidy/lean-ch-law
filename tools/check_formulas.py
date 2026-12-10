@@ -206,8 +206,8 @@ def main():
         eli = cat[sr]["eli"].rstrip("/")
         v = cc.versions(eli)
         ds = sorted(v)
-        # the version in force at the first period's start, and every later one (scheduled ones included)
-        start = max(d for d in ds if d <= periods[1]["start"]) if any(d <= periods[1]["start"] for d in ds) else ds[0]
+        # the version in force at FIRST_PERIOD, and every later one (scheduled ones included)
+        start = max((d for d in ds if d <= FIRST_PERIOD), default=ds[0])
         return eli, [d for d in ds if d >= start]
 
     # amounts the BVG, BVV 2, AHVG and IVG state
