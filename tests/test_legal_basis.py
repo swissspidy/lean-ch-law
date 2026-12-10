@@ -157,6 +157,14 @@ def test_coordinated_numbers_in_one_citation_record():
     assert [(c["kind"], c["cited"]["art"]) for c in out] == [("penaltyRefNotPenal", "51")]
 
 
+@pytest.mark.parametrize("raw,nums", [
+    ("Artikel 50 und 51 ter des Gesetzes", ["50", "51ter"]),
+    ("Art. 50a, 51bis und 52 des Gesetzes", ["50a", "51bis", "52"]),
+])
+def test_coordinated_numbers_keep_suffixes(raw, nums):
+    assert [c["dst_art"] for c in lb.expand_coordinated(_cit("10", nums[0], raw))] == nums
+
+
 def test_paragraph_numbers_are_not_expanded():
     assert len(lb.expand_coordinated(_cit("10", "15", "Art. 15 Abs. 2 und 3 des Gesetzes", sub="2"))) == 1
 

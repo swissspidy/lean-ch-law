@@ -241,7 +241,9 @@ def sensitive_mentions(text: str) -> list[re.Match]:
 
 
 COORD_GAP_RE = re.compile(r"\s*(?:,|\bund\b|\bsowie\b|\boder\b)\s*")
-COORD_NUMS_RE = re.compile(r"^Art(?:ikel[ns]?|\.)\s*(\d+[a-z]*(?:\s*(?:,|und|sowie|oder)\s*\d+[a-z]*)*)")
+# an article number with an optional suffix, attached or spaced ("51a", "51ter", "51 ter")
+ART_NUM = r"\d+(?:\s?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b|[a-z]\b)?"
+COORD_NUMS_RE = re.compile(rf"^Art(?:ikel[ns]?|\.)\s*({ART_NUM}(?:\s*(?:,|und|sowie|oder)\s*{ART_NUM})*)")
 
 
 def expand_coordinated(c: dict) -> list[dict]:
@@ -251,7 +253,7 @@ def expand_coordinated(c: dict) -> list[dict]:
     m = COORD_NUMS_RE.match(c.get("raw", ""))
     if not m or c.get("is_range"):
         return [c]
-    nums = re.findall(r"\d+[a-z]*", m.group(1))
+    nums = [re.sub(r"\s+", "", n) for n in re.findall(ART_NUM, m.group(1))]
     if len(nums) < 2:
         return [c]
     return [c] + [{**c, "dst_art": n, "dst_sub": ""} for n in nums if n != str(c.get("dst_art"))]
