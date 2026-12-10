@@ -355,7 +355,8 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/766/de#art_30_a_quinquies",
       "review": "confirmed",
       "significance": "minor",
-      "review_note": "EnFV Art. 30aquinquies Abs. 6 (DE/FR/IT) cites EnV Art. 12 Abs. 1bis Bst. d (hydro minimum tariff); V of 27.5.2026 (AS 2026 298) moved it to new EnV Art. 12a Bst. d."
+      "review_note": "EnFV Art. 30aquinquies Abs. 6 (DE/FR/IT) cites EnV Art. 12 Abs. 1bis Bst. d (hydro minimum tariff); V of 27.5.2026 (AS 2026 298) moved it to new EnV Art. 12a Bst. d.",
+      "case": "CH-32"
     },
     {
       "kind": "danglingRef",
@@ -412,7 +413,8 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/673/de#art_10",
       "review": "confirmed",
       "significance": "minor",
-      "review_note": "UVEK ordinance SR 784.401.11 Art. 10 Abs. 1 sets entitlement to a contribution under Art. 57 Abs. 1 RTVG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393)."
+      "review_note": "UVEK ordinance SR 784.401.11 Art. 10 Abs. 1 sets entitlement to a contribution under Art. 57 Abs. 1 RTVG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393).",
+      "case": "CH-32"
     },
     {
       "kind": "refToInactive",
@@ -431,7 +433,8 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_49",
       "review": "confirmed",
       "significance": "substantive",
-      "review_note": "RTVV, though amended by V of 4.11.2026 (AS 2026 620), keeps section 'Unterstützung der Verbreitung von Radioprogrammen (Art. 57 RTVG)' and Art. 49 while RTVG Art. 57 is repealed from 1.1.2027."
+      "review_note": "RTVV, though amended by V of 4.11.2026 (AS 2026 620), keeps section 'Unterstützung der Verbreitung von Radioprogrammen (Art. 57 RTVG)' and Art. 49 while RTVG Art. 57 is repealed from 1.1.2027.",
+      "case": "CH-32"
     },
     {
       "kind": "refToInactive",

@@ -18,7 +18,10 @@
     "fr": "Quiconque, intentionnellement et dans un dessein délictueux, au moyen d’explosifs ou de gaz toxiques, expose à un danger la vie ou l’intégrité corporelle des personnes ou la propriété d’autrui, est puni d’une peine privative de liberté d’un an au moins.",
     "it": "Chiunque, intenzionalmente e per fine delittuoso, mette in pericolo la vita o l’integrità delle persone o la proprietà altrui con materie esplosive o gas velenosi, è punito con una pena detentiva sino a tre anni o con una pena pecuniaria.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/43/359_375_369/it#art_162",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 321.0 Art. 162 (1)"
+    ]
   },
   {
     "id": "CH-37",
@@ -39,7 +42,10 @@
     "fr": "Les organes doivent détenir en permanence, comme suit, des propres actions en pour-cent de la fortune totale de la SICAF, mais au plus 20 millions de francs:",
     "it": "Gli organi devono detenere permanentemente azioni proprie in punti percentuali del patrimonio complessivo della SICAF, ma almeno 20 milioni di franchi, nella misura seguente:",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/859/it#art_122_b",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 951.311 Art. 122b"
+    ]
   },
   {
     "id": "CH-46",
@@ -60,7 +66,10 @@
     "fr": "c. les arômes obtenus par traitement thermique: 1. qui relèvent partiellement ou entièrement de l’art. 2, al. 1, let. d, ch. 2, ou 2. qui ne satisfont pas aux conditions de production fixées à l’annexe 2 des arômes obtenus par traitement thermique ou aux quantités maximales de certaines substances indésirables;",
     "it": "c. aromi ottenuti per trattamento termico: 1. che ricadono in tutto o in parte nella categoria di cui all’articolo 2 capoverso 1 lettera d numero 2, e 2. che non soddisfano le condizioni di cui all’allegato 2 per quanto riguarda la fabbricazione di aromi ottenuti per trattamento termico o le quantità massime ammesse di talune sostanze indesiderabili;",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/182/it#art_4",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 817.022.41 Art. 4 (2/c/1)"
+    ]
   },
   {
     "id": "CH-48",
@@ -82,7 +91,8 @@
     "fr": "Anciens montants Francs | Nouveaux montants Francs — 22 680 | 2026; 26 460 | 26 880; 90 720 | 92 160; 3780 | 3840",
     "it": "Importi precedenti in fr. | Nuovi importi in fr. — 22 680 | 23 040; 26 460 | 26 880; 90 720 | 92 160; 3 780 | 3 840",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/fr#art_5",
-    "fedlex_status": "Present in the scheduled French consolidation (snapshot 2026-12-08); RO 2026 547 itself reads 23 040."
+    "fedlex_status": "Present in the scheduled French consolidation (snapshot 2026-12-08); RO 2026 547 itself reads 23 040.",
+    "findings": []
   },
   {
     "id": "CH-25",
@@ -103,28 +113,37 @@
     "fr": "Après la désinfection et la désinfestation d’une exploitation contaminée, un délai de huit semaines doit être respecté avant le repeuplement.",
     "it": "Dopo la conclusione della disinfezione e della disinfestazione di un’azienda infetta, per sei settimane è vietata la reintroduzione di animali.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3716_3716_3716/fr#art_279_e",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 916.401 Art. 279e"
+    ]
   },
   {
     "id": "CH-49",
-    "severity": "high",
+    "severity": "medium",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
     "kind": "danglingRef",
     "basis": "proved",
-    "provenance": "Enacted in AS/RO/RU 2025 224 (JStG part of the 'Massnahmenpaket Sanktionenvollzug'); the companion StGB bill (draft BBl 2022 2992) that would have created Art. 91a StGB was not published for referendum or enacted",
+    "provenance": "Enacted in AS/RO/RU 2025 224 (JStG part of the 'Massnahmenpaket Sanktionenvollzug'); the National Council rejected the companion StGB bill (Vorlage 1, BBl 2022 2992) on 14 June 2024 (AB 2024 N 1347), so Art. 91a StGB was never created",
     "sr": "311.1",
     "abbr": "JStG / DPMin / DPMin",
     "act": "Juvenile Criminal Law Act (Jugendstrafgesetz)",
-    "site": "SR 311.1 Art. 19c Abs. 2 Bst. c, Art. 19 Abs. 1bis, Art. 27a Abs. 2 Bst. c & Art. 28 Abs. 3",
-    "title": "Juvenile Criminal Law Act requires an assessment by 'the expert commission under Art. 91a StGB', which does not exist",
-    "summary": "Since 1 July 2025 (AS 2025 224) the JStG requires the enforcement authority to base decisions on release from closed placement after a murder, and applications for indefinite incarceration of young adults (Art. 64 Abs. 1 StGB), on 'the assessment of the expert commission under Art. 91a StGB'. The StGB has no Art. 91a in any language. The 2022 dispatch proposed amending both the StGB and the JStG, but only the JStG bill was published for referendum (BBl 2024 1452) and enacted. All four references (Art. 19 Abs. 1bis, 19c Abs. 2 Bst. c, 27a Abs. 2 Bst. c, 28 Abs. 3) therefore point to a provision that was never enacted.",
+    "site": "SR 311.1 Art. 19c Abs. 2 Bst. c & Art. 27a Abs. 2 Bst. c (also Art. 19 Abs. 1bis, Art. 28 Abs. 3)",
+    "title": "Juvenile Criminal Law Act cites 'Art. 91a StGB', which was never enacted; Fedlex footnotes only two of the four references",
+    "summary": "Since 1 July 2025 (AS 2025 224) the JStG bases decisions on release from closed placement after a murder, and applications for indefinite incarceration of young adults, on 'the assessment of the expert commission under Art. 91a StGB'. The StGB has no Art. 91a in any language: Parliament adopted the JStG part of the package but rejected the StGB part that would have created the commission. Fedlex added a footnote to Art. 19 Abs. 1bis and Art. 28 Abs. 3 saying the reference is wrong and pointing to Art. 62d Abs. 2 StGB for the time being, but the same reference in Art. 19c Abs. 2 Bst. c and Art. 27a Abs. 2 Bst. c has no such footnote.",
     "de": "Die Vollzugsbehörde stützt ihren Antrag auf: […] c. die Beurteilung der Fachkommission nach Artikel 91a StGB; und",
     "fr": "L’autorité d’exécution appuie sa requête: […] c. sur l’évaluation de la commission prévue à l’art. 91a CP, et",
     "it": "L’autorità d’esecuzione fonda la richiesta: […] c. sulla valutazione della commissione di cui all’articolo 91a CP; e",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/551/de#art_19_c",
-    "fedlex_status": "No footnote or correction notice on Fedlex, SR 311.0 (snapshot 2026-12-08) has no Art. 91a, and no scheduled consolidation adds one."
+    "fedlex_status": "Fedlex footnotes the broken reference at Art. 19 Abs. 1bis and Art. 28 Abs. 3 (see Art. 62d Abs. 2 StGB for the time being); Art. 19c Abs. 2 Bst. c and Art. 27a Abs. 2 Bst. c carry no footnote, and no scheduled consolidation changes them (snapshot 2026-12-08).",
+    "findings": [
+      "SR 311.1 Art. 19c Abs. 2/c",
+      "SR 311.1 Art. 27a Abs. 2/c",
+      "SR 311.1 Art. 19 Abs. 1bis",
+      "SR 311.1 Art. 28 Abs. 3"
+    ]
   },
   {
     "id": "CH-50",
@@ -145,7 +164,10 @@
     "fr": "Les droits de préemption légaux ne peuvent être exercés que lors des enchères mêmes et aux conditions de l’adjudication (art. 681, al. 1, CC).",
     "it": "L’incanto deve essere eseguito senza interruzione.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/36/425_433_469/it#art_60_a",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 281.42 Art. 60a"
+    ]
   },
   {
     "id": "CH-24",
@@ -166,7 +188,10 @@
     "fr": "Ledit débat ne peut avoir lieu moins de trente jours après la convocation.",
     "it": "L’udienza deve aver luogo non prima di trenta giorni dalla data della convocazione.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1956/1369_1458_1473/de#art_64",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 747.301 Art. 64"
+    ]
   },
   {
     "id": "CH-42",
@@ -187,7 +212,10 @@
     "fr": "…les cantons perçoivent une indemnisation forfaitaire de 35 francs pour le relevé des empreintes digitales et de 15 francs pour les photographies.",
     "it": "…la Confederazione rimborsa ai Cantoni somme forfettarie di franchi 40 per il rilevamento dattiloscopico e di franchi 15 per la fotografia.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/360/fr#art_32",
-    "fedlex_status": "No note; the scheduled consolidation still has CHF 35 in French (snapshot 2026-12-08)."
+    "fedlex_status": "No note; the scheduled consolidation still has CHF 35 in French (snapshot 2026-12-08).",
+    "findings": [
+      "SR 142.312 Art. 32"
+    ]
   },
   {
     "id": "CH-45",
@@ -208,7 +236,10 @@
     "fr": "Quiconque, depuis un navire suisse, détruit ou endommage sérieusement sans autorisation des éléments du patrimoine culturel subaquatique est puni d’une peine privative de liberté d’un an au plus ou d’une peine pécuniaire.",
     "it": "Chiunque, a partire da una nave svizzera, distrugge o danneggia in modo grave il patrimonio culturale subacqueo senza averne diritto, è punito con una pena detentiva fino a un anno o con una multa.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1956/1305_1395_1407/it#art_151_a",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 747.30 Art. 151a"
+    ]
   },
   {
     "id": "CH-38",
@@ -229,7 +260,10 @@
     "fr": "La vente, la livraison, l’exportation et le transit des équipements, technologies et logiciels visés à l’annexe 3 … à destination du Venezuela ou destinés à un usage au Venezuela.",
     "it": "È vietato vendere, fornire, trasferire o esportare, direttamente o indirettamente, apparecchiature, tecnologie o software di cui all’allegato 3 … a destinazione del Venezuela o per un uso in Venezuela.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/191/fr#art_5",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 946.231.178.5 Art. 5 (1)"
+    ]
   },
   {
     "id": "CH-40",
@@ -250,7 +284,10 @@
     "fr": "– l’amende disciplinaire de 10 à 250 francs, – les arrêts d’une durée d’un à trois jours;",
     "it": "– la multa disciplinare da cinque a cento franchi, – la multa disciplinare da dieci a duecentocinquanta franchi;",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1956/1305_1395_1407/it#art_156",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 747.30 Art. 156"
+    ]
   },
   {
     "id": "CH-51",
@@ -271,7 +308,10 @@
     "fr": "Les art. 87 à 91 LAVS sont applicables aux personnes qui violent les dispositions de la présente loi d’une manière qualifiée dans les articles précités.",
     "it": "Gli articoli 87 e 91 della LAVS sono applicabili alle persone che violano le prescrizioni della presente legge in uno dei modi specificati da detti articoli.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/it#art_25",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and the scheduled consolidation of 1 January 2027 keeps the Italian wording (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and the scheduled consolidation of 1 January 2027 keeps the Italian wording (snapshot 2026-12-08).",
+    "findings": [
+      "SR 834.1 Art. 25"
+    ]
   },
   {
     "id": "CH-52",
@@ -292,7 +332,10 @@
     "fr": "obligation de respecter la zone de desserte fixée dans la concession par le Conseil fédéral (art. 52, al. 3);",
     "it": "obbligo di rispettare la zona di concessione designata dal Consiglio federale nel diffondere o far diffondere programmi (art. 52 cpv. 3);",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/150/de#art_90",
-    "fedlex_status": "No footnote or correction notice at Art. 90 on Fedlex, and the scheduled consolidation of 1 Jan 2027 keeps Bst. l unchanged (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice at Art. 90 on Fedlex, and the scheduled consolidation of 1 Jan 2027 keeps Bst. l unchanged (snapshot 2026-12-08).",
+    "findings": [
+      "SR 784.40 Art. 90 Abs. 2/l"
+    ]
   },
   {
     "id": "CH-53",
@@ -313,7 +356,10 @@
     "fr": "enfreint l’art. 145, relatif à l’insémination artificielle;",
     "it": "contravviene alle prescrizioni sull’inseminazione artificiale di cui all’articolo 145;",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/3033_3033_3033/fr#art_173",
-    "fedlex_status": "No footnote or correction notice at Art. 173 on Fedlex, and the scheduled consolidation of 1 Jan 2027 keeps Bst. g unchanged (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice at Art. 173 on Fedlex, and the scheduled consolidation of 1 Jan 2027 keeps Bst. g unchanged (snapshot 2026-12-08).",
+    "findings": [
+      "SR 910.1 Art. 173 Abs. 1/g"
+    ]
   },
   {
     "id": "CH-54",
@@ -334,7 +380,10 @@
     "fr": "Quiconque, intentionnellement, contrevient à une décision de la RailCom concernant l’obligation de renseigner (art. 40abis, al. 4) est puni d’une amende de 20 000 francs au plus.",
     "it": "Chiunque, intenzionalmente, contravviene a una decisione della ComFerr concernente l’obbligo di fornire informazioni (art. 40abis cpv. 4), è punito con la multa fino a 20 000 franchi.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1958/335_341_347/de#art_89_b",
-    "fedlex_status": "No footnote or correction notice at Art. 89b on Fedlex, and the scheduled consolidation of 1 Jan 2027 keeps the reference unchanged (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice at Art. 89b on Fedlex, and the scheduled consolidation of 1 Jan 2027 keeps the reference unchanged (snapshot 2026-12-08).",
+    "findings": [
+      "SR 742.101 Art. 89b Abs. 2"
+    ]
   },
   {
     "id": "CH-55",
@@ -355,7 +404,10 @@
     "fr": "Pour financer l’évacuation des déchets qui leur incombe avant la mise hors service des installations nucléaires, les propriétaires de ces installations constituent des provisions en application de l’art. 669 du code des obligations et en s’appuyant sur les coûts calculés par le fonds d’évacuation des déchets.",
     "it": "Per i costi di smaltimento che risultano prima della messa fuori servizio degli impianti nucleari i proprietari devono procedere ad accantonamenti, conformemente all’articolo 669 del Codice delle obbligazioni e in base al calcolo dei costi di smaltimento del fondo di smaltimento.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/723/de#art_82",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 732.1 Art. 82 Abs. 1"
+    ]
   },
   {
     "id": "CH-39",
@@ -376,7 +428,10 @@
     "fr": "f. enregistre, conserve, utilise ou publie des signaux vidéo en violation de l’art. 16b;",
     "it": "f. registra, conserva, utilizza o comunica segnali video violando l’articolo 16.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1958/335_341_347/it#art_86_a",
-    "fedlex_status": "No note; the scheduled consolidation still reads 'articolo 16' (snapshot 2026-12-08)."
+    "fedlex_status": "No note; the scheduled consolidation still reads 'articolo 16' (snapshot 2026-12-08).",
+    "findings": [
+      "SR 742.101 Art. 86a"
+    ]
   },
   {
     "id": "CH-47",
@@ -397,7 +452,10 @@
     "fr": "Le SEM est compétent pour conclure des traités internationaux en vue de la reprise d’actes d’exécution de la Commission européenne relatifs au règlement (UE) 2017/2226 […]: e. les informations à fournir aux ressortissants de pays tiers dont les données doivent être enregistrées dans l’EES (art. 50, par. 4);",
     "it": "La SEM ha la competenza di concludere trattati internazionali in vista del recepimento di atti di esecuzione della Commissione europea relativi al regolamento (UE) 2017/2226 […]: e. le informazioni da fornire ai cittadini di paesi terzi i cui dati sono registrati nell’EES (art. 50 par. 4);",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/493/de#art_34",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 142.204 Art. 34 (1/e)"
+    ]
   },
   {
     "id": "CH-06",
@@ -418,7 +476,10 @@
     "fr": "…à concurrence du rendement imposable de la fortune au sens des art. 20, 20a et 21, augmenté d’un montant de 50 000 francs.",
     "it": "…fino a concorrenza dei redditi da sostanza imponibili in virtù degli articoli 20 e 21 e di ulteriori 50 000 franchi.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/it#art_33",
-    "fedlex_status": "No note; the scheduled consolidation of SR 642.11 still reads 'articoli 20 e 21' (snapshot 2026-12-08)."
+    "fedlex_status": "No note; the scheduled consolidation of SR 642.11 still reads 'articoli 20 e 21' (snapshot 2026-12-08).",
+    "findings": [
+      "SR 642.11 Art. 33"
+    ]
   },
   {
     "id": "CH-56",
@@ -439,7 +500,10 @@
     "fr": "La Banque nationale suisse peut prélever une indemnité correspondant au temps de travail extraordinaire qu’elle consacre à la réception des pièces détériorées et à la préparation de leur contrôle et déduire le montant de cette indemnité de la valeur nominale devant être remboursée.",
     "it": "Per i lavori straordinari eseguiti in relazione all’accettazione e alla preparazione del controllo delle monete danneggiate, la Banca nazionale svizzera può riscuotere un compenso in funzione del tempo impiegato che deduce dal valore nominale da rimborsare.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2000/194/de#art_6",
-    "fedlex_status": "No footnote or correction notice on Fedlex for the missing paragraphs, and no scheduled consolidation of SR 941.101 (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex for the missing paragraphs, and no scheduled consolidation of SR 941.101 (snapshot 2026-12-08).",
+    "findings": [
+      "SR 941.101 Art. 6 (6)"
+    ]
   },
   {
     "id": "CH-03",
@@ -460,7 +524,10 @@
     "fr": "…(art. 19 et 20 LPD); …(art. 25 et 26 LPD)",
     "it": "…(art. 18a e 18b della legge federale del 19 giugno 1992 sulla protezione dei dati); …(art. 17 e 18 LPDS)",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/it#art_349_g",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 311.0 Art. 349g"
+    ]
   },
   {
     "id": "CH-12",
@@ -482,7 +549,8 @@
     "fr": "L’art. 9a, al. 3, est réservé.",
     "it": "Sono fatti salvi gli articoli 1a capoverso 1 e 9a capoverso 3.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1955/871_893_899/it#art_8_a",
-    "fedlex_status": "Partly: the consolidation scheduled for 1 January 2027 corrects the footnote to RU 2009 2615 but leaves the wrong text unchanged."
+    "fedlex_status": "Partly: the consolidation scheduled for 1 January 2027 corrects the footnote to RU 2009 2615 but leaves the wrong text unchanged.",
+    "findings": []
   },
   {
     "id": "CH-29",
@@ -503,7 +571,10 @@
     "fr": "b. les art. 29, 31 et 41 de la loi fédérale du 25 septembre 2015 sur le renseignement (LRens);",
     "it": "b. la non entrata nel merito di impugnazioni manifestamente inammissibili; [copy-paste overwrite of NDG Art. 29, 31, 41!]",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/352/it#art_23",
-    "fedlex_status": "Still present in the scheduled Italian consolidation (re-checked 2026-12-10)."
+    "fedlex_status": "Still present in the scheduled Italian consolidation (re-checked 2026-12-10).",
+    "findings": [
+      "SR 173.32 Art. 23"
+    ]
   },
   {
     "id": "CH-31",
@@ -524,7 +595,10 @@
     "fr": "[REGRESSED TO 2011 TEXT] Ils comprennent également les coûts d’installations pilotes et, dans le cas des revitalisations d’eaux…",
     "it": "Per le indennità di cui agli articoli 52 e 52a, sono computabili i costi relativi a: la realizzazione di impianti e installazioni per l’eliminazione dell’azoto…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/fr#art_58",
-    "fedlex_status": "Still present in the scheduled French consolidation (re-checked 2026-12-10)."
+    "fedlex_status": "Still present in the scheduled French consolidation (re-checked 2026-12-10).",
+    "findings": [
+      "SR 814.201 Art. 58 (2/a)"
+    ]
   },
   {
     "id": "CH-05",
@@ -545,7 +619,10 @@
     "fr": "…toute information électronique sur le régime des droits d’auteur … au sens de l’art. 39c, al. 2;",
     "it": "…informazioni elettroniche sulla gestione dei diritti d’autore … secondo l’articolo 39b capoverso 2;",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/it#art_69_a",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 231.1 Art. 69a (1/c)"
+    ]
   },
   {
     "id": "CH-41",
@@ -566,7 +643,10 @@
     "fr": "La publicité destinée aux professionnels doit être formulée en termes précis, pondérés, véridiques et vérifiables. Ils ne doivent pas induire en erreur. Les pièces justificatives…",
     "it": "Le affermazioni della pubblicità professionale devono essere formulate in termini precisi ed essere equilibrate, oggettivamente pertinenti e documentabili. Su richiesta, i documenti…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/519/it#art_5",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 812.212.5 Art. 5 (3)"
+    ]
   },
   {
     "id": "CH-32",
@@ -587,7 +667,13 @@
     "fr": "",
     "it": "",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3393_3393_3393/de#art_49",
-    "fedlex_status": "No amendment of MinöStV, SR 784.401.11 or EnFV is scheduled on Fedlex (snapshot 2026-12-08)."
+    "fedlex_status": "No amendment of MinöStV, SR 784.401.11 or EnFV is scheduled on Fedlex (snapshot 2026-12-08).",
+    "findings": [
+      "SR 641.611 Art. 49 Abs. 1/a",
+      "SR 784.401 Art. 49 Abs. 1",
+      "SR 784.401.11 Art. 10 Abs. 1",
+      "SR 730.03 Art. 30aquinquies Abs. 6"
+    ]
   },
   {
     "id": "CH-30",
@@ -608,7 +694,10 @@
     "fr": "…en raison d’un renvoi (art. 8ter, al. 4).",
     "it": "…in seguito ad un allontanamento legittimo (art. 8cter cpv. 4).",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/fr#art_56",
-    "fedlex_status": "The typo is in the published RO 2026 614 and in the scheduled consolidation (snapshot 2026-12-08)."
+    "fedlex_status": "The typo is in the published RO 2026 614 and in the scheduled consolidation (snapshot 2026-12-08).",
+    "findings": [
+      "SR 824.01 Art. 56"
+    ]
   },
   {
     "id": "CH-13",
@@ -629,7 +718,10 @@
     "fr": "…système d’information visé à l’art. 18 LSIA, dans les buts définis à l’art. 19 LSIA…",
     "it": "…secondo l’articolo 19 LSIM, tramite il sistema d’informazione per il reclutamento di cui all’articolo 18 LSIM…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/232/de#art_46",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 128 Art. 46 Abs. 2/b/2"
+    ]
   },
   {
     "id": "CH-14",
@@ -650,7 +742,12 @@
     "fr": "Le SEM communique les données personnelles au sens de l’art. 105, al. 2, à l’agence de l’Union européenne compétente en matière de surveillance des frontières extérieures Schengen…",
     "it": "La SEM trasmette i dati personali di cui all’articolo 105 capoverso 2 all’agenzia dell’Unione europea responsabile della sorveglianza delle frontiere esterne Schengen…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_111_a",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 142.20 Art. 111a Abs. 2",
+      "SR 142.20 Art. 109f Abs. 2/d",
+      "SR 142.20 Art. 109a Abs. 3"
+    ]
   },
   {
     "id": "CH-57",
@@ -671,7 +768,10 @@
     "fr": "Les données visées à l’art. 6b, al. 1, let. b, sont enregistrées dans le système d’information eRetour.",
     "it": "I dati di cui all’articolo 6b capoverso 1 lettera b sono registrati nel sistema d’informazione eRetour.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/361/de#art_6_c",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 142.314 Art. 6c"
+    ]
   },
   {
     "id": "CH-58",
@@ -692,7 +792,10 @@
     "fr": "La moitié du montant de l’allocation visée à l’art. 31a, al. 1, let. b, peut être versée au professeur dont le conjoint ou le partenaire enregistré est empêché durablement d’exercer une activité lucrative pour cause de maladie grave.",
     "it": "La metà dell’importo dell’assegno di cui all’articolo 31a capoverso 1 lettera b può essere versata ai professori il cui coniuge o partner registrato è impossibilitato durevolmente a esercitare un’attività lucrativa a causa di una malattia grave.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_31_b",
-    "fedlex_status": "No footnote or correction notice at Art. 31b on Fedlex, and no scheduled consolidation (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice at Art. 31b on Fedlex, and no scheduled consolidation (snapshot 2026-12-08).",
+    "findings": [
+      "SR 172.220.113.40 Art. 31b Abs. 1"
+    ]
   },
   {
     "id": "CH-59",
@@ -713,7 +816,10 @@
     "fr": "Le montant de la rente de vieillesse est calculé selon l’art. 63, al. 2. L’art. 62, al. 10, est applicable par analogie au financement de la rente de vieillesse et de la rente transitoire.",
     "it": "L’entità della rendita di vecchiaia è retta dall’articolo 63 capoverso 2. L’articolo 62 capoverso 10 si applica per analogia al finanziamento della rendita di vecchiaia e della rendita transitoria.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/192/de#art_64",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 172.220.142.2 Art. 64"
+    ]
   },
   {
     "id": "CH-04",
@@ -734,7 +840,11 @@
     "fr": "…et l’exécution par les services médicaux régionaux des tâches visées à l’art. 54a;",
     "it": "…e l’adempimento da parte dei servizi medici regionali dei compiti secondo l’articolo 54a;",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_64_a",
-    "fedlex_status": "Fedlex knows about the reference (FR/IT footnotes: 'Le renvoi a été adapté au 1er janv. 2022…'), but the German text was missed, and the scheduled consolidation of SR 831.20 still has it."
+    "fedlex_status": "Fedlex knows about the reference (FR/IT footnotes: 'Le renvoi a été adapté au 1er janv. 2022…'), but the German text was missed, and the scheduled consolidation of SR 831.20 still has it.",
+    "findings": [
+      "SR 831.20 Art. 64a Abs. 1/a",
+      "SR 831.20 Art. 64a"
+    ]
   },
   {
     "id": "CH-22",
@@ -755,7 +865,8 @@
     "fr": "",
     "it": "",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/382/de",
-    "fedlex_status": "All six are still listed as in force, with no note and no scheduled repeal (snapshot 2026-12-08)."
+    "fedlex_status": "All six are still listed as in force, with no note and no scheduled repeal (snapshot 2026-12-08).",
+    "findings": []
   },
   {
     "id": "CH-18",
@@ -776,6 +887,10 @@
     "fr": "1 Les autorités cantonales… | 2 L’autorité supérieure de surveillance est le Conseil fédéral. | 3 Les dispositions…",
     "it": "1 Le autorità cantonali… | 2 L’autorità superiore di vigilanza è il Consiglio federale. | 3 Sono applicabili…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/40/62_63_63/de#art_2",
-    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08)."
+    "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (snapshot 2026-12-08).",
+    "findings": [
+      "SR 747.11 Art. 2 (1 .. 3)",
+      "SR 747.11 Art. 2 (2)"
+    ]
   }
 ]

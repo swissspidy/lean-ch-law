@@ -47,20 +47,26 @@ def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
 
 def apply_review(f: dict, auto: str, hand: dict | None, case_id: str | None = None) -> None:
     """Set f['review'] (one of REVIEW_TIERS) plus, for hand-reviewed findings, significance and a one-line note.
-    A finding written up as a verified case counts as confirmed."""
+    A verified case only links the findings it lists explicitly; the link never changes a verdict."""
     f["review"] = auto
     if hand:
         f["review"] = hand["verdict"]
         f["significance"] = hand["significance"]
         f["review_note"] = hand["note"]
-    if case_id and f["review"] in ("lead", "confirmed"):
-        f["review"], f["case"] = "confirmed", case_id
-        f.setdefault("significance", "substantive")
+    if case_id:
+        f["case"] = case_id
 
 
-def case_index(cases: list[dict]) -> dict[tuple[str, str], str]:
-    """Verified cases by (SR, article eId), taken from the anchor of each case's Fedlex link."""
-    return {(c["sr"], c["fedlex"].split("#", 1)[1]): c["id"] for c in cases if "#" in c["fedlex"]}
+def case_links(cases: list[dict]) -> dict[str, str]:
+    """Finding site -> verified case id, from the explicit 'findings' list of each case."""
+    return {site: c["id"] for c in cases for site in c.get("findings", [])}
+
+
+def write_json_atomic(path: Path, data) -> None:
+    """Replace a JSON file in one step, so an interrupted run never leaves a truncated report behind."""
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def main():
@@ -87,10 +93,10 @@ def main():
     future = json.loads(fut_path.read_text(encoding="utf-8")) if fut_path.exists() else {}
     resolved_keys = {fault_key(r) for r in future.get("resolved_faults", [])}
     hand = {(h["scope"],) + fault_key(h): h for h in HAND_REVIEWS}
-    live_cases = case_index([c for c in FEATURED if c.get("where") != "upcoming"])
+    live_cases = case_links([c for c in FEATURED if c.get("where") != "upcoming"])
     for f in raw:
         auto = review_tier(f, resolved_keys)
-        case_id = live_cases.get((f["sr"], f.get("art_eid", ""))) if auto != "editorial" else None
+        case_id = live_cases.get(f["site"])
         apply_review(f, auto, hand.get(("live",) + fault_key(f)), case_id)
     summary["by_review"] = {t: sum(f["review"] == t for f in raw) for t in REVIEW_TIERS}
     by_kind: dict[str, dict[str, int]] = {}
@@ -105,15 +111,15 @@ def main():
         for s in ("substantive", "minor", "editorial")
     }
     if future:
-        upcoming_cases = case_index([c for c in FEATURED if c.get("where") == "upcoming"])
+        upcoming_cases = case_links([c for c in FEATURED if c.get("where") == "upcoming"])
         for f in future.get("introduced_faults", []):
             auto = "editorial" if f["kind"] in EDITORIAL_KINDS else "lead"
-            case_id = upcoming_cases.get((f["sr"], f.get("art_eid", ""))) if auto != "editorial" else None
+            case_id = upcoming_cases.get(f["site"])
             apply_review(f, auto, hand.get(("upcoming",) + fault_key(f)), case_id)
         future["introduced_by_review"] = {
             t: sum(f["review"] == t for f in future["introduced_faults"]) for t in REVIEW_TIERS
         }
-        fut_path.write_text(json.dumps(future, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_json_atomic(fut_path, future)
 
     # Export clean faults.json & faults.csv
     (ROOT / "results/faults.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")

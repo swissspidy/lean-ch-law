@@ -3086,7 +3086,7 @@
   "detail": "Cites 'Artikel 91a StGB' -> SR 311.0 Art. 91a, which does not exist in SR 311.0 (StGB).",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "JStG Art. 19c(2)(c) (in force 1 Jul 2025, AS 2025 224) requires 'the assessment of the expert commission under Art. 91a StGB'; StGB has no Art. 91a because the StGB part of the package was never enacted.",
+  "note": "JStG Art. 19c (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes this at Art. 19 Abs. 1bis and 28 Abs. 3 but not here.",
   "showcase": true
  },
  {
@@ -3096,7 +3096,7 @@
   "detail": "Cites 'Artikel 91a StGB' -> SR 311.0 Art. 91a, which does not exist in SR 311.0 (StGB).",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "JStG Art. 27a(2)(c) (in force 1 Jul 2025, AS 2025 224) requires 'the assessment of the expert commission under Art. 91a StGB'; StGB has no Art. 91a (only the JStG part of the package was enacted).",
+  "note": "JStG Art. 27a (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes this at Art. 19 Abs. 1bis and 28 Abs. 3 but not here.",
   "showcase": false
  },
  {

@@ -300,8 +300,7 @@
     },
     "review": "confirmed",
     "significance": "minor",
-    "review_note": "DE/FR/IT ISG Art. 46(4) cite Art. 45 Abs. 1 Bst. g for lists and statistics; Art. 45 Abs. 1 has only a-d, the lists/statistics are Art. 45 Abs. 4 Bst. g.",
-    "case": "CH-13"
+    "review_note": "DE/FR/IT ISG Art. 46(4) cite Art. 45 Abs. 1 Bst. g for lists and statistics; Art. 45 Abs. 1 has only a-d, the lists/statistics are Art. 45 Abs. 4 Bst. g."
   },
   {
     "kind": "danglingRef",
@@ -351,7 +350,8 @@
     },
     "review": "confirmed",
     "significance": "minor",
-    "review_note": "AIG Art. 109a para. 3 (DE/FR/IT, version in force 15 June 2025, AS 2025 350) refers to the central access point 'under para. 4', but para. 4 was repealed on 1 Sept 2023; the access point is now para. 5."
+    "review_note": "AIG Art. 109a para. 3 (DE/FR/IT, version in force 15 June 2025, AS 2025 350) refers to the central access point 'under para. 4', but para. 4 was repealed on 1 Sept 2023; the access point is now para. 5.",
+    "case": "CH-14"
   },
   {
     "kind": "refToInactive",
@@ -403,7 +403,8 @@
     },
     "review": "confirmed",
     "significance": "minor",
-    "review_note": "AIG Art. 109f para. 2 let. d (DE/FR/IT) cites 'Art. 105 para. 2'; Art. 105-107 were repealed 15 June 2025 and that content is now Art. 102c (footnote 'Ursprünglich: Art. 105')."
+    "review_note": "AIG Art. 109f para. 2 let. d (DE/FR/IT) cites 'Art. 105 para. 2'; Art. 105-107 were repealed 15 June 2025 and that content is now Art. 102c (footnote 'Ursprünglich: Art. 105').",
+    "case": "CH-14"
   },
   {
     "kind": "refToInactive",
@@ -2143,7 +2144,8 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "case": "CH-49"
   },
   {
     "kind": "danglingRef",
@@ -2166,7 +2168,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "JStG Art. 19c(2)(c) (in force 1 Jul 2025, AS 2025 224) requires 'the assessment of the expert commission under Art. 91a StGB'; StGB has no Art. 91a because the StGB part of the package was never enacted.",
+    "review_note": "JStG Art. 19c (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes this at Art. 19 Abs. 1bis and 28 Abs. 3 but not here.",
     "case": "CH-49"
   },
   {
@@ -2190,7 +2192,8 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "JStG Art. 27a(2)(c) (in force 1 Jul 2025, AS 2025 224) requires 'the assessment of the expert commission under Art. 91a StGB'; StGB has no Art. 91a (only the JStG part of the package was enacted)."
+    "review_note": "JStG Art. 27a (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes this at Art. 19 Abs. 1bis and 28 Abs. 3 but not here.",
+    "case": "CH-49"
   },
   {
     "kind": "danglingRef",
@@ -2211,7 +2214,8 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "case": "CH-49"
   },
   {
     "kind": "refToInactive",
