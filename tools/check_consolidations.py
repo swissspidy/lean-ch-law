@@ -220,8 +220,9 @@ def norm_text(s: str) -> str:
     s = s.replace("« ", "«").replace(" »", "»")
     s = re.sub(r"[    ]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
-    s = re.sub(r"(?<=\d) (?=\d{3}\b)", "", s)  # 23 040 -> 23040
-    s = re.sub(r"(?<=\d)'(?=\d{3}\b)", "", s)  # 23'040 -> 23040
+    s = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", s)  # 23 040 -> 23040 (also "10 980francs")
+    s = re.sub(r"(?<=\d)'(?=\d{3}(?!\d))", "", s)  # 23'040 -> 23040
+    s = re.sub(r"(?<=\d)(?=(?:francs?|franchi|franken)\b)", " ", s, flags=re.IGNORECASE)  # "980francs"
     s = re.sub(r"(?<=\d) (?=[a-z]{1,2}\b)", "", s)  # Art. 65 a -> Art. 65a (italic suffix markup)
     s = re.sub(r"\s+([,;:.)])", r"\1", s)
     s = re.sub(r"([(])\s+", r"\1", s)
@@ -538,18 +539,24 @@ def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
             for listed in section_articles("(" + ref_text + ")"):
                 entry["targets"].append({"art": listed, "whole": True, "paths": [], "leaves": {}})
         elif art:
-            leaves = {}
-            if qs is not None:
-                for e in qs.iter():
-                    sub = e.get("eId")
-                    m2 = re.search(r"(?:^|/)mod_[^/]*/(.+)$", sub or "")
-                    if not m2:
-                        continue
-                    leaves[path_of(m2.group(1))] = own_text(e)
+            leaves = mod_leaves(qs) if qs is not None else {}
             entry["targets"].append({"art": art, "whole": whole or not (leaves or paths), "paths": paths,
                                      "leaves": leaves})
         mods.append(entry)
     return mods
+
+
+def mod_leaves(qs: ET.Element) -> dict[str, str]:
+    """The units an instruction quotes, by path ("3/c" from eId "mod_u1/para_3/lbl_c"), with their own text.
+    A unit without text of its own (the paragraph wrapping a replaced letter, a list container) is
+    structure, not enacted text: it is left out, so that it covers neither itself nor the sub-units the
+    instruction does not quote."""
+    leaves: dict[str, str] = {}
+    for e in qs.iter():
+        m = re.search(r"(?:^|/)mod_[^/]*/(.+)$", e.get("eId") or "")
+        if m:
+            leaves[path_of(m.group(1))] = own_text(e)
+    return {p: t for p, t in leaves.items() if t}
 
 
 def qs_has_no_text(mod: ET.Element) -> bool:

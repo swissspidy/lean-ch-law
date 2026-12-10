@@ -268,3 +268,28 @@ def test_transient_download_errors_fail_instead_of_passing_for_missing(monkeypat
     with pytest.raises(cc.FetchError):
         cc.http_get("https://example.invalid/x.xml", tmp_path / "c.xml", missing_ok=True)
     assert not any(tmp_path.iterdir())
+
+
+def test_quoted_paragraph_wrapper_does_not_cover_sibling_letters():
+    root = ET.fromstring(_xml(
+        '<mod eId="m"><ref fedlex:role="modification-reference">Art. 35 Abs. 3 Bst. c</ref>'
+        '<quotedStructure eId="mod_u1"><paragraph eId="mod_u1/para_3"><list eId="mod_u1/para_3/list_1">'
+        '<point eId="mod_u1/para_3/lbl_c"><num>c.</num><content><p>neuer Buchstabe c;</p></content></point>'
+        '</list></paragraph></quotedStructure></mod>'))
+    # the paragraph and list wrappers carry no text of their own: only the letter is enacted
+    leaves = cc.mod_leaves(root.find(f".//{{{AKN}}}quotedStructure"))
+    assert leaves == {"3/c": "neuer Buchstabe c;"}
+    _, whole, paths = cc.ref_coverage("Art. 35 Abs. 3 Bst. c")
+    targets = [("35", p) for p in set(paths) | set(leaves)]
+    assert not whole
+    assert any(cc.covers(t, "35", "3/c") for t in targets)
+    assert not any(cc.covers(t, "35", "3/d") for t in targets)
+    # a quoted paragraph with text of its own still covers itself
+    root = ET.fromstring(_xml('<quotedStructure eId="mod_u1"><paragraph eId="mod_u1/para_3">'
+                              '<content><p>Neuer Absatz.</p></content></paragraph></quotedStructure>'))
+    assert cc.mod_leaves(root.find(f".//{{{AKN}}}quotedStructure")) == {"3": "Neuer Absatz."}
+
+
+def test_thousands_separator_before_a_word():
+    assert cc.norm_text("10 980francs pour") == cc.norm_text("10980 francs pour")
+    assert cc.norm_text("Art. 2bis") == "Art. 2bis" and cc.norm_text("Art. 65 a") == "Art. 65a"
