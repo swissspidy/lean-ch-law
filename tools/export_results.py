@@ -3,6 +3,7 @@
 
 import csv
 import json
+import os
 import tempfile
 from pathlib import Path
 
@@ -67,9 +68,19 @@ def case_links(cases: list[dict]) -> dict[str, str]:
 
 def write_json_atomic(path: Path, data) -> None:
     """Replace a JSON file in one step, so an interrupted run never leaves a truncated report behind."""
+    umask = os.umask(0)
+    os.umask(umask)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as fh:
-        fh.write(json.dumps(data, ensure_ascii=False, indent=2))
-    Path(fh.name).replace(path)
+        tmp = Path(fh.name)
+        try:
+            fh.write(json.dumps(data, ensure_ascii=False, indent=2))
+            # NamedTemporaryFile creates the file 0600; give the report the usual permissions.
+            os.chmod(fh.fileno(), 0o666 & ~umask)
+        except BaseException:
+            fh.close()
+            tmp.unlink(missing_ok=True)
+            raise
+    tmp.replace(path)
 
 
 def main():
