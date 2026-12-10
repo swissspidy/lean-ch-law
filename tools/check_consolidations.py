@@ -29,7 +29,9 @@ so "2026" in place of "23 040" is a difference.
 
 Usage:
     python3 tools/check_consolidations.py              # the configured steps (tools/consolidation_steps.json)
-    python3 tools/check_consolidations.py --future     # also every scheduled future step of every act
+    python3 tools/check_consolidations.py --future --out results/consolidation_future.json
+        # every scheduled step of every act; leads only, written to that JSON file and never to the
+        # committed results or Steps.lean
 """
 
 import argparse
@@ -910,7 +912,8 @@ def main():
     ap.add_argument("--sr", action="append", help="only these SR numbers")
     ap.add_argument("--no-lean", action="store_true")
     ap.add_argument("--jobs", type=int, default=4, help="parallel downloads / queries (default 4)")
-    ap.add_argument("--out", help="write the JSON report here instead of results/consolidation_check.json")
+    ap.add_argument("--out", help="JSON file to write the report to instead of results/consolidation_check.json "
+                    "(required with --future and --sr)")
     args = ap.parse_args()
 
     if (args.future or args.sr) and not args.out:

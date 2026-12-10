@@ -122,8 +122,8 @@ python3 tools/detect_faults.py
 python3 tools/lint_upcoming.py
 
 # 3b. Check consolidations against their amendments, and formula-derived amounts
-#     (add --future --out <dir> to scan every scheduled step; leads only,
-#      written to <dir> and never to the committed Lean or JSON)
+#     (add --future --out results/consolidation_future.json to scan every scheduled
+#      step; leads only, written to that JSON file and never to the committed Lean or JSON)
 python3 tools/check_consolidations.py
 python3 tools/check_formulas.py
 
