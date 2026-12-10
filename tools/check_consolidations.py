@@ -36,8 +36,10 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
+import os
 import re
 import sys
+import tempfile
 import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -70,6 +72,7 @@ LANG_ONLY_RE = re.compile(
     re.IGNORECASE,
 )
 REPEAL_RE = re.compile(r"^(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORECASE)
+REPEAL_TAIL_RE = re.compile(r"(?:^|\s)(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORECASE)
 OMITTED_RE = re.compile(r"^[0-9a-z]{0,6}\s*[.…\s]*$")  # "…", "7...": a unit left out of the quotation
 # A unit an instruction only renumbers ("Bisheriger Abs. 1quater"): its text is the old one, not quoted.
 RENUMBER_RE = re.compile(r"^(bisherige[rs]?|ancien(?:ne)?|ex|attuale|previgente)\s+(abs|al|cpv|art|bst|let|lett|ziff|ch|n)\b",
@@ -100,8 +103,20 @@ def http_get(url: str, dest: Path) -> Path | None:
     except Exception as e:  # missing manifestation, network error: the caller reports the gap
         print(f"  ! {url}: {e}", file=sys.stderr)
         return None
-    dest.write_bytes(data)
+    write_atomic(dest, data)
     return dest
+
+
+def write_atomic(dest: Path, data: bytes) -> None:
+    """Write `dest` so that a concurrent reader sees either no file or the complete one."""
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".part")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp, dest)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def cached_json(name: str, fn):
@@ -110,7 +125,7 @@ def cached_json(name: str, fn):
         return json.loads(p.read_text())
     v = fn()
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(v, ensure_ascii=False, indent=1))
+    write_atomic(p, json.dumps(v, ensure_ascii=False, indent=1).encode())
     return v
 
 
@@ -353,8 +368,11 @@ QUAL_WORDS_DE = ("abs", "absatz", "bst", "buchstabe", "ziff", "sachüberschrift"
                  "satz", "schlussteil", "gliederungstitel", "und", "sowie", "zweiter", "erster", "dritter",
                  "vierter", "letzter", "betrifft", "einleitung")
 HEADING_RE = re.compile(r"\b(sachüberschrift|titre|rubrica)\b", re.IGNORECASE)
-PARA_RE = re.compile(r"\b(?:abs\.|absatz|al\.|alinéa|cpv\.|capoverso)\s*([0-9]+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?)",
+_PNUM = r"[0-9]+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?"
+# "Abs. 2", and lists "Abs. 2 und 3", "al. 2, 4 et 5"
+PARA_RE = re.compile(rf"\b(?:abs\.|absatz|al\.|alinéa|cpv\.|capoverso)\s*({_PNUM}(?:\s*(?:,|\bund\b|\bet\b|\be\b)\s*{_PNUM}(?![.\d])(?!\d*\s*(?:e|a|ème|er)?\s*(?:phrase|satz|frase|periodo)))*)",
                      re.IGNORECASE)
+INTRO_RE = re.compile(r"\b(?:einleitungssatz|phrase introductive|frase introduttiva)\b", re.IGNORECASE)
 LBL_RE = re.compile(r"\b(?:bst\.|buchstabe|let\.|lett\.|lettera)\s*([a-z](?:\s*(?:bis|ter|quater|quinquies))?)\b", re.IGNORECASE)
 
 
@@ -374,16 +392,23 @@ def ref_coverage(ref_text: str) -> tuple[str, bool, list[str]]:
     if HEADING_RE.search(rest):
         paths.append("heading")
     # pair each letter with the paragraph named before it
-    tokens = sorted([(x.start(), "para", x.group(1)) for x in PARA_RE.finditer(rest)]
-                    + [(x.start(), "lbl", x.group(1)) for x in LBL_RE.finditer(rest)])
+    tokens = sorted([(x.start(1) + i, "para", n) for x in PARA_RE.finditer(rest)
+                     for i, n in enumerate(re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b)\s*", x.group(1)))]
+                    + [(x.start(), "lbl", x.group(1)) for x in LBL_RE.finditer(rest)]
+                    + [(x.start(), "lbl", "intro") for x in INTRO_RE.finditer(rest)])
     cur = ""
+    paras: list[str] = []
+    lettered: set[str] = set()
     for _, kind, val in tokens:
         val = re.sub(r"\s+", "", val).lower()
         if kind == "para":
             cur = val
-            paths.append(val)
+            paras.append(val)
         else:
+            lettered.add(cur)
             paths.append(f"{cur or 'p'}/{val}")
+    # "Abs. 3 Bst. c" names letter c only; the paragraph is the letter's context, not covered as a whole
+    paths += [x for x in paras if x not in lettered]
     return art, whole, paths
 
 
@@ -479,8 +504,10 @@ def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
                     if any(k.endswith("role") and v == "modification-reference" for k, v in r.attrib.items())), None)
         ref_text = norm_text("".join(ref.itertext())) if ref is not None else ""
         qs = mod.find(A + "quotedStructure")
-        entry = {"ref": ref_text, "global": bool(GLOBAL_RE.search(norm_text("".join(mod.itertext())))),
-                 "targets": []}
+        mod_text = norm_text("".join(mod.itertext()))
+        rest = mod_text.replace(ref_text, "", 1).strip(" .:;")
+        repeal = bool(REPEAL_RE.match(rest) or REPEAL_TAIL_RE.search(rest)) and qs_has_no_text(mod)
+        entry = {"ref": ref_text, "global": bool(GLOBAL_RE.search(mod_text)), "targets": [], "repeal": repeal}
         art, whole, paths = ref_coverage(ref_text)
         if not art:
             # a part of the act replaced or repealed as a whole: "6. Kapitel 2. Abschnitt (Art. 47 und 48)"
@@ -509,6 +536,23 @@ def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
                                      "leaves": leaves})
         mods.append(entry)
     return mods
+
+
+def qs_has_no_text(mod: ET.Element) -> bool:
+    """Whether the instruction quotes no new text (a bare "Aufgehoben" aside)."""
+    qs = mod.find(A + "quotedStructure")
+    if qs is None:
+        return True
+    pieces = [t for t in (own_text(e).strip(" .") for e in qs.iter() if e.get("eId")) if t]
+    return all(REPEAL_RE.match(t) for t in pieces)
+
+
+def article_repealed(cons_art: dict | None) -> bool:
+    """Whether a consolidated article is gone or stands only as "Aufgehoben"."""
+    if cons_art is None:
+        return True
+    body = [t for pth, t in cons_art["leaves"].items() if pth != "heading" and t and not OMITTED_RE.match(t)]
+    return all(REPEAL_RE.match(t.strip()) for t in body)
 
 
 def leaf_fingerprints(enacted: str, got: str | None) -> tuple[str, str | None]:
@@ -541,6 +585,40 @@ def leaf_fingerprints(enacted: str, got: str | None) -> tuple[str, str | None]:
 
 # --------------------------------------------------------------------------------------------- one step
 
+EXCERPT = 400
+
+
+def excerpt(s: str) -> str:
+    """Text for the report: findings are computed on the full text; long texts are cut and marked."""
+    return s if len(s) <= EXCERPT else s[:EXCERPT] + " […]"
+
+
+STATUS_RE = re.compile(r"\(?\s*s?\s*\(?(?:stand|état|etat|stato)\s+(?:am\s+|au\s+|al\s+)?\d{1,2}(?:\.|°|er)?\s*\S+\s+\d{4}\)?",
+                       re.IGNORECASE)
+LABEL_ONLY_RE = re.compile(r"^(?:(?:e|et|und|–|-)\s*(?:art\.?\s*)?\d+[a-z]*)?$", re.IGNORECASE)
+
+
+def heading_key(h: str) -> str:
+    """A heading without what editorial upkeep changes: accents on capitals, spacing, list labels ("b."), a
+    leaked "Stand am …" note, and the label continuation of a combined article ("– 798b", "e Art. 697m")."""
+    h = STATUS_RE.sub("", norm_text(h))
+    h = "".join(c for c in unicodedata.normalize("NFKD", h) if not unicodedata.combining(c)).casefold()
+    h = re.sub(r"^[a-z]{1,2}\.\s*(?=\w)", "", h.strip())
+    if LABEL_ONLY_RE.match(h.strip()):
+        return ""
+    return re.sub(r"[\W_]+", "", h)
+
+
+def headings_equal(b: str | None, a: str | None) -> bool:
+    if b is None or a is None:
+        return heading_key(b or "") == heading_key(a or "")
+    return heading_key(b) == heading_key(a) or editorially_equal(b, a) or editorially_equal(a, b)
+
+
+def same_heading(bl: dict, al: dict) -> bool:
+    return headings_equal(bl.get("heading"), al.get("heading"))
+
+
 def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dict]) -> dict:
     step = {"sr": sr, "cc": cc, "prev": prev, "next": nxt, "acts": [], "langs": {}, "skipped": []}
     step_imps = [i for i in imps if i["date"] == nxt]
@@ -571,6 +649,7 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             return None if whole else arts
 
         uncertain: set[str] = set()   # articles an unreadable source changes: not compared
+        assumed: list[tuple[str, str]] = []  # coverage not taken from a parsed instruction
         readable: list[tuple[str, str, list[dict]]] = []
         for src in sources:
             m = re.match(r"(.*?)/((?:lvl|annex|disp|sec|art|chap|tit|ch|part|point|maintext|text)(?:_.*)?)$", src)
@@ -592,7 +671,7 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     crosslang = True
                 else:
                     for art in arts:
-                        targets.append((art, ""))
+                        assumed.append((art, ""))
                         uncertain.add(art)
                 continue
             readable.append((oc, src, mods, arts))
@@ -608,13 +687,21 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     cons_leaves = cons_art["leaves"] if cons_art else {}
                     if t["whole"]:
                         targets.append((art, ""))
+                    if mod.get("repeal") and t["whole"] and not t["leaves"] and art not in uncertain:
+                        # "Art. 18 und 19 Aufgehoben": the article must be gone or stand as repealed
+                        got = None if cons_art is None else running_text(cons_art["leaves"])
+                        candidates.setdefault((art, ""), []).append(
+                            {"art": art, "path": "", "expected": "repealed",
+                             "actual": "repealed" if article_repealed(cons_art) else fp(leaf_key(got or "")),
+                             "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": "Aufgehoben",
+                             "got": excerpt(got or "")})
                     for p in t["paths"]:
                         targets.append((art, p))
                         if p.startswith("p/") and p[2:] not in cons_leaves:
                             targets.append((art, p[2:]))
                     for path, txt in t["leaves"].items():
                         targets.append((art, path))
-                        if path in ("heading", "text") or path.startswith("u") or art in uncertain:
+                        if path == "heading" or path.startswith("u") or art in uncertain:
                             continue  # headings and unnumbered heading lines: covered, not compared
                         if not txt or OMITTED_RE.match(txt) or LANG_ONLY_RE.match(txt) or RENUMBER_RE.match(txt):
                             continue
@@ -635,7 +722,7 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                                     break
                         candidates.setdefault((art, cpath), []).append(
                             {"art": art, "path": cpath, "expected": expected, "actual": actual,
-                             "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": txt[:400], "got": (got or "")[:400]})
+                             "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": excerpt(txt), "got": excerpt(got or "")})
         # several acts of one step can enact the same unit (a later act amends what an earlier one enacted):
         # the consolidation must carry one of them
         for cands in candidates.values():
@@ -646,10 +733,12 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         for art in sorted(set(before) | set(after)):
             bl = before.get(art, {}).get("leaves", {})
             al = after.get(art, {}).get("leaves", {})
-            if bl and running_text(bl) == running_text(al):
+            if bl and running_text(bl) == running_text(al) and same_heading(bl, al):
                 continue  # the same text split into units differently (a paragraph run into the one before)
             for path in sorted(set(bl) | set(al)):
                 b, a = bl.get(path), al.get(path)
+                if path == "heading" and headings_equal(b, a):
+                    continue
                 if b is not None and a is not None and (leaf_key(b) == leaf_key(a) or editorially_equal(b, a)
                                                         or editorially_equal(a, b)):
                     continue
@@ -657,8 +746,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     continue
                 if OMITTED_RE.match(b or "") and OMITTED_RE.match(a or ""):
                     continue  # placeholders and stray empty units on both sides
-                changes.append({"art": art, "path": path, "before": (b or "")[:400], "after": (a or "")[:400]})
-        step["langs"][lang] = {"targets": sorted(set(targets)), "checks": checks, "changes": changes,
+                changes.append({"art": art, "path": path, "before": excerpt(b or ""), "after": excerpt(a or "")})
+        step["langs"][lang] = {"targets": sorted(set(targets)), "assumed": sorted(set(assumed)),
+                               "checks": checks, "changes": changes,
                                "global": global_replace, "fallback": unreadable, "crosslang": crosslang}
     # an act without readable instructions that Fedlex links to the act as a whole: its changes are not
     # known, but it amends all languages alike, so a unit is covered where it changed in another language too
@@ -671,7 +761,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             # a unit changed alike in every language is an amendment the extractor did not localise (an
             # instruction it cannot read); a consolidation slip is made in one language, so only those count
             mirrored = set.intersection(*others) if len(others) == 2 else set()
-        d["targets"] = sorted(set(map(tuple, d["targets"])) | (changed[lang] & mirrored))
+        own = [tuple(t) for t in d["targets"]]
+        inferred = {u for u in changed[lang] & mirrored if not any(covers(t, *u) for t in own)}
+        d["assumed"] = sorted(set(map(tuple, d["assumed"])) | inferred)
     return step
 
 
@@ -693,7 +785,7 @@ def step_findings(step: dict) -> list[dict]:
         if d["global"]:
             continue
         for ch in d["changes"]:
-            if not any(covers(tuple(t), ch["art"], ch["path"]) for t in d["targets"]):
+            if not any(covers(tuple(t), ch["art"], ch["path"]) for t in d["targets"] + d["assumed"]):
                 out.append({"kind": "unexplainedChange", "lang": lang, **ch})
     return out
 
@@ -717,9 +809,11 @@ def emit_lean(steps: list[dict]) -> str:
         "",
         "Generated by `tools/check_consolidations.py` from Fedlex consolidations and the amending acts of the",
         "Official Compilation (AS / RO / RU) that Fedlex's legal analysis assigns to each step. Each step's",
-        "exact list of violations of `ChLaw.Consol.stepFaults` is proved by `decide`; a step proved to have no",
-        "violations satisfies `ChLaw.Consol.stepFaults_nil_sound`: every instruction leaf of the step is in the",
-        "new consolidation as enacted, and every text change is covered by an instruction.",
+        "exact list of violations of `ChLaw.Consol.stepFaults` is proved by `decide`. A step proved to have no",
+        "violations satisfies `ChLaw.Consol.stepFaults_nil_sound`: every recorded check passed, and every recorded",
+        "text change lies in a target or an `assumed` place. Assumed places come from impact metadata or from",
+        "changes made alike in the other languages, not from a parsed instruction; instructions the extractor",
+        "could not read yield no checks. Each step's comment lists what was not compared.",
         "-/",
         "",
         "namespace ChLaw.Consol.Steps",
@@ -730,9 +824,10 @@ def emit_lean(steps: list[dict]) -> str:
     ]
     for s in steps:
         name = f"sr_{slug(s['sr'])}_{s['next'].replace('-', '')}"
-        targets, checks, changes, glob = [], [], [], []
+        targets, assumed, checks, changes, glob = [], [], [], [], []
         for lang, d in s["langs"].items():
             targets += [f"⟨{lean_str(a)}, {lean_str(p)}, {lean_lang(lang)}⟩" for a, p in d["targets"]]
+            assumed += [f"⟨{lean_str(a)}, {lean_str(p)}, {lean_lang(lang)}⟩" for a, p in d["assumed"]]
             for c in d["checks"]:
                 act = "none" if c["actual"] is None else f"some {lean_str(c['actual'])}"
                 checks.append(f"⟨{lean_str(c['art'])}, {lean_str(c['path'])}, {lean_lang(lang)}, "
@@ -741,12 +836,13 @@ def emit_lean(steps: list[dict]) -> str:
             if d["global"]:
                 glob.append(lean_lang(lang))
         acts = ", ".join(a[len(FEDLEX):] if a.startswith(FEDLEX) else a for a in s["acts"]) or "none"
-        out.append(f"/-- SR {s['sr']}: consolidation of {s['prev']} → {s['next']} (amending acts: {acts}). -/")
+        notes = "".join(f"\n  Not compared: {x}." for x in s["skipped"])
+        out.append(f"/-- SR {s['sr']}: consolidation of {s['prev']} → {s['next']} (amending acts: {acts}).{notes} -/")
         out.append(f"def {name} : Step where")
         out.append(f"  sr := {lean_str(s['sr'])}")
         out.append(f"  next := {lean_str(s['next'])}")
         out.append(f"  globalLangs := [{', '.join(glob)}]")
-        for field, items in (("targets", targets), ("checks", checks), ("changes", changes)):
+        for field, items in (("targets", targets), ("assumed", assumed), ("checks", checks), ("changes", changes)):
             if items:
                 out.append(f"  {field} := [")
                 out.append(",\n".join("    " + x for x in items))
@@ -759,6 +855,9 @@ def emit_lean(steps: list[dict]) -> str:
             k = ".notApplied" if f["kind"] == "notApplied" else ".unexplainedChange"
             rendered.append(f"({k}, {lean_str(f['art'])}, {lean_str(f['path'])}, {lean_lang(f['lang'])})")
         out.append(f"theorem {name}_findings : stepFaults {name} = [{', '.join(rendered)}] := by decide")
+        if not assumed:
+            out.append(f"/-- All coverage of this step comes from parsed instructions. -/")
+            out.append(f"theorem {name}_instr : {name}.assumed = [] := rfl")
         out.append("")
     out.append("end ChLaw.Consol.Steps")
     out.append("")
@@ -791,17 +890,20 @@ def main():
         wanted = [w for w in wanted if w[0] in args.sr]
 
     jobs: list[tuple[str, str, str, str, dict]] = []
+    failed: list[dict] = []   # steps asked for that could not be checked
     seen = set()
     for sr, nxt in wanted:
         meta = cat.get(sr)
         if not meta or not meta.get("eli"):
             print(f"SR {sr}: not in catalog", file=sys.stderr)
+            failed.append({"sr": sr, "next": nxt, "error": "not in catalog"})
             continue
         cc = meta["eli"].rstrip("/")
         try:
             vers = versions(cc)
         except Exception as e:  # noqa: BLE001 - one unreachable act must not stop the run
             print(f"SR {sr}: versions query failed: {e}", file=sys.stderr)
+            failed.append({"sr": sr, "next": nxt, "error": f"versions query failed: {e}"})
             continue
         dates = sorted(d for d, v in vers.items() if v)
         targets = [d for d in dates if d > cfg.get("as_of", "")] if nxt == "future" else [nxt]
@@ -809,6 +911,7 @@ def main():
             if (sr, d) in seen or d not in dates or dates.index(d) == 0:
                 if d not in dates:
                     print(f"SR {sr}: no consolidation dated {d}", file=sys.stderr)
+                    failed.append({"sr": sr, "next": d, "error": "no consolidation with this date"})
                 continue
             seen.add((sr, d))
             jobs.append((sr, cc, dates[dates.index(d) - 1], d, vers))
@@ -819,12 +922,14 @@ def main():
             st = check_step(sr, cc, prev, d, vers, impacts(cc))
         except Exception as e:  # noqa: BLE001
             print(f"SR {sr} {prev}->{d}: failed: {e}", file=sys.stderr)
-            return None
+            return {"sr": sr, "prev": prev, "next": d, "error": f"{type(e).__name__}: {e}"}
         print(f"SR {sr}: {prev} -> {d}", file=sys.stderr)
         return st
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        steps = [s for s in ex.map(run, jobs) if s is not None]
+        done = list(ex.map(run, jobs))
+    steps = [s for s in done if "error" not in s]
+    failed += [s for s in done if "error" in s]
 
     report = []
     for s in steps:
@@ -841,10 +946,20 @@ def main():
         print(f"SR {s['sr']} {s['prev']}→{s['next']}: {len(finds)} finding(s)", file=sys.stderr)
         for f in finds:
             print(f"   {f['kind']:17} {f['lang']} Art. {f['art']} {f['path'] or '(article)'}", file=sys.stderr)
-    (Path(args.out) if args.out else OUT_JSON).write_text(json.dumps({"as_of": cfg.get("as_of"), "steps": report}, ensure_ascii=False, indent=1) + "\n")
+    for f in failed:
+        print(f"FAILED SR {f['sr']} → {f['next']}: {f['error']}", file=sys.stderr)
+    body = {"as_of": cfg.get("as_of"), "steps": report}
+    if failed:
+        body["failed"] = failed
+    if failed and not args.out:
+        # an incomplete run must not replace the committed report and proofs with a subset
+        sys.exit(f"{len(failed)} step(s) could not be checked; {OUT_JSON.name} and {OUT_LEAN.name} left unchanged")
+    (Path(args.out) if args.out else OUT_JSON).write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n")
     if not args.no_lean:
         OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
         OUT_LEAN.write_text(emit_lean(steps))
+    if failed:
+        sys.exit(f"{len(failed)} step(s) could not be checked (listed under \"failed\" in {args.out})")
 
 
 if __name__ == "__main__":

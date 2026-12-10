@@ -18,7 +18,7 @@
    "changed_leaves": {
     "de": 80,
     "fr": 78,
-    "it": 74
+    "it": 75
    },
    "global_replacement": [],
    "findings": [
@@ -36,7 +36,7 @@
      "art": "34",
      "path": "1/intro",
      "before": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zur Verordnung (EU) 2017/2226, sofern sie völkerrechtliche Verträge von beschränkter Tragweite im Sinne von Artikel 7a des Regierungs- und Verwaltungsorganisationsgesetzes vom 21. März 1997 (RVOG) darstellen und Folgendes regeln:",
-     "after": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zum Visakodex, sofern sie völkerrechtliche Verträge von beschränkter Tragweite im Sinne von Artikel 7a RVOG darstellen und sofern die Durchführungsrechtsakte gestützt auf die nachfolgend genannten Artikel und Absätze des Visakodex erlassen wurden und Folgen"
+     "after": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zum Visakodex, sofern sie völkerrechtliche Verträge von beschränkter Tragweite im Sinne von Artikel 7a RVOG darstellen und sofern die Durchführungsrechtsakte gestützt auf die nachfolgend genannten Artikel und Absätze des Visakodex erlassen wurden und Folgen […]"
     }
    ]
   },

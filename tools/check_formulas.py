@@ -51,6 +51,11 @@ def nums(text: str, chf: bool, minimum: float = 0) -> list[float]:
     return [x for x in out if x >= minimum]
 
 
+def whole(v: float) -> int | None:
+    """A franc amount as an integer; None for a fractional amount, which the integer rules cannot check."""
+    return int(v) if v == int(v) else None
+
+
 def ordinances() -> list[tuple[str, str]]:
     """(start date, ELI) of the adjustment ordinances classified as SR 831.108, oldest first."""
     rows = cc.cached_json("ordinances_831_108", lambda: sparql(cc.JOLUX + """
@@ -70,7 +75,10 @@ def consolidation(eli: str, date: str, lang: str) -> dict | None:
     if date not in v or lang not in v[date]:
         return None
     p = cc.http_get(v[date][lang], cc.CACHE / "cc" / cc.slug(eli[len(cc.FEDLEX):]) / f"{date}-{lang}.xml")
-    return cc.parse_consolidation(p) if p else None
+    if not p:
+        # a missing period or version would silently shift the base amounts: stop instead
+        raise SystemExit(f"cannot read {eli} ({date}, {lang}); no report written")
+    return cc.parse_consolidation(p)
 
 
 def leaf(arts: dict | None, art: str, path: str) -> str:
@@ -124,14 +132,14 @@ def main():
             o = consolidation(p["eli"], p["start"], lang)
             f = {}
             mp = nums(leaf(o, "3", "1"), True, 500)
-            if mp:
-                f["minPension"] = int(mp[0])
+            if mp and whole(mp[0]) is not None:
+                f["minPension"] = whole(mp[0])
             c2 = nums(leaf(o, "2", "2"), True)
-            if len(c2) >= 2:
-                f["minContrib"], f["minContribVol"] = int(c2[0]), int(c2[1])
+            if len(c2) >= 2 and None not in (whole(c2[0]), whole(c2[1])):
+                f["minContrib"], f["minContribVol"] = whole(c2[0]), whole(c2[1])
             c6 = nums(leaf(o, "6", "p"), True)
-            if len(c6) >= 2:
-                f["ivMin"], f["ivMinVol"] = int(c6[0]), int(c6[1])
+            if len(c6) >= 2 and None not in (whole(c6[0]), whole(c6[1])):
+                f["ivMin"], f["ivMinVol"] = whole(c6[0]), whole(c6[1])
             idx = nums(leaf(o, "4", "p/intro"), False, 100)
             pa, wa = nums(leaf(o, "4", "p/a"), False, 100), nums(leaf(o, "4", "p/b"), False, 100)
             if idx and pa and wa:
@@ -213,19 +221,23 @@ def main():
                     gaps.append(f"{site} [{lang}, {d}]: {len(vals)} amounts read, {len(spec)} expected")
                     continue
                 for v, (what, prev) in zip(vals, spec):
+                    if whole(v) is None:
+                        gaps.append(f"{site} [{lang}, {d}]: fractional amount {v} not checked")
+                        continue
+                    v = whole(v)
                     if isinstance(what, tuple):
                         b = base(d, lang, prev)
                         if b is None:
                             gaps.append(f"{site} [{lang}, {d}]: no base amount")
                             continue
                         tag = f"{site}: {names[what]}{' (previous)' if prev else ''}"
-                        add("linear", tag, lang, d, [int(v), what[0], what[1], b], txt)
+                        add("linear", tag, lang, d, [v, what[0], what[1], b], txt)
                     else:
                         f = ord_fact(d, lang, what)
                         if f is None:
                             gaps.append(f"{site} [{lang}, {d}]: ordinance figure {what} not read")
                             continue
-                        add("eq", f"{site}: {what}", lang, d, [int(v), f], txt)
+                        add("eq", f"{site}: {what}", lang, d, [v, f], txt)
 
     fails = [i for i in insts if not holds(i)]
     for i in fails:

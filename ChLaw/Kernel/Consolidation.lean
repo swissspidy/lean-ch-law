@@ -10,8 +10,13 @@ amending act states its changes as instructions ("Art. 34b Abs. 1 Bst. e") follo
 
 `tools/check_consolidations.py` extracts, per step and language:
 
-* `targets`: the places the step's instructions cover (an article and a subdivision path; `""` = the whole
-  article);
+* `targets`: the places the step's parsed instructions cover (an article and a subdivision path; `""` = the
+  whole article);
+* `assumed`: places treated as covered although no parsed instruction names them: the articles Fedlex's
+  impact metadata assigns to an amending act whose instructions cannot be read (no XML, or a form the
+  extractor does not parse), and places that changed alike in the other languages. Such coverage is a
+  modelling assumption, so it is recorded apart from `targets`; a step whose `assumed` list is empty has all
+  its coverage from instructions (`stepFaults_nil_sound_instr`);
 * `checks`: for each smallest unit of new text an instruction enacts, a fingerprint of the enacted text and
   of the new consolidation's text at the same place (`none` when the consolidation lacks the place);
 * `changes`: the places whose text differs between the two consolidated versions;
@@ -23,8 +28,11 @@ amending act states its changes as instructions ("Art. 34b Abs. 1 Bst. e") follo
 * `notApplied`: the consolidation does not carry an instruction's text where the instruction puts it;
 * `unexplainedChange`: the consolidation changed text that no instruction of the step covers.
 
-`stepFaults_nil_sound` states what a step without findings guarantees. As everywhere in this project, the
-guarantee is about the extracted model: whether the fingerprints reflect the texts is the extractor's job.
+`stepFaults_nil_sound` states what a step without findings guarantees: the recorded checks passed, and each
+recorded change lies in a target or an assumed place. It says nothing about instructions that were not
+extracted: an amending act whose text cannot be read yields no checks, only assumed places. As everywhere in
+this project, the guarantee is about the extracted model: whether the fingerprints reflect the texts is the
+extractor's job.
 -/
 
 namespace ChLaw.Consol
@@ -59,6 +67,8 @@ structure Step where
   sr : String
   next : String
   targets : List Target
+  /-- Coverage from impact metadata or cross-language inference, not from a parsed instruction. -/
+  assumed : List Target := []
   checks : List Check
   changes : List Change
   globalLangs : List Lang := []
@@ -74,7 +84,7 @@ def Target.covers (t : Target) (art path : String) (lang : Lang) : Bool :=
   t.lang == lang && t.art == art && (t.path == "" || isSubOrDescendant t.path path)
 
 def Step.covered (s : Step) (c : Change) : Bool :=
-  s.globalLangs.contains c.lang || s.targets.any (fun t => t.covers c.art c.path c.lang)
+  s.globalLangs.contains c.lang || (s.targets ++ s.assumed).any (fun t => t.covers c.art c.path c.lang)
 
 def Check.ok (c : Check) : Bool :=
   c.actual == some c.expected
@@ -98,12 +108,13 @@ theorem stepFaults_nil_covered {s : Step} (h : stepFaults s = []) :
   simp only [stepFaults, List.append_eq_nil_iff, List.map_eq_nil_iff, List.filter_eq_nil_iff] at h
   simpa using h.2 c hc
 
-/-- A step without findings incorporates every instruction as enacted, and every change of its text is
-covered by an instruction of the step (or falls in a language with a term replaced throughout the act). -/
+/-- A step without findings passes every recorded check, and every change of its text lies in a target or an
+assumed place of the step (or falls in a language with a term replaced throughout the act). -/
 theorem stepFaults_nil_sound {s : Step} (h : stepFaults s = []) :
     (∀ c ∈ s.checks, c.actual = some c.expected) ∧
     (∀ c ∈ s.changes, c.lang ∈ s.globalLangs ∨
-      ∃ t ∈ s.targets, t.lang = c.lang ∧ t.art = c.art ∧ (t.path = "" ∨ isSubOrDescendant t.path c.path = true)) := by
+      ∃ t ∈ s.targets ++ s.assumed, t.lang = c.lang ∧ t.art = c.art ∧
+        (t.path = "" ∨ isSubOrDescendant t.path c.path = true)) := by
   refine ⟨stepFaults_nil_applied h, ?_⟩
   intro c hc
   have := stepFaults_nil_covered h c hc
@@ -113,6 +124,18 @@ theorem stepFaults_nil_sound {s : Step} (h : stepFaults s = []) :
   · exact Or.inl hg
   · refine Or.inr ⟨t, ht, hl, ha, ?_⟩
     simpa [beq_iff_eq] using hp
+
+/-- Without assumed coverage, every change of a step without findings lies in a place a parsed instruction
+names (or in a language with a term replaced throughout the act). -/
+theorem stepFaults_nil_sound_instr {s : Step} (h : stepFaults s = []) (ha : s.assumed = []) :
+    ∀ c ∈ s.changes, c.lang ∈ s.globalLangs ∨
+      ∃ t ∈ s.targets, t.lang = c.lang ∧ t.art = c.art ∧
+        (t.path = "" ∨ isSubOrDescendant t.path c.path = true) := by
+  intro c hc
+  rcases (stepFaults_nil_sound h).2 c hc with hg | ⟨t, ht, hrest⟩
+  · exact Or.inl hg
+  · rw [ha, List.append_nil] at ht
+    exact Or.inr ⟨t, ht, hrest⟩
 
 /-- Every finding names a real violation: an instruction not carried over, or a change no instruction covers. -/
 theorem stepFaults_mem {s : Step} {f : ConsolFault × String × String × Lang} (h : f ∈ stepFaults s) :

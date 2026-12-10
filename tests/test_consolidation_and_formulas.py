@@ -36,12 +36,13 @@ def test_path_of(eid, path):
 
 
 @pytest.mark.parametrize("ref,art,whole,paths", [
-    ("Art. 35 Abs. 3 Bst. c", "35", False, ["3", "3/c"]),
+    ("Art. 35 Abs. 3 Bst. c", "35", False, ["3/c"]),
+    ("Art. 35 Abs. 2 und 3 Bst. c", "35", False, ["3/c", "2"]),
     ("Art. 29 Flugplätze, die eine Schengen-Aussengrenze bilden", "29", True, []),
     ("Art. 29a Sachüberschrift und Abs. 1", "29a", False, ["heading", "1"]),
     ("Art. 2 Bst. h", "2", False, ["p/h"]),
     ("Art. 6, al. 1, 2e phrase", "6", False, ["1"]),
-    ("Art. 34b cpv. 1, frase introduttiva nota a piè di pagina, nonché lett. e", "34b", False, ["1", "1/e"]),
+    ("Art. 34b cpv. 1, frase introduttiva nota a piè di pagina, nonché lett. e", "34b", False, ["1/intro", "1/e"]),
     ("Art. 57a", "57a", True, []),
     ("Gliederungstitel vor Art. 45", "", False, []),
 ])
@@ -113,13 +114,47 @@ def test_consolidation_leaves_skip_footnotes_and_headings(tmp_path):
 
 def test_step_findings_mirror_lean_order():
     step = {"langs": {
-        "de": {"targets": [("34b", "1")], "checks": [{"art": "34b", "path": "1/e", "expected": "a", "actual": "a"}],
-               "changes": [{"art": "34", "path": "1/e"}, {"art": "34b", "path": "1/e"}], "global": False},
-        "fr": {"targets": [], "checks": [{"art": "5", "path": "p", "expected": "a", "actual": "b"}],
+        "de": {"targets": [("34b", "1")], "assumed": [("40", "")],
+               "checks": [{"art": "34b", "path": "1/e", "expected": "a", "actual": "a"}],
+               "changes": [{"art": "34", "path": "1/e"}, {"art": "34b", "path": "1/e"}, {"art": "40", "path": "2"}],
+               "global": False},
+        "fr": {"targets": [], "assumed": [], "checks": [{"art": "5", "path": "p", "expected": "a", "actual": "b"}],
                "changes": [{"art": "9", "path": "1"}], "global": True},
     }}
     assert [(f["kind"], f["lang"], f["art"]) for f in cc.step_findings(step)] == [
         ("notApplied", "fr", "5"), ("unexplainedChange", "de", "34")]
+
+
+def test_paragraph_target_does_not_cover_a_sibling_letter():
+    _, _, paths = cc.ref_coverage("Art. 35 Abs. 3 Bst. c")
+    targets = [("35", p) for p in paths]
+    assert any(cc.covers(t, "35", "3/c") for t in targets)
+    assert not any(cc.covers(t, "35", "3/d") for t in targets)
+
+
+def test_whole_article_repeal_is_checked():
+    assert cc.article_repealed(None)
+    assert cc.article_repealed({"leaves": {"heading": "Alt", "text": "Aufgehoben"}})
+    assert cc.article_repealed({"leaves": {"text": "Abrogé"}})
+    assert not cc.article_repealed({"leaves": {"heading": "Alt", "1": "Der Bund regelt …"}})
+    root = ET.fromstring(_xml('<mod eId="m"><ref fedlex:role="modification-reference">Art. 18 und 19</ref>'
+                             '<quotedStructure eId="q"><p eId="q/p">Aufgehoben</p></quotedStructure></mod>'))
+    assert cc.qs_has_no_text(root.find(f".//{{{AKN}}}mod"))
+    root = ET.fromstring(_xml('<mod eId="m"><ref fedlex:role="modification-reference">Art. 18</ref>'
+                             '<quotedStructure eId="q"><p eId="q/p">Neuer Text</p></quotedStructure></mod>'))
+    assert not cc.qs_has_no_text(root.find(f".//{{{AKN}}}mod"))
+
+
+def test_heading_change_is_not_hidden_by_equal_body():
+    assert cc.same_heading({"heading": "Gebühren"}, {"heading": "Gebühren"})
+    assert not cc.same_heading({"heading": "Gebühren"}, {"heading": "Abgaben"})
+    assert not cc.same_heading({"heading": "Gebühren"}, {})
+
+
+def test_long_texts_are_marked_as_excerpts():
+    assert cc.excerpt("kurz") == "kurz"
+    long = "x" * (cc.EXCERPT + 5)
+    assert cc.excerpt(long).endswith(" […]") and len(cc.excerpt(long)) == cc.EXCERPT + 4
 
 
 @pytest.mark.parametrize("rule,args,ok", [
@@ -134,6 +169,11 @@ def test_step_findings_mirror_lean_order():
 ])
 def test_formula_rules(rule, args, ok):
     assert cf.holds({"rule": rule, "args": args}) is ok
+
+
+def test_fractional_amounts_are_not_truncated():
+    assert cf.whole(23040.0) == 23040
+    assert cf.whole(23040.5) is None
 
 
 def test_currency_amounts_read_in_all_languages():
@@ -186,3 +226,15 @@ def test_lean_statements_match_reports():
     amounts = (ROOT / "ChLaw" / "Formulas" / "Amounts.lean").read_text()
     m = re.search(r"theorem instances_count : instances.length = (\d+)", amounts)
     assert m and int(m.group(1)) == _load("formula_check.json")["instances"]
+
+
+@pytest.mark.parametrize("before,after,equal", [
+    ("Evaluation", "Évaluation", True),
+    ("b.direttive per la decisione", "b. direttive per la decisione", True),
+    ("e Art. 697m", "", True),
+    ("Contributi (Stato 1° gennaio 2025)", "Contributi (Stato 1° gennaio 2027)", True),
+    ("Gebühren", "Abgaben", False),
+    ("Beeinträchtigung des Gesundheitszustandes", "Beeinträchtigung des Gesundheitszustands", False),
+])
+def test_heading_editorial_equality(before, after, equal):
+    assert cc.headings_equal(before, after) is equal
