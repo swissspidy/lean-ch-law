@@ -296,7 +296,7 @@
   "detail": "Cites 'Artikel 62 Absatz 10' -> SR 172.220.142.2 Art. 62und63, which is repealed.",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "VR-ETH 2 Art. 64 (DE/FR) sets the pension amount 'under Art. 63 para. 2' and financing 'under Art. 62 para. 10'; Art. 62 and 63 were repealed effective 1 July 2022 (AS 2022 394).",
+  "note": "VR-ETH 2 Art. 64 (DE/FR/IT) sets the pension amount 'under Art. 63 para. 2' and financing 'under Art. 62 para. 10'; Art. 62 and 63 were repealed effective 1 July 2022 (AS 2022 394).",
   "showcase": true
  },
  {
@@ -355,8 +355,8 @@
   "site": "SR 221.302.3 Art. 45 Abs. 1/b",
   "detail": "Cites 'Art. 12 Abs. 3' -> SR 221.302.3 Art. 12, which is repealed.",
   "verdict": "confirmed",
-  "significance": "substantive",
-  "note": "RAV Art. 45 para. 1 let. b (penal provision, fine up to CHF 100,000) cites Art. 12 para. 3 RAV, repealed effective 1 Jan 2024 (AS 2023 750).",
+  "significance": "minor",
+  "note": "RAV Art. 45 para. 1 let. b cites Art. 12 para. 3; AS 2023 750 renumbered Art. 12 to Art. 10b (footnoted there) without adapting the penal provision.",
   "showcase": false
  },
  {
@@ -365,9 +365,9 @@
   "site": "SR 221.302.3 Art. 45 Abs. 1/c",
   "detail": "Cites 'Artikel 14' -> SR 221.302.3 Art. 14und15, which is repealed.",
   "verdict": "confirmed",
-  "significance": "substantive",
-  "note": "RAV Art. 45 para. 1 let. c fines (up to CHF 100,000) breaches of the 'duty to cooperate under Art. 14', but RAV Art. 14-15 were repealed effective 1 Jan 2024 (AS 2023 750).",
-  "showcase": true
+  "significance": "minor",
+  "note": "RAV Art. 45 para. 1 let. c fines breaches of the 'duty to cooperate under Art. 14'; AS 2023 750 renumbered Art. 14 to Art. 10c (footnoted there) without adapting the penal provision.",
+  "showcase": false
  },
  {
   "scope": "live",
