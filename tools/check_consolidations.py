@@ -661,6 +661,13 @@ def main_text_acts(oc_path: Path) -> set[str]:
     return {a for a, m in mods_by_act(root) if not (m.get("eId") or "").startswith("annex")}
 
 
+def staging_applies(oc_path: Path, sr: str) -> bool:
+    """Whether the commencement clause of an amending act speaks of the act `sr`: its main text amends that
+    act and no other. An act amending others only in its annex dates its own articles there, not theirs."""
+    acts = main_text_acts(oc_path)
+    return bool(acts) and acts <= {sr, ""}
+
+
 def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
     """The units of a list such as "53 Absatz 1 Buchstabe b, 76 Absatz 3bis, 80a–81e und 118c Absatz 3" or
     "53, al. 1, let. b, et 118c, al. 3". A comma starts a new article unless a qualifier follows it ("al. 1");
@@ -1008,7 +1015,7 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             # provisions this act puts into force after this step: not yet part of this consolidation
             # a commencement clause names articles without saying of which act: it is applied only when the
             # act's main text amends this act alone (amendments of other acts in its annex are not named there)
-            staged = staged_units(ocp, order) if main_text_acts(ocp) <= {sr, ""} else []
+            staged = staged_units(ocp, order) if staging_applies(ocp, sr) else []
             later = [(a, p) for d, a, p in staged if d > nxt]
             # a later stage of an act whose other provisions commenced before: only that stage's units
             now = [(a, p) for d, a, p in staged if d == nxt]

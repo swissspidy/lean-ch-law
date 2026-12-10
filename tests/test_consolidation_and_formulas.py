@@ -540,6 +540,19 @@ def test_staging_only_for_an_act_amending_one_act(tmp_path):
         return p
     assert cc.main_text_acts(act(1)) == {"100.1"}
     assert cc.main_text_acts(act(2)) == {"100.1", "200.2"}
+    assert cc.staging_applies(act(1), "100.1") and not cc.staging_applies(act(2), "100.1")
+    # a new act that amends another act only in its annex: its commencement clause dates its own articles
+    annex_only = tmp_path / "annex_only.xml"
+    annex_only.write_text(_xml(
+        '<article eId="art_3"><num>Art. 3</num><paragraph eId="art_3/para_1"><num>1</num><content><p>Eigene '
+        'Bestimmung.</p></content></paragraph></article>'
+        '<annex eId="annex_"><level eId="annex_u1/lvl_1"><heading>V<authorialNote><p><ref fedlex:rs="200.2">SR '
+        '200.2</ref></p></authorialNote></heading><p><mod eId="annex_u1/lvl_1/mod_u1"><ref '
+        'fedlex:role="modification-reference">Art. 3 Abs. 1</ref><quotedStructure><paragraph '
+        'eId="annex_u1/lvl_1/mod_u1/para_1"><num>1</num><content><p>Neu.</p></content></paragraph>'
+        '</quotedStructure></mod></p></level></annex>'), encoding="utf-8")
+    assert cc.main_text_acts(annex_only) == set()
+    assert not cc.staging_applies(annex_only, "200.2")
 
 
 def test_heading_chain_is_kept_apart_from_lists():
