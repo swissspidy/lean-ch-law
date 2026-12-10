@@ -22,33 +22,114 @@
     "to": "not_an_error"
    }
   ],
-  "significance_changed": [
+  "note": "SR 747.201.1 Art. 84 was confirmed by the blind re-check too, but '15 giorni' vs 14 days is the two-week idiom, which this project counts as not an error.",
+  "significance_disputed": [
    {
     "site": "SR 747.11 Art. 32 Abs. 2",
-    "from": "editorial",
-    "to": "minor"
+    "first": "editorial",
+    "recheck": "minor",
+    "kept": "editorial"
    },
    {
     "site": "SR 748.01 Art. 109 Abs. b",
-    "from": "minor",
-    "to": "substantive"
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
    },
    {
     "site": "SR 172.217.1 Art. 7 (2/c)",
-    "from": "minor",
-    "to": "substantive"
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
    },
    {
     "site": "SR 741.51 Art. 24c",
-    "from": "minor",
-    "to": "substantive"
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
    },
    {
     "site": "SR 941.273 Art. 59",
-    "from": "minor",
-    "to": "editorial"
+    "first": "minor",
+    "recheck": "editorial",
+    "kept": "editorial"
    }
-  ],
-  "note": "SR 747.201.1 Art. 84 was confirmed by the blind re-check too, but '15 giorni' vs 14 days is the two-week idiom, which this project counts as not an error."
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "pool": 245,
+  "sample": 50,
+  "seed": 20261211,
+  "held_up": 50,
+  "changed": [],
+  "significance_disputed": [
+   {
+    "site": "SR 221.302.3 Art. 45 Abs. 1/c",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   },
+   {
+    "site": "SR 360.1 Art. 9 Abs. 2/d",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   },
+   {
+    "site": "SR 725.111.31 Art. 14",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   },
+   {
+    "site": "SR 954.11 Art. 90",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   },
+   {
+    "site": "SR 958.11 Art. 58n Abs. a",
+    "first": "editorial",
+    "recheck": "minor",
+    "kept": "editorial"
+   },
+   {
+    "site": "SR 172.023 Art. 38 (art_38)",
+    "first": "minor",
+    "recheck": "editorial",
+    "kept": "editorial"
+   },
+   {
+    "site": "SR 172.220.142.1 Art. 18b",
+    "first": "minor",
+    "recheck": "editorial",
+    "kept": "editorial"
+   },
+   {
+    "site": "SR 221.215.311 Art. 13",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   },
+   {
+    "site": "SR 747.301 Art. 6 [annex_III/lvl_u1/lvl_B/lvl_I]",
+    "first": "minor",
+    "recheck": "editorial",
+    "kept": "editorial"
+   },
+   {
+    "site": "SR 812.212.1 Art. 12",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   },
+   {
+    "site": "SR 832.102 Art. 52b",
+    "first": "minor",
+    "recheck": "substantive",
+    "kept": "minor"
+   }
+  ]
  }
 ]
