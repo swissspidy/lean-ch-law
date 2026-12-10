@@ -584,6 +584,18 @@ def test_stage_target():
     assert cc.stage_target({"art": "99", "whole": True, "paths": [], "leaves": {"1": "x"}}, "99", only, False) is None
 
 
+
+def test_repealed_unit_shown_through_its_items():
+    # "Abs. 3 Aufgehoben" where the consolidation has no leaf 3, only its items: repealed only if they are
+    leaves = {"1": "Eins.", "3/a": "Aufgehoben", "3/b": "…", "30": "Dreissig."}
+    assert cc.repealed_subtree_text(leaves, "3") is None
+    assert cc.leaf_fingerprints("Aufgehoben", cc.repealed_subtree_text(leaves, "3")) == ("repealed", "repealed")
+    leaves["3/b"] = "die Kantone."
+    got = cc.repealed_subtree_text(leaves, "3")
+    assert got == "die Kantone."
+    expected, actual = cc.leaf_fingerprints("Aufgehoben", got)
+    assert expected == "repealed" and actual != expected
+
 def test_coordination_is_not_a_second_act(tmp_path):
     body = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p></authorialNote>'
             ' wird wie folgt geändert:</p>'
