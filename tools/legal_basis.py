@@ -284,7 +284,12 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
             if m_ptr:
                 # only the citation inside "nach Art. X ... bestraft" names the penal provision; other
                 # citations in the sentence describe the conduct ("wer gegen Art. 44 verstösst")
-                cits = [c for c in statute_cits if c.get("raw") and c["raw"] in m_ptr.group(0)]
+                # the penal provision is the first citation after "nach"; a later one in the same match
+                # describes the conduct ("bestraft nach Art. 50 XG, wenn er gegen Art. 9 XG verstösst")
+                span = m_ptr.group(0)
+                inside = [c for c in statute_cits if c.get("raw") and c["raw"] in span]
+                first = min((span.index(c["raw"]) for c in inside), default=None)
+                cits = [c for c in inside if span.index(c["raw"]) == first]
                 pointer_hits.extend(cits)
                 if not cits:
                     own_penalty = True  # pointer to an ordinance article or unresolved: judge as own penalty
