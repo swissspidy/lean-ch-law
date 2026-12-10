@@ -698,6 +698,13 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         continue  # an instruction of this act that takes effect at another date
                     cons_art = after.get(art)
                     cons_leaves = cons_art["leaves"] if cons_art else {}
+                    if not t["leaves"] and not mod.get("repeal") and art not in uncertain:
+                        # the instruction names the place but neither quotes text nor repeals it: no check
+                        # can be made, so its coverage is assumed and the gap is recorded
+                        assumed.extend([(art, "")] if t["whole"] else [(art, p) for p in t["paths"]])
+                        step["skipped"].append(f"{lang}: no operation readable for Art. {art} in "
+                                               f"{oc[len(FEDLEX):]} (\"{mod['ref']}\")")
+                        continue
                     if t["whole"]:
                         targets.append((art, ""))
                     if mod.get("repeal") and t["whole"] and not t["leaves"] and art not in uncertain:
