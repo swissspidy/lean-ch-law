@@ -7,3 +7,11 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # The explorer is written for Tailwind CSS v3 (config, preflight, class names).
+    ignore:
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]

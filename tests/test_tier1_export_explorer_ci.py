@@ -202,12 +202,17 @@ def test_f17_explorer_zero_fedlex_data_admin_ch_links(explorer_html):
     assert "https://www.fedlex.admin.ch/eli/cc/" in explorer_html
 
 
-def test_f17_explorer_dark_mode_tailwind_and_local_storage(explorer_html):
-    """F17: docs/index.html configures Tailwind darkMode for [data-theme='dark'] and localStorage persistence."""
-    assert DARK_MODE_CONFIG_RE.search(explorer_html), (
-        "docs/index.html must configure Tailwind `darkMode: ['selector', '[data-theme=\"dark\"]']` "
+def test_f17_explorer_dark_mode_tailwind_and_local_storage(explorer_html, repo_root: Path):
+    """F17: the explorer's Tailwind build uses darkMode [data-theme='dark'], and the theme persists in localStorage."""
+    tw_config = (repo_root / "tailwind.config.js").read_text(encoding="utf-8")
+    assert DARK_MODE_CONFIG_RE.search(tw_config), (
+        "tailwind.config.js must configure `darkMode: ['selector', '[data-theme=\"dark\"]']` "
         "(bare `'media'` or `'class'` breaks dark-mode badge contrast)"
     )
+    css = (repo_root / "docs" / "assets" / "explorer.css").read_text(encoding="utf-8")
+    assert "[data-theme=dark]" in css, "docs/assets/explorer.css lacks the dark: variants; run `npm run build:css`"
+    assert 'href="assets/explorer.css"' in explorer_html, "docs/index.html must link the built stylesheet"
+    assert "cdn.tailwindcss.com" not in explorer_html, "docs/index.html must not load the Tailwind Play CDN"
     assert "localStorage" in explorer_html, "docs/index.html missing `localStorage` theme persistence"
 
 
@@ -655,3 +660,16 @@ def test_explorer_drops_footnote_hint_rejected_by_hand_review(explorer_html, fau
     assert hinted, "the exported data must keep the detector's original detail"
     shown = explorer_html.count(suffix)
     assert shown == sum(1 for f in hinted if f.get("review") == "known") < len(hinted)
+
+
+def test_f17_artifact_out_copy_embeds_the_stylesheet(explorer_html, repo_root: Path):
+    """F17: the `--artifact-out` copy is standalone: the built stylesheet is embedded, not linked."""
+    import build_explorer
+
+    css = (repo_root / "docs" / "assets" / "explorer.css").read_text(encoding="utf-8")
+    standalone = build_explorer.inline_stylesheet(explorer_html, css)
+    assert build_explorer.STYLESHEET_LINK in explorer_html
+    assert build_explorer.STYLESHEET_LINK not in standalone
+    assert f"<style>\n{css}\n</style>" in standalone
+    with pytest.raises(ValueError):
+        build_explorer.inline_stylesheet("<html></html>", css)
