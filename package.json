@@ -1,0 +1,11 @@
+{
+  "name": "lean-ch-law-explorer",
+  "private": true,
+  "description": "Builds the stylesheet of the GitHub Pages explorer (docs/assets/explorer.css).",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i tools/explorer.css -o docs/assets/explorer.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

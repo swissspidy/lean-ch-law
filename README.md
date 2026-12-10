@@ -100,7 +100,7 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
    - `emit_lean.py`: Sharded Lean 4 module generator with duplicate-key and clean-path assertions.
    - `audit.sh`: Zero-`sorry` / zero-`native_decide` static audit, full `lake build`, import parity, `#print axioms`, and JSON ↔ Lean count parity.
    - `mutate_test.py`: Proof mutation test harness covering Refs, Faults, `Upcoming.lean`, and standalone kernel invariant probes.
-   - `export_results.py` & `build_explorer.py`: CSV/JSON exporter (tags every finding with its review verdict from `tools/hand_reviews.json`, or as already known or editorial; loads the verified cases from `tools/featured_cases.json` and checks their ELIs against `data/catalog.json`) and GitHub Pages explorer (`docs/index.html` + `docs/data/*`) generator.
+   - `export_results.py` & `build_explorer.py`: CSV/JSON exporter (tags every finding with its review verdict from `tools/hand_reviews.json`, or as already known or editorial; loads the verified cases from `tools/featured_cases.json` and checks their ELIs against `data/catalog.json`) and GitHub Pages explorer (`docs/index.html` + `docs/data/*`) generator. The explorer's stylesheet, `docs/assets/explorer.css`, is built from `tools/explorer.css` with Tailwind CSS (`npm run build:css`, configured in `tailwind.config.js`); CI checks that the committed copy is current.
 
 ## Reproducing
 
@@ -126,6 +126,7 @@ bash tools/audit.sh
 python3 tools/mutate_test.py
 python3 tools/export_results.py
 python3 tools/build_explorer.py
+npm ci && npm run build:css   # only needed after changing classes or tools/explorer.css
 
 # 6. End-to-end test suite (tiers 1–4; corpus-dependent tests are skipped on a fresh
 #    checkout unless LEAN_CH_LAW_REQUIRE_CORPUS=1)

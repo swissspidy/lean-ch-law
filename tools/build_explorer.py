@@ -58,13 +58,25 @@ def display_detail(f: dict) -> str:
     return d
 
 
+STYLESHEET_LINK = '<link rel="stylesheet" href="assets/explorer.css" />'
+STYLESHEET_PATH = DOCS / "assets/explorer.css"  # built by `npm run build:css`
+
+
+def inline_stylesheet(html: str, css: str) -> str:
+    """Return a single-file copy of the explorer: the linked stylesheet embedded in a <style> element."""
+    if STYLESHEET_LINK not in html:
+        raise ValueError("explorer HTML does not link assets/explorer.css")
+    css = css.replace("</style", "<\\/style")  # cannot close the element early
+    return html.replace(STYLESHEET_LINK, f"<style>\n{css}\n</style>", 1)
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--artifact-out",
         type=Path,
         default=None,
-        help="Optional extra path to write a copy of the generated standalone HTML explorer.",
+        help="Optional extra path to write a standalone copy of the HTML explorer (stylesheet embedded).",
     )
     return ap.parse_args(argv)
 
@@ -257,74 +269,22 @@ def main(args: argparse.Namespace) -> None:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lean-ch-law — Errors in Swiss federal law, found by machine and reviewed one by one</title>
+  <title>Errors in Swiss Federal Law · lean-ch-law</title>
   <meta name="description" content="An automated audit of {acts_de:,} Swiss federal acts in German, French and Italian: reviewed divergences between the official languages, broken cross-references and errors in scheduled Fedlex consolidations." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dc2626'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E" />
+  <meta name="color-scheme" content="light dark" />
   <script>
-    // Apply the persisted (or OS-preferred) theme before first paint.
+    // Apply the pinned (or OS-preferred) theme before first paint.
     (function () {{
-      try {{
-        var t = localStorage.getItem("lean-ch-law-theme");
-        if (t !== "dark" && t !== "light") {{
-          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }}
-        document.documentElement.setAttribute("data-theme", t);
-      }} catch (e) {{}}
+      var t = null;
+      try {{ t = localStorage.getItem("lean-ch-law-theme"); }} catch (e) {{}}
+      if (t !== "dark" && t !== "light") {{
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }}
+      document.documentElement.setAttribute("data-theme", t);
     }})();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {{ darkMode: ['selector', '[data-theme="dark"]'] }};
-  </script>
-  <style>
-    code {{ overflow-wrap: anywhere; }}
-    :root {{
-      --background: #f8fafc;
-      --foreground: #0f172a;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --muted-foreground: #64748b;
-      --placeholder: #94a3b8;
-      --primary: #dc2626;
-      --primary-foreground: #ffffff;
-      --error: #dc2626;
-      --success: #15803d;
-      --warning: #b45309;
-    }}
-    @media (prefers-color-scheme: dark) {{
-      :root:not([data-theme="light"]) {{
-        --background: #0b0f17;
-        --foreground: #f1f5f9;
-        --card: #131a26;
-        --border: #243044;
-        --muted-foreground: #94a3b8;
-        --placeholder: #64748b;
-        --primary: #ef4444;
-        --primary-foreground: #ffffff;
-        --error: #ef4444;
-        --success: #22c55e;
-        --warning: #f59e0b;
-      }}
-    }}
-    :root[data-theme="dark"] {{
-      --background: #0b0f17;
-      --foreground: #f1f5f9;
-      --card: #131a26;
-      --border: #243044;
-      --muted-foreground: #94a3b8;
-      --placeholder: #64748b;
-      --primary: #ef4444;
-      --primary-foreground: #ffffff;
-      --error: #ef4444;
-      --success: #22c55e;
-      --warning: #f59e0b;
-    }}
-    body {{
-      background-color: var(--background);
-      color: var(--foreground);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }}
-  </style>
+  {STYLESHEET_LINK}
 </head>
 <body class="antialiased p-0 m-0">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -340,7 +300,7 @@ def main(args: argparse.Namespace) -> None:
         </div>
         <div class="min-w-0">
           <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
-            Errors in Swiss Federal Law, Found by Machine and Checked by Hand
+            Errors in Swiss Federal Law
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
             An automated audit of {acts_de:,} of {active_total:,} active federal acts in all three official languages (German, French, Italian), from the official Fedlex XML (snapshot {ref_date}): {arts_de:,} articles and {valid_refs:,} resolved cross-references.
@@ -368,7 +328,7 @@ def main(args: argparse.Namespace) -> None:
            class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
           Upcoming ↓
         </a>
-        <button id="theme-toggle" title="Toggle light/dark theme"
+        <button id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme"
                 class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
           ◐
         </button>
@@ -442,7 +402,7 @@ def main(args: argparse.Namespace) -> None:
           <button data-fam="upcoming" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Not yet in force ({cat_counts["upcoming"]})</button>
         </div>
         <input id="search-input" type="search" aria-label="Search verified cases" placeholder="Search SR, act, article, or provenance..."
-               class="w-full sm:w-64 px-3 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+               class="w-full sm:w-64 px-3 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
       </div>
       <div id="findings-list" class="space-y-3"></div>
     </section>
@@ -458,9 +418,9 @@ def main(args: argparse.Namespace) -> None:
         <p>A ✓ marks findings whose structural claim (for example: the target is missing, repealed or numbered twice in the extracted model) is re-checked by the Lean 4 kernel; text comparisons between the languages are not. The check is against the extracted model: a finding caused by the parser misreading the XML still passes it, which is why the findings were also reviewed by hand.</p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="all-review-select" aria-label="Verdict" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+        <div class="space-y-2 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            <select id="all-review-select" aria-label="Verdict" class="ui-select">
               <option value="confirmed" selected>Confirmed ({n_conf:,})</option>
               <option value="known">Already known to Fedlex ({n_known:,})</option>
               <option value="not_an_error">Not an error ({n_nae:,})</option>
@@ -468,18 +428,18 @@ def main(args: argparse.Namespace) -> None:
               <option value="editorial">Editorial, not reviewed ({by_review.get("editorial", 0):,})</option>{f'<option value="lead">Awaiting review ({n_lead:,})</option>' if n_lead else ""}
               <option value="all">All ({total_faults:,})</option>
             </select>
-            <select id="all-sig-select" aria-label="Significance (confirmed findings)" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <select id="all-sig-select" aria-label="Significance (confirmed findings)" class="ui-select">
               <option value="all">Any significance</option>
               <option value="substantive">Substantive ({by_sig.get("substantive", 0):,})</option>
               <option value="minor">Minor ({by_sig.get("minor", 0):,})</option>
               <option value="editorial">Typo-level ({by_sig.get("editorial", 0):,})</option>
             </select>
-            <select id="all-check-select" aria-label="Review depth (confirmed findings)" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <select id="all-check-select" aria-label="Review depth (confirmed findings)" class="ui-select">
               <option value="all">Any review depth</option>
               <option value="rechecked">Independently re-checked ({n_rechecked:,})</option>
               <option value="single">Single review ({n_conf - n_rechecked:,})</option>
             </select>
-            <select id="all-fam-select" aria-label="Detector family" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <select id="all-fam-select" aria-label="Detector family" class="ui-select">
               <option value="all">All families</option>
               <option value="reference">reference ({summary["by_family"].get("reference", 0):,})</option>
               <option value="parity">parity ({summary["by_family"].get("parity", 0):,})</option>
@@ -487,10 +447,10 @@ def main(args: argparse.Namespace) -> None:
               <option value="numbering">numbering ({summary["by_family"].get("numbering", 0):,})</option>
               <option value="wording">wording ({summary["by_family"].get("wording", 0):,})</option>
             </select>
-            <select id="all-kind-select" aria-label="Detector kind" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <select id="all-kind-select" aria-label="Detector kind" class="ui-select">
               <option value="all">All kinds</option>
             </select>
-            <select id="all-basis-select" aria-label="Basis" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <select id="all-basis-select" aria-label="Basis" class="ui-select">
               <option value="all">Any basis</option>
               <option value="proved">Kernel-checked ({proved_total:,})</option>
               <option value="extracted">Text comparison ({extracted_total:,})</option>
@@ -498,14 +458,14 @@ def main(args: argparse.Namespace) -> None:
             </select>
           </div>
           <input id="all-search-input" type="search" aria-label="Filter findings" placeholder="Filter by SR (e.g. 220, 831.20), abbr, or detail..."
-                 class="w-full md:w-72 px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                 class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
         </div>
         <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
           <span id="all-count-label">Showing —</span>
           <div class="flex items-center gap-2">
-            <button id="all-prev" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer">← Prev</button>
-            <span id="all-page-label" class="font-mono">1 / 1</span>
-            <button id="all-next" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer">Next →</button>
+            <button id="all-prev" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">← Prev</button>
+            <span id="all-page-label" class="font-mono whitespace-nowrap">1 / 1</span>
+            <button id="all-next" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">Next →</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -814,15 +774,23 @@ def main(args: argparse.Namespace) -> None:
     }}
 
     // Theme toggle
+    const THEME_KEY = "lean-ch-law-theme";
+    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const systemTheme = () => darkQuery.matches ? "dark" : "light";
+    const pinnedTheme = () => {{
+      try {{ const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "light" ? t : null; }} catch (e) {{ return null; }}
+    }};
+    const applyTheme = () => document.documentElement.setAttribute("data-theme", pinnedTheme() || systemTheme());
     document.getElementById("theme-toggle").addEventListener("click", () => {{
-      const root = document.documentElement;
-      const cur = root.getAttribute("data-theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const isDark = cur === "dark" || (!cur && prefersDark);
-      const next = isDark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try {{ localStorage.setItem("lean-ch-law-theme", next); }} catch (e) {{}}
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try {{
+        if (next === systemTheme()) localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, next);
+      }} catch (e) {{}}
+      document.documentElement.setAttribute("data-theme", next);
     }});
+    darkQuery.addEventListener("change", applyTheme);
+    window.addEventListener("storage", e => {{ if (e.key === THEME_KEY) applyTheme(); }});
 
     // Tab switching (ARIA tabs + URL hash routing: #tab-<name> or #CH-NN permalinks)
     const TAB_NAMES = Array.from(document.querySelectorAll(".tab-btn")).map(b => b.dataset.tab);
@@ -1211,6 +1179,13 @@ def main(args: argparse.Namespace) -> None:
 </html>
 """
 
+    # Prepare the standalone copy first, so a missing stylesheet changes no file.
+    standalone = None
+    if args.artifact_out is not None:
+        if not STYLESHEET_PATH.exists():
+            raise SystemExit(f"{STYLESHEET_PATH} is missing; run `npm ci && npm run build:css` first.")
+        standalone = inline_stylesheet(html, STYLESHEET_PATH.read_text(encoding="utf-8"))
+
     DOCS.mkdir(parents=True, exist_ok=True)
     (DOCS / "data").mkdir(parents=True, exist_ok=True)
     (DOCS / "index.html").write_text(html, encoding="utf-8")
@@ -1222,7 +1197,7 @@ def main(args: argparse.Namespace) -> None:
     extra = ""
     if args.artifact_out is not None:
         args.artifact_out.parent.mkdir(parents=True, exist_ok=True)
-        args.artifact_out.write_text(html, encoding="utf-8")
+        args.artifact_out.write_text(standalone, encoding="utf-8")
         extra = f" + {args.artifact_out}"
 
     print(f"Built docs/index.html ({len(html):,} bytes) + docs/data/*{extra}.")
