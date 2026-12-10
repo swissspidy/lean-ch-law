@@ -17,7 +17,7 @@ Inspired by [Lexifina's formal verification of US federal law in Lean](https://l
   - **Already known (64)**: Fedlex flags the problem in a footnote, or a scheduled consolidation fixes this very finding (36 found on review, 28 classified automatically, without a review note; 11 of the 28 are editorial label defects).
   - **Not an error (90)**: deliberate references to old law, spent or transitional provisions, translation idioms (e.g. 15 days for two weeks), Ingress citations that record the basis at the time of adoption.
   - **False positive (35)**: mostly Fedlex XML markup that misled the parser, or a citation attributed to the wrong act.
-  - So 74% of the reviewed detector findings that Fedlex does not already flag held up (356 of 481). The reviews are careful but are not legal advice; only the verified cases were traced to the original publication.
+  - So 74% of the reviewed detector findings that Fedlex does not already flag held up (356 of 481). The reviews are careful but are not legal advice; only the verified cases were traced to the original publication, where it could be traced.
 - **Editorial (152)**: issues that do not change the law and were not reviewed one by one. These are paragraph labels that differ only in the XML (`labelMarkupDefect`), unbalanced brackets, old agency names (the Federal Chancellery updates these under Art. 20 Abs. 2 PublV), transitional deadlines that have passed, and Ingress footnotes linking the wrong SR number.
 
 ### What Lean 4 proves

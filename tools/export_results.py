@@ -146,7 +146,7 @@ def main():
     with (ROOT / "results/faults.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["review", "significance", "rechecked", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote"],
+            fieldnames=["review", "significance", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote", "rechecked"],
         )
         w.writeheader()
         for f in raw:
