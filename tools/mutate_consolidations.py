@@ -185,9 +185,10 @@ def main():
     if args.out:
         # its own report format: never in place of the check's committed report, proofs or step list
         dest = Path(args.out).resolve()
-        inputs = (cc.ROOT / "data").resolve()  # the catalog and the cached corpus the check reads
+        # the catalog and the cached corpus the check reads, wherever a symlink puts them
+        inputs = {(cc.ROOT / "data").resolve(), cc.CACHE.resolve(), *(d.resolve() for d in cc.CACHE.glob("*"))}
         if (dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()} or dest.suffix != ".json"
-                or dest.is_relative_to(inputs)):
+                or any(dest.is_relative_to(i) for i in inputs)):
             ap.error("--out must be a separate .json file, not the check's report, Steps.lean, the step list "
                      "or anything under data/")
     if not (cc.CACHE / "cc").is_dir():

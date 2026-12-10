@@ -790,6 +790,23 @@ def test_consolidation_mutants_never_overwrite_the_check(monkeypatch, out):
     assert e.value.code == 2
 
 
+@pytest.mark.parametrize("linked", ["consol", "consol/sparql"])
+def test_consolidation_mutants_never_write_into_a_linked_cache(monkeypatch, tmp_path, linked):
+    # the cache, or a part of it, kept elsewhere behind a symlink is still the check's input
+    import mutate_consolidations as mc
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    link = tmp_path / "root" / "data" / linked
+    link.parent.mkdir(parents=True)
+    link.symlink_to(elsewhere, target_is_directory=True)
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
+    monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(elsewhere / "mutants.json")])
+    with pytest.raises(SystemExit) as e:
+        mc.main()
+    assert e.value.code == 2
+
+
 def test_consolidation_mutants_need_a_compared_language(monkeypatch):
     # a step with no language to compare is not a clean step to mutate, nor one with findings
     import mutate_consolidations as mc
