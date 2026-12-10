@@ -222,7 +222,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "VVMH Art. 6 para. 1 (DE/FR/IT) imposes a reporting duty on authorities 'named in Art. 13 BWIS'; BWIS Art. 11-13 were repealed by the NDG with effect from 1 Sept 2017 (AS 2017 4095)."
+    "review_note": "VVMH Art. 6 Abs. 1 (DE/FR/IT) imposes a reporting duty on the authorities 'named in Art. 13 BWIS', repealed on 1 Sept 2017 (AS 2017 4095); no Fedlex note. Re-checked on live Fedlex 2026-12-10."
   },
   {
     "kind": "refToInactive",
@@ -248,7 +248,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "BWIS Art. 24a para. 4 (DE/FR/IT, version in force 2024) obliges 'authorities under Art. 13' to pass data to fedpol, but BWIS Art. 11-13 were repealed on 1 Sept 2017 (AS 2017 4095)."
+    "review_note": "BWIS Art. 24a Abs. 4 (DE/FR/IT) obliges 'the authorities under Art. 13', repealed on 1 Sept 2017 (AS 2017 4095); Art. 24a was amended three times since without adapting Abs. 4; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -508,7 +508,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "VEV Art. 62 (DE/FR) applies 'Art. 50 para. 3 and 51-53' to data-subject rights and data security of the facial recognition system, but VEV Art. 46-53 are marked 'Aufgehoben'."
+    "review_note": "VEV Art. 62 (DE/FR/IT) applies 'Art. 50 Abs. 3 and 51-53', but Art. 46-53 were repealed on 1 May 2022 (AS 2021 733); later amendments left Art. 62 unchanged; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -903,7 +903,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Commencement clause of the ParlG that repealed Art. 18 BPR on purpose; the only matching footnote ('Heute: Anhang 1.') is about the annex, not the citation."
   },
   {
     "kind": "refToInactive",
@@ -1056,7 +1058,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "SR 172.213.80 Art. 12 para. 2 makes disclosure of personal data follow Art. 17 BWIS; BWIS Art. 15-18 were repealed by the NDG effective 1 Sept 2017 (AS 2017 4095)."
+    "review_note": "SR 172.213.80 Art. 12 Abs. 2 (DE/FR/IT) makes all disclosure of personal data follow 'Art. 17 BWIS', repealed on 1 Sept 2017 (AS 2017 4095); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -1228,7 +1230,9 @@
       "dst_art": "3",
       "path": "c"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of old DSG Art. 3 Bst. c/d: 'Siehe heute Art. 5 Bst. c und g DSG.'"
   },
   {
     "kind": "danglingRef",
@@ -1251,7 +1255,9 @@
       "dst_art": "3",
       "path": "d"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of old DSG Art. 3 Bst. c/d: 'Siehe heute Art. 5 Bst. c und g DSG.'"
   },
   {
     "kind": "danglingRef",
@@ -1543,7 +1549,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Transitional provision of the 1962 instalment-sale amendment; Fedlex footnotes the cited articles: 'Diese Art. sind heute aufgehoben.'"
   },
   {
     "kind": "refToInactive",
@@ -1567,7 +1575,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Transitional provision of the 1962 instalment-sale amendment; Fedlex footnotes the cited articles: 'Diese Art. sind heute aufgehoben.'"
   },
   {
     "kind": "danglingRef",
@@ -1611,7 +1621,9 @@
       "dst_art": "323ter",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old OR Art. 323ter corresponds today to Art. 357b OR (version of 25 June 1971)."
   },
   {
     "kind": "danglingRef",
@@ -1655,7 +1667,9 @@
       "dst_art": "323ter",
       "cited_path": "1/b"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old OR Art. 323ter Abs. 1 Bst. b corresponds today to Art. 357b Abs. 1 Bst. b OR."
   },
   {
     "kind": "danglingRef",
@@ -1676,7 +1690,9 @@
       "dst_art": "323ter",
       "cited_path": "1"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old OR Art. 323ter Abs. 1 corresponds today to Art. 357b Abs. 1 OR."
   },
   {
     "kind": "danglingRef",
@@ -1697,7 +1713,9 @@
       "dst_art": "323ter",
       "cited_path": "1/b"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old OR Art. 323ter Abs. 1 Bst. b corresponds today to Art. 357b Abs. 1 Bst. b OR."
   },
   {
     "kind": "danglingRef",
@@ -1718,7 +1736,9 @@
       "dst_art": "336e",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of OR Art. 336e/336f: 'Heute: Art. 336c und 336d.'"
   },
   {
     "kind": "refToInactive",
@@ -1743,8 +1763,8 @@
       "cited_path": ""
     },
     "review": "confirmed",
-    "significance": "substantive",
-    "review_note": "VVG Art. 37 para. 1, second sentence (in force 2022), reserves 'Art. 55 VAG'; VAG Art. 55-56 were repealed effective 1 Jan 2024 (AS 2023 355)."
+    "significance": "minor",
+    "review_note": "VVG Art. 37 Abs. 1 (DE/FR/IT, AS 2020 4969) reserves 'Art. 55 VAG', repealed on 1 Jan 2024 (AS 2023 355); the old exception was deliberately abolished, so the reservation is simply empty."
   },
   {
     "kind": "refToInactive",
@@ -1968,7 +1988,9 @@
       "dst_art": "139",
       "path": "2"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of Art. 139 Ziff. 2: 'Diese Ziff. ist heute aufgehoben.'"
   },
   {
     "kind": "refToInactive",
@@ -2144,7 +2166,9 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "substantive",
+    "review_note": "Fedlex footnotes that the reference to Art. 91a StGB is wrong because the bill creating it was rejected on 14 June 2024; see Art. 62d Abs. 2 StGB."
   },
   {
     "kind": "danglingRef",
@@ -2211,7 +2235,9 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "substantive",
+    "review_note": "Fedlex footnotes that the reference to Art. 91a StGB is wrong because the bill creating it was rejected on 14 June 2024; see Art. 62d Abs. 2 StGB."
   },
   {
     "kind": "refToInactive",
@@ -2491,8 +2517,8 @@
       "path": "2/i"
     },
     "review": "confirmed",
-    "significance": "substantive",
-    "review_note": "LSMV Art. 16(2) in DE/FR makes the full construction subsidy repayable if the 'required average of relevant stay days (Art. 1 Abs. 2 Bst. i)' is not met; Art. 1 Abs. 2 has only a-h since 2012."
+    "significance": "minor",
+    "review_note": "LSMV Art. 16 Abs. 2 (DE/FR/IT, also in the 2027 consolidation) cites 'Art. 1 Abs. 2 Bst. i', gone since 1 Jan 2012 (AS 2011 4725); the criterion moved verbatim to Bst. d (Art. 18 Abs. 3 likewise)."
   },
   {
     "kind": "danglingRef",
@@ -2666,7 +2692,9 @@
       "dst_art": "75bis",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old StGB Art. 75bis and MStG Art. 56bis correspond today to Art. 101 StGB and Art. 59 MStG."
   },
   {
     "kind": "danglingRef",
@@ -2687,7 +2715,9 @@
       "dst_art": "56bis",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old StGB Art. 75bis and MStG Art. 56bis correspond today to Art. 101 StGB and Art. 59 MStG."
   },
   {
     "kind": "refToInactive",
@@ -2711,7 +2741,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of StGB Art. 369: 'Siehe heute Art. 35 des Jugendstrafgesetzes (SR 311.1).'"
   },
   {
     "kind": "refToInactive",
@@ -2737,7 +2769,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "BG-RVUS Art. 9 para. 1 grants participation and file access to 'the entitled persons (Art. 16 para. 1)'; Art. 16 was repealed effective 1 Jan 2007 (VGG), leaving the term undefined."
+    "review_note": "BG-RVUS Art. 9 Abs. 1 (DE/FR/IT) grants participation rights to 'the entitled persons (Art. 16 Abs. 1)', but Art. 16 was repealed on 1 Jan 2007 (AS 2006 2197), leaving the class undefined; no Fedlex note."
   },
   {
     "kind": "danglingRef",
@@ -2954,7 +2986,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "Art. 34 para. 1 let. i (DE/FR/IT, inserted AS 2022 651) conditions data transfer on art. 7 para. 1 of the Schengen Data Protection Act (SR 235.3), repealed 1 Sept 2023 by the new FADP; no Fedlex note."
+    "review_note": "N-SIS-Verordnung Art. 34 Abs. 1 Bst. i (DE/FR/IT, AS 2022 651) cites Art. 7 Abs. 1 SDSG (SR 235.3), no longer in force since 1 Sept 2023; the DSV adapted Art. 50, 51 and 53 but not Art. 34."
   },
   {
     "kind": "refToInactive",
@@ -3844,7 +3876,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "ZSV art. 65 para. 4 (DE/FR/IT) makes retention/deletion of course data subject to art. 93 para. 4 BZG, repealed with effect 1 Jan 2026 (AS 2025 703); not fixed in future version."
+    "review_note": "ZSV Art. 65 Abs. 4 (DE/FR/IT) makes retention and deletion of course data follow 'Art. 93 Abs. 4 BZG', repealed on 1 Jan 2026 (AS 2025 703); unchanged in the 2027 consolidation."
   },
   {
     "kind": "refToInactive",
@@ -3953,7 +3985,9 @@
         ]
       ]
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of Art. 11: 'Dieser Art. ist aufgehoben. Siehe heute: Art. 15c Abs. 2.'"
   },
   {
     "kind": "refToInactive",
@@ -4002,7 +4036,9 @@
       "dst_art": "34",
       "path": "2bis"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of Art. 34 Abs. 2bis: 'Heute: nach Art. 34 Abs. 3.'"
   },
   {
     "kind": "danglingRef",
@@ -4150,7 +4186,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 12a Abs. 3 (DE/FR/IT) still cites Art. 78, repealed with effect from 1 Jan 2025 (AS 2025 248), without a note; minor because Art. 12a concerns attestations for 2013-2021 only."
   },
   {
     "kind": "refToInactive",
@@ -4527,7 +4565,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "VAPK art. 33 para. 1 let. b (DE/FR/IT) makes withdrawal of licences depend on a negative risk ruling under art. 4 PSPKV (SR 732.143.3), which is repealed (now VPSP, SR 128.31)."
+    "review_note": "VAPK Art. 33 Abs. 1 Bst. b (DE/FR/IT) ties licence withdrawal to a 'negative risk ruling under Art. 4' of the PSPKV (SR 732.143.3), repealed on 1 Jan 2024 (AS 2023 736); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -4548,7 +4586,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "VAPK art. 38 para. 3 (DE/FR/IT) requires operators to report offences leading to a negative risk ruling under art. 4 PSPKV (SR 732.143.3), which is repealed (now VPSP, SR 128.31)."
+    "review_note": "VAPK Art. 38 Abs. 3 (DE/FR/IT) requires reporting offences that may lead to a 'negative risk ruling under Art. 4' of the PSPKV, repealed on 1 Jan 2024 (AS 2023 736); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -4644,7 +4682,9 @@
       "dst_art": "74",
       "path": "5"
     },
-    "review": "known"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VRV Art. 1 Abs. 7 (DE/FR/IT) defines cycle lanes by 'Art. 74 Abs. 5 SSV', which no longer exists (cycle lanes are now in SSV Art. 74a); the only footnote renames the SSV."
   },
   {
     "kind": "refToInactive",
@@ -4743,7 +4783,9 @@
       "dst_art": "10",
       "path": "3"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of SVG Art. 10 Abs. 3: 'Dieser Abs. ist heute aufgehoben.'"
   },
   {
     "kind": "refToInactive",
@@ -4915,7 +4957,9 @@
       "dst_art": "20",
       "path": "1/a"
     },
-    "review": "known"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Spent transitional provision (prices until the 1999 timetable change); the matching footnote is about the repealed Abgeltungsverordnung, not the cited Art. 20."
   },
   {
     "kind": "refToInactive",
@@ -5754,7 +5798,9 @@
         ]
       ]
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes that old OR Art. 341bis corresponds today to Art. 329a Abs. 1 OR (version of 16 Dec 1983)."
   },
   {
     "kind": "refToInactive",
@@ -5992,7 +6038,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "The AHV/IV arbitral tribunal rules (SR 831.143.15, consolidated 2008) base jurisdiction solely on AHVG Art. 54(3), repealed 1 Jan 2024 (AS 2023 688), leaving no stated jurisdiction."
+    "review_note": "The 1972 Reglement of the AHV/IV arbitral tribunal (SR 831.143.15) rests on 'Art. 54 Abs. 3 AHVG', repealed in full on 1 Jan 2024 (AS 2023 688); the Reglement is left without a legal basis."
   },
   {
     "kind": "refToInactive",
@@ -6017,7 +6063,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "SR 831.143.15 Art. 1 also bases the tribunal's jurisdiction on AHVV Art. 105(4), repealed 1 Jan 2024 (AS 2023 750); no 'Schiedsgericht' provision remains in AHVG/AHVV."
+    "review_note": "SR 831.143.15 Art. 1 also rests on AHVV Art. 105 Abs. 4, repealed on 1 Jan 2024 (AS 2023 750); same case as the AHVG Art. 54 citation: a Reglement without remaining basis."
   },
   {
     "kind": "refToInactive",
@@ -6460,7 +6506,9 @@
       "dst_art": "2",
       "path": "1bis"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of BVG Art. 2 Abs. 1bis: 'Heute: Art. 2 Abs. 3 BVG.'"
   },
   {
     "kind": "refToInactive",
@@ -6555,7 +6603,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "LwG Art. 154(2) makes persons who evade 'the duties under Art. 151' liable for costs, but Art. 151 was repealed with effect 1 Jan 2025 (AS 2024 623); no footnote."
+    "review_note": "LwG Art. 154 Abs. 2 (DE/FR/IT, also in the 2027 consolidation) refers to 'the duties under Art. 151', repealed on 1 Jan 2025 (AS 2024 623), which moved only the reporting duty to Art. 152 Abs. 2bis."
   },
   {
     "kind": "refToInactive",
@@ -6996,7 +7044,9 @@
       "dst_art": "3",
       "path": "c"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of old DSG Art. 3 Bst. c/d: 'Siehe heute Art. 5 Bst. c und g DSG.'"
   },
   {
     "kind": "danglingRef",
@@ -7019,7 +7069,9 @@
       "dst_art": "3",
       "path": "d"
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of old DSG Art. 3 Bst. c/d: 'Siehe heute Art. 5 Bst. c und g DSG.'"
   },
   {
     "kind": "refToInactive",
@@ -7095,7 +7147,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of Art. 3: 'Heute: Artikel 14a Absätze 1 und 3'."
   },
   {
     "kind": "refToInactive",
@@ -7145,7 +7199,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of OR Art. 662 ff.: 'Heute: Art. 957 ff. OR.'"
   },
   {
     "kind": "refToInactive",
@@ -7171,7 +7227,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "BankG Art. 12(3) applies the OR rules on 'genehmigte Kapitalerhöhung' except OR Art. 651(1)-(2), but OR Art. 651 and that regime were repealed 1 Jan 2023 (replaced by the Kapitalband)."
+    "review_note": "BankG Art. 12 Abs. 3 (DE/FR/IT) applies the OR rules on 'genehmigte Kapitalerhöhung' except Art. 651 Abs. 1-2, repealed on 1 Jan 2023 (AS 2020 4005, now capital band); Bst. d cites a non-existent Art. 656b Abs. 4."
   },
   {
     "kind": "refToInactive",
@@ -7221,7 +7277,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Fedlex footnotes the citation of BankG Art. 23sexies: 'Dieser Art. ist aufgehoben. Siehe heute: Art. 42 FINMAG.'"
   },
   {
     "kind": "danglingRef",
@@ -7825,7 +7883,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT Art. 25 para 2 still prints let. b (decisions on expropriation objections, art. 7-10 LEspr) and shows let. d as repealed; DE/FR repealed b (AS 2020 3995) and keep d (construction control and operation)."
+    "review_note": "SR consolidation only: RU 2020 3995 repeals Art. 25 cpv. 2 lett. b in IT as in DE/FR, but the IT consolidation still prints lett. b and shows lett. d as repealed."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7852,7 +7910,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT Art. 10 let. c is empty (only the 2011 footnote): the access of the Federal Office of Justice units (c/1 mutual assistance, c/2 private law) present in DE/FR is missing."
+    "review_note": "SR consolidation only: IT Art. 10 lett. c is empty apart from a footnote, although RU 2011 5197 and RU 2025 344 enact the FOJ access that DE/FR list."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8118,7 +8176,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT art. 114 para 2 let. hbis reads 'articolo 64b: orario di lavoro basato sulla fiducia' (dup. of kbis, footnoted RU 2025 569, which amended kbis) where DE/FR read Art. 52a (downgrading of a function)."
+    "review_note": "SR consolidation only: RU 2025 569 amends only lett. kbis, but the IT consolidation (also for 2027) overwrote lett. hbis too, so the deviation from Art. 52a is missing in IT."
   },
   {
     "kind": "labelMarkupDefect",
@@ -8390,7 +8448,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "FR art. 103 para 1 let. b mentions only a supplement under art. 40 of the CFP (PKB) statutes, omitting the art. 29 EVK statutes alternative cited in DE/IT."
+    "review_note": "Enacted in RO 2012 (eli/oc/2012/192): FR Art. 103 Abs. 1 Bst. b covers only a supplement under Art. 40 of the PKB statutes and omits the Art. 29 EVK alternative that DE/IT include."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8525,7 +8583,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT Art. 5 ends after item 3; item 4 (other short-term banking business only as needed for bond issue and loans) present in DE/FR is missing."
+    "review_note": "SR consolidation only: IT PfG Art. 5 ends after n. 3 and lacks n. 4 (short-term banking business), although RU 2008 5207 keeps it and the 2007 IT consolidation had it."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9087,7 +9145,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "FR/IT art. 30 para 1 end with 'L'art. 9, al. 2 ci-dessus, est applicable' (right to demand a new expert valuation); DE lacks this sentence."
+    "review_note": "FR/IT Art. 30 Abs. 1 add that Art. 9 Abs. 2 (right to a new valuation) applies; DE has no such sentence; origin unverified (AS 1976 164 is not digitised on Fedlex)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9378,7 +9436,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT Art. 11 para 1 includes let. m (air-passenger data unit access, O of 18 Sept 2026, RU 2026 515, in force 1 Nov 2026) and the amended Ingress; DE/FR consolidations of 5 Nov 2026 lack it."
+    "review_note": "SR consolidation only: AS/RO/RU 2026 515 adds Art. 11 Abs. 1 Bst. m in all three languages, but the DE and FR consolidations of 5 Nov 2026 lack it while IT has it."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11424,7 +11482,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "FR art. 61 makes art. 49 al. 1-4, 50 and 53-59 LENu applicable to the operating licence procedure, omitting art. 51 (expropriation right) cited in DE/IT."
+    "review_note": "Enacted in AS/RO/RU 2004 (eli/oc/2004/723): FR KEG Art. 61 applies 'art. 49, al. 1 à 4, 50 et 53 à 59' and omits Art. 51 (expropriation), which DE and IT include."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12040,7 +12098,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "SR 747.111 Art. 9: DE assimilates states for Arts 10-15, FR/IT only for Arts 10-13 and 15, excluding Art. 14 (whose para 3 itself refers to assimilated states)."
+    "review_note": "DE Art. 9 assimilates Rhine and EC states for 'Artikel 10–15', FR/IT only for 'art. 10 à 13 et 15', leaving out Art. 14; origin unverified (AS 1986 1135 is not digitised)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12069,8 +12127,8 @@
       "refsB": []
     },
     "review": "confirmed",
-    "significance": "substantive",
-    "review_note": "BSV Art. 138a: FR/IT add a 2nd sentence requiring conformity with Arts 107, 110, 136-138; the DE text omits this sentence entirely (AS 1992 219)."
+    "significance": "minor",
+    "review_note": "FR/IT Art. 138a add that the passenger number must also respect Art. 107, 110 and 136-138; DE lacks the sentence, but Art. 110 already applies in all languages; origin unverified."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12963,7 +13021,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "BetmSV Art. 21: IT omits para 2 (application must contain the data under Art. 9) present in DE/FR, though IT para 1(b) still refers to 'capoverso 2'."
+    "review_note": "SR consolidation only: IT BetmSV Art. 21 jumps from cpv. 1 to cpv. 3, although RU 2011 (eli/oc/2011/364) enacted cpv. 2 and cpv. 1 lett. b still refers to it."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13609,7 +13667,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "LMVV Art. 95(1)(a): IT requires prior education under Art. 88(1) (a bachelor suffices) where DE/FR cite Art. 87(2)(b) (master in an Art. 88(1)(a) field)."
+    "review_note": "Enacted in AS/RO/RU 2020 (eli/oc/2020/460): IT Art. 95 cpv. 1 lett. a requires prior education under Art. 88 cpv. 1 (a bachelor suffices) where DE/FR cite Art. 87 Abs. 2 Bst. b."
   },
   {
     "kind": "labelMarkupDefect",
@@ -14702,7 +14760,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT Art. 3 shows '3 e 4 …' repealed and keeps para 5 (notification duties); DE/FR keep para 3 (milk producers apply for the art. 2a supplement) and repealed paras 4-5 (AS 2024 683)."
+    "review_note": "SR consolidation only: RU 2024 683 repeals Art. 3 cpv. 4 e 5, but the IT consolidation shows '3 e 4' repealed and keeps cpv. 5, dropping the Art. 2a application rule in IT."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14735,7 +14793,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "MSV Art. 3: IT shows paras 3-4 repealed and para 5 (notify authorisations) in force, while DE/FR keep para 3 (producers apply for the Art. 2a supplement) and show 4-5 repealed (AS 2024 683)."
+    "review_note": "SR consolidation only: same Italian slip as the Art. 3 subdivision finding (RU 2024 683 repeals cpv. 4 e 5, not 3 e 4); one defect, seen here as the missing citation of Art. 2a."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -15412,7 +15470,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "IT Art. 16 shows all of para 2 as repealed, dropping 'the Federal Council issues the fee rules'; DE/FR repealed only the second sentence (AS 2010 2617)."
+    "review_note": "SR consolidation only: AS/RO/RU 2010 2617 repeals only the second sentence of THG Art. 16 Abs. 2, but the IT consolidation shows all of cpv. 2 repealed, dropping the fee-rules power."
   },
   {
     "kind": "labelMarkupDefect",
@@ -15950,7 +16008,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "FinfraV-FINMA Art. 30: IT applies Art. 151 LInFi (breach of disclosure duties) to the mandatory offer where DE/FR cite Art. 152 FinfraG (breach of the offer obligation)."
+    "review_note": "Enacted in AS/RO/RU 2015 (eli/oc/2015/855): IT Art. 30 applies Art. 151 LInFi (disclosure duties) where DE/FR cite Art. 152 FinfraG (duty to make an offer)."
   },
   {
     "kind": "trilingualNumMismatch",

@@ -45,6 +45,19 @@ def public_fedlex_url(eli: str, lang: str = "de") -> str:
     return f"https://www.fedlex.admin.ch{path}/{lang}"
 
 
+ACK_SUFFIX = " Fedlex already flags this in a footnote."
+
+
+def display_detail(f: dict) -> str:
+    """The detector's detail as the explorer shows it. The footnote hint is dropped when the hand review found
+    that the footnote does not concern this finding (any verdict but 'known'); the exported data keeps the
+    original detail, which is the key the hand reviews are matched on."""
+    d = f["detail"]
+    if d.endswith(ACK_SUFFIX) and "review_note" in f and f.get("review") != "known":
+        d = d[: -len(ACK_SUFFIX)]
+    return d
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -109,9 +122,11 @@ def main(args: argparse.Namespace) -> None:
             "ab": f.get("abbr", ""),
             "s": f["site"],
             # label defects keep their full detail: its last sentence states what is proved and what is heuristic
-            "d": f["detail"] if f["kind"] == "labelMarkupDefect" else f["detail"][:180],
+            "d": display_detail(f) if f["kind"] == "labelMarkupDefect" else display_detail(f)[:180],
             "q": f.get("quote", "")[:180],
-            "u": public_fedlex_url(catalog["active_by_sr"].get(f["sr"], {}).get("eli", "")),
+            "u": (lambda u: u + (f"#{f['art_eid']}" if u and f.get("art_eid") else ""))(
+                public_fedlex_url(catalog["active_by_sr"].get(f["sr"], {}).get("eli", ""))
+            ),
         }
         for f in faults
     ]
@@ -191,6 +206,7 @@ def main(args: argparse.Namespace) -> None:
     n_conf = by_review.get("confirmed", 0)
     n_known = by_review.get("known", 0)
     n_fp = by_review.get("false_positive", 0)
+    n_fp_proved = sum(f.get("review") == "false_positive" and f["basis"] == "proved" for f in faults)
     n_nae = by_review.get("not_an_error", 0)
     n_lead = by_review.get("lead", 0)
     n_known_auto = sum(f.get("review") == "known" and not f.get("review_note") for f in faults)
@@ -243,6 +259,7 @@ def main(args: argparse.Namespace) -> None:
     tailwind.config = {{ darkMode: ['selector', '[data-theme="dark"]'] }};
   </script>
   <style>
+    code {{ overflow-wrap: anywhere; }}
     :root {{
       --background: #f8fafc;
       --foreground: #0f172a;
@@ -370,7 +387,7 @@ def main(args: argparse.Namespace) -> None:
       <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
         <li><strong class="text-[var(--foreground)]">Verified cases</strong> were checked by hand against the Fedlex XML in all three languages and, where it could be traced, the original publication in the Official Compilation (AS/RO/RU). Cases that are only a translation idiom, already footnoted by Fedlex or purely cosmetic are not listed there.</li>
         <li><strong class="text-[var(--foreground)]">Only the Official Compilation is legally binding.</strong> The consolidated texts on Fedlex (the SR) are an editorial service of the Federal Chancellery. Each case says whether the error was enacted or only exists in the consolidated version.</li>
-        <li><strong class="text-[var(--foreground)]">Every other finding was also read by hand</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically because Fedlex footnotes them or a scheduled consolidation fixes them. Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
+        <li><strong class="text-[var(--foreground)]">Every other finding was also read by hand</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically because a scheduled consolidation fixes them. Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
         <li><strong class="text-[var(--foreground)]">What Lean 4 adds:</strong> the kernel re-checks every reference and every structural finding against the extracted model, e.g. that a cited paragraph really is absent from the parsed XML. It does not check the parsing or the legal reading. See <a href="#tab-proofs" class="text-[var(--primary)] hover:underline">Method</a>.</li>
       </ul>
     </section>
@@ -401,7 +418,7 @@ def main(args: argparse.Namespace) -> None:
           <button data-fam="all" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All ({len(featured)})</button>
           <button data-fam="language" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Languages disagree ({cat_counts["language"]})</button>
           <button data-fam="citation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Broken citations ({cat_counts["citation"]})</button>
-          <button data-fam="consolidation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Consolidated text wrong ({cat_counts["consolidation"]})</button>
+          <button data-fam="consolidation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Consolidation slips ({cat_counts["consolidation"]})</button>
           <button data-fam="structure" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Numbering ({cat_counts["structure"]})</button>
           <button data-fam="upcoming" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Not yet in force ({cat_counts["upcoming"]})</button>
         </div>
@@ -414,12 +431,12 @@ def main(args: argparse.Namespace) -> None:
     <!-- TAB 2: All Proved, Extracted & Mechanical Faults Browser -->
     <section id="tab-allfaults" role="tabpanel" aria-labelledby="tabbtn-allfaults" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
-        <p>Everything the detectors flagged in the current law. Each finding that is neither editorial nor automatically known to Fedlex was read by hand in German, French and Italian against the Fedlex XML, its footnotes, the cited act and the scheduled consolidations, and carries a one-line review note.
-        <strong class="text-[var(--foreground)]">Confirmed</strong> ({n_conf:,}: {by_sig.get("substantive", 0):,} substantive, {by_sig.get("minor", 0):,} minor, {by_sig.get("editorial", 0):,} typo-level) are real defects in the official text; most are minor, such as a citation of a provision that was renumbered while the intent stays obvious.
-        <strong class="text-[var(--foreground)]">Already known</strong> ({n_known:,}) are flagged by Fedlex in a footnote or fixed by a scheduled consolidation; {n_known_auto:,} of them were classified automatically from that footnote or fix and have no review note.
+        <p>Everything the detectors flagged in the current law. Each finding that is neither editorial nor already fixed by a scheduled consolidation was read by hand in German, French and Italian against the Fedlex XML, its footnotes, the cited act and the scheduled consolidations, and carries a one-line review note.
+        <strong class="text-[var(--foreground)]">Confirmed</strong> ({n_conf:,}: {by_sig.get("substantive", 0):,} substantive, {by_sig.get("minor", 0):,} minor, {by_sig.get("editorial", 0):,} typo-level) are real defects in the texts published on Fedlex, some in the binding AS/RO/RU text and some only in the consolidated SR text; most are minor, such as a citation of a provision that was renumbered while the intent stays obvious.
+        <strong class="text-[var(--foreground)]">Already known</strong> ({n_known:,}) are flagged by Fedlex in a footnote or fixed by a scheduled consolidation; {n_known_auto:,} of them were classified automatically because a scheduled consolidation fixes them, and have no review note.
         <strong class="text-[var(--foreground)]">Not an error</strong> ({n_nae:,}) and <strong class="text-[var(--foreground)]">false positive</strong> ({n_fp:,}) were rejected on review.
         <strong class="text-[var(--foreground)]">Editorial</strong> ({by_review.get("editorial", 0):,}) are markup and wording issues that were not reviewed one by one: paragraph labels that differ only in the XML, unbalanced brackets, old agency names, transitional deadlines that have passed.{f" {n_lead:,} findings still await review." if n_lead else ""}</p>
-        <p>A ✓ marks findings whose structural claim (the target is missing, repealed or numbered twice in the extracted model) is re-checked by the Lean 4 kernel; text comparisons between the languages are not.</p>
+        <p>A ✓ marks findings whose structural claim (for example: the target is missing, repealed or numbered twice in the extracted model) is re-checked by the Lean 4 kernel; text comparisons between the languages are not. The check is against the extracted model: a finding caused by the parser misreading the XML still passes it, which is why the findings were also reviewed by hand.</p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -648,7 +665,7 @@ def main(args: argparse.Namespace) -> None:
         </ol>
         <h2 class="text-sm font-semibold pt-1">What Lean 4 proves, and what it does not</h2>
         <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-          <li><strong class="text-[var(--foreground)]">Proved</strong> (by <code class="font-mono">decide</code>; no <code class="font-mono">sorry</code>, no <code class="font-mono">native_decide</code>, no added axioms): each of the {valid_refs:,} resolved citations points to a provision that exists and is in force in the extracted model; each of the {proved_total:,} structural findings matches the model (the target is missing or repealed, a number is skipped or used twice, a provision exists in one language but not another) and is bound to the article it is reported for.</li>
+          <li><strong class="text-[var(--foreground)]">Proved</strong> (by <code class="font-mono">decide</code>; no <code class="font-mono">sorry</code>, no <code class="font-mono">native_decide</code>, no added axioms): each of the {valid_refs:,} resolved citations points to a provision that exists and is in force in the extracted model; each of the {proved_total:,} structural findings matches the model (a citation target is missing or repealed, a number is skipped or used twice, a provision or paragraph label exists in one language but not another, an Ingress cites a repealed act, a bracket is unbalanced) and is bound to the article it is reported for. This does not show that the model is right: {n_fp_proved:,} of the {n_fp:,} false positives of the hand review passed this check.</li>
           <li><strong class="text-[var(--foreground)]">Not proved:</strong> that the parser read the XML correctly, that a citation was attributed to the right act, that the XML matches the binding AS/RO/RU text, or that a finding matters legally. That is why the verified cases were checked by hand.</li>
           <li><strong class="text-[var(--foreground)]">Not in Lean at all:</strong> the {extracted_total:,} text comparisons between languages and the {mech_total:,} pattern matches. The text comparisons were reviewed by hand (see All findings); the pattern matches are editorial and were not reviewed one by one.</li>
           <li><strong class="text-[var(--foreground)]">Mutation testing:</strong> to show the proofs are not vacuous, <code class="font-mono">tools/mutate_test.py</code> changes one fact at a time (a path, a status, a language tag, the reported site) and checks that Lean rejects the modified proof; see the table below.</li>
