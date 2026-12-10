@@ -685,7 +685,7 @@ def main(args: argparse.Namespace) -> None:
           <li>Parse articles, paragraphs, letters, footnotes, the Ingress and every citation (&ldquo;Artikel 12 Absatz 2 Buchstabe b&rdquo;, &ldquo;art. 12, al. 2, let. b&rdquo;, &hellip;).</li>
           <li>Run the detectors: citations of missing or repealed provisions, numbering gaps and duplicates, and comparisons between the three languages (structure, cited articles, numbers, bounds, negations, penalties, and/or).</li>
           <li>Emit the extracted model and the findings as Lean 4 and let the kernel re-check them; export the results and this page.</li>
-          <li>Review every non-editorial finding one by one (with an AI assistant) in all three languages, with its footnotes, the cited act and the scheduled consolidations, and record a verdict; re-check all substantive findings, the verified cases and random samples of the rest in an independent second review; for the verified cases, also trace the original AS/RO/RU publication.</li>
+          <li>Review every non-editorial finding one by one (with an AI assistant) in all three languages, with its footnotes, the cited act and the scheduled consolidations, and record a verdict; re-check all substantive findings in current law, the verified cases and random samples of the rest in an independent second review; for the verified cases, also trace the original AS/RO/RU publication.</li>
         </ol>
         <h2 class="text-sm font-semibold pt-1">What Lean 4 proves, and what it does not</h2>
         <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
