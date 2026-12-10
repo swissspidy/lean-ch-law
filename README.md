@@ -82,6 +82,13 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
   - **1 open:** a 1955 decree implementing the Rhine boatmen agreement (SR 747.224.022) Art. 11 threatens fines on the basis of a treaty-approval decree that is not in the SR corpus and was not read.
   - **8 not an error:** the Minimum Tax Ordinance (SR 642.161) rests on Art. 197 Ziff. 15 BV, which delegates the penal provisions and stands in for the statute until Parliament legislates (7), and OR Art. 406c Abs. 2 Bst. b delegates "die Sanktionen" for marriage brokering (1).
   - The check leans toward reporting: a basis in words the patterns miss becomes a candidate and is reviewed as *not an error*. It can still miss a gap where a statute matches a pattern (a blanket clause, a mention of health data) without actually covering the ordinance's rule.
+- **Unused delegations** ([`tools/unused_delegations.py`](tools/unused_delegations.py), [`results/unused_delegations.json`](results/unused_delegations.json)): the reverse check. It finds statutes that order the Federal Council to make rules ("Der Bundesrat regelt …", "… erlässt die Ausführungsbestimmungen", "… bestimmt durch Verordnung") where no ordinance does. "Kann" clauses and orders about entry into force are not orders to make rules. An ordinance counts if its Ingress names the statute by footnote, abbreviation or title, or if one of its articles cites the ordering article. Of 412 formal statutes, 254 contain 1,247 such orders. The check yields 22 candidates: 14 statutes that no ordinance names, and 8 orders in statutes whose ordinances cite other articles only. All are reviewed in [`tools/unused_delegations_reviews.json`](tools/unused_delegations_reviews.json):
+  - **1 confirmed (substantive, re-checked in French and Italian):** the Cycle Paths Act (SR 705) Art. 19 lets DETEC extend the cantons' deadlines for cycle-path plans (due 31 Dec 2027) and orders the Federal Council to set the conditions for an extension. No ordinance under the Act exists.
+  - **2 confirmed (minor):** the Underground Freight Transport Act (SR 749.1) Art. 35 orders details of how the BAV publishes operators' data. No ordinance exists, but neither does an operator yet. The 1962 act on subsidies against rheumatic diseases (SR 818.21) Art. 8 orders an ordinance; the only one was repealed in 1986, so the act is a dead letter.
+  - **1 open:** BEKJ (SR 172.023), in force in stages since Oct 2025, has no implementing ordinance yet.
+  - **17 not an error:** the rules exist in an ordinance that cites another basis (e.g. HRegV for IPRG Art. 160, the Trolleybus Ordinance, EntsV), the order was a one-off that has been carried out (BGRB Art. 5), or a general clause to issue implementing provisions has gone unused because the statute works without them (PüG, FATCA Act).
+  - **1 false positive:** the Covid-19 guarantee act (SR 951.26) Art. 26 orders rules only if the Federal Council uses an option it never used.
+  - Limits: the check reads the Ingress and resolved citations only, so rules placed in an unrelated ordinance without citing the statute look missing until reviewed. Orders addressed to departments, offices or cantons are not checked.
 
 ## Architecture
 
@@ -104,6 +111,7 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
    - `detect_faults.py`: Part-scoped cross-reference (with exact-tuple dedup), numbering, wording, trilingual structural/text/semantic parity (`trilingualBoundFlip`, `trilingualNegFlip`, `trilingualPenalMismatch`, `trilingualConjunctionFlip`), citation-graph & outdated/Ingress detectors.
    - `lint_upcoming.py`: Full-corpus swap linter across all 214 scheduled future consolidations (excluding sunsetting callers and transitional `"in der Fassung vom"` savings clauses) + `Upcoming.lean` emitter.
    - `legal_basis.py`: Per-provision legal-basis check (penalties and sensitive data in ordinances against the formal statutes they rest on), with reviews merged from `tools/legal_basis_reviews.json`.
+   - `unused_delegations.py`: Reverse check: statutes that order the Federal Council to make rules no ordinance makes, with reviews merged from `tools/unused_delegations_reviews.json`.
    - `repeal_impact.py`: Repeal-impact report (citations and Ingress bases of every repealed provision, classified) + `RepealImpact.lean` emitter, run by `lint_upcoming.py`.
    - `emit_lean.py`: Sharded Lean 4 module generator with duplicate-key and clean-path assertions.
    - `audit.sh`: Zero-`sorry` / zero-`native_decide` static audit, full `lake build`, import parity, `#print axioms`, and JSON ↔ Lean count parity.
@@ -126,6 +134,7 @@ python3 tools/parse_akn.py --xml-dir data/xml_future --parsed-dir data/parsed_fu
 python3 tools/detect_faults.py
 python3 tools/lint_upcoming.py
 python3 tools/legal_basis.py
+python3 tools/unused_delegations.py
 
 # 4. Generate Lean 4 modules and verify every proof with Lean 4's kernel
 python3 tools/emit_lean.py

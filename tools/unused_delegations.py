@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Unused delegations: statutes that order the Federal Council to issue rules no ordinance issues.
+
+A formal statute often tells the Federal Council to regulate something ("Der Bundesrat regelt …",
+"Der Bundesrat erlässt die Ausführungsbestimmungen", "… bestimmt durch Verordnung …"). Unlike "kann"
+clauses, these are orders. This check looks for orders with no ordinance behind them:
+
+- statuteWithoutOrdinance: the statute orders rules, and no act in the corpus names the statute in
+  its Ingress (by footnote, abbreviation or title).
+- delegationUncited: the statute has ordinances, but no Ingress cites the article that orders the
+  rules, nor the statute's general implementing clause, nor the statute without articles.
+
+An order also counts as used when an ordinance article cites the ordering article in its text.
+
+An uncited order is not yet a gap: the rules can sit in an ordinance that cites another basis, the
+order can be spent (a one-off transfer), or the statute can work without rules. Every candidate is
+therefore read by hand; verdicts live in tools/unused_delegations_reviews.json.
+
+Writes results/unused_delegations.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from detect_faults import ingress_items_with_paths  # noqa: E402
+from legal_basis import SENTENCE_SPLIT_RE, author, is_formal_statute, merge_reviews  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# An order to make rules. "kann" clauses do not match: "Der Bundesrat kann … regeln".
+ORDER_RE = re.compile(
+    r"\bDer\s+Bundesrat\s+(?:regelt|erlässt\b[^.;]{0,80}?(?:[Bb]estimmungen|[Vv]orschriften|Verordnung)"
+    r"|bestimmt\s+durch\s+Verordnung|legt\b[^.;]{0,160}?\bdurch\s+Verordnung\b)"
+    r"|\b(?:regelt|erlässt)\s+der\s+Bundesrat\b"
+)
+# Sentences about the statute itself, not rules under it.
+NOT_RULES_RE = re.compile(r"Inkrafttreten|Inkraftsetzung|Referendum", re.IGNORECASE)
+# The statute's general implementing clause ("Der Bundesrat vollzieht dieses Gesetz", "… erlässt die
+# Ausführungsbestimmungen"): an ordinance resting on it can carry any of the statute's orders.
+GENERAL_RE = re.compile(
+    r"\b(?:Ausführungs|Vollzugs|Durchführungs)(?:bestimmungen|vorschriften)\b"
+    r"|\bDer\s+Bundesrat\s+(?:vollzieht|ist\s+mit\s+dem\s+Vollzug|beaufsichtigt\s+den\s+Vollzug)"
+    r"|\bmit\s+dem\s+Vollzug\b[^.;]{0,60}\bbeauftragt|\bVollzug\b[^.;]{0,40}\bobliegt\s+dem\s+Bundesrat"
+)
+GENERAL_HEADING_RE = re.compile(r"^(?:Vollzug|Ausführungsbestimmungen|Vollzugsbestimmungen|Ausführung)\b")
+
+
+def general_clauses(doc: dict) -> set[str]:
+    """Article numbers of the statute's general implementing clauses."""
+    out: set[str] = set()
+    for art in doc.get("articles", []):
+        if art.get("status") != "inForce" or art.get("part"):
+            continue
+        if GENERAL_RE.search(art.get("full_text", "")) or GENERAL_HEADING_RE.match(art.get("heading", "")):
+            out |= {_num(n) for n in (art["num"], *art.get("expanded_nums", []))}
+    return out
+
+DATE = r"(\d{1,2}\.\s*[A-ZÄÖÜ][a-zäöü]+\s+\d{4})"
+TITLE_REF_RE = re.compile(r"([A-Za-zÄÖÜäöü-]+)\s+vom\s+" + DATE)
+ABBR_REF_RE = re.compile(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,20})\)")
+MARK_RE = re.compile(r"\[\[SR:([0-9.]+)\]\]")
+ART_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _words(t: str) -> list[str]:
+    """Words without punctuation, so "über Velowege, verordnet" compares with "über Velowege"."""
+    return re.findall(r"[\w-]+", t)
+
+
+def _num(n: str) -> str:
+    return re.sub(r"\s+", "", n).lower()
+
+
+class Index:
+    """How Ingresses name statutes: unique abbreviations, and "<type> vom <date> über …" titles."""
+
+    def __init__(self, docs: dict[str, dict]):
+        self.docs = docs
+        self.statutes = {s for s, d in docs.items() if is_formal_statute(d) and s != "101"}
+        seen = Counter(d.get("abbr") for d in docs.values() if d.get("abbr"))
+        self.abbr = {d["abbr"]: s for s, d in docs.items() if d.get("abbr") and seen[d["abbr"]] == 1}
+        self.by_date: dict[str, list[tuple[str, str, list[str]]]] = defaultdict(list)
+        for s in self.statutes:
+            title = self.docs[s].get("title", "")
+            m = TITLE_REF_RE.search(title)
+            if m:
+                words = _words(re.sub(r"\(.*?\)", "", title[m.end():]))[:3]
+                self.by_date[_norm(m.group(2))].append((s, m.group(1)[:6].lower(), words))
+
+    def mentions(self, text: str) -> list[tuple[int, int, str]]:
+        """(start, end, SR) of every statute named in an Ingress text."""
+        out: list[tuple[int, int, str]] = []
+        for m in MARK_RE.finditer(text):
+            if m.group(1) in self.statutes:
+                out.append((m.start(), m.end(), m.group(1)))
+        for m in ABBR_REF_RE.finditer(text):
+            s = self.abbr.get(m.group(1))
+            if s in self.statutes:
+                out.append((m.start(), m.end(), s))
+        for m in TITLE_REF_RE.finditer(text):
+            tail = _words(MARK_RE.sub(" ", text[m.end():]))[:3]
+            for s, stem, words in self.by_date.get(_norm(m.group(2)), []):
+                if m.group(1).lower().startswith(stem) and tail[:len(words)] == words:
+                    out.append((m.start(), m.end(), s))
+        return sorted(out)
+
+    def ingress_links(self, doc: dict) -> dict[str, set[str] | None]:
+        """Statute SR -> article numbers its Ingress cites, or None when it names the statute without
+        articles. A clause's articles are the ones between the previous statute named and this one."""
+        text = doc.get("preamble_text_sr") or doc.get("preamble_text", "")
+        links: dict[str, set[str] | None] = {}
+        prev_end = 0
+        last_sr = None
+        for start, end, sr in self.mentions(text):
+            chunk = text[prev_end:start]
+            if sr == last_sr and not re.search(r"\b(?:Artikel|Art\.)", chunk):
+                prev_end = max(prev_end, end)  # the same statute named twice ("… vom … (BGBB)")
+                continue
+            m_art = re.search(r"\b(?:Artikel|Art\.)", chunk)
+            nums: set[str] = set()
+            if m_art:
+                # drop dates ("vom 28. August 1992"), whose numbers are not articles
+                chunk = re.sub(r"\bvom\s+" + DATE, " ", chunk[m_art.start():])
+                nums = {_num(a) for a, _subs, _paths in ingress_items_with_paths(chunk)}
+                for lo, hi in ART_RANGE_RE.findall(chunk):  # "Artikel 10–12" cites 11 too
+                    if int(lo) < int(hi) <= int(lo) + 50:
+                        nums |= {str(n) for n in range(int(lo), int(hi) + 1)}
+            if sr in links and links[sr] is None:
+                pass
+            elif not nums:
+                links[sr] = None
+            else:
+                links[sr] = (links.get(sr) or set()) | nums
+            prev_end, last_sr = end, sr
+        return links
+
+
+def orders(doc: dict) -> list[dict]:
+    """Articles of a statute in force that order the Federal Council to make rules."""
+    out = []
+    for art in doc.get("articles", []):
+        if art.get("status") != "inForce" or art.get("is_commencement") or art.get("part"):
+            continue
+        sents = [s for s in SENTENCE_SPLIT_RE.split(art.get("full_text", ""))
+                 if ORDER_RE.search(s) and not NOT_RULES_RE.search(s)]
+        if sents:
+            out.append({"art": art["num"], "nums": {_num(n) for n in (art["num"], *art.get("expanded_nums", []))},
+                        "heading": art.get("heading", ""),
+                        "quote": " ".join(sents)[:400]})
+    return out
+
+
+def compute(docs: dict[str, dict]) -> list[dict]:
+    idx = Index(docs)
+    # who rests on each statute: SR -> {ordinance SR: cited article numbers, or None}
+    users: dict[str, dict[str, set[str] | None]] = defaultdict(dict)
+    # statute SR -> article numbers that an ordinance article cites in its text ("nach Artikel 23bis AlkG")
+    body_cited: dict[str, set[str]] = defaultdict(set)
+    for sr, doc in docs.items():
+        if sr in idx.statutes:
+            continue
+        for st, nums in idx.ingress_links(doc).items():
+            if st != sr:
+                users[st][sr] = nums
+        for art in doc.get("articles", []):
+            if art.get("status") != "inForce":
+                continue
+            for c in art.get("citations", []):
+                if c.get("dst_sr") in idx.statutes and c.get("dst_art") and not c.get("hist_as"):
+                    body_cited[c["dst_sr"]].add(_num(str(c["dst_art"])))
+    out: list[dict] = []
+    for sr in sorted(idx.statutes):
+        doc = docs[sr]
+        ords = [o for o in orders(doc) if not o["nums"] & body_cited.get(sr, set())]
+        if not ords:
+            continue
+        base = {"sr": sr, "abbr": doc.get("abbr", ""), "title": doc.get("title", "")}
+        u = users.get(sr, {})
+        if not u:
+            out.append({**base, "site": f"SR {sr}", "kind": "statuteWithoutOrdinance",
+                        "orders": [{k: v for k, v in o.items() if k != "nums"} for o in ords],
+                        "detail": "Orders the Federal Council to make rules in "
+                                  + ", ".join(f"Art. {o['art']}" for o in ords)
+                                  + "; no act in the corpus names this statute in its Ingress."})
+            continue
+        cited = set().union(*(n for n in u.values() if n))
+        whole = sorted(o for o, n in u.items() if n is None)
+        general = general_clauses(doc)
+        if whole or general & cited:
+            continue  # an ordinance rests on the statute as a whole or on its implementing clause
+        for o in ords:
+            # a general order to implement is carried out by the statute's ordinances, whatever they cite
+            if o["nums"] & (cited | general):
+                continue
+            out.append({**base, "site": f"SR {sr} Art. {o['art']}", "kind": "delegationUncited",
+                        "heading": o["heading"], "quote": o["quote"], "ordinances": sorted(u),
+                        "detail": f"Orders the Federal Council to make rules; the {len(u)} act(s) resting on "
+                                  f"this statute cite other articles only."})
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--data-dir", default=str(ROOT / "data"))
+    ap.add_argument("--out", default=str(ROOT / "results/unused_delegations.json"))
+    ap.add_argument("--reviews", default=str(ROOT / "tools/unused_delegations_reviews.json"))
+    args = ap.parse_args()
+    docs = {}
+    for f in sorted((Path(args.data_dir) / "parsed" / "de").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        docs[d["sr"]] = d
+    if not docs:
+        raise SystemExit("no parsed acts in data/parsed/de: run fetch_fedlex.py and parse_akn.py first")
+    cands = compute(docs)
+    rp = Path(args.reviews)
+    reviews = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
+    merge_reviews(cands, reviews)
+    keys = {(c["kind"], c["site"]) for c in cands}
+    stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]
+    if stale:
+        raise SystemExit(f"stale reviews (no longer produced): {[(r['kind'], r['site']) for r in stale][:5]}")
+    statutes = [d for s, d in docs.items() if is_formal_statute(d) and s != "101"]
+    report = {
+        "scope": {"formal_statutes": len(statutes),
+                  "statutes_with_orders": sum(1 for d in statutes if orders(d)),
+                  "orders": sum(len(orders(d)) for d in statutes),
+                  "ordinances": sum(1 for d in docs.values() if author(d) != "parliament")},
+        "by_kind": dict(Counter(c["kind"] for c in cands)),
+        "by_review": dict(Counter(c["review"] for c in cands)),
+        "candidates": cands,
+    }
+    out = Path(args.out)
+    tmp = out.with_suffix(out.suffix + ".tmp")
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(out)
+    print(f"unused_delegations: {len(cands)} candidates {report['by_kind']} reviews {report['by_review']}")
+
+
+if __name__ == "__main__":
+    main()
