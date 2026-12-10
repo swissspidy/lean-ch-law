@@ -823,6 +823,11 @@ def lean_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def lean_comment(s: str) -> str:
+    """Text from Fedlex metadata made safe inside a Lean block comment (no nested opener or closer)."""
+    return s.replace("/-", "/ -").replace("-/", "- /")
+
+
 def lean_lang(lang: str) -> str:
     return "." + lang
 
@@ -863,7 +868,8 @@ def emit_lean(steps: list[dict]) -> str:
             if d["global"]:
                 glob.append(lean_lang(lang))
         acts = ", ".join(a[len(FEDLEX):] if a.startswith(FEDLEX) else a for a in s["acts"]) or "none"
-        notes = "".join(f"\n  Not compared: {x}." for x in s["skipped"])
+        notes = "".join(f"\n  Not compared: {lean_comment(x)}." for x in s["skipped"])
+        acts = lean_comment(acts)
         out.append(f"/-- SR {s['sr']}: consolidation of {s['prev']} → {s['next']} (amending acts: {acts}).{notes} -/")
         out.append(f"def {name} : Step where")
         out.append(f"  sr := {lean_str(s['sr'])}")
@@ -907,6 +913,10 @@ def main():
     ap.add_argument("--out", help="write the JSON report here instead of results/consolidation_check.json")
     args = ap.parse_args()
 
+    if (args.future or args.sr) and not args.out:
+        # the committed report and proofs are those of exactly the configured steps
+        ap.error("--future and --sr runs need --out; the committed report and Steps.lean come from full "
+                 "runs of tools/consolidation_steps.json")
     cat = load_catalog()
     cfg = json.loads(STEPS_CFG.read_text())
     wanted: list[tuple[str, str]] = [(s["sr"], s["next"]) for s in cfg["steps"]]
@@ -936,10 +946,12 @@ def main():
         dates = sorted(d for d, v in vers.items() if v)
         targets = [d for d in dates if d > cfg.get("as_of", "")] if nxt == "future" else [nxt]
         for d in targets:
-            if (sr, d) in seen or d not in dates or dates.index(d) == 0:
-                if d not in dates:
-                    print(f"SR {sr}: no consolidation dated {d}", file=sys.stderr)
-                    failed.append({"sr": sr, "next": d, "error": "no consolidation with this date"})
+            if (sr, d) in seen:
+                continue
+            if d not in dates or dates.index(d) == 0:
+                err = "no consolidation with this date" if d not in dates else "no earlier version to compare with"
+                print(f"SR {sr} → {d}: {err}", file=sys.stderr)
+                failed.append({"sr": sr, "next": d, "error": err})
                 continue
             seen.add((sr, d))
             jobs.append((sr, cc, dates[dates.index(d) - 1], d, vers))
@@ -983,7 +995,8 @@ def main():
         # an incomplete run must not replace the committed report and proofs with a subset
         sys.exit(f"{len(failed)} step(s) could not be checked; {OUT_JSON.name} and {OUT_LEAN.name} left unchanged")
     write_atomic(Path(args.out) if args.out else OUT_JSON, (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode())
-    if not args.no_lean and not failed:  # --out redirects the report only; the proofs need a complete run
+    if not args.no_lean and not failed and not (args.future or args.sr):
+        # --out redirects the report only; the proofs need a complete run of the configured steps
         OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
         write_atomic(OUT_LEAN, emit_lean(steps).encode())
     if failed:

@@ -43,6 +43,8 @@ NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 
 # BVG thresholds as fractions of the maximum annual AHV pension (num, den)
 ENTRY, COORD, UPPER, MINCOORD = (3, 4), (7, 8), (3, 1), (1, 8)
+# how Art. 3 Abs. 1 of an adjustment ordinance names the old-age pension whose minimum it fixes
+PENSION_WORDS = {"de": "Altersrente", "fr": "rente complète de vieillesse", "it": "rendita completa di vecchiaia"}
 
 
 def nums(text: str, chf: bool, minimum: float = 0) -> list[float]:
@@ -126,10 +128,17 @@ def main():
     ords = ordinances()
     # periods: each ordinance that fixes the minimum pension, from FIRST_PERIOD on, plus the one before
     periods = []
+    other_ordinances = []   # ordinances under SR 831.108 that do not fix the minimum pension
     for d, eli in ords:
-        o = consolidation(eli, d, "de")
-        txt = leaf(o, "3", "1")
-        if not txt or "Altersrente" not in txt:
+        texts = {lang: leaf(consolidation(eli, d, lang), "3", "1") for lang in cc.LANGS}
+        if not any(texts.values()) and not any(consolidation(eli, d, lang) for lang in cc.LANGS):
+            if d >= FIRST_PERIOD:
+                # an ordinance in the checked range that cannot be read could be a period: stop
+                raise SystemExit(f"{eli} ({d}): no XML in any language; cannot tell whether it sets a period")
+            continue   # before the checked range (older ordinances have no XML on Fedlex)
+        if not any(PENSION_WORDS[lang] in (texts[lang] or "") for lang in cc.LANGS):
+            other_ordinances.append(f"{eli[len(cc.FEDLEX):]} ({d})")
+            print(f"not a pension adjustment: {eli} ({d})", file=sys.stderr)
             continue
         periods.append({"start": d, "eli": eli})
     periods = [p for i, p in enumerate(periods) if p["start"] >= FIRST_PERIOD or
@@ -263,7 +272,7 @@ def main():
         "periods": [{"start": p["start"], "eli": p["eli"][len(cc.FEDLEX):],
                      "min_pension": {l: facts.get((p["start"], l), {}).get("minPension") for l in cc.LANGS}}
                     for p in periods],
-        "instances": len(insts), "violations": fails, "gaps": gaps,
+        "instances": len(insts), "violations": fails, "gaps": gaps, "other_ordinances": other_ordinances,
     }, ensure_ascii=False, indent=1) + "\n"
     OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
     cc.write_atomic(OUT_LEAN, lean.encode())

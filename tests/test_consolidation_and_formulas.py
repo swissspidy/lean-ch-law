@@ -293,3 +293,15 @@ def test_quoted_paragraph_wrapper_does_not_cover_sibling_letters():
 def test_thousands_separator_before_a_word():
     assert cc.norm_text("10 980francs pour") == cc.norm_text("10980 francs pour")
     assert cc.norm_text("Art. 2bis") == "Art. 2bis" and cc.norm_text("Art. 65 a") == "Art. 65a"
+
+
+def test_lean_comment_neutralizes_delimiters():
+    out = cc.lean_comment("AS 2020 1 /- nested -/ end")
+    assert "/-" not in out and "-/" not in out
+
+
+def test_scan_modes_require_out(monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["check_consolidations.py", "--future"])
+    with pytest.raises(SystemExit) as e:
+        cc.main()
+    assert e.value.code == 2
