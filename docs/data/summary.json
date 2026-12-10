@@ -162,9 +162,9 @@
   },
   "elapsed_sec": 67.09,
   "by_review": {
-    "confirmed": 359,
+    "confirmed": 356,
     "known": 64,
-    "not_an_error": 87,
+    "not_an_error": 90,
     "false_positive": 35,
     "editorial": 152,
     "lead": 0
@@ -206,11 +206,11 @@
       "substantive": 0
     },
     "trilingualNumMismatch": {
-      "confirmed": 7,
+      "confirmed": 4,
       "known": 0,
-      "not_an_error": 4,
+      "not_an_error": 7,
       "false_positive": 0,
-      "substantive": 5
+      "substantive": 4
     },
     "trilingualArtMissing": {
       "confirmed": 3,
@@ -263,11 +263,11 @@
     }
   },
   "confirmed_by_significance": {
-    "substantive": 54,
-    "minor": 274,
+    "substantive": 53,
+    "minor": 272,
     "editorial": 31
   },
-  "confirmed_rechecked": 112,
+  "confirmed_rechecked": 111,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,

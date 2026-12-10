@@ -12266,10 +12266,9 @@
         "days:15"
       ]
     },
-    "review": "confirmed",
-    "significance": "substantive",
-    "review_note": "IT art. 84(3) BSV gives 'entro un termine di 15 giorni' to exchange the licence where DE and FR both say 14 days (FR written as '14 jours').",
-    "rechecked": true
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 84(3) BSV '15 giorni' vs DE/FR 14 days is the two-week idiom ('quindici giorni', as FR 'quinze jours'), not a different deadline; consistent with the other 14/15-day findings."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -12295,9 +12294,9 @@
         "days:15"
       ]
     },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "IT art. 85(2) BSV gives a 15-day notification deadline where DE and FR both say 14 days (FR '14 jours')."
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 85(2) BSV '15 giorni' vs DE/FR 14 days is the two-week idiom ('quindici giorni', as FR 'quinze jours'), not a different deadline; consistent with the other 14/15-day findings."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -12323,9 +12322,9 @@
         "days:15"
       ]
     },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "IT art. 98(2) BSV gives a 15-day notification deadline for the boat licence where DE and FR both say 14 days (FR '14 jours')."
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 98(2) BSV '15 giorni' vs DE/FR 14 days is the two-week idiom ('quindici giorni', as FR 'quinze jours'), not a different deadline; consistent with the other 14/15-day findings."
   },
   {
     "kind": "trilingualArtMissing",

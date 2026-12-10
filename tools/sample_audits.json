@@ -4,7 +4,7 @@
   "pool": 300,
   "sample": 50,
   "seed": 20261210,
-  "held_up": 48,
+  "held_up": 47,
   "changed": [
    {
     "site": "SR 641.711 Art. 12a Abs. 3",
@@ -15,6 +15,11 @@
     "site": "SR 741.31 Art. 60 (3)",
     "from": "confirmed",
     "to": "false_positive"
+   },
+   {
+    "site": "SR 747.201.1 Art. 84",
+    "from": "confirmed",
+    "to": "not_an_error"
    }
   ],
   "significance_changed": [
@@ -39,15 +44,11 @@
     "to": "substantive"
    },
    {
-    "site": "SR 747.201.1 Art. 84",
-    "from": "minor",
-    "to": "substantive"
-   },
-   {
     "site": "SR 941.273 Art. 59",
     "from": "minor",
     "to": "editorial"
    }
-  ]
+  ],
+  "note": "SR 747.201.1 Art. 84 was confirmed by the blind re-check too, but '15 giorni' vs 14 days is the two-week idiom, which this project counts as not an error."
  }
 ]
