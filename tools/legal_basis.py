@@ -42,8 +42,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from parse_akn import ART_NUM_PAT
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -242,7 +246,9 @@ def sensitive_mentions(text: str) -> list[re.Match]:
 
 COORD_GAP_RE = re.compile(r"\s*(?:,|\bund\b|\bsowie\b|\boder\b)\s*")
 # an article number with an optional suffix, attached or spaced ("51a", "51ter", "51 ter")
-ART_NUM = r"\d+(?:\s?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b|[a-z]\b)?"
+# The parser's article-number grammar ("51", "51a", "51 ter", "51abis", "51undecies"), so a
+# coordinated number reads the same as the number the parser stored first.
+ART_NUM = ART_NUM_PAT
 COORD_NUMS_RE = re.compile(rf"^Art(?:ikel[ns]?|\.)\s*({ART_NUM}(?:\s*(?:,|und|sowie|oder)\s*{ART_NUM})*)")
 
 

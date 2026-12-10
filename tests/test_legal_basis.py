@@ -160,6 +160,9 @@ def test_coordinated_numbers_in_one_citation_record():
 @pytest.mark.parametrize("raw,nums", [
     ("Artikel 50 und 51 ter des Gesetzes", ["50", "51ter"]),
     ("Art. 50a, 51bis und 52 des Gesetzes", ["50a", "51bis", "52"]),
+    ("Artikel 50 und 51abis des Gesetzes", ["50", "51abis"]),
+    ("Artikel 50 und 51undecies des Gesetzes", ["50", "51undecies"]),
+    ("Artikel 50 und 51a ter des Gesetzes", ["50", "51ater"]),
 ])
 def test_coordinated_numbers_keep_suffixes(raw, nums):
     assert [c["dst_art"] for c in lb.expand_coordinated(_cit("10", nums[0], raw))] == nums
