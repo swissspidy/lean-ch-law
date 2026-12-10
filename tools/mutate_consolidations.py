@@ -179,6 +179,11 @@ def main():
     ap.add_argument("--per-kind", type=int, default=3, help="mutants of each kind per step and language (default 3)")
     ap.add_argument("--out", help="write every mutant's result to this JSON file")
     args = ap.parse_args()
+    if args.out:
+        # its own report format: never in place of the check's committed report, proofs or step list
+        dest = Path(args.out).resolve()
+        if dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()} or dest.suffix != ".json":
+            ap.error("--out must be a separate .json file, not the check's report, Steps.lean or the step list")
     if not (cc.CACHE / "cc").is_dir():
         sys.exit("no cached corpus under data/consol: run tools/check_consolidations.py first")
     _install_memos()
@@ -189,10 +194,11 @@ def main():
         wanted += [(sr, "future") for sr, m in sorted(cat.items()) if m.get("future_date")]
     if args.sr:
         wanted = [w for w in wanted if w[0] in args.sr]
-    seen, results, clean, errors = set(), [], 0, []
+    seen, results, clean, not_clean, errors = set(), [], 0, 0, []
     for sr, nxt in wanted:
         meta = cat.get(sr) or {}
         if not meta.get("eli"):
+            errors.append(f"SR {sr}: not in catalog")  # a requested step that cannot be run is a failure
             continue
         eli = meta["eli"].rstrip("/")
         try:
@@ -203,7 +209,11 @@ def main():
             continue
         dates = sorted(d for d, v in vers.items() if v)
         for d in ([d for d in dates if d > cfg.get("as_of", "")] if nxt == "future" else [nxt]):
-            if (sr, d) in seen or d not in dates or dates.index(d) == 0:
+            if (sr, d) in seen:
+                continue
+            if d not in dates or dates.index(d) == 0:
+                errors.append(f"SR {sr} → {d}: " + ("no consolidation with this date" if d not in dates
+                                                    else "no earlier version to compare with"))
                 continue
             seen.add((sr, d))
             try:
@@ -214,13 +224,16 @@ def main():
             if ok:
                 clean += 1
                 results += res
+            else:
+                not_clean += 1  # a step with findings of its own: left out on purpose
     survivors = [r for r in results if not r["caught"]]
     by_kind: dict[str, list[int]] = {}
     for r in results:
         k = by_kind.setdefault(r["kind"], [0, 0])
         k[0] += r["caught"]
         k[1] += 1
-    print(f"{clean} clean step(s) mutated, {len(results)} mutant(s), {len(survivors)} survivor(s)")
+    print(f"{clean} clean step(s) mutated, {not_clean} with findings left out, {len(errors)} not run; "
+          f"{len(results)} mutant(s), {len(survivors)} survivor(s)")
     for kind, (caught, total) in sorted(by_kind.items()):
         print(f"  {kind:9} {caught}/{total} caught")
     for r in survivors:

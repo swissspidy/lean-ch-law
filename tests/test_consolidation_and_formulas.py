@@ -766,3 +766,24 @@ def test_commencement_clause_naming_its_act(tmp_path):
     assert unattributed == ["2029-01-01"]
     assert cc.staged_units(p, [], "200.2", False) == []
     assert cc.staged_units(p, [], "300.3", False) == []
+    # clauses that share a container: each takes the acts of its own footnotes, not of its neighbours
+    for second, staged in (("Artikel 9 tritt am 1. Januar 2029 in Kraft.", []),
+                           (f"Artikel 9 des Gesetzes B{note('200.2')} tritt am 1. Januar 2029 in Kraft.", [])):
+        body = (amend("100.1") + amend("200.2") +
+                f'<paragraph eId="para_2"><content><p>Artikel 5 des Gesetzes A{note("100.1")} tritt am 1. Januar '
+                f'2028 in Kraft.</p><p>{second}</p></content></paragraph>')
+        p.write_text(_xml(body), encoding="utf-8")
+        unattributed = []
+        assert cc.staged_units(p, [], "100.1", False, unattributed) == [("2028-01-01", "5", "")] + staged
+        assert unattributed == []
+
+
+
+@pytest.mark.parametrize("out", ["results/consolidation_check.json", "ChLaw/Consolidation/Steps.lean",
+                                 "tools/consolidation_steps.json"])
+def test_consolidation_mutants_never_overwrite_the_check(monkeypatch, out):
+    import mutate_consolidations as mc
+    monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(ROOT / out)])
+    with pytest.raises(SystemExit) as e:
+        mc.main()
+    assert e.value.code == 2

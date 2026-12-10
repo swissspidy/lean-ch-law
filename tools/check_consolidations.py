@@ -632,25 +632,29 @@ def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed
     Artikel 15 … FZV treten am …") cannot be split between them: its dates go to `unattributed`."""
     root = ET.parse(oc_path).getroot()
     out: list[tuple[str, str, str]] = []
+    scanned = (A + "p", A + "blockList", A + "paragraph", A + "content")
     for e in root.iter():
-        if e.tag not in (A + "p", A + "blockList", A + "paragraph", A + "content") or e.find(".//" + A + "mod") is not None:
+        if e.tag not in scanned or e.find(".//" + A + "mod") is not None:
             continue
         txt = norm_text("".join(e.itertext()))
         if not COMMENCE_RE.search(txt) or len(txt) > 2000:
             continue
-        if sr is not None:
-            named = clause_acts(e)
-            if named - {sr}:
-                if sr in named and unattributed is not None:
-                    unattributed.extend(d for m in STAGED_RE.finditer(txt) if (d := iso_date(*m.group(2, 3, 4)))
-                                        and d not in unattributed)
-                continue
-            if not named and not unnamed:
-                continue
+        inner = [(c, norm_text("".join(c.itertext()))) for c in e.iter() if c is not e and c.tag in scanned]
         for m in STAGED_RE.finditer(txt):
             date = iso_date(*m.group(2, 3, 4))
             if not date:
                 continue
+            if sr is not None:
+                # the acts of the clause itself: the innermost element that holds the whole clause, not a
+                # container whose other clauses name other acts
+                clause = next((c for c, t in reversed(inner) if m.group(0) in t), e)
+                named = clause_acts(clause)
+                if named - {sr}:
+                    if sr in named and unattributed is not None and date not in unattributed:
+                        unattributed.append(date)
+                    continue
+                if not named and not unnamed:
+                    continue
             for art, path in commenced_units(m.group(1), order):
                 if (date, art, path) not in out:
                     out.append((date, art, path))
