@@ -1,1 +1,53 @@
-[]
+[
+ {
+  "date": "2026-12-10",
+  "pool": 300,
+  "sample": 50,
+  "seed": 20261210,
+  "held_up": 48,
+  "changed": [
+   {
+    "site": "SR 641.711 Art. 12a Abs. 3",
+    "from": "confirmed",
+    "to": "not_an_error"
+   },
+   {
+    "site": "SR 741.31 Art. 60 (3)",
+    "from": "confirmed",
+    "to": "false_positive"
+   }
+  ],
+  "significance_changed": [
+   {
+    "site": "SR 747.11 Art. 32 Abs. 2",
+    "from": "editorial",
+    "to": "minor"
+   },
+   {
+    "site": "SR 748.01 Art. 109 Abs. b",
+    "from": "minor",
+    "to": "substantive"
+   },
+   {
+    "site": "SR 172.217.1 Art. 7 (2/c)",
+    "from": "minor",
+    "to": "substantive"
+   },
+   {
+    "site": "SR 741.51 Art. 24c",
+    "from": "minor",
+    "to": "substantive"
+   },
+   {
+    "site": "SR 747.201.1 Art. 84",
+    "from": "minor",
+    "to": "substantive"
+   },
+   {
+    "site": "SR 941.273 Art. 59",
+    "from": "minor",
+    "to": "editorial"
+   }
+  ]
+ }
+]

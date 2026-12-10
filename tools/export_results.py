@@ -40,7 +40,7 @@ def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
     """Automatic weighting of a finding that has no hand verdict: 'known' when a scheduled consolidation fixes
     this very finding, 'editorial' for markup and wording-only issues, otherwise 'lead' (an unreviewed detector
     finding). A correction-style footnote on the citing article ("Fedlex already flags ...") is only a hint: the
-    footnote may concern another reference in the same article, so such findings are reviewed by hand."""
+    footnote may concern another reference in the same article, so such findings are reviewed one by one."""
     if fault_key(f) in resolved_keys:
         return "known"
     if f["kind"] in EDITORIAL_KINDS or (f["kind"] == "brokenIngress" and f.get("basis") == "mechanical"):

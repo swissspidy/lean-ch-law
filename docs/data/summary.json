@@ -162,27 +162,27 @@
   },
   "elapsed_sec": 67.09,
   "by_review": {
-    "confirmed": 361,
+    "confirmed": 359,
     "known": 64,
-    "not_an_error": 86,
-    "false_positive": 34,
+    "not_an_error": 87,
+    "false_positive": 35,
     "editorial": 152,
     "lead": 0
   },
   "review_by_kind": {
     "refToInactive": {
-      "confirmed": 140,
+      "confirmed": 139,
       "known": 17,
-      "not_an_error": 23,
+      "not_an_error": 24,
       "false_positive": 4,
-      "substantive": 18
+      "substantive": 19
     },
     "trilingualRefMismatch": {
       "confirmed": 97,
       "known": 0,
       "not_an_error": 19,
       "false_positive": 0,
-      "substantive": 15
+      "substantive": 16
     },
     "danglingRef": {
       "confirmed": 71,
@@ -192,11 +192,11 @@
       "substantive": 2
     },
     "trilingualSubMismatch": {
-      "confirmed": 26,
+      "confirmed": 25,
       "known": 0,
       "not_an_error": 1,
-      "false_positive": 14,
-      "substantive": 7
+      "false_positive": 15,
+      "substantive": 8
     },
     "brokenIngress": {
       "confirmed": 6,
@@ -210,7 +210,7 @@
       "known": 0,
       "not_an_error": 4,
       "false_positive": 0,
-      "substantive": 4
+      "substantive": 5
     },
     "trilingualArtMissing": {
       "confirmed": 3,
@@ -263,11 +263,11 @@
     }
   },
   "confirmed_by_significance": {
-    "substantive": 50,
-    "minor": 279,
-    "editorial": 32
+    "substantive": 54,
+    "minor": 274,
+    "editorial": 31
   },
-  "confirmed_rechecked": 64,
+  "confirmed_rechecked": 112,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,

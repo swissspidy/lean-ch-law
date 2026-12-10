@@ -912,7 +912,7 @@ def main(args: argparse.Namespace) -> None:
         const provPill = f.provenance
           ? `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">${{esc(f.provenance)}}</span>`
           : "";
-        const kindPill = `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]" title="Detector${{f.basis === "proved" ? " (finding re-checked by the Lean 4 kernel)" : f.basis === "manual" ? ": none, found by hand" : ""}}">${{esc(f.kind)}}${{f.basis === "proved" ? " ✓" : ""}}</span>`;
+        const kindPill = `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]" title="Detector${{f.basis === "proved" ? " (finding re-checked by the Lean 4 kernel)" : f.basis === "manual" ? ": none, found on review" : ""}}">${{esc(f.kind)}}${{f.basis === "proved" ? " ✓" : ""}}</span>`;
         const fedlexNote = f.fedlex_status
           ? `<p class="text-xs mt-2"><span class="font-medium">Fedlex status:</span> <span class="text-[var(--muted-foreground)]">${{esc(f.fedlex_status)}}</span></p>`
           : "";
