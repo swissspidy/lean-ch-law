@@ -155,5 +155,33 @@
   "verdict": "not_an_error",
   "significance": null,
   "note": "EMKV (SR 941.311) Art. 3-4 regulate the organisation and tasks of the Central Office."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 211.412.11 Art. 91",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "Art. 91 orders implementing provisions for Art. 10 Abs. 2 and 86 Abs. 2; VBB (SR 211.412.110) cites exactly those articles in its Ingress."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 311.0 Art. 349e",
+  "verdict": "open",
+  "significance": null,
+  "note": "Art. 349e (in force since 2019, Schengen data-protection directive) lets authorities disclose personal data in emergencies to private recipients in third states, and the Federal Council 'regelt die Einzelheiten'. No ordinance in the corpus cites Art. 349e or regulates such disclosures; the police and Schengen ordinances searched (e.g. N-SIS-Verordnung, IRSG rules) cover other channels. Not every police-data ordinance was read, so this stays open."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 510.91 Art. 2a",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "MIV (SR 510.911) sets out per information system which data are processed, including biometric data (e.g. Art. 2d, 70q)."
+ },
+ {
+  "kind": "delegationUncited",
+  "site": "SR 823.20 Art. 8a",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "EntsV (SR 823.201) Art. 13a regulates responsibility for data security on the electronic communication platform."
  }
 ]

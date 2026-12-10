@@ -7,11 +7,11 @@
  },
  "by_kind": {
   "statuteWithoutOrdinance": 14,
-  "delegationUncited": 8
+  "delegationUncited": 12
  },
  "by_review": {
-  "not_an_error": 17,
-  "open": 1,
+  "not_an_error": 20,
+  "open": 2,
   "confirmed": 3,
   "false_positive": 1
  },
@@ -52,6 +52,23 @@
    "review": "open",
    "significance": null,
    "review_note": "BEKJ (electronic communication platforms in the judiciary) entered into force in stages from 1 Oct 2025; the platform provisions are not yet consolidated as in force. Art. 35 orders implementing rules, and none exist yet. Whether the in-force part needs them before the platform starts was not established.",
+   "rechecked": false
+  },
+  {
+   "sr": "211.412.11",
+   "abbr": "BGBB",
+   "title": "Bundesgesetz vom 4. Oktober 1991 über das bäuerliche Bodenrecht (BGBB)",
+   "site": "SR 211.412.11 Art. 91",
+   "kind": "delegationUncited",
+   "heading": "Zuständigkeit des Bundes",
+   "quote": "Der Bundesrat erlässt die Vollzugsbestimmungen zu den Artikeln 10 Absatz 2 und 86 Absatz 2. … Das Eidgenössische Justiz- und Polizeidepartement entscheidet über die Anerkennung von Genossenschaften und Stiftungen des Privatrechts und von kantonalen Institutionen im Sinne von Artikel 79.",
+   "ordinances": [
+    "211.412.110"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "Art. 91 orders implementing provisions for Art. 10 Abs. 2 and 86 Abs. 2; VBB (SR 211.412.110) cites exactly those articles in its Ingress.",
    "rechecked": false
   },
   {
@@ -107,6 +124,53 @@
    "review": "not_an_error",
    "significance": null,
    "review_note": "The registration of Swiss branches of foreign companies (IPRG Art. 160 Abs. 3) is regulated in HRegV (SR 221.411) Art. 113-114, which rests on the OR and does not name the IPRG.",
+   "rechecked": false
+  },
+  {
+   "sr": "311.0",
+   "abbr": "StGB",
+   "title": "Schweizerisches Strafgesetzbuch vom 21. Dezember 1937",
+   "site": "SR 311.0 Art. 349e",
+   "kind": "delegationUncited",
+   "heading": "",
+   "quote": "Der Bundesrat regelt die Einzelheiten.",
+   "ordinances": [
+    "151.21",
+    "311.01",
+    "311.039.1",
+    "311.039.2",
+    "311.039.3",
+    "311.039.4",
+    "311.039.5",
+    "311.039.6",
+    "311.039.7",
+    "361.3",
+    "362.0",
+    "366.1",
+    "946.202.8"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 13 act(s) resting on this statute cite other articles only.",
+   "review": "open",
+   "significance": null,
+   "review_note": "Art. 349e (in force since 2019, Schengen data-protection directive) lets authorities disclose personal data in emergencies to private recipients in third states, and the Federal Council 'regelt die Einzelheiten'. No ordinance in the corpus cites Art. 349e or regulates such disclosures; the police and Schengen ordinances searched (e.g. N-SIS-Verordnung, IRSG rules) cover other channels. Not every police-data ordinance was read, so this stays open.",
+   "rechecked": false
+  },
+  {
+   "sr": "510.91",
+   "abbr": "MIG",
+   "title": "Bundesgesetz vom 3. Oktober 2008 über militärische und andere Informationssysteme im VBS (MIG)",
+   "site": "SR 510.91 Art. 2a",
+   "kind": "delegationUncited",
+   "heading": "Bearbeitung biometrischer Daten",
+   "quote": "Der Bundesrat regelt, für welche Informationssysteme welche biometrischen Daten bearbeitet werden dürfen.",
+   "ordinances": [
+    "172.010.59",
+    "510.911"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 2 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "MIV (SR 510.911) sets out per information system which data are processed, including biometric data (e.g. Art. 2d, 70q).",
    "rechecked": false
   },
   {
@@ -293,6 +357,23 @@
    "review": "not_an_error",
    "significance": null,
    "review_note": "EntsV (SR 823.201) Art. 16b-16e regulate the performance agreements, inspection tasks and the number of controls; they cite 'Artikel 7a … des Gesetzes', which the citation parser does not resolve.",
+   "rechecked": false
+  },
+  {
+   "sr": "823.20",
+   "abbr": "EntsG",
+   "title": "Bundesgesetz vom 8. Oktober 1999 über die flankierenden Massnahmen bei entsandten Arbeitnehmerinnen und Arbeitnehmern und über die Kontrolle der in Normalarbeitsverträgen vorgesehenen Mindestlöhne (Entsendegesetz, EntsG)",
+   "site": "SR 823.20 Art. 8a",
+   "kind": "delegationUncited",
+   "heading": "Plattform für die elektronische Kommunikation",
+   "quote": "Der Bundesrat erlässt die Ausführungsbestimmungen zur Datensicherheit; insbesondere legt er die technischen Anforderungen an die Plattform und an die Schnittstelle fest.",
+   "ordinances": [
+    "823.201"
+   ],
+   "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "EntsV (SR 823.201) Art. 13a regulates responsibility for data security on the electronic communication platform.",
    "rechecked": false
   },
   {

@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from detect_faults import ingress_items_with_paths  # noqa: E402
-from legal_basis import SENTENCE_SPLIT_RE, author, is_formal_statute, merge_reviews  # noqa: E402
+from legal_basis import SENTENCE_SPLIT_RE, author, expand_coordinated, is_formal_statute, merge_reviews  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,17 +48,22 @@ GENERAL_RE = re.compile(
     r"\b(?:Ausführungs|Vollzugs|Durchführungs)(?:bestimmungen|vorschriften)\b"
     r"|\bDer\s+Bundesrat\s+(?:vollzieht|ist\s+mit\s+dem\s+Vollzug|beaufsichtigt\s+den\s+Vollzug)"
     r"|\bmit\s+dem\s+Vollzug\b[^.;]{0,60}\bbeauftragt|\bVollzug\b[^.;]{0,40}\bobliegt\s+dem\s+Bundesrat"
+    r"|\bzu[mr]\s+(?:Vollzug|Ausführung|Durchführung)\s+dieses\s+Gesetzes\s+(?:notwendigen|erforderlichen|nötigen)"
+    r"\s+(?:Vorschriften|Bestimmungen)"
 )
-GENERAL_HEADING_RE = re.compile(r"^(?:Vollzug|Ausführungsbestimmungen|Vollzugsbestimmungen|Ausführung)\b")
+# "Ausführungsbestimmungen zu Artikel 5" / "… über die Gebühren" implement one subject, not the statute.
+SCOPED_RE = re.compile(r"(?:bestimmungen|vorschriften)\s+(?:zu|zum|zur|über|betreffend|für)\b")
 
 
 def general_clauses(doc: dict) -> set[str]:
-    """Article numbers of the statute's general implementing clauses."""
+    """Article numbers of the statute's general implementing clauses: a sentence that orders or assigns
+    the implementation of the whole statute, not of one subject."""
     out: set[str] = set()
     for art in doc.get("articles", []):
         if art.get("status") != "inForce" or art.get("part"):
             continue
-        if GENERAL_RE.search(art.get("full_text", "")) or GENERAL_HEADING_RE.match(art.get("heading", "")):
+        if any(GENERAL_RE.search(t) and not SCOPED_RE.search(t)
+               for t in SENTENCE_SPLIT_RE.split(art.get("full_text", ""))):
             out |= {_num(n) for n in (art["num"], *art.get("expanded_nums", []))}
     return out
 
@@ -67,6 +72,7 @@ TITLE_REF_RE = re.compile(r"([A-Za-zÄÖÜäöü-]+)\s+vom\s+" + DATE)
 ABBR_REF_RE = re.compile(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,20})\)")
 MARK_RE = re.compile(r"\[\[SR:([0-9.]+)\]\]")
 ART_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
+LETTER_RANGE_RE = re.compile(r"\b(\d+)([a-z])\s*[–-]\s*(\d+)([a-z])\b")
 
 
 def _norm(t: str) -> str:
@@ -133,9 +139,14 @@ class Index:
                 # drop dates ("vom 28. August 1992"), whose numbers are not articles
                 chunk = re.sub(r"\bvom\s+" + DATE, " ", chunk[m_art.start():])
                 nums = {_num(a) for a, _subs, _paths in ingress_items_with_paths(chunk)}
-                for lo, hi in ART_RANGE_RE.findall(chunk):  # "Artikel 10–12" cites 11 too
-                    if int(lo) < int(hi) <= int(lo) + 50:
+                # "Artikel 10–12" cites 11 too; a paragraph range ("Artikel 10 Absätze 1–3") does not
+                # cite articles: only a range whose ends the tokenizer read as articles is expanded
+                for lo, hi in ART_RANGE_RE.findall(chunk):
+                    if lo in nums and hi in nums and int(lo) < int(hi) <= int(lo) + 50:
                         nums |= {str(n) for n in range(int(lo), int(hi) + 1)}
+                for n1, a, n2, b in LETTER_RANGE_RE.findall(chunk):  # "Artikel 25a–25g"
+                    if n1 == n2 and f"{n1}{a}" in nums and f"{n1}{b}" in nums and a < b:
+                        nums |= {f"{n1}{chr(c)}" for c in range(ord(a), ord(b) + 1)}
             if sr in links and links[sr] is None:
                 pass
             elif not nums:
@@ -144,6 +155,18 @@ class Index:
                 links[sr] = (links.get(sr) or set()) | nums
             prev_end, last_sr = end, sr
         return links
+
+
+def cited_articles(c: dict) -> set[str]:
+    """Every article one citation record covers: the parser stores "Artikel 18 und 19 VWG" and
+    "Art. 3, 7 und 9" as one record, and a range "Artikel 18–20" by its first article."""
+    out = {_num(str(e["dst_art"])) for e in expand_coordinated(c)}
+    out |= {_num(a) for a in c.get("list_arts", [])}
+    if c.get("is_range"):
+        m = re.search(r"\b(\d+)\s*(?:–|-|\bbis\b)\s*(\d+)\b", c.get("raw", ""))
+        if m and int(m.group(1)) < int(m.group(2)) <= int(m.group(1)) + 50:
+            out |= {str(n) for n in range(int(m.group(1)), int(m.group(2)) + 1)}
+    return out
 
 
 def orders(doc: dict) -> list[dict]:
@@ -178,7 +201,7 @@ def compute(docs: dict[str, dict]) -> list[dict]:
                 continue
             for c in art.get("citations", []):
                 if c.get("dst_sr") in idx.statutes and c.get("dst_art") and not c.get("hist_as"):
-                    body_cited[c["dst_sr"]].add(_num(str(c["dst_art"])))
+                    body_cited[c["dst_sr"]] |= cited_articles(c)
     out: list[dict] = []
     for sr in sorted(idx.statutes):
         doc = docs[sr]
@@ -215,6 +238,7 @@ def main() -> None:
     ap.add_argument("--data-dir", default=str(ROOT / "data"))
     ap.add_argument("--out", default=str(ROOT / "results/unused_delegations.json"))
     ap.add_argument("--reviews", default=str(ROOT / "tools/unused_delegations_reviews.json"))
+    ap.add_argument("--no-reviews", action="store_true", help="write an unreviewed report (every candidate a lead)")
     args = ap.parse_args()
     docs = {}
     for f in sorted((Path(args.data_dir) / "parsed" / "de").glob("*.json")):
@@ -224,7 +248,13 @@ def main() -> None:
         raise SystemExit("no parsed acts in data/parsed/de: run fetch_fedlex.py and parse_akn.py first")
     cands = compute(docs)
     rp = Path(args.reviews)
-    reviews = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
+    if args.no_reviews:
+        reviews = []
+    elif rp.exists():
+        reviews = json.loads(rp.read_text(encoding="utf-8"))
+    else:
+        # a lost or mistyped review file must not silently turn a reviewed report into all leads
+        raise SystemExit(f"review file {rp} not found (pass --no-reviews for an unreviewed report)")
     merge_reviews(cands, reviews)
     keys = {(c["kind"], c["site"]) for c in cands}
     stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]

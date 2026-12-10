@@ -106,6 +106,45 @@ def test_general_clause_or_whole_statute_covers_specific_orders():
     assert _sites([law, _ord("10.1", whole)]) == []
 
 
+def test_paragraph_range_does_not_cite_articles():
+    # "Artikel 10 Absätze 1–3" cites paragraphs of Art. 10, not Art. 2
+    law = _statute("10", [_art("2", ORDER), _art("10", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 10 Absätze 1–3 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
+
+
+def test_lettered_article_range_covers_the_middle():
+    law = _statute("10", [_art("25c", ORDER), _art("5", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf die Artikel 25a–25g des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_scoped_implementing_clause_is_not_statute_wide():
+    # citing "Ausführungsbestimmungen zu Artikel 5" must not cover an unrelated order in Art. 19
+    law = _statute("10", [_art("5", "Die Kantone planen."), _art("19", ORDER),
+                          _art("30", "Der Bundesrat erlässt die Ausführungsbestimmungen zu Artikel 5.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 30 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 19")]
+
+
+def test_vollzug_dieses_gesetzes_is_statute_wide():
+    law = _statute("10", [_art("19", ORDER),
+                          _art("106", "Der Bundesrat erlässt die zum Vollzug dieses Gesetzes notwendigen Vorschriften.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 106 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+@pytest.mark.parametrize("cit", [
+    {"dst_sr": "10", "dst_art": "18", "raw": "Artikel 18 und 19 VWG"},
+    {"dst_sr": "10", "dst_art": "18", "raw": "Artikel 18–20 VWG", "is_range": True},
+    {"dst_sr": "10", "dst_art": "3", "raw": "Art. 3", "list_arts": ["7", "19"]},
+])
+def test_joined_body_citation_covers_every_article(cit):
+    law = _statute("10", [_art("19", ORDER)])
+    ordinance = _ord("10.1", "Das Departement verordnet:", [_art("1", "Text.", citations=[cit])])
+    assert _sites([law, ordinance]) == []
+
+
 def test_general_order_is_carried_by_any_ordinance():
     law = _statute("10", [_art("5", "Die Kantone planen."),
                           _art("30", "Der Bundesrat erlässt die Ausführungsbestimmungen.")])

@@ -435,6 +435,7 @@ def main() -> None:
     ap.add_argument("--data-dir", default=str(ROOT / "data"))
     ap.add_argument("--out", default=str(ROOT / "results/legal_basis.json"))
     ap.add_argument("--reviews", default=str(ROOT / "tools/legal_basis_reviews.json"))
+    ap.add_argument("--no-reviews", action="store_true", help="write an unreviewed report (every candidate a lead)")
     args = ap.parse_args()
     docs = {}
     for f in sorted((Path(args.data_dir) / "parsed" / "de").glob("*.json")):
@@ -444,7 +445,13 @@ def main() -> None:
         raise SystemExit("no parsed acts in data/parsed/de: run fetch_fedlex.py and parse_akn.py first")
     cands = compute(docs)
     rp = Path(args.reviews)
-    reviews = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
+    if args.no_reviews:
+        reviews = []
+    elif rp.exists():
+        reviews = json.loads(rp.read_text(encoding="utf-8"))
+    else:
+        # a lost or mistyped review file must not silently turn a reviewed report into all leads
+        raise SystemExit(f"review file {rp} not found (pass --no-reviews for an unreviewed report)")
     merge_reviews(cands, reviews)
     keys = {(c["kind"], c["site"]) for c in cands}
     stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]
