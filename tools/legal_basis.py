@@ -365,7 +365,13 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
                     own_penalty = True  # pointer to an ordinance article or unresolved: judge as own penalty
             else:
                 own_penalty = True
+        seen_targets: set[tuple[str, str]] = set()
         for c in pointer_hits:
+            # one candidate per cited statute article, however often the article points at it
+            target_key = (c["dst_sr"], re.sub(r"\s+", "", str(c["dst_art"])).lower())
+            if target_key in seen_targets:
+                continue
+            seen_targets.add(target_key)
             tgt = lookups.get(c["dst_sr"], {}).get(re.sub(r"\s+", "", str(c["dst_art"])).lower())
             if tgt is None or tgt.get("status") != "inForce":
                 continue  # missing or repealed targets are reported by danglingRef / refToInactive

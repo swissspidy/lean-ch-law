@@ -306,6 +306,15 @@ def test_review_of_a_target_no_longer_produced_is_stale():
         ("penaltyRefNotPenal", "SR 10.2 Art. 5", "SR 10 Art. 53")]
 
 
+def test_repeated_pointer_to_one_target_is_one_candidate():
+    law = _statute("10", [_art("51", "Der Bundesrat regelt den Zugang.")])
+    cit = _cit("10", "51", "Artikel 51 des Gesetzes")
+    text = ("Wer Daten fälscht, wird nach Artikel 51 des Gesetzes bestraft. "
+            "Wer Daten löscht, wird nach Artikel 51 des Gesetzes bestraft.")
+    out = lb.compute({"10": law, "10.2": _doc("10.2", [_art("5", text, [cit])], srs=["10"])})
+    assert [(c["kind"], c["target"]) for c in out] == [("penaltyRefNotPenal", "SR 10 Art. 51")]
+
+
 def test_duplicate_review_is_rejected():
     with pytest.raises(SystemExit, match="duplicate review"):
         lb.merge_reviews([], [_review("SR 10 Art. 51"), _review("SR 10 Art. 51", "confirmed")])
@@ -329,7 +338,9 @@ def test_committed_report_matches_reviews():
     # full review key (kind, site, target): a review of one cited article must not stand in for another
     keys = [lb.review_key(c) for c in report["candidates"]]
     assert len(keys) == len(set(keys)), "each candidate has its own review key"
-    assert {lb.review_key(r) for r in reviews} == set(keys), "every candidate is reviewed, no review is stale"
+    review_keys = [lb.review_key(r) for r in reviews]
+    assert len(review_keys) == len(set(review_keys)), "no review is duplicated"
+    assert set(review_keys) == set(keys), "every candidate is reviewed, no review is stale"
     assert all(c["review"] != "lead" for c in report["candidates"])
     by = {(c["kind"], c["site"]): c for c in report["candidates"]}
     assert by[("penaltyNoBasis", "SR 510.620 Art. 51")]["review"] == "confirmed"
