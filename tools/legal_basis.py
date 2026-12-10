@@ -57,6 +57,8 @@ PENAL_RE = re.compile(
     r"\b(?:mit\s+Busse|Busse\s+bis|mit\s+Freiheitsstrafe|mit\s+Geldstrafe)\b"
     rf"|\b(?:wird|werden)\b{IN_SENT}{{0,160}}?\bbestraft\b"
 )
+# A complete penal clause, as opposed to a bare list item naming a sanction.
+STANDALONE_PENAL_RE = re.compile(r"\b(?:bestraft|geahndet)\b|\bwer\b")
 # Wording that marks a sanction as disciplinary or administrative, not criminal.
 NON_CRIMINAL_RE = re.compile(r"Disziplinar|disziplinarisch|Ordnungsbusse|Verwaltungssanktion|Konventionalstrafe")
 # A sentence that punishes by pointing at a statute's penal provision ("wird nach Artikel 55 EleG bestraft").
@@ -255,9 +257,12 @@ def criminal_penal_sentences(text: str, heading: str = "") -> list[str]:
     for i, s in enumerate(sents):
         if not PENAL_RE.search(s) or NON_CRIMINAL_RE.search(s):
             continue
-        lead = next((p for p in reversed(sents[:i]) if ":" in p), "")
-        if NON_CRIMINAL_RE.search(lead):
-            continue
+        # only a bare list item ("Busse bis zu 3000 Franken") takes its meaning from a lead-in; a
+        # complete penal clause ("... wird bestraft, wer ...") stands on its own, even after a list
+        if not STANDALONE_PENAL_RE.search(s):
+            lead = next((p for p in reversed(sents[:i]) if ":" in p), "")
+            if NON_CRIMINAL_RE.search(lead):
+                continue
         out.append(s)
     return out
 

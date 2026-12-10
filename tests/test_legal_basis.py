@@ -138,6 +138,12 @@ def test_disciplinary_mention_elsewhere_does_not_excuse_penalty():
     assert _run([law, _doc("10.1", [_art("5", text)], srs=["10"])]) == [("penaltyNoBasis", "SR 10.1 Art. 5")]
 
 
+def test_disciplinary_lead_in_does_not_reach_a_later_penal_clause():
+    law = _statute("10", [_art("9", "Text.")])
+    text = "Folgende Disziplinarmassnahmen gelten: Verweis. " + FINE
+    assert _run([law, _doc("10.1", [_art("5", text)], srs=["10"])]) == [("penaltyNoBasis", "SR 10.1 Art. 5")]
+
+
 def test_disciplinary_lead_in_excuses_list_item():
     law = _statute("10", [_art("9", "Text.")])
     text = ("Bei Pflichtverletzung können folgende Disziplinarmassnahmen ergriffen werden: "
