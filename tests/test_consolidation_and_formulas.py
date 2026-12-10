@@ -516,10 +516,19 @@ def test_review_guards():
     before = {"1/1": "Die Gebühr beträgt 1 Franken für die Eintragung;", "1/2": "Die Gebühr beträgt 2 Franken für den Auszug."}
     after = {"1/a": "Die Gebühr beträgt 2 Franken für die Eintragung;", "1/b": "Die Gebühr beträgt 1 Franken für den Auszug."}
     assert cc.relabelled_units(before, after) == set() and not cc.restructured(before, after)
-    assert cc.running_text({"1": "Eintragung: 100 Franken; Auszug: 200 Franken."}) != \
-        cc.running_text({"1": "Eintragung: 200 Franken; Auszug: 100 Franken."})
-    # a paragraph label run into the text is dropped
-    assert cc.running_text({"1": "Erster Satz. 2 Zweiter Satz."}, {"1", "2"}) == "Erster Satz. Zweiter Satz."
+    # amounts opening a unit, numbered like the units
+    before = {"1/1": "1 Franken für die Eintragung;", "1/2": "2 Franken für den Auszug."}
+    after = {"1/a": "2 Franken für die Eintragung;", "1/b": "1 Franken für den Auszug."}
+    assert cc.relabelled_units(before, after) == set() and not cc.restructured(before, after)
+    # amounts after a colon stay with what they are for
+    swapped = ({"1": "Eintragung: 100 Franken;", "2": "Auszug: 200 Franken; Weitere Regeln."},
+               {"1": "Eintragung: 200 Franken; Auszug: 100 Franken; Weitere Regeln."})
+    assert not cc.restructured(*swapped)
+    assert not cc.same_words("Eintragung: 100 Franken; Auszug: 200 Franken; Weitere Regeln.",
+                             "Eintragung: 200 Franken; Auszug: 100 Franken; Weitere Regeln.")
+    # a paragraph run into the one before is the same text
+    merged, split = {"1": "Erster Satz. 2 Zweiter Satz."}, {"1": "Erster Satz.", "2": "Zweiter Satz."}
+    assert cc.run_in_labels(merged, split) == {"2"} and cc.restructured(merged, split)
 
 
 def test_unlabelled_list_lines_are_not_a_heading():

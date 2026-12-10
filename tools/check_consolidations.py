@@ -301,14 +301,22 @@ def editorially_equal(enacted: str, consolidated: str) -> bool:
     return False
 
 
-def running_text(leaves: dict[str, str], labels: set[str] | None = None) -> str:
-    """An article's text in document order, with paragraph labels run into the text dropped."""
-    t = " ".join(v for k, v in leaves.items() if k != "heading")
-    # only a number that is one of the article's own unit labels, at the start of a sentence or unit: an
-    # amount after a colon ("Eintragung: 100 Franken") is text
-    labels = unit_labels(leaves) if labels is None else labels
+def running_text(leaves: dict[str, str], labels: set[str] = frozenset()) -> str:
+    """An article's text in document order, with the paragraph labels in `labels` dropped where they are run into
+    the text (at the start of a sentence or unit: "Erster Satz. 2 Zweiter Satz.")."""
+    # a paragraph's own number repeated at the start of its text ("1": "1 Il datore …"); not in sub-units, where
+    # a number opening the text is an amount ("1/1": "1 Franken …")
+    t = " ".join(re.sub(r"^" + re.escape(k) + r" (?=[A-ZÀ-Ý])", "", v) if "/" not in k else v
+                 for k, v in leaves.items() if k != "heading")
     t = re.sub(r"(?:^|(?<=[.;]) )(\d+[a-z]*) (?=[A-ZÀ-Ý])", lambda m: " " if m.group(1) in labels else m.group(0), t)
     return re.sub(r"\s+", " ", t).strip()
+
+
+def run_in_labels(own: dict[str, str], other: dict[str, str]) -> set[str]:
+    """Paragraph numbers that can be run into `own`'s text: paragraphs the other version sets as units of their
+    own and this one does not. A number that is no such paragraph ("1 Franken") stays text."""
+    tops = lambda lv: {p.split("/")[0] for p in lv if p != "heading"}  # noqa: E731
+    return tops(other) - tops(own)
 
 
 def restructured(bl: dict[str, str], al: dict[str, str]) -> bool:
@@ -317,20 +325,16 @@ def restructured(bl: dict[str, str], al: dict[str, str]) -> bool:
     follows a list into the paragraph before the list, so the order of the running text can differ too."""
     if set(bl) == set(al):
         return False
-    lab = unit_labels(bl, al)
-    return same_words(running_text(bl, lab), running_text(al, lab))
+    return same_words(running_text(bl, run_in_labels(bl, al)), running_text(al, run_in_labels(al, bl)))
 
 
 def same_words(a: str, b: str) -> bool:
     """The same words, in any order, and every clause holding a number the same: text regrouped, no amount
     moved to another clause."""
     def clauses(t: str) -> collections.Counter:
-        return collections.Counter(c for c in re.split(r"(?<=[;:.])\s+", t) if re.search(r"\d", c))
+        # a colon does not end a clause: "Eintragung: 100 Franken;" keeps the amount with what it is for
+        return collections.Counter(c for c in re.split(r"(?<=[;.])\s+", t) if re.search(r"\d", c))
     return collections.Counter(a.split()) == collections.Counter(b.split()) and clauses(a) == clauses(b)
-
-
-def unit_labels(*leaves: dict[str, str]) -> set[str]:
-    return {seg for lv in leaves for p in lv for seg in p.split("/")}
 
 
 def relabelled_units(bl: dict[str, str], al: dict[str, str]) -> set[str]:
@@ -341,8 +345,7 @@ def relabelled_units(bl: dict[str, str], al: dict[str, str]) -> set[str]:
     for t in tops:
         bp = {p: x for p, x in bl.items() if p.split("/")[0] == t}
         ap = {p: x for p, x in al.items() if p.split("/")[0] == t}
-        lab = unit_labels(bp, ap)
-        if bp and ap and set(bp) != set(ap) and same_words(running_text(bp, lab), running_text(ap, lab)):
+        if bp and ap and set(bp) != set(ap) and same_words(running_text(bp), running_text(ap)):
             out.add(t)
     return out
 
@@ -1107,8 +1110,8 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         for art in sorted(set(before) | set(after)):
             bl = before.get(art, {}).get("leaves", {})
             al = after.get(art, {}).get("leaves", {})
-            lab = unit_labels(bl, al)
-            if bl and same_heading(bl, al) and (running_text(bl, lab) == running_text(al, lab) or restructured(bl, al)):
+            if bl and same_heading(bl, al) and (running_text(bl, run_in_labels(bl, al)) == running_text(
+                    al, run_in_labels(al, bl)) or restructured(bl, al)):
                 continue  # the same text split into units differently (a paragraph run into the one before)
             relabelled = relabelled_units(bl, al)
             for path in sorted(set(bl) | set(al)):
