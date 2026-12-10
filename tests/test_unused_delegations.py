@@ -113,6 +113,21 @@ def test_paragraph_range_does_not_cite_articles():
     assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
 
 
+def test_paragraph_range_after_article_list_does_not_cite_articles():
+    # Art. 1 and 3 are cited, but "Absätze 1–3" counts paragraphs of Art. 10: Art. 2 stays uncited
+    law = _statute("10", [_art("1", "Text."), _art("2", ORDER), _art("3", "Text."), _art("10", "Text.")])
+    pre = ("Der Schweizerische Bundesrat, gestützt auf die Artikel 1, 3 und 10 Absätze 1–3 "
+           "des Veloweggesetzes (VWG), verordnet:")
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
+
+
+def test_article_range_after_paragraph_covers_the_middle():
+    law = _statute("10", [_art("11", ORDER), _art("5", "Text.")])
+    pre = ("Der Schweizerische Bundesrat, gestützt auf Artikel 5 Absatz 2 und Artikel 10–12 "
+           "des Veloweggesetzes (VWG), verordnet:")
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
 def test_lettered_article_range_covers_the_middle():
     law = _statute("10", [_art("25c", ORDER), _art("5", "Text.")])
     pre = "Der Schweizerische Bundesrat, gestützt auf die Artikel 25a–25g des Veloweggesetzes (VWG), verordnet:"

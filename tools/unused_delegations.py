@@ -73,6 +73,15 @@ ABBR_REF_RE = re.compile(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,20})\)")
 MARK_RE = re.compile(r"\[\[SR:([0-9.]+)\]\]")
 ART_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
 LETTER_RANGE_RE = re.compile(r"\b(\d+)([a-z])\s*[–-]\s*(\d+)([a-z])\b")
+# the unit a number belongs to: the last of these words before it
+UNIT_RE = re.compile(r"\b(?:Artikeln?|Art\.|Abs(?:atz|ätze|\.)|Buchstaben?|Bst\.|Ziffer[n]?|Ziff\.|lit\.|Satz|Sätze)",
+                     re.IGNORECASE)
+
+
+def _article_unit(text: str, pos: int) -> bool:
+    """True when the number at pos counts articles: the last unit word before it is "Artikel"."""
+    units = UNIT_RE.findall(text, 0, pos)
+    return bool(units) and units[-1].lower().startswith("art")
 
 
 def _norm(t: str) -> str:
@@ -140,12 +149,17 @@ class Index:
                 chunk = re.sub(r"\bvom\s+" + DATE, " ", chunk[m_art.start():])
                 nums = {_num(a) for a, _subs, _paths in ingress_items_with_paths(chunk)}
                 # "Artikel 10–12" cites 11 too; a paragraph range ("Artikel 10 Absätze 1–3") does not
-                # cite articles: only a range whose ends the tokenizer read as articles is expanded
-                for lo, hi in ART_RANGE_RE.findall(chunk):
-                    if lo in nums and hi in nums and int(lo) < int(hi) <= int(lo) + 50:
+                # cite articles ("Artikel 1, 3 und 10 Absätze 1–3" still does not cite Art. 2): a range
+                # is expanded only where the last unit word before it is "Artikel"
+                for m in ART_RANGE_RE.finditer(chunk):
+                    lo, hi = m.groups()
+                    if _article_unit(chunk, m.start()) and lo in nums and hi in nums \
+                            and int(lo) < int(hi) <= int(lo) + 50:
                         nums |= {str(n) for n in range(int(lo), int(hi) + 1)}
-                for n1, a, n2, b in LETTER_RANGE_RE.findall(chunk):  # "Artikel 25a–25g"
-                    if n1 == n2 and f"{n1}{a}" in nums and f"{n1}{b}" in nums and a < b:
+                for m in LETTER_RANGE_RE.finditer(chunk):  # "Artikel 25a–25g"
+                    n1, a, n2, b = m.groups()
+                    if _article_unit(chunk, m.start()) and n1 == n2 and f"{n1}{a}" in nums \
+                            and f"{n1}{b}" in nums and a < b:
                         nums |= {f"{n1}{chr(c)}" for c in range(ord(a), ord(b) + 1)}
             if sr in links and links[sr] is None:
                 pass
