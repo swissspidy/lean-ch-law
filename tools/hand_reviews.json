@@ -4436,7 +4436,7 @@
   "detail": "Numeric mismatch (days): DE has ['10'] while other two languages have ['30'].",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "DE art. 64(2) of SR 747.301 says the hearing takes place no earlier than 10 days after summons where FR/IT say thirty days; text dates from ACF of 4 Nov 1966.",
+  "note": "DE art. 64(2) of SR 747.301 says the hearing takes place no earlier than 10 days after summons where FR/IT say thirty days; the provision was inserted by ACF of 4 Nov 1966, origin of the discrepancy not checked.",
   "showcase": false
  },
  {
