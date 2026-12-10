@@ -597,6 +597,33 @@ def test_repealed_unit_shown_through_its_items():
     assert expected == "repealed" and actual != expected
 
 
+
+def test_repealed_paragraph_with_items_still_in_force(monkeypatch, tmp_path):
+    # "Art. 4 Abs. 3 Aufgehoben": the consolidation keeps the introduction as repealed but an item in force
+    body = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p>'
+            '</authorialNote> wird wie folgt geändert:</p>'
+            '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 4 Abs. 3</ref>'
+            '<quotedStructure><paragraph eId="mod_u1/para_3"><num>3</num><content><p><i>Aufgehoben</i></p>'
+            '</content></paragraph></quotedStructure></mod></p>')
+    oc = tmp_path / "oc.xml"
+    oc.write_text(_xml(body), encoding="utf-8")
+    before = {"4": {"eid": "art_4", "leaves": {"1": "Eins.", "3/intro": "Die Kantone:", "3/a": "melden;",
+                                                "3/b": "prüfen."}}}
+    def run(after_leaves):
+        versions = {"before": before, "after": {"4": {"eid": "art_4", "leaves": after_leaves}}}
+        monkeypatch.setattr(cc, "LANGS", ("de",))
+        monkeypatch.setattr(cc, "http_get", lambda url, path, **kw: url)
+        monkeypatch.setattr(cc, "parse_consolidation", lambda p: versions[p])
+        monkeypatch.setattr(cc, "oc_xml", lambda o, lang: oc)
+        imps = [{"date": "2026-01-01", "from": cc.FEDLEX + "eli/oc/2025/1", "to": "art_4", "langs": ["de"]}]
+        step = cc.check_step("100.1", "cc", "2025-01-01", "2026-01-01",
+                             {"2025-01-01": {"de": "before"}, "2026-01-01": {"de": "after"}}, imps)
+        return {(c["art"], c["path"]): (c["expected"], c["actual"]) for c in step["langs"]["de"]["checks"]}
+    expected, actual = run({"1": "Eins.", "3/intro": "Aufgehoben", "3/a": "melden;"})[("4", "3")]
+    assert expected == "repealed" and actual != expected
+    assert run({"1": "Eins.", "3": "Aufgehoben"})[("4", "3")] == ("repealed", "repealed")
+    assert run({"1": "Eins."})[("4", "3")] == ("repealed", "repealed")
+
 def test_due_units_of_a_partly_deferred_repeal():
     # "Art. 98 Aufgehoben" with Abs. 3 Bst. h commencing later: the rest is checked as repealed now
     art = {"leaves": {"heading": "H", "1": "Eins.", "3/intro": "Die:", "3/a": "x;", "3/h": "y.", "4": "z."}}

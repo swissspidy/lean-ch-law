@@ -923,9 +923,9 @@ def article_repealed(cons_art: dict | None) -> bool:
 
 
 def repealed_subtree_text(leaves: dict[str, str], path: str) -> str | None:
-    """The text a consolidation still shows under a unit it has no leaf for ("3/a", "3/b" under "3"): None
-    if nothing, or nothing but repeal and omission marks, remains there."""
-    body = [t for p, t in sorted(leaves.items()) if p.startswith(path + "/") and t and t.strip()
+    """The text a consolidation still shows in a unit and below it ("3", "3/intro", "3/a"): None if nothing,
+    or nothing but repeal and omission marks, remains there."""
+    body = [t for p, t in sorted(leaves.items()) if (p == path or p.startswith(path + "/")) and t and t.strip()
             and not REPEAL_RE.match(t.strip()) and not OMITTED_RE.match(t)]
     return " ".join(body) if body else None
 
@@ -1122,9 +1122,11 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                             # the list it introduces is set as a table: unit and introduction are one text
                             cpath, txt = cpath[:-6], txt + " …"
                         got = cons_leaves.get(cpath)
-                        if got is None and REPEAL_RE.match(txt):
-                            # a unit shown only through its items ("3/a", "3/b"): repealed only if they are too
-                            got = repealed_subtree_text(cons_leaves, cpath)
+                        if REPEAL_RE.match(txt):
+                            # a repealed unit is repealed with all it holds: its introduction ("3/intro") and
+                            # items ("3/a") must stand as repealed too, or be gone
+                            cpath = path
+                            got = repealed_subtree_text(cons_leaves, path)
                         expected, actual = leaf_fingerprints(txt, got)
                         if expected != actual and cpath not in cons_leaves and not REPEAL_RE.match(txt):
                             # the amending act's markup misplaces the unit (an Abs. tagged as an item of the
