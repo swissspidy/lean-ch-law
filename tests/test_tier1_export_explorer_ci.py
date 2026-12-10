@@ -645,3 +645,13 @@ def test_current_snapshot_is_fully_reviewed(summary_data, faults_public):
     assert {k: v for k, v in future["introduced_by_review"].items() if v} == dict(upcoming)
     sig = Counter(f.get("significance") for f in faults_public if f["review"] == "confirmed")
     assert summary_data["confirmed_by_significance"] == {s: sig.get(s, 0) for s in ("substantive", "minor", "editorial")}
+
+
+def test_explorer_drops_footnote_hint_rejected_by_hand_review(explorer_html, faults_public):
+    """The detector's "Fedlex already flags this in a footnote" hint is shown only where the hand review agrees
+    (verdict 'known'); the exported data keeps the original detail, which the hand reviews are keyed on."""
+    suffix = "Fedlex already flags this in a footnote."
+    hinted = [f for f in faults_public if f.get("detail", "").endswith(suffix)]
+    assert hinted, "the exported data must keep the detector's original detail"
+    shown = explorer_html.count(suffix)
+    assert shown == sum(1 for f in hinted if f.get("review") == "known") < len(hinted)

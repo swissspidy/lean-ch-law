@@ -45,6 +45,19 @@ def public_fedlex_url(eli: str, lang: str = "de") -> str:
     return f"https://www.fedlex.admin.ch{path}/{lang}"
 
 
+ACK_SUFFIX = " Fedlex already flags this in a footnote."
+
+
+def display_detail(f: dict) -> str:
+    """The detector's detail as the explorer shows it. The footnote hint is dropped when the hand review found
+    that the footnote does not concern this finding (any verdict but 'known'); the exported data keeps the
+    original detail, which is the key the hand reviews are matched on."""
+    d = f["detail"]
+    if d.endswith(ACK_SUFFIX) and "review_note" in f and f.get("review") != "known":
+        d = d[: -len(ACK_SUFFIX)]
+    return d
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -109,7 +122,7 @@ def main(args: argparse.Namespace) -> None:
             "ab": f.get("abbr", ""),
             "s": f["site"],
             # label defects keep their full detail: its last sentence states what is proved and what is heuristic
-            "d": f["detail"] if f["kind"] == "labelMarkupDefect" else f["detail"][:180],
+            "d": display_detail(f) if f["kind"] == "labelMarkupDefect" else display_detail(f)[:180],
             "q": f.get("quote", "")[:180],
             "u": (lambda u: u + (f"#{f['art_eid']}" if u and f.get("art_eid") else ""))(
                 public_fedlex_url(catalog["active_by_sr"].get(f["sr"], {}).get("eli", ""))
