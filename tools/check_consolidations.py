@@ -688,6 +688,17 @@ def stage_target(t: dict, art: str, only: list[tuple[str, str]], repeal: bool) -
             "leaves": {p: x for p, x in t["leaves"].items() if in_units(art, p, only)}, "whole": False}
 
 
+def due_units(art_text: dict | None, art: str, later: list[tuple[str, str]]) -> list[str]:
+    """The units of an article as it stood that do not commence later: its leaves, less those in a later
+    unit and the introduction of a list a later unit belongs to ("3/intro" while "3/h" waits)."""
+    if not art_text:
+        return []
+    waiting = [p for a, p in later if a == art and p]
+    return [p for p in art_text["leaves"] if p != "heading" and not p.startswith("u")
+            and not in_units(art, p, later)
+            and not (p.endswith("/intro") and any(w.startswith(p[:-5]) for w in waiting))]
+
+
 def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
     """The units of a list such as "53 Absatz 1 Buchstabe b, 76 Absatz 3bis, 80a–81e und 118c Absatz 3" or
     "53, al. 1, let. b, et 118c, al. 3". A comma starts a new article unless a qualifier follows it ("al. 1");
@@ -1064,8 +1075,13 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     if later:
                         t = {**t, "paths": [p for p in t["paths"] if not in_units(art, p, later)],
                              "leaves": {p: x for p, x in t["leaves"].items() if not in_units(art, p, later)}}
-                        if any(a == art for a, _ in later):
-                            t["whole"] = False  # part of it commences later: only the rest is covered now
+                        if any(a == art for a, _ in later) and t["whole"]:
+                            # part of it commences later: only the rest is covered now
+                            t = {**t, "whole": False}
+                            if mod.get("repeal") and not t["paths"] and not t["leaves"]:
+                                # "Art. 98 Aufgehoben": the units due now must stand as repealed
+                                due = due_units(before.get(art), art, later)
+                                t = {**t, "paths": due, "leaves": {p: "Aufgehoben" for p in due}}
                     cons_art = after.get(art)
                     cons_leaves = cons_art["leaves"] if cons_art else {}
                     if not t["leaves"] and not mod.get("repeal") and art not in uncertain:
