@@ -1,0 +1,360 @@
+{
+ "as_of": "2026-12-10",
+ "steps": [
+  {
+   "sr": "142.204",
+   "prev": "2026-04-08",
+   "next": "2026-06-12",
+   "acts": [
+    "eli/oc/2026/240",
+    "eli/oc/2026/261"
+   ],
+   "skipped": [],
+   "instruction_leaves": {
+    "de": 79,
+    "fr": 79,
+    "it": 77
+   },
+   "changed_leaves": {
+    "de": 80,
+    "fr": 78,
+    "it": 75
+   },
+   "global_replacement": [],
+   "findings": [
+    {
+     "kind": "unexplainedChange",
+     "lang": "de",
+     "art": "34",
+     "path": "1/e",
+     "before": "die Informationen, über welche Drittstaatsangehörige, deren Daten im EES aufgezeichnet werden, zu unterrichten sind (Art. 50 Abs. 4);",
+     "after": "Weisungen zur Erteilung von Visa an den Schengen-Aussengrenzen an Seeleute (Art. 36 Abs. 2a);"
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "de",
+     "art": "34",
+     "path": "1/intro",
+     "before": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zur Verordnung (EU) 2017/2226, sofern sie völkerrechtliche Verträge von beschränkter Tragweite im Sinne von Artikel 7a des Regierungs- und Verwaltungsorganisationsgesetzes vom 21. März 1997 (RVOG) darstellen und Folgendes regeln:",
+     "after": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zum Visakodex, sofern sie völkerrechtliche Verträge von beschränkter Tragweite im Sinne von Artikel 7a RVOG darstellen und sofern die Durchführungsrechtsakte gestützt auf die nachfolgend genannten Artikel und Absätze des Visakodex erlassen wurden und Folgen […]"
+    }
+   ]
+  },
+  {
+   "sr": "941.101",
+   "prev": "2019-01-01",
+   "next": "2021-03-01",
+   "acts": [
+    "eli/oc/2021/46"
+   ],
+   "skipped": [
+    "de: no instructions readable in eli/oc/2021/46 (no XML)",
+    "fr: no instructions readable in eli/oc/2021/46 (no XML)",
+    "it: no instructions readable in eli/oc/2021/46 (no XML)"
+   ],
+   "instruction_leaves": {
+    "de": 0,
+    "fr": 0,
+    "it": 0
+   },
+   "changed_leaves": {
+    "de": 11,
+    "fr": 13,
+    "it": 13
+   },
+   "global_replacement": [],
+   "findings": []
+  },
+  {
+   "sr": "831.441.1",
+   "prev": "2026-08-01",
+   "next": "2027-01-01",
+   "acts": [
+    "eli/oc/2026/547",
+    "eli/oc/2026/615"
+   ],
+   "skipped": [],
+   "instruction_leaves": {
+    "de": 5,
+    "fr": 5,
+    "it": 5
+   },
+   "changed_leaves": {
+    "de": 4,
+    "fr": 4,
+    "it": 4
+   },
+   "global_replacement": [],
+   "findings": [
+    {
+     "kind": "notApplied",
+     "lang": "fr",
+     "art": "5",
+     "path": "p",
+     "expected": "4ca01d672b",
+     "actual": "79773d85fb",
+     "oc": "eli/oc/2026/547",
+     "ref": "Art. 5 Adaptation à l'AVS",
+     "text": "Les montants-limites fixés aux art. 2, 7, 8et 46 LPP sont adaptés comme suit: Anciens montants Francs Nouveaux montants Francs 22680 23040 26460 26880 90720 92160 3780 3840",
+     "got": "Les montants-limites fixés aux art. 2, 7, 8et 46 LPP sont adaptés comme suit: Anciens montants Francs Nouveaux montants Francs 22680 2026 26460 26880 90720 92160 3780 3840"
+    }
+   ]
+  },
+  {
+   "sr": "173.32",
+   "prev": "2026-11-01",
+   "next": "2027-01-01",
+   "acts": [
+    "eli/oc/2026/232"
+   ],
+   "skipped": [],
+   "instruction_leaves": {
+    "de": 6,
+    "fr": 6,
+    "it": 6
+   },
+   "changed_leaves": {
+    "de": 3,
+    "fr": 3,
+    "it": 4
+   },
+   "global_replacement": [],
+   "findings": [
+    {
+     "kind": "unexplainedChange",
+     "lang": "it",
+     "art": "23",
+     "path": "2/b",
+     "before": "gli articoli 29, 31e 41 della legge federale del 25 settembre 2015 sulle attività informative (LAIn);",
+     "after": "la non entrata nel merito di impugnazioni manifestamente inammissibili;"
+    }
+   ]
+  },
+  {
+   "sr": "814.201",
+   "prev": "2025-12-01",
+   "next": "2028-01-01",
+   "acts": [
+    "eli/oc/2019/287/text"
+   ],
+   "skipped": [
+    "de: no instructions readable in eli/oc/2019/287 (no XML)",
+    "fr: no instructions readable in eli/oc/2019/287 (no XML)",
+    "it: no instructions readable in eli/oc/2019/287 (no XML)"
+   ],
+   "instruction_leaves": {
+    "de": 0,
+    "fr": 0,
+    "it": 0
+   },
+   "changed_leaves": {
+    "de": 0,
+    "fr": 25,
+    "it": 0
+   },
+   "global_replacement": [],
+   "findings": [
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cquater",
+     "path": "1/a",
+     "before": "une végétation qui se développe naturellement et se régénère spontanément;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cquater",
+     "path": "1/b",
+     "before": "des processus dynamiques caractéristiques;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cquater",
+     "path": "1/c",
+     "before": "des structures caractéristiques, telles que des bancs de gravier, des berges naturelles et variables et du bois mort.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cquater",
+     "path": "1/intro",
+     "before": "Les eaux et l'espace réservé aux eaux doivent être aménagés et entretenus de manière que les biotopes typiques de la station soient préservés ou puissent se développer. Les biotopes typiques de la station reposent sur:",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cquater",
+     "path": "2",
+     "before": "Lors de l'aménagement et de l'entretien des eaux et de l'espace réservé aux eaux, il faut contrer le réchauffement excessif de ces dernières. Il convient notamment d'en favoriser l'ombrage naturel.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cquater",
+     "path": "heading",
+     "before": "Aménagement et entretien écologiques",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cter",
+     "path": "heading",
+     "before": "Respect ou rétablissement du tracé naturel",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "41cter",
+     "path": "p",
+     "before": "Lors d'interventions dans les eaux superficielles, il y a lieu, si possible, de respecter ou de rétablir le tracé naturel du cours d'eau, qui se caractérise par sa position dans le profil en travers de la vallée, sa pente longitudinale, la forme de son lit, la largeur du fond de son lit ainsi que ses structures morphologiques et ses processus dynamiques.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "1",
+     "before": "Seuls sont imputables les coûts effectifs et directement nécessaires à l'accomplissement approprié de la tâche subventionnée.",
+     "after": "Ne sont imputables que les coûts effectifs et directement nécessaires à l'accomplissement approprié de la tâche subventionnée. Ils comprennent également les coûts d'installations pilotes et, dans le cas des revitalisations d'eaux, les coûts engendrés par l'achat des terrains nécessaires."
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "2",
+     "before": "",
+     "after": "Ne sont en particulier pas imputables les taxes et les impôts."
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "2/a",
+     "before": "de la mise en place d'installations et d'équipements servant à l'élimination de l'azote;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "2/b",
+     "before": "des mesures servant à l'élimination des composés traces organiques;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "2/c",
+     "before": "de la mise en place et de l'exploitation d'installations pilotes pour mettre en œuvre des mesures servant à l'élimination de l'azote ou des composés traces organiques;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "2/d",
+     "before": "de la mise en place d'égouts au lieu d'installations et d'équipements servant à l'élimination de l'azote ou des composés traces organiques.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "2/intro",
+     "before": "Sont imputables pour le versement des indemnités visées aux art. 52et 52a les coûts:",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "3",
+     "before": "Ne sont pas imputables au titre des indemnités visées aux art. 52et 52a en particulier les taxes et les impôts ainsi que les coûts de l'acquisition de terrain.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "4/a",
+     "before": "de la réalisation des études de base et de la planification des mesures;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "4/b",
+     "before": "de l'exécution et de la mise en œuvre;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "4/c",
+     "before": "de l'acquisition de terrain, de l'établissement de servitudes et de l'expropriation formelle et matérielle;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "4/d",
+     "before": "du bornage.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "4/intro",
+     "before": "Sont imputables pour le versement des indemnités visées à l'art. 54b les coûts:",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "5/a",
+     "before": "les taxes perçues;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "5/b",
+     "before": "les coûts des plus-values importantes générées par les mesures, indépendamment de la revitalisation;",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "5/c",
+     "before": "les dépenses administratives.",
+     "after": ""
+    },
+    {
+     "kind": "unexplainedChange",
+     "lang": "fr",
+     "art": "58",
+     "path": "5/intro",
+     "before": "Ne sont pas imputables au titre des indemnités visées à l'art. 54b en particulier:",
+     "after": ""
+    }
+   ]
+  }
+ ]
+}
