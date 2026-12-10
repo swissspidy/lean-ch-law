@@ -305,9 +305,11 @@ def test_t4_production_explorer_readiness_audit(explorer_html, repo_root: Path):
     assert "</html>" in explorer_html.lower()
     assert "fedlex.data.admin.ch" not in explorer_html
     assert "https://www.fedlex.admin.ch/eli/cc/" in explorer_html
-    assert DARK_MODE_CONFIG_RE.search(explorer_html), (
-        "docs/index.html must configure Tailwind darkMode for [data-theme=\"dark\"]"
+    assert DARK_MODE_CONFIG_RE.search((repo_root / "tailwind.config.js").read_text(encoding="utf-8")), (
+        "tailwind.config.js must configure Tailwind darkMode for [data-theme=\"dark\"]"
     )
+    assert 'href="assets/explorer.css"' in explorer_html and (repo_root / "docs" / "assets" / "explorer.css").exists()
+    assert "cdn.tailwindcss.com" not in explorer_html
     assert "localStorage" in explorer_html
     for aria_tok in ('role="tablist"', 'role="tab"', 'role="tabpanel"', "aria-selected"):
         assert aria_tok in explorer_html
