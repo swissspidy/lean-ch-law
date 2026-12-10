@@ -1,0 +1,83 @@
+{
+ "periods": [
+  {
+   "start": "2021-01-01",
+   "eli": "eli/cc/2020/819",
+   "min_pension": {
+    "de": 1195,
+    "fr": 1195,
+    "it": 1195
+   }
+  },
+  {
+   "start": "2023-01-01",
+   "eli": "eli/cc/2022/604",
+   "min_pension": {
+    "de": 1225,
+    "fr": 1225,
+    "it": 1225
+   }
+  },
+  {
+   "start": "2025-01-01",
+   "eli": "eli/cc/2024/463",
+   "min_pension": {
+    "de": 1260,
+    "fr": 1260,
+    "it": 1260
+   }
+  },
+  {
+   "start": "2027-01-01",
+   "eli": "eli/cc/2026/542",
+   "min_pension": {
+    "de": 1280,
+    "fr": 1280,
+    "it": 1280
+   }
+  }
+ ],
+ "instances": 549,
+ "violations": [
+  {
+   "rule": "linear",
+   "site": "SR 831.441.1 (BVV 2) Art. 5: entry threshold",
+   "lang": "fr",
+   "date": "2027-01-01",
+   "args": [
+    2026,
+    3,
+    4,
+    30720
+   ],
+   "text": "Les montants-limites fixés aux art. 2, 7, 8et 46 LPP sont adaptés comme suit: Anciens montants Francs Nouveaux montants Francs 22680 2026 26460 26880 90720 92160 3780 3840"
+  }
+ ],
+ "gaps": [
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2021-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [de, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [fr, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2022-01-01]: no base amount",
+  "SR 831.441.1 (BVV 2) Art. 5 [it, 2022-01-01]: no base amount"
+ ],
+ "other_ordinances": []
+}

@@ -1,0 +1,1023 @@
+#!/usr/bin/env python3
+"""Check Fedlex consolidations against the amendments they claim to incorporate (DE/FR/IT).
+
+A consolidation step is a pair of consecutive consolidated versions of one SR act (``prev`` -> ``next``).
+Fedlex's legal analysis records which amending acts of the Official Compilation (AS/RO/RU) the ``next``
+version takes into account (``jolux:impactConsolidatedBy``), and where in each amending act the instructions
+for this SR stand (``jolux:impactFromLegalResource``, e.g. ``oc/2026/240/lvl_I``). The amending act's Akoma
+Ntoso XML marks every instruction up as a ``<mod>``: a modification reference ("Art. 34b Abs. 1 Bst. e") and
+the new text as a ``<quotedStructure>`` whose element ids (``para_1/lbl_e``) are the ids the consolidation
+uses for the same provision.
+
+For every step and language the checker extracts two facts:
+
+* instruction leaves: each smallest identified unit of new text an amendment enacts (a paragraph, a list
+  introduction, a letter), the article it lands in, and a fingerprint of its text in the amending act and in
+  the ``next`` consolidation (or that the consolidation lacks it);
+* changed leaves: each smallest identified unit whose text differs between ``prev`` and ``next``.
+
+``ChLaw/Kernel/Consolidation.lean`` defines what the two facts must satisfy, and the emitted
+``ChLaw/Consolidation/Steps.lean`` proves the exact list of violations of every checked step by ``decide``:
+
+* ``notApplied``: the consolidation does not carry an instruction's text where the instruction puts it;
+* ``unexplainedChange``: the consolidation changed text that no instruction of the step covers.
+
+Fingerprints are taken after the same normalisation on both sides: footnotes, labels and ``[tab]`` markers are
+removed, spaces are unified and spaces inside numbers dropped, and the closing punctuation or conjunction of
+a list item (which consolidations adjust when an item is added after it) is ignored. Everything else counts,
+so "2026" in place of "23 040" is a difference.
+
+Usage:
+    python3 tools/check_consolidations.py              # the configured steps (tools/consolidation_steps.json)
+    python3 tools/check_consolidations.py --future --out results/consolidation_future.json
+        # every scheduled step of every act; leads only, written to that JSON file and never to the
+        # committed results or Steps.lean
+"""
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+import unicodedata
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch_fedlex import UA, sparql  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "data" / "consol"
+STEPS_CFG = ROOT / "tools" / "consolidation_steps.json"
+OUT_JSON = ROOT / "results" / "consolidation_check.json"
+OUT_LEAN = ROOT / "ChLaw" / "Consolidation" / "Steps.lean"
+
+A = "{http://docs.oasis-open.org/legaldocml/ns/akn/3.0}"
+FEDLEX = "https://fedlex.data.admin.ch/"
+LANGS = ("de", "fr", "it")
+LANG_URI = {
+    "de": "http://publications.europa.eu/resource/authority/language/DEU",
+    "fr": "http://publications.europa.eu/resource/authority/language/FRA",
+    "it": "http://publications.europa.eu/resource/authority/language/ITA",
+}
+URI_LANG = {v: k for k, v in LANG_URI.items()}
+JOLUX = "PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>\n"
+
+# An instruction leaf that enacts nothing in this language ("Betrifft nur den französischen Text").
+LANG_ONLY_RE = re.compile(
+    r"^(betrifft nur|betrifft lediglich|ne concerne que|concerne (?:uniquement|seulement)|"
+    r"concerne(?:rne)? (?:soltanto|unicamente|solo)|riguarda (?:soltanto|unicamente|solo))\b",
+    re.IGNORECASE,
+)
+REPEAL_RE = re.compile(r"^(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORECASE)
+REPEAL_TAIL_RE = re.compile(r"(?:^|\s)(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORECASE)
+OMITTED_RE = re.compile(r"^[0-9a-z]{0,6}\s*[.…\s]*$")  # "…", "7...": a unit left out of the quotation
+# A unit an instruction only renumbers ("Bisheriger Abs. 1quater"): its text is the old one, not quoted.
+RENUMBER_RE = re.compile(r"^(bisherige[rs]?|ancien(?:ne)?|ex|attuale|previgente)\s+(abs|al|cpv|art|bst|let|lett|ziff|ch|n)\b",
+                         re.IGNORECASE)
+# An instruction that replaces a term throughout the act ("Ersatz eines Ausdrucks"): its changes are not
+# localised by the instruction, so a step with one is not checked for unexplained changes in that language.
+GLOBAL_RE = re.compile(
+    r"(ersatz (?:eines|von) ausdr|ersetzung von ausdr|ausdruck .* wird .* ersetzt|"
+    r"remplacement (?:d.une expression|d.expressions|de termes|d.un terme)|"
+    r"sostituzione (?:di (?:un.)?espression|di termin))",
+    re.IGNORECASE,
+)
+ART_REF_RE = re.compile(r"^\s*(?:art\.?|article|articolo)\s*([0-9]+[a-z]?(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?)",
+                        re.IGNORECASE)
+ITEM_TAIL_RE = re.compile(r"(?:[;,.:]|\s(?:und|oder|sowie|et|ou|e|o|ovvero|nonché))+\s*$", re.IGNORECASE)
+
+
+# --------------------------------------------------------------------------------------------- fetching
+
+class FetchError(RuntimeError):
+    """A download that failed for a reason other than the file not existing (network, server error)."""
+
+
+def http_get(url: str, dest: Path, missing_ok: bool = False) -> Path:
+    """Fetch `url` into the cache. A file Fedlex lists but does not serve (404/410) returns None when
+    `missing_ok` (a permanent gap the caller reports); every other failure raises `FetchError`, so that a
+    transient error fails the step instead of passing for missing data."""
+    if dest.exists() and dest.stat().st_size > 0:
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        if missing_ok and e.code in (404, 410):
+            print(f"  ! {url}: {e}", file=sys.stderr)
+            return None
+        raise FetchError(f"{url}: {e}") from e
+    except Exception as e:  # noqa: BLE001 - network errors, timeouts
+        raise FetchError(f"{url}: {e}") from e
+    if not data:
+        raise FetchError(f"{url}: empty response")
+    write_atomic(dest, data)
+    return dest
+
+
+def write_atomic(dest: Path, data: bytes) -> None:
+    """Write `dest` so that a concurrent reader sees either no file or the complete one."""
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".part")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp, dest)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def cached_json(name: str, fn):
+    p = CACHE / "sparql" / f"{name}.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    v = fn()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(p, json.dumps(v, ensure_ascii=False, indent=1).encode())
+    return v
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^0-9A-Za-z]+", "_", s).strip("_")
+
+
+def versions(cc: str) -> dict[str, dict[str, str]]:
+    """Consolidated versions of an act: date (YYYY-MM-DD) -> language -> XML URL."""
+    def q():
+        return sparql(JOLUX + f"""
+SELECT ?dateApp ?lang ?xmlUrl WHERE {{
+  ?cons jolux:isMemberOf <{cc}> .
+  ?cons jolux:dateApplicability ?dateApp .
+  ?cons jolux:isRealizedBy ?expr . ?expr jolux:language ?lang .
+  ?expr jolux:isEmbodiedBy ?m . ?m jolux:userFormat <https://fedlex.data.admin.ch/vocabulary/user-format/xml> .
+  ?m jolux:isExemplifiedBy ?xmlUrl .
+}}""")
+    out: dict[str, dict[str, str]] = {}
+    for r in cached_json("versions_" + slug(cc), q):
+        lang = URI_LANG.get(r["lang"])
+        if lang:
+            # several manifestations of one version (…-xml.xml, …-xml-1.xml): the last upload wins
+            cur = out.setdefault(r["dateApp"][:10], {}).get(lang)
+            if cur is None or r["xmlUrl"] > cur:
+                out[r["dateApp"][:10]][lang] = r["xmlUrl"]
+    return out
+
+
+def impacts(cc: str) -> list[dict]:
+    """Every legal-analysis impact on the act: target, the version that consolidates it, the language(s) it
+    concerns, its type, and the place in the amending act where its instructions stand."""
+    def q():
+        return sparql(JOLUX + f"""
+SELECT ?to ?cby ?type ?from (GROUP_CONCAT(DISTINCT ?lang; separator=" ") AS ?langs) WHERE {{
+  ?i jolux:impactToLegalResource ?to .
+  FILTER(STRSTARTS(STR(?to), "{cc}/"))
+  ?i jolux:impactConsolidatedBy ?cby .
+  ?i jolux:legalResourceImpactHasType ?type .
+  ?i jolux:impactFromLegalResource ?from .
+  OPTIONAL {{ ?i jolux:language ?lang }}
+}} GROUP BY ?to ?cby ?type ?from""", timeout=300)
+    rows = cached_json("impacts_" + slug(cc), q)
+    out = []
+    for r in rows:
+        m = re.search(r"/(\d{8})$", r["cby"])
+        if not m:
+            continue
+        d = m.group(1)
+        out.append({
+            "to": r["to"][len(cc) + 1:],
+            "date": f"{d[:4]}-{d[4:6]}-{d[6:]}",
+            "type": r["type"].rsplit("/", 1)[-1],
+            "from": r["from"],
+            "langs": sorted(URI_LANG[u] for u in r.get("langs", "").split() if u in URI_LANG) or list(LANGS),
+        })
+    return out
+
+
+def oc_xml(oc: str, lang: str) -> Path | None:
+    def q():
+        return sparql(JOLUX + f"""
+SELECT ?lang ?url WHERE {{ <{oc}> jolux:isRealizedBy ?e . ?e jolux:language ?lang .
+  ?e jolux:isEmbodiedBy ?m . ?m jolux:userFormat <https://fedlex.data.admin.ch/vocabulary/user-format/xml> .
+  ?m jolux:isExemplifiedBy ?url }}""")
+    rows = cached_json("oc_" + slug(oc[len(FEDLEX):]), q)
+    urls = sorted(r["url"] for r in rows if URI_LANG.get(r["lang"]) == lang)
+    if not urls:
+        return None
+    return http_get(urls[-1], CACHE / "oc" / slug(oc[len(FEDLEX):]) / f"{lang}.xml", missing_ok=True)
+
+
+# --------------------------------------------------------------------------------------------- text
+
+def norm_text(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s)
+    s = s.replace("[tab]", " ").replace("’", "'").replace("‘", "'").replace("`", "'")
+    s = s.replace("« ", "«").replace(" »", "»")
+    s = re.sub(r"[    ]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", s)  # 23 040 -> 23040 (also "10 980francs")
+    s = re.sub(r"(?<=\d)'(?=\d{3}(?!\d))", "", s)  # 23'040 -> 23040
+    s = re.sub(r"(?<=\d)(?=(?:francs?|franchi|franken)\b)", " ", s, flags=re.IGNORECASE)  # "980francs"
+    s = re.sub(r"(?<=\d) (?=[a-z]{1,2}\b)", "", s)  # Art. 65 a -> Art. 65a (italic suffix markup)
+    s = re.sub(r"\s+([,;:.)])", r"\1", s)
+    s = re.sub(r"([(])\s+", r"\1", s)
+    return s
+
+
+INLINE_TAGS = {A + t for t in ("inline", "i", "b", "u", "span")}  # not <sup>: it carries labels
+
+
+def own_text(e: ET.Element, skip_heading: bool = False) -> str:
+    """Text of an element without footnotes, labels, and sub-elements that carry their own eId."""
+    out: list[str] = []
+
+    def add(t: str | None, glue: bool):
+        # text inside or right after inline markup continues the word: Fedlex splits words across
+        # <inline> elements ("Frank</inline><inline>en"); elsewhere an element boundary separates words
+        if t:
+            out.append(t if glue or not out else " " + t)
+
+    def walk(x: ET.Element, top: bool):
+        inline = not top and x.tag in INLINE_TAGS
+        if not top:
+            if (x.tag in (A + "authorialNote", A + "num", A + "subheading") or x.get("eId")
+                    or (skip_heading and x.tag == A + "heading")):
+                add(x.tail, False)
+                return
+        add(x.text, inline)
+        for c in x:
+            walk(c, False)
+        if not top:
+            add(x.tail, inline)
+
+    walk(e, True)
+    return norm_text("".join(out))
+
+
+def fp(s: str) -> str:
+    return hashlib.sha256(s.encode()).hexdigest()[:10]
+
+
+def leaf_key(t: str) -> str:
+    return ITEM_TAIL_RE.sub("", t).strip()
+
+
+ABBR_RE = re.compile(r"\b([A-ZÄÖÜ][A-Za-zÄÖÜ]*[A-ZÄÖÜ][A-Za-zÄÖÜ]*)\b")
+
+
+def editorially_equal(enacted: str, consolidated: str) -> bool:
+    """Whether the consolidation differs from the enacted text only by spelling out an abbreviation at its
+    first use ("des BAZG" -> "des Bundesamts für Zoll und Grenzsicherheit (BAZG)", "de l'OFDF" -> "de
+    l'Office fédéral de la douane et de la sécurité des frontières (OFDF)"), which Fedlex does when the
+    abbreviation is introduced in another provision of the act."""
+    a, b = leaf_key(enacted), leaf_key(consolidated)
+    if a == b or a.casefold() == b.casefold():
+        return True  # a change of case only ("PUBLICA" -> "Publica") is editorial
+    squash = lambda x: re.sub(r"\s+", " ", x).strip()
+    for abbr in set(ABBR_RE.findall(a)):
+        tag = f"({abbr})"
+        i = b.find(tag)
+        if i < 0 or tag in a:
+            continue
+        tail = b[i + len(tag):]
+        for j in range(max(0, i - 160), i):
+            if j == 0 or b[j - 1] in " '\u2019":
+                if squash(b[:j] + abbr + tail) == squash(a):
+                    return True
+    return False
+
+
+def running_text(leaves: dict[str, str]) -> str:
+    """An article's text in document order, with paragraph labels run into the text dropped."""
+    t = " ".join(v for k, v in leaves.items() if k != "heading")
+    t = re.sub(r"(?:^|(?<=[.;:]) )\d+[a-z]* (?=[A-ZÀ-Ý])", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def num_text(e: ET.Element | None) -> str:
+    """Text of a `<num>` element without its footnotes."""
+    if e is None:
+        return ""
+    out = [e.text or ""]
+    for c in e:
+        if c.tag != A + "authorialNote":
+            out.append("".join(c.itertext()))
+        out.append(c.tail or "")
+    return "".join(out)
+
+
+ART_NUM_RE = re.compile(r"^\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|"
+                        r"undecies|duodecies|terdecies|quaterdecies|quindecies|sexdecies|septdecies)?(?![a-z])")
+
+
+def art_num_norm(s: str) -> str:
+    s = norm_text(s).lower()
+    s = re.sub(r"^(art\.?|article|articolo)\s*", "", s)
+    s = re.sub(r"\s+", "", s).rstrip(".")
+    m = ART_NUM_RE.match(s)
+    return m.group(0) if m else s  # a footnote run into the label ("2nouvelle teneur selon …") is dropped
+
+
+def path_of(rel_eid: str) -> str:
+    """An element id below an article (``para_1/lbl_e``, ``para/listintro``, ``para_2_bis``) in the form used
+    by the rest of the project: ``1/e``, ``p/intro``, ``2bis``."""
+    out = []
+    for seg in re.sub(r"\s+", "", rel_eid).split("/"):
+        if seg == "para":
+            out.append("p")
+        elif seg.startswith("para_"):
+            out.append(seg[5:].replace("_", ""))
+        elif seg.startswith("lbl_"):
+            out.append(seg[4:].replace("_", ""))
+        elif seg == "listintro":
+            out.append("intro")
+        else:
+            out.append(seg.replace("_", ""))
+    return "/".join(out)
+
+
+# --------------------------------------------------------------------------------------------- consolidations
+
+def article_leaves(art: ET.Element) -> dict[str, str]:
+    eid = art.get("eId") or ""
+    leaves: dict[str, str] = {}
+    for e in art.iter():
+        sub = e.get("eId")
+        if e is art or not sub or not sub.startswith(eid + "/"):
+            continue
+        t = own_text(e)
+        if t:
+            leaves[path_of(sub[len(eid) + 1:])] = t
+    h = art.find(A + "heading")
+    if h is not None:
+        t = own_text(h)
+        if t:
+            leaves["heading"] = t
+    body = own_text(art, skip_heading=True)
+    if body:
+        leaves["text"] = body  # text directly under the article (an article without identified paragraphs)
+    return leaves
+
+
+def parse_consolidation(path: Path) -> dict:
+    """Articles of one consolidated version: number -> {eid, leaves: {path -> text}}."""
+    root = ET.parse(path).getroot()
+    arts: dict[str, dict] = {}
+    for art in root.iter(A + "article"):
+        eid = art.get("eId") or ""
+        num = art_num_norm(num_text(art.find(A + "num")))
+        if not eid or not num or eid.startswith("mod_"):
+            continue
+        # transitional provisions of amendments repeat article numbers: the main text (first) wins
+        arts.setdefault(num, {"eid": eid, "leaves": article_leaves(art)})
+    return arts
+
+
+# --------------------------------------------------------------------------------------------- amendments
+
+def find_by_eid(root: ET.Element, eid: str) -> ET.Element | None:
+    for e in root.iter():
+        if e.get("eId") == eid:
+            return e
+    return None
+
+
+QUAL_WORDS_DE = ("abs", "absatz", "bst", "buchstabe", "ziff", "sachüberschrift", "einleitungssatz", "fussnote",
+                 "satz", "schlussteil", "gliederungstitel", "und", "sowie", "zweiter", "erster", "dritter",
+                 "vierter", "letzter", "betrifft", "einleitung")
+HEADING_RE = re.compile(r"\b(sachüberschrift|titre|rubrica)\b", re.IGNORECASE)
+_PNUM = r"[0-9]+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?"
+# "Abs. 2", and lists "Abs. 2 und 3", "al. 2, 4 et 5"
+PARA_RE = re.compile(rf"\b(?:abs\.|absatz|al\.|alinéa|cpv\.|capoverso)\s*({_PNUM}(?:\s*(?:,|\bund\b|\bet\b|\be\b)\s*{_PNUM}(?![.\d])(?!\d*\s*(?:e|a|ème|er)?\s*(?:phrase|satz|frase|periodo)))*)",
+                     re.IGNORECASE)
+INTRO_RE = re.compile(r"\b(?:einleitungssatz|phrase introductive|frase introduttiva)\b", re.IGNORECASE)
+LBL_RE = re.compile(r"\b(?:bst\.|buchstabe|let\.|lett\.|lettera)\s*([a-z](?:\s*(?:bis|ter|quater|quinquies))?)\b", re.IGNORECASE)
+
+
+def ref_coverage(ref_text: str) -> tuple[str, bool, list[str]]:
+    """Article number, whether the instruction replaces the whole article, and the paths the reference names.
+
+    A reference that is an article number followed by a capitalised heading ("Art. 29 Flugplätze, die …")
+    or by nothing replaces the whole article; qualifiers name parts of it ("Art. 35 Abs. 3 Bst. c")."""
+    m = ART_REF_RE.match(ref_text)
+    if not m:
+        return "", False, []
+    art = art_num_norm(m.group(1))
+    rest = ref_text[m.end():].strip()
+    first = re.split(r"[\s,]+", rest, maxsplit=1)[0].rstrip(".").lower() if rest else ""
+    whole = (not rest) or (rest[0].isupper() and first not in QUAL_WORDS_DE)
+    paths: list[str] = []
+    if HEADING_RE.search(rest):
+        paths.append("heading")
+    # pair each letter with the paragraph named before it
+    tokens = sorted([(x.start(1) + i, "para", n) for x in PARA_RE.finditer(rest)
+                     for i, n in enumerate(re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b)\s*", x.group(1)))]
+                    + [(x.start(), "lbl", x.group(1)) for x in LBL_RE.finditer(rest)]
+                    + [(x.start(), "lbl", "intro") for x in INTRO_RE.finditer(rest)])
+    cur = ""
+    paras: list[str] = []
+    lettered: set[str] = set()
+    for _, kind, val in tokens:
+        val = re.sub(r"\s+", "", val).lower()
+        if kind == "para":
+            cur = val
+            paras.append(val)
+        else:
+            lettered.add(cur)
+            paths.append(f"{cur or 'p'}/{val}")
+    # "Abs. 3 Bst. c" names letter c only; the paragraph is the letter's context, not covered as a whole
+    paths += [x for x in paras if x not in lettered]
+    return art, whole, paths
+
+
+AMEND_INTRO_RE = re.compile(r"(geändert|ergänzt|modifiée?s?|complétée?s?|modificat[oaie]|completat[oaie])", re.IGNORECASE)
+
+
+def mods_by_act(scope: ET.Element) -> list[tuple[str, ET.Element]]:
+    """The `<mod>` elements under `scope` in document order, each with the SR number of the act it amends:
+    the act an introductory sentence names ("Das Verwaltungsgerichtsgesetz vom 17. Juni 2005 wird wie folgt
+    geändert", with its SR number in a footnote) governs the instructions that follow it."""
+    out: list[tuple[str, ET.Element]] = []
+    cur = ""
+
+    def rs_of(e: ET.Element) -> str:
+        for r in e.iter(A + "ref"):
+            rs = next((v for k, v in r.attrib.items() if k.endswith("}rs") or k == "rs"), "")
+            if rs:
+                return rs
+        return ""
+
+    def walk(e: ET.Element):
+        nonlocal cur
+        if e.tag == A + "mod":
+            out.append((cur, e))
+            return
+        h = e.find(A + "heading")
+        if e.tag == A + "level" and h is not None and rs_of(h):
+            # an entry of an annex that amends several acts ("3. Verwaltungsgerichtsgesetz vom 17. Juni 2005")
+            saved, cur = cur, rs_of(h)
+            for c in e:
+                walk(c)
+            cur = saved
+            return
+        if e.tag == A + "p":
+            txt = "".join(e.itertext())
+            if AMEND_INTRO_RE.search(txt) and not e.findall(".//" + A + "mod"):
+                cur = rs_of(e) or cur
+        for c in e:
+            walk(c)
+
+    walk(scope)
+    return out
+
+
+SECTION_ARTS_RE = re.compile(r"\((?:Art\.?|art\.?|articles?|articoli|artt?\.)\s*([^)]*)\)")
+
+
+def is_article_list(ref_text: str) -> bool:
+    """Whether a reference is a bare list or range of whole articles ("Art. 18 und 19", "Art. 26–28")."""
+    return bool(re.match(r"^\s*(?:art\.?|article|articolo|artt?\.)\s*[0-9]+[a-z]*(?:bis|ter|quater)?"
+                         r"(?:\s*(?:[–-]|und|et|e|sowie|,)\s*[0-9]+[a-z]*(?:bis|ter|quater)?)+\s*$",
+                         ref_text, re.IGNORECASE))
+
+
+def section_articles(ref_text: str) -> list[str]:
+    """Articles a reference to a part of the act lists in parentheses, ranges expanded over whole numbers
+    ("Art. 47–49" -> 47, 48, 49; "Art. 10a und 10b" -> 10a, 10b)."""
+    m = SECTION_ARTS_RE.search(ref_text) or re.match(r"^\((?:art\.?|article|articolo|artt?\.)\s*([^)]*)\)$",
+                                                     ref_text, re.IGNORECASE)
+    if not m:
+        return []
+    out: list[str] = []
+    for piece in re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*", m.group(1)):
+        r = re.match(r"^(\d+)([a-z]*)\s*[–-]\s*(\d+)([a-z]*)$", piece.strip())
+        if r and not r.group(2) and not r.group(4):
+            out += [str(n) for n in range(int(r.group(1)), int(r.group(3)) + 1)]
+        elif r:
+            out += [art_num_norm(r.group(1) + r.group(2)), art_num_norm(r.group(3) + r.group(4))]
+        elif re.match(r"^\d+[a-z]*(?:bis|ter|quater)?$", piece.strip()):
+            out.append(art_num_norm(piece))
+    return out
+
+
+def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
+    """Instructions for SR `sr` under the amending act's element `fragment` (e.g. ``lvl_I``): for each `<mod>`
+    the target article(s), the parts it covers, and the leaves of its quoted new text."""
+    root = ET.parse(oc_path).getroot()
+    scope = find_by_eid(root, fragment) if fragment else None
+    if scope is None:
+        scope = root
+    found = mods_by_act(scope)
+    if any(a == sr for a, _ in found):
+        found = [(a, m) for a, m in found if a == sr]
+    elif scope is root:
+        # the fragment Fedlex names is not an element id of this act ("annex_", "lvl_II+2") and no
+        # instruction names the act: which instructions are its own cannot be told, so none are used
+        found = []
+    elif any(a for a, _ in found):
+        found = [(a, m) for a, m in found if a == ""]  # instructions for other acts only
+    mods = []
+    for _, mod in found:
+        ref = next((r for r in mod.iter(A + "ref")
+                    if any(k.endswith("role") and v == "modification-reference" for k, v in r.attrib.items())), None)
+        ref_text = norm_text("".join(ref.itertext())) if ref is not None else ""
+        qs = mod.find(A + "quotedStructure")
+        mod_text = norm_text("".join(mod.itertext()))
+        rest = mod_text.replace(ref_text, "", 1).strip(" .:;")
+        repeal = bool(REPEAL_RE.match(rest) or REPEAL_TAIL_RE.search(rest)) and qs_has_no_text(mod)
+        entry = {"ref": ref_text, "global": bool(GLOBAL_RE.search(mod_text)), "targets": [], "repeal": repeal}
+        art, whole, paths = ref_coverage(ref_text)
+        if not art:
+            # a part of the act replaced or repealed as a whole: "6. Kapitel 2. Abschnitt (Art. 47 und 48)"
+            for listed in section_articles(ref_text):
+                entry["targets"].append({"art": listed, "whole": True, "paths": [], "leaves": {}})
+        arts_in_qs = list(qs.iter(A + "article")) if qs is not None else []
+        if arts_in_qs:
+            for a in arts_in_qs:
+                num = art_num_norm(num_text(a.find(A + "num"))) or art
+                entry["targets"].append({"art": num, "whole": True, "paths": [],
+                                         "leaves": article_leaves(a)})
+        elif art and is_article_list(ref_text):
+            # several whole articles ("Art. 18 und 19", "Art. 26–28"): replaced or repealed as a whole
+            for listed in section_articles("(" + ref_text + ")"):
+                entry["targets"].append({"art": listed, "whole": True, "paths": [], "leaves": {}})
+        elif art:
+            leaves = mod_leaves(qs) if qs is not None else {}
+            entry["targets"].append({"art": art, "whole": whole or not (leaves or paths), "paths": paths,
+                                     "leaves": leaves})
+        mods.append(entry)
+    return mods
+
+
+def mod_leaves(qs: ET.Element) -> dict[str, str]:
+    """The units an instruction quotes, by path ("3/c" from eId "mod_u1/para_3/lbl_c"), with their own text.
+    A unit without text of its own (the paragraph wrapping a replaced letter, a list container) is
+    structure, not enacted text: it is left out, so that it covers neither itself nor the sub-units the
+    instruction does not quote."""
+    leaves: dict[str, str] = {}
+    for e in qs.iter():
+        m = re.search(r"(?:^|/)mod_[^/]*/(.+)$", e.get("eId") or "")
+        if m:
+            leaves[path_of(m.group(1))] = own_text(e)
+    return {p: t for p, t in leaves.items() if t}
+
+
+def qs_has_no_text(mod: ET.Element) -> bool:
+    """Whether the instruction quotes no new text (a bare "Aufgehoben" aside)."""
+    qs = mod.find(A + "quotedStructure")
+    if qs is None:
+        return True
+    pieces = [t for t in (own_text(e).strip(" .") for e in qs.iter() if e.get("eId")) if t]
+    return all(REPEAL_RE.match(t) for t in pieces)
+
+
+def article_repealed(cons_art: dict | None) -> bool:
+    """Whether a consolidated article is gone or stands only as "Aufgehoben"."""
+    if cons_art is None:
+        return True
+    body = [t for pth, t in cons_art["leaves"].items() if pth != "heading" and t and not OMITTED_RE.match(t)]
+    return all(REPEAL_RE.match(t.strip()) for t in body)
+
+
+def leaf_fingerprints(enacted: str, got: str | None) -> tuple[str, str | None]:
+    """Fingerprints of an instruction leaf and of the consolidation's text at the same place."""
+    if REPEAL_RE.match(enacted):
+        if got is None or REPEAL_RE.match(got) or OMITTED_RE.match(got):
+            return "repealed", "repealed"
+        return "repealed", fp(leaf_key(got))
+    if got is None:
+        return fp(leaf_key(enacted)), None
+    # an instruction that quotes only part of a provision ("Grenzkodex. ...", "... Ausgenommen ist …") leaves
+    # the elided parts unchanged: the quoted pieces must stand in the consolidation in the same order
+    if re.search(r"\.\.\.|…", enacted):
+        pieces = [leaf_key(x.strip()) for x in re.split(r"\s*(?:\.\.\.|…)\s*", enacted)]
+        pieces = [x for x in pieces if x]
+        e = " … ".join(pieces)
+        pos, ok = 0, True
+        for x in pieces:
+            k = got.find(x, pos)
+            if k < 0:
+                ok = False
+                break
+            pos = k + len(x)
+        return fp(e), fp(e) if ok else fp(leaf_key(got))
+    e = leaf_key(enacted)
+    if editorially_equal(enacted, got):
+        return fp(e), fp(e)
+    return fp(e), fp(leaf_key(got))
+
+
+# --------------------------------------------------------------------------------------------- one step
+
+EXCERPT = 400
+
+
+def excerpt(s: str) -> str:
+    """Text for the report: findings are computed on the full text; long texts are cut and marked."""
+    return s if len(s) <= EXCERPT else s[:EXCERPT] + " […]"
+
+
+STATUS_RE = re.compile(r"\(?\s*s?\s*\(?(?:stand|état|etat|stato)\s+(?:am\s+|au\s+|al\s+)?\d{1,2}(?:\.|°|er)?\s*\S+\s+\d{4}\)?",
+                       re.IGNORECASE)
+LABEL_ONLY_RE = re.compile(r"^(?:(?:e|et|und|–|-)\s*(?:art\.?\s*)?\d+[a-z]*)?$", re.IGNORECASE)
+
+
+def heading_key(h: str) -> str:
+    """A heading without what editorial upkeep changes: accents on capitals, spacing, list labels ("b."), a
+    leaked "Stand am …" note, and the label continuation of a combined article ("– 798b", "e Art. 697m")."""
+    h = STATUS_RE.sub("", norm_text(h))
+    h = "".join(c for c in unicodedata.normalize("NFKD", h) if not unicodedata.combining(c)).casefold()
+    h = re.sub(r"(?<=\d)\s*[^\w\s]+\s*(?=\d)", "|", h)  # keep "1–2" apart from "12"
+    h = re.sub(r"^[a-z]{1,2}\.\s*(?=\w)", "", h.strip())
+    if LABEL_ONLY_RE.match(h.strip()):
+        return ""
+    return re.sub(r"[^\w|]+|_", "", h)
+
+
+def headings_equal(b: str | None, a: str | None) -> bool:
+    if b is None or a is None:
+        return heading_key(b or "") == heading_key(a or "")
+    return heading_key(b) == heading_key(a) or editorially_equal(b, a) or editorially_equal(a, b)
+
+
+def same_heading(bl: dict, al: dict) -> bool:
+    return headings_equal(bl.get("heading"), al.get("heading"))
+
+
+def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dict]) -> dict:
+    step = {"sr": sr, "cc": cc, "prev": prev, "next": nxt, "acts": [], "langs": {}, "skipped": []}
+    step_imps = [i for i in imps if i["date"] == nxt]
+    sources = sorted({i["from"] for i in step_imps})
+    step["acts"] = sorted({re.sub(r"/(lvl|annex|disp|sec|art|chap|tit|ch|part|point)_.*$", "", s) for s in sources})
+    for lang in LANGS:
+        pv, nv = vers.get(prev, {}).get(lang), vers.get(nxt, {}).get(lang)
+        if not pv or not nv:
+            step["skipped"].append(f"{lang}: no consolidation XML for {prev if not pv else nxt}")
+            continue
+        # both versions are listed by Fedlex, so any failure to fetch them fails the step (FetchError)
+        pp = http_get(pv, CACHE / "cc" / slug(sr) / f"{prev}-{lang}.xml")
+        np_ = http_get(nv, CACHE / "cc" / slug(sr) / f"{nxt}-{lang}.xml")
+        before, after = parse_consolidation(pp), parse_consolidation(np_)
+        targets: list[tuple[str, str]] = []   # (article, path) the step's instructions cover; path "" = whole
+        checks: list[dict] = []
+        global_replace = False
+        unreadable = False
+        crosslang = False
+        # articles each source changes in this step, by Fedlex's analysis (None: the source names
+        # something other than articles too, e.g. the whole act, so its instructions are not filtered)
+        def impacted(src: str) -> set[str] | None:
+            tos = [i["to"] for i in step_imps if i["from"] == src and lang in i["langs"]]
+            arts = {art_num_norm(t[4:].replace("_", "")) for t in tos if t.startswith("art_")}
+            whole = any(t in ("text", "") or t.startswith(("lvl_", "tit_", "chap_", "part_")) for t in tos)
+            return None if whole else arts
+
+        uncertain: set[str] = set()   # articles an unreadable source changes: not compared
+        assumed: list[tuple[str, str]] = []  # coverage not taken from a parsed instruction
+        readable: list[tuple[str, str, list[dict]]] = []
+        for src in sources:
+            m = re.match(r"(.*?)/((?:lvl|annex|disp|sec|art|chap|tit|ch|part|point|maintext|text)(?:_.*)?)$", src)
+            oc, frag = (m.group(1), m.group(2)) if m else (src, "")
+            if frag in ("text", "maintext_"):
+                frag = ""
+            if not any(lang in i["langs"] for i in step_imps if i["from"] == src):
+                continue
+            ocp = oc_xml(oc, lang)
+            mods = parse_mods(ocp, frag, sr) if ocp else []
+            arts = impacted(src)
+            if not mods:
+                # no machine-readable instructions: the articles Fedlex's analysis names are covered but not
+                # compared; if it names the act as a whole, coverage is unknown in this language
+                unreadable = True
+                step["skipped"].append(f"{lang}: no instructions readable in {oc[len(FEDLEX):]}"
+                                       + ("" if ocp else " (no XML)"))
+                if arts is None:
+                    crosslang = True
+                else:
+                    for art in arts:
+                        assumed.append((art, ""))
+                        uncertain.add(art)
+                continue
+            readable.append((oc, src, mods, arts))
+        candidates: dict[tuple[str, str], list[dict]] = {}
+        for oc, src, mods, arts in readable:
+            for mod in mods:
+                global_replace |= mod["global"]
+                for t in mod["targets"]:
+                    art = t["art"]
+                    if arts is not None and arts and art not in arts:
+                        continue  # an instruction of this act that takes effect at another date
+                    cons_art = after.get(art)
+                    cons_leaves = cons_art["leaves"] if cons_art else {}
+                    if not t["leaves"] and not mod.get("repeal") and art not in uncertain:
+                        # the instruction names the place but neither quotes text nor repeals it: no check
+                        # can be made, so its coverage is assumed and the gap is recorded
+                        assumed.extend([(art, "")] if t["whole"] else [(art, p) for p in t["paths"]])
+                        step["skipped"].append(f"{lang}: no operation readable for Art. {art} in "
+                                               f"{oc[len(FEDLEX):]} (\"{mod['ref']}\")")
+                        continue
+                    if t["whole"]:
+                        targets.append((art, ""))
+                    if mod.get("repeal") and t["whole"] and not t["leaves"] and art not in uncertain:
+                        # "Art. 18 und 19 Aufgehoben": the article must be gone or stand as repealed
+                        got = None if cons_art is None else running_text(cons_art["leaves"])
+                        candidates.setdefault((art, ""), []).append(
+                            {"art": art, "path": "", "expected": "repealed",
+                             "actual": "repealed" if article_repealed(cons_art) else fp(leaf_key(got or "")),
+                             "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": "Aufgehoben",
+                             "got": excerpt(got or "")})
+                    for p in t["paths"]:
+                        targets.append((art, p))
+                        if p.startswith("p/") and p[2:] not in cons_leaves:
+                            targets.append((art, p[2:]))
+                    for path, txt in t["leaves"].items():
+                        targets.append((art, path))
+                        if path == "heading" or path.startswith("u") or art in uncertain:
+                            continue  # headings and unnumbered heading lines: covered, not compared
+                        if not txt or OMITTED_RE.match(txt) or LANG_ONLY_RE.match(txt) or RENUMBER_RE.match(txt):
+                            continue
+                        cpath = path
+                        if cpath not in cons_leaves and cpath + "/intro" in cons_leaves:
+                            cpath = cpath + "/intro"  # an introductory sentence quoted without its list
+                            targets.append((art, cpath))
+                        got = cons_leaves.get(cpath)
+                        expected, actual = leaf_fingerprints(txt, got)
+                        if expected != actual and cpath not in cons_leaves:
+                            # the amending act's markup misplaces the unit (an Abs. tagged as an item of the
+                            # one before): the instruction is applied if its text is elsewhere in the article
+                            bare = re.sub(r"^\d+[a-z]*\s+", "", txt)
+                            for opath, otxt in cons_leaves.items():
+                                if leaf_fingerprints(txt, otxt)[1] == expected or \
+                                        leaf_fingerprints(bare, otxt)[1] == leaf_fingerprints(bare, otxt)[0]:
+                                    cpath, got, actual = opath, otxt, expected
+                                    break
+                        candidates.setdefault((art, cpath), []).append(
+                            {"art": art, "path": cpath, "expected": expected, "actual": actual,
+                             "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": excerpt(txt), "got": excerpt(got or "")})
+        # several acts of one step can enact the same unit (a later act amends what an earlier one enacted):
+        # the consolidation must carry one of them
+        for cands in candidates.values():
+            ok = [c for c in cands if c["expected"] == c["actual"]]
+            checks.append(ok[0] if ok else cands[-1])
+        # leaves whose text changed between the two versions
+        changes = []
+        for art in sorted(set(before) | set(after)):
+            bl = before.get(art, {}).get("leaves", {})
+            al = after.get(art, {}).get("leaves", {})
+            if bl and running_text(bl) == running_text(al) and same_heading(bl, al):
+                continue  # the same text split into units differently (a paragraph run into the one before)
+            for path in sorted(set(bl) | set(al)):
+                b, a = bl.get(path), al.get(path)
+                if path == "heading" and headings_equal(b, a):
+                    continue
+                if b is not None and a is not None and (leaf_key(b) == leaf_key(a) or editorially_equal(b, a)
+                                                        or editorially_equal(a, b)):
+                    continue
+                if b is None and a is not None and REPEAL_RE.match(a):
+                    continue
+                if OMITTED_RE.match(b or "") and OMITTED_RE.match(a or ""):
+                    continue  # placeholders and stray empty units on both sides
+                changes.append({"art": art, "path": path, "before": excerpt(b or ""), "after": excerpt(a or "")})
+        step["langs"][lang] = {"targets": sorted(set(targets)), "assumed": sorted(set(assumed)),
+                               "checks": checks, "changes": changes,
+                               "global": global_replace, "fallback": unreadable, "crosslang": crosslang}
+    # an act without readable instructions that Fedlex links to the act as a whole: its changes are not
+    # known, but it amends all languages alike, so a unit is covered where it changed in another language too
+    changed = {lang: {(c["art"], c["path"]) for c in d["changes"]} for lang, d in step["langs"].items()}
+    for lang, d in step["langs"].items():
+        others = [v for k, v in changed.items() if k != lang]
+        if d["crosslang"]:
+            mirrored = set().union(*others) if others else set()
+        else:
+            # a unit changed alike in every language is an amendment the extractor did not localise (an
+            # instruction it cannot read); a consolidation slip is made in one language, so only those count
+            mirrored = set.intersection(*others) if len(others) == 2 else set()
+        own = [tuple(t) for t in d["targets"]]
+        inferred = {u for u in changed[lang] & mirrored if not any(covers(t, *u) for t in own)}
+        d["assumed"] = sorted(set(map(tuple, d["assumed"])) | inferred)
+    return step
+
+
+# --------------------------------------------------------------------------------------------- Lean model mirror
+
+def covers(t: tuple[str, str], art: str, path: str) -> bool:
+    return t[0] == art and (t[1] == "" or path == t[1] or path.startswith(t[1] + "/"))
+
+
+def step_findings(step: dict) -> list[dict]:
+    """Python mirror of `ChLaw.Consol.stepFaults`, in its order (failed checks, then uncovered changes, each in
+    language order). The Lean proofs fix the result; this drives the report and the emitted statements."""
+    out = []
+    for lang, d in step["langs"].items():
+        for c in d["checks"]:
+            if c["expected"] != c["actual"]:
+                out.append({"kind": "notApplied", "lang": lang, **c})
+    for lang, d in step["langs"].items():
+        if d["global"]:
+            continue
+        for ch in d["changes"]:
+            if not any(covers(tuple(t), ch["art"], ch["path"]) for t in d["targets"] + d["assumed"]):
+                out.append({"kind": "unexplainedChange", "lang": lang, **ch})
+    return out
+
+
+# --------------------------------------------------------------------------------------------- Lean emission
+
+def lean_str(s: str) -> str:
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def lean_comment(s: str) -> str:
+    """Text from Fedlex metadata made safe inside a Lean block comment (no nested opener or closer)."""
+    return s.replace("/-", "/ -").replace("-/", "- /")
+
+
+def lean_lang(lang: str) -> str:
+    return "." + lang
+
+
+def emit_lean(steps: list[dict]) -> str:
+    out = [
+        "import ChLaw.Kernel.Consolidation",
+        "",
+        "/-!",
+        "# Consolidations checked against the amendments they incorporate",
+        "",
+        "Generated by `tools/check_consolidations.py` from Fedlex consolidations and the amending acts of the",
+        "Official Compilation (AS / RO / RU) that Fedlex's legal analysis assigns to each step. Each step's",
+        "exact list of violations of `ChLaw.Consol.stepFaults` is proved by `decide`. A step proved to have no",
+        "violations satisfies `ChLaw.Consol.stepFaults_nil_sound`: every recorded check passed, and every recorded",
+        "text change lies in a target or an `assumed` place. Assumed places come from impact metadata or from",
+        "changes made alike in the other languages, not from a parsed instruction; instructions the extractor",
+        "could not read yield no checks. Each step's comment lists what was not compared.",
+        "-/",
+        "",
+        "namespace ChLaw.Consol.Steps",
+        "open ChLaw ChLaw.Consol",
+        "",
+        "set_option maxRecDepth 65536",
+        "",
+    ]
+    for s in steps:
+        name = f"sr_{slug(s['sr'])}_{s['next'].replace('-', '')}"
+        targets, assumed, checks, changes, glob = [], [], [], [], []
+        for lang, d in s["langs"].items():
+            targets += [f"⟨{lean_str(a)}, {lean_str(p)}, {lean_lang(lang)}⟩" for a, p in d["targets"]]
+            assumed += [f"⟨{lean_str(a)}, {lean_str(p)}, {lean_lang(lang)}⟩" for a, p in d["assumed"]]
+            for c in d["checks"]:
+                act = "none" if c["actual"] is None else f"some {lean_str(c['actual'])}"
+                checks.append(f"⟨{lean_str(c['art'])}, {lean_str(c['path'])}, {lean_lang(lang)}, "
+                              f"{lean_str(c['expected'])}, {act}⟩")
+            changes += [f"⟨{lean_str(c['art'])}, {lean_str(c['path'])}, {lean_lang(lang)}⟩" for c in d["changes"]]
+            if d["global"]:
+                glob.append(lean_lang(lang))
+        acts = ", ".join(a[len(FEDLEX):] if a.startswith(FEDLEX) else a for a in s["acts"]) or "none"
+        notes = "".join(f"\n  Not compared: {lean_comment(x)}." for x in s["skipped"])
+        acts = lean_comment(acts)
+        out.append(f"/-- SR {s['sr']}: consolidation of {s['prev']} → {s['next']} (amending acts: {acts}).{notes} -/")
+        out.append(f"def {name} : Step where")
+        out.append(f"  sr := {lean_str(s['sr'])}")
+        out.append(f"  next := {lean_str(s['next'])}")
+        out.append(f"  globalLangs := [{', '.join(glob)}]")
+        for field, items in (("targets", targets), ("assumed", assumed), ("checks", checks), ("changes", changes)):
+            if items:
+                out.append(f"  {field} := [")
+                out.append(",\n".join("    " + x for x in items))
+                out.append("  ]")
+            else:
+                out.append(f"  {field} := []")
+        finds = step_findings(s)
+        rendered = []
+        for f in finds:
+            k = ".notApplied" if f["kind"] == "notApplied" else ".unexplainedChange"
+            rendered.append(f"({k}, {lean_str(f['art'])}, {lean_str(f['path'])}, {lean_lang(f['lang'])})")
+        out.append(f"theorem {name}_findings : stepFaults {name} = [{', '.join(rendered)}] := by decide")
+        if not assumed and not s["skipped"]:
+            # only when every amending act was read: with an unreadable act, an empty `assumed` list is vacuous
+            out.append(f"/-- All coverage of this step comes from parsed instructions. -/")
+            out.append(f"theorem {name}_instr : {name}.assumed = [] := rfl")
+        out.append("")
+    out.append("end ChLaw.Consol.Steps")
+    out.append("")
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------------------------- main
+
+def load_catalog() -> dict:
+    return json.loads((ROOT / "data" / "catalog.json").read_text())["active_by_sr"]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--future", action="store_true", help="also check every scheduled future step")
+    ap.add_argument("--sr", action="append", help="only these SR numbers")
+    ap.add_argument("--no-lean", action="store_true")
+    ap.add_argument("--jobs", type=int, default=4, help="parallel downloads / queries (default 4)")
+    ap.add_argument("--out", help="JSON file to write the report to instead of results/consolidation_check.json "
+                    "(required with --future and --sr; Steps.lean is then left unchanged)")
+    args = ap.parse_args()
+
+    if (args.future or args.sr) and not args.out:
+        # the committed report and proofs are those of exactly the configured steps
+        ap.error("--future and --sr runs need --out; the committed report and Steps.lean come from full "
+                 "runs of tools/consolidation_steps.json")
+    if args.out and Path(args.out).resolve() == OUT_LEAN.resolve():
+        ap.error("--out must be a JSON file, not Steps.lean")
+    if (args.future or args.sr) and Path(args.out).resolve() == OUT_JSON.resolve():
+        ap.error("--future and --sr runs must not write to the committed report")
+    cat = load_catalog()
+    cfg = json.loads(STEPS_CFG.read_text())
+    wanted: list[tuple[str, str]] = [(s["sr"], s["next"]) for s in cfg["steps"]]
+    if args.future:
+        for sr, meta in sorted(cat.items()):
+            if meta.get("future_date"):
+                wanted.append((sr, "future"))
+    if args.sr:
+        wanted = [w for w in wanted if w[0] in args.sr]
+
+    jobs: list[tuple[str, str, str, str, dict]] = []
+    failed: list[dict] = []   # steps asked for that could not be checked
+    seen = set()
+    for sr, nxt in wanted:
+        meta = cat.get(sr)
+        if not meta or not meta.get("eli"):
+            print(f"SR {sr}: not in catalog", file=sys.stderr)
+            failed.append({"sr": sr, "next": nxt, "error": "not in catalog"})
+            continue
+        cc = meta["eli"].rstrip("/")
+        try:
+            vers = versions(cc)
+        except Exception as e:  # noqa: BLE001 - one unreachable act must not stop the run
+            print(f"SR {sr}: versions query failed: {e}", file=sys.stderr)
+            failed.append({"sr": sr, "next": nxt, "error": f"versions query failed: {e}"})
+            continue
+        dates = sorted(d for d, v in vers.items() if v)
+        targets = [d for d in dates if d > cfg.get("as_of", "")] if nxt == "future" else [nxt]
+        for d in targets:
+            if (sr, d) in seen:
+                continue
+            if d not in dates or dates.index(d) == 0:
+                err = "no consolidation with this date" if d not in dates else "no earlier version to compare with"
+                print(f"SR {sr} → {d}: {err}", file=sys.stderr)
+                failed.append({"sr": sr, "next": d, "error": err})
+                continue
+            seen.add((sr, d))
+            jobs.append((sr, cc, dates[dates.index(d) - 1], d, vers))
+
+    def run(job):
+        sr, cc, prev, d, vers = job
+        try:
+            st = check_step(sr, cc, prev, d, vers, impacts(cc))
+        except Exception as e:  # noqa: BLE001
+            print(f"SR {sr} {prev}->{d}: failed: {e}", file=sys.stderr)
+            return {"sr": sr, "prev": prev, "next": d, "error": f"{type(e).__name__}: {e}"}
+        print(f"SR {sr}: {prev} -> {d}", file=sys.stderr)
+        return st
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
+        done = list(ex.map(run, jobs))
+    steps = [s for s in done if "error" not in s]
+    failed += [s for s in done if "error" in s]
+
+    report = []
+    for s in steps:
+        finds = step_findings(s)
+        report.append({
+            "sr": s["sr"], "prev": s["prev"], "next": s["next"],
+            "acts": [a[len(FEDLEX):] for a in s["acts"]],
+            "skipped": s["skipped"],
+            "instruction_leaves": {l: len(d["checks"]) for l, d in s["langs"].items()},
+            "changed_leaves": {l: len(d["changes"]) for l, d in s["langs"].items()},
+            "global_replacement": [l for l, d in s["langs"].items() if d["global"]],
+            "findings": finds,
+        })
+        print(f"SR {s['sr']} {s['prev']}→{s['next']}: {len(finds)} finding(s)", file=sys.stderr)
+        for f in finds:
+            print(f"   {f['kind']:17} {f['lang']} Art. {f['art']} {f['path'] or '(article)'}", file=sys.stderr)
+    for f in failed:
+        print(f"FAILED SR {f['sr']} → {f['next']}: {f['error']}", file=sys.stderr)
+    body = {"as_of": cfg.get("as_of"), "steps": report}
+    if failed:
+        body["failed"] = failed
+    dest = Path(args.out) if args.out else OUT_JSON
+    if failed and dest.resolve() == OUT_JSON.resolve():
+        # an incomplete run must not replace the committed report and proofs with a subset
+        sys.exit(f"{len(failed)} step(s) could not be checked; {OUT_JSON.name} and {OUT_LEAN.name} left unchanged")
+    write_atomic(dest, (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode())
+    if not args.no_lean and not failed and not (args.future or args.sr) and dest.resolve() == OUT_JSON.resolve():
+        # the proofs go with the committed report: a complete run of the configured steps written there
+        OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(OUT_LEAN, emit_lean(steps).encode())
+    if failed:
+        sys.exit(f"{len(failed)} step(s) could not be checked (listed under \"failed\" in {args.out})")
+
+
+if __name__ == "__main__":
+    main()
