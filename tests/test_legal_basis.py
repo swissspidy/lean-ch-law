@@ -109,12 +109,45 @@ def test_pointer_to_non_penal_statute_article():
     assert _run([law, bad]) == [("penaltyRefNotPenal", "SR 10.2 Art. 5")]
 
 
+def test_pointer_with_abbreviated_article():
+    law = _statute("10", [_art("9", "Der Bundesrat regelt den Zugang.")])
+    cit = _cit("10", "9", "Art. 9 des Gesetzes")
+    ordn = _doc("10.2", [_art("5", "Wer Daten fälscht, wird nach Art. 9 des Gesetzes bestraft.", [cit])], srs=["10"])
+    assert _run([law, ordn]) == [("penaltyRefNotPenal", "SR 10.2 Art. 5")]
+
+
+def test_reverse_order_pointer_includes_citation():
+    law = _statute("10", [_art("9", "Der Bundesrat regelt den Zugang."),
+                          _art("30", "Mit Busse wird bestraft, wer den Ausführungsbestimmungen zuwiderhandelt.")])
+    cit = _cit("10", "9", "Artikel 9 des Gesetzes")
+    ordn = _doc("10.2", [_art("5", "Wer Daten fälscht, wird bestraft nach Artikel 9 des Gesetzes.", [cit])], srs=["10"])
+    assert _run([law, ordn]) == [("penaltyRefNotPenal", "SR 10.2 Art. 5")]
+
+
+def test_disciplinary_mention_elsewhere_does_not_excuse_penalty():
+    law = _statute("10", [_art("9", "Text.")])
+    text = "Disziplinarmassnahmen bleiben vorbehalten. " + FINE
+    assert _run([law, _doc("10.1", [_art("5", text)], srs=["10"])]) == [("penaltyNoBasis", "SR 10.1 Art. 5")]
+
+
+def test_disciplinary_lead_in_excuses_list_item():
+    law = _statute("10", [_art("9", "Text.")])
+    text = ("Bei Pflichtverletzung können folgende Disziplinarmassnahmen ergriffen werden: "
+            "Lohnkürzung um höchstens 10 Prozent; Busse bis zu 3000 Franken.")
+    assert _run([law, _doc("10.1", [_art("5", text)], srs=["10"])]) == []
+
+
 SENS = "Das Bundesamt kann besonders schützenswerte Personendaten über die Gesundheit bearbeiten."
 
 
 def test_sensitive_data_without_basis():
     law = _statute("10", [_art("9", "Der Bundesrat regelt die Aufsicht.")])
     assert _run([law, _doc("10.1", [_art("5", SENS)], srs=["10"])]) == [("sensitiveDataNoBasis", "SR 10.1 Art. 5")]
+
+
+def test_sensitive_data_without_any_statutory_parent():
+    ordn = _doc("10.3", [_art("5", SENS)], pre="Der Schweizerische Bundesrat, gestützt auf das Abkommen, verordnet:")
+    assert _run([ordn]) == [("sensitiveDataNoBasis", "SR 10.3 Art. 5")]
 
 
 def test_sensitive_data_with_basis():

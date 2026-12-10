@@ -47,17 +47,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Text within one sentence: any character but '.' and ';', except that the period of a legal
+# abbreviation ("Art. 9", "Abs. 2", "Bst. a") does not end the sentence.
+ABBR = r"\b(?:Art|Abs|Bst|Ziff|lit|Nr|SR)\."
+IN_SENT = rf"(?:{ABBR}|[^.;])"
+
 # A penalty threatened in the text ("wird mit Busse bestraft", "Busse bis zu 10 000 Franken").
 PENAL_RE = re.compile(
     r"\b(?:mit\s+Busse|Busse\s+bis|mit\s+Freiheitsstrafe|mit\s+Geldstrafe)\b"
-    r"|\b(?:wird|werden)\b[^.;]{0,160}?\bbestraft\b"
+    rf"|\b(?:wird|werden)\b{IN_SENT}{{0,160}}?\bbestraft\b"
 )
 # Wording that marks a sanction as disciplinary or administrative, not criminal.
 NON_CRIMINAL_RE = re.compile(r"Disziplinar|disziplinarisch|Ordnungsbusse|Verwaltungssanktion|Konventionalstrafe")
 # A sentence that punishes by pointing at a statute's penal provision ("wird nach Artikel 55 EleG bestraft").
 POINTER_RE = re.compile(
-    r"\b[Nn]ach\s+(?:den\s+)?Art(?:ikel[ns]?|\.)\s*[^.;]{0,140}?\b(?:bestraft|geahndet|verfolgt)\b"
-    r"|\b(?:bestraft|geahndet)\s+(?:wird\s+)?nach\s+(?:den\s+)?Art(?:ikel[ns]?|\.)"
+    rf"\b[Nn]ach\s+(?:den\s+)?Art(?:ikel[ns]?|\.)\s*{IN_SENT}{{0,140}}?\b(?:bestraft|geahndet|verfolgt)\b"
+    # reverse order ("wird bestraft nach Artikel 9 des Gesetzes"): run to the end of the sentence so
+    # the match contains the whole citation
+    rf"|\b(?:bestraft|geahndet)\s+(?:wird\s+)?nach\s+(?:den\s+)?Art(?:ikel[ns]?|\.)\s*{IN_SENT}{{0,140}}"
 )
 # Text of a statute provision that contains a penalty (used to check what a pointer points at).
 STATUTE_PENAL_RE = re.compile(
@@ -94,7 +101,13 @@ STATUTE_SENSITIVE_RE = re.compile(
 NEGATED_RE = re.compile(r"\b(?:keine[nrs]?|nicht|ohne|mit\s+Ausnahme\s+(?:von|der)|ausgenommen|ausser)\b[^.;]{0,50}$")
 PROCESS_RE = re.compile(r"bearbeit|bekannt\s*(?:geben|gegeben)|bekanntgeben|erheb|erfass|speicher|aufbewahr|Zugriff|weitergeb|übermittel|abruf", re.IGNORECASE)
 
-SENTENCE_SPLIT_RE = re.compile(r"(?<=[.;:])\s+(?=[A-ZÄÖÜ0-9])")
+# A sentence ends at '.', ';' or ':' before a capital or digit, but not after a legal abbreviation
+# ("nach Art. 9 des Gesetzes" is one sentence). Python lookbehinds are fixed-width, so one per abbreviation.
+SENTENCE_SPLIT_RE = re.compile(
+    r"(?<=[.;:])(?<!\bArt\.)(?<!\bAbs\.)(?<!\bBst\.)(?<!\bZiff\.)(?<!\blit\.)(?<!\bNr\.)(?<!\bSR\.)"
+    r"(?<!\b[a-z]\.)"  # a list letter ("a. Verweis; b. Busse") is not a sentence end
+    r"\s+(?=[A-ZÄÖÜ0-9])"
+)
 
 
 def author(doc: dict) -> str:
@@ -229,6 +242,26 @@ def penal_sentences(text: str) -> list[str]:
     return [s for s in SENTENCE_SPLIT_RE.split(text) if PENAL_RE.search(s)]
 
 
+def criminal_penal_sentences(text: str, heading: str = "") -> list[str]:
+    """Penal sentences that are not disciplinary or administrative sanctions. A sanction is judged by
+    its own sentence and by the list's lead-in (the nearest earlier sentence ending in ':'), because
+    lists put the qualifier there: "... können folgende Disziplinarmassnahmen ergriffen werden:
+    Lohnkürzung ...; Busse bis zu 3000 Franken". A disciplinary sentence elsewhere in the article does
+    not excuse a criminal penalty."""
+    if NON_CRIMINAL_RE.search(heading or ""):
+        return []
+    sents = SENTENCE_SPLIT_RE.split(text)
+    out: list[str] = []
+    for i, s in enumerate(sents):
+        if not PENAL_RE.search(s) or NON_CRIMINAL_RE.search(s):
+            continue
+        lead = next((p for p in reversed(sents[:i]) if ":" in p), "")
+        if NON_CRIMINAL_RE.search(lead):
+            continue
+        out.append(s)
+    return out
+
+
 def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups: dict[str, dict],
                             hooks: dict[str, dict], parents: set[str],
                             incorporated: dict[str, set[str]] | None = None) -> list[dict]:
@@ -240,16 +273,13 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
     base = {"sr": sr, "abbr": doc.get("abbr", ""), "site": site, "art_num": art["num"],
             "title": doc.get("title", "")[:160], "author": author(doc)}
 
-    sentences = penal_sentences(text)
-    # a disciplinary or administrative sanction (the qualifier is often in the list's lead-in sentence)
-    if sentences and not NON_CRIMINAL_RE.search(text):
+    sentences = criminal_penal_sentences(text, art.get("heading", ""))
+    if sentences:
         statute_cits = [c for c in art.get("citations", [])
                         if c.get("dst_sr") in docs and is_formal_statute(docs[c["dst_sr"]]) and not c.get("hist_as")]
         pointer_hits: list[dict] = []
         own_penalty = False
         for s in sentences:
-            if NON_CRIMINAL_RE.search(s):
-                continue
             m_ptr = POINTER_RE.search(s)
             if m_ptr:
                 # only the citation inside "nach Art. X ... bestraft" names the penal provision; other
@@ -291,7 +321,7 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
                                        f"({', '.join('SR ' + s for s in sorted(cand_statutes))}) contains a penal delegation or a blanket clause."
                                        if ingress_statutes else
                                        "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis)."),
-                            "quote": " ".join(s for s in sentences if not NON_CRIMINAL_RE.search(s))[:400],
+                            "quote": " ".join(sentences)[:400],
                             "parents": sorted(cand_statutes),
                             "ingress": doc.get("preamble_text", "")[:400]})
 
@@ -300,13 +330,13 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
         stat_parents = set(parents) - {"101"}
         reach = stat_parents | {i for s in stat_parents for i in incorporated.get(s, ())}
         sens_parents = {s: hooks[s]["sensitive"] for s in sorted(reach) if hooks[s]["sensitive"]}
-        if parents and not sens_parents:
+        if not sens_parents:
             m = sens[0]
             out.append({**base, "kind": "sensitiveDataNoBasis",
                         "detail": (("Provides for processing sensitive personal data; none of the statutes it rests on "
                                     f"({', '.join('SR ' + s for s in sorted(stat_parents))}) mentions sensitive data.")
                                    if stat_parents else
-                                   "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution)."),
+                                   "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution, a treaty or nothing that resolves)."),
                         "quote": text[max(0, m.start() - 200):m.end() + 200],
                         "parents": sorted(parents),
                         "ingress": doc.get("preamble_text", "")[:400]})
