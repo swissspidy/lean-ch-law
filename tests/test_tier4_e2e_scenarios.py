@@ -163,7 +163,7 @@ def test_t4_issue_20_ingress_ref_mismatch_and_expired_acceptance_scenario(faults
 
 
 def test_t4_issue_21_full_acceptance_scenario(featured_data, faults_public, readme_text):
-    """Issue #21 E2E: CH-39/38/40/43/18 provenance fixed, CH-04 & CH-42 live-detected, README honest."""
+    """Issue #21 E2E: CH-39/38/40/18 provenance fixed, CH-43 demoted, CH-04 & CH-42 live-detected, README honest."""
     by_id = {x["id"]: x for x in featured_data}
 
     # CH-39 SR consolidation error (not AS/RO/RU enacted)
@@ -179,9 +179,10 @@ def test_t4_issue_21_full_acceptance_scenario(featured_data, faults_public, read
     assert "unverified" in ch40_txt and "2004" in ch40_txt
     assert "overwriting the arrest bullet" not in ch40_txt and "overwrote the arrest bullet" not in ch40_txt
 
-    # CH-43 dead letter / AS 2013 3463
-    ch43_txt = f"{by_id['CH-43']['provenance']} {by_id['CH-43']['summary']}".lower()
-    assert "2013 3463" in ch43_txt or "dead letter" in ch43_txt or "dead-letter" in ch43_txt
+    # CH-43 (orphaned reference to the repealed LwG Art. 145) is no longer a verified case, but the
+    # detector still reports it among the leads
+    assert "CH-43" not in by_id
+    assert find_faults(faults_public, sr="910.1", kind="refToInactive", art_num="173")
 
     # CH-18 XML vs HTML/PDF-A nuance
     ch18_txt = f"{by_id['CH-18']['provenance']} {by_id['CH-18']['summary']}".lower()
@@ -604,12 +605,13 @@ def test_t4_synthetic_trilingual_ref_parity_clean_vs_real_mismatch(tmp_path: Pat
 
 def test_t4_featured_showcase_complete_editorial_and_provenance_audit(featured_data):
     """Editorial audit: Every featured showcase item has unique CH-XX ID, non-empty trilingual quotes, valid fields."""
-    assert len(featured_data) >= 38
+    assert len(featured_data) >= 20
     ids = [x["id"] for x in featured_data]
     assert len(ids) == len(set(ids)), f"Duplicate showcase IDs found: {ids}"
     for item in featured_data:
         assert re.match(r"^CH-\d{2,}$", item["id"]), f"Bad showcase ID format: {item['id']!r}"
-        for req_key in ("severity", "family", "kind", "basis", "provenance", "sr", "site", "title", "summary", "fedlex"):
+        for req_key in ("severity", "family", "kind", "basis", "provenance", "sr", "site", "title", "summary", "fedlex",
+                        "category", "where", "fedlex_status"):
             assert item.get(req_key), f"{item['id']} missing non-empty {req_key!r}"
         assert item["fedlex"].startswith("https://www.fedlex.admin.ch/eli/cc/")
 

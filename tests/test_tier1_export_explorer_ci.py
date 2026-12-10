@@ -97,13 +97,20 @@ def test_f16_req_21_3_ch40_provenance_marked_unverified_with_2004_pdfa(featured_
     assert "overwrote the arrest bullet" not in combined.lower()
 
 
-def test_f16_req_21_4_ch43_includes_dead_letter_as_2013_3463_note(featured_data):
-    """REQ-21.4: CH-43 (LwG Art. 173 Abs. 1 lit. g) documents dead-letter / AS 2013 3463 context."""
-    ch43 = _get_featured(featured_data, "CH-43")
-    combined = f"{ch43.get('provenance', '')} {ch43.get('summary', '')}"
-    assert "2013 3463" in combined or "dead letter" in combined.lower() or "dead-letter" in combined.lower(), (
-        f"CH-43 missing dead-letter / AS 2013 3463 context: {combined!r}"
-    )
+def test_f16_verified_cases_leave_out_idioms_and_editorial_items(featured_data):
+    """The verified cases leave out what the review found to be no error or purely editorial: the French
+    'quinze jours' idiom for two weeks (CH-02, CH-26), a passed deadline in a 1912 contract (CH-23), an old agency
+    name (CH-20), markup-only defects (CH-16, CH-17) and an orphaned reference with no effect (CH-43)."""
+    ids = {item["id"] for item in featured_data}
+    for dropped in ("CH-02", "CH-16", "CH-17", "CH-20", "CH-23", "CH-26", "CH-43"):
+        assert dropped not in ids, f"{dropped} should no longer be a verified case"
+    for item in featured_data:
+        assert item.get("where") in ("enacted", "unverified", "consolidation", "upcoming"), item["id"]
+        assert item.get("category") in ("language", "citation", "structure", "consolidation"), item["id"]
+        assert item.get("fedlex_status"), f"{item['id']} must say whether Fedlex already notes or fixes it"
+        blob = " ".join(str(item.get(k, "")) for k in ("title", "summary"))
+        for hype in ("smoking gun", "zombie", "proving", "dead letter", "40×"):
+            assert hype not in blob.lower(), f"{item['id']} still uses {hype!r}"
 
 
 def test_f16_req_21_5_ch18_xml_vs_html_pdfa_nuance(featured_data):
@@ -540,3 +547,80 @@ def test_f18_req_21_1_to_21_3_readme_table_provenance_fixed(readme_text):
     assert "ru 1989 212" not in row40.lower(), (
         f"README.md CH-40 row still cites unverified RU 1989 212 provenance: {row40!r}"
     )
+
+
+def _hand_reviews_and_future():
+    import json
+
+    root = Path(__file__).resolve().parent.parent
+    reviews = json.loads((root / "tools/hand_reviews.json").read_text(encoding="utf-8"))
+    future = json.loads((root / "results/future_amendments.json").read_text(encoding="utf-8"))
+    return reviews, future
+
+
+def test_hand_reviews_are_well_formed_and_current(faults_public):
+    """Every hand review has a valid verdict, significance and note, and points at a finding the detectors still
+    produce."""
+    reviews, future = _hand_reviews_and_future()
+    for h in reviews:
+        assert h["scope"] in ("live", "upcoming")
+        assert h["verdict"] in ("confirmed", "known", "not_an_error", "false_positive"), h
+        expected = {"none"} if h["verdict"] in ("not_an_error", "false_positive") else {"substantive", "minor", "editorial"}
+        assert h["significance"] in expected, h
+        assert h["note"].strip(), h
+    keys = {(h["scope"], h["kind"], h["site"], h["detail"]) for h in reviews}
+    assert len(keys) == len(reviews), "duplicate hand reviews"
+    live = {("live", f["kind"], f["site"], f["detail"]) for f in faults_public}
+    upcoming = {("upcoming", f["kind"], f["site"], f["detail"]) for f in future["introduced_faults"]}
+    assert keys <= live | upcoming, f"stale hand reviews: {sorted(keys - live - upcoming)[:5]}"
+
+
+def test_exported_rows_match_their_hand_reviews(faults_public):
+    """Published verdict, significance and note equal the hand review for every reviewed finding; every other
+    finding is editorial, automatically known (Fedlex footnote or a scheduled fix) or awaiting review, and has no
+    review note."""
+    reviews, future = _hand_reviews_and_future()
+    hand = {(h["scope"], h["kind"], h["site"], h["detail"]): h for h in reviews}
+    resolved = {(r["kind"], r["site"], r["detail"]) for r in future.get("resolved_faults", [])}
+    rows = [("live", f) for f in faults_public] + [("upcoming", f) for f in future["introduced_faults"]]
+    for scope, f in rows:
+        h = hand.get((scope, f["kind"], f["site"], f["detail"]))
+        if h:
+            assert (f["review"], f.get("significance"), f.get("review_note")) == (h["verdict"], h["significance"], h["note"]), f["site"]
+        else:
+            # a finding from a refreshed snapshot may await review; it is then shown as such, never as confirmed
+            assert f["review"] in ("editorial", "known", "lead"), f"{scope} {f['site']} {f['kind']}"
+            assert "significance" not in f and "review_note" not in f, f["site"]
+            if f["review"] == "known":
+                assert scope == "live" and (
+                    "Fedlex already flags" in f["detail"] or (f["kind"], f["site"], f["detail"]) in resolved
+                ), f["site"]
+
+
+def test_verified_cases_link_only_listed_findings(faults_public, featured_data):
+    """Each verified case links exactly the findings it lists; a link never turns a rejected finding into a case."""
+    _, future = _hand_reviews_and_future()
+    for c in featured_data:
+        pool = future["introduced_faults"] if c.get("where") == "upcoming" else faults_public
+        linked = {f["site"] for f in pool if f.get("case") == c["id"]}
+        assert linked == set(c.get("findings", [])), c["id"]
+    for f in faults_public + future["introduced_faults"]:
+        if f.get("case"):
+            assert f["review"] in ("confirmed", "known"), f["site"]
+    assert sum(bool(c.get("findings")) for c in featured_data) >= 30
+
+
+def test_current_snapshot_is_fully_reviewed(summary_data, faults_public):
+    """In the committed snapshot no live or upcoming finding awaits review (a refreshed snapshot may have some,
+    labelled as such), and the published review totals agree with the rows."""
+    from collections import Counter
+
+    _, future = _hand_reviews_and_future()
+    assert summary_data["by_review"].get("lead", 0) == 0
+    assert future["introduced_by_review"].get("lead", 0) == 0
+    live = Counter(f["review"] for f in faults_public)
+    upcoming = Counter(f["review"] for f in future["introduced_faults"])
+    assert {k: v for k, v in summary_data["by_review"].items() if v} == dict(live)
+    assert {k: v for k, v in future["introduced_by_review"].items() if v} == dict(upcoming)
+    sig = Counter(f.get("significance") for f in faults_public if f["review"] == "confirmed")
+    assert summary_data["confirmed_by_significance"] == {s: sig.get(s, 0) for s in ("substantive", "minor", "editorial")}
