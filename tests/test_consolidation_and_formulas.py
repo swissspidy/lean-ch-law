@@ -571,3 +571,29 @@ def test_heading_chain_is_kept_apart_from_lists():
     qs = _qs('<paragraph eId="mod_u1/para"><content><p>A. Principe</p><p>I. Effets</p><p>Le texte.</p>'
              '</content></paragraph>')
     assert cc.mod_leaves(qs) == {"heading": "I. Effets", "p": "Le texte."}
+
+
+def test_stage_target():
+    only = [("98", "3/h"), ("101", "2")]
+    repeal = {"art": "98", "whole": True, "paths": [], "leaves": {}}
+    # a whole-article repeal of which one unit is due: that unit is checked as repealed
+    assert cc.stage_target(repeal, "98", only, True) == {"art": "98", "whole": False, "paths": ["3/h"],
+                                                         "leaves": {"3/h": "Aufgehoben"}}
+    quoted = {"art": "98", "whole": True, "paths": [], "leaves": {"1": "Alt.", "3/h": "Neu."}}
+    assert cc.stage_target(quoted, "98", only, False)["leaves"] == {"3/h": "Neu."}
+    assert cc.stage_target({"art": "99", "whole": True, "paths": [], "leaves": {"1": "x"}}, "99", only, False) is None
+
+
+def test_coordination_is_not_a_second_act(tmp_path):
+    body = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p></authorialNote>'
+            ' wird wie folgt geändert:</p>'
+            '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 1 Abs. 1</ref><quotedStructure>'
+            '<paragraph eId="mod_u1/para_1"><num>1</num><content><p>Neu.</p></content></paragraph>'
+            '</quotedStructure></mod></p>'
+            '<p>Mit Inkrafttreten der Änderung vom 3. März 2026 lauten die folgenden Bestimmungen:</p>'
+            '<p><mod eId="mod_u2"><ref fedlex:role="modification-reference">Art. 2 Abs. 1</ref><quotedStructure>'
+            '<paragraph eId="mod_u2/para_1"><num>1</num><content><p>Koordiniert.</p></content></paragraph>'
+            '</quotedStructure></mod></p>')
+    p = tmp_path / "oc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    assert cc.main_text_acts(p) == {"100.1"} and cc.staging_applies(p, "100.1")

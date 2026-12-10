@@ -661,7 +661,8 @@ def main_text_acts(oc_path: Path) -> set[str]:
     """The acts an amending act amends in its main text, outside its annexes ("" for the act an amending act
     of a single act does not name)."""
     root = ET.parse(oc_path).getroot()
-    return {a for a, m in mods_by_act(root) if not (m.get("eId") or "").startswith("annex")}
+    return {a for a, m in mods_by_act(root)
+            if not (m.get("eId") or "").startswith("annex") and a != "(coordination)"}
 
 
 def staging_applies(oc_path: Path, sr: str) -> bool:
@@ -669,6 +670,22 @@ def staging_applies(oc_path: Path, sr: str) -> bool:
     act and no other. An act amending others only in its annex dates its own articles there, not theirs."""
     acts = main_text_acts(oc_path)
     return bool(acts) and acts <= {sr, ""}
+
+
+def stage_target(t: dict, art: str, only: list[tuple[str, str]], repeal: bool) -> dict | None:
+    """An instruction target cut to the units `only` that commence at this stage of an act whose other
+    provisions commenced before; None if none of it does."""
+    if in_units(art, "", only):
+        return t
+    due = [p for a, p in only if a == art and p]
+    if t["whole"] and not t["paths"] and not t["leaves"] and due:
+        # a whole-article operation ("Art. 98 Aufgehoben") of which only some units are due now: it applies to
+        # those units, checked as repealed, or else noted as an operation that could not be read
+        return {**t, "paths": due, "whole": False, "leaves": {p: "Aufgehoben" for p in due} if repeal else {}}
+    if not any(in_units(art, p, only) for p in list(t["paths"]) + list(t["leaves"])):
+        return None
+    return {**t, "paths": [p for p in t["paths"] if in_units(art, p, only)],
+            "leaves": {p: x for p, x in t["leaves"].items() if in_units(art, p, only)}, "whole": False}
 
 
 def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
@@ -1033,13 +1050,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     if in_units(art, "", later):
                         continue  # the whole article commences later
                     if only is not None:
-                        if not (in_units(art, "", only) or
-                                any(in_units(art, p, only) for p in list(t["paths"]) + list(t["leaves"]))):
+                        t = stage_target(t, art, only, bool(mod.get("repeal")))
+                        if t is None:
                             continue  # commenced at an earlier date
-                        if not in_units(art, "", only):
-                            t = {**t, "paths": [p for p in t["paths"] if in_units(art, p, only)],
-                                 "leaves": {p: x for p, x in t["leaves"].items() if in_units(art, p, only)},
-                                 "whole": False}
                     if later:
                         t = {**t, "paths": [p for p in t["paths"] if not in_units(art, p, later)],
                              "leaves": {p: x for p, x in t["leaves"].items() if not in_units(art, p, later)}}
