@@ -603,6 +603,9 @@ def test_due_units_of_a_partly_deferred_repeal():
     assert cc.due_units(art, "98", [("98", "3/h")]) == ["1", "3/a", "4"]
     assert cc.due_units(art, "98", [("98", "3")]) == ["1", "4"]
     assert cc.due_units(None, "98", [("98", "3")]) == []
+    # the introduction held by the paragraph itself (no identified listintro) stays for the waiting item
+    art = {"leaves": {"1": "Eins.", "3": "Die:", "3/a": "x;", "3/h": "y.", "4": "z."}}
+    assert cc.due_units(art, "98", [("98", "3/h")]) == ["1", "3/a", "4"]
 
 def test_coordination_is_not_a_second_act(tmp_path):
     body = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p></authorialNote>'

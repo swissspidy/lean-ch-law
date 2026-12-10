@@ -690,13 +690,14 @@ def stage_target(t: dict, art: str, only: list[tuple[str, str]], repeal: bool) -
 
 def due_units(art_text: dict | None, art: str, later: list[tuple[str, str]]) -> list[str]:
     """The units of an article as it stood that do not commence later: its leaves, less those in a later
-    unit and the introduction of a list a later unit belongs to ("3/intro" while "3/h" waits)."""
+    unit and the introduction of a list a later unit belongs to ("3/intro", or "3" holding it, while "3/h"
+    waits)."""
     if not art_text:
         return []
     waiting = [p for a, p in later if a == art and p]
     return [p for p in art_text["leaves"] if p != "heading" and not p.startswith("u")
             and not in_units(art, p, later)
-            and not (p.endswith("/intro") and any(w.startswith(p[:-5]) for w in waiting))]
+            and not any(w.startswith(p[:-5] if p.endswith("/intro") else p + "/") for w in waiting)]
 
 
 def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
