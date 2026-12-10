@@ -1,0 +1,190 @@
+"""Unused-delegation check (tools/unused_delegations.py).
+
+Synthetic tests cover each candidate kind and each way an order counts as used; a corpus test pins
+the reviewed results in results/unused_delegations.json and tools/unused_delegations_reviews.json.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+import legal_basis as lb
+import unused_delegations as ud
+
+pytestmark = pytest.mark.tier1
+
+ROOT = Path(__file__).resolve().parent.parent
+
+STATUTE_PRE = "Die Bundesversammlung der Schweizerischen Eidgenossenschaft, beschliesst:"
+ORDER = "Der Bundesrat regelt die Voraussetzungen für die Verlängerung der Fristen."
+
+
+def _art(num, text, heading="", citations=(), status="inForce"):
+    return {"num": num, "heading": heading, "full_text": text, "status": status, "citations": list(citations),
+            "is_transitional": False, "is_commencement": False, "subs": []}
+
+
+def _statute(sr, arts, title="Bundesgesetz vom 18. März 2022 über Velowege", abbr="VWG"):
+    return {"sr": sr, "abbr": abbr, "title": title, "articles": arts, "preamble_text": STATUTE_PRE,
+            "preamble_srs": []}
+
+
+def _ord(sr, pre, arts=(), abbr=""):
+    return {"sr": sr, "abbr": abbr, "title": "Verordnung über Y", "articles": list(arts),
+            "preamble_text": pre, "preamble_srs": []}
+
+
+def _sites(docs):
+    return sorted((c["kind"], c["site"]) for c in ud.compute({d["sr"]: d for d in docs}))
+
+
+def test_statute_without_ordinance():
+    law = _statute("10", [_art("19", ORDER), _art("20", "Der Bund informiert.")])
+    assert _sites([law]) == [("statuteWithoutOrdinance", "SR 10")]
+
+
+def test_kann_clause_and_commencement_are_not_orders():
+    law = _statute("10", [_art("19", "Der Bundesrat kann die Fristen verlängern."),
+                          _art("21", "Der Bundesrat bestimmt das Inkrafttreten.")])
+    assert _sites([law]) == []
+
+
+@pytest.mark.parametrize("text", [
+    "Die Einzelheiten regelt der Bundesrat.",
+    "Der Bundesrat erlässt die näheren Vorschriften über die Eintragung.",
+    "Der Bundesrat bestimmt durch Verordnung die näheren Voraussetzungen.",
+])
+def test_order_forms(text):
+    assert _sites([_statute("10", [_art("8", text)])]) == [("statuteWithoutOrdinance", "SR 10")]
+
+
+@pytest.mark.parametrize("pre", [
+    "Der Schweizerische Bundesrat, gestützt auf Artikel 19 des Bundesgesetzes vom 18. März 2022 [[SR:10]] , verordnet:",
+    "Der Schweizerische Bundesrat, gestützt auf Artikel 19 des Veloweggesetzes (VWG), verordnet:",
+    "Der Schweizerische Bundesrat, gestützt auf Artikel 19 des Bundesgesetzes vom 18. März 2022 über Velowege, verordnet:",
+])
+def test_ordinance_named_by_footnote_abbreviation_or_title(pre):
+    law = _statute("10", [_art("19", ORDER)])
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_title_with_other_subject_is_not_a_match():
+    law = _statute("10", [_art("19", ORDER)])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 19 des Bundesgesetzes vom 18. März 2022 über Wanderwege, verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("statuteWithoutOrdinance", "SR 10")]
+
+
+def test_uncited_specific_order():
+    law = _statute("10", [_art("5", "Die Kantone planen."), _art("19", ORDER)])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 5 des Veloweggesetzes (VWG), verordnet:"
+    out = ud.compute({"10": law, "10.1": _ord("10.1", pre)})
+    assert [(c["kind"], c["site"], c["ordinances"]) for c in out] == [("delegationUncited", "SR 10 Art. 19", ["10.1"])]
+
+
+def test_dates_in_the_ingress_are_not_articles():
+    # "vom 18. März 2022" must not read as a citation of Art. 18 or 2022
+    law = _statute("10", [_art("18", "Der Bundesrat regelt die Gebühren."), _art("19", "Die Kantone planen.")],
+                   title="Bundesgesetz vom 4. Mai 2001 über Z", abbr="ZG")
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 19 des Gesetzes vom 18. März 2022 [[SR:10]] (ZG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 18")]
+
+
+def test_article_range_in_ingress_covers_the_middle():
+    law = _statute("10", [_art("11", ORDER), _art("12", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf die Artikel 10–12 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_general_clause_or_whole_statute_covers_specific_orders():
+    law = _statute("10", [_art("19", ORDER), _art("30", "Der Bundesrat vollzieht dieses Gesetz.", heading="Vollzug")])
+    via_general = "Der Schweizerische Bundesrat, gestützt auf Artikel 30 des Veloweggesetzes (VWG), verordnet:"
+    whole = "Der Schweizerische Bundesrat, gestützt auf das Veloweggesetz (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", via_general)]) == []
+    assert _sites([law, _ord("10.1", whole)]) == []
+
+
+def test_paragraph_range_does_not_cite_articles():
+    # "Artikel 10 Absätze 1–3" cites paragraphs of Art. 10, not Art. 2
+    law = _statute("10", [_art("2", ORDER), _art("10", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 10 Absätze 1–3 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
+
+
+def test_paragraph_range_after_article_list_does_not_cite_articles():
+    # Art. 1 and 3 are cited, but "Absätze 1–3" counts paragraphs of Art. 10: Art. 2 stays uncited
+    law = _statute("10", [_art("1", "Text."), _art("2", ORDER), _art("3", "Text."), _art("10", "Text.")])
+    pre = ("Der Schweizerische Bundesrat, gestützt auf die Artikel 1, 3 und 10 Absätze 1–3 "
+           "des Veloweggesetzes (VWG), verordnet:")
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
+
+
+def test_article_range_after_paragraph_covers_the_middle():
+    law = _statute("10", [_art("11", ORDER), _art("5", "Text.")])
+    pre = ("Der Schweizerische Bundesrat, gestützt auf Artikel 5 Absatz 2 und Artikel 10–12 "
+           "des Veloweggesetzes (VWG), verordnet:")
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_lettered_article_range_covers_the_middle():
+    law = _statute("10", [_art("25c", ORDER), _art("5", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf die Artikel 25a–25g des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_scoped_implementing_clause_is_not_statute_wide():
+    # citing "Ausführungsbestimmungen zu Artikel 5" must not cover an unrelated order in Art. 19
+    law = _statute("10", [_art("5", "Die Kantone planen."), _art("19", ORDER),
+                          _art("30", "Der Bundesrat erlässt die Ausführungsbestimmungen zu Artikel 5.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 30 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 19")]
+
+
+def test_vollzug_dieses_gesetzes_is_statute_wide():
+    law = _statute("10", [_art("19", ORDER),
+                          _art("106", "Der Bundesrat erlässt die zum Vollzug dieses Gesetzes notwendigen Vorschriften.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 106 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+@pytest.mark.parametrize("cit", [
+    {"dst_sr": "10", "dst_art": "18", "raw": "Artikel 18 und 19 VWG"},
+    {"dst_sr": "10", "dst_art": "18", "raw": "Artikel 18–20 VWG", "is_range": True},
+    {"dst_sr": "10", "dst_art": "3", "raw": "Art. 3", "list_arts": ["7", "19"]},
+])
+def test_joined_body_citation_covers_every_article(cit):
+    law = _statute("10", [_art("19", ORDER)])
+    ordinance = _ord("10.1", "Das Departement verordnet:", [_art("1", "Text.", citations=[cit])])
+    assert _sites([law, ordinance]) == []
+
+
+def test_general_order_is_carried_by_any_ordinance():
+    law = _statute("10", [_art("5", "Die Kantone planen."),
+                          _art("30", "Der Bundesrat erlässt die Ausführungsbestimmungen.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 5 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_body_citation_of_the_ordering_article_counts():
+    law = _statute("10", [_art("19", ORDER)])
+    cit = {"dst_sr": "10", "dst_art": "19", "raw": "Artikel 19 VWG"}
+    ordinance = _ord("10.1", "Das Departement verordnet:", [_art("1", "Nach Artikel 19 VWG …", citations=[cit])])
+    assert _sites([law, ordinance]) == []
+
+
+def test_repealed_order_is_ignored():
+    law = _statute("10", [_art("19", ORDER, status="repealed")])
+    assert _sites([law]) == []
+
+
+def test_committed_report_matches_reviews():
+    report = json.loads((ROOT / "results/unused_delegations.json").read_text(encoding="utf-8"))
+    reviews = json.loads((ROOT / "tools/unused_delegations_reviews.json").read_text(encoding="utf-8"))
+    keys = {(c["kind"], c["site"]) for c in report["candidates"]}
+    assert {(r["kind"], r["site"]) for r in reviews} == keys, "every candidate is reviewed, no review is stale"
+    by = {(c["kind"], c["site"]): c for c in report["candidates"]}
+    assert by[("statuteWithoutOrdinance", "SR 705")]["review"] == "confirmed"
+    for r in reviews:
+        assert r["verdict"] in lb.VERDICTS and r["note"]
