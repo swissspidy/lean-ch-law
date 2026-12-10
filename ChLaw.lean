@@ -2,6 +2,8 @@ import ChLaw.Kernel.Basic
 import ChLaw.Kernel.Index
 import ChLaw.Kernel.Fault
 import ChLaw.Kernel.Norm
+import ChLaw.Kernel.Consolidation
+import ChLaw.Kernel.Formula
 import ChLaw.Catalog
 import ChLaw.Acts.Sr10
 import ChLaw.Acts.Sr11
@@ -168,3 +170,5 @@ import ChLaw.Faults.Wording_2
 import ChLaw.BillLint.Demo
 import ChLaw.BillLint.RepealImpact
 import ChLaw.BillLint.Upcoming
+import ChLaw.Consolidation.Steps
+import ChLaw.Formulas.Amounts
