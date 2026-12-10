@@ -314,8 +314,24 @@ def restructured(bl: dict[str, str], al: dict[str, str]) -> bool:
     follows a list into the paragraph before the list, so the order of the running text can differ too."""
     if set(bl) == set(al):
         return False
-    words = lambda l: collections.Counter(running_text(l).split())  # noqa: E731
-    return words(bl) == words(al)
+    return same_words(running_text(bl), running_text(al), unit_labels(bl, al))
+
+
+def same_words(a: str, b: str, labels: set[str] = frozenset()) -> bool:
+    """The same words, in any order, and every clause holding a number the same: text regrouped, no amount
+    moved to another clause. Unit labels run into the text ("… Satz. 2 Zweiter Satz") may move with their unit."""
+    def clauses(t: str) -> collections.Counter:
+        out = collections.Counter()
+        for c in re.split(r"(?<=[;:.])\s+", t):
+            words = [w for w in c.split() if w.rstrip(".") not in labels]
+            if any(re.search(r"\d", w) for w in words):
+                out[" ".join(words)] += 1
+        return out
+    return collections.Counter(a.split()) == collections.Counter(b.split()) and clauses(a) == clauses(b)
+
+
+def unit_labels(*leaves: dict[str, str]) -> set[str]:
+    return {seg for lv in leaves for p in lv for seg in p.split("/")}
 
 
 def relabelled_units(bl: dict[str, str], al: dict[str, str]) -> set[str]:
@@ -326,15 +342,14 @@ def relabelled_units(bl: dict[str, str], al: dict[str, str]) -> set[str]:
     for t in tops:
         bp = {p: x for p, x in bl.items() if p.split("/")[0] == t}
         ap = {p: x for p, x in al.items() if p.split("/")[0] == t}
-        if bp and ap and set(bp) != set(ap) and \
-                collections.Counter(running_text(bp).split()) == collections.Counter(running_text(ap).split()):
+        if bp and ap and set(bp) != set(ap) and same_words(running_text(bp), running_text(ap), unit_labels(bp, ap)):
             out.add(t)
     return out
 
 
 # "et 3....", "a 4...", "e. e f....", "b.–c....": a consolidation's stand-in for units it does not show
 PLACEHOLDER_RE = re.compile(r"^(?:(?:\.\.\.|…)\s*)?(?:(?:et|e|à|a|und|bis|–|-)\s*)?[0-9a-z]{0,6}\.?"
-                            r"(?:\s*(?:et|e|à|a|und|–|-)\s*[0-9a-z]{0,6}\.?)?\s*(?:\.{2,}|…)?\.?$")
+                            r"(?:\s*(?:et|e|à|a|und|–|-)\s*[0-9a-z]{0,6}\.?)?\s*(?:\.{2,}|…)\.?$")
 
 
 def placeholder(t: str) -> bool:
@@ -660,7 +675,7 @@ def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
             continue
         if re.match(_QUAL, piece, re.IGNORECASE) and groups:
             groups[-1][1] += " " + piece
-        elif (re.fullmatch(r"\d(?:\s*(?:bis|ter|quater))?", piece) and groups and joiner in ("und", "et", "e", "sowie")
+        elif (re.fullmatch(r"\d+(?:\s*(?:bis|ter|quater))?", piece) and groups and joiner in ("und", "et", "e", "sowie")
               and re.search(r"(?:absatz|abs\.|al\.|alinéa|cpv\.|capoverso)\s*\d+\s*(?:bis|ter|quater)?"
                             r"(?:\s+und\s+\d+\s*(?:bis|ter|quater)?)*$", groups[-1][1], re.IGNORECASE)):
             groups[-1][1] += " und " + piece     # "Absatz 2 und 3"
@@ -799,8 +814,10 @@ def listed_item_applied(enacted: str, got: str) -> tuple[str, str] | None:
     intro, sep, item = enacted.partition(":")
     if not sep or not item.strip():
         return None
-    k, g = leaf_key(item.strip()), leaf_key(got)
-    if g.startswith(leaf_key(intro + ":")) and k and k in g:
+    k, g = leaf_key(item.strip()).rstrip(".;"), leaf_key(got)
+    # the item stands whole: after the introduction or a "; ", and up to a "; " or the end
+    if g.startswith(leaf_key(intro + ":")) and k and \
+            re.search(r"(?:^|[:;]\s)" + re.escape(k) + r"[.;]?(?:\s|$)", g[len(leaf_key(intro)):]):
         return fp(leaf_key(enacted)), fp(leaf_key(enacted))
     return None
 
@@ -979,8 +996,8 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     if in_units(art, "", later):
                         continue  # the whole article commences later
                     if only is not None:
-                        if not any(a == art or "–" in a for a, _ in only) or not (
-                                in_units(art, "", only) or any(in_units(art, p, only) for p in t["paths"])):
+                        if not (in_units(art, "", only) or
+                                any(in_units(art, p, only) for p in list(t["paths"]) + list(t["leaves"]))):
                             continue  # commenced at an earlier date
                         if not in_units(art, "", only):
                             t = {**t, "paths": [p for p in t["paths"] if in_units(art, p, only)],

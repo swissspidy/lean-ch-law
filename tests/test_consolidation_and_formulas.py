@@ -495,3 +495,19 @@ def test_heading_only_reference_and_repeal_of_named_units(tmp_path):
     got = {t["art"]: t["leaves"] for m in cc.parse_mods(p, "", "100.1") for t in m["targets"]}
     assert got["3"] == {"heading": "Neuer Titel"}
     assert got["4"] == {"2": "Aufgehoben", "3": "Aufgehoben"}
+
+
+def test_review_guards():
+    # swapped amounts are a change, not a relabelling
+    before = {"1/a": "Die Gebühr beträgt 100 Franken für die Eintragung;", "1/b": "Die Gebühr beträgt 200 Franken für den Auszug."}
+    after = {"1/bullu1": "Die Gebühr beträgt 200 Franken für die Eintragung;", "1/bullu2": "Die Gebühr beträgt 100 Franken für den Auszug."}
+    assert cc.relabelled_units(before, after) == set()
+    assert not cc.restructured(before, after)
+    # ordinary short text is no placeholder
+    assert not cc.placeholder("à vue") and not cc.placeholder("à terme")
+    # a two-digit paragraph continues the paragraph list
+    assert sorted(cc.commenced_units("12 Absatz 10 und 11", [])) == [("12", "10"), ("12", "11")]
+    # an item must stand whole
+    intro = "Es werden folgende Gebühren verrechnet:"
+    assert not cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} 150 Rappen pro Seite.")
+    assert cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} Kopien; 50 Rappen pro Seite.")
