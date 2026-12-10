@@ -1130,9 +1130,19 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         expected, actual = leaf_fingerprints(txt, got)
                         if expected != actual and cpath not in cons_leaves and not REPEAL_RE.match(txt):
                             # the amending act's markup misplaces the unit (an Abs. tagged as an item of the
-                            # one before): the instruction is applied if its text is elsewhere in the article
+                            # one before): the instruction is applied if its text is elsewhere in the article.
+                            # Where the unit it names belongs to a list the consolidation has ("2/c/7" beside
+                            # "2/c/1"), the place is not misplaced: an untouched unit with the same words (an
+                            # item repeated in another list) does not show it applied
                             bare = re.sub(r"^\d+[a-z]*\s+", "", txt)
+                            parent = cpath.rsplit("/", 1)[0] if "/" in cpath else ""
+                            placed = bool(parent) and any(o == parent or o.startswith(parent + "/") for o in cons_leaves)
+                            old_leaves = before.get(art, {}).get("leaves", {})
                             for opath, otxt in cons_leaves.items():
+                                if placed and old_leaves.get(opath) == otxt:
+                                    continue
+                                if opath != path and opath in t["leaves"]:
+                                    continue  # a unit the instruction enacts itself is not where this one went
                                 if leaf_fingerprints(txt, otxt)[1] == expected or \
                                         leaf_fingerprints(bare, otxt)[1] == leaf_fingerprints(bare, otxt)[0]:
                                     cpath, got, actual = opath, otxt, expected
@@ -1184,8 +1194,11 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             mirrored = set().union(*others) if others else set()
         else:
             # a unit changed alike in every language is an amendment the extractor did not localise (an
-            # instruction it cannot read); a consolidation slip is made in one language, so only those count
-            mirrored = set.intersection(*others) if len(others) == 2 else set()
+            # instruction it cannot read); a consolidation slip is made in one language, so only those count.
+            # Changes a language's own global replacement explains ("Rektorenkonferenz" throughout) are no
+            # sign of an amendment of the others
+            unexplained = [v for k, v in changed.items() if k != lang and not step["langs"][k]["global"]]
+            mirrored = set.intersection(*unexplained) if len(unexplained) == 2 else set()
         own = [tuple(t) for t in d["targets"]]
         inferred = {u for u in changed[lang] & mirrored if not any(covers(t, *u) for t in own)}
         d["assumed"] = sorted(set(map(tuple, d["assumed"])) | inferred)

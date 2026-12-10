@@ -624,6 +624,80 @@ def test_repealed_paragraph_with_items_still_in_force(monkeypatch, tmp_path):
     assert run({"1": "Eins.", "3": "Aufgehoben"})[("4", "3")] == ("repealed", "repealed")
     assert run({"1": "Eins."})[("4", "3")] == ("repealed", "repealed")
 
+_INTRO = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p>'
+          '</authorialNote> wird wie folgt geändert:</p>')
+
+
+def _check_step(monkeypatch, tmp_path, mods: dict[str, str], before: dict, after: dict):
+    """check_step on one step of SR 100.1 whose amending act reads `mods[lang]`, between the article leaves
+    `before[lang]` and `after[lang]` ({art: {path: text}})."""
+    langs = tuple(mods)
+    ocs = {}
+    for lang, body in mods.items():
+        ocs[lang] = tmp_path / f"oc-{lang}.xml"
+        ocs[lang].write_text(_xml(_INTRO + body), encoding="utf-8")
+    versions = {f"{w}-{lang}": {a: {"eid": f"art_{a}", "leaves": dict(l)} for a, l in arts[lang].items()}
+                for w, arts in (("before", before), ("after", after)) for lang in langs}
+    monkeypatch.setattr(cc, "LANGS", langs)
+    monkeypatch.setattr(cc, "http_get", lambda url, path, **kw: url)
+    monkeypatch.setattr(cc, "parse_consolidation", lambda p: versions[p])
+    monkeypatch.setattr(cc, "oc_xml", lambda o, lang: ocs[lang])
+    imps = [{"date": "2026-01-01", "from": cc.FEDLEX + "eli/oc/2025/1", "to": "text", "langs": list(langs)}]
+    return cc.check_step("100.1", "cc", "2025-01-01", "2026-01-01",
+                         {"2025-01-01": {l: f"before-{l}" for l in langs},
+                          "2026-01-01": {l: f"after-{l}" for l in langs}}, imps)
+
+
+def _letter_mod(ref: str, letters: dict[str, str]) -> str:
+    points = "".join(f'<point eId="mod_u1/para_2/lbl_{l}"><num>{l}.</num><content><p>{t}</p></content></point>'
+                     for l, t in letters.items())
+    return (f'<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">{ref}</ref><quotedStructure>'
+            f'<paragraph eId="mod_u1/para_2"><list eId="mod_u1/para_2/list_1">{points}</list></paragraph>'
+            '</quotedStructure></mod></p>')
+
+
+def test_missing_item_is_not_found_in_an_untouched_list(monkeypatch, tmp_path):
+    # "Art. 4 Abs. 2 Bst. c" adds a letter whose words letter a already has: a consolidation without the
+    # new letter is not saved by the old one (found by tools/mutate_consolidations.py)
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c", {"c": "Hauptmann: 98 Tage."})}
+    before = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Hauptmann: 98 Tage;", "2/b": "Major: 50 Tage;"}}}
+    for after, ok in (({"2/intro": "Es gilt:", "2/a": "Hauptmann: 98 Tage;", "2/b": "Major: 50 Tage;",
+                        "2/c": "Hauptmann: 98 Tage."}, True),
+                      (before["de"]["4"], False)):
+        step = _check_step(monkeypatch, tmp_path, mods, before, {"de": {"4": after}})
+        checks = {(c["art"], c["path"]): c["expected"] == c["actual"] for c in step["langs"]["de"]["checks"]}
+        assert checks == {("4", "2/c"): ok}
+
+
+def test_missing_item_is_not_found_in_another_unit_of_the_instruction(monkeypatch, tmp_path):
+    # two new letters with the same words: one left out of the consolidation is not covered by the other
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c und d", {"c": "Daten über die Gesundheit;",
+                                                             "d": "Daten über die Gesundheit."})}
+    before = {"de": {"4": {"2/intro": "Er bearbeitet:", "2/a": "Personalien;", "2/b": "Adressen;"}}}
+    after = {"de": {"4": {**before["de"]["4"], "2/d": "Daten über die Gesundheit."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    checks = {(c["art"], c["path"]): c["expected"] == c["actual"] for c in step["langs"]["de"]["checks"]}
+    assert checks == {("4", "2/c"): False, ("4", "2/d"): True}
+
+
+def test_a_global_replacement_does_not_explain_another_language(monkeypatch, tmp_path):
+    # DE and FR replace a term throughout; IT has no such instruction. An IT change at the same place is
+    # not taken for an amendment the extractor could not read (found by tools/mutate_consolidations.py)
+    repl = {"de": '<p><mod eId="mod_u1">Ersatz eines Ausdrucks: In Art. 2 Abs. 4 wird „Rektoren" ersetzt.'
+                  '<ref fedlex:role="modification-reference">Art. 2 Abs. 4</ref></mod></p>',
+            "fr": '<p><mod eId="mod_u1">Remplacement d\'une expression: à l\'art. 2, al. 4, „recteurs" est remplacé.'
+                  '<ref fedlex:role="modification-reference">Art. 2 Abs. 4</ref></mod></p>'}
+    other = _letter_mod("Art. 9 Abs. 2 Bst. a", {"a": "Neu."})
+    mods = {**repl, "it": other}
+    before = {l: {"2": {"4": "Kapitel 5 und 9."}, "9": {"2/a": "Alt."}} for l in mods}
+    after = {"de": {"2": {"4": "Kapitel 5 und 9 (Rektorinnen)."}, "9": {"2/a": "Alt."}},
+             "fr": {"2": {"4": "Kapitel 5 und 9 (rectrices)."}, "9": {"2/a": "Alt."}},
+             "it": {"2": {"4": "Kapitel 6 und 9."}, "9": {"2/a": "Neu."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    assert step["langs"]["de"]["global"] and step["langs"]["fr"]["global"]
+    finds = {(f["kind"], f["lang"], f["art"], f["path"]) for f in cc.step_findings(step)}
+    assert ("unexplainedChange", "it", "2", "4") in finds
+
 def test_due_units_of_a_partly_deferred_repeal():
     # "Art. 98 Aufgehoben" with Abs. 3 Bst. h commencing later: the rest is checked as repealed now
     art = {"leaves": {"heading": "H", "1": "Eins.", "3/intro": "Die:", "3/a": "x;", "3/h": "y.", "4": "z."}}
@@ -647,3 +721,22 @@ def test_coordination_is_not_a_second_act(tmp_path):
     p = tmp_path / "oc.xml"
     p.write_text(_xml(body), encoding="utf-8")
     assert cc.main_text_acts(p) == {"100.1"} and cc.staging_applies(p, "100.1")
+
+
+def test_consolidation_mutants():
+    # tools/mutate_consolidations.py: one fault per mutant, at a unit the step's check can see
+    import mutate_consolidations as mc
+    assert mc.bump_number("Art. 12 Abs. 3") == "Art. 13 Abs. 3" and mc.bump_number("ohne Zahl") is None
+    assert mc.spread(list(range(10)), 3) == [0, 4, 9] and mc.spread([1], 3) == [1]
+    before = {"4": {"leaves": {"1": "Frist 30 Tage.", "2": "Alt.", "3": "Weg."}}}
+    after = {"4": {"leaves": {"1": "Frist 30 Tage.", "2": "Neu.", "3": "Aufgehoben"}}}
+    step = {"langs": {"de": {"global": False, "targets": [("4", "2"), ("4", "3")], "assumed": [],
+                             "changes": [], "checks": [
+                                 {"art": "4", "path": "2", "expected": "x", "actual": "x"},
+                                 {"art": "4", "path": "3", "expected": "repealed", "actual": "repealed"}]}}}
+    got = {(k, art, path): (new["4"]["leaves"].get(path), want)
+           for k, art, path, new, want, _, _ in mc.mutants(step, before, after, "de", 3)}
+    assert got == {("revert", "4", "2"): ("Alt.", "notApplied"),
+                   ("unrepeal", "4", "3"): ("Weg.", "notApplied"),
+                   ("stray", "4", "1"): ("Frist 31 Tage.", "unexplainedChange")}
+    assert after["4"]["leaves"]["2"] == "Neu."  # the step's own version is left as it was
