@@ -511,3 +511,32 @@ def test_review_guards():
     intro = "Es werden folgende Gebühren verrechnet:"
     assert not cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} 150 Rappen pro Seite.")
     assert cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} Kopien; 50 Rappen pro Seite.")
+
+
+def test_unlabelled_list_lines_are_not_a_heading():
+    qs = _qs('<paragraph eId="mod_u1/para_3"><num>3</num><content><p>a. für die Eintragung 100 Franken</p>'
+             '<p>b. für den Auszug 200 Franken</p></content></paragraph>')
+    assert cc.mod_leaves(qs) == {"3": "a. für die Eintragung 100 Franken b. für den Auszug 200 Franken"}
+
+
+def test_staging_only_for_an_act_amending_one_act(tmp_path):
+    def act(n_main):
+        mods = "".join(
+            f'<p>Die V {k}<authorialNote><p><ref fedlex:rs="{k}">SR {k}</ref></p></authorialNote> wird wie folgt '
+            f'geändert:</p><p><mod eId="mod_u{i}"><ref fedlex:role="modification-reference">Art. 3 Abs. 1</ref>'
+            f'<quotedStructure><paragraph eId="mod_u{i}/para_1"><num>1</num><content><p>Neu.</p></content>'
+            f'</paragraph></quotedStructure></mod></p>' for i, k in enumerate(["100.1", "200.2"][:n_main]))
+        p = tmp_path / f"oc{n_main}.xml"
+        p.write_text(_xml(mods), encoding="utf-8")
+        return p
+    assert cc.main_text_acts(act(1)) == {"100.1"}
+    assert cc.main_text_acts(act(2)) == {"100.1", "200.2"}
+
+
+def test_heading_chain_is_kept_apart_from_lists():
+    assert cc.next_label("a. für die Eintragung", "b. für den Auszug")
+    assert cc.next_label("I. Effets", "II. Procédure")
+    assert not cc.next_label("A. Principe", "I. Effets")
+    qs = _qs('<paragraph eId="mod_u1/para"><content><p>A. Principe</p><p>I. Effets</p><p>Le texte.</p>'
+             '</content></paragraph>')
+    assert cc.mod_leaves(qs) == {"heading": "I. Effets", "p": "Le texte."}

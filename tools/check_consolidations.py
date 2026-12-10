@@ -654,6 +654,13 @@ def main_commencement(oc_path: Path) -> str | None:
     return None
 
 
+def main_text_acts(oc_path: Path) -> set[str]:
+    """The acts an amending act amends in its main text, outside its annexes ("" for the act an amending act
+    of a single act does not name)."""
+    root = ET.parse(oc_path).getroot()
+    return {a for a, m in mods_by_act(root) if not (m.get("eId") or "").startswith("annex")}
+
+
 def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
     """The units of a list such as "53 Absatz 1 Buchstabe b, 76 Absatz 3bis, 80a–81e und 118c Absatz 3" or
     "53, al. 1, let. b, et 118c, al. 3". A comma starts a new article unless a qualifier follows it ("al. 1");
@@ -831,13 +838,31 @@ TRAILING_TITLE_RE = re.compile(r"^(?:\d+\.\s*)?(?:kapitel|abschnitt|titel|chapit
 RUN_IN_HEADING_RE = re.compile(r"^(?:[IVXLC]+|[A-Z]|[a-z]|\d+)\.\s+\S[^.;:]{0,100}$")
 
 
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+
+def next_label(first: str, second: str) -> bool:
+    """Whether the label of `second` follows that of `first` ("a." -> "b.", "2." -> "3.", "I." -> "II."): lines
+    of one list. A heading chain changes series ("A. Grundsatz", "I. Wirkung")."""
+    m1, m2 = (re.match(r"^([IVXLC]+|[A-Za-z]|\d+)\.\s", t) for t in (first, second))
+    if not m1 or not m2:
+        return False
+    a, b = m1.group(1), m2.group(1)
+    if a.isdigit() and b.isdigit():
+        return int(b) == int(a) + 1
+    if a in ROMAN and b in ROMAN[1:] and ROMAN.index(b) == ROMAN.index(a) + 1:
+        return True
+    return len(a) == len(b) == 1 and a.isalpha() and ord(b) == ord(a) + 1
+
+
 def run_in_heading(e: ET.Element) -> ET.Element | None:
     """The first `<p>` of a quoted unit's content when it is a structural heading and more text follows:
     the label and title of a section heading that sits above a single-paragraph article ("C. Übersetzung")."""
     content = e.find(A + "content")
     ps = [p for p in content.findall(A + "p") if not p.get("eId")] if content is not None else []
-    if len(ps) >= 2 and RUN_IN_HEADING_RE.match(norm_text("".join(ps[0].itertext()))):
-        return ps[0]
+    if len(ps) >= 2 and RUN_IN_HEADING_RE.match(norm_text("".join(ps[0].itertext()))) and \
+            not next_label(norm_text("".join(ps[0].itertext())), norm_text("".join(ps[1].itertext()))):
+        return ps[0]  # not when the next line continues its labels: "a. … 100 Franken", "b. … 200 Franken" is a list
     return None
 
 
@@ -981,7 +1006,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         order = list(dict.fromkeys(list(before) + list(after)))
         for oc, src, mods, arts, ocp in readable:
             # provisions this act puts into force after this step: not yet part of this consolidation
-            staged = staged_units(ocp, order)
+            # a commencement clause names articles without saying of which act: it is applied only when the
+            # act's main text amends this act alone (amendments of other acts in its annex are not named there)
+            staged = staged_units(ocp, order) if main_text_acts(ocp) <= {sr, ""} else []
             later = [(a, p) for d, a, p in staged if d > nxt]
             # a later stage of an act whose other provisions commenced before: only that stage's units
             now = [(a, p) for d, a, p in staged if d == nxt]
