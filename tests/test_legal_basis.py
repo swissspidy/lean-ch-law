@@ -173,6 +173,16 @@ def test_unresolved_statute_detail_does_not_claim_none_is_named():
         assert "could be resolved" in c["detail"] and "names no" not in c["detail"]
 
 
+def test_unresolved_parent_ordinance_detail():
+    # the Ingress names a parent ordinance whose own basis (SR 99) is missing from the corpus
+    parent = _doc("10.5", [_art("1", "Allgemeines.")], srs=["99"])
+    child = _doc("10.51", [_art("5", SENS), _art("6", FINE)], srs=["10.5"])
+    cands = lb.compute({"10.5": parent, "10.51": child})
+    assert {c["kind"] for c in cands} == {"sensitiveDataNoBasis", "penaltyIndependent"}
+    for c in cands:
+        assert c["detail"].endswith("could be resolved from its Ingress, directly or through parent ordinances.")
+
+
 def test_sensitive_data_with_basis():
     law = _statute("10", [_art("9", "Das Bundesamt bearbeitet Daten über die Gesundheit der Versicherten.")])
     assert _run([law, _doc("10.1", [_art("5", SENS)], srs=["10"])]) == []

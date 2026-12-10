@@ -330,7 +330,7 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
                             "detail": ("Threatens its own penalty; none of the statutes it rests on "
                                        f"({', '.join('SR ' + s for s in sorted(cand_statutes))}) contains a penal delegation or a blanket clause."
                                        if ingress_statutes else
-                                       "Threatens its own penalty and no federal statutory parent could be resolved from its Ingress (it names only the Constitution, a treaty, or a statute missing from the corpus)."),
+                                       "Threatens its own penalty and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances."),
                             "quote": " ".join(sentences)[:400],
                             "parents": sorted(cand_statutes),
                             "ingress": doc.get("preamble_text", "")[:400]})
@@ -346,7 +346,7 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
                         "detail": (("Provides for processing sensitive personal data; none of the statutes it rests on "
                                     f"({', '.join('SR ' + s for s in sorted(stat_parents))}) mentions sensitive data.")
                                    if stat_parents else
-                                   "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress (it names only the Constitution, a treaty, or a statute missing from the corpus)."),
+                                   "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances."),
                         "quote": text[max(0, m.start() - 200):m.end() + 200],
                         "parents": sorted(parents),
                         "ingress": doc.get("preamble_text", "")[:400]})
