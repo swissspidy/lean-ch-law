@@ -592,9 +592,8 @@ def test_exported_rows_match_their_hand_reviews(faults_public):
             assert f["review"] in ("editorial", "known", "lead"), f"{scope} {f['site']} {f['kind']}"
             assert "significance" not in f and "review_note" not in f, f["site"]
             if f["review"] == "known":
-                assert scope == "live" and (
-                    "Fedlex already flags" in f["detail"] or (f["kind"], f["site"], f["detail"]) in resolved
-                ), f["site"]
+                # only a scheduled fix is accepted automatically; a footnote hint is always read by hand
+                assert scope == "live" and (f["kind"], f["site"], f["detail"]) in resolved, f["site"]
 
 
 def test_verified_cases_link_only_listed_findings(faults_public, featured_data):
@@ -608,6 +607,28 @@ def test_verified_cases_link_only_listed_findings(faults_public, featured_data):
         if f.get("case"):
             assert f["review"] in ("confirmed", "known"), f["site"]
     assert sum(bool(c.get("findings")) for c in featured_data) >= 30
+
+
+def test_footnote_hints_are_reviewed_by_hand(faults_public):
+    """A correction-style footnote on the citing article may concern another reference, so every finding the
+    detector tags "Fedlex already flags this" carries a hand verdict rather than an automatic 'known'."""
+    tagged = [f for f in faults_public if "Fedlex already flags" in f["detail"]]
+    assert tagged
+    for f in tagged:
+        assert "review_note" in f, f["site"]
+
+
+def test_verified_case_severity_follows_hand_review(featured_data):
+    """A verified case is 'high' exactly when one of its linked findings is rated substantive in the hand review."""
+    reviews, _ = _hand_reviews_and_future()
+    sig: dict[tuple[str, str], set[str]] = {}
+    for h in reviews:
+        sig.setdefault((h["scope"], h["site"]), set()).add(h["significance"])
+    for c in featured_data:
+        scope = "upcoming" if c.get("where") == "upcoming" else "live"
+        found = set().union(*(sig.get((scope, s), set()) for s in c.get("findings", [])))
+        if found:
+            assert c["severity"] == ("high" if "substantive" in found else "medium"), c["id"]
 
 
 def test_current_snapshot_is_fully_reviewed(summary_data, faults_public):

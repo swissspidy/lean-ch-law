@@ -162,38 +162,38 @@
   },
   "elapsed_sec": 67.09,
   "by_review": {
-    "confirmed": 359,
-    "known": 68,
-    "not_an_error": 84,
+    "confirmed": 361,
+    "known": 64,
+    "not_an_error": 86,
     "false_positive": 34,
     "editorial": 152,
     "lead": 0
   },
   "review_by_kind": {
     "refToInactive": {
-      "confirmed": 139,
-      "known": 28,
-      "not_an_error": 22,
+      "confirmed": 140,
+      "known": 17,
+      "not_an_error": 23,
       "false_positive": 4,
-      "substantive": 19
+      "substantive": 18
     },
     "trilingualRefMismatch": {
       "confirmed": 97,
-      "known": 1,
+      "known": 0,
       "not_an_error": 19,
       "false_positive": 0,
-      "substantive": 16
+      "substantive": 15
     },
     "danglingRef": {
-      "confirmed": 70,
-      "known": 24,
-      "not_an_error": 8,
+      "confirmed": 71,
+      "known": 19,
+      "not_an_error": 9,
       "false_positive": 8,
-      "substantive": 3
+      "substantive": 2
     },
     "trilingualSubMismatch": {
       "confirmed": 26,
-      "known": 3,
+      "known": 0,
       "not_an_error": 1,
       "false_positive": 14,
       "substantive": 7
@@ -212,16 +212,9 @@
       "false_positive": 0,
       "substantive": 4
     },
-    "labelMarkupDefect": {
-      "confirmed": 0,
-      "known": 11,
-      "not_an_error": 0,
-      "false_positive": 0,
-      "substantive": 0
-    },
     "trilingualArtMissing": {
       "confirmed": 3,
-      "known": 1,
+      "known": 0,
       "not_an_error": 0,
       "false_positive": 6,
       "substantive": 0
@@ -270,14 +263,14 @@
     }
   },
   "confirmed_by_significance": {
-    "substantive": 53,
-    "minor": 274,
+    "substantive": 50,
+    "minor": 279,
     "editorial": 32
   },
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,
-  "featured_verified_count": 36,
+  "featured_verified_count": 35,
   "mutation_test": {
     "total_runs": 109,
     "controls_passed": 19,

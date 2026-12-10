@@ -37,10 +37,11 @@ def fault_key(f: dict) -> tuple[str, str, str]:
 
 
 def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
-    """Automatic weighting of a finding that has no hand verdict: 'known' when Fedlex already notes it in a
-    footnote of the citing provision or a scheduled consolidation fixes this very finding, 'editorial' for markup
-    and wording-only issues, otherwise 'lead' (an unreviewed detector finding)."""
-    if "Fedlex already flags" in f.get("detail", "") or fault_key(f) in resolved_keys:
+    """Automatic weighting of a finding that has no hand verdict: 'known' when a scheduled consolidation fixes
+    this very finding, 'editorial' for markup and wording-only issues, otherwise 'lead' (an unreviewed detector
+    finding). A correction-style footnote on the citing article ("Fedlex already flags ...") is only a hint: the
+    footnote may concern another reference in the same article, so such findings are reviewed by hand."""
+    if fault_key(f) in resolved_keys:
         return "known"
     if f["kind"] in EDITORIAL_KINDS or (f["kind"] == "brokenIngress" and f.get("basis") == "mechanical"):
         return "editorial"
@@ -92,7 +93,7 @@ def main():
         sr = item["sr"]
         assert sr in active_by_sr, f"FEATURED {item['id']} SR {sr} not in catalog active_by_sr!"
         canon_path = active_by_sr[sr]["eli"].replace("https://fedlex.data.admin.ch", "")
-        assert canon_path in item["fedlex"], (
+        assert item["fedlex"].startswith(f"https://www.fedlex.admin.ch{canon_path}/"), (
             f"FEATURED {item['id']} fedlex URL {item['fedlex']} does not match canonical ELI {canon_path}!"
         )
 
@@ -115,7 +116,7 @@ def main():
     summary["by_review"] = {t: sum(f["review"] == t for f in raw) for t in REVIEW_TIERS}
     by_kind: dict[str, dict[str, int]] = {}
     for f in raw:
-        if f["review"] in HAND_VERDICTS:
+        if f["review"] in HAND_VERDICTS and "review_note" in f:  # hand verdicts only, not automatic 'known'
             row = by_kind.setdefault(f["kind"], {v: 0 for v in HAND_VERDICTS + ("substantive",)})
             row[f["review"]] += 1
             row["substantive"] += f["review"] == "confirmed" and f.get("significance") == "substantive"
@@ -156,7 +157,7 @@ def main():
     full_summary = dict(summary)
     full_summary["ref_date"] = catalog.get("ref_date", "")
     full_summary["active_federal_total"] = catalog["stats"]["active_federal"]
-    full_summary["cantonal_constitutions_excluded"] = catalog.get("counts", {}).get("active_cantonal_constitutions", 26)
+    full_summary["cantonal_constitutions_excluded"] = catalog["stats"]["active_cantonal_constitutions"]
     full_summary["featured_verified_count"] = len(FEATURED)
     full_summary["mutation_test"] = {k: v for k, v in mut.items() if k != "runs"} if mut else {}
     (ROOT / "results/summary.json").write_text(json.dumps(full_summary, ensure_ascii=False, indent=2), encoding="utf-8")

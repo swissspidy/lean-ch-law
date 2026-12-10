@@ -216,7 +216,7 @@
   },
   {
     "id": "CH-38",
-    "severity": "high",
+    "severity": "medium",
     "category": "language",
     "where": "enacted",
     "family": "parity",
@@ -264,7 +264,7 @@
   },
   {
     "id": "CH-51",
-    "severity": "medium",
+    "severity": "high",
     "category": "language",
     "where": "unverified",
     "family": "parity",
@@ -288,7 +288,7 @@
   },
   {
     "id": "CH-52",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -312,7 +312,7 @@
   },
   {
     "id": "CH-53",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -336,7 +336,7 @@
   },
   {
     "id": "CH-54",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -360,7 +360,7 @@
   },
   {
     "id": "CH-55",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -456,7 +456,7 @@
   },
   {
     "id": "CH-56",
-    "severity": "medium",
+    "severity": "high",
     "category": "consolidation",
     "where": "consolidation",
     "family": "parity",
@@ -480,7 +480,7 @@
   },
   {
     "id": "CH-03",
-    "severity": "high",
+    "severity": "medium",
     "category": "consolidation",
     "where": "consolidation",
     "family": "parity",
@@ -575,7 +575,7 @@
   },
   {
     "id": "CH-05",
-    "severity": "medium",
+    "severity": "high",
     "category": "language",
     "where": "enacted",
     "family": "parity",
@@ -724,7 +724,7 @@
   },
   {
     "id": "CH-57",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -748,7 +748,7 @@
   },
   {
     "id": "CH-58",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -772,7 +772,7 @@
   },
   {
     "id": "CH-59",
-    "severity": "medium",
+    "severity": "high",
     "category": "citation",
     "where": "enacted",
     "family": "reference",
@@ -818,28 +818,6 @@
       "SR 831.20 Art. 64a Abs. 1/a",
       "SR 831.20 Art. 64a"
     ]
-  },
-  {
-    "id": "CH-22",
-    "severity": "medium",
-    "category": "citation",
-    "where": "enacted",
-    "family": "outdated",
-    "kind": "brokenIngress",
-    "basis": "proved",
-    "provenance": "Ingress check; parent acts repealed 2008, 2021 and 2026",
-    "sr": "351.201.12",
-    "abbr": "SR 351.201.12 (+ 5 zombie ordinances)",
-    "act": "Ordinances on cooperation with the IRMCT and the Special Court for Sierra Leone (+ 4 other ordinances)",
-    "site": "SR 351.201.12 Ingress (also 351.201.11, 613.11, 641.912.11/21, 672.45)",
-    "title": "Six ordinances still listed in force although the acts they implement were repealed",
-    "summary": "SR 351.201.11 and 351.201.12 extend the 1995 Federal Decree on cooperation with the international tribunals (SR 351.20) to the IRMCT and the Special Court for Sierra Leone; the decree was repealed in 2021 by AS 2021 233; its content now sits in IRSG Art. 1 Abs. 3bis–3ter. SR 641.912.11, 641.912.21 and 672.45 implement the ZBStG and IQG, repealed on 1 July 2026, and SR 613.11 set cantonal financial capacity for 2006–2007 only. None of the six has been formally repealed. They are obsolete leftovers, not ordinances that someone could currently be bound by without a legal basis.",
-    "de": "Der Schweizerische Bundesrat, gestützt auf Artikel 1 Absatz 2 des Bundesgesetzes vom 21. Dezember 1995 … [SR 351.20, repealed in Fedlex]",
-    "fr": "",
-    "it": "",
-    "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/382/de",
-    "fedlex_status": "All six are still listed as in force, with no note and no scheduled repeal (re-checked 2026-12-10).",
-    "findings": []
   },
   {
     "id": "CH-18",
