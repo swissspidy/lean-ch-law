@@ -301,10 +301,13 @@ def editorially_equal(enacted: str, consolidated: str) -> bool:
     return False
 
 
-def running_text(leaves: dict[str, str]) -> str:
+def running_text(leaves: dict[str, str], labels: set[str] | None = None) -> str:
     """An article's text in document order, with paragraph labels run into the text dropped."""
     t = " ".join(v for k, v in leaves.items() if k != "heading")
-    t = re.sub(r"(?:^|(?<=[.;:]) )\d+[a-z]* (?=[A-ZÀ-Ý])", " ", t)
+    # only a number that is one of the article's own unit labels, at the start of a sentence or unit: an
+    # amount after a colon ("Eintragung: 100 Franken") is text
+    labels = unit_labels(leaves) if labels is None else labels
+    t = re.sub(r"(?:^|(?<=[.;]) )(\d+[a-z]*) (?=[A-ZÀ-Ý])", lambda m: " " if m.group(1) in labels else m.group(0), t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -314,19 +317,15 @@ def restructured(bl: dict[str, str], al: dict[str, str]) -> bool:
     follows a list into the paragraph before the list, so the order of the running text can differ too."""
     if set(bl) == set(al):
         return False
-    return same_words(running_text(bl), running_text(al), unit_labels(bl, al))
+    lab = unit_labels(bl, al)
+    return same_words(running_text(bl, lab), running_text(al, lab))
 
 
-def same_words(a: str, b: str, labels: set[str] = frozenset()) -> bool:
+def same_words(a: str, b: str) -> bool:
     """The same words, in any order, and every clause holding a number the same: text regrouped, no amount
-    moved to another clause. Unit labels run into the text ("… Satz. 2 Zweiter Satz") may move with their unit."""
+    moved to another clause."""
     def clauses(t: str) -> collections.Counter:
-        out = collections.Counter()
-        for c in re.split(r"(?<=[;:.])\s+", t):
-            words = [w for w in c.split() if w.rstrip(".") not in labels]
-            if any(re.search(r"\d", w) for w in words):
-                out[" ".join(words)] += 1
-        return out
+        return collections.Counter(c for c in re.split(r"(?<=[;:.])\s+", t) if re.search(r"\d", c))
     return collections.Counter(a.split()) == collections.Counter(b.split()) and clauses(a) == clauses(b)
 
 
@@ -342,7 +341,8 @@ def relabelled_units(bl: dict[str, str], al: dict[str, str]) -> set[str]:
     for t in tops:
         bp = {p: x for p, x in bl.items() if p.split("/")[0] == t}
         ap = {p: x for p, x in al.items() if p.split("/")[0] == t}
-        if bp and ap and set(bp) != set(ap) and same_words(running_text(bp), running_text(ap), unit_labels(bp, ap)):
+        lab = unit_labels(bp, ap)
+        if bp and ap and set(bp) != set(ap) and same_words(running_text(bp, lab), running_text(ap, lab)):
             out.add(t)
     return out
 
@@ -824,7 +824,7 @@ def listed_item_applied(enacted: str, got: str) -> tuple[str, str] | None:
     k, g = leaf_key(item.strip()).rstrip(".;"), leaf_key(got)
     # the item stands whole: after the introduction or a "; ", and up to a "; " or the end
     if g.startswith(leaf_key(intro + ":")) and k and \
-            re.search(r"(?:^|[:;]\s)" + re.escape(k) + r"[.;]?(?:\s|$)", g[len(leaf_key(intro)):]):
+            re.search(r"(?:^|[:;]\s)" + re.escape(k) + r"\s*(?:;|\.?$)", g[len(leaf_key(intro)):]):
         return fp(leaf_key(enacted)), fp(leaf_key(enacted))
     return None
 
@@ -1100,7 +1100,8 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         for art in sorted(set(before) | set(after)):
             bl = before.get(art, {}).get("leaves", {})
             al = after.get(art, {}).get("leaves", {})
-            if bl and same_heading(bl, al) and (running_text(bl) == running_text(al) or restructured(bl, al)):
+            lab = unit_labels(bl, al)
+            if bl and same_heading(bl, al) and (running_text(bl, lab) == running_text(al, lab) or restructured(bl, al)):
                 continue  # the same text split into units differently (a paragraph run into the one before)
             relabelled = relabelled_units(bl, al)
             for path in sorted(set(bl) | set(al)):

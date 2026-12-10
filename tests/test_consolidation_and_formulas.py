@@ -511,6 +511,15 @@ def test_review_guards():
     intro = "Es werden folgende Gebühren verrechnet:"
     assert not cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} 150 Rappen pro Seite.")
     assert cc.listed_item_applied(f"{intro} 50 Rappen pro Seite.", f"{intro} Kopien; 50 Rappen pro Seite.")
+    assert not cc.listed_item_applied(f"{intro} 50 Franken.", f"{intro} 50 Franken pro Stunde.")
+    # amounts equal to unit labels, or after a colon, are text
+    before = {"1/1": "Die Gebühr beträgt 1 Franken für die Eintragung;", "1/2": "Die Gebühr beträgt 2 Franken für den Auszug."}
+    after = {"1/a": "Die Gebühr beträgt 2 Franken für die Eintragung;", "1/b": "Die Gebühr beträgt 1 Franken für den Auszug."}
+    assert cc.relabelled_units(before, after) == set() and not cc.restructured(before, after)
+    assert cc.running_text({"1": "Eintragung: 100 Franken; Auszug: 200 Franken."}) != \
+        cc.running_text({"1": "Eintragung: 200 Franken; Auszug: 100 Franken."})
+    # a paragraph label run into the text is dropped
+    assert cc.running_text({"1": "Erster Satz. 2 Zweiter Satz."}, {"1", "2"}) == "Erster Satz. Zweiter Satz."
 
 
 def test_unlabelled_list_lines_are_not_a_heading():
