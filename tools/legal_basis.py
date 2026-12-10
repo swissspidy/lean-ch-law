@@ -104,7 +104,7 @@ STATUTE_SENSITIVE_RE = re.compile(
     r"|strafrechtlich|Strafverfolgung|Strafregister|religiös|weltanschaulich|Intimsphäre|soziale[nr]?\s+Hilfe|Sozialhilfe"
 )
 # "keine besonders schützenswerten Personendaten", "mit Ausnahme von ...": the article excludes such data.
-NEGATED_RE = re.compile(r"\b(?:keine[nrs]?|nicht|ohne|mit\s+Ausnahme\s+(?:von|der)|ausgenommen|ausser)\b[^.;]{0,50}$")
+NEGATED_RE = re.compile(r"\b(?:keine[nrs]?|nicht(?!\s+nur\b)|ohne|mit\s+Ausnahme\s+(?:von|der)|ausgenommen|ausser)\b[^.;]{0,50}$")
 PROCESS_RE = re.compile(r"bearbeit|bekannt\s*(?:geben|gegeben)|bekanntgeben|erheb|erfass|speicher|aufbewahr|Zugriff|weitergeb|übermittel|abruf", re.IGNORECASE)
 
 # A sentence ends at '.', ';' or ':' before a capital or digit, but not after a legal abbreviation
@@ -133,6 +133,13 @@ def is_formal_statute(doc: dict) -> bool:
     if doc.get("sr") == "101":  # the Federal Constitution (its Ingress names the people and cantons)
         return True
     return author(doc) == "parliament" and not re.match(r"\s*Verordnung", doc.get("title", ""))
+
+
+def is_ordinance(doc: dict) -> bool:
+    """An ordinance: an act of the Federal Council or a lower authority, or an ordinance of the
+    Federal Assembly (Art. 163 Abs. 1 BV). Federal decrees and statutes are not ordinances."""
+    return not is_formal_statute(doc) and (author(doc) != "parliament"
+                                           or bool(re.match(r"\s*Verordnung", doc.get("title", ""))))
 
 
 def live_articles(doc: dict):
@@ -265,6 +272,24 @@ def expand_coordinated(c: dict) -> list[dict]:
     return [c] + [{**c, "dst_art": n, "dst_sub": ""} for n in nums if n != str(c.get("dst_art"))]
 
 
+RANGE_RAW_RE = re.compile(r"^Art(?:ikel[ns]?|\.)\s*(\d+)([a-z]?)\s*(?:–|-|\bbis\b)\s*(\d+)([a-z]?)\b")
+
+
+def range_articles(c: dict) -> list[str]:
+    """Every article of an article-range citation: the parser stores "Artikel 50–52 XG" and
+    "Artikel 25a–25g XG" as one record targeting its first article. Paragraph ranges
+    ("Art. 15 Abs. 1–3") are not article ranges and give nothing."""
+    m = RANGE_RAW_RE.match(c.get("raw", "")) if c.get("is_range") else None
+    if not m:
+        return []
+    n1, a, n2, b = m.groups()
+    if not a and not b and int(n1) < int(n2) <= int(n1) + 50:
+        return [str(n) for n in range(int(n1), int(n2) + 1)]
+    if n1 == n2 and a and b and a < b:
+        return [f"{n1}{chr(x)}" for x in range(ord(a), ord(b) + 1)]
+    return []
+
+
 def pointer_targets(span: str, statute_cits: list[dict]) -> list[dict]:
     """The penal provisions a pointer names: the first citation after "nach" and the citations
     coordinated with it ("nach Art. 50 XG und Art. 51 XG", "nach Artikel 50 und 51 XG"). A later
@@ -278,6 +303,7 @@ def pointer_targets(span: str, statute_cits: list[dict]) -> list[dict]:
         if end is not None and not (pos <= end or COORD_GAP_RE.fullmatch(span[end:pos])):
             break
         out.extend(expand_coordinated(c))
+        out.extend({**c, "dst_art": n, "dst_sub": ""} for n in range_articles(c) if n != str(c.get("dst_art")))
         end = max(end or 0, pos + len(c["raw"]))
     return out
 
@@ -397,7 +423,7 @@ def compute(docs: dict[str, dict]) -> list[dict]:
     incorporated = {sr: incorporated_statutes(d, docs, abbrs) for sr, d in docs.items() if is_formal_statute(d)}
     out: list[dict] = []
     for sr, doc in sorted(docs.items()):
-        if author(doc) == "parliament":
+        if not is_ordinance(doc):
             continue
         parents, _ = parent_statutes(sr, docs)
         for art in live_articles(doc):
@@ -457,11 +483,11 @@ def main() -> None:
     stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]
     if stale:
         raise SystemExit(f"stale reviews (no longer produced): {[(r['kind'], r['site']) for r in stale][:5]}")
-    ord_arts = sum(1 for d in docs.values() if author(d) != "parliament" for _ in live_articles(d))
-    penal_arts = sum(1 for d in docs.values() if author(d) != "parliament"
+    ord_arts = sum(1 for d in docs.values() if is_ordinance(d) for _ in live_articles(d))
+    penal_arts = sum(1 for d in docs.values() if is_ordinance(d)
                      for a in live_articles(d) if penal_sentences(a.get("full_text", "")))
     report = {
-        "scope": {"ordinances": sum(1 for d in docs.values() if author(d) != "parliament"),
+        "scope": {"ordinances": sum(1 for d in docs.values() if is_ordinance(d)),
                   "ordinance_articles": ord_arts, "penal_ordinance_articles": penal_arts,
                   "formal_statutes": sum(1 for d in docs.values() if is_formal_statute(d))},
         "by_kind": dict(Counter(c["kind"] for c in cands)),
