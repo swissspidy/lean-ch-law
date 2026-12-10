@@ -152,6 +152,12 @@ def test_clause_naming_this_statute_is_statute_wide(clause):
     assert _sites([law, _ord("10.1", pre)]) == []
 
 
+def test_sentence_range_does_not_cite_articles():
+    law = _statute("10", [_art("2", ORDER), _art("5", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 5 Absatz 1 Sätze 1–3 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
+
+
 def test_article_range_after_singular_paragraph_covers_the_middle():
     # "Absatz 2" takes one number: "10–12" are articles again
     law = _statute("10", [_art("11", ORDER), _art("5", "Text.")])

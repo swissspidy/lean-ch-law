@@ -285,8 +285,8 @@ def range_articles(c: dict) -> list[str]:
     n1, a, n2, b = m.groups()
     if not a and not b and int(n1) < int(n2) <= int(n1) + 50:
         return [str(n) for n in range(int(n1), int(n2) + 1)]
-    if n1 == n2 and a and b and a < b:
-        return [f"{n1}{chr(x)}" for x in range(ord(a), ord(b) + 1)]
+    if n1 == n2 and b and (not a or a < b):  # "25a–25g", "31–31b" (31, 31a, 31b)
+        return ([n1] if not a else []) + [f"{n1}{chr(x)}" for x in range(ord(a or "a"), ord(b) + 1)]
     return []
 
 

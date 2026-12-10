@@ -159,6 +159,11 @@ def test_pointer_range_targets_are_all_checked(raw, end):
     assert [(c["kind"], c["cited"]["art"]) for c in out] == [("penaltyRefNotPenal", end)]
 
 
+def test_range_from_bare_article_to_lettered_one():
+    rng = {**_cit("10", "31", "Artikel 31–31b des Gesetzes"), "is_range": True}
+    assert lb.range_articles(rng) == ["31", "31a", "31b"]
+
+
 def test_paragraph_range_is_not_an_article_range():
     assert lb.range_articles({**_cit("10", "15", "Art. 15 Abs. 1–3"), "is_range": True}) == []
 

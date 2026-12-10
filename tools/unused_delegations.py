@@ -76,6 +76,8 @@ TITLE_REF_RE = re.compile(r"([A-Za-zÄÖÜäöü-]+)\s+vom\s+" + DATE)
 ABBR_REF_RE = re.compile(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,20})\)")
 MARK_RE = re.compile(r"\[\[SR:([0-9.]+)\]\]")
 ART_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
+SUBUNIT_TAIL_RE = re.compile(r"\b(?:Abs(?:atz|ätze|\.)|Sätzen?|Satz|Ziffern?|Ziff\.|Buchstaben?|Bst\.|lit\.)\s*$",
+                             re.IGNORECASE)
 LETTER_RANGE_RE = re.compile(r"\b(\d+)([a-z])\s*[–-]\s*(\d+)([a-z])\b")
 
 
@@ -147,13 +149,15 @@ class Index:
                 # cite articles ("Artikel 1, 3 und 10 Absätze 1–3" does not cite Art. 2): a range is
                 # expanded only where the tokenizer read both of its ends as articles, at those places
                 starts = {mi.start(1) for mi in _INGRESS_ITEM_RE.finditer(chunk)}
+                # numbers right after a sub-unit word count sentences, letters or items ("Sätze 1–3")
+                in_subunit = lambda pos: SUBUNIT_TAIL_RE.search(chunk, 0, pos) is not None
                 for m in ART_RANGE_RE.finditer(chunk):
                     lo, hi = m.groups()
-                    if {m.start(1), m.start(2)} <= starts and int(lo) < int(hi) <= int(lo) + 50:
+                    if {m.start(1), m.start(2)} <= starts and not in_subunit(m.start()) and int(lo) < int(hi) <= int(lo) + 50:
                         nums |= {str(n) for n in range(int(lo), int(hi) + 1)}
                 for m in LETTER_RANGE_RE.finditer(chunk):  # "Artikel 25a–25g"
                     n1, a, n2, b = m.groups()
-                    if {m.start(1), m.start(3)} <= starts and n1 == n2 and a < b:
+                    if {m.start(1), m.start(3)} <= starts and not in_subunit(m.start()) and n1 == n2 and a < b:
                         nums |= {f"{n1}{chr(c)}" for c in range(ord(a), ord(b) + 1)}
             if sr in links and links[sr] is None:
                 pass
