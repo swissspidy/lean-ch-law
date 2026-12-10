@@ -1091,6 +1091,10 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             now = [(a, p) for d, a, p in staged if d == nxt]
             main = main_commencement(ocp) if now else None
             only = now if main and main < nxt else None
+            if only is not None and nxt in unattributed:
+                # a joint clause due now is not among `only`: its units go unchecked, so say so
+                step["skipped"].append(f"{lang}: provisions of {oc[len(FEDLEX):]} commencing now are named "
+                                       f"together with other acts: not told apart")
             for mod in mods:
                 global_replace |= mod["global"]
                 for t in mod["targets"]:

@@ -24,6 +24,7 @@ import argparse
 import copy
 import functools
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -175,6 +176,29 @@ def run_step(sr: str, cc_eli: str, prev: str, nxt: str, vers: dict, imps: list[d
         cc.parse_consolidation = base_parse
 
 
+def unsafe_out(out: Path) -> str | None:
+    """Why the report must not be written to `out`, or None. It has its own format: never in place of the
+    check's committed report, proofs or step list, nor of anything under data/ (the catalog and the cached
+    corpus the check reads), wherever symlinks put them, nor of a file with another name (a hard link)."""
+    if out.suffix != ".json":
+        return "not a .json file"
+    dest = out.resolve()
+    if dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()}:
+        return "the check's report, Steps.lean or the step list"
+    data = cc.ROOT / "data"
+    if out.absolute().is_relative_to(data.absolute()):
+        return "under data/"
+    roots, linked = {data.resolve()}, set()
+    for d, _, files in os.walk(data, followlinks=True):  # every directory the check may read, as it resolves
+        roots.add(Path(d).resolve())
+        linked |= {(Path(d) / f).resolve() for f in files if (Path(d) / f).is_symlink()}
+    if dest in linked or any(dest.is_relative_to(r) for r in roots):
+        return "under data/ (through a symlink)"
+    if dest.exists() and dest.stat().st_nlink > 1:
+        return "another name of an existing file (a hard link)"
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--future", action="store_true", help="use every scheduled future step, not only the configured")
@@ -182,15 +206,8 @@ def main():
     ap.add_argument("--per-kind", type=int, default=3, help="mutants of each kind per step and language (default 3)")
     ap.add_argument("--out", help="write every mutant's result to this JSON file")
     args = ap.parse_args()
-    if args.out:
-        # its own report format: never in place of the check's committed report, proofs or step list
-        dest = Path(args.out).resolve()
-        # the catalog and the cached corpus the check reads, wherever a symlink puts them
-        inputs = {(cc.ROOT / "data").resolve(), cc.CACHE.resolve(), *(d.resolve() for d in cc.CACHE.glob("*"))}
-        if (dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()} or dest.suffix != ".json"
-                or any(dest.is_relative_to(i) for i in inputs)):
-            ap.error("--out must be a separate .json file, not the check's report, Steps.lean, the step list "
-                     "or anything under data/")
+    if args.out and (why := unsafe_out(Path(args.out))):
+        ap.error(f"--out must be a separate .json file: {why}")
     if not (cc.CACHE / "cc").is_dir():
         sys.exit("no cached corpus under data/consol: run tools/check_consolidations.py first")
     _install_memos()
@@ -259,6 +276,8 @@ def main():
     for e in errors:
         print(f"ERROR {e}", file=sys.stderr)
     if args.out:
+        if why := unsafe_out(Path(args.out)):  # again: links may have changed during the run
+            sys.exit(f"--out not written: {why}")
         Path(args.out).write_text(json.dumps({"results": results, "errors": errors, "no_mutants": unexercised},
                                              ensure_ascii=False, indent=1))
     if not results:

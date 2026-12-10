@@ -656,6 +656,22 @@ def _letter_mod(ref: str, letters: dict[str, str]) -> str:
             '</quotedStructure></mod></p>')
 
 
+@pytest.mark.parametrize("main, noted", [("2025-06-01", True), ("2026-01-01", False)])
+def test_joint_clause_due_now_is_a_gap(monkeypatch, tmp_path, main, noted):
+    # a stage due now leaves out the act's other units; a clause due now that names this act with others
+    # is among them, unchecked, unless the act's main text commences now too (then every unit is due)
+    def staged(p, order, sr=None, unnamed=True, unattributed=None):
+        unattributed.append("2026-01-01")
+        return [("2026-01-01", "5", "")]
+    monkeypatch.setattr(cc, "staged_units", staged)
+    monkeypatch.setattr(cc, "main_commencement", lambda p: main)
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c", {"c": "Neu."})}
+    before = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt."}}}
+    after = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt.", "2/c": "Neu."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    assert any("commencing now are named together" in n for n in step["skipped"]) == noted
+
+
 def test_missing_item_is_not_found_in_an_untouched_list(monkeypatch, tmp_path):
     # "Art. 4 Abs. 2 Bst. c" adds a letter whose words letter a already has: a consolidation without the
     # new letter is not saved by the old one (found by tools/mutate_consolidations.py)
@@ -790,18 +806,28 @@ def test_consolidation_mutants_never_overwrite_the_check(monkeypatch, out):
     assert e.value.code == 2
 
 
-@pytest.mark.parametrize("linked", ["consol", "consol/sparql"])
+@pytest.mark.parametrize("linked", ["consol", "consol/sparql", "consol/cc/100_1", "consol/sparql/versions.json",
+                                    "hard:consol/sparql/versions.json"])
 def test_consolidation_mutants_never_write_into_a_linked_cache(monkeypatch, tmp_path, linked):
-    # the cache, or a part of it, kept elsewhere behind a symlink is still the check's input
+    # the cache, a part of it at any depth or one file of it, kept elsewhere behind a symlink or under a
+    # second name (a hard link), is still the check's input
     import mutate_consolidations as mc
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
-    link = tmp_path / "root" / "data" / linked
+    hard = linked.startswith("hard:")
+    link = tmp_path / "root" / "data" / linked.removeprefix("hard:")
     link.parent.mkdir(parents=True)
-    link.symlink_to(elsewhere, target_is_directory=True)
+    if link.suffix:
+        target = elsewhere / "mutants.json"
+        target.write_text("{}")
+        link.hardlink_to(target) if hard else link.symlink_to(target)
+    else:
+        link.symlink_to(elsewhere, target_is_directory=True)
+        target = elsewhere / "mutants.json"
     monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
     monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
-    monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(elsewhere / "mutants.json")])
+    assert mc.unsafe_out(tmp_path / "report.json") is None
+    monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(target)])
     with pytest.raises(SystemExit) as e:
         mc.main()
     assert e.value.code == 2
