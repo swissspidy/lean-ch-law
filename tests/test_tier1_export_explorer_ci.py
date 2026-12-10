@@ -7,6 +7,7 @@ Strictly read-only against live artifacts; CLI tests use pytest's `tmp_path`.
 from __future__ import annotations
 
 import ast
+import json
 import re
 import subprocess
 import sys
@@ -660,6 +661,32 @@ def test_explorer_drops_footnote_hint_rejected_by_hand_review(explorer_html, fau
     assert hinted, "the exported data must keep the detector's original detail"
     shown = explorer_html.count(suffix)
     assert shown == sum(1 for f in hinted if f.get("review") == "known") < len(hinted)
+
+
+def test_confirmed_findings_carry_review_depth_and_samples_match(repo_root, faults_public):
+    """Every confirmed substantive finding was re-checked independently; the sample audit log matches the data."""
+    for f in faults_public:
+        if f.get("review") == "confirmed" and f.get("significance") == "substantive":
+            assert f.get("rechecked") is True, f"substantive finding {f['site']} lacks an independent re-check"
+        if f.get("review") != "confirmed":
+            assert "rechecked" not in f, f"only confirmed findings carry the re-check flag: {f['site']}"
+    rounds = json.loads((repo_root / "tools/sample_audits.json").read_text(encoding="utf-8"))
+    for r in rounds:
+        assert r["held_up"] + len(r["changed"]) == r["sample"]
+        by_site = {f["site"]: f for f in faults_public}
+        for c in r["changed"]:
+            assert by_site[c["site"]]["review"] == c["to"], c
+
+
+def test_explorer_lists_rechecked_confirmed_findings_first(explorer_html):
+    """The findings browser orders confirmed findings first, re-checked before single-review ones."""
+    m = re.search(r"const ALL_FAULTS = (\[.*?\]);\n", explorer_html, re.S)
+    assert m, "ALL_FAULTS payload not found"
+    rows = json.loads(m.group(1))
+    order = {"confirmed": 0, "known": 1, "not_an_error": 2, "false_positive": 3, "editorial": 4, "lead": 5}
+    keys = [(order[r["r"]], -r["c"]) for r in rows]
+    assert keys == sorted(keys)
+    assert "single review" in explorer_html and "re-checked" in explorer_html
 
 
 def test_f17_artifact_out_copy_embeds_the_stylesheet(explorer_html, repo_root: Path):

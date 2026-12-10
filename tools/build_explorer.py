@@ -128,6 +128,7 @@ def main(args: argparse.Namespace) -> None:
             "r": f.get("review", "lead"),
             "g": f.get("significance", ""),
             "n": f.get("review_note", ""),
+            "c": 1 if f.get("rechecked") else 0,
             "k": f["kind"],
             "b": f["basis"],
             "sr": f["sr"],
@@ -142,6 +143,11 @@ def main(args: argparse.Namespace) -> None:
         }
         for f in faults
     ]
+    # Most reliable first: confirmed before the other verdicts; within a verdict, independently re-checked findings
+    # first, then by significance. The sort is stable, so the detector order is kept otherwise.
+    review_rank = {t: i for i, t in enumerate(("confirmed", "known", "not_an_error", "false_positive", "editorial", "lead"))}
+    sig_rank = {"substantive": 0, "minor": 1, "editorial": 2}
+    compact_faults.sort(key=lambda c: (review_rank.get(c["r"], 9), -c["c"], sig_rank.get(c["g"], 3)))
 
     proved_total = summary["by_basis"].get("proved", 0)
     extracted_total = summary["by_basis"].get("extracted", 0)
@@ -204,15 +210,20 @@ def main(args: argparse.Namespace) -> None:
         "introduced_by_kind": future.get("introduced_by_kind", {}),
         "resolved_by_kind": future.get("resolved_by_kind", {}),
         "lean_verified_cases": future.get("lean_verified_cases", []),
-        "introduced_faults": future.get("introduced_faults", [])[:250],
+        # confirmed first, independently re-checked before single-review findings, then by significance
+        "introduced_faults": sorted(
+            future.get("introduced_faults", []),
+            key=lambda f: (f.get("review") != "confirmed", not f.get("rechecked"),
+                           {"substantive": 0, "minor": 1, "editorial": 2}.get(f.get("significance", ""), 3)),
+        )[:250],
         "resolved_faults": future.get("resolved_faults", [])[:100],
         "acts": future.get("acts", []),
         "repeal_impact": future.get("repeal_impact", {}).get("entries", []),
     }
     ri_sum = future.get("repeal_impact", {}).get("summary", {})
 
-    # Review status (set by export_results.py from tools/hand_reviews.json): every non-editorial finding was read by
-    # hand and is confirmed, already known, not an error or a false positive; editorial items were not reviewed.
+    # Review status (set by export_results.py from tools/hand_reviews.json): every non-editorial finding was
+    # reviewed one by one and is confirmed, already known, not an error or a false positive; editorial items were not reviewed.
     by_review = summary.get("by_review", {})
     by_sig = summary.get("confirmed_by_significance", {})
     n_conf = by_review.get("confirmed", 0)
@@ -221,6 +232,13 @@ def main(args: argparse.Namespace) -> None:
     n_fp_proved = sum(f.get("review") == "false_positive" and f["basis"] == "proved" for f in faults)
     n_nae = by_review.get("not_an_error", 0)
     n_lead = by_review.get("lead", 0)
+    n_rechecked = summary.get("confirmed_rechecked", 0)
+    sample_rounds = json.loads((ROOT / "tools/sample_audits.json").read_text(encoding="utf-8"))
+    sample_html = " ".join(
+        f"In a blind re-check of {r['sample']} confirmed findings drawn at random from the {r['pool']} that had a single review "
+        f"({r['date']}), {r['held_up']} held up; " + (f"{len(r['changed'])} were corrected." if r["changed"] else "none had to be corrected.")
+        for r in sample_rounds
+    )
     n_known_auto = sum(f.get("review") == "known" and not f.get("review_note") for f in faults)
     precision = round(100 * n_conf / max(1, n_conf + n_fp + n_nae))
     fut_intro = future.get("introduced_faults", [])
@@ -252,7 +270,7 @@ def main(args: argparse.Namespace) -> None:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Errors in Swiss Federal Law · lean-ch-law</title>
-  <meta name="description" content="An automated audit of {acts_de:,} Swiss federal acts in German, French and Italian: hand-verified divergences between the official languages, broken cross-references and errors in scheduled Fedlex consolidations." />
+  <meta name="description" content="An automated audit of {acts_de:,} Swiss federal acts in German, French and Italian: reviewed divergences between the official languages, broken cross-references and errors in scheduled Fedlex consolidations." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dc2626'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="light dark" />
   <script>
@@ -325,14 +343,14 @@ def main(args: argparse.Namespace) -> None:
         <div class="text-xs text-[var(--muted-foreground)] mt-1">{n_enacted} in the enacted text · {n_unverified} of untraced origin · {n_consolidation} only in Fedlex's consolidated version · {n_upcoming} in texts not yet in force</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Confirmed by hand</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Confirmed on review</div>
         <div class="text-2xl font-semibold tabular-nums mt-1">{n_conf:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">{by_sig.get("substantive", 0):,} substantive · {by_sig.get("minor", 0):,} minor · {by_sig.get("editorial", 0):,} typo-level; {n_fp:,} false positives and {n_nae:,} non-errors rejected ({precision}% of reviewed detector findings held up)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">{by_sig.get("substantive", 0):,} substantive · {by_sig.get("minor", 0):,} minor · {by_sig.get("editorial", 0):,} typo-level; {n_rechecked:,} independently re-checked; {n_fp:,} false positives and {n_nae:,} non-errors rejected ({precision}% of reviewed detector findings held up)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Scheduled consolidations checked</div>
         <div class="text-2xl font-semibold tabular-nums mt-1">{future_summary["acts_de"]:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">{fut_conf:,} new findings confirmed by hand ({fut_sub} substantive) before entry into force ({future_year_span})</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">{fut_conf:,} new findings confirmed on review ({fut_sub} substantive) before entry into force ({future_year_span})</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Cross-references resolved</div>
@@ -345,9 +363,10 @@ def main(args: argparse.Namespace) -> None:
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed space-y-2">
       <h2 class="text-sm font-semibold">How to read this page</h2>
       <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-        <li><strong class="text-[var(--foreground)]">Verified cases</strong> were checked by hand against the Fedlex XML in all three languages and, where it could be traced, the original publication in the Official Compilation (AS/RO/RU). Cases that are only a translation idiom, already footnoted by Fedlex or purely cosmetic are not listed there.</li>
+        <li><strong class="text-[var(--foreground)]">Verified cases</strong> were checked one by one against the Fedlex XML in all three languages and, where it could be traced, the original publication in the Official Compilation (AS/RO/RU). Cases that are only a translation idiom, already footnoted by Fedlex or purely cosmetic are not listed there.</li>
         <li><strong class="text-[var(--foreground)]">Only the Official Compilation is legally binding.</strong> The consolidated texts on Fedlex (the SR) are an editorial service of the Federal Chancellery. Each case says whether the error was enacted or only exists in the consolidated version.</li>
-        <li><strong class="text-[var(--foreground)]">Every other finding was also read by hand</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically because a scheduled consolidation fixes them. Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
+        <li><strong class="text-[var(--foreground)]">Every other finding was also reviewed one by one</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically because a scheduled consolidation fixes them. Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
+        <li><strong class="text-[var(--foreground)]">Who reviewed:</strong> the code and the reviews were done with an AI coding assistant (Claude), not by a lawyer, and an AI review can be wrong. Confirmed findings therefore come in two levels. {n_rechecked:,} were checked a second time by an independent review against live Fedlex: every substantive finding in current law, every finding of a verified case, and random samples of the rest. Upcoming findings outside the verified cases had a single review. The other {n_conf - n_rechecked:,} had a single review. {sample_html} Findings are listed with the re-checked ones first.</li>
         <li><strong class="text-[var(--foreground)]">What Lean 4 adds:</strong> the kernel re-checks every reference and every structural finding against the extracted model, e.g. that a cited paragraph really is absent from the parsed XML. It does not check the parsing or the legal reading. See <a href="#tab-proofs" class="text-[var(--primary)] hover:underline">Method</a>.</li>
       </ul>
     </section>
@@ -391,8 +410,8 @@ def main(args: argparse.Namespace) -> None:
     <!-- TAB 2: All Proved, Extracted & Mechanical Faults Browser -->
     <section id="tab-allfaults" role="tabpanel" aria-labelledby="tabbtn-allfaults" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
-        <p>Everything the detectors flagged in the current law. Each finding that is neither editorial nor already fixed by a scheduled consolidation was read by hand in German, French and Italian against the Fedlex XML, its footnotes, the cited act and the scheduled consolidations, and carries a one-line review note.
-        <strong class="text-[var(--foreground)]">Confirmed</strong> ({n_conf:,}: {by_sig.get("substantive", 0):,} substantive, {by_sig.get("minor", 0):,} minor, {by_sig.get("editorial", 0):,} typo-level) are real defects in the texts published on Fedlex, some in the binding AS/RO/RU text and some only in the consolidated SR text; most are minor, such as a citation of a provision that was renumbered while the intent stays obvious.
+        <p>Everything the detectors flagged in the current law. Each finding that is neither editorial nor already fixed by a scheduled consolidation was reviewed one by one, with an AI assistant, in German, French and Italian against the Fedlex XML, its footnotes, the cited act and the scheduled consolidations, and carries a one-line review note.
+        <strong class="text-[var(--foreground)]">Confirmed</strong> ({n_conf:,}: {by_sig.get("substantive", 0):,} substantive, {by_sig.get("minor", 0):,} minor, {by_sig.get("editorial", 0):,} typo-level; {n_rechecked:,} of them independently re-checked and listed first) are real defects in the texts published on Fedlex, some in the binding AS/RO/RU text and some only in the consolidated SR text; most are minor, such as a citation of a provision that was renumbered while the intent stays obvious.
         <strong class="text-[var(--foreground)]">Already known</strong> ({n_known:,}) are flagged by Fedlex in a footnote or fixed by a scheduled consolidation; {n_known_auto:,} of them were classified automatically because a scheduled consolidation fixes them, and have no review note.
         <strong class="text-[var(--foreground)]">Not an error</strong> ({n_nae:,}) and <strong class="text-[var(--foreground)]">false positive</strong> ({n_fp:,}) were rejected on review.
         <strong class="text-[var(--foreground)]">Editorial</strong> ({by_review.get("editorial", 0):,}) are markup and wording issues that were not reviewed one by one: paragraph labels that differ only in the XML, unbalanced brackets, old agency names, transitional deadlines that have passed.{f" {n_lead:,} findings still await review." if n_lead else ""}</p>
@@ -414,6 +433,11 @@ def main(args: argparse.Namespace) -> None:
               <option value="substantive">Substantive ({by_sig.get("substantive", 0):,})</option>
               <option value="minor">Minor ({by_sig.get("minor", 0):,})</option>
               <option value="editorial">Typo-level ({by_sig.get("editorial", 0):,})</option>
+            </select>
+            <select id="all-check-select" aria-label="Review depth (confirmed findings)" class="ui-select">
+              <option value="all">Any review depth</option>
+              <option value="rechecked">Independently re-checked ({n_rechecked:,})</option>
+              <option value="single">Single review ({n_conf - n_rechecked:,})</option>
             </select>
             <select id="all-fam-select" aria-label="Detector family" class="ui-select">
               <option value="all">All families</option>
@@ -470,7 +494,7 @@ def main(args: argparse.Namespace) -> None:
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">{future_summary["acts_trilingual"]:,} with full DE/FR/IT XML</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-          <div class="text-xs text-[var(--muted-foreground)]">New findings, confirmed by hand</div>
+          <div class="text-xs text-[var(--muted-foreground)]">New findings, confirmed on review</div>
           <div class="text-xl font-semibold tabular-nums mt-1 text-[var(--error)]">{fut_conf:,}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">{fut_sub} substantive; {fut_by_review["false_positive"] + fut_by_review["not_an_error"]} rejected on review; plus {fut_by_review["editorial"]:,} editorial</div>
         </div>
@@ -493,7 +517,7 @@ def main(args: argparse.Namespace) -> None:
             <h3 class="text-sm font-semibold">New findings in consolidations scheduled for {future_year_span}</h3>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
               Fedlex publishes consolidated texts ahead of their entry into force. Each of the {future_summary["acts_de"]} scheduled versions was swapped into the current corpus and re-checked. A row is a finding that is not in the current law (citing provisions that lapse on that date and transitional savings clauses are left out).
-              Each non-editorial row was read by hand against today's text. Caveat: an act whose own amendment has been adopted but not yet consolidated can show a broken citation here that the amendment already fixes. Editorial items and findings rejected on review are hidden unless you tick the box.
+              Each non-editorial row was reviewed one by one against today's text. Caveat: an act whose own amendment has been adopted but not yet consolidated can show a broken citation here that the amendment already fixes. Editorial items and findings rejected on review are hidden unless you tick the box.
             </p>
             <label class="inline-flex items-center gap-1.5 text-xs mt-1.5 text-[var(--muted-foreground)]"><input id="fut-show-editorial" type="checkbox" /> Show editorial and rejected items</label>
           </div>
@@ -621,16 +645,16 @@ def main(args: argparse.Namespace) -> None:
           <li>Parse articles, paragraphs, letters, footnotes, the Ingress and every citation (&ldquo;Artikel 12 Absatz 2 Buchstabe b&rdquo;, &ldquo;art. 12, al. 2, let. b&rdquo;, &hellip;).</li>
           <li>Run the detectors: citations of missing or repealed provisions, numbering gaps and duplicates, and comparisons between the three languages (structure, cited articles, numbers, bounds, negations, penalties, and/or).</li>
           <li>Emit the extracted model and the findings as Lean 4 and let the kernel re-check them; export the results and this page.</li>
-          <li>Read every non-editorial finding by hand in all three languages, with its footnotes, the cited act and the scheduled consolidations, and record a verdict; for the verified cases, also trace the original AS/RO/RU publication.</li>
+          <li>Review every non-editorial finding one by one (with an AI assistant) in all three languages, with its footnotes, the cited act and the scheduled consolidations, and record a verdict; re-check all substantive findings in current law, the verified cases and random samples of the rest in an independent second review; for the verified cases, also trace the original AS/RO/RU publication.</li>
         </ol>
         <h2 class="text-sm font-semibold pt-1">What Lean 4 proves, and what it does not</h2>
         <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-          <li><strong class="text-[var(--foreground)]">Proved</strong> (by <code class="font-mono">decide</code>; no <code class="font-mono">sorry</code>, no <code class="font-mono">native_decide</code>, no added axioms): each of the {valid_refs:,} resolved citations points to a provision that exists and is in force in the extracted model; each of the {proved_total:,} structural findings matches the model (a citation target is missing or repealed, a number is skipped or used twice, a provision or paragraph label exists in one language but not another, an Ingress cites a repealed act, a bracket is unbalanced) and is bound to the article it is reported for. This does not show that the model is right: {n_fp_proved:,} of the {n_fp:,} false positives of the hand review passed this check.</li>
-          <li><strong class="text-[var(--foreground)]">Not proved:</strong> that the parser read the XML correctly, that a citation was attributed to the right act, that the XML matches the binding AS/RO/RU text, or that a finding matters legally. That is why the verified cases were checked by hand.</li>
-          <li><strong class="text-[var(--foreground)]">Not in Lean at all:</strong> the {extracted_total:,} text comparisons between languages and the {mech_total:,} pattern matches. The text comparisons were reviewed by hand (see All findings); the pattern matches are editorial and were not reviewed one by one.</li>
+          <li><strong class="text-[var(--foreground)]">Proved</strong> (by <code class="font-mono">decide</code>; no <code class="font-mono">sorry</code>, no <code class="font-mono">native_decide</code>, no added axioms): each of the {valid_refs:,} resolved citations points to a provision that exists and is in force in the extracted model; each of the {proved_total:,} structural findings matches the model (a citation target is missing or repealed, a number is skipped or used twice, a provision or paragraph label exists in one language but not another, an Ingress cites a repealed act, a bracket is unbalanced) and is bound to the article it is reported for. This does not show that the model is right: {n_fp_proved:,} of the {n_fp:,} false positives found on review passed this check.</li>
+          <li><strong class="text-[var(--foreground)]">Not proved:</strong> that the parser read the XML correctly, that a citation was attributed to the right act, that the XML matches the binding AS/RO/RU text, or that a finding matters legally. That is why every finding was reviewed and the verified cases were traced to the original publication where it could be traced.</li>
+          <li><strong class="text-[var(--foreground)]">Not in Lean at all:</strong> the {extracted_total:,} text comparisons between languages and the {mech_total:,} pattern matches. The text comparisons were reviewed one by one (see All findings); the pattern matches are editorial and were not reviewed one by one.</li>
           <li><strong class="text-[var(--foreground)]">Mutation testing:</strong> to show the proofs are not vacuous, <code class="font-mono">tools/mutate_test.py</code> changes one fact at a time (a path, a status, a language tag, the reported site) and checks that Lean rejects the modified proof; see the table below.</li>
         </ul>
-        <h2 class="text-sm font-semibold pt-1">How the detectors fared in the hand review</h2>
+        <h2 class="text-sm font-semibold pt-1">How the detectors fared on review</h2>
         <p class="text-[var(--muted-foreground)]">Share confirmed = confirmed / (confirmed + not an error + false positive); findings Fedlex already notes are left out of the ratio. Editorial kinds were not reviewed one by one.</p>
         <div class="overflow-x-auto">
           <table class="w-full text-xs border-collapse">
@@ -856,7 +880,7 @@ def main(args: argparse.Namespace) -> None:
         const provPill = f.provenance
           ? `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">${{esc(f.provenance)}}</span>`
           : "";
-        const kindPill = `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]" title="Detector${{f.basis === "proved" ? " (finding re-checked by the Lean 4 kernel)" : f.basis === "manual" ? ": none, found by hand" : ""}}">${{esc(f.kind)}}${{f.basis === "proved" ? " ✓" : ""}}</span>`;
+        const kindPill = `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]" title="Detector${{f.basis === "proved" ? " (finding re-checked by the Lean 4 kernel)" : f.basis === "manual" ? ": none, found on review" : ""}}">${{esc(f.kind)}}${{f.basis === "proved" ? " ✓" : ""}}</span>`;
         const fedlexNote = f.fedlex_status
           ? `<p class="text-xs mt-2"><span class="font-medium">Fedlex status:</span> <span class="text-[var(--muted-foreground)]">${{esc(f.fedlex_status)}}</span></p>`
           : "";
@@ -941,10 +965,13 @@ def main(args: argparse.Namespace) -> None:
       editorial: ["editorial", "bg-slate-500/10 text-[var(--muted-foreground)]"],
       lead: ["unreviewed", "bg-amber-500/10 text-amber-600 dark:text-amber-400"],
     }};
-    function verdictBadge(r, g) {{
+    function verdictBadge(r, g, c) {{
       const [label, cls] = VERDICT_LABEL[r] || VERDICT_LABEL.lead;
-      const sig = r === "confirmed" && g ? `<div class="mt-0.5 text-[10px] text-[var(--muted-foreground)]">${{esc(g === "editorial" ? "typo-level" : g)}}</div>` : "";
-      return `<span class="px-1.5 py-0.5 rounded font-mono whitespace-nowrap ${{cls}}">${{label}}</span>${{sig}}`;
+      const sigTxt = r === "confirmed" && g ? (g === "editorial" ? "typo-level" : g) : "";
+      const chk = r === "confirmed" ? (c ? "re-checked" : "single review") : "";
+      const sig = sigTxt ? `<div class="mt-0.5 text-[10px] text-[var(--muted-foreground)]">${{esc(sigTxt)}}</div>` : "";
+      const chkHtml = chk ? `<div class="text-[10px] ${{c ? "text-[var(--success)]" : "text-[var(--muted-foreground)]"}}" title="${{c ? "confirmed by a second, independent review against live Fedlex" : "confirmed by one review only"}}">${{chk}}</div>` : "";
+      return `<span class="px-1.5 py-0.5 rounded font-mono whitespace-nowrap ${{cls}}">${{label}}</span>${{sig}}${{chkHtml}}`;
     }}
     function noteHtml(n) {{
       return n ? `<div class="mt-1 text-[var(--foreground)]"><span class="font-medium">Review:</span> ${{esc(n)}}</div>` : "";
@@ -958,10 +985,12 @@ def main(args: argparse.Namespace) -> None:
       const basis = document.getElementById("all-basis-select").value;
       const review = document.getElementById("all-review-select").value;
       const sig = document.getElementById("all-sig-select").value;
+      const chk = document.getElementById("all-check-select").value;
       const q = document.getElementById("all-search-input").value.trim().toLowerCase();
       const matched = ALL_FAULTS.filter(f => {{
         if (review !== "all" && f.r !== review) return false;
         if (sig !== "all" && (f.r !== "confirmed" || f.g !== sig)) return false;
+        if (chk !== "all" && (f.r !== "confirmed" || (chk === "rechecked") !== Boolean(f.c))) return false;
         if (fam !== "all" && f.f !== fam) return false;
         if (kind !== "all" && f.k !== kind) return false;
         if (basis !== "all" && f.b !== basis) return false;
@@ -983,14 +1012,14 @@ def main(args: argparse.Namespace) -> None:
           ? `<a href="${{esc(f.u)}}" target="_blank" rel="noopener" class="font-mono hover:underline text-[var(--primary)]">${{esc(f.s)}}</a>`
           : `<span class="font-mono">${{esc(f.s)}}</span>`;
         return `<tr>
-          <td class="py-2 pr-3 align-top">${{verdictBadge(f.r, f.g)}}</td>
+          <td class="py-2 pr-3 align-top">${{verdictBadge(f.r, f.g, f.c)}}</td>
           <td class="py-2 pr-3 font-mono whitespace-nowrap align-top">${{esc(f.k)}}${{f.b === "proved" ? ` <span title="re-checked by the Lean 4 kernel" class="text-[var(--success)]">✓</span>` : ""}}</td>
           <td class="py-2 pr-3 whitespace-nowrap align-top">${{siteHtml}}</td>
           <td class="py-2 text-[var(--muted-foreground)]">${{esc(f.d)}}${{noteHtml(f.n)}}</td>
         </tr>`;
       }}).join("") || `<tr><td colspan="4" class="py-6 text-center text-[var(--muted-foreground)]">No findings match.</td></tr>`;
     }}
-    ["all-review-select", "all-sig-select", "all-fam-select", "all-kind-select", "all-basis-select"].forEach(id =>
+    ["all-review-select", "all-sig-select", "all-check-select", "all-fam-select", "all-kind-select", "all-basis-select"].forEach(id =>
       document.getElementById(id).addEventListener("change", () => {{ allPage = 1; renderAllFaults(); }})
     );
     document.getElementById("all-search-input").addEventListener("input", () => {{ allPage = 1; renderAllFaults(); }});
@@ -1011,7 +1040,7 @@ def main(args: argparse.Namespace) -> None:
         return `<tr>
           <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(f.future_date || "—")}}</td>
           <td class="py-2 pr-3 whitespace-nowrap align-top">${{imp}}</td>
-          <td class="py-2 pr-3 align-top">${{verdictBadge(f.review, f.significance)}}</td>
+          <td class="py-2 pr-3 align-top">${{verdictBadge(f.review, f.significance, f.rechecked)}}</td>
           <td class="py-2 pr-3 font-mono whitespace-nowrap align-top">${{esc(f.kind)}}</td>
           <td class="py-2 pr-3 font-mono whitespace-nowrap align-top">${{esc(f.site)}}</td>
           <td class="py-2 text-[var(--muted-foreground)]">${{esc(f.detail)}}${{noteHtml(f.review_note)}}</td>

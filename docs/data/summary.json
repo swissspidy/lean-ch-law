@@ -162,18 +162,18 @@
   },
   "elapsed_sec": 67.09,
   "by_review": {
-    "confirmed": 369,
+    "confirmed": 364,
     "known": 64,
-    "not_an_error": 78,
-    "false_positive": 34,
+    "not_an_error": 82,
+    "false_positive": 35,
     "editorial": 152,
     "lead": 0
   },
   "review_by_kind": {
     "refToInactive": {
-      "confirmed": 140,
+      "confirmed": 139,
       "known": 17,
-      "not_an_error": 23,
+      "not_an_error": 24,
       "false_positive": 4,
       "substantive": 18
     },
@@ -192,10 +192,10 @@
       "substantive": 2
     },
     "trilingualSubMismatch": {
-      "confirmed": 26,
+      "confirmed": 25,
       "known": 0,
       "not_an_error": 1,
-      "false_positive": 14,
+      "false_positive": 15,
       "substantive": 7
     },
     "brokenIngress": {
@@ -206,9 +206,9 @@
       "substantive": 1
     },
     "trilingualNumMismatch": {
-      "confirmed": 7,
+      "confirmed": 4,
       "known": 0,
-      "not_an_error": 4,
+      "not_an_error": 7,
       "false_positive": 0,
       "substantive": 4
     },
@@ -264,9 +264,10 @@
   },
   "confirmed_by_significance": {
     "substantive": 51,
-    "minor": 281,
-    "editorial": 37
+    "minor": 273,
+    "editorial": 40
   },
+  "confirmed_rechecked": 162,
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,
   "cantonal_constitutions_excluded": 26,

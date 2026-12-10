@@ -298,6 +298,7 @@
       "review": "confirmed",
       "significance": "substantive",
       "review_note": "MinöStV Art. 49 Abs. 1 Bst. a grants refunds to licensed transport firms under Art. 18 Abs. 1bis MinöStG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393); no MinöStV amendment in snapshot.",
+      "rechecked": true,
       "case": "CH-32"
     },
     {
@@ -356,6 +357,7 @@
       "review": "confirmed",
       "significance": "minor",
       "review_note": "EnFV Art. 30aquinquies Abs. 6 (DE/FR/IT) cites EnV Art. 12 Abs. 1bis Bst. d (hydro minimum tariff); V of 27.5.2026 (AS 2026 298) moved it to new EnV Art. 12a Bst. d.",
+      "rechecked": true,
       "case": "CH-32"
     },
     {
@@ -414,6 +416,7 @@
       "review": "confirmed",
       "significance": "minor",
       "review_note": "UVEK ordinance SR 784.401.11 Art. 10 Abs. 1 sets entitlement to a contribution under Art. 57 Abs. 1 RTVG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393).",
+      "rechecked": true,
       "case": "CH-32"
     },
     {
@@ -434,6 +437,7 @@
       "review": "confirmed",
       "significance": "substantive",
       "review_note": "RTVV, though amended by V of 4.11.2026 (AS 2026 620), keeps section 'Unterstützung der Verbreitung von Radioprogrammen (Art. 57 RTVG)' and Art. 49 while RTVG Art. 57 is repealed from 1.1.2027.",
+      "rechecked": true,
       "case": "CH-32"
     },
     {
@@ -588,6 +592,7 @@
       "review": "confirmed",
       "significance": "substantive",
       "review_note": "VGG Art. 23 Abs. 2 Bst. b future IT reads 'la non entrata nel merito di impugnazioni manifestamente inammissibili' (copy of Abs. 1 Bst. b) instead of the reservation for LAIn art. 29, 31, 41 in DE/FR and today’s IT.",
+      "rechecked": true,
       "case": "CH-29"
     },
     {
@@ -781,6 +786,7 @@
       "review": "confirmed",
       "significance": "substantive",
       "review_note": "GSchV Art. 58 in the 2028 FR consolidation reverts to the 2011 two-paragraph text (land purchase imputable), dropping Abs. 2-5 of the 2025 version present in DE/IT and today’s FR.",
+      "rechecked": true,
       "case": "CH-31"
     },
     {
@@ -866,6 +872,7 @@
       "review": "confirmed",
       "significance": "minor",
       "review_note": "ZDV Art. 56 Abs. 1 Bst. p (new 2027) FR cites 'art. 8ter, al. 4' for 8cter and says 'renvoi' where DE/IT say 'rechtmässige Wegweisung'/'allontanamento legittimo'.",
+      "rechecked": true,
       "case": "CH-30"
     },
     {

@@ -40,7 +40,7 @@ def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
     """Automatic weighting of a finding that has no hand verdict: 'known' when a scheduled consolidation fixes
     this very finding, 'editorial' for markup and wording-only issues, otherwise 'lead' (an unreviewed detector
     finding). A correction-style footnote on the citing article ("Fedlex already flags ...") is only a hint: the
-    footnote may concern another reference in the same article, so such findings are reviewed by hand."""
+    footnote may concern another reference in the same article, so such findings are reviewed one by one."""
     if fault_key(f) in resolved_keys:
         return "known"
     if f["kind"] in EDITORIAL_KINDS or (f["kind"] == "brokenIngress" and f.get("basis") == "mechanical"):
@@ -51,13 +51,15 @@ def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
 def apply_review(f: dict, auto: str, hand: dict | None, case_id: str | None = None) -> None:
     """Set f['review'] (one of REVIEW_TIERS) plus, for hand-reviewed findings, significance and a one-line note.
     A verified case only links the findings it lists explicitly; the link never changes a verdict."""
-    for stale in ("case", "significance", "review_note"):  # drop metadata from an earlier export of this report
+    for stale in ("case", "significance", "review_note", "rechecked"):  # drop metadata from an earlier export of this report
         f.pop(stale, None)
     f["review"] = auto
     if hand:
         f["review"] = hand["verdict"]
         f["significance"] = hand["significance"]
         f["review_note"] = hand["note"]
+        if hand.get("rechecked"):  # a second, independent review against live Fedlex reached the same verdict
+            f["rechecked"] = True
     if case_id:
         f["case"] = case_id
 
@@ -125,6 +127,7 @@ def main():
         s: sum(f["review"] == "confirmed" and f.get("significance") == s for f in raw)
         for s in ("substantive", "minor", "editorial")
     }
+    summary["confirmed_rechecked"] = sum(f["review"] == "confirmed" and f.get("rechecked", False) for f in raw)
     if future:
         upcoming_cases = case_links([c for c in FEATURED if c.get("where") == "upcoming"])
         for f in future.get("introduced_faults", []):
@@ -143,7 +146,7 @@ def main():
     with (ROOT / "results/faults.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["review", "significance", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote"],
+            fieldnames=["review", "significance", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote", "rechecked"],
         )
         w.writeheader()
         for f in raw:
