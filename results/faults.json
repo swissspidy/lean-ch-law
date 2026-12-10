@@ -18,7 +18,8 @@
       "part": "",
       "art_num": "6",
       "path": "5/f"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "designationGap",
@@ -41,7 +42,8 @@
       "before": "3",
       "skipped": "4",
       "after": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "duplicateDesignation",
@@ -62,7 +64,8 @@
       "part": "",
       "art_num": "10",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "designationGap",
@@ -85,7 +88,8 @@
       "before": "1",
       "skipped": "2",
       "after": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "duplicateDesignation",
@@ -106,7 +110,8 @@
       "part": "",
       "art_num": "9",
       "path": "1bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "duplicateDesignation",
@@ -127,7 +132,8 @@
       "part": "",
       "art_num": "4",
       "path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "duplicateDesignation",
@@ -148,7 +154,8 @@
       "part": "",
       "art_num": "4",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -171,7 +178,8 @@
       "dst_art": "6-7",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -194,7 +202,8 @@
       "dst_art": "11-13",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -217,7 +226,8 @@
       "dst_art": "11-13",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -240,7 +250,8 @@
       "dst_art": "18-23",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -262,7 +273,8 @@
       "dst_eid": "art_45",
       "dst_art": "45",
       "path": "1/g"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -284,7 +296,8 @@
       "dst_eid": "art_74",
       "dst_art": "74",
       "path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -306,7 +319,8 @@
       "dst_eid": "art_109_a",
       "dst_art": "109a",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -329,7 +343,8 @@
       "dst_art": "5-8",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -352,7 +367,8 @@
       "dst_art": "105-107",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -375,7 +391,8 @@
       "dst_art": "105-107",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -397,7 +414,8 @@
       "dst_eid": "art_4",
       "dst_art": "4",
       "path": "3bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -420,7 +438,8 @@
       "dst_art": "103",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -443,7 +462,8 @@
       "dst_art": "46-53",
       "path": "",
       "cited_path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -466,7 +486,8 @@
       "dst_art": "19",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -488,7 +509,8 @@
       "dst_eid": "art_4",
       "dst_art": "4",
       "path": "1bis/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -508,7 +530,8 @@
       "dst_sr": "142.281",
       "dst_art": "3b",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -528,7 +551,8 @@
       "dst_sr": "142.281",
       "dst_art": "3b",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -550,7 +574,8 @@
       "dst_eid": "art_6_b",
       "dst_art": "6b",
       "path": "1/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -568,7 +593,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "0.142.115.143"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -591,7 +617,8 @@
       "dst_art": "5-8",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -613,7 +640,8 @@
       "dst_eid": "art_14",
       "dst_art": "14",
       "path": "d"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -636,7 +664,8 @@
       "dst_art": "105-107",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -659,7 +688,8 @@
       "dst_art": "5-8",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -682,7 +712,8 @@
       "dst_art": "5-8",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -704,7 +735,8 @@
       "dst_eid": "art_5",
       "dst_art": "5",
       "path": "2/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -727,7 +759,8 @@
       "dst_art": "13",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -750,7 +783,8 @@
       "dst_art": "17a",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -768,7 +802,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "974.1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -791,7 +826,8 @@
       "dst_art": "18",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -813,7 +849,8 @@
       "dst_eid": "art_49",
       "dst_art": "49",
       "path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -835,7 +872,8 @@
       "dst_eid": "art_57",
       "dst_art": "57",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -858,7 +896,8 @@
       "dst_art": "97",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -880,7 +919,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -903,7 +943,8 @@
       "dst_art": "26",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -926,7 +967,8 @@
       "dst_art": "15-18",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -944,7 +986,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.010.58"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -967,7 +1010,8 @@
       "dst_art": "663bbis",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -989,7 +1033,8 @@
       "dst_eid": "art_7",
       "dst_art": "7",
       "path": "1/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1012,7 +1057,8 @@
       "dst_art": "33und34",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1035,7 +1081,8 @@
       "dst_art": "34a",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1058,7 +1105,8 @@
       "dst_art": "31a",
       "path": "",
       "cited_path": "1/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1080,7 +1128,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "c"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1102,7 +1151,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "d"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1120,7 +1170,8 @@
     "evidence": {
       "type": "missingSr",
       "cited_sr": "831.411.1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1143,7 +1194,8 @@
       "dst_art": "62und63",
       "path": "",
       "cited_path": "10"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1166,7 +1218,8 @@
       "dst_art": "53",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -1189,7 +1242,8 @@
       "dst_art": "35",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -1207,7 +1261,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "351.20"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1229,7 +1284,8 @@
       "dst_eid": "art_71",
       "dst_art": "71",
       "path": "4/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1251,7 +1307,8 @@
       "dst_eid": "art_8",
       "dst_art": "8",
       "path": "k/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1274,7 +1331,8 @@
       "dst_art": "14a-14c",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1296,7 +1354,8 @@
       "dst_eid": "art_9",
       "dst_art": "9",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1318,7 +1377,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1340,7 +1400,8 @@
       "dst_eid": "art_27",
       "dst_art": "27",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1363,7 +1424,8 @@
       "dst_art": "226f-226k",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -1386,7 +1448,8 @@
       "dst_art": "227a-227i",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1406,7 +1469,8 @@
       "dst_sr": "220",
       "dst_art": "274",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1426,7 +1490,8 @@
       "dst_sr": "220",
       "dst_art": "323ter",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1446,7 +1511,8 @@
       "dst_sr": "220",
       "dst_art": "323quater",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1466,7 +1532,8 @@
       "dst_sr": "220",
       "dst_art": "323ter",
       "cited_path": "1/b"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1486,7 +1553,8 @@
       "dst_sr": "220",
       "dst_art": "323ter",
       "cited_path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1506,7 +1574,8 @@
       "dst_sr": "220",
       "dst_art": "323ter",
       "cited_path": "1/b"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1526,7 +1595,8 @@
       "dst_sr": "220",
       "dst_art": "336e",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -1549,7 +1619,8 @@
       "dst_art": "55und56",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1572,7 +1643,8 @@
       "dst_art": "12",
       "path": "",
       "cited_path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1595,7 +1667,8 @@
       "dst_art": "14und15",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1618,7 +1691,8 @@
       "dst_art": "752",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1640,7 +1714,8 @@
       "dst_eid": "art_46",
       "dst_art": "46",
       "path": "3/d"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1658,7 +1733,8 @@
     "evidence": {
       "type": "missingSr",
       "cited_sr": "952.01"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1680,7 +1756,8 @@
       "dst_eid": "art_40",
       "dst_art": "40",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1703,7 +1780,8 @@
       "dst_art": "44",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1726,7 +1804,8 @@
       "dst_art": "79",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1748,7 +1827,8 @@
       "dst_eid": "art_139",
       "dst_art": "139",
       "path": "2"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -1771,7 +1851,8 @@
       "dst_art": "61a",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1794,7 +1875,8 @@
       "dst_art": "11",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1817,7 +1899,8 @@
       "dst_art": "12",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1840,7 +1923,8 @@
       "dst_art": "16",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -1863,7 +1947,8 @@
       "dst_art": "50",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1885,7 +1970,8 @@
       "dst_eid": "art_381",
       "dst_art": "381",
       "path": "4/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1905,7 +1991,8 @@
       "dst_sr": "311.0",
       "dst_art": "91a",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -1925,7 +2012,8 @@
       "dst_sr": "311.0",
       "dst_art": "91a",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1945,7 +2033,8 @@
       "dst_sr": "311.0",
       "dst_art": "91a",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -1965,7 +2054,8 @@
       "dst_sr": "311.0",
       "dst_art": "91a",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -1988,7 +2078,8 @@
       "dst_art": "135-149",
       "path": "",
       "cited_path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2011,7 +2102,8 @@
       "dst_art": "238",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2034,7 +2126,8 @@
       "dst_art": "61a",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2057,7 +2150,8 @@
       "dst_art": "11",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2080,7 +2174,8 @@
       "dst_art": "12",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2103,7 +2198,8 @@
       "dst_art": "16",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2126,7 +2222,8 @@
       "dst_art": "50",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2149,7 +2246,8 @@
       "dst_art": "37-39",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2171,7 +2269,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2191,7 +2290,8 @@
       "dst_sr": "210",
       "dst_art": "405a",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2213,7 +2313,8 @@
       "dst_eid": "art_1",
       "dst_art": "1",
       "path": "2/i"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2235,7 +2336,8 @@
       "dst_eid": "art_1",
       "dst_art": "1",
       "path": "2/i"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -2270,7 +2372,8 @@
           "Art. 38"
         ]
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2290,7 +2393,8 @@
       "dst_sr": "311.0",
       "dst_art": "37bis",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2310,7 +2414,8 @@
       "dst_sr": "311.0",
       "dst_art": "100bis",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2330,7 +2435,8 @@
       "dst_sr": "311.0",
       "dst_art": "100bis",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2350,7 +2456,8 @@
       "dst_sr": "311.0",
       "dst_art": "397bis",
       "cited_path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2370,7 +2477,8 @@
       "dst_sr": "311.0",
       "dst_art": "75bis",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -2390,7 +2498,8 @@
       "dst_sr": "321.0",
       "dst_art": "56bis",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -2413,7 +2522,8 @@
       "dst_art": "365-369",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -2436,7 +2546,8 @@
       "dst_art": "16",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2458,7 +2569,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2478,7 +2590,8 @@
       "dst_sr": "311.0",
       "dst_art": "340bis",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2498,7 +2611,8 @@
       "dst_sr": "172.056.11",
       "dst_art": "2c",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2518,7 +2632,8 @@
       "dst_sr": "311.0",
       "dst_art": "340bis",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2540,7 +2655,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "4/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2563,7 +2679,8 @@
       "dst_art": "19-21",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2585,7 +2702,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2608,7 +2726,8 @@
       "dst_art": "19-21",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2626,7 +2745,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "235.3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2661,7 +2781,8 @@
           "Art. 4"
         ]
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -2683,7 +2804,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "1/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2701,7 +2823,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2719,7 +2842,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2737,7 +2861,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2755,7 +2880,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2773,7 +2899,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2791,7 +2918,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2809,7 +2937,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2827,7 +2956,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2845,7 +2975,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2863,7 +2994,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2881,7 +3013,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2899,7 +3032,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2917,7 +3051,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2935,7 +3070,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2953,7 +3089,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2971,7 +3108,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -2989,7 +3127,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3009,7 +3148,8 @@
       "dst_sr": "412.101.221.17",
       "dst_art": "2",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3031,7 +3171,8 @@
       "dst_eid": "art_46",
       "dst_art": "46",
       "path": "3/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3053,7 +3194,8 @@
       "dst_eid": "art_14",
       "dst_art": "14",
       "path": "1/e"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3071,7 +3213,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "414.142"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3094,7 +3237,8 @@
       "dst_art": "4",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3117,7 +3261,8 @@
       "dst_art": "4",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3140,7 +3285,8 @@
       "dst_art": "4",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3158,7 +3304,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "447.12"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3176,7 +3323,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "447.12"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3194,7 +3342,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "447.12"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3212,7 +3361,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "447.11"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3234,7 +3384,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3256,7 +3407,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3274,7 +3426,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.010.58"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3297,7 +3450,8 @@
       "dst_art": "177a",
       "path": "",
       "cited_path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3319,7 +3473,8 @@
       "dst_eid": "art_6",
       "dst_art": "6",
       "path": "2/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3337,7 +3492,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "510.717"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3355,7 +3511,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "510.215"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3377,7 +3534,8 @@
       "dst_eid": "art_44",
       "dst_art": "44",
       "path": "4/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3399,7 +3557,8 @@
       "dst_eid": "art_93",
       "dst_art": "93",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3422,7 +3581,8 @@
       "dst_art": "54",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -3445,7 +3605,8 @@
       "dst_art": "54",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -3463,7 +3624,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "613.12"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3502,7 +3664,8 @@
           "Artikel 11 Absatz 3"
         ]
       ]
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -3525,7 +3688,8 @@
       "dst_art": "662",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3547,7 +3711,8 @@
       "dst_eid": "art_34",
       "dst_art": "34",
       "path": "2bis"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -3569,7 +3734,8 @@
       "dst_eid": "art_115",
       "dst_art": "115",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3587,7 +3753,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "641.207.1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3610,7 +3777,8 @@
       "dst_art": "24und25",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3633,7 +3801,8 @@
       "dst_art": "51",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3656,7 +3825,8 @@
       "dst_art": "51",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3679,7 +3849,8 @@
       "dst_art": "78",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -3701,7 +3872,8 @@
       "dst_eid": "art_35",
       "dst_art": "35",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3719,7 +3891,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "642.212"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3742,7 +3915,8 @@
       "dst_art": "208-220",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3762,7 +3936,8 @@
       "dst_sr": "642.142.2",
       "dst_art": "24",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3782,7 +3957,8 @@
       "dst_sr": "661",
       "dst_art": "274",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3800,7 +3976,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "642.212"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3818,7 +3995,8 @@
     "evidence": {
       "type": "missingSr",
       "cited_sr": "672.5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3840,7 +4018,8 @@
       "dst_eid": "art_8",
       "dst_art": "8",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3862,7 +4041,8 @@
       "dst_eid": "art_24",
       "dst_art": "24",
       "path": "1/b/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3884,7 +4064,8 @@
       "dst_eid": "art_24",
       "dst_art": "24",
       "path": "1/b/2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3902,7 +4083,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3924,7 +4106,8 @@
       "dst_eid": "art_8_a_sexies",
       "dst_art": "8asexies",
       "path": "5"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -3946,7 +4129,8 @@
       "dst_eid": "art_87_w",
       "dst_art": "87w",
       "path": "d"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -3969,7 +4153,8 @@
       "dst_art": "669",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -3991,7 +4176,8 @@
       "dst_eid": "art_15",
       "dst_art": "15",
       "path": "4/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4009,7 +4195,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "732.143.3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4027,7 +4214,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "732.143.3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4045,7 +4233,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.311"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4068,7 +4257,8 @@
       "dst_art": "61-72",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4091,7 +4281,8 @@
       "dst_art": "57",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4113,7 +4304,8 @@
       "dst_eid": "art_74",
       "dst_art": "74",
       "path": "5"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -4136,7 +4328,8 @@
       "dst_art": "125und126",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4158,7 +4351,8 @@
       "dst_eid": "art_52",
       "dst_art": "52",
       "path": "3bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4180,7 +4374,8 @@
       "dst_eid": "art_38",
       "dst_art": "38",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4202,7 +4397,8 @@
       "dst_eid": "art_10",
       "dst_art": "10",
       "path": "3"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -4224,7 +4420,8 @@
       "dst_eid": "art_73",
       "dst_art": "73",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4246,7 +4443,8 @@
       "dst_eid": "art_40_a_bis",
       "dst_art": "40abis",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4264,7 +4462,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "172.31"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4287,7 +4486,8 @@
       "dst_art": "3",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4309,7 +4509,8 @@
       "dst_eid": "art_31_a",
       "dst_art": "31a",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4332,7 +4533,8 @@
       "dst_art": "4",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4354,7 +4556,8 @@
       "dst_eid": "art_20",
       "dst_art": "20",
       "path": "1/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -4377,7 +4580,8 @@
       "dst_art": "8bund8c",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4400,7 +4604,8 @@
       "dst_art": "11",
       "path": "",
       "cited_path": "1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4423,7 +4628,8 @@
       "dst_art": "752",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4443,7 +4649,8 @@
       "dst_sr": "743.011.11",
       "dst_art": "54",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4466,7 +4673,8 @@
       "dst_art": "56",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4484,7 +4692,8 @@
     "evidence": {
       "type": "missingSr",
       "cited_sr": "945.16"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4506,7 +4715,8 @@
       "dst_eid": "art_31_a",
       "dst_art": "31a",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4529,7 +4739,8 @@
       "dst_art": "9",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4552,7 +4763,8 @@
       "dst_art": "37",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4574,7 +4786,8 @@
       "dst_eid": "art_13",
       "dst_art": "13",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4596,7 +4809,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "a/11"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4619,7 +4833,8 @@
       "dst_art": "49",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4639,7 +4854,8 @@
       "dst_sr": "747.224.022",
       "dst_art": "24",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4662,7 +4878,8 @@
       "dst_art": "81",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4685,7 +4902,8 @@
       "dst_art": "77a-77c",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4707,7 +4925,8 @@
       "dst_eid": "art_12",
       "dst_art": "12",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4729,7 +4948,8 @@
       "dst_eid": "art_52",
       "dst_art": "52",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4751,7 +4971,8 @@
       "dst_eid": "art_10",
       "dst_art": "10",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4774,7 +4995,8 @@
       "dst_art": "27-33",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4796,7 +5018,8 @@
       "dst_eid": "art_21",
       "dst_art": "21",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4819,7 +5042,8 @@
       "dst_art": "105",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4841,7 +5065,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4863,7 +5088,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "d"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4883,7 +5109,8 @@
       "dst_sr": "814.318.142.1",
       "dst_art": "3l",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4905,7 +5132,8 @@
       "dst_eid": "art_9",
       "dst_art": "9",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4927,7 +5155,8 @@
       "dst_eid": "art_32_e",
       "dst_art": "32e",
       "path": "3/b/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4949,7 +5178,8 @@
       "dst_eid": "art_32_e",
       "dst_art": "32e",
       "path": "3/b/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -4971,7 +5201,8 @@
       "dst_eid": "art_15",
       "dst_art": "15",
       "path": "1/k"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -4993,7 +5224,8 @@
       "dst_eid": "art_12_b",
       "dst_art": "12b",
       "path": "6/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5015,7 +5247,8 @@
       "dst_eid": "art_12_b",
       "dst_art": "12b",
       "path": "7"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5037,7 +5270,8 @@
       "dst_eid": "art_12_b",
       "dst_art": "12b",
       "path": "6/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5059,7 +5293,8 @@
       "dst_eid": "art_12_b",
       "dst_art": "12b",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5095,7 +5330,8 @@
           "Artikel 341bis Absatz 2 des Obligationenrec"
         ]
       ]
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -5117,7 +5353,8 @@
       "dst_eid": "art_6",
       "dst_art": "6",
       "path": "1/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5140,7 +5377,8 @@
       "dst_art": "27",
       "path": "",
       "cited_path": "d/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5163,7 +5401,8 @@
       "dst_art": "6",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5185,7 +5424,8 @@
       "dst_eid": "art_20",
       "dst_art": "20",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5207,7 +5447,8 @@
       "dst_eid": "art_39",
       "dst_art": "39",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5242,7 +5483,8 @@
           "Artikels 54"
         ]
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5260,7 +5502,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "120.73"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5283,7 +5526,8 @@
       "dst_art": "111",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5306,7 +5550,8 @@
       "dst_art": "54",
       "path": "",
       "cited_path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5328,7 +5573,8 @@
       "dst_eid": "art_105",
       "dst_art": "105",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5346,7 +5592,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "831.192.1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5369,7 +5616,8 @@
       "dst_art": "71",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5392,7 +5640,8 @@
       "dst_art": "11-15",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5414,7 +5663,8 @@
       "dst_eid": "art_59",
       "dst_art": "59",
       "path": "2bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5437,7 +5687,8 @@
       "dst_art": "33",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5459,7 +5710,8 @@
       "dst_eid": "art_48_f",
       "dst_art": "48f",
       "path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5482,7 +5734,8 @@
       "dst_art": "22a",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5504,7 +5757,8 @@
       "dst_eid": "art_12",
       "dst_art": "12",
       "path": "o/2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5527,7 +5781,8 @@
       "dst_art": "11-15",
       "path": "",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5550,7 +5805,8 @@
       "dst_art": "11-15",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5570,7 +5826,8 @@
       "dst_sr": "832.112.31",
       "dst_art": "50a",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5588,7 +5845,8 @@
     "evidence": {
       "type": "missingSr",
       "cited_sr": "821.20"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5606,7 +5864,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "742.401.6"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5628,7 +5887,8 @@
       "dst_eid": "art_30",
       "dst_art": "30",
       "path": "1bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5651,7 +5911,8 @@
       "dst_art": "12",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5674,7 +5935,8 @@
       "dst_art": "61und62",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5696,7 +5958,8 @@
       "dst_eid": "art_96_c",
       "dst_art": "96c",
       "path": "1ter"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5718,7 +5981,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "1bis"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -5758,7 +6022,8 @@
           "Artikel 50g AHVG"
         ]
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5781,7 +6046,8 @@
       "dst_art": "11",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5804,7 +6070,8 @@
       "dst_art": "151",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5827,7 +6094,8 @@
       "dst_art": "145",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5850,7 +6118,8 @@
       "dst_art": "10quinquies",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -5872,7 +6141,8 @@
       "dst_eid": "art_55",
       "dst_art": "55",
       "path": "1bis/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5894,7 +6164,8 @@
       "dst_eid": "art_55",
       "dst_art": "55",
       "path": "1bis/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -5929,7 +6200,8 @@
           "Artikel 82"
         ]
       ]
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -5952,7 +6224,8 @@
       "dst_art": "10quinquies",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5972,7 +6245,8 @@
       "dst_sr": "916.010",
       "dst_art": "13b",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -5992,7 +6266,8 @@
       "dst_sr": "916.020.1",
       "dst_art": "8",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6014,7 +6289,8 @@
       "dst_eid": "art_51",
       "dst_art": "51",
       "path": "1/e"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6032,7 +6308,8 @@
     "evidence": {
       "type": "missingSr",
       "cited_sr": "910.341"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6052,7 +6329,8 @@
       "dst_sr": "916.404.1",
       "dst_art": "29b",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6075,7 +6353,8 @@
       "dst_art": "82bund82c",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -6097,7 +6376,8 @@
       "dst_eid": "art_62",
       "dst_art": "62",
       "path": "1bis"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -6120,7 +6400,8 @@
       "dst_art": "4bis",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6140,7 +6421,8 @@
       "dst_sr": "922.01",
       "dst_art": "8bis",
       "cited_path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6160,7 +6442,8 @@
       "dst_sr": "922.01",
       "dst_art": "8bis",
       "cited_path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6178,7 +6461,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "817.06"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6200,7 +6484,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "c"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -6222,7 +6507,8 @@
       "dst_eid": "art_3",
       "dst_art": "3",
       "path": "d"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -6245,7 +6531,8 @@
       "dst_art": "752",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6268,7 +6555,8 @@
       "dst_art": "15",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6291,7 +6579,8 @@
       "dst_art": "3",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -6314,7 +6603,8 @@
       "dst_art": "3-6",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6337,7 +6627,8 @@
       "dst_art": "662",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -6360,7 +6651,8 @@
       "dst_art": "651",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6383,7 +6675,8 @@
       "dst_art": "752",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6406,7 +6699,8 @@
       "dst_art": "23sexies",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -6428,7 +6722,8 @@
       "dst_eid": "art_53",
       "dst_art": "53",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6451,7 +6746,8 @@
       "dst_art": "24",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6473,7 +6769,8 @@
       "dst_eid": "art_8",
       "dst_art": "8",
       "path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6495,7 +6792,8 @@
       "dst_eid": "art_2",
       "dst_art": "2",
       "path": "3quater"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6515,7 +6813,8 @@
       "dst_sr": "955.0",
       "dst_art": "22b",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6535,7 +6834,8 @@
       "dst_sr": "955.0",
       "dst_art": "22b",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6555,7 +6855,8 @@
       "dst_sr": "955.0",
       "dst_art": "22b",
       "cited_path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6575,7 +6876,8 @@
       "dst_sr": "955.0",
       "dst_art": "22b",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6597,7 +6899,8 @@
       "dst_eid": "art_15",
       "dst_art": "15",
       "path": "2/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -6620,7 +6923,8 @@
       "dst_art": "697j",
       "path": "",
       "cited_path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6642,7 +6946,8 @@
       "dst_eid": "art_21",
       "dst_art": "21",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6674,7 +6979,8 @@
           "Artikel 73a Absatz 1 Buchstabe b"
         ]
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6697,7 +7003,8 @@
       "dst_art": "752",
       "path": "",
       "cited_path": ""
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6717,7 +7024,8 @@
       "dst_sr": "961.011.1",
       "dst_art": "129b",
       "cited_path": "2/f"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "danglingRef",
@@ -6739,7 +7047,8 @@
       "dst_eid": "art_37",
       "dst_art": "37",
       "path": "2/d"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "refToInactive",
@@ -6757,7 +7066,8 @@
     "evidence": {
       "type": "repealedSr",
       "cited_sr": "983.1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -6786,7 +7096,8 @@
         "art:5",
         "art:72"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -6813,7 +7124,8 @@
         "art:5",
         "art:75"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -6840,7 +7152,8 @@
         "art:120d",
         "art:190c"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -6865,7 +7178,8 @@
       "refsB": [
         "art:36"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -6890,7 +7204,8 @@
       "art_num": "24a",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -6917,7 +7232,8 @@
         "chf:15",
         "chf:35"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -6941,7 +7257,8 @@
       "eid": "art_25",
       "art_num": "25",
       "path": "2/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -6965,7 +7282,8 @@
       "eid": "art_10",
       "art_num": "10",
       "path": "c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7000,7 +7318,8 @@
         "art:43",
         "art:46"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7024,7 +7343,8 @@
       "eid": "art_11",
       "art_num": "11",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualArtMissing",
@@ -7049,7 +7369,8 @@
       "art_num": "38",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7073,7 +7394,8 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "5/f"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7108,7 +7430,8 @@
         "art:35",
         "art:36"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7132,7 +7455,8 @@
       "eid": "art_7",
       "art_num": "7",
       "path": "2/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7212,7 +7536,8 @@
         "art:87",
         "art:88"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7236,7 +7561,8 @@
       "eid": "art_116",
       "art_num": "116",
       "path": "2/a/1bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7263,7 +7589,8 @@
         "art:104",
         "art:76"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7292,7 +7619,8 @@
         "art:24",
         "art:26"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7316,7 +7644,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "2/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7355,7 +7684,8 @@
         "art:47a",
         "art:60b"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -7380,7 +7710,8 @@
       "art_num": "52dter",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7407,7 +7738,8 @@
         "art:13b",
         "art:36b"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7433,7 +7765,8 @@
       "refsB": [
         "art:99"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7459,7 +7792,8 @@
       "refsB": [
         "art:40"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7485,7 +7819,8 @@
       "refsB": [
         "art:99"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7509,7 +7844,8 @@
       "eid": "art_35",
       "art_num": "35",
       "path": "2"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7535,7 +7871,8 @@
       "refsB": [
         "art:10"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7559,7 +7896,8 @@
       "eid": "art_19",
       "art_num": "19",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7583,7 +7921,8 @@
       "eid": "art_5",
       "art_num": "5",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7608,7 +7947,8 @@
       "refsB": [
         "art:269"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7633,7 +7973,8 @@
       "refsB": [
         "art:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7665,7 +8006,8 @@
         "art:15",
         "art:4"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7689,7 +8031,8 @@
       "eid": "art_29",
       "art_num": "29",
       "path": "c"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7713,7 +8056,8 @@
       "eid": "art_11_b",
       "art_num": "11b",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7739,7 +8083,8 @@
       "refsB": [
         "art:22"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7763,7 +8108,8 @@
       "eid": "art_16",
       "art_num": "16",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7788,7 +8134,8 @@
       "refsB": [
         "art:39b"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7812,7 +8159,8 @@
       "eid": "art_18_d",
       "art_num": "18d",
       "path": "1/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7837,7 +8185,8 @@
       "refsB": [
         "art:140"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7861,7 +8210,8 @@
       "eid": "art_45_a",
       "art_num": "45a",
       "path": "2/f"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -7885,7 +8235,8 @@
       "eid": "art_56",
       "art_num": "56",
       "path": "1/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8008,7 +8359,8 @@
         "art:77",
         "art:78"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8035,7 +8387,8 @@
         "art:126",
         "art:142"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8070,7 +8423,8 @@
         "art:839",
         "art:840"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8108,7 +8462,8 @@
         "art:875",
         "art:877"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8137,7 +8492,8 @@
         "art:59",
         "art:682"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8170,7 +8526,8 @@
         "art:73e",
         "art:73i"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -8195,7 +8552,8 @@
       "art_num": "180b",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -8220,7 +8578,8 @@
       "art_num": "185a",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8255,7 +8614,8 @@
         "art:41",
         "art:49"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8279,7 +8639,8 @@
       "eid": "art_31_a",
       "art_num": "31a",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualPenalMismatch",
@@ -8297,7 +8658,8 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_penal_mismatch:floor_vs_cap:it"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -8322,7 +8684,8 @@
       "art_num": "80dnovies",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8346,7 +8709,8 @@
       "eid": "art_35",
       "art_num": "35",
       "path": "1/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8370,7 +8734,8 @@
       "eid": "art_11",
       "art_num": "11",
       "path": "1/m"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8398,7 +8763,8 @@
         "art:13",
         "art:7"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8433,7 +8799,8 @@
         "art:38",
         "art:48"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8457,7 +8824,8 @@
       "eid": "art_7",
       "art_num": "7",
       "path": "1/hter/2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8488,7 +8856,8 @@
         "art:66e",
         "art:66i"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8512,7 +8881,8 @@
       "eid": "art_11",
       "art_num": "11",
       "path": "a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8536,7 +8906,8 @@
       "eid": "art_11",
       "art_num": "11",
       "path": "a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8572,7 +8943,8 @@
         "art:20",
         "art:21"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8596,7 +8968,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "b/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8620,7 +8993,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "2/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8644,7 +9018,8 @@
       "eid": "art_16",
       "art_num": "16",
       "path": "c/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8668,7 +9043,8 @@
       "eid": "art_19",
       "art_num": "19",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8692,7 +9068,8 @@
       "eid": "art_23",
       "art_num": "23",
       "path": "4/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8716,7 +9093,8 @@
       "eid": "art_25",
       "art_num": "25",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8740,7 +9118,8 @@
       "eid": "art_9",
       "art_num": "9",
       "path": "2/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8764,7 +9143,8 @@
       "eid": "art_19",
       "art_num": "19",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8788,7 +9168,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "2/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8812,7 +9193,8 @@
       "eid": "art_11",
       "art_num": "11",
       "path": "2/a/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8836,7 +9218,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "2/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8860,7 +9243,8 @@
       "eid": "art_9",
       "art_num": "9",
       "path": "3/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8884,7 +9268,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8908,7 +9293,8 @@
       "eid": "art_23",
       "art_num": "23",
       "path": "2/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8932,7 +9318,8 @@
       "eid": "art_19",
       "art_num": "19",
       "path": "4"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8956,7 +9343,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "c/5"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8992,7 +9380,8 @@
         "art:21",
         "art:22"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9016,7 +9405,8 @@
       "eid": "art_23",
       "art_num": "23",
       "path": "4/b"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9053,7 +9443,8 @@
         "art:23",
         "art:24"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9077,7 +9468,8 @@
       "eid": "art_19",
       "art_num": "19",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9113,7 +9505,8 @@
         "art:17",
         "art:18"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9137,7 +9530,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "e"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9161,7 +9555,8 @@
       "eid": "art_20",
       "art_num": "20",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9197,7 +9592,8 @@
         "art:21",
         "art:22"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9221,7 +9617,8 @@
       "eid": "art_12",
       "art_num": "12",
       "path": "a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9248,7 +9645,8 @@
         "art:17",
         "art:32"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9272,7 +9670,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "b/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9297,7 +9696,8 @@
       "refsB": [
         "art:20"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9322,7 +9722,8 @@
       "refsB": [
         "art:22"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9347,7 +9748,8 @@
       "refsB": [
         "art:20"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9383,7 +9785,8 @@
         "art:20",
         "art:21"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9407,7 +9810,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9431,7 +9835,8 @@
       "eid": "art_10",
       "art_num": "10",
       "path": "a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9455,7 +9860,8 @@
       "eid": "art_19",
       "art_num": "19",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9479,7 +9885,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9505,7 +9912,8 @@
       "refsB": [
         "art:4"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9529,7 +9937,8 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9553,7 +9962,8 @@
       "eid": "art_3",
       "art_num": "3",
       "path": "2/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9578,7 +9988,8 @@
       "refsB": [
         "art:60"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9602,7 +10013,8 @@
       "eid": "art_3",
       "art_num": "3",
       "path": "1bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9626,7 +10038,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "1bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9650,7 +10063,8 @@
       "eid": "art_33",
       "art_num": "33",
       "path": "1/a"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9683,7 +10097,8 @@
         "art:25a",
         "art:3"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9709,7 +10124,8 @@
       "refsB": [
         "art:203"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9733,7 +10149,8 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "4"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9757,7 +10174,8 @@
       "eid": "art_7",
       "art_num": "7",
       "path": "3"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9781,7 +10199,8 @@
       "eid": "art_91",
       "art_num": "91",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9808,7 +10227,8 @@
         "art:48",
         "art:7a"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9832,7 +10252,8 @@
       "eid": "art_47",
       "art_num": "47",
       "path": "1/b/2bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9857,7 +10278,8 @@
       "refsB": [
         "art:48"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9881,7 +10303,8 @@
       "eid": "art_10",
       "art_num": "10",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9908,7 +10331,8 @@
         "art:109",
         "art:875"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -9933,7 +10357,8 @@
       "art_num": "28",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -9957,7 +10382,8 @@
       "eid": "art_28_g",
       "art_num": "28g",
       "path": "1/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9982,7 +10408,8 @@
       "refsB": [
         "art:113b"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10006,7 +10433,8 @@
       "eid": "art_45",
       "art_num": "45",
       "path": "3/b/1bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10058,7 +10486,8 @@
         "art:35",
         "art:76a"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10083,7 +10512,8 @@
       "refsB": [
         "art:7121"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10113,7 +10543,8 @@
         "art:18",
         "art:19"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10137,7 +10568,8 @@
       "eid": "art_24",
       "art_num": "24",
       "path": "3/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10162,7 +10594,8 @@
       "refsB": [
         "art:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10193,7 +10626,8 @@
         "art:32",
         "art:33"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10218,7 +10652,8 @@
       "refsB": [
         "art:17dter"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10260,7 +10695,8 @@
         "art:58",
         "art:59"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10284,7 +10720,8 @@
       "eid": "art_11",
       "art_num": "11",
       "path": "a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10308,7 +10745,8 @@
       "eid": "art_56",
       "art_num": "56",
       "path": "2/e"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10332,7 +10770,8 @@
       "eid": "art_10",
       "art_num": "10",
       "path": "5"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10356,7 +10795,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "3/e/1bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10380,7 +10820,8 @@
       "eid": "art_22",
       "art_num": "22",
       "path": "2/b/1bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -10405,7 +10846,8 @@
       "numsB": [
         "days:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10429,7 +10871,8 @@
       "eid": "art_24",
       "art_num": "24",
       "path": "4"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10464,7 +10907,8 @@
         "art:32",
         "art:4a"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10488,7 +10932,8 @@
       "eid": "art_49_d",
       "art_num": "49d",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10512,7 +10957,8 @@
       "eid": "art_60",
       "art_num": "60",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10536,7 +10982,8 @@
       "eid": "art_9",
       "art_num": "9",
       "path": "4/c"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10564,7 +11011,8 @@
         "art:17",
         "art:25"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10588,7 +11036,8 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "6/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10625,7 +11074,8 @@
         "art:5",
         "art:8c"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10649,7 +11099,8 @@
       "eid": "art_16",
       "art_num": "16",
       "path": "e"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10673,7 +11124,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "1/a/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10697,7 +11149,8 @@
       "eid": "art_IV",
       "art_num": "IV",
       "path": "12"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10721,7 +11174,8 @@
       "eid": "art_84",
       "art_num": "84",
       "path": "2/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10748,7 +11202,8 @@
         "art:28",
         "art:51"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -10772,7 +11227,8 @@
       "eid": "art_10",
       "art_num": "10",
       "path": "2/7bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10796,7 +11252,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10830,7 +11287,8 @@
         "art:14",
         "art:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10857,7 +11315,8 @@
         "art:138"
       ],
       "refsB": []
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10881,7 +11340,8 @@
       "eid": "art_143_a",
       "art_num": "143a",
       "path": "5/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -10906,7 +11366,8 @@
       "numsB": [
         "days:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -10931,7 +11392,8 @@
       "numsB": [
         "days:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -10956,7 +11418,8 @@
       "numsB": [
         "days:15"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -10981,7 +11444,8 @@
       "art_num": "15",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11006,7 +11470,8 @@
       "refsB": [
         "art:9bis"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11031,7 +11496,8 @@
       "refsB": [
         "art:3"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualPenalMismatch",
@@ -11049,7 +11515,8 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_penal_mismatch:fine_tier:it"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11075,7 +11542,8 @@
       "numsB": [
         "chf:100"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11100,7 +11568,8 @@
       "numsB": [
         "days:10"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11135,7 +11604,8 @@
         "art:84",
         "art:87"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11159,7 +11629,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "2/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11186,7 +11657,8 @@
         "art:11",
         "art:25"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11210,7 +11682,8 @@
       "eid": "art_39_d",
       "art_num": "39d",
       "path": "2bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11234,7 +11707,8 @@
       "eid": "art_46",
       "art_num": "46",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11259,7 +11733,8 @@
       "refsB": [
         "art:4"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11283,7 +11758,8 @@
       "eid": "art_12",
       "art_num": "12",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11307,7 +11783,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "2/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11331,7 +11808,8 @@
       "eid": "art_16",
       "art_num": "16",
       "path": "2/b"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11355,7 +11833,8 @@
       "eid": "art_7",
       "art_num": "7",
       "path": "3/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11379,7 +11858,8 @@
       "eid": "art_48",
       "art_num": "48",
       "path": "4"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11403,7 +11883,8 @@
       "eid": "art_7",
       "art_num": "7",
       "path": "2/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11428,7 +11909,8 @@
       "refsB": [
         "art:57"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11452,7 +11934,8 @@
       "eid": "art_42",
       "art_num": "42",
       "path": "1/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11476,7 +11959,8 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "1/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11500,7 +11984,8 @@
       "eid": "art_9",
       "art_num": "9",
       "path": "1/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11524,7 +12009,8 @@
       "eid": "art_37",
       "art_num": "37",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11548,7 +12034,8 @@
       "eid": "art_23",
       "art_num": "23",
       "path": "2/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11572,7 +12059,8 @@
       "eid": "art_39",
       "art_num": "39",
       "path": "4"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11596,7 +12084,8 @@
       "eid": "art_47",
       "art_num": "47",
       "path": "1/b"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11620,7 +12109,8 @@
       "eid": "art_17",
       "art_num": "17",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11644,7 +12134,8 @@
       "eid": "art_21",
       "art_num": "21",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11678,7 +12169,8 @@
         "art:16",
         "art:3e"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11709,7 +12201,8 @@
         "art:35",
         "art:39"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11766,7 +12259,8 @@
         "art:6",
         "art:7"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNegFlip",
@@ -11784,7 +12278,8 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_neg_flip:it"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11808,7 +12303,8 @@
       "eid": "art_25_a",
       "art_num": "25a",
       "path": "2/c"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11841,7 +12337,8 @@
         "art:40",
         "art:49"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11878,7 +12375,8 @@
         "art:49",
         "art:5"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11902,7 +12400,8 @@
         "art:55f"
       ],
       "refsB": []
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11926,7 +12425,8 @@
       "eid": "art_41_a",
       "art_num": "41a",
       "path": "4/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11950,7 +12450,8 @@
       "eid": "art_58",
       "art_num": "58",
       "path": "5/c"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11979,7 +12480,8 @@
         "art:8",
         "art:9"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12003,7 +12505,8 @@
       "eid": "art_144",
       "art_num": "144",
       "path": "1/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12027,7 +12530,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "1/l"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12051,7 +12555,8 @@
       "eid": "art_51",
       "art_num": "51",
       "path": "4/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12077,7 +12582,8 @@
       "refsB": [
         "art:39"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12104,7 +12610,8 @@
         "art:4",
         "art:8"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12128,7 +12635,8 @@
       "eid": "art_14",
       "art_num": "14",
       "path": "2/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12152,7 +12660,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "2bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12176,7 +12685,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "3"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualConjunctionFlip",
@@ -12194,7 +12704,8 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_conjunction_flip:it"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12218,7 +12729,8 @@
       "eid": "art_1",
       "art_num": "1",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12243,7 +12755,8 @@
       "refsB": [
         "art:91"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12272,7 +12785,8 @@
         "art:77",
         "art:88"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12296,7 +12810,8 @@
       "eid": "art_41",
       "art_num": "41",
       "path": "1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12320,7 +12835,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "a/1"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12344,7 +12860,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12382,7 +12899,8 @@
         "art:6",
         "art:8"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12409,7 +12927,8 @@
         "art:57",
         "art:59"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12448,7 +12967,8 @@
         "art:59i",
         "art:6"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12472,7 +12992,8 @@
       "eid": "art_14",
       "art_num": "14",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12496,7 +13017,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "1bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12520,7 +13042,8 @@
       "eid": "art_25",
       "art_num": "25",
       "path": "2/a/2bis"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12555,7 +13078,8 @@
         "art:75",
         "art:77k"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12582,7 +13106,8 @@
         "art:50a",
         "art:58g"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12606,7 +13131,8 @@
       "eid": "art_5",
       "art_num": "5",
       "path": "3"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12638,7 +13164,8 @@
         "art:50c",
         "art:52d"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12662,7 +13189,8 @@
       "eid": "art_34_d",
       "art_num": "34d",
       "path": "1bis/c/6a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12686,7 +13214,8 @@
       "eid": "art_7_c",
       "art_num": "7c",
       "path": "1/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12718,7 +13247,8 @@
         "art:78",
         "art:90"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12749,7 +13279,8 @@
         "art:59h",
         "art:59i"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12773,7 +13304,8 @@
       "eid": "art_17",
       "art_num": "17",
       "path": "1/1"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12804,7 +13336,8 @@
         "art:59h",
         "art:59i"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12834,7 +13367,8 @@
         "art:87",
         "art:91"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12858,7 +13392,8 @@
       "eid": "art_13",
       "art_num": "13",
       "path": "2bis"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12882,7 +13417,8 @@
       "eid": "art_14",
       "art_num": "14",
       "path": "5"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12907,7 +13443,8 @@
       "refsB": [
         "art:9a"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12931,7 +13468,8 @@
       "eid": "art_153_a",
       "art_num": "153a",
       "path": "2/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12958,7 +13496,8 @@
         "art:72",
         "art:75"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12983,7 +13522,8 @@
       "refsB": [
         "art:72"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13009,7 +13549,8 @@
       "refsB": [
         "art:3"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13034,7 +13575,8 @@
       "refsB": [
         "art:86"
       ]
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13058,7 +13600,8 @@
       "eid": "art_27",
       "art_num": "27",
       "path": "3"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13094,7 +13637,8 @@
         "art:39",
         "art:42"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13118,7 +13662,8 @@
       "eid": "art_39_a",
       "art_num": "39a",
       "path": "1/1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13143,7 +13688,8 @@
       "refsB": [
         "art:8"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13202,7 +13748,8 @@
         "art:83",
         "art:84"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13226,7 +13773,8 @@
       "eid": "art_105",
       "art_num": "105",
       "path": "3/b"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13257,7 +13805,8 @@
         "art:22",
         "art:61"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13281,7 +13830,8 @@
       "eid": "art_3",
       "art_num": "3",
       "path": "3"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13311,7 +13861,8 @@
         "art:1c",
         "art:2"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13338,7 +13889,8 @@
         "art:15a",
         "art:23"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -13363,7 +13915,8 @@
       "numsB": [
         "weeks:8"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13409,7 +13962,8 @@
         "art:24",
         "art:3"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13438,7 +13992,8 @@
         "art:22",
         "art:24b"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13467,7 +14022,8 @@
         "art:102",
         "art:102b"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13491,7 +14047,8 @@
       "eid": "art_34",
       "art_num": "34",
       "path": "3/a"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13516,7 +14073,8 @@
       "refsB": [
         "art:28"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13540,7 +14098,8 @@
       "eid": "art_16",
       "art_num": "16",
       "path": "1/b"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13564,7 +14123,8 @@
       "eid": "art_6",
       "art_num": "6",
       "path": "6"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13589,7 +14149,8 @@
       "refsB": [
         "art:2"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13614,7 +14175,8 @@
       "refsB": [
         "art:3"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13643,7 +14205,8 @@
         "art:94",
         "art:95"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13667,7 +14230,8 @@
       "eid": "art_34_a",
       "art_num": "34a",
       "path": "8"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13758,7 +14322,8 @@
         "art:75",
         "art:81"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13783,7 +14348,8 @@
       "refsB": [
         "art:22"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13811,7 +14377,8 @@
         "art:12",
         "art:2"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13835,7 +14402,8 @@
       "eid": "art_4",
       "art_num": "4",
       "path": "4"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualArtMissing",
@@ -13860,7 +14428,8 @@
       "art_num": "27bbis",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13884,7 +14453,8 @@
       "eid": "art_31",
       "art_num": "31",
       "path": "18"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNegFlip",
@@ -13902,7 +14472,8 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_neg_flip:fr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13926,7 +14497,8 @@
       "eid": "art_16",
       "art_num": "16",
       "path": "2"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13950,7 +14522,8 @@
       "eid": "art_76",
       "art_num": "76",
       "path": "c"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "labelMarkupDefect",
@@ -13974,7 +14547,8 @@
       "eid": "art_86",
       "art_num": "86",
       "path": "2"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13999,7 +14573,8 @@
       "refsB": [
         "art:125"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualBoundFlip",
@@ -14017,7 +14592,8 @@
     "evidence": {
       "type": "extracted",
       "rule": "trilingual_bound_flip:it"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14044,7 +14620,8 @@
         "art:124",
         "art:65a"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14069,7 +14646,8 @@
       "refsB": [
         "art:39"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14100,7 +14678,8 @@
         "art:58",
         "art:77g"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14125,7 +14704,8 @@
       "refsB": [
         "art:20"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualArtMissing",
@@ -14150,7 +14730,8 @@
       "art_num": "62",
       "statusA": "inForce",
       "statusB": "repealed"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -14174,7 +14755,8 @@
       "eid": "art_2",
       "art_num": "2",
       "path": "2/i"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14199,7 +14781,8 @@
       "refsB": [
         "art:31"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "labelMarkupDefect",
@@ -14223,7 +14806,8 @@
       "eid": "art_61",
       "art_num": "61",
       "path": "2"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14247,7 +14831,8 @@
       "eid": "art_66",
       "art_num": "66",
       "path": "2/a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -14271,7 +14856,8 @@
       "eid": "art_70",
       "art_num": "70",
       "path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -14295,7 +14881,8 @@
       "eid": "art_75",
       "art_num": "75",
       "path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "labelMarkupDefect",
@@ -14319,7 +14906,8 @@
       "eid": "art_96",
       "art_num": "96",
       "path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14343,7 +14931,8 @@
       "eid": "art_97",
       "art_num": "97",
       "path": "1"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14367,7 +14956,8 @@
       "eid": "art_98",
       "art_num": "98",
       "path": "a"
-    }
+    },
+    "review": "known"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14428,7 +15018,8 @@
         "art:151",
         "art:163"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -14453,7 +15044,8 @@
       "numsB": [
         "days:14"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -14478,7 +15070,8 @@
       "numsB": [
         "days:14"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -14503,7 +15096,8 @@
       "numsB": [
         "days:14"
       ]
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "staleName",
@@ -14521,7 +15115,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -14545,7 +15140,8 @@
       "path": "3",
       "cited_art": "55",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "expired",
@@ -14563,7 +15159,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2010"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -14581,7 +15178,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2010"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -14599,7 +15197,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2010"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -14626,7 +15225,8 @@
         "6"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "expired",
@@ -14644,7 +15244,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -14662,7 +15263,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:BUWAL"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -14680,7 +15282,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:BUWAL"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -14698,7 +15301,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:BUWAL"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -14716,7 +15320,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:BUWAL"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -14736,7 +15341,8 @@
       "art_num": "12",
       "part": "",
       "chars": "Das Bundesamt für Umwelt (BAFU) ist die Fachbehörde für die Umwelt. Es verfolgt entsprechend den politischen Vorgaben insbesondere folgende Ziele: langfristige Erhaltung und nachhaltige Nutzung der natürlichen Ressourcen (Boden, Wasser, Wald, Luft, Klima, biologische und landschaftliche Vielfalt) und Behebung bestehender Beeinträchtigungen; Schutz des Menschen vor übermässiger Belastung insbesondere durch Lärm, schädliche Organismen und Stoffe, nichtionisierende Strahlung, Abfälle, Altlasten und Störfälle); Schutz des Menschen und erheblicher Sachwerte vor hydrologischen und geologischen Gefahren, namentlich vor Gefahren durch Hochwasser, Erdbeben, Lawinen, Rutschungen, Erosionen und Steinschlag. Zur Verfolgung dieser Ziele nimmt das BAFU folgende Funktionen wahr: Es bereitet Entscheide für eine umfassende und kohärente Politik der nachhaltigen Bewirtschaftung der natürlichen Ressourcen vor und setzt sie um. Dazu gehören insbesondere die nachhaltige Nutzung der natürlichen Ressourcen sowie der Schutz des Menschen vor Naturgefahren und der Umwelt vor übermässigen Belastungen. Als Grundlage der Ressourcenbewirtschaftung betreibt es Umweltbeobachtung und informiert über den Zustand der Umwelt und die Möglichkeiten, die natürlichen Ressourcen ausgewogen zu nutzen und zu schützen."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -14763,7 +15369,8 @@
         "2"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -14790,7 +15397,8 @@
         "7"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "expired",
@@ -14808,7 +15416,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2016"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -14828,7 +15437,8 @@
       "dst_sr": "211.432.2",
       "dst_art": "46b",
       "rule": "ingress_missing_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -14848,7 +15458,8 @@
       "art_num": "14",
       "part": "",
       "chars": "Wer das Staatsexamen bestanden hat, erhält das Patent als Ingenieur-Geometer oder Ingenieur-Geometerin. Die Urkunde wird von der Geometerkommission ausgestellt und von der Vorsteherin oder dem Vorsteher des Eidgenössischen Departements für Verteidigung, Bevölkerungsschutz und Sport (VBS) sowie von der Präsidentin oder dem Präsidenten der Geometerkommission unterzeichnet. Inhaberinnen und Inhaber des Patents verwenden im Amts- und Geschäftsverkehr die Berufsbezeichnung «patentierte Ingenieur-Geometerin» oder «patentierter Ingenieur-Geometer und die Abkürzung «Pat. Ing.-Geom.»."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -14868,7 +15479,8 @@
       "dst_sr": "220",
       "dst_art": "929a",
       "rule": "ingress_missing_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -14889,7 +15501,8 @@
       "cited_sr": "172.010",
       "expected_sr": "172.010.1",
       "named_abbr": "RVOV"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -14916,7 +15529,8 @@
         "1"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -14936,7 +15550,8 @@
       "art_num": "73e",
       "part": "",
       "chars": "Ist nach dem Ergebnis des Lastenbereinigungsverfahrens das Grundstück als solches pfandbelastet, so hat die Steigerung einstweilen zu unterbleiben. Das Betreibungsamt versucht, durch Verhandlungen mit den am Grundstück als solchem pfandberechtigten Gläubigern und mit den andern Miteigentümern eine Aufteilung der betreffenden Pfandlasten auf die einzelnen Anteile herbeizuführen und im Falle, dass der Schuldner für eine durch das Grundstück als solches gesicherte Pfandforderung zusammen mit andern Miteigentümern solidarisch haftet, eine entsprechende Aufteilung der Schuldpflicht zu erreichen. Haben die Verhandlungen Erfolg, so ist, nachdem die erforderlichen Änderungen im Grundbuch vorgenommen sind, das Lastenverzeichnis ihrem Ergebnis anzupassen und der Anteil des Schuldners auf dieser Grundlage zu versteigern. Das Betreibungsamt kann auch versuchen, durch Verhandlungen mit den Beteiligten die Aufhebung des Miteigentums zu erreichen und so zu ermöglichen, dass der betreibende Gläubiger aus dem Ergebnis der Verwertung der dem Schuldner zugewiesenen Parzelle oder aus dem Anteil des Schuldners am Ergebnis des Verkaufs des Grundstücks als solchem oder aus der dem Schuldner zukommenden Auskaufssumme (vgl. Art. 651 Abs. 1 ZGB ganz oder teilweise befriedigt werden kann. Soweit zur Herbeiführung der angestrebten Änderungen der rechtlichen Verhältnisse nach Zivilrecht eine Mitwirkung des Schuldners erforderlich ist, tritt das Betreibungsamt an seine Stelle (Art. 23c hiervor). Die obere kantonale Aufsichtsbehörde kann zur Durchführung dieser Einigungsverhandlungen sich selbst oder die untere Aufsichtsbehörde als zuständig erklären."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -14956,7 +15571,8 @@
       "art_num": "75",
       "part": "",
       "chars": "Das beauftragte Betreibungsamt hat alle mit der Verwertung verbundenen Verrichtungen, insbesondere die amtliche Verwaltung , die öffentlichen Bekanntmachungen (Art. 138, 143 SchKG), die nötigen Mitteilungen (Art. 139, 140 Abs. 2 SchKG, die Aufstellung des Lastenverzeichnisses (Art. 140 SchKG) und der Steigerungsbedingungen (Art. 134, 135 SchKG), den Einzug der Steigerungssumme sowie die Anmeldung des Eigentumsübergangs an dem versteigerten Grundstück im Grundbuch von sich aus zu besorgen. Wo das Gesetz auf das Ermessen des Betreibungsbeamten oder auf den Ortsgebrauch abstellt (Art. 134 Abs. 1, 135 Abs. 2, 137, 140 Abs. 3 SchKG), entscheidet der beauftragte Beamte. Die Auswahl der Blätter für die Bekanntmachungen und die Festsetzung der Steigerungstermine steht innerhalb der gesetzlichen Schranken zunächst ebenfalls dem beauftragten Beamten zu; doch hat dieser begründete Begehren des auftraggebenden Beamten zu berücksichtigen."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -14974,7 +15590,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Alkoholverwaltung (EAV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -14992,7 +15609,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15019,7 +15637,8 @@
         "2"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15038,7 +15657,8 @@
       "type": "repealedSr",
       "cited_sr": "351.20",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15057,7 +15677,8 @@
       "type": "repealedSr",
       "cited_sr": "351.20",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -15077,7 +15698,8 @@
       "art_num": "1",
       "part": "",
       "chars": "Diese Verordnung regelt: die Verantwortung für den nationalen Teil des Schengener Informationssystems (N-SIS), die Systemarchitektur des N-SIS sowie das Geschäfts- und Aktenverwaltungssystem des SIRENE-Büros; die Zugriffsrechte und die Zuständigkeiten der Behörden in Bezug auf das N-SIS; die Kompetenz zum Abschluss von Verträgen von beschränkter Tragweite in Verbindung mit folgenden Verordnungen: Verordnung (EU) 2018/1861, Verordnung (EU) 2018/1862, Verordnung (EU) 2019/817, Verordnung (EU) 2019/818, Verordnung (EU 2020/493; die Organisation und die Aufgaben des SIRENE-Büros; den Austausch von Zusatzinformationen durch das SIRENE-Büro; die Verfahren, die Voraussetzungen, die Massnahmen und die Kennzeichnung der Personen- und Sachausschreibungen im N-SIS; die Bearbeitung und die Aufbewahrungsdauer der Daten; die Rechte der betroffenen Personen; die Datensicherheit, die Datenschutzberatung sowie die Aufsicht über die Datenbearbeitung; das Konsultationsverfahren mit anderen SIRENE-Büros. Diese Verordnung gilt, soweit die Schengen-Assoziierungsabkommen nichts anderes vorsehen. …"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -15097,7 +15719,8 @@
       "art_num": "21",
       "part": "",
       "chars": "Wer ein Qualifikationsverfahren erfolgreich durchlaufen hat, erhält das eidgenössische Fähigkeitszeugnis (EFZ). Das Fähigkeitszeugnis berechtigt, den gesetzlich geschützten Titel «Fachfrau Betreuung EFZ oder «Fachmann Betreuung EFZ» zu führen. Ist das Fähigkeitszeugnis mittels Qualifikationsverfahren mit Abschlussprüfung erworben worden, so werden im Notenausweis aufgeführt: die Gesamtnote; die Noten jedes Qualifikationsbereichs der Abschlussprüfung sowie, unter dem Vorbehalt von Artikel 20 Absatz 1, die Erfahrungsnote; die Fachrichtung."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -15117,7 +15740,8 @@
       "art_num": "21",
       "part": "",
       "chars": "Die Schweizerische Kommission für Berufsentwicklung und Qualität fürFachfrau Bewegungs- und Gesundheitsförderung EFZ und Fachmann Bewegungs- und Gesundheitsförderung EFZ setzt sich zusammen aus: 5–8 Vertreterinnen oder Vertretern der «OdA Bewegung und Gesundheit – Dachverband der Bewegungsberufe Schweiz; 1–2 Vertreterinnen oder Vertretern der Fachlehrerschaft; je mindestens 1 Vertreterin oder 1 Vertreter des Bundes und der Kantone. Für die Zusammensetzung gilt überdies: Eine paritätische Vertretung beider Geschlechter ist anzustreben. Die Sprachregionen müssen gebührend vertreten sein. Die Kommission konstituiert sich selbst. Sie hat insbesondere folgende Aufgaben: Sie überprüft diese Verordnung und den Bildungsplan mindestens alle fünf Jahre auf wirtschaftliche, technologische, ökologische und didaktische Entwicklungen; dabei berücksichtigt sie allfällige neue organisatorische Aspekte der beruflichen Grundbildung. Beobachtet sie Entwicklungen, die eine Änderung dieser Verordnung erfordern, so ersucht sie die zuständige Organisation der Arbeitswelt, dem SBFI die entsprechende Änderung zu beantragen. Beobachtet sie Entwicklungen, die eine Anpassung des Bildungsplans erfordern, so stellt sie der zuständigen Organisation der Arbeitswelt Antrag auf Anpassung des Bildungsplans. Sie nimmt Stellung zu den Instrumenten zur Sicherstellung und Umsetzung der beruflichen Grundbildung sowie zur Förderung der Qualität, insbesondere zu den Ausführungsbestimmungen zum Qualifikationsverfahren mit Abschlussprüfung."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -15137,7 +15761,8 @@
       "art_num": "1",
       "part": "",
       "chars": "Voraussetzungen für den Erwerb des Fachhochschultitels in den Fachbereichen Technik und Informationstechnologie, Architektur, Bau- und Planungswesen, Chemie und Life Sciences, Land- und Forstwirtschaft, Wirtschaft und Dienstleistungen sowie Design sind: ein Diplom einer anerkannten Ingenieurschule (HTL), einer Höheren Wirtschafts- und Verwaltungsschule (HWV), einer Höheren Fachschule für Gestaltung (HFG), einer Höheren Hauswirtschaftlichen Fachschule (HHF) oder ein in den Jahren 1998, 1999 oder 2000 abgeschlossenes Diplomstudium der Hotelfachschule Lausanne (EHL); und eine anerkannte Berufspraxis (Art. 2 Abs. 1) von mindestens fünf Jahren oder ein Nachdiplomkurs auf Hochschulstufe (Art. 3). In den Fachbereichen soziale Arbeit, Musik, Theater und andere Künste, angewandte Psychologie sowie angewandte Linguistik richten sich die Voraussetzungen für den Erwerb des Fachhochschultitels für Inhaberinnen und Inhaber eines Diploms einer höheren Fachschule nach Artikel 13 des Reglements der Erziehungsdirektorenkonferenz vom 10. Juni 1999 über die Anerkennung kantonaler Fachhochschuldiplome. Voraussetzungen für den Erwerb des Fachhochschultitels im Fachbereich Gesundheit mit Ausnahme des Studiengangs Pflege sind: einer der folgenden Abschlüsse: eines der folgenden Diplome einer vom Schweizerischen Roten Kreuz (SRK) anerkannten Schule: «dipl. Ernährungsberaterin» / «dipl. Ernährungsberater» «dipl. Hebamme / «dipl. Entbindungspfleger» «dipl. Physiotherapeutin» / «dipl. Physiotherapeut», ein Ausweis des SRK als «dipl. Ergotherapeutin» / «dipl. Ergotherapeut», ausgestellt nach Abschluss des Anerkennungsverfahrens des entsprechenden kantonalen Abschlusses; eine anerkannte Berufspraxis (Art. 2 Abs. 2) von mindestens zwei Jahren; und ein Nachdiplomkurs auf Hochschulstufe im Fachbereich Gesundheit, Soziales, Psychologie, Medizin, Management oder Bildung (Art. 3) oder eine andere gleichwertige Weiterbildung."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -15157,7 +15782,8 @@
       "art_num": "1a",
       "part": "",
       "chars": "Voraussetzungen für den Erwerb des Fachhochschultitels des Studiengangs Pflege im Fachbereich Gesundheit sind: eines der folgenden vom SRK anerkannten Diplome: «Pflegefachfrau»/«Pflegefachmann», «Gesundheits- und Krankenpflege, DN II», «allgemeine Krankenpflege» (AKP), «psychiatrische Krankenpflege» (PsyKP), «Kinderkrankenpflege, Wochen- und Säuglingspflege» (KWS), «Gemeindekrankenpflege» (GKP), «integrierte Krankenpflege» (IKP), «Krankenpflegerin oder Krankenpfleger der Schule für Krankenpflege Sarnen, Sarner Schwestern, mit der Zusatzausbildung für ambulante Krankenpflege»; eine der folgenden ergänzenden Ausbildungen oder eines der folgenden ergänzenden Diplome: «Höhere Fachausbildung Pflege Stufe II» (HöFa II) des Bildungszentrums des Schweizer Berufsverbands für Pflegefachpersonal (SBK BIZ), der Kaderschule für die Krankenpflege Aarau oder des Weiterbildungszentrums Gesundheitsberufe (WE’G), Certificat d’infirmière clinicienne / infirmier clinicien II» der Ecole supérieure d’enseignement infirmier (ESEI), «Diploma CRS indirizzo clinico» der Scuola superiore per le formazioni sanitarie, Nachdiplomstudium an einer höheren Fachschule im Fachbereich Gesundheit, Soziales, Psychologie, Management oder Bildung, eidgenössischer Fachausweis im Fachbereich Gesundheit, Soziales, Psychologie, Medizin, Management oder Bildung, eidgenössisches Diplom im Fachbereich Gesundheit, Soziales, Psychologie, Medizin, Management oder Bildung, Weiterbildung im Fachbereich Gesundheit, Soziales, Psychologie, Medizin, Management oder Bildung mit einem Arbeitsaufwand im Umfang von mindestens 150 Stunden; und eine anerkannte Berufspraxis (Art. 2 Abs. 2) von mindestens zwei Jahren. Wer keine Ausbildung oder kein Diplom nach Absatz 1 Buchstabe b Ziffern 1–3 nachweisen kann, muss zusätzlich einen Nachdiplomkurs auf Hochschulstufe im Fachbereich Gesundheit, Soziales, Psychologie, Medizin, Management oder Bildung (Art. 3) oder eine andere gleichwertige Weiterbildung nachweisen. Keine Ausbildung und kein Diplom nach Absatz 1 Buchstabe b muss nachweisen, wer mit höchstens zwei Nachdiplomkursen auf Hochschulstufe im Fachbereich Gesundheit, Soziales, Psychologie, Medizin, Management oder Bildung oder höchstens zwei anderen gleichwertigen Weiterbildungen mindestens 20 Kreditpunkte nach dem Europäischen Kredittransfersystem (European Credit Transfer System, ECTS) erreicht."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15175,7 +15801,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössisches Militärdepartement (EMD)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15193,7 +15820,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössisches Militärdepartement (EMD)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15211,7 +15839,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössisches Militärdepartement (EMD)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15229,7 +15858,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössisches Militärdepartement (EMD)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15248,7 +15878,8 @@
       "type": "repealedSr",
       "cited_sr": "510.30",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "staleName",
@@ -15266,7 +15897,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössisches Volkswirtschaftsdepartement (EVD)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15284,7 +15916,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössisches Militärdepartement (EMD)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15303,7 +15936,8 @@
       "type": "repealedSr",
       "cited_sr": "613.1",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15327,7 +15961,8 @@
       "path": "2",
       "cited_art": "100",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15346,7 +15981,8 @@
       "type": "repealedSr",
       "cited_sr": "632.105.14",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15365,7 +16001,8 @@
       "type": "repealedSr",
       "cited_sr": "632.105.15",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "staleName",
@@ -15383,7 +16020,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15401,7 +16039,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15419,7 +16058,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15438,7 +16078,8 @@
       "type": "repealedSr",
       "cited_sr": "641.91",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15457,7 +16098,8 @@
       "type": "repealedSr",
       "cited_sr": "641.91",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15481,7 +16123,8 @@
       "path": "3",
       "cited_art": "47",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15500,7 +16143,8 @@
       "type": "repealedSr",
       "cited_sr": "672.4",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15524,7 +16168,8 @@
       "path": "3",
       "cited_art": "35",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15548,7 +16193,8 @@
       "path": "4",
       "cited_art": "22",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15575,7 +16221,8 @@
         "3"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -15595,7 +16242,8 @@
       "art_num": "1",
       "part": "",
       "chars": "Diese Verordnung regelt die Signale, Markierungen, Leiteinrichtungen und Reklamen im Bereich von Strassen, die Zeichen und Weisungen der Polizei sowie die Verkehrsanordnungen und Verkehrsbeschränkungen. Es werden folgende Abkürzungen verwendet: a. UVEK für das Eidgenössische Departement für Umwelt, Verkehr, Energie und Kommunikation; b. ASTRA für das Bundesamt für Strassen; c. Behörde für die Behörde, die nach kantonalem Recht für die Anordnung, Anbringung und Entfernung von Signalen und Markierungen zuständig ist; d. FWG für das Bundesgesetz vom 4. Oktober 1985 über Fuss- und Wanderwege. e. SVG für das Strassenverkehrsgesetz vom 19. Dezember 1958 ; f. VRV für die Verkehrsregelnverordnung vom 13. November 1962 ; g. VTS für die Verordnung vom 19. Juni 1995 über die technischen Anforderungen an Strassenfahrzeuge; h. SDR für die Verordnung vom 29. November 2002 über die Beförderung gefährlicher Güter auf der Strasse. i. NSV für die Nationalstrassenverordnung vom 7. November 2007 ; Die Ziffern in Klammern nach Bezeichnungen von Signalen und Markierungen beziehen sich auf die Abbildungen im Anhang 2. Der Bereich «innerorts» beginnt beim Signal «Ortsbeginn auf Hauptstrassen» (4.27) oder «Ortsbeginn auf Nebenstrassen» (4.29) und endet beim Signal «Ortsende auf Hauptstrassen» (4.28) oder» Ortsende auf Nebenstrassen» (4.30). Der Bereich «ausserorts» beginnt beim Signal «Ortsende auf Hauptstrassen» oder «Ortsende auf Nebenstrassen» und endet beim Signal «Ortsbeginn auf Hauptstrassen» oder «Ortsbeginn auf Nebenstrassen». Zusatztafeln sind Tafeln mit ergänzenden Angaben zu Signalen (Art. 63). Autobahnen sind die mit dem Signal «Autobahn» (4.01), Autostrassen die mit dem Signal «Autostrasse» (4.03) gekennzeichneten Strassen, auf denen besondere Verkehrsregeln gelten (Art. 45 Abs. 1). Hauptstrassen sind die mit dem Signal «Hauptstrasse» (3.03) gekennzeichneten Strassen, auf denen die Führer, abweichend vom gesetzlichen Rechtsvortritt (Art. 36 Abs. 2 SVG), bei Verzweigungen vortrittsberechtigt sind (Art. 37 Abs. 1). Nebenstrassen sind alle Strassen, deren Beginn nicht besonders gekennzeichnet ist und auf denen die allgemeinen Verkehrsregeln gelten (z. B. Rechtsvortritt nach Art. 36 Abs. 2 SVG). Verkehrsorientierte Strassen sind alle Strassen innerorts, die primär auf die Anforderungen des Motorfahrzeugverkehrs ausgerichtet und für sichere, leistungsfähige und wirtschaftliche Transporte bestimmt sind. …"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15619,7 +16267,8 @@
       "path": "7",
       "cited_art": "106",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15643,7 +16292,8 @@
       "path": "3",
       "cited_art": "9a",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "expired",
@@ -15661,7 +16311,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2015"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15679,7 +16330,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15703,7 +16355,8 @@
       "path": "7",
       "cited_art": "54",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15722,7 +16375,8 @@
       "type": "repealedSr",
       "cited_sr": "812.216",
       "rule": "ingress_repealed_sr"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "expired",
@@ -15740,7 +16394,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2021"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15758,7 +16413,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2014"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15776,7 +16432,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2014"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15794,7 +16451,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2022"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15812,7 +16470,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2015"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -15830,7 +16489,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2018"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15854,7 +16514,8 @@
       "path": "5",
       "cited_art": "32e",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15878,7 +16539,8 @@
       "path": "2",
       "cited_art": "57",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -15905,7 +16567,8 @@
         "2"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -15925,7 +16588,8 @@
       "art_num": "79",
       "part": "",
       "chars": "Das HACCP-System ist ein System, das biologische, chemische und physikalische Gefahren, die für die Sicherheit der Lebensmittel bedeutsam sind, identifiziert, bewertet und beherrscht. Die HACCP-Grundsätze umfassen folgende Komponenten: Identifizierung und Bewertung von Gefahren, die vermieden, ausgeschaltet oder auf ein annehmbares Mass reduziert werden müssen («hazard analysis» HA); Bestimmung der kritischen Kontrollpunkte auf den Prozessstufen, auf denen eine Kontrolle notwendig ist, um eine Gefahr zu vermeiden, auszuschalten oder auf ein annehmbares Mass zu reduzieren («critical control point(s)»), CCP); Festlegung von Höchstwerten («critical limit») auf den genannten Prozessstufen zur Unterscheidung akzeptabler von inakzeptablen Werten zwecks Vermeidung, Ausschaltung oder Reduzierung identifizierter Gefahren; Festlegung und Durchführung eines effizienten Systems zur Überwachung der kritischen Kontrollpunkte («monitoring»); Festlegung von Korrekturmassnahmen für den Fall, dass die Überwachung zeigt, dass an einem kritischen Kontrollpunkt die Sicherheit der Lebensmittel nicht mehr gewährleistet ist («corrective actions»); Festlegung eines Verfahrens zur Überprüfung, ob die Vorschriften nach den Buchstaben a–e eingehalten werden («verification»); Erstellen von Dokumenten und Aufzeichnungen, mit denen nachgewiesen werden kann, dass den Vorschriften nach den Buchstaben a–f entsprochen wird («documentation»). Überprüfungen nach Absatz 2 Buchstabe f sind regelmässig durchzuführen. Sie sind unverzüglich durchzuführen, wenn eine Änderung des Produktionsprozesses die Sicherheit des hergestellten Lebensmittels beeinträchtigen könnte. Die Dokumente und Aufzeichnungen nach Absatz 2 Buchstabe g müssen der Art und Grösse des Unternehmens angemessen sein. Sie sind jederzeit auf dem neuesten Stand zu halten und während eines angemessenen Zeitraums aufzubewahren."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -15952,7 +16616,8 @@
         "2"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -15972,7 +16637,8 @@
       "art_num": "19",
       "part": "",
       "chars": "Schlacht- und Wildbearbeitungsbetriebe müssen die Hygiene systematisch überwachen. Die Überwachung umfasst namentlich: Sauberkeitskontrollen an jedem Arbeitstag; risikobasierte mikrobiologische Untersuchungen von Schlachttierkörpern sowie von Oberflächen von Geräten und Einrichtungen nach den vom EDI gestützt auf Artikel 10 Absatz 4 LGV erlassenen Bestimmungen; die ununterbrochene Aufzeichnung der Temperatur in Räumen mit mehr als 200 m3 Inhalt, in denen gekühltes oder tiefgekühltes Fleisch gelagert wird. Als Referenzverfahren für die Probenahme von Schlachttierkörpern gilt die Norm SN EN ISO 17604, 2015 Mikrobiologie der Lebensmittelkette Probenahme von Schlachttierkörpern zur mikrobiologischen Untersuchung». Die Betriebe müssen die Ergebnisse der Sauberkeitskontrollen und der risikobasierten mikrobiologischen Untersuchungen während dreier Jahre aufbewahren und auf Verlangen den amtlichen Vollzugsorganen vorweisen. In Betrieben, in denen gelegentliche Schlachtungen durchführt werden, müssen die Tierhalterinnen und Tierhalter ein Selbstkontrollsystem führen, das der Grösse des Betriebes und dem Umfang der Schlachtungen angemessen ist. Sie müssen im Rahmen der Selbstkontrolle ein Schlachtverzeichnis führen, das mindestens das Datum sowie die Art und die Anzahl der geschlachteten Tiere enthält. Das Schlachtverzeichnis muss jeweils bis am 31. Januar des Folgejahres der zuständigen kantonalen Vollzugsbehörde übermittelt werden. Im Übrigen gelten die Bestimmungen über die Selbstkontrolle nach den Artikeln 73–85 LGV."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -15990,7 +16656,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -16008,7 +16675,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:BIGA"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -16028,7 +16696,8 @@
       "art_num": "2",
       "part": "",
       "chars": "In dieser Verordnung bedeuten: IPSAS: «International Public Sector Accounting Standards» des International Public Sector Accounting Standards Board; Sozialleistungen: Geldleistungen im Anwendungsbereich des «IPSAS 42 zu Sozialleistungen («Social Benefits»); Anspruchskriterien: Anspruchskriterien im Sinne des «IPSAS 42; Sachleistungen: Sachleistungen im Anwendungsbereich des IPSAS zu kollektiven und individuellen Leistungen als Ergänzungen zum Standard IPSAS 19 zu Rückstellungen, Eventualverbindlichkeiten und Eventualforderungen («Collective and Individual Services [Amendments to IPSAS 19, Provisions, Contingent Liabilities and Contingent Assets]»)."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -16056,7 +16725,8 @@
         "4"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "staleName",
@@ -16074,7 +16744,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Bundesamt für Berufsbildung und Technologie (BBT)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -16094,7 +16765,8 @@
       "art_num": "4",
       "part": "",
       "chars": "Die Versicherung übernimmt die Kosten der folgenden Leistungen, soweit sie von nach Artikel 44 KVV zugelassenen Chiropraktoren und Chiropraktorinnen oder von nach Artikel 44a KVV zugelassenen Organisationen der Chiropraktik verordnet sind: Analysen: die Analysen sind gestützt auf Artikel 62 Absatz 1 Buchstabe b KVV in der Analysenliste separat bezeichnet; Arzneimittel: pharmazeutische Spezialitäten der folgenden therapeutischen Gruppen der Spezialitätenliste: 01.01.10 (antipyretische Analgetica), 01.12 (Myotonolytica: nur per os verabreichte), 04.99 (Gastroenterologica, Varia: nur Mittel zur Hemmung der Magensäuresekretion oder zum Schutz der Magenschleimhaut), 07.02.10 (Mineralia), 07.02.20 (kombinierte Mineralien), 07.02.30 (einfache Vitamine), 07.02.40 (kombinierte Vitamine), 07.02.50 (andere Kombinationen 07.10.10 (einfache entzündungshemmende Mittel), 07.10.20 (kombinierte entzündungshemmende Mittel ohne Corticosteroide: nur Kombinationen von entzündungshemmenden Mitteln und Mitteln zur Hemmung der Magensäuresekretion oder zum Schutz der Magenschleimhaut), 07.10.40 (kutane Mittel: nur solche mit entzündungshemmenden Wirkstoffen), 57.10.10 (Komplementärmedizin: einfache entzündungshemmende Mittel); der Untersuchung oder Behandlung dienende Mittel und Gegenstände: Produkte der Gruppe 05. Bandagen, Produkte der Gruppe 09.02 Geräte für die trans- und perkutane elektrische neuromuskuläre Modulation, Produkte der Gruppe 16. Kälte- und/oder Wärmetherapie-Mittel, Produkte der Gruppe 22. Fertigorthesen, Produkte der Gruppe 23. Massorthesen, Produkte der Gruppe 35. Verbandmaterial; Bildgebende Verfahren: Röntgen des Skelettes, Computertomographie (CT) der Wirbelsäule und Extremitäten, Magnetische Kernresonanz (MRI) des Achsenskelettes und der peripheren Gelenke, Diagnostischer Ultraschall, Drei-Phasen-Skelettszintigraphie; physiotherapeutische Leistungen nach Artikel 5."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -16114,7 +16786,8 @@
       "art_num": "19a",
       "part": "",
       "chars": "Die Versicherung übernimmt die Kosten der zahnärztlichen Behandlungen, die durch ein Geburtsgebrechen nach Absatz 2 bedingt sind, wenn: die Behandlungen nach dem 20. Lebensjahr notwendig sind; die Behandlungen vor dem 20. Lebensjahr bei einer nach dem KVG , nicht aber bei der eidgenössischen Invalidenversicherung (IV) versicherten Person notwendig sind. Geburtsgebrechen im Sinne von Absatz 1 sind: Dysplasia ectodermalis; Angeborene blasenbildende Hautkrankheiten (Epidermolysis bullosa hereditaria, Acrodermatitis enteropathica und Pemphigus benignus familiaris chronicus; Chondrodystrophie (wie Achondroplasie, Hypochondroplasie, Dysplasia epiphysaria multiplex); Angeborene Dysostosen; Kartilaginäre Exostosen, sofern Operation notwendig ist; Angeborene Hemihypertrophien und andere Körperasymmetrien, sofern Operation notwendig ist; Angeborene Schädeldefekte; Kraniosynostosen; Angeborene Wirbelmissbildungen (hochgradige Keilwirbel, Blockwirbel wie Klippel-Feil, aplastische Wirbel und hochgradig dysplastische Wirbel); Arthromyodysplasia congenita (Arthrogryposis); Dystrophia musculorum progressiva und andere congenitale Myopathien; Myositis ossificans progressiva congenita; Cheilo-gnatho-palatoschisis (Lippen-, Kiefer‑, Gaumenspalte); Mediane, schräge und quere Gesichtsspalten; Angeborene Nasen- und Lippenfistel; Proboscis lateralis; Angeborene Dysplasien der Zähne, sofern mindestens zwölf Zähne der zweiten Dentition nach Durchbruch hochgradig befallen sind und sofern bei diesen eine definitive Versorgung mittels zirkulärer Umfassungen voraussehbar ist; Anodontia totalis congenita oder Anodontia partialis congenita bei Nichtanlage von mindestens zwei nebeneinander liegenden bleibenden Zähnen oder vier bleibenden Zähnen pro Kiefer, exklusive Weisheitszähne; Hyperodontia congenita, sofern der oder die überzähligen Zähne eine intramaxilläre oder intramandibuläre Deviation verursachen, welche eine apparative Behandlung verlangt; Micrognathia inferior congenita mit im ersten Lebensjahr auftretenden behandlungsbedürftigen Schluck- und Atemstörungen, oder wenn: die kephalometrische Beurteilung eine Diskrepanz der sagittalen Kieferbasenrelation mit einem Winkel ANB von mindestens 9 Grad (beziehungsweise von mindestens 7 Grad bei Kombination mit einem Kieferbasenwinkel von mindestens 37 Grad) ergibt; bei den bleibenden Zähnen, exklusive Weisheitszähne, eine buccale Nonokklusion von mindestens drei Antagonistenpaaren im Seitenzahnbereich pro Kieferhälfte vorliegt; Mordex apertus congenitus, sofern ein vertikal offener Biss nach Durchbruch der bleibenden Incisiven besteht und die kephalometrische Beurteilung einen Kieferbasenwinkel von 40 Grad und mehr (beziehungsweise von mindestens 37 Grad bei Kombination mit einem Winkel ANB von mindestens 7 Grad) ergibt; Mordex clausus congenitus, sofern ein Tiefbiss nach Durchbruch der bleibenden Incisiven besteht und die kephalometrische Beurteilung einen Kieferbasenwinkel von 12 Grad und weniger (beziehungsweise von 15 Grad und weniger bei Kombination mit einem Winkel ANB von mindestens 7 Grad) ergibt; Prognathia inferior congenita, sofern: die kephalometrische Beurteilung eine Diskrepanz der sagittalen Kieferbasenregulation mit einem Winkel ANB von mindestens –1 Grad ergibt und sich mindestens zwei Antagonistenpaare der zweiten Dentition in frontaler Kopf- oder Kreuzbissrelation befinden oder eine Diskrepanz von +1 Grad und weniger bei Kombination mit einem Kieferbasenwinkel von mindestens 37 Grad und mehr respektive von 15 Grad und weniger vorliegt; Epulis des Neugeborenen; Choanalatresie; Glossoschisis; Makro- und Microglossia congenita, sofern Operation der Zunge notwendig ist; Angeborene Zungenzysten und -tumoren; Angeborene Speicheldrüsen- und Speichelgangaffektionen (Fisteln, Stenosen, Zysten, Tumoren, Ektasien und Hypo- oder Aplasien sämtlicher grossen Speicheldrüsen); Kongenitale Retention oder Ankylose von Zähnen, sofern mehrere Molaren oder mindestens zwei nebeneinander liegende Zähne im Bereich der Prämolaren und Molaren (exklusive Weisheitszähne) der zweiten Dentition betroffen sind; fehlende Anlagen (exklusive Weisheitszähne) sind retinierten und ankylosierten Zähnen gleichgestellt. Angeborene Halszysten, ‑fisteln, ‑spalten und ‑tumoren (Reichert’scher Knorpel); Haemangioma cavernosum aut tuberosum; Lymphangioma congenitum, sofern Operation notwendig ist; Angeborene Koagulopathien und Thrombozytopathien; Histiozytosen (eosinophiles Granulom, Hand-Schüller-Christian und Letterer-Siwesche-Krankheit); Missbildungen des Zentralnervensystems und seiner Häute (Encephalocele, Arachnoidalzyste, Myelomeningozele, Hydromyelie, Meningocele, Megalencephalie, Porencephalie und Diastematomyelie); Heredo-degenerative Erkrankungen des Nervensystems (wie Friedreich’sche Ataxie, Leukodystrophien und progrediente Erkrankungen der grauen Substanz, spinale und neurale Muskelatrophien, familiäre Dysautonomie, Analgesia congenita); Angeborene Epilepsie; Angeborene cerebrale Lähmungen (spastisch, athetotisch, ataktisch); Kongenitale Paralysen und Paresen; Ptosis palpebrae congenita; Aplasie der Tränenwege; Anophthalmus; Angeborene Tumoren der Augenhöhle; Atresia auris congenita inklusive Anotie und Microtie; Angeborene Missbildungen des Ohrmuschelskelettes; Angeborene Störungen des Mucopolysaccharid- und Glycoproteinstoffwechsels (wie Morbus Pfaundler-Hurler, Morbus Morquio); Angeborene Störungen des Knochen-Stoffwechsels (wie Hypophosphatasie, progressive diaphysäre Dysplasie Camurati-Engelmann, Osteodystrophia Jaffé-Lichtenstein, Vitamin D-resistente Rachitisformen); Angeborene Störungen der Thyreoidea-Funktion (Athyreose, Hypothyreose und Kretinismus); Angeborene Störungen der hypothalamo- hypophysären Funktion (hypophysärer Zwergwuchs, Diabetes insipidus und Prader-Willi-Syndrom, Kallmann-Syndrom); Angeborene Störungen der Gonadenfunktion (Turner-Syndrom, Missbildungen des Ovars, Anorchie und Klinefelter-Syndrom); Neurofibromatose; Angiomatosis encephalo-trigeminalis (Sturge-Weber-Krabbe); Kongenitale Dystrophien des Bindegewebes (wie Marfan-Syndrom, Ehlers-Danlos-Syndrom, Cutis laxa congenita, Pseudoxanthoma elasticum); Teratome und andere Keimzellentumoren (wie Dysgerminom, embryonales Karzinom, gemischter Keimzellentumor, Dottersacktumor, Choriokarzinom, Gonadoblastom)."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -16134,7 +16807,8 @@
       "art_num": "17",
       "part": "",
       "chars": "Die Spritzanlagen einschliesslich Abluftkanäle sind in alle Teilen möglichst sauber zu halten. Farb- und Lackrückstände sind in angemessenen Zeitabständen zu entfernen. Zum Abkratzen dieser Rückstände sind ausschliesslich Werkzeuge aus nicht funkenreissendem Material (Kupfer, Messing, Kunststoff, Hartholz usw. zu verwenden."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -16158,7 +16832,8 @@
       "path": "6",
       "cited_art": "97",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -16185,7 +16860,8 @@
         "2"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -16209,7 +16885,8 @@
       "path": "2",
       "cited_art": "149",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "staleName",
@@ -16227,7 +16904,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -16245,7 +16923,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -16263,7 +16942,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -16287,7 +16967,8 @@
       "path": "3",
       "cited_art": "1",
       "rule": "ingress_repealed_parent_sub"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "punctuation",
@@ -16307,7 +16988,8 @@
       "art_num": "15",
       "part": "",
       "chars": "Die Richtigkeit der auf den Edelmetallwaren und Mehrmetallwaren angebrachten Feingehaltsangaben und Verantwortlichkeitsmarken wird durch Aufdrücken eines amtlichen Stempels (Garantiepunze bestätigt. Punzen tragen das besondere Kennzeichen des Kontrollamtes, das die amtliche Prüfung vornimmt."
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "punctuation",
@@ -16327,7 +17009,8 @@
       "art_num": "18",
       "part": "",
       "chars": "Für alle Waren, die zur amtlichen Prüfung vorgewiesen werden, ist ohne Rücksicht auf das Ergebnis der Prüfung eine Gebühr (Kontroll- oder Punzierungsgebühr zu entrichten. Für die Gebühren- und Kostenersatzforderungen besteht ein Retentionsrecht an den zur amtlichen Prüfung eingereichten Waren. Im Bestreitungsfalle stellt das Zentralamt die Forderungen fest. …"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -16345,7 +17028,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:Eidgenössische Zollverwaltung (EZV)"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16363,7 +17047,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16381,7 +17066,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16399,7 +17085,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2022"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16417,7 +17104,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16435,7 +17123,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16453,7 +17142,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16471,7 +17161,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2022"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16489,7 +17180,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16507,7 +17199,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2022"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "expired",
@@ -16525,7 +17218,8 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2022"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "brokenIngress",
@@ -16552,7 +17246,8 @@
         "2"
       ],
       "rule": "ingress_repealed_parent_art"
-    }
+    },
+    "review": "lead"
   },
   {
     "kind": "brokenIngress",
@@ -16573,7 +17268,8 @@
       "cited_sr": "954.1",
       "expected_sr": "958.1",
       "named_abbr": "FinfraG"
-    }
+    },
+    "review": "editorial"
   },
   {
     "kind": "staleName",
@@ -16591,6 +17287,7 @@
     "evidence": {
       "type": "mechanical",
       "rule": "stale_body:BUWAL"
-    }
+    },
+    "review": "editorial"
   }
 ]

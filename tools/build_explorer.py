@@ -188,7 +188,8 @@ def main(args: argparse.Namespace) -> None:
     for f in future_summary["introduced_faults"]:
         f["review"] = "editorial" if f.get("kind") in EDITORIAL_KINDS else "lead"
     fut_leads = sum(f.get("kind") not in EDITORIAL_KINDS for f in future.get("introduced_faults", []))
-    n_enacted = sum(item.get("where") in ("enacted", "unverified") for item in featured)
+    n_enacted = sum(item.get("where") == "enacted" for item in featured)
+    n_unverified = sum(item.get("where") == "unverified" for item in featured)
     n_consolidation = sum(item.get("where") == "consolidation" for item in featured)
     n_upcoming = sum(item.get("where") == "upcoming" for item in featured)
     ref_date = summary.get("ref_date", catalog.get("ref_date", ""))
@@ -324,7 +325,7 @@ def main(args: argparse.Namespace) -> None:
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Verified cases</div>
         <div class="text-2xl font-semibold tabular-nums mt-1">{len(featured)}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">{n_enacted} in the enacted text · {n_consolidation} only in Fedlex's consolidated version · {n_upcoming} in texts not yet in force</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">{n_enacted} in the enacted text · {n_unverified} of untraced origin · {n_consolidation} only in Fedlex's consolidated version · {n_upcoming} in texts not yet in force</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
         <div class="text-xs text-[var(--muted-foreground)]">Unreviewed leads</div>
@@ -360,7 +361,7 @@ def main(args: argparse.Namespace) -> None:
         Verified cases ({len(featured)})
       </button>
       <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-controls="tab-allfaults" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
-        All findings ({total_faults:,})
+        All findings ({by_review.get("lead", 0):,} leads)
       </button>
       <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
         Upcoming changes
@@ -380,6 +381,7 @@ def main(args: argparse.Namespace) -> None:
           <button data-fam="all" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All ({len(featured)})</button>
           <button data-fam="language" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Languages disagree ({cat_counts["language"]})</button>
           <button data-fam="citation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Broken citations ({cat_counts["citation"]})</button>
+          <button data-fam="consolidation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Consolidated text wrong ({cat_counts["consolidation"]})</button>
           <button data-fam="structure" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Numbering ({cat_counts["structure"]})</button>
           <button data-fam="upcoming" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Not yet in force ({cat_counts["upcoming"]})</button>
         </div>

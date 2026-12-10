@@ -97,13 +97,20 @@ def test_f16_req_21_3_ch40_provenance_marked_unverified_with_2004_pdfa(featured_
     assert "overwrote the arrest bullet" not in combined.lower()
 
 
-def test_f16_req_21_4_ch43_includes_dead_letter_as_2013_3463_note(featured_data):
-    """REQ-21.4: CH-43 (LwG Art. 173 Abs. 1 lit. g) documents dead-letter / AS 2013 3463 context."""
-    ch43 = _get_featured(featured_data, "CH-43")
-    combined = f"{ch43.get('provenance', '')} {ch43.get('summary', '')}"
-    assert "2013 3463" in combined or "dead letter" in combined.lower() or "dead-letter" in combined.lower(), (
-        f"CH-43 missing dead-letter / AS 2013 3463 context: {combined!r}"
-    )
+def test_f16_verified_cases_leave_out_idioms_and_editorial_items(featured_data):
+    """The verified cases leave out what the review found to be no error or purely editorial: the French
+    'quinze jours' idiom for two weeks (CH-02, CH-26), a passed deadline in a 1912 contract (CH-23), an old agency
+    name (CH-20), markup-only defects (CH-16, CH-17) and an orphaned reference with no effect (CH-43)."""
+    ids = {item["id"] for item in featured_data}
+    for dropped in ("CH-02", "CH-16", "CH-17", "CH-20", "CH-23", "CH-26", "CH-43"):
+        assert dropped not in ids, f"{dropped} should no longer be a verified case"
+    for item in featured_data:
+        assert item.get("where") in ("enacted", "unverified", "consolidation", "upcoming"), item["id"]
+        assert item.get("category") in ("language", "citation", "structure", "consolidation"), item["id"]
+        assert item.get("fedlex_status"), f"{item['id']} must say whether Fedlex already notes or fixes it"
+        blob = " ".join(str(item.get(k, "")) for k in ("title", "summary"))
+        for hype in ("smoking gun", "zombie", "proving", "dead letter", "40×"):
+            assert hype not in blob.lower(), f"{item['id']} still uses {hype!r}"
 
 
 def test_f16_req_21_5_ch18_xml_vs_html_pdfa_nuance(featured_data):

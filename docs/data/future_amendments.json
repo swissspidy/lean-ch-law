@@ -5,7 +5,7 @@
   "total_added_arts": 179,
   "total_repealed_arts": 38,
   "total_modified_arts": 782,
-  "introduced_faults_count": 43,
+  "introduced_faults_count": 42,
   "excluded_sunsetting_callers": 10,
   "excluded_transitional_savings": 2,
   "resolved_faults_count": 28,
@@ -17,7 +17,6 @@
     "labelMarkupDefect": 4,
     "refToInactive": 11,
     "trilingualArtMissing": 7,
-    "trilingualNumMismatch": 1,
     "trilingualRefMismatch": 5,
     "trilingualSubMismatch": 4
   },
@@ -759,22 +758,6 @@
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_56"
-    },
-    {
-      "kind": "trilingualNumMismatch",
-      "family": "parity",
-      "basis": "extracted",
-      "sr": "831.441.1",
-      "abbr": "BVV 2",
-      "dst_sr": "831.441.1",
-      "site": "SR 831.441.1 Art. 5",
-      "art_eid": "art_5",
-      "detail": "Numeric mismatch (chf): FR has ['22680202'] while other two languages have ['22680'].",
-      "quote": "[DE]: Die Grenzbeträge nach den Artikeln 2, 7, 8 und 46 BVG werden wie folgt erhöht: Bisherige Beträge Franken Neue Beträge Franken 22 680 23 040  || [FR]: Les montants-limites fixés aux art. 2, 7, 8 et 46 LPP sont adapt",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/de#art_5"
     },
     {
       "kind": "labelMarkupDefect",
@@ -8219,5 +8202,5 @@
       }
     ]
   },
-  "elapsed_sec": 71.94
+  "elapsed_sec": 74.44
 }
