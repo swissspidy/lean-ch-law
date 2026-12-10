@@ -32,6 +32,8 @@ For each live, non-transitional ordinance article this script reports four kinds
 These are candidates for review, not findings: a statute can give a basis in words the patterns do
 not catch, and Art. 34 Abs. 3 DSG allows some processing without a formal statute. Each candidate
 is reviewed and the verdict is kept in tools/legal_basis_reviews.json; the report merges it in.
+A review matches a candidate by kind and site; a penaltyRefNotPenal review also names its "target"
+(the cited statute article, e.g. "SR 10 Art. 51"), since one ordinance article can cite several.
 
 Input: data/parsed/de/*.json (from parse_akn.py) and data/catalog.json.
 Output: results/legal_basis.json.
@@ -372,6 +374,9 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
             tgt_text = tgt.get("full_text", "")
             if not STATUTE_PENAL_RE.search(tgt_text):
                 out.append({**base, "kind": "penaltyRefNotPenal",
+                            # one ordinance article can point at several statute articles: the review
+                            # verdict belongs to this target, not to the ordinance article as a whole
+                            "target": f"SR {c['dst_sr']} Art. {c['dst_art']}",
                             "detail": f"Punishes under Art. {c['dst_art']}{(' (' + c['dst_sub'] + ')') if c.get('dst_sub') else ''} "
                                       f"of SR {c['dst_sr']} ({docs[c['dst_sr']].get('abbr') or ''}), which contains no penalty.",
                             "quote": next((s for s in sentences if c['raw'] in s), "")[:400],
@@ -434,6 +439,18 @@ def compute(docs: dict[str, dict]) -> list[dict]:
 VERDICTS = {"confirmed", "contested", "open", "not_an_error", "false_positive"}
 
 
+def review_key(x: dict) -> tuple[str, str, str]:
+    """What a review verdict is attached to: kind, site and, for a candidate about a cited statute
+    article (penaltyRefNotPenal), that article. A verdict on one target is never reused for another."""
+    return (x["kind"], x["site"], x.get("target", ""))
+
+
+def stale_reviews(cands: list[dict], reviews: list[dict]) -> list[tuple[str, str, str]]:
+    """Reviews whose candidate is no longer produced."""
+    keys = {review_key(c) for c in cands}
+    return [review_key(r) for r in reviews if review_key(r) not in keys]
+
+
 def merge_reviews(cands: list[dict], reviews: list[dict]) -> list[dict]:
     """Attach review verdicts. Verdicts: confirmed (no basis found), contested (a deliberate choice
     whose legality is debated), open (reviewed, but the deciding source was not read), not_an_error
@@ -443,9 +460,13 @@ def merge_reviews(cands: list[dict], reviews: list[dict]) -> list[dict]:
             raise SystemExit(f"bad verdict {r.get('verdict')!r} for {r.get('site')}")
         if r["verdict"] == "confirmed" and r.get("significance") == "substantive" and not r.get("rechecked"):
             raise SystemExit(f"substantive finding {r['site']} must be rechecked")
-    by_key = {(r["kind"], r["site"]): r for r in reviews}
+    by_key: dict[tuple[str, str, str], dict] = {}
+    for r in reviews:
+        if review_key(r) in by_key:
+            raise SystemExit(f"duplicate review for {review_key(r)}")
+        by_key[review_key(r)] = r
     for c in cands:
-        r = by_key.get((c["kind"], c["site"]))
+        r = by_key.get(review_key(c))
         if r:
             c["review"] = r["verdict"]
             c["significance"] = r["significance"]
@@ -479,10 +500,9 @@ def main() -> None:
         # a lost or mistyped review file must not silently turn a reviewed report into all leads
         raise SystemExit(f"review file {rp} not found (pass --no-reviews for an unreviewed report)")
     merge_reviews(cands, reviews)
-    keys = {(c["kind"], c["site"]) for c in cands}
-    stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]
+    stale = stale_reviews(cands, reviews)
     if stale:
-        raise SystemExit(f"stale reviews (no longer produced): {[(r['kind'], r['site']) for r in stale][:5]}")
+        raise SystemExit(f"stale reviews (no longer produced): {stale[:5]}")
     ord_arts = sum(1 for d in docs.values() if is_ordinance(d) for _ in live_articles(d))
     penal_arts = sum(1 for d in docs.values() if is_ordinance(d)
                      for a in live_articles(d) if penal_sentences(a.get("full_text", "")))

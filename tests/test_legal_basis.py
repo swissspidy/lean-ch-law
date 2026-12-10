@@ -278,6 +278,39 @@ def test_assembly_ordinance_is_checked():
     assert _run([law, ordn]) == [("penaltyNoBasis", "SR 10.1 Art. 5")]
 
 
+def _two_target_candidates():
+    law = _statute("10", [_art("50", "Mit Busse wird bestraft, wer Daten fälscht."),
+                          _art("51", "Der Bundesrat regelt den Zugang."),
+                          _art("52", "Der Bundesrat regelt die Aufsicht.")])
+    cit = {**_cit("10", "50", "Artikel 50–52 des Gesetzes"), "is_range": True}
+    text = "Wer Daten fälscht, wird nach Artikel 50–52 des Gesetzes bestraft."
+    return lb.compute({"10": law, "10.2": _doc("10.2", [_art("5", text, [cit])], srs=["10"])})
+
+
+def _review(target, verdict="not_an_error"):
+    return {"kind": "penaltyRefNotPenal", "site": "SR 10.2 Art. 5", "target": target,
+            "verdict": verdict, "significance": "minor", "note": "n"}
+
+
+def test_review_verdict_belongs_to_one_target():
+    # one ordinance article, two non-penal targets: a review of Art. 51 must not cover Art. 52
+    cands = lb.merge_reviews(_two_target_candidates(), [_review("SR 10 Art. 51")])
+    assert sorted((c["target"], c["review"]) for c in cands) == [("SR 10 Art. 51", "not_an_error"),
+                                                                ("SR 10 Art. 52", "lead")]
+
+
+def test_review_of_a_target_no_longer_produced_is_stale():
+    # Art. 51 is still a candidate, but the review names Art. 53: it must not be accepted
+    reviews = [_review("SR 10 Art. 51"), _review("SR 10 Art. 53")]
+    assert lb.stale_reviews(_two_target_candidates(), reviews) == [
+        ("penaltyRefNotPenal", "SR 10.2 Art. 5", "SR 10 Art. 53")]
+
+
+def test_duplicate_review_is_rejected():
+    with pytest.raises(SystemExit, match="duplicate review"):
+        lb.merge_reviews([], [_review("SR 10 Art. 51"), _review("SR 10 Art. 51", "confirmed")])
+
+
 def test_merge_reviews_rejects_bad_input():
     cands = [{"kind": "penaltyNoBasis", "site": "SR 1 Art. 1"}]
     with pytest.raises(SystemExit):
