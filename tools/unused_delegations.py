@@ -31,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from detect_faults import _INGRESS_ITEM_RE, ingress_items_with_paths  # noqa: E402
 from legal_basis import (SENTENCE_SPLIT_RE, expand_coordinated, is_formal_statute, is_ordinance,  # noqa: E402
-                         merge_reviews, range_articles)
+                         merge_reviews, range_articles, stale_reviews)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -265,10 +265,9 @@ def main() -> None:
         # a lost or mistyped review file must not silently turn a reviewed report into all leads
         raise SystemExit(f"review file {rp} not found (pass --no-reviews for an unreviewed report)")
     merge_reviews(cands, reviews)
-    keys = {(c["kind"], c["site"]) for c in cands}
-    stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]
+    stale = stale_reviews(cands, reviews)
     if stale:
-        raise SystemExit(f"stale reviews (no longer produced): {[(r['kind'], r['site']) for r in stale][:5]}")
+        raise SystemExit(f"stale reviews (no longer produced): {stale[:5]}")
     statutes = [d for s, d in docs.items() if is_formal_statute(d) and s != "101"]
     report = {
         "scope": {"formal_statutes": len(statutes),
