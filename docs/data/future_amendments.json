@@ -445,9 +445,12 @@
       "dst_sr": "142.31",
       "site": "SR 142.31 Art. 111c (1bis)",
       "art_eid": "art_111_c",
-      "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
+      "detail": "Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[FR]: La demande d’asile formée dans les cinq ans suivant l’entrée en force d’une décision d’asile et de renvoi est déposée par écrit et dûment motivée. Il n’y a pas de phase préparatoire. Les motifs de non",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1bis@de"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_111_c"
@@ -525,9 +528,12 @@
       "dst_sr": "210",
       "site": "SR 210 Art. 301a (4)",
       "art_eid": "art_301_a",
-      "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
+      "detail": "Subdivision label '4' is used in ['de', 'fr'] but not in ['it'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: Dieselbe Informationspflicht hat ein Elternteil, der seinen eigenen Wohnsitz wechseln will.",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "4@it"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_301_a"
@@ -541,9 +547,12 @@
       "dst_sr": "220",
       "site": "SR 220 Art. 643 (3)",
       "art_eid": "art_643",
-      "detail": "Subdivision label '3' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
+      "detail": "Subdivision label '3' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages. Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: Sind jedoch bei der Gründung gesetzliche oder statutarische Vorschriften missachtet und dadurch die Interessen von Gläubigern oder Aktionären in erheblichem Masse gefährdet oder verletzt worden, so ka",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "3@fr"
+      ],
       "src_date_end": "2027-06-30",
       "future_date": "2027-07-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_643"
@@ -592,6 +601,9 @@
       "detail": "Subdivision '1/e' is live in ['de', 'fr'] but absent/repealed in ['it'].",
       "quote": "[DE]: dem Namen und der Kontaktstelle des kennzeichnungspflichtigen Unternehmens.",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1/e@it"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_8"
@@ -653,9 +665,25 @@
       "dst_sr": "814.201",
       "site": "SR 814.201 Art. 58 (2/a)",
       "art_eid": "art_58",
-      "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 13 other diverging subdivisions: 2/b, 2/c, 2/d, 3, 4 (+8 more)).",
+      "detail": "Subdivision '2/a' is live in ['de', 'it'] but absent/repealed in ['fr'] (and 13 other diverging subdivisions: 2/b, 2/c, 2/d, 3, 4 (+8 more)). The article already diverged before this consolidation; it newly lacks: 2/a, 2/b, 2/c, 2/d, 3, 4, 4/a, 4/b, 4/c, 4/d, 5, 5/a, 5/b, 5/c (FR) (the subdivision shown above may be a pre-existing gap).",
       "quote": "[DE]: die Errichtung von Anlagen und Einrichtungen zur Stickstoffelimination;",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "2/a@fr",
+        "2/b@fr",
+        "2/c@fr",
+        "2/d@fr",
+        "3@fr",
+        "4@fr",
+        "4/a@fr",
+        "4/b@fr",
+        "4/c@fr",
+        "4/d@fr",
+        "5@fr",
+        "5/a@fr",
+        "5/b@fr",
+        "5/c@fr"
+      ],
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
@@ -688,6 +716,14 @@
       "detail": "Subdivision '1' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 2 other diverging subdivisions: 2, 4).",
       "quote": "[IT]: La persona soggetta al servizio civile cerca gli istituti d’impiego e concorda con essi i propri periodi d’impiego. Sono fatti salvi gli articoli 8a capoverso 2, 8b capoverso 3, 8c capoverso 2 e 8cbis",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1@de",
+        "1@fr",
+        "2@de",
+        "2@fr",
+        "4@de",
+        "4@fr"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31"
@@ -749,9 +785,14 @@
       "dst_sr": "914.11",
       "site": "SR 914.11 Art. 4 (4/a)",
       "art_eid": "art_4",
-      "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 4/b, 4/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is proved, the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
+      "detail": "Subdivision label '4/a' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 2 other diverging subdivisions: 4/b, 4/c). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
       "quote": "[DE]: eine berufliche Grundbildung als Landwirtin/Landwirt mit einem eidgenössischen Fähigkeitszeugnis nach Artikel 38 des Berufsbildungsgesetzes vom 13. Dezember 2002 (BBG);",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "4/a@fr",
+        "4/b@fr",
+        "4/c@fr"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_4"
@@ -768,6 +809,10 @@
       "detail": "Subdivision '1/b' is live in ['de'] but absent/repealed in ['fr', 'it'].",
       "quote": "[DE]: Support für das Hoduflu;",
       "impact_type": "modified_act",
+      "added_gaps": [
+        "1/b@fr",
+        "1/b@it"
+      ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
@@ -8174,5 +8219,5 @@
       }
     ]
   },
-  "elapsed_sec": 60.06
+  "elapsed_sec": 71.94
 }

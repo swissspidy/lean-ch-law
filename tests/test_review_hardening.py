@@ -1255,6 +1255,29 @@ def test_upcoming_lint_compares_the_detectors_gaps_of_an_article():
     assert lu.sub_divergence(moved) == lu.sub_divergence(base)
 
 
+_LABEL_DETAIL = ("Subdivision label '1bis' is used in ['fr', 'it'] but not in ['de'] … the label difference is proved, "
+                 "the text match is a heuristic.")
+
+
+def test_upcoming_alert_detail_claims_a_proof_only_when_verified():
+    import lint_upcoming as lu
+    f = {"detail": _LABEL_DETAIL}
+    assert "is proved" in lu.public_detail(f, "proved")
+    unverified = lu.public_detail(f, "extracted")
+    assert "is proved" not in unverified and "not kernel-checked" in unverified
+
+
+def test_upcoming_alert_names_the_gaps_a_consolidation_adds_to_a_diverging_article():
+    import lint_upcoming as lu
+    # SR 814.201 Art. 58: the displayed path can be a gap the article had all along
+    f = {"detail": "Subdivision '5/c' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+         "_added_gaps": [("2/a", "fr"), ("5/c", "fr")], "_had_gaps": True}
+    assert lu.public_detail(f, "extracted").endswith(
+        "it newly lacks: 2/a, 5/c (FR) (the subdivision shown above may be a pre-existing gap).")
+    # an article that did not diverge before shows its own new gap; nothing to add
+    assert lu.public_detail({**f, "_had_gaps": False}, "extracted") == f["detail"]
+
+
 def test_upcoming_lint_refuses_a_sub_mismatch_without_gaps():
     import lint_upcoming as lu
     with pytest.raises(KeyError, match="sub_gaps"):
