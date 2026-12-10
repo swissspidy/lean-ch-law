@@ -3,6 +3,7 @@
 
 import csv
 import json
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,9 +67,9 @@ def case_links(cases: list[dict]) -> dict[str, str]:
 
 def write_json_atomic(path: Path, data) -> None:
     """Replace a JSON file in one step, so an interrupted run never leaves a truncated report behind."""
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(path)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as fh:
+        fh.write(json.dumps(data, ensure_ascii=False, indent=2))
+    Path(fh.name).replace(path)
 
 
 def main():
