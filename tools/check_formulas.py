@@ -161,8 +161,9 @@ def main():
                 if prev and facts.get((prev[-1]["start"], lang), {}).get("minPension"):
                     add("eq", f"{site} Art. 3 Abs. 2 (previous minimum pension)", lang, p["start"],
                         [old, facts[(prev[-1]["start"], lang)]["minPension"]], leaf(o, "3", "2"))
-                add("eq", f"{site} Art. 3 Abs. 2 (new minimum pension)", lang, p["start"],
-                    [new, f.get("minPension", 0)], leaf(o, "3", "2"))
+                if "minPension" in f:  # otherwise reported as a gap below, not compared against 0
+                    add("eq", f"{site} Art. 3 Abs. 2 (new minimum pension)", lang, p["start"],
+                        [new, f["minPension"]], leaf(o, "3", "2"))
             if "minPension" not in f:
                 gaps.append(f"{site} Art. 3 Abs. 1 [{lang}]: minimum pension not read")
 
@@ -245,14 +246,16 @@ def main():
     for g in gaps:
         print(f"gap: {g}", file=sys.stderr)
     print(f"{len(insts)} instances, {len(fails)} violations, {len(gaps)} gaps", file=sys.stderr)
-    OUT_JSON.write_text(json.dumps({
+    lean = emit_lean(insts, fails)  # rendered before either file is replaced
+    report = json.dumps({
         "periods": [{"start": p["start"], "eli": p["eli"][len(cc.FEDLEX):],
                      "min_pension": {l: facts.get((p["start"], l), {}).get("minPension") for l in cc.LANGS}}
                     for p in periods],
         "instances": len(insts), "violations": fails, "gaps": gaps,
-    }, ensure_ascii=False, indent=1) + "\n")
+    }, ensure_ascii=False, indent=1) + "\n"
     OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
-    OUT_LEAN.write_text(emit_lean(insts, fails))
+    cc.write_atomic(OUT_LEAN, lean.encode())
+    cc.write_atomic(OUT_JSON, report.encode())
 
 
 def emit_lean(insts: list[dict], fails: list[dict]) -> str:

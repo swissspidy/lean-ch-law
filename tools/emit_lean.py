@@ -745,6 +745,8 @@ def main():
         "import ChLaw.Kernel.Index",
         "import ChLaw.Kernel.Fault",
         "import ChLaw.Kernel.Norm",
+        "import ChLaw.Kernel.Consolidation",
+        "import ChLaw.Kernel.Formula",
         "import ChLaw.Catalog",
     ]
     for am in act_modules:
@@ -758,6 +760,10 @@ def main():
     if bill_dir.exists():
         for bp in sorted(bill_dir.glob("*.lean")):
             root_imports.append(f"import ChLaw.BillLint.{bp.stem}")
+    # consolidation-step and formula proofs (tools/check_consolidations.py, tools/check_formulas.py)
+    for mod in ("ChLaw/Consolidation/Steps.lean", "ChLaw/Formulas/Amounts.lean"):
+        if (root / mod).exists():
+            root_imports.append("import " + mod[:-5].replace("/", "."))
 
     write_if_changed(root / "ChLaw.lean", "\n".join(root_imports) + "\n")
     publish_outputs()

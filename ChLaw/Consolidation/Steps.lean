@@ -1133,7 +1133,5 @@ def sr_814_201_20280101 : Step where
     ⟨"58", "5/intro", .fr⟩
   ]
 theorem sr_814_201_20280101_findings : stepFaults sr_814_201_20280101 = [(.unexplainedChange, "41cquater", "1/a", .fr), (.unexplainedChange, "41cquater", "1/b", .fr), (.unexplainedChange, "41cquater", "1/c", .fr), (.unexplainedChange, "41cquater", "1/intro", .fr), (.unexplainedChange, "41cquater", "2", .fr), (.unexplainedChange, "41cquater", "heading", .fr), (.unexplainedChange, "41cter", "heading", .fr), (.unexplainedChange, "41cter", "p", .fr), (.unexplainedChange, "58", "1", .fr), (.unexplainedChange, "58", "2", .fr), (.unexplainedChange, "58", "2/a", .fr), (.unexplainedChange, "58", "2/b", .fr), (.unexplainedChange, "58", "2/c", .fr), (.unexplainedChange, "58", "2/d", .fr), (.unexplainedChange, "58", "2/intro", .fr), (.unexplainedChange, "58", "3", .fr), (.unexplainedChange, "58", "4/a", .fr), (.unexplainedChange, "58", "4/b", .fr), (.unexplainedChange, "58", "4/c", .fr), (.unexplainedChange, "58", "4/d", .fr), (.unexplainedChange, "58", "4/intro", .fr), (.unexplainedChange, "58", "5/a", .fr), (.unexplainedChange, "58", "5/b", .fr), (.unexplainedChange, "58", "5/c", .fr), (.unexplainedChange, "58", "5/intro", .fr)] := by decide
-/-- All coverage of this step comes from parsed instructions. -/
-theorem sr_814_201_20280101_instr : sr_814_201_20280101.assumed = [] := rfl
 
 end ChLaw.Consol.Steps

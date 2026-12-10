@@ -234,6 +234,8 @@ def test_lean_statements_match_reports():
     ("e Art. 697m", "", True),
     ("Contributi (Stato 1° gennaio 2025)", "Contributi (Stato 1° gennaio 2027)", True),
     ("Gebühren", "Abgaben", False),
+    ("Verfahren nach Art. 1–2", "Verfahren nach Art. 12", False),
+    ("Art. 1-2", "Art. 1 – 2", True),
     ("Beeinträchtigung des Gesundheitszustandes", "Beeinträchtigung des Gesundheitszustands", False),
 ])
 def test_heading_editorial_equality(before, after, equal):

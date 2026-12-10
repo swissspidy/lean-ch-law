@@ -603,10 +603,11 @@ def heading_key(h: str) -> str:
     leaked "Stand am …" note, and the label continuation of a combined article ("– 798b", "e Art. 697m")."""
     h = STATUS_RE.sub("", norm_text(h))
     h = "".join(c for c in unicodedata.normalize("NFKD", h) if not unicodedata.combining(c)).casefold()
+    h = re.sub(r"(?<=\d)\s*[^\w\s]+\s*(?=\d)", "|", h)  # keep "1–2" apart from "12"
     h = re.sub(r"^[a-z]{1,2}\.\s*(?=\w)", "", h.strip())
     if LABEL_ONLY_RE.match(h.strip()):
         return ""
-    return re.sub(r"[\W_]+", "", h)
+    return re.sub(r"[^\w|]+|_", "", h)
 
 
 def headings_equal(b: str | None, a: str | None) -> bool:
@@ -855,7 +856,8 @@ def emit_lean(steps: list[dict]) -> str:
             k = ".notApplied" if f["kind"] == "notApplied" else ".unexplainedChange"
             rendered.append(f"({k}, {lean_str(f['art'])}, {lean_str(f['path'])}, {lean_lang(f['lang'])})")
         out.append(f"theorem {name}_findings : stepFaults {name} = [{', '.join(rendered)}] := by decide")
-        if not assumed:
+        if not assumed and not s["skipped"]:
+            # only when every amending act was read: with an unreadable act, an empty `assumed` list is vacuous
             out.append(f"/-- All coverage of this step comes from parsed instructions. -/")
             out.append(f"theorem {name}_instr : {name}.assumed = [] := rfl")
         out.append("")
@@ -954,10 +956,10 @@ def main():
     if failed and not args.out:
         # an incomplete run must not replace the committed report and proofs with a subset
         sys.exit(f"{len(failed)} step(s) could not be checked; {OUT_JSON.name} and {OUT_LEAN.name} left unchanged")
-    (Path(args.out) if args.out else OUT_JSON).write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n")
-    if not args.no_lean:
+    write_atomic(Path(args.out) if args.out else OUT_JSON, (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode())
+    if not args.no_lean and not failed:  # --out redirects the report only; the proofs need a complete run
         OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
-        OUT_LEAN.write_text(emit_lean(steps))
+        write_atomic(OUT_LEAN, emit_lean(steps).encode())
     if failed:
         sys.exit(f"{len(failed)} step(s) could not be checked (listed under \"failed\" in {args.out})")
 
