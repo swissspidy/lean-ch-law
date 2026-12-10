@@ -326,8 +326,11 @@ def test_merge_reviews_rejects_bad_input():
 def test_committed_report_matches_reviews():
     report = json.loads((ROOT / "results/legal_basis.json").read_text(encoding="utf-8"))
     reviews = json.loads((ROOT / "tools/legal_basis_reviews.json").read_text(encoding="utf-8"))
-    keys = {(c["kind"], c["site"]) for c in report["candidates"]}
-    assert {(r["kind"], r["site"]) for r in reviews} == keys, "every candidate is reviewed, no review is stale"
+    # full review key (kind, site, target): a review of one cited article must not stand in for another
+    keys = [lb.review_key(c) for c in report["candidates"]]
+    assert len(keys) == len(set(keys)), "each candidate has its own review key"
+    assert {lb.review_key(r) for r in reviews} == set(keys), "every candidate is reviewed, no review is stale"
+    assert all(c["review"] != "lead" for c in report["candidates"])
     by = {(c["kind"], c["site"]): c for c in report["candidates"]}
     assert by[("penaltyNoBasis", "SR 510.620 Art. 51")]["review"] == "confirmed"
     assert by[("penaltyIndependent", "SR 952.3 Art. 14")]["review"] == "contested"
