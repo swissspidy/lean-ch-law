@@ -921,7 +921,7 @@ def main():
     ap.add_argument("--no-lean", action="store_true")
     ap.add_argument("--jobs", type=int, default=4, help="parallel downloads / queries (default 4)")
     ap.add_argument("--out", help="JSON file to write the report to instead of results/consolidation_check.json "
-                    "(required with --future and --sr)")
+                    "(required with --future and --sr; Steps.lean is then left unchanged)")
     args = ap.parse_args()
 
     if (args.future or args.sr) and not args.out:
@@ -1004,12 +1004,13 @@ def main():
     body = {"as_of": cfg.get("as_of"), "steps": report}
     if failed:
         body["failed"] = failed
-    if failed and not args.out:
+    dest = Path(args.out) if args.out else OUT_JSON
+    if failed and dest.resolve() == OUT_JSON.resolve():
         # an incomplete run must not replace the committed report and proofs with a subset
         sys.exit(f"{len(failed)} step(s) could not be checked; {OUT_JSON.name} and {OUT_LEAN.name} left unchanged")
-    write_atomic(Path(args.out) if args.out else OUT_JSON, (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode())
-    if not args.no_lean and not failed and not (args.future or args.sr):
-        # --out redirects the report only; the proofs need a complete run of the configured steps
+    write_atomic(dest, (json.dumps(body, ensure_ascii=False, indent=1) + "\n").encode())
+    if not args.no_lean and not failed and not (args.future or args.sr) and dest.resolve() == OUT_JSON.resolve():
+        # the proofs go with the committed report: a complete run of the configured steps written there
         OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
         write_atomic(OUT_LEAN, emit_lean(steps).encode())
     if failed:

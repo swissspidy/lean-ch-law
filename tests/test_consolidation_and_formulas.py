@@ -325,3 +325,8 @@ def test_words_split_across_inline_markup_are_joined():
     p = ET.fromstring(f'<p xmlns="{a[1:-1]}">Mindestbeitrag von 826 <inline>Frank</inline><inline>en</inline> im Jahr'
                       f'<sup>2</sup> Weiter</p>')
     assert cc.own_text(p) == "Mindestbeitrag von 826 Franken im Jahr 2 Weiter"
+
+
+@pytest.mark.parametrize("text, want", [("1.587", 1587), ("1,587", 1587), ("2.5", 2500), ("1.5875", None)])
+def test_percentage_scaled_only_when_exact(text, want):
+    assert cf.scaled_pct(text) == want

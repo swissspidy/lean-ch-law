@@ -26,6 +26,7 @@ Usage: python3 tools/check_formulas.py
 """
 
 import json
+from decimal import Decimal
 import re
 import sys
 from pathlib import Path
@@ -84,6 +85,12 @@ SELECT DISTINCT ?act ?dateApp WHERE { ?act a jolux:ConsolidationAbstract .
         if r["act"] not in first or d < first[r["act"]]:
             first[r["act"]] = d
     return sorted((d, a) for a, d in first.items())
+
+
+def scaled_pct(s: str) -> int | None:
+    """A percentage as an integer number of thousandths (1.587 -> 1587); None if that is not exact."""
+    v = Decimal(s.replace(",", ".")) * 1000
+    return int(v) if v == v.to_integral_value() else None
 
 
 def consolidation(eli: str, date: str, lang: str) -> dict | None:
@@ -169,8 +176,12 @@ def main():
             if idx and pa and wa:
                 f["index"], f["price"], f["wage"] = (round(idx[0] * 10), round(pa[0] * 10), round(wa[0] * 10))
             pct = re.search(r"(\d+)\s*[–-]\s*(\d+)\s*=\s*(\d+[.,]\d+)\s*%", leaf(o, "3", "2"))
-            if pct:
-                f["pct"] = (int(pct.group(1)), int(pct.group(2)), round(float(pct.group(3).replace(",", ".")) * 1000))
+            pc = scaled_pct(pct.group(3)) if pct else None
+            if pct and pc is None:
+                gaps.append(f"SR 831.108 ({p['start'][:4]}) Art. 3 Abs. 2 [{lang}]: percentage {pct.group(3)} "
+                            "not exact in thousandths")
+            elif pct:
+                f["pct"] = (int(pct.group(1)), int(pct.group(2)), pc)
             facts[(p["start"], lang)] = f
             site = f"SR 831.108 ({p['start'][:4]})"
             if "index" in f:
