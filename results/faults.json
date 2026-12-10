@@ -403,7 +403,7 @@
     },
     "review": "confirmed",
     "significance": "minor",
-    "review_note": "AIG Art. 109f para. 2 let. d (DE/FR/IT) cites 'Art. 105 para. 2'; Art. 105-107 were repealed 15 June 2025 and that content is now Art. 102c (footnote 'Ursprünglich: Art. 105').",
+    "review_note": "AIG Art. 109f para. 2 let. d (DE/FR/IT) cites 'Art. 105 para. 2'; AS 2025 347 renumbered Art. 105-107 as Art. 102c-102e on 15 June 2025 (footnote 'Ursprünglich: Art. 105') without adapting this reference.",
     "case": "CH-14"
   },
   {
@@ -430,7 +430,7 @@
     },
     "review": "confirmed",
     "significance": "minor",
-    "review_note": "AIG Art. 111a para. 2 (DE/FR/IT) refers to personal data 'under Art. 105 para. 2'; Art. 105 was repealed 15 June 2025, its content now being Art. 102c para. 2 ('Ursprünglich: Art. 105').",
+    "review_note": "AIG Art. 111a para. 2 (DE/FR/IT) refers to personal data 'under Art. 105 para. 2'; AS 2025 347 renumbered Art. 105 as Art. 102c on 15 June 2025 ('Ursprünglich: Art. 105') without adapting this reference.",
     "case": "CH-14"
   },
   {
@@ -2144,8 +2144,7 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "known",
-    "case": "CH-49"
+    "review": "known"
   },
   {
     "kind": "danglingRef",
@@ -2166,10 +2165,9 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "confirmed",
+    "review": "known",
     "significance": "substantive",
-    "review_note": "JStG Art. 19c (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes this at Art. 19 Abs. 1bis and 28 Abs. 3 but not here.",
-    "case": "CH-49"
+    "review_note": "JStG Art. 19c (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes the wrong reference here, as at Art. 19 Abs. 1bis and 28 Abs. 3, and points to Art. 62d Abs. 2 StGB for the time being."
   },
   {
     "kind": "danglingRef",
@@ -2190,10 +2188,9 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "confirmed",
+    "review": "known",
     "significance": "substantive",
-    "review_note": "JStG Art. 27a (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes this at Art. 19 Abs. 1bis and 28 Abs. 3 but not here.",
-    "case": "CH-49"
+    "review_note": "JStG Art. 27a (AS 2025 224) relies on 'the expert commission under Art. 91a StGB', which was never enacted (StGB bill rejected 14 Jun 2024); Fedlex footnotes the wrong reference here, as at Art. 19 Abs. 1bis and 28 Abs. 3, and points to Art. 62d Abs. 2 StGB for the time being."
   },
   {
     "kind": "danglingRef",
@@ -2214,8 +2211,7 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "known",
-    "case": "CH-49"
+    "review": "known"
   },
   {
     "kind": "refToInactive",
@@ -12349,7 +12345,7 @@
     },
     "review": "confirmed",
     "significance": "substantive",
-    "review_note": "DE art. 64(2) of SR 747.301 says the hearing takes place no earlier than 10 days after summons where FR/IT say thirty days; text dates from ACF of 4 Nov 1966.",
+    "review_note": "DE art. 64(2) of SR 747.301 says the hearing takes place no earlier than 10 days after summons where FR/IT say thirty days; the provision was inserted by ACF of 4 Nov 1966, origin of the discrepancy not checked.",
     "case": "CH-24"
   },
   {
@@ -13262,8 +13258,8 @@
       "path": "5/c"
     },
     "review": "confirmed",
-    "significance": "substantive",
-    "review_note": "IT Art. 58 para 5 (costs not counted for compensation under art. 54b) omits let. c 'administrative costs' present in DE/FR; the list ends at let. b with a semicolon, also in the future consolidation."
+    "significance": "editorial",
+    "review_note": "IT Art. 58 para. 5 let. c ('i costi per le spese amministrative') is not missing: the XML and HTML show it as a stray heading after the article instead of inside para. 5, also in the future consolidation."
   },
   {
     "kind": "trilingualRefMismatch",
