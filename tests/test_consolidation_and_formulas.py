@@ -787,3 +787,14 @@ def test_consolidation_mutants_never_overwrite_the_check(monkeypatch, out):
     with pytest.raises(SystemExit) as e:
         mc.main()
     assert e.value.code == 2
+
+
+def test_consolidation_mutants_need_a_compared_language(monkeypatch):
+    # a step with no language to compare is not a clean step to mutate, nor one with findings
+    import mutate_consolidations as mc
+    monkeypatch.setattr(cc, "check_step", lambda *a: {"langs": {}, "skipped": ["de: no consolidation XML"]})
+    assert mc.run_step("100.1", "cc", "2025-01-01", "2026-01-01", {}, [], 3) == (False, [])
+    step = {"langs": {"de": {"checks": [{"expected": "a", "actual": "b", "art": "1", "path": "1"}],
+                             "changes": [], "targets": [], "assumed": [], "global": False}}}
+    monkeypatch.setattr(cc, "check_step", lambda *a: step)
+    assert mc.run_step("100.1", "cc", "2025-01-01", "2026-01-01", {}, [], 3) == (None, [])

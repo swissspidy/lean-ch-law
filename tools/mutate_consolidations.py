@@ -132,7 +132,8 @@ def mutants(step: dict, before: dict, after: dict, lang: str, per_kind: int):
 
 
 def run_step(sr: str, cc_eli: str, prev: str, nxt: str, vers: dict, imps: list[dict], per_kind: int):
-    """(control_ok, results) for one step; results are dicts with a `caught` flag."""
+    """(status, results) for one step: status True for a clean step (results are its mutants, each with a
+    `caught` flag), None for a step with findings of its own, False for one with no language to compare."""
     base_parse = cc.parse_consolidation
     parsed: dict[Path, dict] = {}
 
@@ -144,6 +145,8 @@ def run_step(sr: str, cc_eli: str, prev: str, nxt: str, vers: dict, imps: list[d
     cc.parse_consolidation = parse
     try:
         step = cc.check_step(sr, cc_eli, prev, nxt, vers, imps)
+        if not step["langs"]:
+            return False, []  # no language compared: clean only for want of a comparison
         if cc.step_findings(step):
             return None, []  # not clean: nothing to mutate
         results = []
@@ -208,6 +211,9 @@ def main():
             errors.append(f"SR {sr}: {e}")
             continue
         dates = sorted(d for d, v in vers.items() if v)
+        if nxt == "future" and meta.get("future_date") and meta["future_date"] not in dates:
+            # the catalog schedules a consolidation the cached versions do not have: a step not run
+            errors.append(f"SR {sr} → {meta['future_date']}: no consolidation with this date")
         for d in ([d for d in dates if d > cfg.get("as_of", "")] if nxt == "future" else [nxt]):
             if (sr, d) in seen:
                 continue
@@ -221,11 +227,13 @@ def main():
             except Exception as e:  # noqa: BLE001
                 errors.append(f"SR {sr} → {d}: {type(e).__name__}: {e}")
                 continue
-            if ok:
+            if ok is None:
+                not_clean += 1  # a step with findings of its own: left out on purpose
+            elif not ok:
+                errors.append(f"SR {sr} → {d}: no language with both versions to compare")
+            else:
                 clean += 1
                 results += res
-            else:
-                not_clean += 1  # a step with findings of its own: left out on purpose
     survivors = [r for r in results if not r["caught"]]
     by_kind: dict[str, list[int]] = {}
     for r in results:
