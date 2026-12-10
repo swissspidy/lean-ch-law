@@ -48,6 +48,8 @@ def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
 def apply_review(f: dict, auto: str, hand: dict | None, case_id: str | None = None) -> None:
     """Set f['review'] (one of REVIEW_TIERS) plus, for hand-reviewed findings, significance and a one-line note.
     A verified case only links the findings it lists explicitly; the link never changes a verdict."""
+    for stale in ("case", "significance", "review_note"):  # drop metadata from an earlier export of this report
+        f.pop(stale, None)
     f["review"] = auto
     if hand:
         f["review"] = hand["verdict"]

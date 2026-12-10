@@ -577,7 +577,8 @@ def test_hand_reviews_are_well_formed_and_current(faults_public):
 
 def test_exported_rows_match_their_hand_reviews(faults_public):
     """Published verdict, significance and note equal the hand review for every reviewed finding; every other
-    finding is editorial or automatically known (Fedlex footnote or a scheduled fix) and has no review note."""
+    finding is editorial, automatically known (Fedlex footnote or a scheduled fix) or awaiting review, and has no
+    review note."""
     reviews, future = _hand_reviews_and_future()
     hand = {(h["scope"], h["kind"], h["site"], h["detail"]): h for h in reviews}
     resolved = {(r["kind"], r["site"], r["detail"]) for r in future.get("resolved_faults", [])}
@@ -587,7 +588,8 @@ def test_exported_rows_match_their_hand_reviews(faults_public):
         if h:
             assert (f["review"], f.get("significance"), f.get("review_note")) == (h["verdict"], h["significance"], h["note"]), f["site"]
         else:
-            assert f["review"] in ("editorial", "known"), f"unreviewed finding: {scope} {f['site']} {f['kind']}"
+            # a finding from a refreshed snapshot may await review; it is then shown as such, never as confirmed
+            assert f["review"] in ("editorial", "known", "lead"), f"{scope} {f['site']} {f['kind']}"
             assert "significance" not in f and "review_note" not in f, f["site"]
             if f["review"] == "known":
                 assert scope == "live" and (
@@ -606,3 +608,8 @@ def test_verified_cases_link_only_listed_findings(faults_public, featured_data):
         if f.get("case"):
             assert f["review"] in ("confirmed", "known"), f["site"]
     assert sum(bool(c.get("findings")) for c in featured_data) >= 30
+
+
+def test_current_snapshot_is_fully_reviewed(summary_data):
+    """In the committed snapshot no finding awaits review (a refreshed snapshot may have some, labelled as such)."""
+    assert summary_data["by_review"].get("lead", 0) == 0
