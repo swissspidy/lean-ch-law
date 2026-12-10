@@ -19,7 +19,9 @@
       "art_num": "6",
       "path": "5/f"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE Art. 6 para 5 shows 'e. und f. …' repealed by AS 2026 93 but still prints a live 'f. Es führt das Zentrum für Analyse und Prospektion'; FR/IT show only the repeal."
   },
   {
     "kind": "designationGap",
@@ -43,7 +45,9 @@
       "skipped": "4",
       "after": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE Art. 19 lacks the number '4': the sentence on the vocational-school grade is appended to para 3 (after let. b) in the XML; FR/IT number it para 4."
   },
   {
     "kind": "duplicateDesignation",
@@ -65,7 +69,9 @@
       "art_num": "10",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Art. 10 is numbered 1, 2, 2, 3, 4 in DE, FR and IT alike (the Diploma Supplement paragraph repeats '2'); no correction footnote."
   },
   {
     "kind": "designationGap",
@@ -89,7 +95,10 @@
       "skipped": "2",
       "after": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE Art. 2 prints 'Die Oberaufsicht steht dem Bundesrate zu.' as an unnumbered second sentence of para 1, then jumps to para 3; FR/IT number it para 2.",
+    "case": "CH-18"
   },
   {
     "kind": "duplicateDesignation",
@@ -111,7 +120,9 @@
       "art_num": "9",
       "path": "1bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE Art. 9 contains two paras '1bis': the superseded 2015 version (citing Art. 4(4) Reg. (EC) 216/2008) was left in beside the 2025 version (AS 2025 184); FR/IT show only the new one."
   },
   {
     "kind": "duplicateDesignation",
@@ -133,7 +144,9 @@
       "art_num": "4",
       "path": "1"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "DE Art. 4 para 2 let. d sub-items '1.'/'2.' are marked up as paragraphs (duplicate eIds art_4/para_1, para_2) in the XML; the visible text matches FR/IT."
   },
   {
     "kind": "duplicateDesignation",
@@ -155,7 +168,9 @@
       "art_num": "4",
       "path": "2"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Same markup issue as L005: DE Art. 4 para 2 let. d items 1-2 encoded as paragraphs; the wording and order equal FR/IT, no real duplicate Abs. 2."
   },
   {
     "kind": "refToInactive",
@@ -179,7 +194,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "DE/IT Art. 1 let. a of the 1875 Bern cession convention cite Art. 6, an obsolete ('gegenstandslos') transitional clause; historical spent text, FR already elides it with '…'."
   },
   {
     "kind": "refToInactive",
@@ -203,7 +220,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "VVMH Art. 6 para. 1 (DE/FR/IT) imposes a reporting duty on authorities 'named in Art. 13 BWIS'; BWIS Art. 11-13 were repealed by the NDG with effect from 1 Sept 2017 (AS 2017 4095)."
   },
   {
     "kind": "refToInactive",
@@ -227,7 +246,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "BWIS Art. 24a para. 4 (DE/FR/IT, version in force 2024) obliges 'authorities under Art. 13' to pass data to fedpol, but BWIS Art. 11-13 were repealed on 1 Sept 2017 (AS 2017 4095)."
   },
   {
     "kind": "refToInactive",
@@ -251,7 +272,10 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ISG Art. 46 para. 2 let. b no. 2 (DE/FR/IT) grants access via the recruitment system under Art. 18/19 MIG; MIG Art. 18-23 were repealed effective 1 April 2023 (AS 2023 117), before the ISG took effect in 2024.",
+    "case": "CH-13"
   },
   {
     "kind": "danglingRef",
@@ -274,7 +298,10 @@
       "dst_art": "45",
       "path": "1/g"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR/IT ISG Art. 46(4) cite Art. 45 Abs. 1 Bst. g for lists and statistics; Art. 45 Abs. 1 has only a-d, the lists/statistics are Art. 45 Abs. 4 Bst. g.",
+    "case": "CH-13"
   },
   {
     "kind": "danglingRef",
@@ -297,7 +324,9 @@
       "dst_art": "74",
       "path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ISG Art. 81(2)(d) cites 'Stellen nach Artikel 74 Absatz 5'; Art. 74 was rewritten with 4 paragraphs in force 1 Apr 2025 (AS 2024 257) and Art. 81 was not adapted."
   },
   {
     "kind": "refToInactive",
@@ -320,7 +349,9 @@
       "dst_art": "109a",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AIG Art. 109a para. 3 (DE/FR/IT, version in force 15 June 2025, AS 2025 350) refers to the central access point 'under para. 4', but para. 4 was repealed on 1 Sept 2023; the access point is now para. 5."
   },
   {
     "kind": "refToInactive",
@@ -344,7 +375,9 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AIG Art. 109c let. h (DE/FR/IT) cites Art. 6 para. 2 PartG; PartG Art. 5-8 were repealed by 'Ehe für alle' effective 1 July 2022 (AS 2021 747); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -368,7 +401,9 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AIG Art. 109f para. 2 let. d (DE/FR/IT) cites 'Art. 105 para. 2'; Art. 105-107 were repealed 15 June 2025 and that content is now Art. 102c (footnote 'Ursprünglich: Art. 105')."
   },
   {
     "kind": "refToInactive",
@@ -392,7 +427,10 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AIG Art. 111a para. 2 (DE/FR/IT) refers to personal data 'under Art. 105 para. 2'; Art. 105 was repealed 15 June 2025, its content now being Art. 102c para. 2 ('Ursprünglich: Art. 105').",
+    "case": "CH-14"
   },
   {
     "kind": "refToInactive",
@@ -415,7 +453,9 @@
       "dst_art": "4",
       "path": "3bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VFP Art. 2 para. 4 excludes 'Art. 4 para. 3bis' for UK nationals, but Art. 4 para. 3bis was repealed effective 1 Jan 2022 (AS 2021 827); the exclusion is stale but harmless."
   },
   {
     "kind": "refToInactive",
@@ -439,7 +479,9 @@
       "path": "",
       "cited_path": "1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VEV Art. 54 (DE/FR) bases the facial recognition system on 'Art. 103 para. 1 AIG'; AIG Art. 103 was repealed 15 June 2025, and the content is now AIG Art. 9a ('Ursprünglich: Art. 103')."
   },
   {
     "kind": "refToInactive",
@@ -463,7 +505,9 @@
       "path": "",
       "cited_path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "VEV Art. 62 (DE/FR) applies 'Art. 50 para. 3 and 51-53' to data-subject rights and data security of the facial recognition system, but VEV Art. 46-53 are marked 'Aufgehoben'."
   },
   {
     "kind": "refToInactive",
@@ -487,7 +531,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "VVWAL Art. 15m cites Art. 19 paras. 2-4 of the LSMV (SR 341.1), which exists (Platzkostenpauschale); the detector attributed it to VVWAL's own repealed Art. 19."
   },
   {
     "kind": "danglingRef",
@@ -510,7 +556,9 @@
       "dst_art": "4",
       "path": "1bis/c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR Art. 16(3bis) cites Art. 4 Abs. 1bis Bst. c; Art. 4 was rewritten on 1 Jun 2026 (AS 2026 200) and weapons/drugs are now Art. 4 Abs. 2 Bst. b."
   },
   {
     "kind": "danglingRef",
@@ -531,7 +579,9 @@
       "dst_art": "3b",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AsylV 2 Art. 59a(2bis) in DE/FR/IT cites Art. 3b VVWAL for counselling in administrative detention; VVWAL has no Art. 3b, the provision is Art. 2b (both added by June 2018 amendments)."
   },
   {
     "kind": "danglingRef",
@@ -552,7 +602,9 @@
       "dst_art": "3b",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AsylV 2 Art. 59abis(3)(a) in DE/FR/IT cites Art. 3b VVWAL for counselling in administrative detention; VVWAL has no Art. 3b, the counselling interview is Art. 2b."
   },
   {
     "kind": "danglingRef",
@@ -575,7 +627,9 @@
       "dst_art": "6b",
       "path": "1/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "AsylV 3 Art. 6c (AS 2026 266, in force 12 Jun 2026) says 'data under Art. 6b Abs. 1 Bst. b' are stored in eRetour, but Art. 6b, enacted in the same AS, has no letters; same in DE/FR/IT and in the AS."
   },
   {
     "kind": "refToInactive",
@@ -594,7 +648,9 @@
       "type": "repealedSr",
       "cited_sr": "0.142.115.143"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BGIAA Art. 7 para. 3 relies on the CH-FL agreement of 6 Nov 1963 (SR 0.142.115.143), which has not been in force since 19 Dec 2011; it was replaced by the 2008 framework treaty SR 0.360.514.2."
   },
   {
     "kind": "refToInactive",
@@ -618,7 +674,9 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BGIAA Art. 9 para. 1 let. j (DE/FR) cites Art. 6 para. 2 PartG; PartG Art. 5-8 were repealed effective 1 July 2022 (AS 2021 747)."
   },
   {
     "kind": "danglingRef",
@@ -641,7 +699,9 @@
       "dst_art": "14",
       "path": "d"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BGIAA Art. 9(1)(l)(2) in DE/FR/IT cites Art. 14 Bst. d BüG (old 1952 law), with a footnote linking SR 141.0; current BüG Art. 14 has no letters (text adopted 2018)."
   },
   {
     "kind": "refToInactive",
@@ -665,7 +725,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VISV Art. 30 para. 3 lets ORBIS data be disclosed 'under the conditions of Art. 105 AIG'; Art. 105 was repealed 15 June 2025, and the content is now AIG Art. 102c."
   },
   {
     "kind": "refToInactive",
@@ -689,7 +751,9 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 142.513 Art. 9 let. k cites Art. 6 para. 2 PartG; PartG Art. 5-8 were repealed effective 1 July 2022 (AS 2021 747)."
   },
   {
     "kind": "refToInactive",
@@ -713,7 +777,9 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 142.513 Art. 10 let. i cites Art. 6 para. 2 PartG; PartG Art. 5-8 were repealed effective 1 July 2022 (AS 2021 747)."
   },
   {
     "kind": "danglingRef",
@@ -736,7 +802,9 @@
       "dst_art": "5",
       "path": "2/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZEMIS-Verordnung Art. 13(4) (wording of 2025) in DE/FR/IT cites Art. 5 Abs. 2 Bst. a for data sent to the UID register; Art. 5 Abs. 2 has no letters (only Abs. 1 a-p)."
   },
   {
     "kind": "refToInactive",
@@ -760,7 +828,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 143.111 Art. 37 says the photo requirements follow the Fotomustertafel '(Art. 13)'; Art. 13 was repealed effective 1 Nov 2026 (AS 2026 437) and the Fotomustertafel is now referenced elsewhere in the ordinance."
   },
   {
     "kind": "refToInactive",
@@ -784,7 +854,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SR 143.13 Art. 2 para. 3 is a spent 2010 transitional rule that explicitly refers to the old Ausweisverordnung of 20 Sept 2002, Art. 17a, with a deadline of 23 Feb 2010."
   },
   {
     "kind": "refToInactive",
@@ -803,7 +875,9 @@
       "type": "repealedSr",
       "cited_sr": "974.1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "PublV Art. 1 let. b cites the Eastern Europe Cooperation Act of 30 Sept 2016 (SR 974.1), whose applicability ended on 31 Dec 2024 according to Fedlex metadata."
   },
   {
     "kind": "refToInactive",
@@ -850,7 +924,9 @@
       "dst_art": "49",
       "path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "GRS Art. 6 para. 1 let. e cites Art. 49 para. 5 ParlG on Finance Committee opinions; that paragraph was repealed on 2 March 2009 (AS 2009 725), and the matter is now in ParlG Art. 50 para. 2."
   },
   {
     "kind": "refToInactive",
@@ -873,7 +949,9 @@
       "dst_art": "57",
       "path": "2"
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "VILB Art. 6 para. 1 let. d cites Art. 57 para. 2 RVOG; a Fedlex footnote says that paragraph is repealed and points to RVOG Art. 57a-57g since 1 Jan 2009."
   },
   {
     "kind": "refToInactive",
@@ -897,7 +975,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VwVG Art. 1 para. 3 (DE/FR/IT) reserves Art. 97 AHVG on suspensive effect, which was repealed effective 1 Jan 2021 (AS 2020 5137); IT also says 'capoverso 2'."
   },
   {
     "kind": "danglingRef",
@@ -920,7 +1000,9 @@
       "dst_art": "2",
       "path": "b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "GebV-fedpol Art. 1(1)(c) in DE/FR cites Art. 2 Bst. b ZentG; ZentG's tasks list was moved to Art. 2a (Bst. b = coordination) on 1 Oct 2021 and Art. 2 now has only Abs. 1-2."
   },
   {
     "kind": "refToInactive",
@@ -944,7 +1026,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 172.211.31 Art. 5 para. 1 let. f makes the Delegate chair the consultative committee under Art. 26 of SR 974.01; that article was repealed effective 1 Jan 2008 when the committee was abolished."
   },
   {
     "kind": "refToInactive",
@@ -968,7 +1052,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "SR 172.213.80 Art. 12 para. 2 makes disclosure of personal data follow Art. 17 BWIS; BWIS Art. 15-18 were repealed by the NDG effective 1 Sept 2017 (AS 2017 4095)."
   },
   {
     "kind": "refToInactive",
@@ -987,7 +1073,9 @@
       "type": "repealedSr",
       "cited_sr": "172.010.58"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "OV-EFD Art. 18 para. 3 cites the VDTI of 25 Nov 2020 (SR 172.010.58), no longer in force since 1 May 2025; it was replaced by the DigiV (SR 172.019.1)."
   },
   {
     "kind": "refToInactive",
@@ -1034,7 +1122,9 @@
       "dst_art": "7",
       "path": "1/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BPV Art. 51a(4) in DE/FR/IT cites FamZV Art. 7 Abs. 1 Bst. a for an entitlement abroad; FamZV Art. 7 Abs. 1 has no letters (versions since 2012), and the BPV text dates from 2015."
   },
   {
     "kind": "refToInactive",
@@ -1058,7 +1148,9 @@
       "path": "",
       "cited_path": "1"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SR 172.220.111.331 cites BPV Art. 33 para. 1; Art. 33-34a were repealed in 2013 but stay applicable to transitional cohorts under VPABP Art. 8 (SR 172.220.111.35)."
   },
   {
     "kind": "refToInactive",
@@ -1082,7 +1174,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "The VBS flight allowance ordinance, Art. 3 para. 2, cites Art. 34a BPV (repealed 2013), which continues to apply to transitional cohorts under VPABP Art. 8 ('Anwendung des bisherigen Rechts')."
   },
   {
     "kind": "refToInactive",
@@ -1106,7 +1200,9 @@
       "path": "",
       "cited_path": "1/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "ETH Professors Ordinance Art. 31b (DE/FR/IT) sets the allowance as half the allowance 'under Art. 31a para. 1 let. b'; Art. 31a was repealed effective 1 Aug 2022 (AS 2022 398)."
   },
   {
     "kind": "danglingRef",
@@ -1171,7 +1267,9 @@
       "type": "missingSr",
       "cited_sr": "831.411.1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "VRAB Art. 17 footnote for the BVV 2 (Verordnung vom 18. April 1984) reads SR 831.411.1 in DE/FR/IT; the BVV 2 is SR 831.441.1."
   },
   {
     "kind": "refToInactive",
@@ -1195,7 +1293,9 @@
       "path": "",
       "cited_path": "10"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "VR-ETH 2 Art. 64 (DE/FR) sets the pension amount 'under Art. 63 para. 2' and financing 'under Art. 62 para. 10'; Art. 62 and 63 were repealed effective 1 July 2022 (AS 2022 394)."
   },
   {
     "kind": "refToInactive",
@@ -1262,7 +1362,9 @@
       "type": "repealedSr",
       "cited_sr": "351.20"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StBOG Art. 37 para. 2 let. a no. 2 cites the Federal Act of 21 Dec 1995 on cooperation with international tribunals (SR 351.20), which Fedlex lists as no longer in force."
   },
   {
     "kind": "danglingRef",
@@ -1285,7 +1387,9 @@
       "dst_art": "71",
       "path": "4/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZGB Art. 43a(4)(7) in DE/FR/IT cites AHVG Art. 71 Abs. 4 Bst. a for the central insured-persons register; Art. 71 Abs. 4 has had no letters since 1 Jan 2024 (register now Art. 49d)."
   },
   {
     "kind": "danglingRef",
@@ -1308,7 +1412,9 @@
       "dst_art": "8",
       "path": "k/1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZStV Art. 15a(2)(c) in DE/FR/IT cites Art. 8 Bst. k Ziff. 1 (Vorsorgeauftrag); Art. 8 was rewritten 11 Nov 2024 to letters a-j, and the entry is now Art. 8a Bst. h Ziff. 1."
   },
   {
     "kind": "refToInactive",
@@ -1332,7 +1438,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZStV Art. 15b para. 1 let. d (in force 1 July 2017) cites Art. 14c BWIS on cover identities; BWIS Art. 14a-14c were repealed on 1 Sept 2017 (AS 2017 4095)."
   },
   {
     "kind": "danglingRef",
@@ -1355,7 +1463,9 @@
       "dst_art": "9",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZStV Art. 16(8) in DE/FR/IT cites Art. 9 Abs. 2 second sentence PartG; since 1 Jan 2025 PartG Art. 9 is a single list (a-e) and the authorities' reporting duty is in Art. 9b Abs. 1."
   },
   {
     "kind": "refToInactive",
@@ -1378,7 +1488,9 @@
       "dst_art": "3",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "PfG Art. 3 defines member cantonal banks by reference to Art. 3 para. 4 BankG, which was repealed on 1 Feb 1995 (AS 1995 246); the definition is now BankG Art. 3a."
   },
   {
     "kind": "refToInactive",
@@ -1401,7 +1513,9 @@
       "dst_art": "27",
       "path": "3"
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "TGBV Art. 10 para. 1 let. b cites Art. 27 para. 3 GBV; a Fedlex footnote says that paragraph was repealed without replacement on 1 July 2020."
   },
   {
     "kind": "refToInactive",
@@ -1470,7 +1584,9 @@
       "dst_art": "274",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BG über Rahmenmietverträge Art. 3(3)(e) in DE/FR/IT forbids deviation from OR Art. 274-274g (authorities and procedure), which were repealed on 1 Jan 2011 by the ZPO; no footnote."
   },
   {
     "kind": "danglingRef",
@@ -1512,7 +1628,9 @@
       "dst_art": "323quater",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "AVEG Art. 2 Ziff. 4 cites OR Art. 323quater; the Fedlex footnote says this corresponds today to OR Art. 358 (version of 25 June 1971)."
   },
   {
     "kind": "danglingRef",
@@ -1620,7 +1738,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "VVG Art. 37 para. 1, second sentence (in force 2022), reserves 'Art. 55 VAG'; VAG Art. 55-56 were repealed effective 1 Jan 2024 (AS 2023 355)."
   },
   {
     "kind": "refToInactive",
@@ -1644,7 +1764,9 @@
       "path": "",
       "cited_path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "RAV Art. 45 para. 1 let. b (penal provision, fine up to CHF 100,000) cites Art. 12 para. 3 RAV, repealed effective 1 Jan 2024 (AS 2023 750)."
   },
   {
     "kind": "refToInactive",
@@ -1668,7 +1790,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "RAV Art. 45 para. 1 let. c fines (up to CHF 100,000) breaches of the 'duty to cooperate under Art. 14', but RAV Art. 14-15 were repealed effective 1 Jan 2024 (AS 2023 750)."
   },
   {
     "kind": "refToInactive",
@@ -1692,7 +1816,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "RAG Art. 36a para. 2bis cites 'Art. 752-760 OR'; only Art. 752 is repealed (2020), and the range still covers the operative liability rules (Art. 753-760, incl. Art. 755)."
   },
   {
     "kind": "danglingRef",
@@ -1715,7 +1841,9 @@
       "dst_art": "46",
       "path": "3/d"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "HRegV Art. 57(4) (in force 2023) in DE/FR/IT cites Art. 46 Abs. 3 Bst. d; Art. 46 Abs. 3, amended by the same 2022 amendment, has only a-c (conversion of equity is Bst. c)."
   },
   {
     "kind": "danglingRef",
@@ -1734,7 +1862,9 @@
       "type": "missingSr",
       "cited_sr": "952.01"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "VASR Art. 2 footnote for the Bankenverordnung vom 30. April 2014 reads SR 952.01 in DE/FR/IT; the BankV is SR 952.02."
   },
   {
     "kind": "refToInactive",
@@ -1757,7 +1887,9 @@
       "dst_art": "40",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "PatV Art. 4 para. 5 (version of 2018, in force 2019) reserves 'Art. 40 para. 2', which was repealed effective 1 Jan 2017 (AS 2016 4837)."
   },
   {
     "kind": "refToInactive",
@@ -1781,7 +1913,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KG Art. 42a para. 2 (DE/FR) says 'Art. 44 is applicable'; KG Art. 44 (appeals) was repealed by the VGG effective 1 Jan 2007."
   },
   {
     "kind": "refToInactive",
@@ -1805,7 +1939,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "StGB Art. 66 para. 2 (DE/FR) says security detention is executed like a short custodial sentence '(Art. 79)'; Fedlex footnotes that Art. 79 is repealed (AS 2016 1249)."
   },
   {
     "kind": "refToInactive",
@@ -1852,7 +1988,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StGB Art. 264n let. d lists Art. 61a RVOG among authorisation requirements that do not apply; Art. 61a RVOG was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627)."
   },
   {
     "kind": "refToInactive",
@@ -1876,7 +2014,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StGB Art. 264n let. e lists Art. 11 BGG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -1900,7 +2040,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StGB Art. 264n let. f lists Art. 12 VGG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -1924,7 +2066,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StGB Art. 264n let. g lists Art. 16 PatGG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -1948,7 +2092,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StGB Art. 264n let. h lists Art. 50 StBOG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "danglingRef",
@@ -1971,7 +2117,9 @@
       "dst_art": "381",
       "path": "4/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Verordnung gegen Menschenhandel Art. 15a(1)(h) in DE/FR/IT cites StPO Art. 381 Abs. 4 Bst. a; Art. 381 Abs. 4 was repealed with effect from 1 Jan 2024 (AS 2023 468)."
   },
   {
     "kind": "danglingRef",
@@ -2013,7 +2161,9 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "JStG Art. 19c(2)(c) (in force 1 Jul 2025, AS 2025 224) requires 'the assessment of the expert commission under Art. 91a StGB'; StGB has no Art. 91a because the StGB part of the package was never enacted."
   },
   {
     "kind": "danglingRef",
@@ -2034,7 +2184,9 @@
       "dst_art": "91a",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "JStG Art. 27a(2)(c) (in force 1 Jul 2025, AS 2025 224) requires 'the assessment of the expert commission under Art. 91a StGB'; StGB has no Art. 91a (only the JStG part of the package was enacted)."
   },
   {
     "kind": "danglingRef",
@@ -2079,7 +2231,9 @@
       "path": "",
       "cited_path": "3"
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "substantive",
+    "review_note": "StPO Art. 173 para. 1 let. b grants a qualified testimonial privilege under Art. 139 para. 3 ZGB; Fedlex footnotes that the article is repealed (ZGB 135-149 repealed 2011), and the future version still has it."
   },
   {
     "kind": "refToInactive",
@@ -2103,7 +2257,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 312.3 Art. 1, item 6, requires decisions under StGB Art. 238 (railway disruption) to be sent to the FOT, but Art. 238 was repealed on 1 July 2023 (AS 2023 259); the offence is now in Art. 237."
   },
   {
     "kind": "refToInactive",
@@ -2127,7 +2283,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MStG Art. 114b let. c lists Art. 61a RVOG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -2151,7 +2309,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MStG Art. 114b let. d lists Art. 11 BGG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -2175,7 +2335,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MStG Art. 114b let. e lists Art. 12 VGG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -2199,7 +2361,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MStG Art. 114b let. f lists Art. 16 PatGG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -2223,7 +2387,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MStG Art. 114b let. g lists Art. 50 StBOG, which was repealed on 5 Dec 2011 (immunity reform, AS 2011 4627); the entry is stale."
   },
   {
     "kind": "refToInactive",
@@ -2247,7 +2413,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StReG Art. 19 let. d no. 1 refers to community service 'by analogy to Art. 37 ... StGB'; StGB Art. 37-39 were repealed effective 1 Jan 2018 (sanctions reform, AS 2016 1249)."
   },
   {
     "kind": "danglingRef",
@@ -2270,7 +2438,9 @@
       "dst_art": "2",
       "path": "c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StReG Art. 46(a)(1) cites 'Art. 2 Bst. c ZentG' (situation and threat analyses); since 1 Oct 2021 that task is ZentG Art. 2a Bst. c, and Art. 2 has no letters."
   },
   {
     "kind": "danglingRef",
@@ -2291,7 +2461,9 @@
       "dst_art": "405a",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMV Art. 4(a) (2012 wording) in DE/FR cites ZGB Art. 405a and Art. 314a for placements; Art. 405a no longer exists since the 2013 adult-protection reform (placement now Art. 314b/426)."
   },
   {
     "kind": "danglingRef",
@@ -2314,7 +2486,9 @@
       "dst_art": "1",
       "path": "2/i"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "LSMV Art. 16(2) in DE/FR makes the full construction subsidy repayable if the 'required average of relevant stay days (Art. 1 Abs. 2 Bst. i)' is not met; Art. 1 Abs. 2 has only a-h since 2012."
   },
   {
     "kind": "danglingRef",
@@ -2373,7 +2547,9 @@
         ]
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMG Art. 2 para. 1 still cites pre-2007 StGB numbering, e.g. 'Zuchthaus- und Gefängnisstrafen (Art. 37 StGB)' and Art. 38; StGB Art. 37-39 are now repealed."
   },
   {
     "kind": "danglingRef",
@@ -2394,7 +2570,9 @@
       "dst_art": "37bis",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMG Art. 2(1)(b) in DE/FR cites Art. 37bis and 39 StGB (short custodial sentences); these pre-2007 StGB articles no longer exist and no footnote updates them."
   },
   {
     "kind": "danglingRef",
@@ -2415,7 +2593,9 @@
       "dst_art": "100bis",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMG Art. 2(1)(d) in DE/FR cites Art. 100bis StGB (work-education institutions for young adults), a pre-2007 article no longer in the StGB; no footnote."
   },
   {
     "kind": "danglingRef",
@@ -2436,7 +2616,9 @@
       "dst_art": "100bis",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMG Art. 5(1)(a) in DE/FR cites Art. 100bis StGB (work education of young adults), a pre-2007 StGB article that no longer exists; no footnote."
   },
   {
     "kind": "danglingRef",
@@ -2457,7 +2639,9 @@
       "dst_art": "397bis",
       "cited_path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMG Art. 8(1)(a) in DE/FR cites Art. 397bis Abs. 4 StGB (pilot execution forms), a pre-2007 article that no longer exists (now Art. 387 Abs. 4 StGB); no footnote."
   },
   {
     "kind": "danglingRef",
@@ -2547,7 +2731,9 @@
       "path": "",
       "cited_path": "1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "BG-RVUS Art. 9 para. 1 grants participation and file access to 'the entitled persons (Art. 16 para. 1)'; Art. 16 was repealed effective 1 Jan 2007 (VGG), leaving the term undefined."
   },
   {
     "kind": "danglingRef",
@@ -2570,7 +2756,9 @@
       "dst_art": "2",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Verordnung über kriminalpolizeiliche Aufgaben fedpol Art. 6(1)(k) cites BWIS Art. 2 Abs. 4 Bst. c and d; BWIS Art. 2 has only Abs. 1-2 since 1 Sep 2017."
   },
   {
     "kind": "danglingRef",
@@ -2591,7 +2779,9 @@
       "dst_art": "340bis",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Same ordinance Art. 9(2)(d) in DE/FR cites Art. 340bis StGB; that article no longer exists (federal jurisdiction is now Art. 24 StPO)."
   },
   {
     "kind": "danglingRef",
@@ -2612,7 +2802,9 @@
       "dst_art": "2c",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "CCPD agreement Art. 21(1) cites Art. 2c of the VöB of 11 Dec 1995, which was replaced by the VöB of 12 Feb 2020 under the same SR 172.056.11; the new VöB has no Art. 2c."
   },
   {
     "kind": "danglingRef",
@@ -2633,7 +2825,9 @@
       "dst_art": "340bis",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZentG Art. 8(1) in DE/FR cites Art. 24 StPO in its first sentence but still Art. 340bis StGB in the second; StGB Art. 340bis no longer exists."
   },
   {
     "kind": "danglingRef",
@@ -2656,7 +2850,9 @@
       "dst_art": "2",
       "path": "4/c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "RIPOL-V Art. 6(1)(h) cites BWIS Art. 2 Abs. 4 Bst. c (security vetting); BWIS Art. 2 has had only Abs. 1-2 since 1 Sep 2017 and the vetting is now in the ISG."
   },
   {
     "kind": "refToInactive",
@@ -2680,7 +2876,9 @@
       "path": "",
       "cited_path": "1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Polizeiindex-Verordnung Art. 5 para. 1 let. k cites Art. 21 para. 1 BWIS on security screening authorities; BWIS Art. 19-21 were repealed by the ISG effective 1 Jan 2024."
   },
   {
     "kind": "danglingRef",
@@ -2703,7 +2901,9 @@
       "dst_art": "2",
       "path": "b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BPI Art. 12(2)(b) in DE/FR/IT cites ZentG Art. 2 Bst. b (coordination of investigations); since 1 Oct 2021 that is ZentG Art. 2a Bst. b."
   },
   {
     "kind": "refToInactive",
@@ -2727,7 +2927,9 @@
       "path": "",
       "cited_path": "1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BPI Art. 17b para. 2 let. b names the screening authorities 'under Art. 21 para. 1 BWIS'; BWIS Art. 19-21 were repealed by the ISG effective 1 Jan 2024 (AS 2022 232)."
   },
   {
     "kind": "refToInactive",
@@ -2746,7 +2948,9 @@
       "type": "repealedSr",
       "cited_sr": "235.3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "Art. 34 para. 1 let. i (DE/FR/IT, inserted AS 2022 651) conditions data transfer on art. 7 para. 1 of the Schengen Data Protection Act (SR 235.3), repealed 1 Sept 2023 by the new FADP; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2782,7 +2986,9 @@
         ]
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 11 para. 1 let. b/c cite arts. 5 and 4 of the DNA Profile Act, both repealed with effect 1 Aug 2023 by the same Act of 17 Dec 2021 (AS 2023 309) that inserted para. 3bis; not fixed in future version."
   },
   {
     "kind": "danglingRef",
@@ -2805,7 +3011,9 @@
       "dst_art": "3",
       "path": "1/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DNA-Profil-Gesetz Art. 11(4)(a) and (b) cite Art. 3 Abs. 1 Bst. b; Art. 3 was rewritten 1 Aug 2023 (surplus information, Abs. 1-2, no letters), in the same amendment that added Art. 11(4)."
   },
   {
     "kind": "refToInactive",
@@ -2824,7 +3032,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 1. Dezember 2005 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2843,7 +3053,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 6. Dezember 2005 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2862,7 +3074,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 25. Oktober 2006 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2881,7 +3095,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 25. Oktober 2006 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2900,7 +3116,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 25. Oktober 2006 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2919,7 +3137,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 20. Dezember 2006 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2938,7 +3158,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 12. Juni 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2957,7 +3179,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 11. November 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2976,7 +3200,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 14. November 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -2995,7 +3221,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 22 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 14. November 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3014,7 +3242,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 5. Dezember 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3033,7 +3263,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 5. Dezember 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3052,7 +3284,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 5. Dezember 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3071,7 +3305,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 5. Dezember 2008 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3090,7 +3326,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 21. April 2009 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3109,7 +3347,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 24 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 25. August 2009 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3128,7 +3368,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 23 Abs. 3 (DE/FR/IT) of this SBFI training ordinance of 28. August 2009 says the commission is outside the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; no Fedlex note."
   },
   {
     "kind": "danglingRef",
@@ -3149,7 +3391,9 @@
       "dst_art": "2",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "'Art. 2 Dauer und Beginn' is an article heading, not a citation: Fedlex XML puts Art. 2 inside the art_1 element as a bold paragraph, so the article exists but its markup is wrong."
   },
   {
     "kind": "danglingRef",
@@ -3172,7 +3416,9 @@
       "dst_art": "46",
       "path": "3/c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "EHB-Studienverordnung Art. 1(cbis) cites BBV Art. 46 Abs. 3 Bst. c; BBV Art. 46 was rewritten 1 Nov 2026 (AS 2026 471), and Abs. 3 now has only a-b (vocational-baccalaureate teachers are Abs. 6)."
   },
   {
     "kind": "danglingRef",
@@ -3195,7 +3441,9 @@
       "dst_art": "14",
       "path": "1/e"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "EHB-Personalverordnung Art. 15(5) DE/IT cite Art. 14 Abs. 1 Bst. e or f; the ratings are in Art. 14 Abs. 2 (FR correctly cites al. 2)."
   },
   {
     "kind": "refToInactive",
@@ -3214,7 +3462,9 @@
       "type": "repealedSr",
       "cited_sr": "414.142"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 12 para. 1 (DE/FR/IT) refers to art. 25 para. 2 of the ETH teaching staff ordinance of 16 Nov 1983 (SR 414.142), which is repealed; act last consolidated 2000."
   },
   {
     "kind": "refToInactive",
@@ -3238,7 +3488,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 6 (DE/FR/IT) reserves art. 4 IBSG/LSIS, which was repealed with effect 1 Sept 2023 by annex 1 of the FADP (AS 2022 491); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3262,7 +3514,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 8 (DE/FR/IT) reserves art. 4 IBSG/LSIS, which was repealed with effect 1 Sept 2023 by annex 1 of the FADP (AS 2022 491); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3286,7 +3540,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 14 (DE/FR/IT) reserves art. 4 IBSG/LSIS, which was repealed with effect 1 Sept 2023 by annex 1 of the FADP (AS 2022 491); no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3305,7 +3561,9 @@
       "type": "repealedSr",
       "cited_sr": "447.12"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 6 let. f/g: the footnote for the Pro Helvetia Subsidies Ordinance of 22 Oct 2020 gives SR 447.12 (a repealed number); that ordinance is actually SR 442.132.2."
   },
   {
     "kind": "refToInactive",
@@ -3324,7 +3582,9 @@
       "type": "repealedSr",
       "cited_sr": "447.12"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 8 let. h: the footnote for the Pro Helvetia Subsidies Ordinance of 22 Oct 2020 gives SR 447.12 (a repealed number); that ordinance is actually SR 442.132.2."
   },
   {
     "kind": "refToInactive",
@@ -3343,7 +3603,9 @@
       "type": "repealedSr",
       "cited_sr": "447.12"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 9 para. 4: the footnote for the Pro Helvetia Subsidies Ordinance of 22 Oct 2020 gives SR 447.12 (a repealed number); that ordinance is actually SR 442.132.2."
   },
   {
     "kind": "refToInactive",
@@ -3362,7 +3624,9 @@
       "type": "repealedSr",
       "cited_sr": "447.11"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 1 para. 2: the footnote for the Pro Helvetia Rules of Procedure of 22 Oct 2020 gives SR 447.11 (a repealed number); those rules are actually SR 442.132.1."
   },
   {
     "kind": "refToInactive",
@@ -3385,7 +3649,9 @@
       "dst_art": "3",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "NHV art. 2 para. 2 (DE/FR/IT) says FOEN/FOC/FEDRO participation is governed by art. 3 para. 4 NHG, which was repealed with effect 1 Sept 2014 (AS 2014 2629)."
   },
   {
     "kind": "refToInactive",
@@ -3408,7 +3674,9 @@
       "dst_art": "3",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "NHV art. 23 para. 3 (DE/FR/IT, reworded AS 2017 2815, after the repeal) still cites art. 3 para. 4 NHG, which was repealed with effect 1 Sept 2014 (AS 2014 2629)."
   },
   {
     "kind": "refToInactive",
@@ -3427,7 +3695,9 @@
       "type": "repealedSr",
       "cited_sr": "172.010.58"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 56 (DE/FR/IT) points IT security to the Federal IT Ordinance of 9 Dec 2011 (SR 172.010.58), which is repealed; no Fedlex note."
   },
   {
     "kind": "refToInactive",
@@ -3451,7 +3721,9 @@
       "path": "",
       "cited_path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 11 para. 2 (DE/FR/IT) requires training for animal-welfare officers 'under art. 177a para. 3 TSchV', repealed with effect 1 March 2018 (AS 2018 573), although this text was edited by AS 2018 627."
   },
   {
     "kind": "danglingRef",
@@ -3474,7 +3746,9 @@
       "dst_art": "6",
       "path": "2/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Flugdienstverordnung armasuisse Art. 5(3)(d) cites MFV Art. 6 Abs. 2 Bst. a; MFV Art. 6 was rewritten 1 Jun 2026 (AS 2026 174), so Abs. 2 has no letters and individual training is now Abs. 3."
   },
   {
     "kind": "refToInactive",
@@ -3493,7 +3767,9 @@
       "type": "repealedSr",
       "cited_sr": "510.717"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 1 para. 1 let. b (DE/FR/IT) cites art. 1 para. 3 of the 1978 ordinance on army security service vehicles (SR 510.717), which is repealed; act unchanged since 1994."
   },
   {
     "kind": "refToInactive",
@@ -3512,7 +3788,9 @@
       "type": "repealedSr",
       "cited_sr": "510.215"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 15 para. 1 (DE/FR/IT) defines OpenIBV users by art. 1 para. 2 of the 24 June 2009 ordinance on international military contacts (SR 510.215), which is repealed; not fixed in the 2027 version."
   },
   {
     "kind": "danglingRef",
@@ -3535,7 +3813,9 @@
       "dst_art": "44",
       "path": "4/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "WV Art. 44(5) in DE/FR/IT refers to 'the confirmation under Abs. 4 Bst. b'; Abs. 4 has no letters and the destination-state confirmation is Abs. 3 Bst. b."
   },
   {
     "kind": "refToInactive",
@@ -3558,7 +3838,9 @@
       "dst_art": "93",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "ZSV art. 65 para. 4 (DE/FR/IT) makes retention/deletion of course data subject to art. 93 para. 4 BZG, repealed with effect 1 Jan 2026 (AS 2025 703); not fixed in future version."
   },
   {
     "kind": "refToInactive",
@@ -3625,7 +3907,9 @@
       "type": "repealedSr",
       "cited_sr": "613.12"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Art. 5 cites the repealed 1973 financial-capacity ordinance (SR 613.12), but the act only classifies the cantons for 2006 and 2007, so it is spent."
   },
   {
     "kind": "refToInactive",
@@ -3689,7 +3973,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZV art. 112e let. a (DE/FR/IT, worded AS 2015 4917) cites CO arts. 662–670, all repealed by 2013/2023; the co-cited arts. 957–963 are the current bookkeeping rules."
   },
   {
     "kind": "danglingRef",
@@ -3735,7 +4021,9 @@
       "dst_art": "115",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZV Art. 234 in DE/FR/IT cites ZG Art. 115 Abs. 4 for the duty to cooperate; ZG Art. 115 has had only Abs. 1-2 since 2013, and the cooperation-order decision is now Art. 115d Abs. 3."
   },
   {
     "kind": "refToInactive",
@@ -3754,7 +4042,9 @@
       "type": "repealedSr",
       "cited_sr": "641.207.1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 17 (DE/FR/IT) applies the FDF interest-rate ordinance of 11 Dec 2009 (SR 641.207.1), which is repealed; it was replaced in 2021 and again by SR 631.014 in 2026."
   },
   {
     "kind": "refToInactive",
@@ -3778,7 +4068,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 26 para. 4 (DE/FR/IT) applies art. 25 by analogy to sales of securities, but arts. 24–25 were repealed with effect 1 Aug 2012 (AS 2012 3845)."
   },
   {
     "kind": "refToInactive",
@@ -3802,7 +4094,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 32 para. 2 (DE/FR/IT) refers to 'art. 51 ff.' VwVG for appeal procedure; art. 51 was repealed in 2007, but arts. 52 ff. still exist, so the intent is clear."
   },
   {
     "kind": "refToInactive",
@@ -3826,7 +4120,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 34 para. 2 (DE/FR/IT) refers to 'art. 51 ff.' VwVG; art. 51 was repealed in 2007, but arts. 52 ff. remain, so the intent is clear; not fixed in the future version."
   },
   {
     "kind": "refToInactive",
@@ -3873,7 +4169,9 @@
       "dst_art": "35",
       "path": "3"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Art. 114 para. 1 let. d refers to art. 35 para. 3 let. a–c of the CO2 Act (named in the same paragraph, in force), not to the ordinance's own repealed art. 35."
   },
   {
     "kind": "refToInactive",
@@ -3892,7 +4190,9 @@
       "type": "repealedSr",
       "cited_sr": "642.212"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Cites the repealed 1996 interest ordinance (SR 642.212), but this is an implementing ordinance of the repealed EU Savings Tax Act (SR 641.91), so the whole act is spent."
   },
   {
     "kind": "refToInactive",
@@ -3916,7 +4216,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Art. 10 para. 1 cites art. 214 DBG, repealed in 2014; Fedlex footnotes it in DE/FR/IT ('Ab 1. Januar 2014: Art. 36')."
   },
   {
     "kind": "danglingRef",
@@ -3937,7 +4239,9 @@
       "dst_art": "24",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "The annex table cites 'Artikel 24c StHG'; the XML lacks a space before 'StHG' ('24</b><i>c</i><b>StHG'), so the parser read it as Art. 24 of this ordinance."
   },
   {
     "kind": "danglingRef",
@@ -3958,7 +4262,9 @@
       "dst_art": "274",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "WPEG Art. 36(2) 'Artikel 274 ... und Artikel 80 des Schuldbetreibungs- und Konkursgesetzes' cites SchKG Art. 274 (FR/IT say so explicitly), not WPEG."
   },
   {
     "kind": "refToInactive",
@@ -3977,7 +4283,9 @@
       "type": "repealedSr",
       "cited_sr": "642.212"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Cites the repealed 1996 interest ordinance (SR 642.212), but this ordinance implements the repealed IQG (SR 672.4, withholding-tax agreements), so the act is spent."
   },
   {
     "kind": "danglingRef",
@@ -3996,7 +4304,9 @@
       "type": "missingSr",
       "cited_sr": "672.5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "FATCA-Gesetz Art. 15 footnote for the Steueramtshilfegesetz of 28 Sep 2012 reads SR 672.5 in DE/FR/IT; the StAhiG is SR 651.1."
   },
   {
     "kind": "danglingRef",
@@ -4019,7 +4329,9 @@
       "dst_art": "8",
       "path": "4"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "ZWV Art. 5(3) cites Art. 8 Abs. 4 of the Zweitwohnungsgesetz (FR says 'LRS'; Abs. 1 refers to 'des Gesetzes'), which exists; it does not cite ZWV Art. 8."
   },
   {
     "kind": "danglingRef",
@@ -4042,7 +4354,9 @@
       "dst_art": "24",
       "path": "1/b/1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR/IT WRG Art. 50a(1)(a) cite Art. 24 Abs. 1 Bst. b Ziff. 1 EnG; EnG Art. 24 was rewritten (AS 2022 729, 2023) and hydro new plants are now Art. 26 Abs. 1 Bst. a EnG; no footnote."
   },
   {
     "kind": "danglingRef",
@@ -4065,7 +4379,9 @@
       "dst_art": "24",
       "path": "1/b/2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR/IT WRG Art. 50a(1)(b) cite Art. 24 Abs. 1 Bst. b Ziff. 2 EnG; that subdivision vanished with the 2023 rewrite of Art. 24; extensions/renewals are now Art. 26 Abs. 1 Bst. b/c EnG."
   },
   {
     "kind": "refToInactive",
@@ -4084,7 +4400,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 14 para. 1 (DE/FR/IT) caps eligible fees for land-acquisition commissions at the rates of the Kommissionenverordnung of 3 June 1996 (SR 172.31), repealed since 2009; the act is unchanged since 2008."
   },
   {
     "kind": "danglingRef",
@@ -4130,7 +4448,9 @@
       "dst_art": "87w",
       "path": "d"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "EnFV Art. 87t(2)(f) cites 'Art. 87w Bst. d' omitting 'Abs. 2'; Art. 87w has letters only in Abs. 2, and 87w Abs. 2 Bst. d (production data) is exactly the intended target."
   },
   {
     "kind": "refToInactive",
@@ -4154,7 +4474,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "KEG art. 82 para. 1 (DE/FR/IT) requires nuclear operators' waste-cost provisions 'in accordance with art. 669 CO', repealed with effect 1 Jan 2013 (now art. 960e CO); no Fedlex note."
   },
   {
     "kind": "danglingRef",
@@ -4177,7 +4499,9 @@
       "dst_art": "15",
       "path": "4/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KEV Art. 32a(2) (DE/FR/IT) cites Art. 15 Abs. 4 Bst. a VPSP; VPSP Art. 15 Abs. 4 was rewritten without letters (AS 2025 195), the nuclear initiating body is now in Abs. 4 itself."
   },
   {
     "kind": "refToInactive",
@@ -4196,7 +4520,9 @@
       "type": "repealedSr",
       "cited_sr": "732.143.3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "VAPK art. 33 para. 1 let. b (DE/FR/IT) makes withdrawal of licences depend on a negative risk ruling under art. 4 PSPKV (SR 732.143.3), which is repealed (now VPSP, SR 128.31)."
   },
   {
     "kind": "refToInactive",
@@ -4215,7 +4541,9 @@
       "type": "repealedSr",
       "cited_sr": "732.143.3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "VAPK art. 38 para. 3 (DE/FR/IT) requires operators to report offences leading to a negative risk ruling under art. 4 PSPKV (SR 732.143.3), which is repealed (now VPSP, SR 128.31)."
   },
   {
     "kind": "refToInactive",
@@ -4234,7 +4562,9 @@
       "type": "repealedSr",
       "cited_sr": "172.311"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Art. 18 (DE/FR/IT; act of 12 Nov 2008) applies the 1996 per-diem ordinance for extra-parliamentary commissions (SR 172.311), repealed with effect 1 Jan 2009; compensation is now in the RVOV."
   },
   {
     "kind": "refToInactive",
@@ -4258,7 +4588,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KHV art. 6 para. 1 (DE/FR/IT) refers to rescue costs under art. 70 VVG; arts. 61–72 were repealed with effect 1 Jan 2022 (AS 2020 4969), and the rule is now art. 38c VVG."
   },
   {
     "kind": "refToInactive",
@@ -4282,7 +4614,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EleG art. 18d para. 3 refers to the range 'arts. 57–75 EntG'; only art. 57 is repealed (2021), and arts. 58–75 still contain the estimation-commission procedure."
   },
   {
     "kind": "danglingRef",
@@ -4329,7 +4663,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VVV art. 49d para. 3 (DE/FR/IT) says information is given under art. 126 VZV, repealed with effect 1 Jan 2019 (AS 2018 4997); IT footnote also gives a wrong SR, 'RS 174.51'."
   },
   {
     "kind": "danglingRef",
@@ -4352,7 +4688,9 @@
       "dst_art": "52",
       "path": "3bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE VVV Art. 56(1) cites 'Art. 52 Absatz 3bis' for the deductible; Art. 52 has no Abs. 3bis and FR/IT correctly cite Art. 52 al./cpv. 3 (Selbstbehalt)."
   },
   {
     "kind": "refToInactive",
@@ -4375,7 +4713,9 @@
       "dst_art": "38",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VTS art. 28a (DE/FR/IT) refers to art. 38 para. 3 for front-mounted snow ploughs over 3.00 m; that paragraph was repealed with effect 1 April 2024 (AS 2024 30)."
   },
   {
     "kind": "refToInactive",
@@ -4421,7 +4761,9 @@
       "dst_art": "73",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VZV art. 96 para. 2 (DE/FR/IT) refers to cantonal mopeds without insurance under art. 73 para. 2 SVG, repealed in 2012 (exemption now in para. 1); not fixed in the 2027 version."
   },
   {
     "kind": "danglingRef",
@@ -4444,7 +4786,9 @@
       "dst_art": "40abis",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "EBG Art. 89b(2) (DE/FR/IT) fines up to CHF 20,000 for ignoring a RailCom order on the duty to inform 'Art. 40abis Abs. 4', but Art. 40abis is now the RailCom secretariat (3 paras); the duty is in Art. 40aquater since AS 2020 1889."
   },
   {
     "kind": "refToInactive",
@@ -4463,7 +4807,9 @@
       "type": "repealedSr",
       "cited_sr": "172.31"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AtraV art. 10 para. 2 (DE/FR/IT) lets the department set up commissions 'under the Kommissionenverordnung of 3 June 1996' (SR 172.31), repealed since 2009."
   },
   {
     "kind": "refToInactive",
@@ -4487,7 +4833,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "AtraG art. 10bis para. 1 refers to the range 'arts. 3–9'; only art. 3 is repealed, and arts. 3bis, 4, 5bis, 6–8, 8bis and 9 inside the range still exist."
   },
   {
     "kind": "danglingRef",
@@ -4510,7 +4858,9 @@
       "dst_art": "31a",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KPFV Art. 14(2)(c) (DE/FR/IT) cites Art. 31a Abs. 3 PBG; Art. 31a PBG was rewritten from 1.1.2025 (AS 2024) and the criteria are now in Abs. 1 Bst. a-e; Abs. 3 no longer exists."
   },
   {
     "kind": "refToInactive",
@@ -4534,7 +4884,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "NZV art. 27 para. 2 refers to the requirements of 'arts. 4–8'; art. 4 was repealed in 2025, but arts. 5–8 remain, so the range still has content."
   },
   {
     "kind": "danglingRef",
@@ -4581,7 +4933,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VPVE art. 3 para. 2 let. k (DE/FR/IT) cites art. 8b EBV for safety reports; arts. 8b–8c EBV were repealed with effect 1 July 2024 (AS 2024 181)."
   },
   {
     "kind": "refToInactive",
@@ -4605,7 +4959,9 @@
       "path": "",
       "cited_path": "1"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VLE Art. 8(3) cites SuG Art. 11(1), repealed 1 Jan 2021; its content was renumbered (application rule now SuG Art. 15a) and SuG itself footnotes 'Siehe heute: Art. 15c' for the old Art. 11 duties."
   },
   {
     "kind": "refToInactive",
@@ -4629,7 +4985,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SBBG Art. 14 applies 'Art. 752 ff.' OR on liability; only the first article (prospectus liability, moved to FIDLEG in 2020) is repealed and Arts. 753-760 still cover the intended liability."
   },
   {
     "kind": "danglingRef",
@@ -4650,7 +5008,9 @@
       "dst_art": "54",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE SeilV Art. 23(2)(b) cites 'Artikel 54 SeilV' (its own act, only ~30 arts); FR/IT cite art. 54 OICa/OIFT, i.e. Art. 54 SebV (SR 743.011, Beizug von Dritten)."
   },
   {
     "kind": "refToInactive",
@@ -4674,7 +5034,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SebV Art. 58(3) (2025 wording) deliberately covers firms that 'have received' contributions under EBG Art. 56, repealed 2016; a reference to past subsidies under old law."
   },
   {
     "kind": "danglingRef",
@@ -4693,7 +5055,9 @@
       "type": "missingSr",
       "cited_sr": "945.16"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE VPB Art. 12(1) footnote reads 'SR 945.16' for the ARPV of 16 Oct 2024; FR/IT footnotes correctly give RS 745.16."
   },
   {
     "kind": "danglingRef",
@@ -4716,7 +5080,9 @@
       "dst_art": "31a",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ARPV Art. 36(4)(a) (DE/FR/IT) cites Art. 31a Abs. 3 PBG; since 1.1.2025 Art. 31a PBG has only Abs. 1 (with Bst. a-e listing the concerns) and Abs. 2."
   },
   {
     "kind": "refToInactive",
@@ -4740,7 +5106,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR/IT BGST Art. 1(2)(a) still cites an authorisation under EBG Art. 9, repealed with effect 1 July 2013 by Bahnreform 2 (AS 2012 5619); no footnote."
   },
   {
     "kind": "refToInactive",
@@ -4764,7 +5132,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Schiffsregistergesetz Art. 14(2) sends the action to the judge competent 'under Art. 37', repealed by the ZPO from 1 Jan 2011; no footnote points to the ZPO."
   },
   {
     "kind": "refToInactive",
@@ -4787,7 +5157,9 @@
       "dst_art": "13",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Schiffsregistergesetz Art. 32(2) declares OR Art. 13(2) inapplicable, but OR Art. 13(2) was repealed with effect 1 Jan 2005 (AS 2004 5085); the exclusion is now empty."
   },
   {
     "kind": "danglingRef",
@@ -4810,7 +5182,9 @@
       "dst_art": "2",
       "path": "a/11"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "BSV Art. 134(4bis)(a) cites 'Art. 2 Bst. a Ziff. 11' omitting 'Abs. 1'; Art. 2 Abs. 1 Bst. a Ziff. 11 defines Ruderboot exactly as intended."
   },
   {
     "kind": "refToInactive",
@@ -4834,7 +5208,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "BSG Art. 54(2) cites repealed Art. 49; a Fedlex footnote states Art. 49 was repealed on 1 Jan 2020 and prosecution now follows the PBG."
   },
   {
     "kind": "danglingRef",
@@ -4855,7 +5231,9 @@
       "dst_art": "24",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "747.224.022 Art. 2(2) 'Art. 24 Abs. 1/2' refers to the international agreement on Rhine boatmen (Abkommen, SR 0.747.224.022), named in the same sentence, not to the Bundesratsbeschluss itself."
   },
   {
     "kind": "refToInactive",
@@ -4879,7 +5257,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Seeschifffahrtsgebühren-V Art. 16(d) cites Art. 81 Seeschifffahrtsgesetz (dispute settlement), repealed 1 Nov 2015 by the Auslandschweizergesetz (AS 2015 3857)."
   },
   {
     "kind": "refToInactive",
@@ -4903,7 +5283,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LFV Art. 109(b) (2011 wording) requires reporting events 'within the meaning of Art. 77a', but Arts. 77a-77c were repealed with effect 1 April 2016 (AS 2016 739)."
   },
   {
     "kind": "danglingRef",
@@ -4926,7 +5308,9 @@
       "dst_art": "12",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VABFP Art. 3(4) (DE/FR/IT) lists authorisations 'nach Artikel 12 Absatz 2' issued by decision, but Art. 12 (Zusätzliche Berechtigungen) is a single paragraph with no footnotes; the intended target is unclear."
   },
   {
     "kind": "refToInactive",
@@ -4949,7 +5333,9 @@
       "dst_art": "52",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "RTVG Art. 90(2)(l) still provides a fine of up to CHF 10,000 for breaching the duty in Art. 52(3), which was repealed 1 July 2016 (AS 2016 2131) together with Art. 90(1)(h)."
   },
   {
     "kind": "danglingRef",
@@ -4972,7 +5358,9 @@
       "dst_art": "10",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "RTVV-UVEK (784.401.11) Art. 1b(a)(2) cites Art. 10 Abs. 3 of the Alarmierungsverordnung of 18.8.2010; that act is repealed and SR 520.12 is now the BevSV (Art. 10 has no Abs. 3). Text stand 2016."
   },
   {
     "kind": "refToInactive",
@@ -4996,7 +5384,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Xenotransplantationsverordnung Art. 28(2)(b) requires documents under Art. 29 Transplantationsverordnung, but Arts. 27-33 of that ordinance are repealed."
   },
   {
     "kind": "refToInactive",
@@ -5019,7 +5409,9 @@
       "dst_art": "21",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MEBEKO rules Art. 4(f) (consolidated 2011) cite MedBG Art. 21(4), repealed with effect 1 Jan 2016 (AS 2015 5081)."
   },
   {
     "kind": "refToInactive",
@@ -5043,7 +5435,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR/IT MepV Art. 2(1)(e) reserves 'Arts. 105 and 107', but Art. 105 was repealed on 26 May 2022 by the IvDV (AS 2022 291), which amended Art. 2 in the same act."
   },
   {
     "kind": "danglingRef",
@@ -5066,7 +5460,9 @@
       "dst_art": "3",
       "path": "c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Swissmedic-Personalverordnung Art. 41 (DE/FR/IT) cites Art. 3 Bst. c of the DSG of 19.6.1992, repealed 1.9.2023; sensitive data are now Art. 5 Bst. c of the new DSG (SR 235.1)."
   },
   {
     "kind": "danglingRef",
@@ -5089,7 +5485,9 @@
       "dst_art": "3",
       "path": "d"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Same Art. 41 cites Art. 3 Bst. d of the repealed DSG 1992 ('Persönlichkeitsprofile'), a concept the new DSG (SR 235.1, 2023) no longer contains."
   },
   {
     "kind": "danglingRef",
@@ -5110,7 +5508,9 @@
       "dst_art": "3l",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE LRV Art. 42(3) reads 'Artikel 3l' (letter l) where FR/IT read art. 31 (Massnahmenpläne); typo in a spent 1985 transitional deadline."
   },
   {
     "kind": "refToInactive",
@@ -5133,7 +5533,9 @@
       "dst_art": "9",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StSV Art. 46(2)(c) (2017) cites the temporary authorisation under HMG Art. 9(4), which was repealed with effect 1 Jan 2019 (AS 2017 2745); the rule now sits in HMG Art. 9b."
   },
   {
     "kind": "danglingRef",
@@ -5156,7 +5558,9 @@
       "dst_art": "32e",
       "path": "3/b/1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VASA Art. 10(2) (DE/FR/IT) cites Art. 32e Abs. 3 Bst. b Ziff. 1 USG; Art. 32e Abs. 3 was repealed from 1.4.2025 (AS 2025 178), orphan-site funding now in Art. 32ebis USG."
   },
   {
     "kind": "danglingRef",
@@ -5179,7 +5583,9 @@
       "dst_art": "32e",
       "path": "3/b/1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VASA Art. 11(2) (DE/FR/IT) cites Art. 32e Abs. 3 Bst. b Ziff. 1 USG, repealed from 1.4.2025 (AS 2025 178); the rule is now in Art. 32ebis USG."
   },
   {
     "kind": "refToInactive",
@@ -5202,7 +5608,9 @@
       "dst_art": "15",
       "path": "1/k"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "EDI novel-food ordinance Art. 1(b) cites LGV Art. 15(1)(k) for traditional novel foods; that letter was repealed 1 Feb 2024 (AS 2024 9) and the definition is now in Art. 15(1bis)."
   },
   {
     "kind": "danglingRef",
@@ -5225,7 +5633,9 @@
       "dst_art": "12b",
       "path": "6/a"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "COVID-19 Act Art. 12b(8) on repayment of sport-club grants refers to Abs. 6 Bst. a, whose text expired 30.6.2022 (shown as '...'); intentional reference to the expired conditions."
   },
   {
     "kind": "refToInactive",
@@ -5248,7 +5658,9 @@
       "dst_art": "12b",
       "path": "7"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Covid-19-Gesetz Art. 12b(8) is a retained clawback rule referring to the duty in Abs. 7, a temporary paragraph that expired on 30 June 2022; reference to spent provision is intentional."
   },
   {
     "kind": "danglingRef",
@@ -5271,7 +5683,9 @@
       "dst_art": "12b",
       "path": "6/b"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "COVID-19 Act Art. 12b(8) refers to Abs. 6 Bst. b/c, expired on 30.6.2022; the repayment rule deliberately keeps applying to grants made under the expired conditions."
   },
   {
     "kind": "refToInactive",
@@ -5294,7 +5708,9 @@
       "dst_art": "12b",
       "path": "4"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Covid-19-Gesetz Art. 12b(8) is a retained clawback rule computing repayment by reference to ticket revenue under Abs. 4, a temporary paragraph that expired 30 June 2022; intentional."
   },
   {
     "kind": "danglingRef",
@@ -5354,7 +5770,9 @@
       "dst_art": "6",
       "path": "1/c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZDV Art. 5(3) (2018 wording) waives the minimum size for projects under Art. 6(1)(c), but Art. 6(1)(c) was repealed with effect 1 Jan 2025 (AS 2024 634)."
   },
   {
     "kind": "refToInactive",
@@ -5378,7 +5796,9 @@
       "path": "",
       "cited_path": "d/1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZDV Art. 20(b) refers to cases under VMDP Art. 27(d)(1), but VMDP Art. 27 was repealed with effect 1 June 2026 (AS 2026 174); ZDV consolidation dates from 1 Jan 2026."
   },
   {
     "kind": "refToInactive",
@@ -5402,7 +5822,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ATSV Art. 7(3) refers to benefits subject to default interest 'under Art. 6', but ATSV Art. 6 was repealed with effect 1 Dec 2007 (AS 2007 5155)."
   },
   {
     "kind": "danglingRef",
@@ -5425,7 +5847,9 @@
       "dst_art": "20",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AHVG Art. 16(2) (DE/FR/IT) allows offsetting 'gemäss Artikel 20 Absatz 3'; since the ATSG revision (AS 2002 3371) Art. 20 has only Abs. 1-2 and offsetting is in Abs. 2."
   },
   {
     "kind": "refToInactive",
@@ -5448,7 +5872,9 @@
       "dst_art": "39",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AHVG Art. 33bis(3) (1972) refers to extraordinary IV pensions calculated under IVG Art. 39(2), repealed with effect 1 Jan 1997 by the 10th AHV revision; no footnote."
   },
   {
     "kind": "refToInactive",
@@ -5484,7 +5910,9 @@
         ]
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AHVG Art. 56(1)-(2) still require the conditions of 'Art. 54' to be met for founding an association compensation fund; Art. 54 was repealed 1 Jan 2024 (AS 2023 688)."
   },
   {
     "kind": "refToInactive",
@@ -5503,7 +5931,9 @@
       "type": "repealedSr",
       "cited_sr": "120.73"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/FR/IT AHVV Art. 174(1)(i) still cites the Cyberrisikenverordnung of 27 May 2020 (SR 120.73), which Fedlex lists as repealed; the 2027 amendment of Art. 174 leaves lit. i unchanged."
   },
   {
     "kind": "refToInactive",
@@ -5527,7 +5957,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AHVV Art. 214(1) requires the federal AHV/IV reserve 'under Art. 111 AHVG' to be shown in the state accounts, but AHVG Art. 111 was repealed 1 Jan 2024 by AHV 21 (AS 2023 92)."
   },
   {
     "kind": "refToInactive",
@@ -5551,7 +5983,9 @@
       "path": "",
       "cited_path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "The AHV/IV arbitral tribunal rules (SR 831.143.15, consolidated 2008) base jurisdiction solely on AHVG Art. 54(3), repealed 1 Jan 2024 (AS 2023 688), leaving no stated jurisdiction."
   },
   {
     "kind": "refToInactive",
@@ -5574,7 +6008,9 @@
       "dst_art": "105",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "SR 831.143.15 Art. 1 also bases the tribunal's jurisdiction on AHVV Art. 105(4), repealed 1 Jan 2024 (AS 2023 750); no 'Schiedsgericht' provision remains in AHVG/AHVV."
   },
   {
     "kind": "refToInactive",
@@ -5593,7 +6029,9 @@
       "type": "repealedSr",
       "cited_sr": "831.192.1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ZAS-Verordnung (EFD) Art. 1(3)(c) and its footnote cite Art. 9 of the 1996 ordinance on the AHV/IV/EO compensation funds (SR 831.192.1), which Fedlex lists as repealed."
   },
   {
     "kind": "refToInactive",
@@ -5617,7 +6055,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IVG Art. 1(2) (2004 wording) uses 'Art. 71-76' to designate the chapter on promoting disability assistance; Art. 71 was repealed in 1992 but the range still covers Arts. 74-76."
   },
   {
     "kind": "refToInactive",
@@ -5641,7 +6081,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IVG Art. 3b(2)(e) (2008 text) names the daily-allowance insurer 'under Art. 12 KVG', but KVG Arts. 11-15 were repealed 1 Jan 2016 by the KVAG (AS 2015 5137); no footnote."
   },
   {
     "kind": "refToInactive",
@@ -5664,7 +6106,10 @@
       "dst_art": "59",
       "path": "2bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IVG Art. 64a(1)(a) and (2) require BSV to review RAD tasks 'under Art. 59(2bis)', which was repealed 1 Jan 2022 by the IV reform (AS 2021 705).",
+    "case": "CH-04"
   },
   {
     "kind": "refToInactive",
@@ -5688,7 +6133,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FZG Art. 17(3) allows deducting costs of minimum benefits 'during the transitional period under Art. 33 BVG', which was repealed 1 Jan 2012 (AS 2011 3393)."
   },
   {
     "kind": "refToInactive",
@@ -5711,7 +6158,9 @@
       "dst_art": "48f",
       "path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BVV 1 Art. 9(1)(i) sets a CHF 500-5,000 fee for a fitness declaration under BVV 2 Art. 48f(5), which was repealed 1 Jan 2020 by the FINIV (AS 2019 4633)."
   },
   {
     "kind": "refToInactive",
@@ -5735,7 +6184,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KVG Art. 84a(1)(f) permits disclosure to cantons of 'data under Art. 22a', but KVG Art. 22a was repealed 1 Jan 2016 (AS 2015 5137); provider data are now governed by Art. 59a."
   },
   {
     "kind": "danglingRef",
@@ -5758,7 +6209,9 @@
       "dst_art": "12",
       "path": "o/2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "832.102.4 Art. 1 (DE/FR/IT, stand 1999) cites Art. 12 Bst. o Ziff. 2 KLV for mammography programmes; since 2008 (AS 2007 6839) KLV Art. 12 has Bst. a-e and screening is Art. 12e Bst. c."
   },
   {
     "kind": "refToInactive",
@@ -5782,7 +6235,9 @@
       "path": "",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "KVV Art. 6a(2) cites KVG Art. 12(2); a Fedlex footnote says to see KVAG Art. 2(2) since 1 Jan 2016."
   },
   {
     "kind": "refToInactive",
@@ -5806,7 +6261,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "KVV Art. 7(7) cites insurers 'under Art. 11 KVG'; a Fedlex footnote says to see KVAG Arts. 2 and 3 since 1 Jan 2016."
   },
   {
     "kind": "danglingRef",
@@ -5827,7 +6284,9 @@
       "dst_art": "50a",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE KLV Art. 9b(1) says 'nach Artikel 50a zugelassenen ... und die nach 52c KVV', so 50a reads as KLV; FR/IT correctly cite art. 50a OAMal (KVV); unfixed in future consolidation."
   },
   {
     "kind": "danglingRef",
@@ -5846,7 +6305,9 @@
       "type": "missingSr",
       "cited_sr": "821.20"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE UVV Art. 22(3bis) footnote to the IVG of 19 June 1959 reads 'SR 821.20'; FR/IT read RS 831.20; also unchanged in the future consolidation."
   },
   {
     "kind": "refToInactive",
@@ -5865,7 +6326,9 @@
       "type": "repealedSr",
       "cited_sr": "742.401.6"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Druckgeräteverwendungsverordnung Art. 1(3) and its footnote cite the RSD of 3 Dec 1996 (SR 742.401.6), which Fedlex lists as repealed (replaced by the 2012 RSD)."
   },
   {
     "kind": "refToInactive",
@@ -5888,7 +6351,9 @@
       "dst_art": "30",
       "path": "1bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "EOG Art. 10a sets compensation for services 'under MG Art. 30(1bis)', but that paragraph was repealed with effect 1 June 2026 (AS 2026 164); EOG consolidation of the same date is unchanged."
   },
   {
     "kind": "refToInactive",
@@ -5912,7 +6377,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "EOG Art. 21a(2)(d) 'Art. 12-17' refers to the MIG (SR 510.91), whose Arts. 12-17 are in force, not to EOG Art. 12."
   },
   {
     "kind": "refToInactive",
@@ -5936,7 +6403,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AVIG Art. 83(1)(k) (2003 wording) has the compensation office pay contributions 'under Arts. 62 and 64b', but Art. 62 was repealed with effect 1 April 2011 (AS 2011 1167)."
   },
   {
     "kind": "refToInactive",
@@ -5959,7 +6428,9 @@
       "dst_art": "96c",
       "path": "1ter"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ALV-IsV Art. 6(1)(b) and (3) refer to the bodies 'under AVIG Art. 96c(1ter)', which was repealed with effect 1 Jan 2026 (AS 2025 764)."
   },
   {
     "kind": "danglingRef",
@@ -6023,7 +6494,9 @@
         ]
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ÜLG Art. 20(1)(d)-(f) apply AHVG Arts. 50d, 50f and 50g, which were repealed with effect 1 Jan 2022 (systematic AHVN use now in AHVG Art. 153b ff.)."
   },
   {
     "kind": "refToInactive",
@@ -6047,7 +6520,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "WFG Art. 9(1) cites the information duty in SuG Art. 11(2)-(3), repealed 2021 and renumbered as SuG Art. 15c; SuG Art. 40 footnotes 'Siehe heute: Art. 15c'."
   },
   {
     "kind": "refToInactive",
@@ -6071,7 +6546,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "LwG Art. 154(2) makes persons who evade 'the duties under Art. 151' liable for costs, but Art. 151 was repealed with effect 1 Jan 2025 (AS 2024 623); no footnote."
   },
   {
     "kind": "refToInactive",
@@ -6095,7 +6572,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "DE/FR/IT LwG Art. 173(1)(g) still makes breaching artificial-insemination rules 'under Art. 145' an offence (fine up to CHF 40,000), but Art. 145 was repealed 1 Jan 2014 (AS 2013 3463)."
   },
   {
     "kind": "refToInactive",
@@ -6142,7 +6621,9 @@
       "dst_art": "55",
       "path": "1bis/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DZV Art. 56(1) (DE/FR/IT) cites Art. 55 Abs. 1bis Bst. a, but since 1.1.2026 (AS 2024 671) Abs. 1bis has no letters (trees only); the 2026-11 future text still keeps 'Bst. a'."
   },
   {
     "kind": "danglingRef",
@@ -6165,7 +6646,9 @@
       "dst_art": "55",
       "path": "1bis/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DZV Art. 59(1) (DE/FR/IT) cites Art. 55 Abs. 1bis Bst. a; Abs. 1bis has had no letters since 1.1.2026 (AS 2024 671); unchanged in future consolidation."
   },
   {
     "kind": "refToInactive",
@@ -6225,7 +6708,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DZV Art. 107a(3) has cantons consider protective measures 'under Art. 10quinquies JSV', which was repealed with effect 1 Feb 2025 (AS 2025 12)."
   },
   {
     "kind": "danglingRef",
@@ -6246,7 +6731,9 @@
       "dst_art": "13b",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LAfV Art. 8(2) (DE/FR/IT, AS 2017 6115) bases aid amounts on 'Beurteilung der Gesuche nach Artikel 13b', but LAfV has no Art. 13b (not even a repealed placeholder)."
   },
   {
     "kind": "danglingRef",
@@ -6267,7 +6754,9 @@
       "dst_art": "8",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "VHyPrP Art. 2(8) cites 'Artikel 8 und dem 4. Kapitel der Futtermittel-Verordnung' (SR 817.022.16, footnoted); the Art. 8 belongs to the FMV, not to VHyPrP."
   },
   {
     "kind": "refToInactive",
@@ -6290,7 +6779,9 @@
       "dst_art": "51",
       "path": "1/e"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "TSV Art. 187 cites Art. 51(1)(e) for the BLV's bull-testing rules, but Art. 51(1)(e) was repealed with effect 1 Nov 2022 (AS 2022 487)."
   },
   {
     "kind": "danglingRef",
@@ -6309,7 +6800,9 @@
       "type": "missingSr",
       "cited_sr": "910.341"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IdTVD-V Art. 14 footnote for the Schlachtviehverordnung (SV) reads 'SR 910.341' in DE/FR/IT; the SV is SR 916.341; also in the future consolidation."
   },
   {
     "kind": "danglingRef",
@@ -6330,7 +6823,9 @@
       "dst_art": "29b",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "916.407 Art. 2(1bis)(b)(1), reworded by IdTVD-V 2021 (AS 2021 751), deliberately refers to a past first registration under Art. 29b of the repealed TVD-Verordnung of 26.10.2011."
   },
   {
     "kind": "refToInactive",
@@ -6401,7 +6896,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "JSV Art. 10a(f) refers to culling 'already regulated by Arts. 4bis and 9bis', both repealed with effect 1 Feb 2025 (AS 2025 12) by the same revision."
   },
   {
     "kind": "danglingRef",
@@ -6422,7 +6919,9 @@
       "dst_art": "8bis",
       "cited_path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VEJ Art. 10(1bis) (DE/FR/IT) cites Art. 8bis Abs. 5 JSV; JSV Art. 8bis was renumbered Art. 8a (footnote 'Ursprünglich: Art. 8bis', AS 2025 12); content of Abs. 5 is in Art. 8a Abs. 5."
   },
   {
     "kind": "danglingRef",
@@ -6443,7 +6942,9 @@
       "dst_art": "8bis",
       "cited_path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "WZVV Art. 10(1bis) (DE/FR/IT) cites Art. 8bis Abs. 5 JSV, renumbered Art. 8a JSV from 1.2.2025 (AS 2025 12)."
   },
   {
     "kind": "refToInactive",
@@ -6462,7 +6963,9 @@
       "type": "repealedSr",
       "cited_sr": "817.06"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MeAV-EJPD Art. 5(2) refers to tobacco products under the Tabakverordnung of 27 Oct 2004 (footnote SR 817.06), which Fedlex lists as repealed."
   },
   {
     "kind": "danglingRef",
@@ -6532,7 +7035,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SERVG Art. 23(1) applies the Aktienrecht liability rules 'Art. 752-760 OR'; only the range's first article (prospectus liability) was repealed in 2020, Arts. 753-760 remain in force."
   },
   {
     "kind": "refToInactive",
@@ -6556,7 +7061,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Syria sanctions ordinance Art. 18(2) still assigns the FOCA to supervise 'measures under Art. 15', which was repealed on 7 March 2025 (AS 2025 156)."
   },
   {
     "kind": "refToInactive",
@@ -6604,7 +7111,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "KAG Art. 10(3) cites 'Art. 4 Abs. 3-5 ... FIDLEG', i.e. FIDLEG Art. 4, which is in force; the detector attached it to repealed KAG Arts. 3-6."
   },
   {
     "kind": "refToInactive",
@@ -6652,7 +7161,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "BankG Art. 12(3) applies the OR rules on 'genehmigte Kapitalerhöhung' except OR Art. 651(1)-(2), but OR Art. 651 and that regime were repealed 1 Jan 2023 (replaced by the Kapitalband)."
   },
   {
     "kind": "refToInactive",
@@ -6676,7 +7187,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "BankG Art. 39 applies Aktienrecht liability 'Art. 752-760 OR'; only the range's first article (prospectus liability) was repealed in 2020 and Arts. 753-760 remain in force."
   },
   {
     "kind": "refToInactive",
@@ -6723,7 +7236,9 @@
       "dst_art": "53",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FINIV Art. 6(n) (DE/FR/IT) cites Art. 53 Abs. 3 VAG for the bankruptcy liquidator; VAG Art. 53 was rewritten (AS 2023 355, 2024) and the liquidator is now Art. 53 Abs. 2."
   },
   {
     "kind": "refToInactive",
@@ -6747,7 +7262,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FINIV Art. 90 declares BankG Art. 24 applicable by analogy, but BankG Art. 24 was repealed with effect 1 Jan 2023 (AS 2022 732), leaving the provision empty."
   },
   {
     "kind": "danglingRef",
@@ -6770,7 +7287,9 @@
       "dst_art": "8",
       "path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "R-UEK Art. 4(1)(c) (DE/FR/IT) cites Art. 8 Abs. 5 und 6 for plenary decision form; Art. 8 (Ausschüsse) has 3 paras and the plenary rules are in Art. 7 (Gesamtkommission)."
   },
   {
     "kind": "danglingRef",
@@ -6793,7 +7312,9 @@
       "dst_art": "2",
       "path": "3quater"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "GwV Art. 1(ater)(2) (in force 1.10.2026) cites GwG Art. 2 Abs. 3quater, adopted by BG 26.9.2025 (AS 2026 322) whose ordinance defers that paragraph's entry into force to a later date."
   },
   {
     "kind": "danglingRef",
@@ -6814,7 +7335,9 @@
       "dst_art": "22b",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VDIGw Art. 2(2)(f) cites GwG Art. 22b Abs. 2, adopted in AS 2026 322 but expressly put into force 'zu einem späteren Zeitpunkt'; anticipatory reference."
   },
   {
     "kind": "danglingRef",
@@ -6835,7 +7358,9 @@
       "dst_art": "22b",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "MGwV Art. 1(2)(a)(10), inserted 1.10.2026 (AS 2026 364), cites GwG Art. 22b, adopted in AS 2026 322 with entry into force deferred to a later date."
   },
   {
     "kind": "danglingRef",
@@ -6856,7 +7381,9 @@
       "dst_art": "22b",
       "cited_path": "2"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "MGwV Art. 2(dquater) cites GwG Art. 22b Abs. 2, adopted 26.9.2025 (AS 2026 322) but not yet in force per that act's commencement clause; anticipatory reference."
   },
   {
     "kind": "danglingRef",
@@ -6877,7 +7404,9 @@
       "dst_art": "22b",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "MGwV Art. 10(1)(h) cites GwG Art. 22b (cantonal supervisors of notaries), adopted in AS 2026 322 and deferred to a later entry into force."
   },
   {
     "kind": "refToInactive",
@@ -6924,7 +7453,9 @@
       "path": "",
       "cited_path": "5"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BEG Art. 8a cites the custodian designated 'under OR Art. 697j(5)', but OR Art. 697j was repealed with effect 1 Oct 2026 (AS 2026 323); BEG consolidation of that date is unchanged."
   },
   {
     "kind": "danglingRef",
@@ -6947,7 +7478,9 @@
       "dst_art": "21",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FinfraG Art. 23(4)(b) (DE/FR/IT) cites Art. 21 Abs. 2 NBG; NBG Art. 21 (cooperation with foreign authorities) is a single paragraph with letters a-b."
   },
   {
     "kind": "danglingRef",
@@ -6980,7 +7513,9 @@
         ]
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "FinfraV Art. 58n(a)/(b) DE/IT cite 'Artikel 73a Absatz 1 Buchstabe b' without naming the act (FinfraV has no 73a); FR adds LIMF; the target exists as Art. 73a FinfraG."
   },
   {
     "kind": "refToInactive",
@@ -7004,7 +7539,9 @@
       "path": "",
       "cited_path": ""
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VAG Art. 52m(6) refers to liability claims under 'Arts. 752-760 OR'; only the first article (prospectus liability) was repealed in 2020 and Arts. 753-760 remain in force."
   },
   {
     "kind": "danglingRef",
@@ -7025,7 +7562,9 @@
       "dst_art": "129b",
       "cited_path": "2/f"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "AVO-FINMA Art. 87(4) DE/IT cite 'Artikel 129b Absatz 2 Buchstabe f' without the act (no 129b in AVO-FINMA); FR names OS, i.e. Art. 129b AVO (SR 961.011), which exists."
   },
   {
     "kind": "danglingRef",
@@ -7048,7 +7587,9 @@
       "dst_art": "37",
       "path": "2/d"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AVO Art. 193(1)(c) (DE/FR/IT) cites 'Art. 37 Abs. 2 Bst. d' for eligible own funds; current Art. 37 (risk-absorbing capital instruments) Abs. 2 has no letters."
   },
   {
     "kind": "refToInactive",
@@ -7067,7 +7608,9 @@
       "type": "repealedSr",
       "cited_sr": "983.1"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SR 981 Art. 13 is a 1980 transitional provision deliberately naming the 1957 federal decree (SR 983.1) whose commissions' tasks it transfers; Fedlex footnotes 'Heute: BVGer'."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7097,7 +7640,9 @@
         "art:72"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 11 para 4 cites art. 36 ORens (other national interests) where DE/IT cite Art. 37 NDV (Prüfverfahren); FR para 3 let. b of the same article correctly cites art. 37."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7125,7 +7670,9 @@
         "art:75"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 14 para 3 cites the supervisory authority 'au sens de l'art. 75 LRens' (self-control of the SRC) where DE/IT cite Art. 76 NDG (independent supervisory authority)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7153,7 +7700,9 @@
         "art:190c"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT art. 126b (spent transitional provision) reads 'articoli 190c e 120d' where DE/FR read 109c and 120d; LStrI has no art. 190c."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7179,7 +7728,10 @@
         "art:36"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "DE Art. 34 para 1 intro and let. e (EES treaties) carry Art. 34b Visa Code text (seafarers' visas), footnoted AS 2026 240, which amended only Art. 34b; FR/IT keep EES Reg. 2017/2226, art. 50 par. 4.",
+    "case": "CH-47"
   },
   {
     "kind": "trilingualArtMissing",
@@ -7205,7 +7757,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 24a is present; the italic 'a' of the number was put in the heading element, so the parser read 'Art. 24'; text matches DE/FR."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -7233,7 +7787,10 @@
         "chf:35"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "FR art. 32 sets a 35-franc flat fee for fingerprinting where DE/IT set 40 francs (15 for photos in all three); no footnote, same in future consolidation.",
+    "case": "CH-42"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7258,7 +7815,9 @@
       "art_num": "25",
       "path": "2/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 25 para 2 still prints let. b (decisions on expropriation objections, art. 7-10 LEspr) and shows let. d as repealed; DE/FR repealed b (AS 2020 3995) and keep d (construction control and operation)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7283,7 +7842,9 @@
       "art_num": "10",
       "path": "c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 10 let. c is empty (only the 2011 footnote): the access of the Federal Office of Justice units (c/1 mutual assistance, c/2 private law) present in DE/FR is missing."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7319,7 +7880,9 @@
         "art:46"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 52 para 2 let. b reads 'art. 43 et 46' where DE/IT read Art. 43-46, omitting arts. 44-45 (sensitive personal data in BBl/AS/SR texts)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -7370,7 +7933,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT BEKJ lacks Art. 38 (Referendum and entry into force) altogether: after Art. 37 only the entry-into-force data follow; DE/FR contain Art. 38."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7395,7 +7960,9 @@
       "art_num": "6",
       "path": "5/f"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Same defect as L000: DE Art. 6 para 5 let. f 'Zentrum für Analyse und Prospektion' still shown although e and f were repealed (AS 2026 93); FR/IT show 'e. et f. …'."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7431,7 +7998,9 @@
         "art:36"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 10 para 2 cites art. 15 (evaluation) of the human-trafficking ordinance (SR 311.039.3) where DE/IT cite Art. 15a (fedpol tasks)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7456,7 +8025,9 @@
       "art_num": "7",
       "path": "2/c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT Art. 7 shows para 2 let. c (objective: active role in international aviation) as repealed and keeps para 3 let. c (strategic direction of air navigation services); DE/FR repealed 3/c (AS 2018 3801) and keep 2/c."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7537,7 +8108,9 @@
         "art:88"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 114 para 2 let. hbis reads 'articolo 64b: orario di lavoro basato sulla fiducia' (dup. of kbis, footnoted RU 2025 569, which amended kbis) where DE/FR read Art. 52a (downgrading of a function)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -7590,7 +8163,9 @@
         "art:76"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 12 para 2 let. b cites art. 76, al. 2, let. c OMi (parallel grade/function) where DE/IT cite Art. 75 Abs. 2 Bst. c VMDP (temporary grade)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7620,7 +8195,9 @@
         "art:26"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/IT art. 17 para 4 let. a cite rest days 'nach Artikel 15 Absatz 1' (Art. 15 is reporting to the tax office, no paragraphs); FR correctly cites art. 16, al. 1 (work and rest days)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -7645,7 +8222,9 @@
       "art_num": "1",
       "path": "2/a"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "FR Art. 1 para 2 let. a is present ('a. les rapports de travail régis par l'art. 16b...') but coded as a plain <p> rather than a list item; text matches DE/IT."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7685,7 +8264,9 @@
         "art:60b"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/IT art. 32 para 2 let. c cite 'Art. 22 Bst. c' FZG (Art. 22 has no letters) where FR cites art. 22c FZG for divorce benefits."
   },
   {
     "kind": "trilingualArtMissing",
@@ -7711,7 +8292,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 52dter is present (eId wrongly 'art_52_d', 'ter' in heading); text corresponds to DE/FR, and the future consolidation already carries eId art_52_d_ter."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7739,7 +8322,9 @@
         "art:36b"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 18b para 2 (text of 2023) cites 'art. 36b, al. 8' which does not exist in RP-EPF 1; DE/IT cite Art. 36 Abs. 8 (interest rate on retirement assets)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7766,7 +8351,9 @@
         "art:99"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR art. 54 para 2 says 'bonifications annuelles de vieillesse' without the explicit 'Art. 24' reference of DE/IT; same meaning."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7793,7 +8380,9 @@
         "art:40"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "FR art. 103 para 1 let. b mentions only a supplement under art. 40 of the CFP (PKB) statutes, omitting the art. 29 EVK statutes alternative cited in DE/IT."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7820,7 +8409,9 @@
         "art:99"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR art. 54 para 2 says 'bonifications annuelles de vieillesse' without the explicit 'Art. 24' reference of DE/IT; same meaning."
   },
   {
     "kind": "labelMarkupDefect",
@@ -7872,7 +8463,9 @@
         "art:10"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE art. 21 para 1 has the typo 'Artike 17ff.' SchKG (parser missed it); FR/IT cite arts. 17 ff. likewise, so the reference itself agrees."
   },
   {
     "kind": "labelMarkupDefect",
@@ -7922,7 +8515,9 @@
       "art_num": "5",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 5 ends after item 3; item 4 (other short-term banking business only as needed for bond issue and loans) present in DE/FR is missing."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7948,7 +8543,9 @@
         "art:269"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 11 para 1 cites 'articolo 269 lettera a CO' (art. 269 has no letters) where DE/FR cite Art. 269a let. a CO (customary local rents)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -7974,7 +8571,9 @@
         "art:15"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 13 para 4 makes 'articolo 15 capoverso 2' (cost decision) applicable where DE/FR cite Art. 18 Abs. 2 (revocation of extension)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8007,7 +8606,9 @@
         "art:4"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT art. 13 reads 'articoli 4, 11, 14, 15 e l6' with a letter l instead of digit 1; DE/FR cite Art. 16."
   },
   {
     "kind": "labelMarkupDefect",
@@ -8084,7 +8685,9 @@
         "art:22"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR/IT art. 1 add the explanatory '(art. 26 al. 1 OSRev)' after 'non-public data'; DE omits the parenthetical, same meaning."
   },
   {
     "kind": "labelMarkupDefect",
@@ -8135,7 +8738,10 @@
         "art:39b"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 69a para 1 let. c (penal provision) cites art. 39b cpv. 2 (observatory of technical measures) where DE/FR cite Art. 39c Abs. 2 (protected rights-management info); since RU 2008 2497.",
+    "case": "CH-05"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8186,7 +8792,9 @@
         "art:140"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "DE art. 133 para 2 (spent 1978 transitional rule) cites 'Artikel 140 Absatz 4' where FR/IT cite art. 40 al. 4 (priority document deadline); typo in a spent provision."
   },
   {
     "kind": "labelMarkupDefect",
@@ -8360,7 +8968,9 @@
         "art:78"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 102 cites 'articoli 13, 20 capoverso 2, 29 a 42...' where DE/FR cite Art. 28 Abs. 2; text dates from RU 1996 2900."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8388,7 +8998,9 @@
         "art:142"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 105 para 1 cites 'articolo 142 della LEF' (double call) where DE/FR cite Art. 142a SchKG (adjudication/coverage principle), in text of RU 1996 2900."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8424,7 +9036,9 @@
         "art:840"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 106 cites 'articolo 125 della LEF' (preparation of auction) where DE/FR cite Art. 126 SchKG (coverage principle) for computing the minimum bid."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8463,7 +9077,9 @@
         "art:877"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "FR/IT art. 30 para 1 end with 'L'art. 9, al. 2 ci-dessus, est applicable' (right to demand a new expert valuation); DE lacks this sentence."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8493,7 +9109,9 @@
         "art:682"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 60a paras 1-2 repeat art. 61 (uninterrupted auction; minutes) where DE/FR say statutory pre-emption rights are exercisable only at the auction (art. 681 CC) and art. 681b deals are ignored."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8527,7 +9145,9 @@
         "art:73i"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 78a para 5 omits the explanatory parenthetical '(art. 73f al. 2 and art. 106a)' present in DE/FR; the rule itself is the same."
   },
   {
     "kind": "trilingualArtMissing",
@@ -8553,7 +9173,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT IPRG: Art. 180 is tagged art_180_b, and Art. 180b text sits inside the Art. 180a element with marginal title '3. Destituzione' placed before Art. 180a; wording present."
   },
   {
     "kind": "trilingualArtMissing",
@@ -8579,7 +9201,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT IPRG: Art. 185 is tagged art_185_a and placed under heading '5. Collaborazione ... esteri'; Art. 185a text follows inline in the same element; wording present."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8615,7 +9239,10 @@
         "art:49"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 349g para 1 let. a/b still cite arts. 18a/18b of the repealed 1992 DSG and arts. 17-18 LPDS (SR 235.3); DE/FR cite arts. 19-20 and 25-26 of the 2020 DSG after AS 2022 491.",
+    "case": "CH-03"
   },
   {
     "kind": "labelMarkupDefect",
@@ -8659,7 +9286,10 @@
       "type": "extracted",
       "rule": "trilingual_penal_mismatch:floor_vs_cap:it"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 162(1) MStG punishes endangering by explosives with 'pena detentiva sino a tre anni o pena pecuniaria' where DE/FR impose custodial sentence of not less than one year; IT para 1 duplicates para 2.",
+    "case": "CH-44"
   },
   {
     "kind": "trilingualArtMissing",
@@ -8685,7 +9315,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "FR Art. 80dnovies is present (Confidentialité et protection des données) but carries the wrong eId 'art_80_d'; text matches DE/IT."
   },
   {
     "kind": "labelMarkupDefect",
@@ -8735,7 +9367,9 @@
       "art_num": "11",
       "path": "1/m"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 11 para 1 includes let. m (air-passenger data unit access, O of 18 Sept 2026, RU 2026 515, in force 1 Nov 2026) and the amended Ingress; DE/FR consolidations of 5 Nov 2026 lack it."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8764,7 +9398,9 @@
         "art:7"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE/IT art. 11 reserve art. 49 of the N-SIS ordinance of 7 May 2008 for data linked to N-SIS alerts; FR omits this sentence."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8800,7 +9436,9 @@
         "art:48"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 47 para 2 lists alerts under 'art. 23, 38, 31, 34a et 35' where DE/IT list Art. 23, 28, 31, 34a and 35 for Eurojust access."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8825,7 +9463,9 @@
       "art_num": "7",
       "path": "1/hter/2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT Art. 7 para 1 let. hter (FOCA aircraft certification) is followed by stray items 1-2 on visa and return alerts, copied from let. i; DE/FR have no sub-items under hter."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -8857,7 +9497,9 @@
         "art:66i"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR art. 78a para 2 (spent 2017 evaluation mandate) gives the section range as art. 66a-66i while DE/IT say 66a-66j; the section reference controls."
   },
   {
     "kind": "labelMarkupDefect",
@@ -8944,7 +9586,9 @@
         "art:21"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 25 para 3 gives 'art. 16-21' vs DE/FR Art. 15-21 for qualification provisions first applied 1 Jan 2024; spent first-application rule."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -8969,7 +9613,9 @@
       "art_num": "1",
       "path": "b/1"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 1 let. b items 1-2 are present; only the XML nesting differs (eIds art_1/para/lbl_1, lbl_2 instead of lbl_b/lbl_1); wording matches DE/FR."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9194,7 +9840,9 @@
       "art_num": "11",
       "path": "2/a/1"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "FR Art. 11 para 2 let. a prints its two sub-items (8 days common courses, 34 days specific courses) without the numbers 1./2. used in let. b-d and in DE/IT."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9219,7 +9867,9 @@
       "art_num": "4",
       "path": "2/b"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 4 para 2 let. b is present (competence 2 in 'manutenzione e regolazione'); only its XML eId is nested under let. a (lbl_a/lbl_b)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9244,7 +9894,9 @@
       "art_num": "9",
       "path": "3/a"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR Art. 9 para 3 still has the pre-2017 version (annexed list of instruments plus let. b accompanying safety measures); DE/IT show the SBFI amendment of 24 Nov 2017 (list of instruments only)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9294,7 +9946,9 @@
       "art_num": "23",
       "path": "2/b"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 23 para 2 let. b ('le regioni linguistiche sono adeguatamente rappresentate') is present but run into the same XML item as let. a."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9381,7 +10035,9 @@
         "art:22"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 26 para 2 gives 'art. 16-22' vs DE/FR Art. 17-22 for qualification provisions in force since 1 Jan 2013; spent entry-into-force rule."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9444,7 +10100,9 @@
         "art:24"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR art. 25 para 3 gives 'art. 18 a 24' vs DE/IT Art. 16-22 for qualification provisions applicable from 1 Jan 2025; spent first-application rule."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9506,7 +10164,9 @@
         "art:18"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "DE art. 23 para 2 gives Art. 13-18 vs FR/IT 13-19 for qualification provisions in force since 1 Jan 2014; spent entry-into-force rule."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -9531,7 +10191,9 @@
       "art_num": "1",
       "path": "e"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT Art. 1 has no letter e: the sentence on teamwork and customer contact (DE/FR let. e) is appended as a second sentence to let. d."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9593,7 +10255,9 @@
         "art:22"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 27 para 2 gives 'art. 17-22' vs DE/FR Art. 17-23 for qualification provisions in force since 1 Jan 2014; spent entry-into-force rule."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9646,7 +10310,9 @@
         "art:32"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 16 let. c no. 3 refers to the final exam 'art. 17' (subject of qualification procedures) where DE/FR cite Art. 18 (final examination)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9697,7 +10363,9 @@
         "art:20"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 20 para 3 let. b reserves 'art. 20, al. 1' (its own certificate article) where DE/IT reserve Art. 19 Abs. 1 (special case, no experience grade)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9723,7 +10391,9 @@
         "art:22"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 24 para 3 let. b reserves 'art. 22, al. 1' (repetitions) where DE/IT reserve Art. 23 Abs. 1 (special case, no experience grade)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9749,7 +10419,9 @@
         "art:20"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 22 para 3 let. b reserves 'art. 20, al. 1' (repetitions) where DE/IT reserve Art. 21 Abs. 1 (special case, no experience grade)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -9786,7 +10458,9 @@
         "art:21"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT art. 26 para 2 gives 'art. 15-21' vs DE/FR Art. 15-20 for qualification provisions in force since 1 Jan 2017; spent entry-into-force rule."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9913,7 +10587,9 @@
         "art:4"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 5 para 4 still cites 'articolo 4 capoverso 4 OLL 5'; DE/FR cite Art. 4a Abs. 1 ArGV 5 with a note that the reference was adapted on 1 Apr 2024 (AS 2024 156), IT not adapted."
   },
   {
     "kind": "labelMarkupDefect",
@@ -9989,7 +10665,9 @@
         "art:60"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 62 para 1 refers to old-law diplomas 'ai sensi dell'articolo 60 capoverso 3' (art. 60 has 2 paras) where DE/FR cite Art. 61 Abs. 3."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10014,7 +10692,9 @@
       "art_num": "3",
       "path": "1bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT Art. 3 para 1bis still prints its text ('L'allegato 1a stabilisce...') although its footnote says repealed by RU 2020 1521; DE/FR show '…'."
   },
   {
     "kind": "labelMarkupDefect",
@@ -10064,7 +10744,9 @@
       "art_num": "33",
       "path": "1/a"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "FR Art. 33 text (paras 1-3) is present, but the XML places it in a level element after the empty article; wording matches DE/IT."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10098,7 +10780,9 @@
         "art:3"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE art. 5 para 2 let. f cites restoration 'nach Artikel 25a NHG' (information and advice) where FR/IT cite art. 25b LPN (restoration of moorland sites)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10125,7 +10809,9 @@
         "art:203"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 203a says the training must 'also' cover the listed contents but omits DE/FR's explicit 'in addition to the requirements of art. 197'."
   },
   {
     "kind": "labelMarkupDefect",
@@ -10200,7 +10886,9 @@
       "art_num": "91",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT Art. 91 para 2 prints an ADR-certificate exemption for military vehicles put in service before 1 Jan 2000, footnoted 'Nuovo testo' by RU 2024 749; DE/FR show paras 2-4 as repealed (AS 2008 5653)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10228,7 +10916,9 @@
         "art:7a"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 106 para 3 cites 'art. 48 cpv. 1 LM' (training and deployment of troops) where DE/FR cite Art. 48a Abs. 1 MG (training abroad / with foreign troops)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10253,7 +10943,9 @@
       "art_num": "47",
       "path": "1/b/2bis"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 47 para 1 let. b items 2bis, 5bis and let. d item 3bis (parachute reconnaissance, 865/1105 days) are present, numbered behind [tab] placeholders."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10279,7 +10971,9 @@
         "art:48"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 8 para 1 let. d cites leave abroad under 'art. 48' OMi (principles) where DE/IT cite Art. 44 VMDP (authorisation of leave abroad)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10304,7 +10998,9 @@
       "art_num": "10",
       "path": "4"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT Art. 10 shows '3 e 4 …' repealed (AS 2012 811) yet then prints a live para 4 on tax liability for sub-participation certificates; DE/FR end with the repeal."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10332,7 +11028,9 @@
         "art:875"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 4 para 2 cites SICAFs 'ai sensi dell'articolo 109 LICol' (dissolution) where DE/FR cite Art. 110 KAG (definition of SICAF)."
   },
   {
     "kind": "trilingualArtMissing",
@@ -10358,7 +11056,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 28 (flat-rate contributions 2020 and 2021) is present but sits inside the Art. 27 element in the XML; wording matches DE/FR."
   },
   {
     "kind": "labelMarkupDefect",
@@ -10409,7 +11109,9 @@
         "art:113b"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 113 para 5 refers to restitution 'secondo l'articolo 113b' (order of priority) where DE/FR cite Art. 113c (restitution)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -10487,7 +11189,10 @@
         "art:76a"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 33 para 1 let. a caps private interest deductions at income 'in virtù degli articoli 20 e 21'; DE/FR include Art. 20a, inserted by UStR II (AS 2008 2893) which IT text does not reflect.",
+    "case": "CH-06"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10513,7 +11218,9 @@
         "art:7121"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT art. 1 para 1 let. a no. 2 reads 'art. 7121 del Codice civile' (digit 1 for letter l) where DE/FR cite Art. 712l ZGB."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10544,7 +11251,9 @@
         "art:19"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 20 applies the minimum-collection thresholds to persons under 'articoli 16-19' where DE/FR say Art. 16-18; annex no. 4 sets no threshold for art. 19 capital benefits."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10569,7 +11278,9 @@
       "art_num": "24",
       "path": "3/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT Art. 24 para 3 omits let. b (register of reporting Swiss financial institutions): the list runs a, bbis, c; DE/FR keep let. b next to the 2026 let. bbis."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10595,7 +11306,9 @@
         "art:15"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 11 para 1 let. a cites the place of production as 'art. 15' (grouping for own consumption) where DE/IT cite Art. 14 (place of production); text of RO 2024 702."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10627,7 +11340,9 @@
         "art:33"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 5 para 1 says the procedure is governed by 'articoli 30-33 OEn' where DE/FR cite Art. 28-31 EnV; same paragraph's para 3 cites art. 30 cpv. 2 OEn."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10653,7 +11368,9 @@
         "art:17dter"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 6 para 3 still cites 'art. 17dter, al. 2, OEne' (pre-2018 numbering) where DE/IT cite Art. 30 Abs. 2 EnV after RO 2017 6939."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10696,7 +11413,9 @@
         "art:59"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "FR art. 61 makes art. 49 al. 1-4, 50 and 53-59 LENu applicable to the operating licence procedure, omitting art. 51 (expropriation right) cited in DE/IT."
   },
   {
     "kind": "labelMarkupDefect",
@@ -10847,7 +11566,9 @@
         "days:15"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR 'dans les quinze jours' vs DE/IT 14 days in art. 68a SVG is the standard French two-week idiom."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -10872,7 +11593,9 @@
       "art_num": "24",
       "path": "4"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Art. 24 para 4 is repealed in all three languages; DE/IT merely append the note '* Vgl. auch Art. 52 Abs. 4', which the parser read as live text."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10908,7 +11631,9 @@
         "art:4a"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 108 para 5 let. e cites the 30 km/h zone 'giusta l'articolo 22' (maximum speed signal) where DE/FR cite Art. 22a (30 km/h zone)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -10958,7 +11683,9 @@
       "art_num": "60",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE Art. 60 para 3 reads '… wird mit Busse bestraft.': the closing words of the repealed paragraph (AS 2011 4933) were left after the ellipsis; FR/IT show only '…'."
   },
   {
     "kind": "labelMarkupDefect",
@@ -11012,7 +11739,9 @@
         "art:25"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 24c let. e omits DE/FR's condition 'provided no separate card was issued (art. 9 para 3 OAut)' for entering the CPC in the licence."
   },
   {
     "kind": "labelMarkupDefect",
@@ -11075,7 +11804,10 @@
         "art:8c"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 86a(1)(f) EBG penalises video recording 'violando l'articolo 16' (FOT data processing) where DE/FR cite Art. 16b (video surveillance); unchanged in 2027 version.",
+    "case": "CH-39"
   },
   {
     "kind": "labelMarkupDefect",
@@ -11125,7 +11857,9 @@
       "art_num": "2",
       "path": "1/a/1"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 2 para 1 let. a items 1-10 and let. b-d are all present with the same wording; only the XML nesting/eIds differ."
   },
   {
     "kind": "labelMarkupDefect",
@@ -11175,7 +11909,9 @@
       "art_num": "84",
       "path": "2/1"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "IT Art. 84 splits the 1917 repeal clause into paras 1 and 2 where DE/FR use one unnumbered paragraph; the three repealed acts listed are the same (spent clause)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11203,7 +11939,9 @@
         "art:51"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ARPV Art. 66(1)(f)(1): DE cites Art. 51 EBG (performance agreements) for indemnities where FR/IT cite Art. 51b LCdF (financing forms incl. indemnities)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -11253,7 +11991,10 @@
       "art_num": "2",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Same defect as L003: DE Art. 2 has no para 2 number; 'Die Oberaufsicht steht dem Bundesrate zu.' is an unnumbered sentence inside para 1, while FR/IT number it para 2.",
+    "case": "CH-18"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11288,7 +12029,9 @@
         "art:15"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "SR 747.111 Art. 9: DE assimilates states for Arts 10-15, FR/IT only for Arts 10-13 and 15, excluding Art. 14 (whose para 3 itself refers to assimilated states)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11316,7 +12059,9 @@
       ],
       "refsB": []
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "BSV Art. 138a: FR/IT add a 2nd sentence requiring conformity with Arts 107, 110, 136-138; the DE text omits this sentence entirely (AS 1992 219)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11341,7 +12086,9 @@
       "art_num": "143a",
       "path": "5/c"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "FR Art. 143a para 5 has only let. a and b like DE/IT; the 'c' and 'v' items are symbols in the formula legend (coefficient, speed), not letters."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11367,7 +12114,9 @@
         "days:15"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 84(3) BSV gives 'entro un termine di 15 giorni' to exchange the licence where DE and FR both say 14 days (FR written as '14 jours')."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11393,7 +12142,9 @@
         "days:15"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 85(2) BSV gives a 15-day notification deadline where DE and FR both say 14 days (FR '14 jours')."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11419,7 +12170,9 @@
         "days:15"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 98(2) BSV gives a 15-day notification deadline for the boat licence where DE and FR both say 14 days (FR '14 jours')."
   },
   {
     "kind": "trilingualArtMissing",
@@ -11445,7 +12198,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "IT Art. 15 text 'La presente ordinanza entra in vigore il 1° aprile 2006' is present but encoded as a level heading after the article; not repealed."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11471,7 +12226,9 @@
         "art:9bis"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VASm Art. 19a(3): FR reserves art. 9bis al. 4 (NOx systems) for particle-filter retrofit where DE/IT cite Art. 9(4) (particle emissions); transitional rule expired 2022."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11497,7 +12254,9 @@
         "art:3"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "BSO Art. 16.04(2)(d): FR reads 'l'art. 3.11, 2e phrase' where DE/IT have Art. 13.11 second sentence; typo in a spent 1981 transitional date."
   },
   {
     "kind": "trilingualPenalMismatch",
@@ -11516,7 +12275,10 @@
       "type": "extracted",
       "rule": "trilingual_penal_mismatch:fine_tier:it"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 151a SSG threatens 'pena detentiva fino a un anno o con una multa' (contravention fine) where DE/FR say Geldstrafe/peine pécuniaire (day-fine), changing the offence class.",
+    "case": "CH-45"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11543,7 +12305,10 @@
         "chf:100"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 156(2)(a) SSG lists a 5-100 franc fine and a 10-250 franc fine for seafarers but omits the 1-3 day arrest that DE/FR list after the 10-250 franc fine.",
+    "case": "CH-40"
   },
   {
     "kind": "trilingualNumMismatch",
@@ -11569,7 +12334,10 @@
         "days:10"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "DE art. 64(2) of SR 747.301 says the hearing takes place no earlier than 10 days after summons where FR/IT say thirty days; text dates from ACF of 4 Nov 1966.",
+    "case": "CH-24"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11605,7 +12373,9 @@
         "art:87"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 747.301 Annex III B I(2)(c): FR derogates from 'art. 84 et 87' of the (repealed) KUVG where DE/IT say Arts 84-87, omitting 85-86."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11630,7 +12400,9 @@
       "art_num": "1",
       "path": "2/b"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "FR Art. 1 para 2 lists both 'a. règlement (UE) 2018/1139' and 'b. règlement (UE) no 1321/2014' inline in the paragraph text."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -11658,7 +12430,9 @@
         "art:25"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VIL Art. 27bbis(3) (version 1 July 2026): FR refers to plans 'visés à l'art. 11, let. g' (Art. 11 has no let. g) where DE/IT cite Art. 27abis(1)(l)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -11683,7 +12457,9 @@
       "art_num": "39d",
       "path": "2bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "FR Art. 39d para 2bis still prints the expired COVID-19 night-flight exemption (in force 23 Apr-22 Oct 2020 per its footnote); DE/IT replace it with '…'."
   },
   {
     "kind": "labelMarkupDefect",
@@ -11734,7 +12510,9 @@
         "art:4"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VLL Art. 9: DE consolidation contains two paras 1bis, the stale 2015 one (Art. 4(4) Reg. 216/2008) plus the 2025 one (Art. 2(3)(d) Reg. 2018/1139); FR/IT only the new one."
   },
   {
     "kind": "labelMarkupDefect",
@@ -11910,7 +12688,9 @@
         "art:57"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KlinV Art. 57b(1): IT lists events 'di cui all'articolo 57' (applicable provisions) where DE/FR cite Art. 57a (serious adverse events); added 2024."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12135,7 +12915,9 @@
       "art_num": "21",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT Art. 21 has no para 2 (application must contain the data under Art. 9) although para 1 let. b refers to 'capoverso 2'; DE/FR have para 2."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12170,7 +12952,9 @@
         "art:3e"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "BetmSV Art. 21: IT omits para 2 (application must contain the data under Art. 9) present in DE/FR, though IT para 1(b) still refers to 'capoverso 2'."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12202,7 +12986,9 @@
         "art:39"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AMBV Art. 12(1)(d): IT cites arts 35 and 39 OM (dispensing limits; packaging texts) for adverse-reaction reporting where DE/FR cite VAM Arts 61 and 65 (reporting duty/system)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12260,7 +13046,9 @@
         "art:7"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AMBV Art. 3(1)(i): IT requires compliance with Arts 24-38 for labile blood products where DE/FR say Arts 28-38; Arts 24-26 concern broker/agency licences."
   },
   {
     "kind": "trilingualNegFlip",
@@ -12279,7 +13067,10 @@
       "type": "extracted",
       "rule": "trilingual_neg_flip:it"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IT art. 5(3) AWV omits the sentence 'Die Aussagen dürfen nicht irreführend sein' / 'Ils ne doivent pas induire en erreur' present in DE/FR.",
+    "case": "CH-41"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12338,7 +13129,9 @@
         "art:49"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ChemV Art. 14(3bis): FR refers to the C&L inventory 'visé à l'art. 40' of EU-CLP where DE/IT cite Art. 42 CLP (the inventory article)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12376,7 +13169,9 @@
         "art:5"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VBP Art. 11(4): IT still cites 'articolo 35 capoverso 4 ODerr' (old food ordinance) where DE/FR were adapted in 2017 to Art. 54 LGV (footnote in DE only)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12401,7 +13196,9 @@
       ],
       "refsB": []
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "UVPV Art. 20(1): DE reserves 'das Akteneinsichtsrecht' generally, while FR/IT reserve the file-access right of organisations entitled to appeal under Arts 55 and 55f USG."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12451,7 +13248,9 @@
       "art_num": "58",
       "path": "5/c"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 58 para 5 (costs not counted for compensation under art. 54b) omits let. c 'administrative costs' present in DE/FR; the list ends at let. b with a semicolon, also in the future consolidation."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12481,7 +13280,9 @@
         "art:9"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "LRV Art. 42(3): DE reads 'Artikel 3l' (letter l) where FR/IT cite Art. 31 (measure plans); typo in a spent 1985 transitional deadline."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12583,7 +13384,9 @@
         "art:39"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "DoV Art. 41(3): IT says the service notifies the central dose register without citing Art. 69 RaP, which DE/FR cite; same rule, drafting difference."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12611,7 +13414,9 @@
         "art:8"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VFB-B Art. 6: FR says renewal follows 'l'art 4, al. 2' (technical exam) by analogy where DE/IT cite Art. 3(2) (validity and renewal)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12661,7 +13466,9 @@
       "art_num": "2",
       "path": "2bis"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "DE Art. 2 para 2bis is repealed (AS 2023 292, 9 June 2023), while FR/IT still print it in force ('restrictions of annex 2 also apply to other substances') with only the 2020 insertion footnote."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12705,7 +13512,10 @@
       "type": "extracted",
       "rule": "trilingual_conjunction_flip:it"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 4(2)(c)(1) uses 'e' joining items 1 and 2, so heat-treated flavourings need Annex 3 listing only if both apply, where DE/FR use 'oder'/'ou'; IT para 2 also drops 'only'.",
+    "case": "CH-46"
   },
   {
     "kind": "labelMarkupDefect",
@@ -12756,7 +13566,9 @@
         "art:91"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LMVV Art. 92(2): FR refers to the diploma exam 'visé à l'art. 91' (registration and admission) where DE/IT cite Art. 90 (diploma exam)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12786,7 +13598,9 @@
         "art:88"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "LMVV Art. 95(1)(a): IT requires prior education under Art. 88(1) (a bachelor suffices) where DE/FR cite Art. 87(2)(b) (master in an Art. 88(1)(a) field)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -12836,7 +13650,9 @@
       "art_num": "2",
       "path": "a/1"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Art. 2 let. a items 1-2 are present in FR ('1.le travail à la tâche...', '2.la surveillance...'); only XML structure/spacing differs from DE/IT."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -12861,7 +13677,9 @@
       "art_num": "4",
       "path": "2"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Art. 4 let. h items 1-3 and let. i items 1-2 have the same wording and numbering in DE/FR/IT; the difference is in XML nesting only."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12900,7 +13718,9 @@
         "art:8"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "AHVG Art. 16(2): FR/IT add '(art. 580 ss CC)' to explain the public inventory, DE just says 'öffentliches Inventar'; same concept, explanatory citation only."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12928,7 +13748,10 @@
         "art:59"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IVG Art. 64a(1)(a),(2): DE still cites Art. 59(2bis) IVG (repealed 1 Jan 2022) for RAD tasks; FR/IT were adapted to Art. 54a with a 2022 'renvoi adapté' footnote; DE unchanged in 2027 text.",
+    "case": "CH-04"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -12968,7 +13791,9 @@
         "art:6"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IVV Art. 24bis(6): FR applies Arts 59f, 59h (cantonal processing rules) and 59i OAMal where DE/IT cite 59f, 59g (data transmission) and 59i KVV; same FR slip in UVV 70b and MVV 13b."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13079,7 +13904,9 @@
         "art:77k"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KVV Art. 37f(1): FR/IT still cite 'art. 77, al. 4' (Art. 77 now has 2 paras, quality contracts) where DE was updated in 2021 (AS 2021 152) to Art. 77k."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13107,7 +13934,9 @@
         "art:58g"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KVV Art. 52b(c): IT requires speech-therapy organisations' staff to meet Art. 50a (dietitians) where DE/FR cite Art. 50 let. a-c (speech therapists)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13165,7 +13994,9 @@
         "art:52d"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KLV Art. 11b(1): IT cites Arts 46 (repealed) and 50c OAMal and organisations under Art. 52d (neuropsychology) where DE/FR cite Art. 50c and Art. 52e KVV (psychotherapy organisations)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13248,7 +14079,9 @@
         "art:90"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "UVG Art. 73(1): FR/IT add '(art. 95)' after the substitute premiums the negligent employer owes; DE says 'Ersatzprämien' without the cross-reference; same meaning."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13280,7 +14113,9 @@
         "art:59i"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "UVV Art. 70b(3): FR applies Arts 59f, 59h (cantonal processing rules) and 59i OAMal for data transmission where DE/IT cite 59f, 59g (transmission) and 59i KVV."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13337,7 +14172,9 @@
         "art:59i"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "MVV Art. 13b(3): FR applies Arts 59f, 59h (cantonal processing rules) and 59i OAMal for data transmission where DE/IT cite 59f, 59g (transmission) and 59i KVV."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13368,7 +14205,9 @@
         "art:91"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "EOG Art. 25: IT makes 'gli articoli 87 e 91' LAVS applicable (offences, disciplinary fines) where DE/FR apply Arts 87-91, so IT omits Art. 88 (contraventions); unchanged in 2027 text."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13393,7 +14232,9 @@
       "art_num": "13",
       "path": "2bis"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Art. 13 paras 2bis and 2ter are shown repealed ('2bis und 2ter …', AS 2003 1728) in DE exactly as in FR/IT; parser artefact."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13418,7 +14259,9 @@
       "art_num": "14",
       "path": "5"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "Art. 14 paras 5 and 5bis are shown repealed ('5 und 5bis …', AS 2003 1728) in DE exactly as in FR/IT; parser artefact."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13444,7 +14287,9 @@
         "art:9a"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "AVIV Art. 3b(5) (child-rearing periods): IT refers to the extended framework period under Art. 9a(1) LADI (self-employment) where DE/FR cite Art. 9b(1) (child-rearing)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13497,7 +14342,9 @@
         "art:75"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Bio-Verordnung Art. 15(1): IT cites art. 72 OPD (general contributions) for rabbit housing systems where DE/FR cite Art. 74 DZV (BTS); unchanged in 2027 text."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13523,7 +14370,9 @@
         "art:72"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Bio-Verordnung Art. 15a(2)(b): IT conditions tethering of cattle on art. 72 OPD (general contributions) where DE/FR cite Art. 75 DZV (regular outdoor exercise, RAUS)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13550,7 +14399,9 @@
         "art:3"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "BAlV Art. 16(1): FR refers to the whole 2006 ordinance where DE/IT cite its Art. 6; spent transitional labelling rule that expired 31 Dec 2013."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13638,7 +14489,9 @@
         "art:42"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 916.151.1 Art. 26(1): FR lists the tasks needing BLW approval as Arts 23, 24, 27, 27a, 39 and 42, omitting Art. 28 (labelling) that DE/IT include; unchanged in 2027 text."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13689,7 +14542,9 @@
         "art:8"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 916.151.2 Art. 20(2): IT reserves 'articolo 8 capoverso 2' (list of certifiable varieties) where DE/FR reserve Art. 18(2) (lots)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13749,7 +14604,9 @@
         "art:84"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "PSMV Art. 138(2)(d): FR lists use rules as 'art. 78, 81 et 103' where DE/IT say Arts 78-81 and 103, omitting Arts 79-80 (application equipment); unchanged in 2027 text."
   },
   {
     "kind": "labelMarkupDefect",
@@ -13806,7 +14663,9 @@
         "art:61"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FMV Art. 61(3): FR refers to the GMO feed list 'visée à l'art. 61, al. 2' where DE/IT cite Art. 62(1), which establishes the list."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -13831,7 +14690,9 @@
       "art_num": "3",
       "path": "3"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 3 shows '3 e 4 …' repealed and keeps para 5 (notification duties); DE/FR keep para 3 (milk producers apply for the art. 2a supplement) and repealed paras 4-5 (AS 2024 683)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13862,7 +14723,9 @@
         "art:2"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "MSV Art. 3: IT shows paras 3-4 repealed and para 5 (notify authorisations) in force, while DE/FR keep para 3 (producers apply for the Art. 2a supplement) and show 4-5 repealed (AS 2024 683)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13890,7 +14753,9 @@
         "art:23"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "TSV Art. 15e(1): FR says owners notify equid events 'conformément à l'art. 23 OId-BDTA' (third-party transmission) where DE/IT cite Art. 19 IdTVD-V (equid data)."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -13916,7 +14781,10 @@
         "weeks:8"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "FR art. 279e TSV requires an eight-week wait before restocking where DE/IT say six weeks (sechs Wochen/sei settimane); no footnote.",
+    "case": "CH-25"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13963,7 +14831,9 @@
         "art:3"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IdTVD-V Art. 10(b): FR lists animal and movement data under Arts 15 to 20, omitting Art. 21 (domestic poultry data) that DE/IT include (15-21); unchanged in 2027 text."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -13993,7 +14863,9 @@
         "art:24b"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "IdTVD-V Art. 14(1): FR refers to mandated persons 'visées à l'art. 22' (form of transmission) where DE/IT cite Art. 23 (transmission by mandated third parties)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14023,7 +14895,9 @@
         "art:102b"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "EDAV-EU Art. 42a(2): IT reads 'gli articoli 102° e 102c-102i' with a degree sign where DE/FR have Art. 102a; markup/typing slip."
   },
   {
     "kind": "labelMarkupDefect",
@@ -14074,7 +14948,9 @@
         "art:28"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 916.472 Art. 20(2)(c): FR cites art. 28, al. 2, TSchV (dog and cat breeding) for practical-test costs where DE/IT cite Art. 82(2) (authorisation procedure)."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14099,7 +14975,9 @@
       "art_num": "16",
       "path": "1/b"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "IT Art. 16 para 1 labels its second item 'd.' instead of 'b.' (so two 'd.'); IT also lacks para 6 (data made available free of charge) present in DE/FR."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14124,7 +15002,9 @@
       "art_num": "6",
       "path": "6"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "DE MünzV Art. 6 ends at para 5; paras 6 (SNB fee deducted from reimbursement) and 7 (FFA decides disputes), enacted in DE in AS 2021 46 and present in FR/IT, are missing."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14150,7 +15030,9 @@
         "art:2"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 941.210.6 Art. 7(1): FR refers to the responsibility 'fixée à l'art. 2, al. 1, OIMes' where DE/IT cite Art. 21(1) MessMV (duties of the user)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14176,7 +15058,9 @@
         "art:3"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "PV-METAS Art. 59(1): FR says the file was declared under art. 3 of the 1993 data-protection ordinance where DE/IT cite its Art. 16 (federal bodies); that ordinance is now repealed."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14206,7 +15090,9 @@
         "art:95"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EMKV Art. 101(1): FR applies 'art. 92 à 95' to counter-expertise where DE/IT say Arts 93 and 95; Arts 92 and 94 are repealed, so the scope is the same."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14231,7 +15117,9 @@
       "art_num": "34a",
       "path": "8"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "FR/IT Art. 34a contain a stray para '8.' holding the marginal title 'Traitement des données ... métaux précieux bancaires'; in DE it is a section heading above the article."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14323,7 +15211,9 @@
         "art:81"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "EMKV Art. 4(e): FR cites 'art. 22 à 25' for the assayer diploma exams where DE/IT cite Arts 22 and 25; Arts 23-24 also govern those exams, so intent is the same."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14349,7 +15239,9 @@
         "art:22"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SprstV Art. 29(2): FR requires the information 'selon l'art 22' (detonators) where DE/IT cite Art. 28 (application for a manufacturing licence)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14378,7 +15270,9 @@
         "art:2"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "PüG Art. 5(4): DE/IT add '(Art. 15)' after 'the competent authority', FR omits the parenthetical; same meaning."
   },
   {
     "kind": "labelMarkupDefect",
@@ -14429,7 +15323,9 @@
       "statusA": "inForce",
       "statusB": "repealed"
     },
-    "review": "lead"
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "DE Art. 27bbis is present; 'bis' was put in the heading element, so the parser read 'Art. 27b'; text matches FR/IT."
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14454,7 +15350,9 @@
       "art_num": "31",
       "path": "18"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "DE Art. 31 still prints the text of paras 18 and 20 (deadlines 21 Jan and 1 May 2026) although their footnotes say repealed by AS 2026 480; FR/IT show '…'."
   },
   {
     "kind": "trilingualNegFlip",
@@ -14473,7 +15371,10 @@
       "type": "extracted",
       "rule": "trilingual_neg_flip:fr"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FR art. 5(1) of the Venezuela ordinance lists sale, delivery, export and transit of Annex 3 equipment but has no verb ('sont interdits' missing); DE/IT state 'sind verboten'/'È vietato'.",
+    "case": "CH-38"
   },
   {
     "kind": "trilingualSubMismatch",
@@ -14498,7 +15399,9 @@
       "art_num": "16",
       "path": "2"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT Art. 16 shows all of para 2 as repealed, dropping 'the Federal Council issues the fee rules'; DE/FR repealed only the second sentence (AS 2010 2617)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -14574,7 +15477,9 @@
         "art:125"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KAG Art. 118: FR refers to the audit firm under 'art. 125 ss' (Art. 125 is place of performance/jurisdiction) where DE/IT cite Art. 126 ff. (audit mandate)."
   },
   {
     "kind": "trilingualBoundFlip",
@@ -14593,7 +15498,10 @@
       "type": "extracted",
       "rule": "trilingual_bound_flip:it"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "IT art. 122b KKV says organs must hold own shares 'ma almeno 20 milioni di franchi' (at least) where DE/FR say höchstens/au plus 20 million (at most).",
+    "case": "CH-37"
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14621,7 +15529,9 @@
         "art:65a"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "BankV Art. 64(5): IT refers to banks active internationally 'secondo l'articolo 124 OFoP' (principle) where DE/FR and IT Arts 60, 65, 69 cite Art. 124a ERV; unchanged in future text."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14647,7 +15557,9 @@
         "art:39"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ERV Art. 73(b): FR excludes positions weighted 'conformément à l'art. 39, al. 2' (which refers on to Art. 40) where DE/IT cite Art. 40(2) (250% weighting)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14679,7 +15591,9 @@
         "art:77g"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "KreV-FINMA Art. 50(1)(a): FR cites art. 56, al. 2, let. a, OFR (the SA-CCR approach) where DE/IT cite Art. 57 ERV (standard approach); both designate the same approach."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14705,7 +15619,9 @@
         "art:20"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "FINIV Art. 34(1)(d): FR cites 'l'art. 20, al. 2, let. a, ch. 2, LEFin' (Art. 20 has no such letter) where DE/IT cite Art. 24(2)(a)(2) FINIG (de-minimis thresholds)."
   },
   {
     "kind": "trilingualArtMissing",
@@ -14782,7 +15698,9 @@
         "art:31"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "SR 956.121 Art. 32(2): FR refers to normal working time 'défini à l'art. 31, al. 1' (overtime) where DE/IT cite Art. 30(1) (normal working time)."
   },
   {
     "kind": "labelMarkupDefect",
@@ -15019,7 +15937,9 @@
         "art:163"
       ]
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "FinfraV-FINMA Art. 30: IT applies Art. 151 LInFi (breach of disclosure duties) to the mandatory offer where DE/FR cite Art. 152 FinfraG (breach of the offer obligation)."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -15045,7 +15965,9 @@
         "days:14"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR/IT 'quinze jours'/'quindici giorni' vs DE 14 Tage in art. 12 AVO is the standard two-week idiom."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -15071,7 +15993,9 @@
         "days:14"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR/IT 'quinze jours'/'quindici giorni' vs DE 14 Tage in art. 14 AVO is the standard two-week idiom."
   },
   {
     "kind": "trilingualNumMismatch",
@@ -15097,7 +16021,9 @@
         "days:14"
       ]
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "FR/IT 'quinze jours'/'quindici giorni' vs DE 14 Tage in art. 191 AVO is the standard two-week idiom."
   },
   {
     "kind": "staleName",
@@ -15141,7 +16067,9 @@
       "cited_art": "55",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EDA ordinance of 13 Nov 2002 cites VAwG art. 55(3), repealed only with effect 1 Mar 2010; historical basis."
   },
   {
     "kind": "expired",
@@ -15226,7 +16154,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "RDV Ingress (version of 1 May 2019) cites AIG art. 111(6), repealed with effect 15 Oct 2023; basis valid when adopted."
   },
   {
     "kind": "expired",
@@ -15370,7 +16300,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VBS ordinance of 25 Apr 2013 cites BPV art. 34a(2), repealed with effect 1 Jul 2013 but kept applicable by the transitional provision art. 8 of the repealing ordinance (footnote)."
   },
   {
     "kind": "brokenIngress",
@@ -15398,7 +16330,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "PUBLICA-Personalreglement Ingress (version approved 2016) cites BPG art. 27c(7), repealed with effect 1 Jan 2018; basis valid when adopted."
   },
   {
     "kind": "expired",
@@ -15438,7 +16372,9 @@
       "dst_art": "46b",
       "rule": "ingress_missing_parent_art"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VAV-VBS of 24 Aug 2023 cites 'Artikel 46b Absatz 2' VAV in DE/FR/IT, but VAV has no art. 46b (only 46 and 46a, the latter added on the same date)."
   },
   {
     "kind": "punctuation",
@@ -15480,7 +16416,9 @@
       "dst_art": "929a",
       "rule": "ingress_missing_parent_art"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "EÖBV Ingress, re-enacted by V of 23 Aug 2023, still cites OR art. 929a in DE/FR/IT although art. 929a was dropped by the commercial-register revision in force 1 Jan 2021."
   },
   {
     "kind": "brokenIngress",
@@ -15530,7 +16468,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "HasLV-WBF of 15 Nov 2016 cites HasLV art. 9(1), repealed with effect 1 Jan 2023; historical basis."
   },
   {
     "kind": "punctuation",
@@ -15638,7 +16578,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "MStV Ingress (version of 29 Oct 2003) cites MStP art. 27(2), repealed with effect 1 Jan 2018; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -15658,7 +16600,9 @@
       "cited_sr": "351.20",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Ordinance of 12 Feb 2003 cites art. 1(2) of the federal decree of 21 Dec 1995 (SR 351.20), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -15678,7 +16622,9 @@
       "cited_sr": "351.20",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Ordinance of 8 Jun 2012 cites art. 1(2) of the Act of 21 Dec 1995 (SR 351.20), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "punctuation",
@@ -15879,7 +16825,9 @@
       "cited_sr": "510.30",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "MFV of 18 Mar 2022 cites art. 17(3) of the VBVA of 30 Mar 1949 (SR 510.30), which Fedlex lists as no longer in force only from 1 Jun 2026."
   },
   {
     "kind": "staleName",
@@ -15937,7 +16885,9 @@
       "cited_sr": "613.1",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Ordinance of 9 Nov 2005 fixing cantonal financial strength for 2006-2007 cites FiLaG 1959 (SR 613.1), repealed later with the NFA; spent historical act."
   },
   {
     "kind": "brokenIngress",
@@ -15962,7 +16912,9 @@
       "cited_art": "100",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "ZV-BAZG of 4 Apr 2007 (Ingress not re-enacted) cites ZG art. 100(2), repealed with effect 1 Aug 2016; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -15982,7 +16934,9 @@
       "cited_sr": "632.105.14",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Ordinance of 7 Dec 1998 cites the federal decree of 16 Dec 1994 (SR 632.105.14), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16002,7 +16956,9 @@
       "cited_sr": "632.105.15",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Ordinance of 7 Dec 1998 cites the federal decree of 22 Mar 1996 (SR 632.105.15), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "staleName",
@@ -16079,7 +17035,9 @@
       "cited_sr": "641.91",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EFD ordinance of 14 Jun 2005 cites ZBStG art. 5(4) (SR 641.91), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16099,7 +17057,9 @@
       "cited_sr": "641.91",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EFD ordinance of 8 Jun 2006 cites ZBStG art. 11(2) (SR 641.91), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16124,7 +17084,9 @@
       "cited_art": "47",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "WPEV Ingress (version of 3 Sep 2003) cites WPEG art. 47(3), repealed with effect 1 Jan 2010; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16144,7 +17106,9 @@
       "cited_sr": "672.4",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EFD ordinance of 10 Dec 2012 cites IQG art. 24(2) (SR 672.4), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16169,7 +17133,9 @@
       "cited_art": "35",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "EFD ordinance Ingress (version of 10 Nov 2021) cites StADG art. 35(3), repealed with effect 1 Jan 2026 (content moved to art. 35(1)(e)); historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16194,7 +17160,9 @@
       "cited_art": "22",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VAEW of 25 Oct 1995 cites WRG art. 22(3)-(5); para 4 repealed with effect 1 Jan 2008 (NFA); historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16222,7 +17190,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VPeA Ingress (version of 3 Apr 2019) cites EleG art. 15h(3), repealed with effect 1 Apr 2026; historical basis."
   },
   {
     "kind": "punctuation",
@@ -16268,7 +17238,9 @@
       "cited_art": "106",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Ordinance of 6 Oct 1986 cites SVG art. 106(7), repealed with effect 1 Jan 2013; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16293,7 +17265,9 @@
       "cited_art": "9a",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "NZV Ingress re-enacted by V of 16 Nov 2016 (in force 1 Jan 2017) cites EBG art. 9a(3), repealed by the GüTG of 25 Sep 2015 with effect the same day, 1 Jan 2017."
   },
   {
     "kind": "expired",
@@ -16356,7 +17330,9 @@
       "cited_art": "54",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "KlinV of 20 Sep 2013 cites HMG art. 54(7), repealed with effect 26 May 2021; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16376,7 +17352,9 @@
       "cited_sr": "812.216",
       "rule": "ingress_repealed_sr"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "AllergV of 11 Dec 2009 cites art. 6 of the Swissmedic Organisationsverordnung of 2001 (SR 812.216), in force when adopted and later repealed; historical basis."
   },
   {
     "kind": "expired",
@@ -16515,7 +17493,9 @@
       "cited_art": "32e",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VASA of 26 Sep 2008 cites USG art. 32e(5), repealed by the BG of 26 Sep 2014 (in force 2015); historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16540,7 +17520,9 @@
       "cited_art": "57",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VASA adopted 26 Sep 2008 (in force 1 Jan 2009) cites RVOG art. 57(2), already repealed by the BG of 20 Mar 2008 with effect 1 Jan 2009."
   },
   {
     "kind": "brokenIngress",
@@ -16568,7 +17550,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ChemRRV Ingress re-enacted by V of 16 Nov 2022 (in force 1 Jan 2026) cites USG art. 63(2) in DE/FR/IT, although USG art. 63 was repealed with effect 1 Aug 2008."
   },
   {
     "kind": "punctuation",
@@ -16617,7 +17601,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "HKV Ingress (version of 16 Dec 2016) cites LGV art. 63(2), repealed with effect 1 Nov 2023; historical basis."
   },
   {
     "kind": "punctuation",
@@ -16726,7 +17712,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Reglement of 11 Oct 1972 cites AHVG art. 54(3)-(4), repealed with effect 1 Jan 2024; historical basis."
   },
   {
     "kind": "staleName",
@@ -16833,7 +17821,9 @@
       "cited_art": "97",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SVV of 2 Nov 2022 cites LwG art. 97(6), repealed by the BG of 16 Jun 2023 with effect 1 Jan 2025; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16861,7 +17851,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "SVV of 2 Nov 2022 cites LwG art. 107a(2), repealed by the BG of 16 Jun 2023 with effect 1 Jan 2025; historical basis."
   },
   {
     "kind": "brokenIngress",
@@ -16886,7 +17878,9 @@
       "cited_art": "149",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "PGesV of 31 Oct 2018 cites LwG art. 149(2), repealed with effect 1 Jan 2025; historical basis."
   },
   {
     "kind": "staleName",
@@ -16968,7 +17962,9 @@
       "cited_art": "1",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "lead"
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "VMD of 26 Jun 2013 cites BGMD art. 1(3), repealed with effect 1 Apr 2021; historical basis."
   },
   {
     "kind": "punctuation",
@@ -17247,7 +18243,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "lead"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "KKV-FINMA adopted 27 Aug 2014 (in force 1 Jan 2015) cites KAG art. 128(2), repealed by the BG of 20 Jun 2014 with effect 1 Jan 2015."
   },
   {
     "kind": "brokenIngress",

@@ -161,7 +161,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_67_b"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_67_b",
+      "review": "false_positive",
+      "significance": "none",
+      "review_note": "RTVV Art. 67b Abs. 2 (from 1.1.2027) has a combined placeholder 'a. und b. …' (DE/FR/IT) for the repealed tiers 1-2; the parser read only 'a'."
     },
     {
       "kind": "duplicateDesignation",
@@ -177,7 +180,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "DE future text of IdTVD-V Art. 61 Abs. 1 shows 'a. und b. …' repealed (AS 2026 638) yet still lists 'b. Support für das Hoduflu'; FR/IT correctly show a.-b. repealed."
     },
     {
       "kind": "refToInactive",
@@ -193,7 +199,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_32_l"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_32_l",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "BPG Art. 32l Abs. 2 as rewritten by BG of 20.6.2025 (AS 2026 96) cites Art. 23 Abs. 2 Publica-Gesetz, which Annex Ziff. 3 of the same BG repeals (Art. 19-23) from 1.1.2027."
     },
     {
       "kind": "refToInactive",
@@ -209,7 +218,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_32_m"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_32_m",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "BPG Art. 32m Abs. 2 Bst. b (DE/FR/IT) still defines closed pensioner groups by Art. 23 Abs. 2 Publica-Gesetz, repealed from 1.1.2027 by Annex Ziff. 3 of BG of 20.6.2025 (AS 2026 96)."
     },
     {
       "kind": "danglingRef",
@@ -225,7 +237,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_10_c"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_10_c",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "BPV Art. 10c Abs. 3 (DE/FR/IT) cites Art. 25 Abs. 2 Bst. c (place of work); V of 18.11.2026 (AS 2026 690) moved that list to Art. 25 Abs. 3, Abs. 2 has no letters."
     },
     {
       "kind": "danglingRef",
@@ -241,7 +256,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_63_e"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_63_e",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "New BPV Art. 63e Abs. 3 (AS 2026 101, DE/FR/IT) cites 'Abs. 1bis Bst. d', copied from old Art. 88f; the 'hohe Belastung' criterion is now Art. 63e Abs. 2 Bst. d."
     },
     {
       "kind": "refToInactive",
@@ -257,7 +275,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/58/de#art_6"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/58/de#art_6",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "VUFB Art. 6 Abs. 1 Bst. e (DE/FR/IT) funds the support fund from fines under BPV Art. 99 Abs. 3 Bst. b; BPV Art. 99-100 are repealed from 1.1.2027 (AS 2026 690), no VUFB amendment scheduled."
     },
     {
       "kind": "refToInactive",
@@ -273,7 +294,11 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3393_3393_3393/de#art_49"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3393_3393_3393/de#art_49",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "MinöStV Art. 49 Abs. 1 Bst. a grants refunds to licensed transport firms under Art. 18 Abs. 1bis MinöStG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393); no MinöStV amendment in snapshot.",
+      "case": "CH-32"
     },
     {
       "kind": "refToInactive",
@@ -289,7 +314,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "CO2-V Art. 112 (DE/FR/IT) defines geothermal subsidy eligibility under Art. 34a CO2-Gesetz, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393); no CO2-V amendment in snapshot."
     },
     {
       "kind": "refToInactive",
@@ -305,7 +333,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/150/de#art_78"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/150/de#art_78",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "SVAV Art. 78 Abs. 2 treats a refund request under Art. 18 Abs. 1bis MinöStG as declaration; that provision is repealed from 1.1.2027 (AS 2026 393), leaving the rule dead."
     },
     {
       "kind": "danglingRef",
@@ -321,7 +352,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/766/de#art_30_a_quinquies"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/766/de#art_30_a_quinquies",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "EnFV Art. 30aquinquies Abs. 6 (DE/FR/IT) cites EnV Art. 12 Abs. 1bis Bst. d (hydro minimum tariff); V of 27.5.2026 (AS 2026 298) moved it to new EnV Art. 12a Bst. d."
     },
     {
       "kind": "danglingRef",
@@ -337,7 +371,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/226/de#art_4"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/226/de#art_4",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "StromVV Art. 4 Abs. 3 Bst. e Ziff. 1bis (DE/FR/IT) cites minimum tariff in EnV Art. 12 Abs. 1bis; from 1.1.2027 it is EnV Art. 12a (AS 2026 298) and Art. 12 has no Abs. 1bis."
     },
     {
       "kind": "refToInactive",
@@ -353,7 +390,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "VSKV-ASTRA Art. 37 Abs. 1 cites SKV Art. 47 Abs. 1 and Art. 44 Abs. 1 Bst. a-e; from 1.1.2027 SKV Art. 47-48 are repealed and Art. 44 just refers to the ISKV (AS 2026 723)."
     },
     {
       "kind": "refToInactive",
@@ -369,7 +409,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/673/de#art_10"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/673/de#art_10",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "UVEK ordinance SR 784.401.11 Art. 10 Abs. 1 sets entitlement to a contribution under Art. 57 Abs. 1 RTVG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393)."
     },
     {
       "kind": "refToInactive",
@@ -385,7 +428,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_49"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_49",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "RTVV, though amended by V of 4.11.2026 (AS 2026 620), keeps section 'Unterstützung der Verbreitung von Radioprogrammen (Art. 57 RTVG)' and Art. 49 while RTVG Art. 57 is repealed from 1.1.2027."
     },
     {
       "kind": "refToInactive",
@@ -401,7 +447,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_98"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_98",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "ZDV Art. 98 Abs. 1 (amended elsewhere by AS 2026 614) still excludes federal institutions from Art. 47 ZDG (financial aid), which Entlastungspaket 2027 repeals from 1.1.2027."
     },
     {
       "kind": "refToInactive",
@@ -417,7 +466,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/595/de#art_4"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/595/de#art_4",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "SR 824.095 Art. 4 Bst. f Ziff. 3, inserted by V of 19.6.2026 in force 1.1.2027 (AS 2026 392), covers 'Finanzhilfen nach Art. 47 ZDG', repealed the same day (AS 2026 393)."
     },
     {
       "kind": "danglingRef",
@@ -433,7 +485,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_57"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_57",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "DZV Art. 57 Abs. 3 (DE/FR/IT) cites Abs. 1 Bst. d (other areas, 8 years); the 2027 version of Abs. 1 has only Bst. a-c, the 8-year category now being Bst. c."
     },
     {
       "kind": "labelMarkupDefect",
@@ -452,7 +507,8 @@
       ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_111_c"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_111_c",
+      "review": "editorial"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -468,7 +524,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de#art_12"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de#art_12",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "IAMV Art. 12 Abs. 1 future DE keeps the old text citing Art. 34 of the 2017 ordinance despite a footnote 'Fassung gemäss AS 2026 677'; FR/IT cite Art. 21 and the Art. 8 Abs. 1 condition of the 2026 ordinance."
     },
     {
       "kind": "trilingualRefMismatch",
@@ -484,7 +543,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_63_d"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_63_d",
+      "review": "not_an_error",
+      "significance": "none",
+      "review_note": "BPV Art. 63d: FR says 'l’autorité compétente' without 'au sens de l’art. 2' found in DE/IT; same authority, stylistic omission."
     },
     {
       "kind": "trilingualArtMissing",
@@ -500,7 +562,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/751/de#art_45"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/751/de#art_45",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "V Mil Pers Art. 45: IT future consolidation shows 'Abrogato' footnote (RU 2026 449) but keeps the heading and full text; DE/FR show the article as repealed."
     },
     {
       "kind": "trilingualRefMismatch",
@@ -516,7 +581,11 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/352/de#art_23"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/352/de#art_23",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "VGG Art. 23 Abs. 2 Bst. b future IT reads 'la non entrata nel merito di impugnazioni manifestamente inammissibili' (copy of Abs. 1 Bst. b) instead of the reservation for LAIn art. 29, 31, 41 in DE/FR and today’s IT.",
+      "case": "CH-29"
     },
     {
       "kind": "labelMarkupDefect",
@@ -535,7 +604,8 @@
       ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_301_a"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_301_a",
+      "review": "editorial"
     },
     {
       "kind": "labelMarkupDefect",
@@ -554,7 +624,8 @@
       ],
       "src_date_end": "2027-06-30",
       "future_date": "2027-07-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_643"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_643",
+      "review": "editorial"
     },
     {
       "kind": "trilingualArtMissing",
@@ -570,7 +641,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/862/de#art_31"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/862/de#art_31",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "LSMV Art. 31: IT future consolidation shows 'Abrogato' footnote (RU 2026 469) but keeps heading and text on staggered construction subsidies; DE/FR show it repealed."
     },
     {
       "kind": "trilingualArtMissing",
@@ -586,7 +660,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de#art_12_b_quater"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/316/de#art_12_b_quater",
+      "review": "confirmed",
+      "significance": "editorial",
+      "review_note": "SR 414.205.7 future FR labels Art. 12bquater as 'Art. 12b' and puts misspelled 'quarter' in the heading ('quarterÉvaluation régulière'); text present."
     },
     {
       "kind": "trilingualSubMismatch",
@@ -605,7 +682,10 @@
       ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_8"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_8",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "HKSV Art. 8 Abs. 1 future IT lists only 4 items, dropping let. c (CO2 emissions and radioactive waste on the electricity label, added by RU 2024 702) present in DE/FR and today’s IT."
     },
     {
       "kind": "trilingualArtMissing",
@@ -621,7 +701,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_9_c"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_9_c",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "HKSV future IT lacks Art. 9c (transitional rule for 2024 amendment, delivery year 2025) and mislabels 9b with 9c’s footnote; present in DE/FR and today’s IT."
     },
     {
       "kind": "trilingualArtMissing",
@@ -637,7 +720,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_quater"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_quater",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "GSchV 2028 FR consolidation omits Art. 41cquater (ecological design and maintenance of waters, AS 2025 450), present in DE/IT and in today’s FR."
     },
     {
       "kind": "trilingualArtMissing",
@@ -653,7 +739,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_ter"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_ter",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "GSchV 2028 FR consolidation omits Art. 41cter (preserving natural watercourse, AS 2025 450) and tags Art. 41d with the 41cter id; DE/IT and today’s FR have it."
     },
     {
       "kind": "trilingualSubMismatch",
@@ -685,7 +774,11 @@
       ],
       "src_date_end": "2027-12-31",
       "future_date": "2028-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_58",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "GSchV Art. 58 in the 2028 FR consolidation reverts to the 2011 two-paragraph text (land purchase imputable), dropping Abs. 2-5 of the 2025 version present in DE/IT and today’s FR.",
+      "case": "CH-31"
     },
     {
       "kind": "trilingualRefMismatch",
@@ -701,7 +794,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/865/de#art_8"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/865/de#art_8",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "VFB-SB Art. 8 Abs. 2 (from 2027) DE cites Art. 3 Abs. 1 of the PPh register ordinance (exam bodies); FR/IT cite Art. 4 Abs. 1 (training bodies), which fits."
     },
     {
       "kind": "trilingualSubMismatch",
@@ -725,7 +821,10 @@
       ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31",
+      "review": "confirmed",
+      "significance": "editorial",
+      "review_note": "ZDV future IT XML merges Art. 31a into Art. 31 (heading 'Art. 31a' as a paragraph inside Art. 31); text of Art. 31a Abs. 1-5 is present."
     },
     {
       "kind": "trilingualArtMissing",
@@ -741,7 +840,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31_a"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_31_a",
+      "review": "confirmed",
+      "significance": "editorial",
+      "review_note": "Same root cause as U033: ZDV future IT has no separate Art. 31a element; its text sits inside Art. 31, so Art. 31a appears missing."
     },
     {
       "kind": "trilingualRefMismatch",
@@ -757,7 +859,11 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_56"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_56",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "ZDV Art. 56 Abs. 1 Bst. p (new 2027) FR cites 'art. 8ter, al. 4' for 8cter and says 'renvoi' where DE/IT say 'rechtmässige Wegweisung'/'allontanamento legittimo'.",
+      "case": "CH-30"
     },
     {
       "kind": "labelMarkupDefect",
@@ -778,7 +884,8 @@
       ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_4"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/720/de#art_4",
+      "review": "editorial"
     },
     {
       "kind": "trilingualSubMismatch",
@@ -798,7 +905,10 @@
       ],
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/751/de#art_61",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "Duplicate of U001: future DE IdTVD-V Art. 61 Abs. 1 Bst. b 'Support für das Hoduflu' remains though 'a. und b.' are repealed (AS 2026 638); FR/IT omit it."
     },
     {
       "kind": "brokenIngress",
@@ -814,7 +924,10 @@
       "impact_type": "modified_act",
       "src_date_end": "2026-12-31",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "IAMV Ingress cites BPG Art. 27 Abs. 5 und 6; Abs. 6 (retrieval procedure) is repealed from 1.1.2027 by BG of 20.6.2025 (AS 2026 96)."
     },
     {
       "kind": "brokenIngress",
@@ -830,7 +943,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/124/de"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/124/de",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "PDV-ETH Ingress cites BPG Art. 27 Abs. 5 und 6; Abs. 6 is repealed from 1.1.2027 by BG of 20.6.2025 (AS 2026 96)."
     },
     {
       "kind": "brokenIngress",
@@ -846,7 +962,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/489/de"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/489/de",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "Inkraftsetzungsverordnung BPG für die Post rests on BPG Art. 39 Abs. 3 (continued Beamtengesetz rules), repealed from 1.1.2027 (AS 2026 96); its Art. 2 keeps BtG articles alive."
     },
     {
       "kind": "brokenIngress",
@@ -862,7 +981,10 @@
       "impact_type": "cross_act_unmodified_caller",
       "src_date_end": "",
       "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/333/de"
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/333/de",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "SR 172.222.15 (takeover of PUBLICA deficit debt) rests on Art. 19 Abs. 3 Publica-Gesetz, repealed with Art. 19-23 from 1.1.2027 (AS 2026 96); spent ordinance left in force."
     }
   ],
   "resolved_faults": [
@@ -8202,5 +8324,13 @@
       }
     ]
   },
-  "elapsed_sec": 74.44
+  "elapsed_sec": 74.44,
+  "introduced_by_review": {
+    "confirmed": 36,
+    "known": 0,
+    "not_an_error": 1,
+    "false_positive": 1,
+    "editorial": 4,
+    "lead": 0
+  }
 }

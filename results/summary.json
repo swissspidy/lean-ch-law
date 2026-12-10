@@ -162,9 +162,117 @@
   },
   "elapsed_sec": 67.09,
   "by_review": {
-    "lead": 488,
-    "known": 57,
-    "editorial": 152
+    "confirmed": 361,
+    "known": 66,
+    "not_an_error": 84,
+    "false_positive": 34,
+    "editorial": 152,
+    "lead": 0
+  },
+  "review_by_kind": {
+    "refToInactive": {
+      "confirmed": 139,
+      "known": 28,
+      "not_an_error": 22,
+      "false_positive": 4,
+      "substantive": 21
+    },
+    "trilingualRefMismatch": {
+      "confirmed": 97,
+      "known": 1,
+      "not_an_error": 19,
+      "false_positive": 0,
+      "substantive": 16
+    },
+    "danglingRef": {
+      "confirmed": 72,
+      "known": 22,
+      "not_an_error": 8,
+      "false_positive": 8,
+      "substantive": 5
+    },
+    "trilingualSubMismatch": {
+      "confirmed": 26,
+      "known": 3,
+      "not_an_error": 1,
+      "false_positive": 14,
+      "substantive": 8
+    },
+    "brokenIngress": {
+      "confirmed": 6,
+      "known": 0,
+      "not_an_error": 30,
+      "false_positive": 0,
+      "substantive": 0
+    },
+    "trilingualNumMismatch": {
+      "confirmed": 7,
+      "known": 0,
+      "not_an_error": 4,
+      "false_positive": 0,
+      "substantive": 4
+    },
+    "labelMarkupDefect": {
+      "confirmed": 0,
+      "known": 11,
+      "not_an_error": 0,
+      "false_positive": 0,
+      "substantive": 0
+    },
+    "trilingualArtMissing": {
+      "confirmed": 3,
+      "known": 1,
+      "not_an_error": 0,
+      "false_positive": 6,
+      "substantive": 0
+    },
+    "duplicateDesignation": {
+      "confirmed": 3,
+      "known": 0,
+      "not_an_error": 0,
+      "false_positive": 2,
+      "substantive": 0
+    },
+    "designationGap": {
+      "confirmed": 2,
+      "known": 0,
+      "not_an_error": 0,
+      "false_positive": 0,
+      "substantive": 0
+    },
+    "trilingualPenalMismatch": {
+      "confirmed": 2,
+      "known": 0,
+      "not_an_error": 0,
+      "false_positive": 0,
+      "substantive": 2
+    },
+    "trilingualNegFlip": {
+      "confirmed": 2,
+      "known": 0,
+      "not_an_error": 0,
+      "false_positive": 0,
+      "substantive": 0
+    },
+    "trilingualConjunctionFlip": {
+      "confirmed": 1,
+      "known": 0,
+      "not_an_error": 0,
+      "false_positive": 0,
+      "substantive": 1
+    },
+    "trilingualBoundFlip": {
+      "confirmed": 1,
+      "known": 0,
+      "not_an_error": 0,
+      "false_positive": 0,
+      "substantive": 1
+    }
+  },
+  "confirmed_by_significance": {
+    "substantive": 58,
+    "minor": 272,
+    "editorial": 31
   },
   "ref_date": "2026-12-08",
   "active_federal_total": 2137,

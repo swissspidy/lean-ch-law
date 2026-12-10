@@ -22,15 +22,45 @@ INTERNAL_FAULT_FIELDS = ("sub_gaps",)
 EDITORIAL_KINDS = frozenset({"labelMarkupDefect", "punctuation", "staleName", "expired"})
 
 
-def review_tier(f: dict, resolved_sites: set[str]) -> str:
-    """How a reader should weigh a finding: 'known' when Fedlex already notes it in a footnote of the citing
-    provision or a scheduled consolidation already fixes it, 'editorial' for markup and wording-only issues,
-    otherwise 'lead' (an unreviewed detector finding)."""
-    if "Fedlex already flags" in f.get("detail", "") or f.get("site") in resolved_sites:
+# Hand review of every non-editorial detector finding (live and upcoming): each was read in DE/FR/IT against the
+# Fedlex XML, its footnotes, the target act and the scheduled consolidations. verdict is one of confirmed /
+# false_positive / not_an_error / known; significance is substantive / minor / editorial (none when not an error).
+HAND_REVIEWS = json.loads((ROOT / "tools/hand_reviews.json").read_text(encoding="utf-8"))
+HAND_VERDICTS = ("confirmed", "known", "not_an_error", "false_positive")
+REVIEW_TIERS = HAND_VERDICTS + ("editorial", "lead")
+
+
+def fault_key(f: dict) -> tuple[str, str, str]:
+    return (f["kind"], f["site"], f.get("detail", ""))
+
+
+def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
+    """Automatic weighting of a finding that has no hand verdict: 'known' when Fedlex already notes it in a
+    footnote of the citing provision or a scheduled consolidation fixes this very finding, 'editorial' for markup
+    and wording-only issues, otherwise 'lead' (an unreviewed detector finding)."""
+    if "Fedlex already flags" in f.get("detail", "") or fault_key(f) in resolved_keys:
         return "known"
     if f["kind"] in EDITORIAL_KINDS or (f["kind"] == "brokenIngress" and f.get("basis") == "mechanical"):
         return "editorial"
     return "lead"
+
+
+def apply_review(f: dict, auto: str, hand: dict | None, case_id: str | None = None) -> None:
+    """Set f['review'] (one of REVIEW_TIERS) plus, for hand-reviewed findings, significance and a one-line note.
+    A finding written up as a verified case counts as confirmed."""
+    f["review"] = auto
+    if hand:
+        f["review"] = hand["verdict"]
+        f["significance"] = hand["significance"]
+        f["review_note"] = hand["note"]
+    if case_id and f["review"] in ("lead", "confirmed"):
+        f["review"], f["case"] = "confirmed", case_id
+        f.setdefault("significance", "substantive")
+
+
+def case_index(cases: list[dict]) -> dict[tuple[str, str], str]:
+    """Verified cases by (SR, article eId), taken from the anchor of each case's Fedlex link."""
+    return {(c["sr"], c["fedlex"].split("#", 1)[1]): c["id"] for c in cases if "#" in c["fedlex"]}
 
 
 def main():
@@ -55,10 +85,35 @@ def main():
 
     fut_path = ROOT / "results/future_amendments.json"
     future = json.loads(fut_path.read_text(encoding="utf-8")) if fut_path.exists() else {}
-    resolved_sites = {r["site"] for r in future.get("resolved_faults", [])}
+    resolved_keys = {fault_key(r) for r in future.get("resolved_faults", [])}
+    hand = {(h["scope"],) + fault_key(h): h for h in HAND_REVIEWS}
+    live_cases = case_index([c for c in FEATURED if c.get("where") != "upcoming"])
     for f in raw:
-        f["review"] = review_tier(f, resolved_sites)
-    summary["by_review"] = {t: sum(f["review"] == t for f in raw) for t in ("lead", "known", "editorial")}
+        auto = review_tier(f, resolved_keys)
+        case_id = live_cases.get((f["sr"], f.get("art_eid", ""))) if auto != "editorial" else None
+        apply_review(f, auto, hand.get(("live",) + fault_key(f)), case_id)
+    summary["by_review"] = {t: sum(f["review"] == t for f in raw) for t in REVIEW_TIERS}
+    by_kind: dict[str, dict[str, int]] = {}
+    for f in raw:
+        if f["review"] in HAND_VERDICTS:
+            row = by_kind.setdefault(f["kind"], {v: 0 for v in HAND_VERDICTS + ("substantive",)})
+            row[f["review"]] += 1
+            row["substantive"] += f["review"] == "confirmed" and f.get("significance") == "substantive"
+    summary["review_by_kind"] = dict(sorted(by_kind.items(), key=lambda kv: -sum(kv[1][v] for v in HAND_VERDICTS)))
+    summary["confirmed_by_significance"] = {
+        s: sum(f["review"] == "confirmed" and f.get("significance") == s for f in raw)
+        for s in ("substantive", "minor", "editorial")
+    }
+    if future:
+        upcoming_cases = case_index([c for c in FEATURED if c.get("where") == "upcoming"])
+        for f in future.get("introduced_faults", []):
+            auto = "editorial" if f["kind"] in EDITORIAL_KINDS else "lead"
+            case_id = upcoming_cases.get((f["sr"], f.get("art_eid", ""))) if auto != "editorial" else None
+            apply_review(f, auto, hand.get(("upcoming",) + fault_key(f)), case_id)
+        future["introduced_by_review"] = {
+            t: sum(f["review"] == t for f in future["introduced_faults"]) for t in REVIEW_TIERS
+        }
+        fut_path.write_text(json.dumps(future, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Export clean faults.json & faults.csv
     (ROOT / "results/faults.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -67,7 +122,7 @@ def main():
     with (ROOT / "results/faults.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["review", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote"],
+            fieldnames=["review", "significance", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote"],
         )
         w.writeheader()
         for f in raw:

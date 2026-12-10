@@ -547,3 +547,36 @@ def test_f18_req_21_1_to_21_3_readme_table_provenance_fixed(readme_text):
     assert "ru 1989 212" not in row40.lower(), (
         f"README.md CH-40 row still cites unverified RU 1989 212 provenance: {row40!r}"
     )
+
+
+def test_hand_reviews_cover_every_non_editorial_finding(faults_public):
+    """Every non-editorial finding (live and upcoming) carries a hand verdict, a significance and a note; no stale
+    review entries point at findings the detectors no longer produce."""
+    import json
+
+    root = Path(__file__).resolve().parent.parent
+    reviews = json.loads((root / "tools/hand_reviews.json").read_text(encoding="utf-8"))
+    future = json.loads((root / "results/future_amendments.json").read_text(encoding="utf-8"))
+    verdicts = {"confirmed", "known", "not_an_error", "false_positive"}
+    for h in reviews:
+        assert h["scope"] in ("live", "upcoming")
+        assert h["verdict"] in verdicts, h
+        assert h["significance"] in ({"none"} if h["verdict"] in ("not_an_error", "false_positive") else {"substantive", "minor", "editorial"}), h
+        assert h["note"].strip(), h
+    keys = {(h["scope"], h["kind"], h["site"], h["detail"]) for h in reviews}
+    assert len(keys) == len(reviews), "duplicate hand reviews"
+    live = {("live", f["kind"], f["site"], f["detail"]) for f in faults_public}
+    upcoming = {("upcoming", f["kind"], f["site"], f["detail"]) for f in future["introduced_faults"]}
+    assert keys <= live | upcoming, f"stale hand reviews: {sorted(keys - live - upcoming)[:5]}"
+    for f in faults_public + future["introduced_faults"]:
+        assert f["review"] != "lead", f"unreviewed finding: {f['site']} {f['kind']}"
+        if f["review"] != "editorial" and f["review"] in verdicts and not f.get("case") and "Fedlex already flags" not in f["detail"]:
+            assert f.get("review_note") or f["review"] == "known", f["site"]
+
+
+def test_verified_cases_count_as_confirmed(faults_public, featured_data):
+    """A finding inside the article of a live verified case is marked confirmed and linked to that case."""
+    linked = {f["case"] for f in faults_public if f.get("case")}
+    assert all(f["review"] == "confirmed" for f in faults_public if f.get("case"))
+    live_ids = {c["id"] for c in featured_data if c.get("where") != "upcoming"}
+    assert linked <= live_ids and len(linked) >= 15
