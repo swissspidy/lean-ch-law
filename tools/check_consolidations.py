@@ -35,6 +35,7 @@ Usage:
 """
 
 import argparse
+import collections
 import concurrent.futures
 import hashlib
 import json
@@ -70,7 +71,7 @@ JOLUX = "PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>\
 
 # An instruction leaf that enacts nothing in this language ("Betrifft nur den französischen Text").
 LANG_ONLY_RE = re.compile(
-    r"^(betrifft nur|betrifft lediglich|ne concerne que|concerne (?:uniquement|seulement)|"
+    r"^(?:(?:\.\.\.|…)\s*)?(?:(?:und|et|e)\s+\d+[a-z]*\s+)?(betrifft nur|betreffen nur|betrifft lediglich|ne concerne(?:nt)? que|concerne (?:uniquement|seulement)|"
     r"concerne(?:rne)? (?:soltanto|unicamente|solo)|riguarda (?:soltanto|unicamente|solo))\b",
     re.IGNORECASE,
 )
@@ -78,7 +79,7 @@ REPEAL_RE = re.compile(r"^(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORE
 REPEAL_TAIL_RE = re.compile(r"(?:^|\s)(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORECASE)
 OMITTED_RE = re.compile(r"^[0-9a-z]{0,6}\s*[.…\s]*$")  # "…", "7...": a unit left out of the quotation
 # A unit an instruction only renumbers ("Bisheriger Abs. 1quater"): its text is the old one, not quoted.
-RENUMBER_RE = re.compile(r"^(bisherige[rs]?|ancien(?:ne)?|ex|attuale|previgente)\s+(abs|al|cpv|art|bst|let|lett|ziff|ch|n)\b",
+RENUMBER_RE = re.compile(r"^(bisherige[rs]?|ancien(?:ne)?|ex|attuale|previgente)(?:\s+|-)(abs|al|cpv|art|bst|let|lett|ziff|ch|n)\b",
                          re.IGNORECASE)
 # An instruction that replaces a term throughout the act ("Ersatz eines Ausdrucks"): its changes are not
 # localised by the instruction, so a step with one is not checked for unexplained changes in that language.
@@ -219,7 +220,7 @@ SELECT ?lang ?url WHERE {{ <{oc}> jolux:isRealizedBy ?e . ?e jolux:language ?lan
 def norm_text(s: str) -> str:
     s = unicodedata.normalize("NFKC", s)
     s = s.replace("[tab]", " ").replace("’", "'").replace("‘", "'").replace("`", "'")
-    s = s.replace("« ", "«").replace(" »", "»")
+    s = s.replace("« ", "«").replace(" »", "»").replace("‐", "-").replace("‑", "-")  # hyphen variants
     s = re.sub(r"[    ]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", s)  # 23 040 -> 23040 (also "10 980francs")
@@ -231,6 +232,8 @@ def norm_text(s: str) -> str:
     return s
 
 
+ENTRY_DATES_RE = re.compile(r"(?:Datum des Inkrafttretens|Date de l[’']entrée en vigueur|"
+                            r"Data dell[’']entrata in vigore)\s*:", re.IGNORECASE)
 INLINE_TAGS = {A + t for t in ("inline", "i", "b", "u", "span")}  # not <sup>: it carries labels
 
 
@@ -247,12 +250,16 @@ def own_text(e: ET.Element, skip_heading: bool = False) -> str:
     def walk(x: ET.Element, top: bool):
         inline = not top and x.tag in INLINE_TAGS
         if not top:
-            if (x.tag in (A + "authorialNote", A + "num", A + "subheading") or x.get("eId")
+            if x.tag == A + "num" and re.search(r"\d{1,2}\.\d{1,2}\.\d{4}", "".join(x.itertext())):
+                pass  # a table row's period set as an item label ("vom 1.1.2027 bis 31.12.2028"): text
+            elif (x.tag in (A + "authorialNote", A + "num", A + "subheading") or x.get("eId")
                     or (skip_heading and x.tag == A + "heading")):
                 add(x.tail, False)
                 return
         add(x.text, inline)
         for c in x:
+            if c.tag == A + "p" and ENTRY_DATES_RE.match("".join(c.itertext()).strip()):
+                break  # the act's table of commencement dates, which Fedlex sets inside the last article
             walk(c, False)
         if not top:
             add(x.tail, inline)
@@ -301,19 +308,63 @@ def running_text(leaves: dict[str, str]) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def restructured(bl: dict[str, str], al: dict[str, str]) -> bool:
+    """Whether an article was only split into units differently: other units, the same words. Older
+    consolidations keep several paragraphs in one unit with their labels run into the text, and put text that
+    follows a list into the paragraph before the list, so the order of the running text can differ too."""
+    if set(bl) == set(al):
+        return False
+    words = lambda l: collections.Counter(running_text(l).split())  # noqa: E731
+    return words(bl) == words(al)
+
+
+def relabelled_units(bl: dict[str, str], al: dict[str, str]) -> set[str]:
+    """Top-level units (paragraphs) whose sub-units differ but whose words are the same: a list relabelled
+    ("a., b., c." set as bullets) or regrouped, the text unchanged."""
+    out = set()
+    tops = {p.split("/")[0] for p in set(bl) | set(al) if p != "heading"}
+    for t in tops:
+        bp = {p: x for p, x in bl.items() if p.split("/")[0] == t}
+        ap = {p: x for p, x in al.items() if p.split("/")[0] == t}
+        if bp and ap and set(bp) != set(ap) and \
+                collections.Counter(running_text(bp).split()) == collections.Counter(running_text(ap).split()):
+            out.add(t)
+    return out
+
+
+# "et 3....", "a 4...", "e. e f....", "b.–c....": a consolidation's stand-in for units it does not show
+PLACEHOLDER_RE = re.compile(r"^(?:(?:\.\.\.|…)\s*)?(?:(?:et|e|à|a|und|bis|–|-)\s*)?[0-9a-z]{0,6}\.?"
+                            r"(?:\s*(?:et|e|à|a|und|–|-)\s*[0-9a-z]{0,6}\.?)?\s*(?:\.{2,}|…)?\.?$")
+
+
+def placeholder(t: str) -> bool:
+    return bool(OMITTED_RE.match(t) or PLACEHOLDER_RE.match(t))
+
+
+def fold_caps(t: str) -> str:
+    """Text with accents dropped from capital letters, which older French texts leave out ("A l'art." ->
+    "À l'art.", "Etat" -> "État")."""
+    return "".join(unicodedata.normalize("NFD", c)[0] if c.isupper() else c for c in t)
+
+
 def num_text(e: ET.Element | None) -> str:
     """Text of a `<num>` element without its footnotes."""
     if e is None:
         return ""
-    out = [e.text or ""]
-    for c in e:
-        if c.tag != A + "authorialNote":
-            out.append("".join(c.itertext()))
-        out.append(c.tail or "")
+    out: list[str] = []
+
+    def walk(x: ET.Element):
+        out.append(x.text or "")
+        for c in x:
+            if c.tag != A + "authorialNote":  # also inside a <ref> wrapping the label
+                walk(c)
+            out.append(c.tail or "")
+
+    walk(e)
     return "".join(out)
 
 
-ART_NUM_RE = re.compile(r"^\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|"
+ART_NUM_RE = re.compile(r"^\d+(?!\d)[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|"
                         r"undecies|duodecies|terdecies|quaterdecies|quindecies|sexdecies|septdecies)?(?![a-z])")
 
 
@@ -373,6 +424,11 @@ def parse_consolidation(path: Path) -> dict:
     for art in root.iter(A + "article"):
         eid = art.get("eId") or ""
         num = art_num_norm(num_text(art.find(A + "num")))
+        m = re.search(r"(?:^|/)art_([0-9a-z_]+)$", eid)
+        if m and re.match(r"^\d+[a-z]*[a-zà-ÿ]{4}", num) and ART_NUM_RE.fullmatch(art_num_norm(m.group(1).replace("_", ""))):
+            # a footnote run into the label right after the number ("2Nouvelle teneur selon …"): the
+            # element id still carries the number ("art_7_8" of "Art. 7 und 8" is not such a case)
+            num = art_num_norm(m.group(1).replace("_", ""))
         if not eid or not num or eid.startswith("mod_"):
             continue
         # transitional provisions of amendments repeat article numbers: the main text (first) wins
@@ -437,6 +493,12 @@ def ref_coverage(ref_text: str) -> tuple[str, bool, list[str]]:
     return art, whole, paths
 
 
+# "Mit Inkrafttreten des vorliegenden Gesetzes lautet Artikel 18 der Änderung vom 20. Juni 2025 …",
+# "À l'entrée en vigueur de la présente loi, l'art. 18 … a la teneur suivante"
+COORD_INTRO_RE = re.compile(r"\b(?:der Änderung vom|de la modification du|della modifica del|inkrafttreten|"
+                            r"entrée en vigueur|entrata in vigore)\b.*"
+                            r"\b(?:lautet|lauten|a la teneur|ont la teneur|ha il tenore|hanno il tenore)\b",
+                            re.IGNORECASE | re.DOTALL)
 AMEND_INTRO_RE = re.compile(r"(geändert|ergänzt|modifiée?s?|complétée?s?|modificat[oaie]|completat[oaie])", re.IGNORECASE)
 
 
@@ -469,7 +531,11 @@ def mods_by_act(scope: ET.Element) -> list[tuple[str, ET.Element]]:
             return
         if e.tag == A + "p":
             txt = "".join(e.itertext())
-            if AMEND_INTRO_RE.search(txt) and not e.findall(".//" + A + "mod"):
+            if COORD_INTRO_RE.search(txt) and not e.findall(".//" + A + "mod"):
+                # a coordination provision rewrites a provision of a pending amendment of the act, not the act
+                # as in force: what follows is no instruction for its consolidation
+                cur = "(coordination)"
+            elif AMEND_INTRO_RE.search(txt) and not e.findall(".//" + A + "mod"):
                 cur = rs_of(e) or cur
         for c in e:
             walk(c)
@@ -505,6 +571,131 @@ def section_articles(ref_text: str) -> list[str]:
         elif re.match(r"^\d+[a-z]*(?:bis|ter|quater)?$", piece.strip()):
             out.append(art_num_norm(piece))
     return out
+
+
+MONTHS = {m: i + 1 for i, names in enumerate([
+    ("januar", "janvier", "gennaio"), ("februar", "février", "febbraio"), ("märz", "mars", "marzo"),
+    ("april", "avril", "aprile"), ("mai", "mai", "maggio"), ("juni", "juin", "giugno"),
+    ("juli", "juillet", "luglio"), ("august", "août", "agosto"), ("september", "septembre", "settembre"),
+    ("oktober", "octobre", "ottobre"), ("november", "novembre", "novembre"),
+    ("dezember", "décembre", "dicembre")]) for m in names}
+_DATE = r"(\d{1,2})(?:\.|er|°)?\s+([a-zäöüéû]+)\s+(\d{4})"
+# "die Artikel 53 Absatz 1 Buchstabe b, 80a–81e und 118c Absatz 3 am 1. Januar 2028",
+# "les art. 53, al. 1, let. b, et 118c, al. 3, le 1er janvier 2028", "gli articoli 53 … il 1° gennaio 2028"
+STAGED_RE = re.compile(r"\b(?:die\s+|les\s+|l[’']|gli\s+)?(?:artikel|art\.|articles?|articoli|articolo)\s+"
+                       r"(\d[^;]*?)\s*,?\s*(?:treten\s+|tritt\s+|entrent en vigueur\s+|entre en vigueur\s+|"
+                       r"entrano in vigore\s+|entra in vigore\s+)?(?<![a-zà-ÿ])(?:am|le|il)\s+" + _DATE,
+                       re.IGNORECASE)  # "Absatz 3am 1. Januar": the text of two elements run together
+COMMENCE_RE = re.compile(r"in kraft|en vigueur|in vigore", re.IGNORECASE)
+_QUAL = r"(?:absatz|abs\.|buchstabe|bst\.|ziffer|ziff\.|al\.|alinéa|let\.|lettre|ch\.|cpv\.|capoverso|lett\.|lettera|n\.)"
+
+
+def iso_date(d: str, month: str, y: str) -> str | None:
+    m = MONTHS.get(month.lower())
+    return f"{y}-{m:02d}-{int(d):02d}" if m else None
+
+
+def staged_units(oc_path: Path, order: list[str]) -> list[tuple[str, str, str]]:
+    """(date, article, path) for the provisions an amending act puts into force at a date of their own
+    ("Diese Verordnung tritt wie folgt in Kraft: a. die Artikel … und 118c Absatz 3 am 1. Januar 2028;
+    b. die übrigen Bestimmungen am 1. Januar 2027"). Path "" is the whole article; `order` (the article
+    numbers of the consolidation in document order) expands ranges such as "80a–81e"."""
+    root = ET.parse(oc_path).getroot()
+    out: list[tuple[str, str, str]] = []
+    for e in root.iter():
+        if e.tag not in (A + "p", A + "blockList", A + "paragraph", A + "content") or e.find(".//" + A + "mod") is not None:
+            continue
+        txt = norm_text("".join(e.itertext()))
+        if not COMMENCE_RE.search(txt) or len(txt) > 2000:
+            continue
+        for m in STAGED_RE.finditer(txt):
+            date = iso_date(*m.group(2, 3, 4))
+            if not date:
+                continue
+            for art, path in commenced_units(m.group(1), order):
+                if (date, art, path) not in out:
+                    out.append((date, art, path))
+    return out
+
+
+# "Diese Verordnung tritt unter Vorbehalt der Absätze 2 und 3 am 1. Januar 2025 in Kraft", "La présente
+# ordonnance entre en vigueur le 1er janvier 2025, sous réserve des al. 2 et 3"
+MAIN_COMMENCE_RE = re.compile(r"\b(?:verordnung|gesetz|beschluss|bundesbeschluss|erlass|änderung|ordonnance|loi|arrêté|"
+                              r"modification|ordinanza|legge|decreto|modifica)\b[^;]{0,120}?(?<![a-zà-ÿ])(?:am|le|il)\s+"
+                              + _DATE, re.IGNORECASE)
+
+
+def main_commencement(oc_path: Path) -> str | None:
+    """The date at which an amending act commences as a whole, save the provisions `staged_units` lists."""
+    root = ET.parse(oc_path).getroot()
+    for e in root.iter():
+        if e.tag not in (A + "p", A + "content", A + "paragraph") or e.find(".//" + A + "mod") is not None:
+            continue
+        txt = norm_text("".join(e.itertext()))
+        if len(txt) > 2000 or not COMMENCE_RE.search(txt):
+            continue
+        if (m := MAIN_COMMENCE_RE.search(txt)) and (d := iso_date(*m.group(1, 2, 3))):
+            return d
+    return None
+
+
+def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
+    """The units of a list such as "53 Absatz 1 Buchstabe b, 76 Absatz 3bis, 80a–81e und 118c Absatz 3" or
+    "53, al. 1, let. b, et 118c, al. 3". A comma starts a new article unless a qualifier follows it ("al. 1");
+    a bare paragraph number joined by "und"/"et"/"e" continues the paragraph list ("Absatz 2 und 3"). A
+    range stays one unit "80a–81e", matched by `in_units`."""
+    # "2e 43": norm_text joins a short word to the number before it ("Art. 65 a" -> "65a")
+    # the list goes on with annex points ("…, 115h Absatz 2, Anhang 1 Ziffern 1.1, 2.1.1"): not articles
+    lst = re.split(r"(?:,|\bund\b|\bsowie\b|\bet\b|\be\b)?\s*(?:l[’']|les\s+|gli\s+)?\b(?:anh[aä]nge?|annexes?|allegat[oi])\b",
+                   lst, maxsplit=1, flags=re.IGNORECASE)[0]
+    parts = re.split(r"\s*(,|\bund\b|\bsowie\b|\bet\b|\be\b|(?<=\d)(?:et|e)(?=\s+\d))\s*", lst.strip())
+    groups: list[list[str]] = []   # [article or range, qualifiers]
+    joiner = ","
+    for k, piece in enumerate(parts):
+        if k % 2:
+            joiner = piece.lower()
+            continue
+        piece = piece.strip()
+        if not piece:
+            continue
+        if re.match(_QUAL, piece, re.IGNORECASE) and groups:
+            groups[-1][1] += " " + piece
+        elif (re.fullmatch(r"\d(?:\s*(?:bis|ter|quater))?", piece) and groups and joiner in ("und", "et", "e", "sowie")
+              and re.search(r"(?:absatz|abs\.|al\.|alinéa|cpv\.|capoverso)\s*\d+\s*(?:bis|ter|quater)?"
+                            r"(?:\s+und\s+\d+\s*(?:bis|ter|quater)?)*$", groups[-1][1], re.IGNORECASE)):
+            groups[-1][1] += " und " + piece     # "Absatz 2 und 3"
+        elif (r := re.fullmatch(r"(\d+[a-z]*)\s*(?:[–-]|\bà\b|\ba\b)\s*(\d+[a-z]*)", piece)):
+            groups.append([art_num_norm(r.group(1)) + "–" + art_num_norm(r.group(2)), ""])
+        elif (m := re.match(r"^(\d+[a-z]*(?:\s*(?:bis|ter|quater|quinquies|sexies)\b)?)\s*(.*)$", piece,
+                            re.IGNORECASE)):
+            groups.append([art_num_norm(m.group(1)), m.group(2)])
+    out: list[tuple[str, str]] = []
+    for art, qual in groups:
+        paths = [x for x in ref_coverage("Art. " + art + " " + qual)[2] if x != "heading"] if qual and "–" not in art else []
+        out += [(art, x) for x in paths] or [(art, "")]
+    return out
+
+
+LATIN = ["", "bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "decies"]
+
+
+def art_key(art: str) -> tuple:
+    """Natural order of article numbers: 80 < 80a < 80b < 81 < 81a."""
+    m = re.match(r"^(\d+)([a-z]?)((?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)$", art)
+    return (int(m.group(1)), m.group(2), LATIN.index(m.group(3))) if m else (10 ** 9, art, 0)
+
+
+def in_units(art: str, path: str, units: list[tuple[str, str]]) -> bool:
+    """Whether (art, path) lies in one of the units: a whole article, a part and what is below it, or a
+    range of articles."""
+    for a, p in units:
+        if "–" in a:
+            lo, hi = a.split("–", 1)
+            if art_key(lo) <= art_key(art) <= art_key(hi):
+                return True
+        elif a == art and (not p or path == p or path.startswith(p + "/")):
+            return True
+    return False
 
 
 def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
@@ -550,6 +741,15 @@ def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
                 entry["targets"].append({"art": listed, "whole": True, "paths": [], "leaves": {}})
         elif art:
             leaves = mod_leaves(qs) if qs is not None else {}
+            body = [k for k in leaves if k != "heading"]
+            named = [x for x in paths if x != "heading"]
+            if (named and body and all(REPEAL_RE.match(leaves[k]) for k in body) and set(body) != set(named)
+                    and not OTHER_ART_RE.search(ref_text)):
+                # "Art. 125 Bst. a und c Aufgehoben": the one quoted line repeals each unit the reference names
+                leaves = {x: leaves[body[0]] for x in named}
+            elif paths == ["heading"] and len(body) == 1 and "heading" not in leaves:
+                # "Art. 96 Sachüberschrift": the quoted line is the new heading, not body text
+                leaves = {"heading": leaves[body[0]]}
             entry["targets"].append({"art": art, "whole": whole or not (leaves or paths), "paths": paths,
                                      "leaves": leaves})
         mods.append(entry)
@@ -565,8 +765,63 @@ def mod_leaves(qs: ET.Element) -> dict[str, str]:
     for e in qs.iter():
         m = re.search(r"(?:^|/)mod_[^/]*/(.+)$", e.get("eId") or "")
         if m:
-            leaves[path_of(m.group(1))] = own_text(e)
-    return {p: t for p, t in leaves.items() if t}
+            path = path_of(m.group(1))
+            content = e.find(A + "content")
+            ps = [x for x in content.findall(A + "p") if not x.get("eId")] if content is not None else []
+            if len(ps) >= 2 and TRAILING_TITLE_RE.match(norm_text("".join(ps[-1].itertext()))):
+                # the title of the next section quoted after the last paragraph ("Section 3 Obligations …")
+                ps[-1].set("eId", "next-title")
+            while (head := run_in_heading(e)) is not None:
+                # marginal headings set as the first lines of the quoted text ("A. Principe", "I. Effets"):
+                # the last one is the article's own
+                leaves["heading"] = norm_text("".join(head.itertext()))
+                head.set("eId", "heading")  # own_text leaves out sub-elements with an eId of their own
+            txt = own_text(e)
+            if (sfx := LATIN_SUFFIX_RE.match(txt)) and re.search(r"(?:^|/)\d+$", path):
+                # "<num>5</num><p><sup>quater</sup> L'OFAG …": the paragraph's number split by the markup
+                path, txt = path + sfx.group(1).lower(), txt[sfx.end():]
+            leaves[path] = txt
+    # a structural title quoted as a numbered unit ("2. Abschnitt: Registrierung …"): not article text
+    return {p: t for p, t in leaves.items() if t and not STRUCT_TITLE_RE.match(t)}
+
+
+LATIN_SUFFIX_RE = re.compile(r"^(bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\s+(?=\S)")
+RUNIN_RENUMBER_RE = re.compile(r"\s+\d+\s*(?:bis|ter|quater|quinquies)?\s+(?:bisherige[rs]?|ancien(?:ne)?|ex|attuale|"
+                               r"previgente)(?:\s+|-)(?:abs|al|cpv)\b.*$", re.IGNORECASE)
+LETTER_REF_RE = re.compile(r"\b(?:bst|let|lett)\.", re.IGNORECASE)
+
+
+def listed_item_applied(enacted: str, got: str) -> tuple[str, str] | None:
+    """For an instruction replacing one item of a list ("Abs. 1 Bst. j") whose units neither the amending act
+    nor the consolidation mark up (the introductory sentence and the item quoted as one running text): the
+    fingerprints of a match if the consolidation starts with the same introductory sentence and carries the
+    quoted item."""
+    intro, sep, item = enacted.partition(":")
+    if not sep or not item.strip():
+        return None
+    k, g = leaf_key(item.strip()), leaf_key(got)
+    if g.startswith(leaf_key(intro + ":")) and k and k in g:
+        return fp(leaf_key(enacted)), fp(leaf_key(enacted))
+    return None
+
+
+STRUCT_TITLE_RE = re.compile(r"^(?:kapitel|abschnitt|titel|teil|chapitre|section|titre|partie|capitolo|"
+                             r"sezione|titolo|parte)\s*:", re.IGNORECASE)
+# a second article in one reference ("Art. 39 Abs. 2 und 3 sowie 41 Abs. 1–3")
+OTHER_ART_RE = re.compile(r"(?:sowie|,|\bund|\bet|\be|nonché)\s+\d+[a-z]*\s*,?\s*(?:abs\.|al\.|cpv\.)", re.IGNORECASE)
+TRAILING_TITLE_RE = re.compile(r"^(?:\d+\.\s*)?(?:kapitel|abschnitt|titel|chapitre|section|titre|capitolo|"
+                               r"sezione|titolo)\s+\d+[a-z]*\s*:?\s+\S", re.IGNORECASE)
+RUN_IN_HEADING_RE = re.compile(r"^(?:[IVXLC]+|[A-Z]|[a-z]|\d+)\.\s+\S[^.;:]{0,100}$")
+
+
+def run_in_heading(e: ET.Element) -> ET.Element | None:
+    """The first `<p>` of a quoted unit's content when it is a structural heading and more text follows:
+    the label and title of a section heading that sits above a single-paragraph article ("C. Übersetzung")."""
+    content = e.find(A + "content")
+    ps = [p for p in content.findall(A + "p") if not p.get("eId")] if content is not None else []
+    if len(ps) >= 2 and RUN_IN_HEADING_RE.match(norm_text("".join(ps[0].itertext()))):
+        return ps[0]
+    return None
 
 
 def qs_has_no_text(mod: ET.Element) -> bool:
@@ -680,7 +935,7 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
 
         uncertain: set[str] = set()   # articles an unreadable source changes: not compared
         assumed: list[tuple[str, str]] = []  # coverage not taken from a parsed instruction
-        readable: list[tuple[str, str, list[dict]]] = []
+        readable: list[tuple[str, str, list[dict], set[str] | None, Path]] = []
         for src in sources:
             m = re.match(r"(.*?)/((?:lvl|annex|disp|sec|art|chap|tit|ch|part|point|maintext|text)(?:_.*)?)$", src)
             oc, frag = (m.group(1), m.group(2)) if m else (src, "")
@@ -704,15 +959,38 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         assumed.append((art, ""))
                         uncertain.add(art)
                 continue
-            readable.append((oc, src, mods, arts))
+            readable.append((oc, src, mods, arts, ocp))
         candidates: dict[tuple[str, str], list[dict]] = {}
-        for oc, src, mods, arts in readable:
+        order = list(dict.fromkeys(list(before) + list(after)))
+        for oc, src, mods, arts, ocp in readable:
+            # provisions this act puts into force after this step: not yet part of this consolidation
+            staged = staged_units(ocp, order)
+            later = [(a, p) for d, a, p in staged if d > nxt]
+            # a later stage of an act whose other provisions commenced before: only that stage's units
+            now = [(a, p) for d, a, p in staged if d == nxt]
+            main = main_commencement(ocp) if now else None
+            only = now if main and main < nxt else None
             for mod in mods:
                 global_replace |= mod["global"]
                 for t in mod["targets"]:
                     art = t["art"]
                     if arts is not None and arts and art not in arts:
                         continue  # an instruction of this act that takes effect at another date
+                    if in_units(art, "", later):
+                        continue  # the whole article commences later
+                    if only is not None:
+                        if not any(a == art or "–" in a for a, _ in only) or not (
+                                in_units(art, "", only) or any(in_units(art, p, only) for p in t["paths"])):
+                            continue  # commenced at an earlier date
+                        if not in_units(art, "", only):
+                            t = {**t, "paths": [p for p in t["paths"] if in_units(art, p, only)],
+                                 "leaves": {p: x for p, x in t["leaves"].items() if in_units(art, p, only)},
+                                 "whole": False}
+                    if later:
+                        t = {**t, "paths": [p for p in t["paths"] if not in_units(art, p, later)],
+                             "leaves": {p: x for p, x in t["leaves"].items() if not in_units(art, p, later)}}
+                        if any(a == art for a, _ in later):
+                            t["whole"] = False  # part of it commences later: only the rest is covered now
                     cons_art = after.get(art)
                     cons_leaves = cons_art["leaves"] if cons_art else {}
                     if not t["leaves"] and not mod.get("repeal") and art not in uncertain:
@@ -742,10 +1020,15 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                             continue  # headings and unnumbered heading lines: covered, not compared
                         if not txt or OMITTED_RE.match(txt) or LANG_ONLY_RE.match(txt) or RENUMBER_RE.match(txt):
                             continue
+                        # "… vor. 1 bis Bisheriger Abs. 1": a renumbered unit run into the quoted one keeps its old text
+                        txt = RUNIN_RENUMBER_RE.sub(" …", txt)
                         cpath = path
                         if cpath not in cons_leaves and cpath + "/intro" in cons_leaves:
                             cpath = cpath + "/intro"  # an introductory sentence quoted without its list
                             targets.append((art, cpath))
+                        if cpath not in cons_leaves and cpath.endswith("/intro") and cpath[:-6] in cons_leaves:
+                            # the list it introduces is set as a table: unit and introduction are one text
+                            cpath, txt = cpath[:-6], txt + " …"
                         got = cons_leaves.get(cpath)
                         expected, actual = leaf_fingerprints(txt, got)
                         if expected != actual and cpath not in cons_leaves:
@@ -757,6 +1040,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                                         leaf_fingerprints(bare, otxt)[1] == leaf_fingerprints(bare, otxt)[0]:
                                     cpath, got, actual = opath, otxt, expected
                                     break
+                        if expected != actual and got and LETTER_REF_RE.search(mod["ref"]) and \
+                                (pair := listed_item_applied(txt, got)):
+                            expected, actual = pair  # a list quoted and consolidated as running text
                         candidates.setdefault((art, cpath), []).append(
                             {"art": art, "path": cpath, "expected": expected, "actual": actual,
                              "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": excerpt(txt), "got": excerpt(got or "")})
@@ -770,18 +1056,22 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         for art in sorted(set(before) | set(after)):
             bl = before.get(art, {}).get("leaves", {})
             al = after.get(art, {}).get("leaves", {})
-            if bl and running_text(bl) == running_text(al) and same_heading(bl, al):
+            if bl and same_heading(bl, al) and (running_text(bl) == running_text(al) or restructured(bl, al)):
                 continue  # the same text split into units differently (a paragraph run into the one before)
+            relabelled = relabelled_units(bl, al)
             for path in sorted(set(bl) | set(al)):
                 b, a = bl.get(path), al.get(path)
                 if path == "heading" and headings_equal(b, a):
                     continue
+                if path.split("/")[0] in relabelled:
+                    continue  # a paragraph whose list was only labelled differently ("a." -> "–")
                 if b is not None and a is not None and (leaf_key(b) == leaf_key(a) or editorially_equal(b, a)
-                                                        or editorially_equal(a, b)):
+                                                        or editorially_equal(a, b)
+                                                        or fold_caps(leaf_key(b)) == fold_caps(leaf_key(a))):
                     continue
-                if b is None and a is not None and REPEAL_RE.match(a):
-                    continue
-                if OMITTED_RE.match(b or "") and OMITTED_RE.match(a or ""):
+                if (b is None and a is not None and REPEAL_RE.match(a)) or (a is None and b and REPEAL_RE.match(b)):
+                    continue  # a repealed unit shown as such, or no longer shown
+                if placeholder(b or "") and placeholder(a or ""):
                     continue  # placeholders and stray empty units on both sides
                 changes.append({"art": art, "path": path, "before": excerpt(b or ""), "after": excerpt(a or "")})
         step["langs"][lang] = {"targets": sorted(set(targets)), "assumed": sorted(set(assumed)),
