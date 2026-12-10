@@ -1,0 +1,225 @@
+{
+ "scope": {
+  "ordinances": 1696,
+  "ordinance_articles": 44044,
+  "penal_ordinance_articles": 118,
+  "formal_statutes": 413
+ },
+ "by_kind": {
+  "penaltyNoBasis": 2,
+  "sensitiveDataNoBasis": 4,
+  "penaltyIndependent": 5
+ },
+ "by_review": {
+  "not_an_error": 8,
+  "confirmed": 1,
+  "open": 1,
+  "contested": 1
+ },
+ "candidates": [
+  {
+   "sr": "221.218.2",
+   "abbr": "",
+   "site": "SR 221.218.2 Art. 18",
+   "art_num": "18",
+   "title": "Verordnung vom 10. November 1999 über die berufsmässige Vermittlung von Personen aus dem Ausland oder ins Ausland zu Ehe oder fester Partnerschaft",
+   "author": "federal_council",
+   "kind": "penaltyNoBasis",
+   "detail": "Threatens its own penalty; none of the statutes it rests on (SR 220, SR 313.0) contains a penal delegation or a blanket clause.",
+   "quote": "Mit Busse bis zu 50 000 Franken wird bestraft, wer vorsätzlich: ohne die erforderliche Bewilligung die Vermittlung betreibt; durch unrichtige oder irreführende Angaben oder durch Verschweigen wesentlicher Tatsachen eine Bewilligung erwirkt oder deren Entzug erschwert oder verhindert. Fahrlässige Begehung wird mit Busse bis zu 5000 Franken bestraft.",
+   "parents": [
+    "220",
+    "313.0"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 406c Absatz 2 des Obligationenrechts (OR) verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "OR Art. 406c Abs. 2 Bst. b tells the Federal Council to regulate 'die Sanktionen, die bei Zuwiderhandlungen gegen den Beauftragten verhängt werden'. That is a specific delegation of the sanctions, in words the pattern does not catch.",
+   "rechecked": false
+  },
+  {
+   "sr": "510.620",
+   "abbr": "GeoIV",
+   "site": "SR 510.620 Art. 51",
+   "art_num": "51",
+   "title": "Verordnung vom 21. Mai 2008 über Geoinformation (Geoinformationsverordnung, GeoIV)",
+   "author": "federal_council",
+   "kind": "penaltyNoBasis",
+   "detail": "Threatens its own penalty; none of the statutes it rests on (SR 510.62) contains a penal delegation or a blanket clause.",
+   "quote": "Mit Busse bis zu 5000 Franken wird bestraft, wer: sich oder Dritten widerrechtlich Zugang zu Geobasisdaten verschafft;",
+   "parents": [
+    "510.62"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf die Artikel 3 Absatz 2, 5, 6, 9 Absatz 2, 12 Absatz 2, 13 Absätze 1–4, 14 Absatz 2, 15 Absatz 3 sowie 46 Absätze 1 und 4 des Geoinformationsgesetzes vom 5. Oktober 2007 (GeoIG), verordnet:",
+   "review": "confirmed",
+   "significance": "substantive",
+   "review_note": "GeoIV Art. 51 threatens fines up to CHF 5000 for unauthorised access to, use of or passing on of geodata. The Federal Act on Geoinformation (GeoIG, SR 510.62), the only statute in its Ingress, contains no penal provision, no penal delegation and no blanket clause in any language (DE/FR/IT texts searched; no 'Busse', 'amende', 'multa', 'bestraft', 'puni'). The Ingress cites GeoIG Art. 3 Abs. 2, 5, 6, 9 Abs. 2, 12 Abs. 2, 13, 14 Abs. 2, 15 Abs. 3 and 46 Abs. 1 and 4 (46 is the transitional provision). Re-checked in the French OGéo Art. 51, which matches. Under Art. 1 StGB and Art. 164 Abs. 1 Bst. c BV a penalty needs a basis in a formal statute; whether a general power to issue implementing rules can carry a fine is debated, so this is a strong lead for a court, not a settled holding.",
+   "rechecked": true
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 17",
+   "art_num": "17",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "sensitiveDataNoBasis",
+   "detail": "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution).",
+   "quote": "one betreiben gemeinsam ein Informationssystem zur Veranlagung und zum Bezug der Ergänzungssteuer (Informationssystem Ergänzungssteuer). Die zuständigen kantonalen Behörden können darin die folgenden besonders schützenswerten Personendaten bearbeiten, sofern diese Daten für die Erfüllung ihrer Aufgaben nach dieser Verordnung erforderlich sind: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Der Bund richtet ei",
+   "parents": [
+    "101"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "Data on administrative and criminal proceedings and sanctions in the minimum-tax information system. The ordinance stands in for the statute under BV Art. 197 Ziff. 15 Abs. 1 until Parliament legislates (the Federal Council must submit a statute within six years, Abs. 6), and Abs. 3 Bst. c and d delegate the procedure and the penal provisions. A constitutional delegation of this kind is accepted as a basis equivalent to a formal statute for the interim.",
+   "rechecked": false
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 18",
+   "art_num": "18",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "sensitiveDataNoBasis",
+   "detail": "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution).",
+   "quote": "atistiken über die Ergänzungssteuer erstellen und publizieren. Die ESTV kann zur Erfüllung ihrer Aufgaben nach dieser Verordnung sämtliche Daten des Informationssystems, einschliesslich der folgenden besonders schützenswerten Personendaten, bearbeiten: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Sie kann diese Daten verwenden, um ihre Aufgaben im Bereich der direkten Bundessteuer zu erfüllen. Sie kann Stat",
+   "parents": [
+    "101"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "As Art. 17: interim ordinance under BV Art. 197 Ziff. 15.",
+   "rechecked": false
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 28j",
+   "art_num": "28j",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "sensitiveDataNoBasis",
+   "detail": "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution).",
+   "quote": "Die ESTV betreibt ein Informationssystem zum Empfang und zur Bearbeitung der GIR (Informationssystem GIR). Sie kann darin die folgenden besonders schützenswerten Personendaten bearbeiten, sofern diese Daten für die Erfüllung ihrer Aufgaben nach dieser Verordnung erforderlich sind: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Das Informationssys",
+   "parents": [
+    "101"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "As Art. 17: interim ordinance under BV Art. 197 Ziff. 15 (GloBE information return system).",
+   "rechecked": false
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 28k",
+   "art_num": "28k",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "sensitiveDataNoBasis",
+   "detail": "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution).",
+   "quote": "steuer sowie der Kantons- und Gemeindesteuern zu erfüllen. Die ESTV kann zur Erfüllung ihrer Aufgaben nach dieser Verordnung sämtliche Daten des Informationssystems GIR, einschliesslich der folgenden besonders schützenswerten Personendaten, bearbeiten: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Sie kann diese Daten verwenden, um ihre Aufgaben im Bereich der direkten Bundessteuer zu erfüllen. Sie kann Stat",
+   "parents": [
+    "101"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "As Art. 17: interim ordinance under BV Art. 197 Ziff. 15.",
+   "rechecked": false
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 28r",
+   "art_num": "28r",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "penaltyIndependent",
+   "detail": "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis).",
+   "quote": "Wer in der GIR vorsätzlich unwahre oder unvollständige Angaben macht, welche die gewünschten Informationen wesentlich verfälschen und ein falsches Bild der tatsächlichen Verhältnisse wiedergeben, wird mit Busse bis zu 100 000 Franken bestraft.",
+   "parents": [
+    "313.0"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "The Minimum Tax Ordinance rests on BV Art. 197 Ziff. 15 Abs. 1, which lets the Federal Council regulate the minimum tax by ordinance until a statute is in force; Abs. 3 Bst. d expressly delegates 'die Strafbestimmungen nach Massgabe des übrigen Steuerstrafrechts'.",
+   "rechecked": false
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 28s",
+   "art_num": "28s",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "penaltyIndependent",
+   "detail": "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis).",
+   "quote": "Wer im Rahmen einer Überprüfung nach Artikel 28o einer amtlichen Verfügung, die auf die Strafdrohung dieses Artikels hinweist, vorsätzlich nicht Folge leistet, wird mit Busse bis zu 10 000 Franken bestraft.",
+   "parents": [],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "As Art. 28r: BV Art. 197 Ziff. 15 Abs. 3 Bst. d delegates the penal provisions.",
+   "rechecked": false
+  },
+  {
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "site": "SR 642.161 Art. 29",
+   "art_num": "29",
+   "title": "Verordnung vom 22. Dezember 2023 über die Mindestbesteuerung grosser Unternehmensgruppen (Mindestbesteuerungsverordnung, MindStV)",
+   "author": "federal_council",
+   "kind": "penaltyIndependent",
+   "detail": "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis).",
+   "quote": "Mit Busse wird bestraft, wer einer Pflicht, die ihm nach dieser Verordnung oder einer aufgrund dieser Verordnung getroffenen Anordnung obliegt, trotz Mahnung vorsätzlich oder fahrlässig nicht nachkommt, insbesondere: die Ergänzungssteuererklärung oder die dazu verlangten Beilagen nicht einreicht; eine Bescheinigungs-, Auskunfts- oder Meldepflicht nicht erfüllt.",
+   "parents": [],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
+   "review": "not_an_error",
+   "significance": null,
+   "review_note": "As Art. 28r: BV Art. 197 Ziff. 15 Abs. 3 Bst. d delegates the penal provisions.",
+   "rechecked": false
+  },
+  {
+   "sr": "747.224.022",
+   "abbr": "",
+   "site": "SR 747.224.022 Art. 11",
+   "art_num": "11",
+   "title": "Bundesratsbeschluss vom 28. Juli 1955 betreffend den Vollzug des internationalen Abkommens über die Arbeitsbedingungen der Rheinschiffer",
+   "author": "federal_council",
+   "kind": "penaltyIndependent",
+   "detail": "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis).",
+   "quote": "Vorsätzliche oder fahrlässige Übertretungen der Bestimmungen des Abkommens durch die Arbeitgeber, deren Betriebssitz sich in der Schweiz befindet, werden mit Busse bestraft.",
+   "parents": [],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf den Bundesbeschluss vom 24. März 1955 betreffend die Genehmigung des internationalen Abkommens über die Arbeitsbedingungen der Rheinschiffer, beschliesst:",
+   "review": "open",
+   "significance": null,
+   "review_note": "1955 decree implementing the Rhine boatmen agreement; its Ingress names only the federal decree of 24 March 1955 approving the agreement, and Art. 11 threatens fines for employers. The approval decree is not in the SR corpus and was not read, so whether it delegated penal power is unknown. If it did not, the fine would lack a statutory basis under today's Art. 164 BV.",
+   "rechecked": false
+  },
+  {
+   "sr": "952.3",
+   "abbr": "",
+   "site": "SR 952.3 Art. 14",
+   "art_num": "14",
+   "title": "Verordnung vom 16. März 2023 über zusätzliche Liquiditätshilfe-Darlehen und die Gewährung von Ausfallgarantien des Bundes für Liquiditätshilfe-Darlehen der Schw",
+   "author": "federal_council",
+   "kind": "penaltyIndependent",
+   "detail": "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis).",
+   "quote": "Sofern keine schwerere strafbare Handlung nach dem Strafgesetzbuch vorliegt, wird mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft, wer vorsätzlich die Pflichten nach Artikel 9 verletzt.",
+   "parents": [
+    "956.1"
+   ],
+   "ingress": "Der Schweizerische Bundesrat, gestützt auf die Artikel 184 Absatz 3 und 185 Absatz 3 der Bundesverfassung , verordnet:",
+   "review": "contested",
+   "significance": "substantive",
+   "review_note": "Credit Suisse emergency ordinance (16 March 2023), resting only on BV Art. 184 Abs. 3 and 185 Abs. 3. Art. 14 threatens up to three years' imprisonment for breaching the duties in Art. 9, and the ordinance has been extended to 16 March 2027. Whether an emergency ordinance may create criminal offences was publicly debated when it was issued; this is a deliberate choice, not a drafting slip.",
+   "rechecked": false
+  }
+ ]
+}

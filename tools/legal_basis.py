@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Legal-basis check for ordinance provisions that need a basis in a formal statute.
+
+An ordinance (of the Federal Council, a department, an office or another authority) may only
+regulate what a statute lets it regulate. For most rules a general delegation is enough, but two
+kinds of provision need a specific basis in a formal statute:
+
+* **Penalties** (Art. 1 StGB, *nulla poena sine lege*; Art. 164 Abs. 1 Bst. c BV): an ordinance may
+  threaten a penalty only if a statute defines the offence and the penalty, delegates the power to
+  set penalties, or punishes breaches of its implementing provisions in a blanket clause.
+* **Sensitive personal data** (Art. 34 Abs. 2 DSG): a federal body may process sensitive personal
+  data (health, biometric, genetic, criminal and the other categories of Art. 5 Bst. c DSG) or carry
+  out profiling only on the basis of a formal statute, save for the exceptions in Art. 34 Abs. 3.
+
+Fees are not checked: Art. 46a RVOG with the General Fees Ordinance gives the Federal Council a
+general basis for administrative fees, so a fee article almost never lacks one.
+
+For each live, non-transitional ordinance article this script reports four kinds of candidates:
+
+* ``penaltyRefNotPenal``   - the article punishes "under Art. X" of a statute, but Art. X (or the cited
+                             paragraph) contains no penalty;
+* ``penaltyNoBasis``       - the article defines its own penalty, and none of the formal statutes the
+                             ordinance rests on (its Ingress, followed up through parent ordinances, and
+                             the statutes the article itself cites) contains a penal delegation to the
+                             executive or a blanket clause punishing breaches of implementing provisions;
+* ``penaltyIndependent``   - as above, but the ordinance rests on no federal statute at all (an
+                             ordinance based directly on the Constitution, a treaty or an intercantonal
+                             agreement), so the question is whether it may threaten penalties at all;
+* ``sensitiveDataNoBasis`` - the article lets a federal body process sensitive personal data, and
+                             none of the statutes it rests on mentions sensitive data of any kind.
+
+These are candidates for review, not findings: a statute can give a basis in words the patterns do
+not catch, and Art. 34 Abs. 3 DSG allows some processing without a formal statute. Each candidate
+is reviewed and the verdict is kept in tools/legal_basis_reviews.json; the report merges it in.
+
+Input: data/parsed/de/*.json (from parse_akn.py) and data/catalog.json.
+Output: results/legal_basis.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# A penalty threatened in the text ("wird mit Busse bestraft", "Busse bis zu 10 000 Franken").
+PENAL_RE = re.compile(
+    r"\b(?:mit\s+Busse|Busse\s+bis|mit\s+Freiheitsstrafe|mit\s+Geldstrafe)\b"
+    r"|\b(?:wird|werden)\b[^.;]{0,160}?\bbestraft\b"
+)
+# Wording that marks a sanction as disciplinary or administrative, not criminal.
+NON_CRIMINAL_RE = re.compile(r"Disziplinar|disziplinarisch|Ordnungsbusse|Verwaltungssanktion|Konventionalstrafe")
+# A sentence that punishes by pointing at a statute's penal provision ("wird nach Artikel 55 EleG bestraft").
+POINTER_RE = re.compile(
+    r"\b[Nn]ach\s+(?:den\s+)?Art(?:ikel[ns]?|\.)\s*[^.;]{0,140}?\b(?:bestraft|geahndet|verfolgt)\b"
+    r"|\b(?:bestraft|geahndet)\s+(?:wird\s+)?nach\s+(?:den\s+)?Art(?:ikel[ns]?|\.)"
+)
+# Text of a statute provision that contains a penalty (used to check what a pointer points at).
+STATUTE_PENAL_RE = re.compile(
+    r"\bbestraft\b|\bBusse\b|\bFreiheitsstrafe\b|\bGeldstrafe\b|\bStrafe\b|\bstrafbar\b|\bÜbertretung\b|\bVergehen\b"
+)
+# A blanket clause: a penal provision of the statute that covers breaches of implementing rules.
+BLANKET_RE = re.compile(
+    r"Ausführungs(?:bestimmung|vorschrift|erlass)|Vollzugs(?:bestimmung|vorschrift)|Vollziehungs"
+    r"|gestützt\s+auf\s+(?:dieses|das)\s+Gesetz|in\s+Anwendung\s+dieses\s+Gesetzes"
+    r"|\bVerordnung(?:en)?\b|erlassenen\s+(?:Vorschrift|Bestimmung|Verfügung)"
+    r"|Vorschriften\s+(?:dieses|des)\s+Gesetzes|Bestimmungen\s+(?:dieses|des)\s+Gesetzes"
+    r"|dieses\s+Gesetzes\s+oder\s+(?:seiner|ihrer|der)"
+)
+# A delegation of penal power to the executive.
+DELEGATION_RE = re.compile(
+    # "Er kann vorsehen, dass Verstösse ... mit Busse geahndet werden" (ZGB Art. 40 Abs. 2): the
+    # Federal Council is named in the sentence before
+    r"(?:Bundesrat|Departement|Bundesamt|\bEr\s+kann)[^.;]{0,200}?"
+    r"(?:Strafbestimmung|mit\s+Busse|Busse\s+(?:androhen|bedrohen|vorsehen)|strafbar\s+erklär|Strafandrohung|unter\s+Strafe)"
+    r"|(?:Strafbestimmung|Strafandrohung)[^.;]{0,120}?(?:Bundesrat|Verordnung)"
+)
+# Sensitive personal data under Art. 5 Bst. c DSG, and profiling (Art. 34 Abs. 2 DSG).
+SENSITIVE_RE = re.compile(
+    r"besonders\s+schützenswerte(?:n|r)?\s+(?:Personen)?daten|Persönlichkeitsprofil|\bProfiling\b"
+    r"|Daten\s+über\s+(?:die\s+)?(?:Gesundheit|administrative\s+oder\s+strafrechtliche|religiöse|die\s+Intimsphäre|Massnahmen\s+der\s+sozialen\s+Hilfe)"
+    r"|Gesundheitsdaten|biometrische(?:n)?\s+Daten|genetische(?:n)?\s+Daten"
+)
+# Sensitive data as a statute names it, in any of its usual phrasings.
+STATUTE_SENSITIVE_RE = re.compile(
+    r"besonders\s+schützenswert|Persönlichkeitsprofil|Profiling|Gesundheit|biometrisch|genetisch"
+    r"|strafrechtlich|Strafverfolgung|Strafregister|religiös|weltanschaulich|Intimsphäre|soziale[nr]?\s+Hilfe|Sozialhilfe"
+)
+# "keine besonders schützenswerten Personendaten", "mit Ausnahme von ...": the article excludes such data.
+NEGATED_RE = re.compile(r"\b(?:keine[nrs]?|nicht|ohne|mit\s+Ausnahme\s+(?:von|der)|ausgenommen|ausser)\b[^.;]{0,50}$")
+PROCESS_RE = re.compile(r"bearbeit|bekannt\s*(?:geben|gegeben)|bekanntgeben|erheb|erfass|speicher|aufbewahr|Zugriff|weitergeb|übermittel|abruf", re.IGNORECASE)
+
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.;:])\s+(?=[A-ZÄÖÜ0-9])")
+
+
+def author(doc: dict) -> str:
+    """Who enacted the act, from the Ingress: 'parliament' (formal statute or federal decree),
+    'federal_council', or 'other' (department, office, commission, institute, ...)."""
+    pre = doc.get("preamble_text", "")
+    if doc.get("sr") == "101" or re.search(r"Bundesversammlung", pre[:80]):
+        return "parliament"
+    if re.search(r"Bundesrat", pre[:60]):
+        return "federal_council"
+    return "other"
+
+
+def is_formal_statute(doc: dict) -> bool:
+    """A formal statute: enacted by the Federal Assembly and not an ordinance of the Assembly
+    (Art. 163 Abs. 1 BV: those are ordinances, not statutes)."""
+    if doc.get("sr") == "101":  # the Federal Constitution (its Ingress names the people and cantons)
+        return True
+    return author(doc) == "parliament" and not re.match(r"\s*Verordnung", doc.get("title", ""))
+
+
+def live_articles(doc: dict):
+    for art in doc.get("articles", []):
+        if art.get("status") == "inForce" and not art.get("is_transitional") and not art.get("is_commencement"):
+            yield art
+
+
+def _art_lookup(doc: dict) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for art in doc.get("articles", []):
+        if art.get("part"):
+            continue
+        for n in (art["num"], *art.get("expanded_nums", [])):
+            out[re.sub(r"\s+", "", n).lower()] = art
+    return out
+
+
+def statute_hooks(doc: dict) -> dict[str, list[str]]:
+    """Penal and data-protection hooks in a formal statute: articles with a blanket penal clause, a
+    penal delegation, and articles that mention sensitive data."""
+    hooks: dict[str, list[str]] = {"blanket": [], "delegation": [], "sensitive": []}
+    # every article in force, final provisions included: "Ausführungsbestimmungen" articles that
+    # delegate to the Federal Council usually sit in the last chapter, which the parser marks as
+    # transitional (Art. 38 BPS delegates the catalogue of sensitive data from there)
+    for art in doc.get("articles", []):
+        if art.get("status") != "inForce":
+            continue
+        t = art.get("full_text", "")
+        if PENAL_RE.search(t) and BLANKET_RE.search(t):
+            hooks["blanket"].append(art["num"])
+        if DELEGATION_RE.search(t):
+            hooks["delegation"].append(art["num"])
+        if STATUTE_SENSITIVE_RE.search(t) and re.search(r"Daten|Personendaten|Informationen", t):
+            hooks["sensitive"].append(art["num"])
+    return hooks
+
+
+# A statute that makes another statute apply ("Das Personal untersteht dem BPG", "... ist anwendbar").
+INCORPORATE_RE = re.compile(r"\buntersteh(?:t|en)\s+de[mnr]\b|\b(?:ist|sind)\s+(?:sinngemäss\s+)?anwendbar\b|\bgilt\s+(?:sinngemäss\s+)?(?:das|der|die)\b|\bgelten\s+(?:sinngemäss\s+)?die\b")
+
+
+def statute_abbrs(docs: dict[str, dict]) -> dict[str, str]:
+    """Abbreviation -> SR of formal statutes, for abbreviations that name one statute only."""
+    seen = Counter(d.get("abbr") for d in docs.values() if d.get("abbr"))
+    return {d["abbr"]: sr for sr, d in docs.items()
+            if d.get("abbr") and seen[d["abbr"]] == 1 and len(d["abbr"]) >= 2 and is_formal_statute(d)}
+
+
+def incorporated_statutes(doc: dict, docs: dict[str, dict], abbrs: dict[str, str] | None = None) -> set[str]:
+    """Formal statutes that a statute declares applicable: their bases carry over (EIMG Art. 12 puts
+    METAS staff under the BPG, whose Art. 27 covers sensitive personnel data). The statute is named by
+    a resolved citation or, as in "unterstehen dem BPG", by its abbreviation alone."""
+    abbrs = abbrs or {}
+    out: set[str] = set()
+    for art in doc.get("articles", []):
+        if art.get("status") != "inForce":
+            continue
+        for sent in SENTENCE_SPLIT_RE.split(art.get("full_text", "")):
+            if not INCORPORATE_RE.search(sent):
+                continue
+            for c in art.get("citations", []):
+                s = c.get("dst_sr")
+                if (s and s != doc.get("sr") and s != "101" and s in docs and is_formal_statute(docs[s])
+                        and not c.get("hist_as") and c.get("raw") and c["raw"] in sent):
+                    out.add(s)
+            for tok in re.findall(r"\b[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]*[A-ZÄÖÜ]\b", sent):
+                s = abbrs.get(tok)
+                if s and s != doc.get("sr"):
+                    out.add(s)
+    return out
+
+
+def parent_statutes(sr: str, docs: dict[str, dict], depth: int = 3) -> tuple[set[str], set[str]]:
+    """Formal statutes an act rests on, following its Ingress footnotes (preamble_srs) up through
+    parent ordinances. Returns (statutes, all_ancestors)."""
+    statutes: set[str] = set()
+    seen: set[str] = set()
+    frontier = [sr]
+    for _ in range(depth):
+        nxt: list[str] = []
+        for s in frontier:
+            for p in docs.get(s, {}).get("preamble_srs", []):
+                if p in seen or p == sr or p not in docs:
+                    continue
+                seen.add(p)
+                if is_formal_statute(docs[p]):
+                    statutes.add(p)
+                else:
+                    nxt.append(p)
+        frontier = nxt
+    return statutes, seen
+
+
+def sensitive_mentions(text: str) -> list[re.Match]:
+    """Mentions of sensitive data that the article does not exclude. A negation carries through a
+    coordinated list: in "mit Ausnahme von besonders schützenswerten Personendaten im Sinne von
+    Artikel 3 Buchstabe c DSG und von Persönlichkeitsprofilen" both terms are excluded."""
+    out: list[re.Match] = []
+    prev_end, prev_negated = -1, False
+    for m in SENSITIVE_RE.finditer(text):
+        negated = bool(NEGATED_RE.search(text[max(0, m.start() - 60):m.start()]))
+        if not negated and prev_negated:
+            gap = text[prev_end:m.start()]
+            negated = len(gap) <= 80 and not re.search(r"[.;:]", gap) and bool(re.search(r"\b(?:und|oder|sowie)\b", gap))
+        if not negated:
+            out.append(m)
+        prev_end, prev_negated = m.end(), negated
+    return out
+
+
+def penal_sentences(text: str) -> list[str]:
+    return [s for s in SENTENCE_SPLIT_RE.split(text) if PENAL_RE.search(s)]
+
+
+def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups: dict[str, dict],
+                            hooks: dict[str, dict], parents: set[str],
+                            incorporated: dict[str, set[str]] | None = None) -> list[dict]:
+    incorporated = incorporated or {}
+    out: list[dict] = []
+    text = art.get("full_text", "")
+    sr = doc["sr"]
+    site = f"SR {sr} Art. {art['num']}"
+    base = {"sr": sr, "abbr": doc.get("abbr", ""), "site": site, "art_num": art["num"],
+            "title": doc.get("title", "")[:160], "author": author(doc)}
+
+    sentences = penal_sentences(text)
+    # a disciplinary or administrative sanction (the qualifier is often in the list's lead-in sentence)
+    if sentences and not NON_CRIMINAL_RE.search(text):
+        statute_cits = [c for c in art.get("citations", [])
+                        if c.get("dst_sr") in docs and is_formal_statute(docs[c["dst_sr"]]) and not c.get("hist_as")]
+        pointer_hits: list[dict] = []
+        own_penalty = False
+        for s in sentences:
+            if NON_CRIMINAL_RE.search(s):
+                continue
+            m_ptr = POINTER_RE.search(s)
+            if m_ptr:
+                # only the citation inside "nach Art. X ... bestraft" names the penal provision; other
+                # citations in the sentence describe the conduct ("wer gegen Art. 44 verstösst")
+                cits = [c for c in statute_cits if c.get("raw") and c["raw"] in m_ptr.group(0)]
+                pointer_hits.extend(cits)
+                if not cits:
+                    own_penalty = True  # pointer to an ordinance article or unresolved: judge as own penalty
+            else:
+                own_penalty = True
+        for c in pointer_hits:
+            tgt = lookups.get(c["dst_sr"], {}).get(re.sub(r"\s+", "", str(c["dst_art"])).lower())
+            if tgt is None or tgt.get("status") != "inForce":
+                continue  # missing or repealed targets are reported by danglingRef / refToInactive
+            # the penalty usually sits in the article's lead-in ("Mit Busse wird bestraft, wer: a. ..."),
+            # so the whole article is judged, not only the cited letter
+            tgt_text = tgt.get("full_text", "")
+            if not STATUTE_PENAL_RE.search(tgt_text):
+                out.append({**base, "kind": "penaltyRefNotPenal",
+                            "detail": f"Punishes under Art. {c['dst_art']}{(' (' + c['dst_sub'] + ')') if c.get('dst_sub') else ''} "
+                                      f"of SR {c['dst_sr']} ({docs[c['dst_sr']].get('abbr') or ''}), which contains no penalty.",
+                            "quote": next((s for s in sentences if c['raw'] in s), "")[:400],
+                            "cited": {"sr": c["dst_sr"], "art": c["dst_art"], "sub": c.get("dst_sub", "")},
+                            "cited_text": tgt_text[:400]})
+        if own_penalty:
+            # The Constitution is never searched for hooks: a delegation anywhere in it would excuse every
+            # ordinance that cites any of its articles. An ordinance resting only on the Constitution
+            # (an emergency ordinance under Art. 184/185 BV, a transitional provision of Art. 197 BV) is
+            # reported as penaltyIndependent and judged in review.
+            ingress_statutes = set(parents) - {"101"}
+            cand_statutes = ingress_statutes | ({c["dst_sr"] for c in statute_cits} - {"101"})
+            hook_hits = {s: {k: v for k, v in hooks[s].items() if k in ("blanket", "delegation") and v}
+                         for s in sorted(cand_statutes)}
+            hook_hits = {s: h for s, h in hook_hits.items() if h}
+            if not hook_hits:
+                kind = "penaltyNoBasis" if ingress_statutes else "penaltyIndependent"
+                out.append({**base, "kind": kind,
+                            "detail": ("Threatens its own penalty; none of the statutes it rests on "
+                                       f"({', '.join('SR ' + s for s in sorted(cand_statutes))}) contains a penal delegation or a blanket clause."
+                                       if ingress_statutes else
+                                       "Threatens its own penalty and its Ingress names no federal statute (only the Constitution, a treaty or no basis)."),
+                            "quote": " ".join(s for s in sentences if not NON_CRIMINAL_RE.search(s))[:400],
+                            "parents": sorted(cand_statutes),
+                            "ingress": doc.get("preamble_text", "")[:400]})
+
+    sens = sensitive_mentions(text)
+    if sens and PROCESS_RE.search(text):
+        stat_parents = set(parents) - {"101"}
+        reach = stat_parents | {i for s in stat_parents for i in incorporated.get(s, ())}
+        sens_parents = {s: hooks[s]["sensitive"] for s in sorted(reach) if hooks[s]["sensitive"]}
+        if parents and not sens_parents:
+            m = sens[0]
+            out.append({**base, "kind": "sensitiveDataNoBasis",
+                        "detail": (("Provides for processing sensitive personal data; none of the statutes it rests on "
+                                    f"({', '.join('SR ' + s for s in sorted(stat_parents))}) mentions sensitive data.")
+                                   if stat_parents else
+                                   "Provides for processing sensitive personal data and its Ingress names no federal statute (only the Constitution)."),
+                        "quote": text[max(0, m.start() - 200):m.end() + 200],
+                        "parents": sorted(parents),
+                        "ingress": doc.get("preamble_text", "")[:400]})
+    return out
+
+
+def compute(docs: dict[str, dict]) -> list[dict]:
+    lookups = {sr: _art_lookup(d) for sr, d in docs.items()}
+    hooks = {sr: statute_hooks(d) for sr, d in docs.items() if is_formal_statute(d)}
+    abbrs = statute_abbrs(docs)
+    incorporated = {sr: incorporated_statutes(d, docs, abbrs) for sr, d in docs.items() if is_formal_statute(d)}
+    out: list[dict] = []
+    for sr, doc in sorted(docs.items()):
+        if author(doc) == "parliament":
+            continue
+        parents, _ = parent_statutes(sr, docs)
+        for art in live_articles(doc):
+            out.extend(check_ordinance_article(doc, art, docs, lookups, hooks, parents, incorporated))
+    return out
+
+
+VERDICTS = {"confirmed", "contested", "open", "not_an_error", "false_positive"}
+
+
+def merge_reviews(cands: list[dict], reviews: list[dict]) -> list[dict]:
+    """Attach review verdicts. Verdicts: confirmed (no basis found), contested (a deliberate choice
+    whose legality is debated), open (reviewed, but the deciding source was not read), not_an_error
+    (a basis exists in words the patterns miss), false_positive (the detector misread the text)."""
+    for r in reviews:
+        if r.get("verdict") not in VERDICTS:
+            raise SystemExit(f"bad verdict {r.get('verdict')!r} for {r.get('site')}")
+        if r["verdict"] == "confirmed" and r.get("significance") == "substantive" and not r.get("rechecked"):
+            raise SystemExit(f"substantive finding {r['site']} must be rechecked")
+    by_key = {(r["kind"], r["site"]): r for r in reviews}
+    for c in cands:
+        r = by_key.get((c["kind"], c["site"]))
+        if r:
+            c["review"] = r["verdict"]
+            c["significance"] = r["significance"]
+            c["review_note"] = r["note"]
+            c["rechecked"] = bool(r.get("rechecked"))
+        else:
+            c["review"] = "lead"
+    return cands
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--data-dir", default=str(ROOT / "data"))
+    ap.add_argument("--out", default=str(ROOT / "results/legal_basis.json"))
+    ap.add_argument("--reviews", default=str(ROOT / "tools/legal_basis_reviews.json"))
+    args = ap.parse_args()
+    docs = {}
+    for f in sorted((Path(args.data_dir) / "parsed" / "de").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        docs[d["sr"]] = d
+    if not docs:
+        raise SystemExit("no parsed acts in data/parsed/de: run fetch_fedlex.py and parse_akn.py first")
+    cands = compute(docs)
+    rp = Path(args.reviews)
+    reviews = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else []
+    merge_reviews(cands, reviews)
+    keys = {(c["kind"], c["site"]) for c in cands}
+    stale = [r for r in reviews if (r["kind"], r["site"]) not in keys]
+    if stale:
+        raise SystemExit(f"stale reviews (no longer produced): {[(r['kind'], r['site']) for r in stale][:5]}")
+    ord_arts = sum(1 for d in docs.values() if author(d) != "parliament" for _ in live_articles(d))
+    penal_arts = sum(1 for d in docs.values() if author(d) != "parliament"
+                     for a in live_articles(d) if penal_sentences(a.get("full_text", "")))
+    report = {
+        "scope": {"ordinances": sum(1 for d in docs.values() if author(d) != "parliament"),
+                  "ordinance_articles": ord_arts, "penal_ordinance_articles": penal_arts,
+                  "formal_statutes": sum(1 for d in docs.values() if is_formal_statute(d))},
+        "by_kind": dict(Counter(c["kind"] for c in cands)),
+        "by_review": dict(Counter(c["review"] for c in cands)),
+        "candidates": cands,
+    }
+    Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"legal_basis: {len(cands)} candidates {report['by_kind']} reviews {report['by_review']}")
+
+
+if __name__ == "__main__":
+    main()

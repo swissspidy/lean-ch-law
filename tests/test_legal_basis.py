@@ -1,0 +1,161 @@
+"""Legal-basis check (tools/legal_basis.py).
+
+Synthetic tests cover each candidate kind and each way a basis is found; corpus tests pin the reviewed
+results in results/legal_basis.json and tools/legal_basis_reviews.json.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+import legal_basis as lb
+
+pytestmark = pytest.mark.tier1
+
+ROOT = Path(__file__).resolve().parent.parent
+
+STATUTE_PRE = "Die Bundesversammlung der Schweizerischen Eidgenossenschaft, beschliesst:"
+ORD_PRE = "Der Schweizerische Bundesrat, gestützt auf Artikel 9 des Gesetzes, verordnet:"
+
+
+def _art(num, text, citations=(), status="inForce", transitional=False):
+    return {"num": num, "full_text": text, "status": status, "citations": list(citations),
+            "is_transitional": transitional, "is_commencement": False, "subs": []}
+
+
+def _cit(dst_sr, art, raw, sub=""):
+    return {"src_path": "", "dst_sr": dst_sr, "dst_art": art, "dst_sub": sub, "raw": raw,
+            "kind": "external_art", "is_range": False}
+
+
+def _doc(sr, arts, pre=ORD_PRE, srs=(), title="Verordnung über X", abbr=""):
+    return {"sr": sr, "abbr": abbr, "title": title, "articles": arts, "preamble_text": pre,
+            "preamble_srs": list(srs)}
+
+
+def _statute(sr, arts, abbr=""):
+    return _doc(sr, arts, pre=STATUTE_PRE, title="Bundesgesetz über X", abbr=abbr)
+
+
+def _run(docs):
+    return [(c["kind"], c["site"]) for c in lb.compute({d["sr"]: d for d in docs})]
+
+
+FINE = "Mit Busse bis zu 5000 Franken wird bestraft, wer vorsätzlich Daten weitergibt."
+
+
+def test_author_and_formal_statute():
+    assert lb.author(_statute("1", [])) == "parliament" and lb.is_formal_statute(_statute("1", []))
+    assert lb.author(_doc("2", [])) == "federal_council" and not lb.is_formal_statute(_doc("2", []))
+    assert lb.author(_doc("3", [], pre="Das Eidgenössische Departement, verordnet:")) == "other"
+    # an ordinance of the Federal Assembly is not a statute
+    assert not lb.is_formal_statute(_doc("4", [], pre=STATUTE_PRE, title="Verordnung der Bundesversammlung"))
+    assert lb.is_formal_statute(_doc("101", [], pre="Das Schweizervolk und die Kantone"))
+
+
+def test_penalty_without_basis():
+    law = _statute("10", [_art("9", "Der Bundesrat regelt den Zugang zu Daten.")])
+    assert _run([law, _doc("10.1", [_art("5", FINE)], srs=["10"])]) == [("penaltyNoBasis", "SR 10.1 Art. 5")]
+
+
+@pytest.mark.parametrize("hook", [
+    "Mit Busse wird bestraft, wer gegen eine Ausführungsbestimmung dieses Gesetzes verstösst.",
+    "Der Bundesrat kann für Widerhandlungen gegen die Ausführungsvorschriften Busse androhen.",
+    "Er kann vorsehen, dass Verstösse mit Busse geahndet werden.",
+])
+def test_penalty_with_blanket_or_delegation(hook):
+    law = _statute("10", [_art("9", "Der Bundesrat regelt den Zugang."), _art("30", hook)])
+    assert _run([law, _doc("10.1", [_art("5", FINE)], srs=["10"])]) == []
+
+
+def test_hook_in_final_provisions_counts():
+    hook = _art("40", "Der Bundesrat kann Widerhandlungen gegen seine Ausführungsbestimmungen mit Busse bedrohen.",
+                transitional=True)
+    law = _statute("10", [_art("9", "Text."), hook])
+    assert _run([law, _doc("10.1", [_art("5", FINE)], srs=["10"])]) == []
+
+
+def test_penalty_hook_found_through_parent_ordinance():
+    law = _statute("10", [_art("30", "Mit Busse wird bestraft, wer den Vollzugsbestimmungen zuwiderhandelt.")])
+    parent = _doc("10.1", [_art("1", "Allgemeines.")], srs=["10"])
+    child = _doc("10.11", [_art("5", FINE)], pre="Das Bundesamt, gestützt auf Artikel 2 der Verordnung, verordnet:",
+                 srs=["10.1"])
+    assert _run([law, parent, child]) == []
+
+
+def test_constitution_only_is_independent():
+    bv = _doc("101", [_art("185", "Der Bundesrat kann Verordnungen erlassen. Er kann Strafbestimmungen vorsehen.")],
+              pre="Das Schweizervolk und die Kantone")
+    assert _run([bv, _doc("10.2", [_art("5", FINE)], srs=["101"])]) == [("penaltyIndependent", "SR 10.2 Art. 5")]
+
+
+def test_disciplinary_sanctions_are_ignored():
+    law = _statute("10", [_art("9", "Text.")])
+    text = "Disziplinarmassnahmen sind: a. Verweis; b. Busse bis zu 3000 Franken."
+    assert _run([law, _doc("10.1", [_art("5", text)], srs=["10"])]) == []
+
+
+def test_pointer_to_non_penal_statute_article():
+    law = _statute("10", [_art("9", "Der Bundesrat regelt den Zugang."),
+                          _art("50", "Mit Busse wird bestraft, wer Daten fälscht.")])
+    cit_ok = _cit("10", "50", "Artikel 50 des Gesetzes")
+    cit_bad = _cit("10", "9", "Artikel 9 des Gesetzes")
+    ok = _doc("10.1", [_art("5", "Wer Daten fälscht, wird nach Artikel 50 des Gesetzes bestraft.", [cit_ok])], srs=["10"])
+    bad = _doc("10.2", [_art("5", "Wer Daten fälscht, wird nach Artikel 9 des Gesetzes bestraft.", [cit_bad])], srs=["10"])
+    assert _run([law, ok]) == []
+    assert _run([law, bad]) == [("penaltyRefNotPenal", "SR 10.2 Art. 5")]
+
+
+SENS = "Das Bundesamt kann besonders schützenswerte Personendaten über die Gesundheit bearbeiten."
+
+
+def test_sensitive_data_without_basis():
+    law = _statute("10", [_art("9", "Der Bundesrat regelt die Aufsicht.")])
+    assert _run([law, _doc("10.1", [_art("5", SENS)], srs=["10"])]) == [("sensitiveDataNoBasis", "SR 10.1 Art. 5")]
+
+
+def test_sensitive_data_with_basis():
+    law = _statute("10", [_art("9", "Das Bundesamt bearbeitet Daten über die Gesundheit der Versicherten.")])
+    assert _run([law, _doc("10.1", [_art("5", SENS)], srs=["10"])]) == []
+
+
+def test_sensitive_data_basis_in_incorporated_statute():
+    bpg = _statute("20", [_art("27", "Der Arbeitgeber bearbeitet Daten über die Gesundheit seiner Angestellten.")], abbr="BPG")
+    law = _statute("10", [_art("12", "Das Personal untersteht dem BPG .")])
+    assert _run([bpg, law, _doc("10.1", [_art("5", SENS)], srs=["10"])]) == []
+
+
+@pytest.mark.parametrize("text", [
+    "Das Bundesamt bearbeitet keine besonders schützenswerten Personendaten.",
+    "Das Amt gewährt Zugriff mit Ausnahme von besonders schützenswerten Personendaten im Sinne von "
+    "Artikel 3 Buchstabe c DSG und von Persönlichkeitsprofilen nach Artikel 3 Buchstabe d DSG.",
+])
+def test_negated_sensitive_mentions(text):
+    assert lb.sensitive_mentions(text) == []
+
+
+def test_merge_reviews_rejects_bad_input():
+    cands = [{"kind": "penaltyNoBasis", "site": "SR 1 Art. 1"}]
+    with pytest.raises(SystemExit):
+        lb.merge_reviews(cands, [{"kind": "penaltyNoBasis", "site": "SR 1 Art. 1", "verdict": "maybe",
+                                  "significance": None, "note": ""}])
+    with pytest.raises(SystemExit):
+        lb.merge_reviews(cands, [{"kind": "penaltyNoBasis", "site": "SR 1 Art. 1", "verdict": "confirmed",
+                                  "significance": "substantive", "note": ""}])
+    out = lb.merge_reviews([dict(cands[0])], [])
+    assert out[0]["review"] == "lead"
+
+
+def test_committed_report_matches_reviews():
+    report = json.loads((ROOT / "results/legal_basis.json").read_text(encoding="utf-8"))
+    reviews = json.loads((ROOT / "tools/legal_basis_reviews.json").read_text(encoding="utf-8"))
+    keys = {(c["kind"], c["site"]) for c in report["candidates"]}
+    assert {(r["kind"], r["site"]) for r in reviews} == keys, "every candidate is reviewed, no review is stale"
+    by = {(c["kind"], c["site"]): c for c in report["candidates"]}
+    assert by[("penaltyNoBasis", "SR 510.620 Art. 51")]["review"] == "confirmed"
+    assert by[("penaltyIndependent", "SR 952.3 Art. 14")]["review"] == "contested"
+    for r in reviews:
+        assert r["verdict"] in lb.VERDICTS and r["note"]

@@ -1,0 +1,80 @@
+[
+ {
+  "kind": "penaltyNoBasis",
+  "site": "SR 510.620 Art. 51",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "rechecked": true,
+  "note": "GeoIV Art. 51 threatens fines up to CHF 5000 for unauthorised access to, use of or passing on of geodata. The Federal Act on Geoinformation (GeoIG, SR 510.62), the only statute in its Ingress, contains no penal provision, no penal delegation and no blanket clause in any language (DE/FR/IT texts searched; no 'Busse', 'amende', 'multa', 'bestraft', 'puni'). The Ingress cites GeoIG Art. 3 Abs. 2, 5, 6, 9 Abs. 2, 12 Abs. 2, 13, 14 Abs. 2, 15 Abs. 3 and 46 Abs. 1 and 4 (46 is the transitional provision). Re-checked in the French OGéo Art. 51, which matches. Under Art. 1 StGB and Art. 164 Abs. 1 Bst. c BV a penalty needs a basis in a formal statute; whether a general power to issue implementing rules can carry a fine is debated, so this is a strong lead for a court, not a settled holding."
+ },
+ {
+  "kind": "penaltyNoBasis",
+  "site": "SR 221.218.2 Art. 18",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "OR Art. 406c Abs. 2 Bst. b tells the Federal Council to regulate 'die Sanktionen, die bei Zuwiderhandlungen gegen den Beauftragten verhängt werden'. That is a specific delegation of the sanctions, in words the pattern does not catch."
+ },
+ {
+  "kind": "penaltyIndependent",
+  "site": "SR 642.161 Art. 28r",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "The Minimum Tax Ordinance rests on BV Art. 197 Ziff. 15 Abs. 1, which lets the Federal Council regulate the minimum tax by ordinance until a statute is in force; Abs. 3 Bst. d expressly delegates 'die Strafbestimmungen nach Massgabe des übrigen Steuerstrafrechts'."
+ },
+ {
+  "kind": "penaltyIndependent",
+  "site": "SR 642.161 Art. 28s",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "As Art. 28r: BV Art. 197 Ziff. 15 Abs. 3 Bst. d delegates the penal provisions."
+ },
+ {
+  "kind": "penaltyIndependent",
+  "site": "SR 642.161 Art. 29",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "As Art. 28r: BV Art. 197 Ziff. 15 Abs. 3 Bst. d delegates the penal provisions."
+ },
+ {
+  "kind": "sensitiveDataNoBasis",
+  "site": "SR 642.161 Art. 17",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "Data on administrative and criminal proceedings and sanctions in the minimum-tax information system. The ordinance stands in for the statute under BV Art. 197 Ziff. 15 Abs. 1 until Parliament legislates (the Federal Council must submit a statute within six years, Abs. 6), and Abs. 3 Bst. c and d delegate the procedure and the penal provisions. A constitutional delegation of this kind is accepted as a basis equivalent to a formal statute for the interim."
+ },
+ {
+  "kind": "sensitiveDataNoBasis",
+  "site": "SR 642.161 Art. 18",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "As Art. 17: interim ordinance under BV Art. 197 Ziff. 15."
+ },
+ {
+  "kind": "sensitiveDataNoBasis",
+  "site": "SR 642.161 Art. 28j",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "As Art. 17: interim ordinance under BV Art. 197 Ziff. 15 (GloBE information return system)."
+ },
+ {
+  "kind": "sensitiveDataNoBasis",
+  "site": "SR 642.161 Art. 28k",
+  "verdict": "not_an_error",
+  "significance": null,
+  "note": "As Art. 17: interim ordinance under BV Art. 197 Ziff. 15."
+ },
+ {
+  "kind": "penaltyIndependent",
+  "site": "SR 952.3 Art. 14",
+  "verdict": "contested",
+  "significance": "substantive",
+  "note": "Credit Suisse emergency ordinance (16 March 2023), resting only on BV Art. 184 Abs. 3 and 185 Abs. 3. Art. 14 threatens up to three years' imprisonment for breaching the duties in Art. 9, and the ordinance has been extended to 16 March 2027. Whether an emergency ordinance may create criminal offences was publicly debated when it was issued; this is a deliberate choice, not a drafting slip."
+ },
+ {
+  "kind": "penaltyIndependent",
+  "site": "SR 747.224.022 Art. 11",
+  "verdict": "open",
+  "significance": null,
+  "note": "1955 decree implementing the Rhine boatmen agreement; its Ingress names only the federal decree of 24 March 1955 approving the agreement, and Art. 11 threatens fines for employers. The approval decree is not in the SR corpus and was not read, so whether it delegated penal power is unknown. If it did not, the fine would lack a statutory basis under today's Art. 164 BV."
+ }
+]
