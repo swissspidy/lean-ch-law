@@ -740,3 +740,29 @@ def test_consolidation_mutants():
                    ("unrepeal", "4", "3"): ("Weg.", "notApplied"),
                    ("stray", "4", "1"): ("Frist 31 Tage.", "unexplainedChange")}
     assert after["4"]["leaves"]["2"] == "Neu."  # the step's own version is left as it was
+
+
+def test_commencement_clause_naming_its_act(tmp_path):
+    # an act amending two acts: a clause that names one of them in a footnote dates that act's provisions;
+    # a clause that names both cannot be split between them
+    def amend(rs):
+        return (f'<p>Das Gesetz vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="{rs}">SR {rs}</ref></p>'
+                '</authorialNote> wird wie folgt geändert:</p>'
+                '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 5 Abs. 2</ref><quotedStructure>'
+                '<paragraph eId="mod_u1/para_2"><num>2</num><content><p>Neu.</p></content></paragraph>'
+                '</quotedStructure></mod></p>')
+    def note(*rs):
+        return "".join(f'<authorialNote><p><ref fedlex:rs="{r}">SR {r}</ref></p></authorialNote>' for r in rs)
+    body = (amend("100.1") + amend("200.2") +
+            '<p>Diese Verordnung tritt unter Vorbehalt von Absatz 2 am 1. Januar 2027 in Kraft.</p>'
+            f'<p>Artikel 5 Absatz 2 des Gesetzes A{note("100.1")} tritt am 1. Januar 2028 in Kraft.</p>'
+            f'<p>Artikel 7 des Gesetzes A{note("100.1")} sowie Artikel 8 des Gesetzes B{note("200.2")} '
+            'treten am 1. Januar 2029 in Kraft.</p>')
+    p = tmp_path / "oc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    assert not cc.staging_applies(p, "100.1")
+    unattributed = []
+    assert cc.staged_units(p, [], "100.1", False, unattributed) == [("2028-01-01", "5", "2")]
+    assert unattributed == ["2029-01-01"]
+    assert cc.staged_units(p, [], "200.2", False) == []
+    assert cc.staged_units(p, [], "300.3", False) == []

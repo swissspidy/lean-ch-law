@@ -45,8 +45,18 @@ def _install_memos():
         if hasattr(cc, name):
             setattr(cc, name, _memo(getattr(cc, name)))
     base_staged = cc.staged_units
-    staged = functools.lru_cache(maxsize=None)(lambda p, order: base_staged(p, list(order)))
-    cc.staged_units = lambda p, order: copy.deepcopy(staged(p, tuple(order)))
+
+    @functools.lru_cache(maxsize=None)
+    def staged(p, order, sr, unnamed):
+        unattributed: list[str] = []
+        return base_staged(p, list(order), sr, unnamed, unattributed), tuple(unattributed)
+
+    def staged_units(p, order, sr=None, unnamed=True, unattributed=None):
+        units, dates = staged(p, tuple(order), sr, unnamed)
+        if unattributed is not None:
+            unattributed.extend(dates)
+        return copy.deepcopy(units)
+    cc.staged_units = staged_units
 
 
 def subtree(leaves: dict[str, str], path: str) -> dict[str, str]:
