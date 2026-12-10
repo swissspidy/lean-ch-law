@@ -16138,7 +16138,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "EDA ordinance of 13 Nov 2002 cites VAwG art. 55(3), repealed only with effect 1 Mar 2010; historical basis."
+    "review_note": "Basis today: VAwG art. 56(1), cited in the same Ingress and in force, empowers the EDA to regulate diplomatic and service passports; art. 55(3) (repealed 1 Mar 2010) is not needed."
   },
   {
     "kind": "expired",
@@ -16225,7 +16225,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "RDV Ingress (version of 1 May 2019) cites AIG art. 111(6), repealed with effect 15 Oct 2023; basis valid when adopted."
+    "review_note": "Basis today: AIG art. 59a(2) and 59b(3) and AsylG art. 119, cited in the same Ingress, are in force; AIG art. 111(6) was repealed with effect 15 Oct 2023 when travel documents moved to art. 59 ff."
   },
   {
     "kind": "expired",
@@ -16371,7 +16371,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "VBS ordinance of 25 Apr 2013 cites BPV art. 34a(2), repealed with effect 1 Jul 2013 but kept applicable by the transitional provision art. 8 of the repealing ordinance (footnote)."
+    "review_note": "Basis today: BPV art. 34a(2), repealed with effect 1 Jul 2013, stays applicable to this VBS ordinance under the transitional art. 8 of the repealing ordinance (footnote)."
   },
   {
     "kind": "brokenIngress",
@@ -16401,7 +16401,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "PUBLICA-Personalreglement Ingress (version approved 2016) cites BPG art. 27c(7), repealed with effect 1 Jan 2018; basis valid when adopted."
+    "review_note": "Basis today: BPG art. 12(2), 27(2), 28(3) and 37(3), cited in the same Ingress, are in force; art. 27c(7) was repealed with effect 1 Jan 2018 by the Ausgleichsfondsgesetz."
   },
   {
     "kind": "expired",
@@ -16539,7 +16539,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "HasLV-WBF of 15 Nov 2016 cites HasLV art. 9(1), repealed with effect 1 Jan 2023; historical basis."
+    "review_note": "Basis today: HasLV art. 8, cited in the same Ingress and in force, tells the WBF to list temporarily unavailable natural products, which is all this ordinance does; art. 9 was repealed with effect 1 Jan 2023 together with the ordinance's own art. 2."
   },
   {
     "kind": "punctuation",
@@ -16649,7 +16649,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "MStV Ingress (version of 29 Oct 2003) cites MStP art. 27(2), repealed with effect 1 Jan 2018; historical basis."
+    "review_note": "Basis today: MStG art. 81(5), 195(5), 199, 214, MStP art. 6, 10, 26(2), 83 ff. and MG art. 13(5), 42(2), cited in the same Ingress, are in force; MStP art. 27-29 were repealed with effect 1 Jan 2018."
   },
   {
     "kind": "brokenIngress",
@@ -16669,9 +16669,9 @@
       "cited_sr": "351.20",
       "rule": "ingress_repealed_sr"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "Ordinance of 12 Feb 2003 cites art. 1(2) of the federal decree of 21 Dec 1995 (SR 351.20), in force when adopted and later repealed; historical basis."
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Orphan: the ordinance's only content extends SR 351.20, repealed since 1 Jun 2021, to the Special Court for Sierra Leone (closed 2013); IRSG art. 1(3bis) (in force 1 Jun 2021) now covers such courts directly. Spent, never formally repealed."
   },
   {
     "kind": "brokenIngress",
@@ -16691,9 +16691,9 @@
       "cited_sr": "351.20",
       "rule": "ingress_repealed_sr"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "Ordinance of 8 Jun 2012 cites art. 1(2) of the Act of 21 Dec 1995 (SR 351.20), in force when adopted and later repealed; historical basis."
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Orphan: the ordinance extends SR 351.20, repealed since 1 Jun 2021, to the UN Residual Mechanism (IRMCT), which still operates; cooperation now rests directly on IRSG art. 1(3bis)(b) (UN-resolution court), so the ordinance is redundant but was never repealed."
   },
   {
     "kind": "punctuation",
@@ -16896,7 +16896,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "MFV of 18 Mar 2022 cites art. 17(3) of the VBVA of 30 Mar 1949 (SR 510.30), which Fedlex lists as no longer in force only from 1 Jun 2026."
+    "review_note": "Basis today: MG art. 41(3), 54, 55(3), 150(1) and BPG art. 37(1), cited in the same Ingress, are in force; the VBVA of 1949 (SR 510.30) is no longer in force only from 1 Jun 2026."
   },
   {
     "kind": "staleName",
@@ -16954,9 +16954,9 @@
       "cited_sr": "613.1",
       "rule": "ingress_repealed_sr"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "Ordinance of 9 Nov 2005 fixing cantonal financial strength for 2006-2007 cites FiLaG 1959 (SR 613.1), repealed later with the NFA; spent historical act."
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Orphan: fixes cantonal financial strength for 2006-2007 under FiLaG 1959 (SR 613.1), repealed with the NFA; spent, but still listed as in force and never formally repealed."
   },
   {
     "kind": "brokenIngress",
@@ -16983,7 +16983,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "ZV-BAZG of 4 Apr 2007 (Ingress not re-enacted) cites ZG art. 100(2), repealed with effect 1 Aug 2016; historical basis."
+    "review_note": "Basis today: ZG art. 24(4), 25(3), 28(2), 29(1), 33(2), 40, 56(1), 66(1), 71 and 73(3), cited in the same Ingress, are in force; ZG art. 100(2) was repealed with effect 1 Aug 2016."
   },
   {
     "kind": "brokenIngress",
@@ -17005,7 +17005,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "Ordinance of 7 Dec 1998 cites the federal decree of 16 Dec 1994 (SR 632.105.14), in force when adopted and later repealed; historical basis."
+    "review_note": "Basis today: ZTG art. 9a, cited in the same Ingress, is in force; the 1994 federal decree adapting the general tariff (SR 632.105.14) was repealed after being implemented."
   },
   {
     "kind": "brokenIngress",
@@ -17027,7 +17027,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "Ordinance of 7 Dec 1998 cites the federal decree of 22 Mar 1996 (SR 632.105.15), in force when adopted and later repealed; historical basis."
+    "review_note": "Basis today: ZTG art. 9a, cited in the same Ingress, is in force; the 1996 federal decree adapting the general tariff (SR 632.105.15) was repealed after being implemented."
   },
   {
     "kind": "staleName",
@@ -17104,9 +17104,9 @@
       "cited_sr": "641.91",
       "rule": "ingress_repealed_sr"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "EFD ordinance of 14 Jun 2005 cites ZBStG art. 5(4) (SR 641.91), in force when adopted and later repealed; historical basis."
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Orphan: sets default interest on EU tax retention amounts under ZBStG art. 5(4); the Savings Tax Act (SR 641.91) was repealed with the end of the EU retention tax. Spent, but still listed as in force and never formally repealed."
   },
   {
     "kind": "brokenIngress",
@@ -17126,9 +17126,9 @@
       "cited_sr": "641.91",
       "rule": "ingress_repealed_sr"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "EFD ordinance of 8 Jun 2006 cites ZBStG art. 11(2) (SR 641.91), in force when adopted and later repealed; historical basis."
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Orphan: sets the key for distributing the cantonal share of the EU tax retention under ZBStG art. 11(2); the Savings Tax Act (SR 641.91) was repealed. Spent, but still listed as in force and never formally repealed."
   },
   {
     "kind": "brokenIngress",
@@ -17155,7 +17155,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "WPEV Ingress (version of 3 Sep 2003) cites WPEG art. 47(3), repealed with effect 1 Jan 2010; historical basis."
+    "review_note": "Basis today: WPEG art. 47(1) (general implementing power of the Federal Council) and art. 23(2), 24(3), 35(2), cited in the same Ingress, are in force; art. 47(3) was repealed with effect 1 Jan 2010."
   },
   {
     "kind": "brokenIngress",
@@ -17175,9 +17175,9 @@
       "cited_sr": "672.4",
       "rule": "ingress_repealed_sr"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "EFD ordinance of 10 Dec 2012 cites IQG art. 24(2) (SR 672.4), in force when adopted and later repealed; historical basis."
+    "review": "confirmed",
+    "significance": "editorial",
+    "review_note": "Orphan: sets default interest on withholding-tax amounts under IQG art. 24; the IQG (SR 672.4, final withholding tax agreements with the UK and Austria) was repealed. Spent, but still listed as in force and never formally repealed."
   },
   {
     "kind": "brokenIngress",
@@ -17202,9 +17202,9 @@
       "cited_art": "35",
       "rule": "ingress_repealed_parent_sub"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "EFD ordinance Ingress (version of 10 Nov 2021) cites StADG art. 35(3), repealed with effect 1 Jan 2026 (content moved to art. 35(1)(e)); historical basis."
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "Competence gap: StADG art. 35(3) let the EFD set, with the cantons, their share of treaty payments; it was repealed with effect 1 Jan 2026 and the power moved to the Federal Council (art. 35(1)(e); art. 35(2) lets it delegate only procedural rules to the EFD). The Federal Council used it for France (SR 672.934.911) but not for Liechtenstein, and the StADG has no transitional provision, so this EFD ordinance still charges seven cantons CHF 450,000 a year without a current delegation. It probably stays applicable until replaced, but its basis is gone."
   },
   {
     "kind": "brokenIngress",
@@ -17231,7 +17231,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "VAEW of 25 Oct 1995 cites WRG art. 22(3)-(5); para 4 repealed with effect 1 Jan 2008 (NFA); historical basis."
+    "review_note": "Basis today: WRG art. 22(3) and (5), cited in the same Ingress, are in force and cover the compensation payments; para 4 was repealed with effect 1 Jan 2008 (NFA)."
   },
   {
     "kind": "brokenIngress",
@@ -17261,7 +17261,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "VPeA Ingress (version of 3 Apr 2019) cites EleG art. 15h(3), repealed with effect 1 Apr 2026; historical basis."
+    "review_note": "Basis today: EleG art. 3, 4(3), 15e(2), 15f(3), 15g(3), 15k, 16(7) and 16abis(2), cited in the same Ingress, are in force; art. 15h was repealed with effect 1 Apr 2026."
   },
   {
     "kind": "punctuation",
@@ -17309,7 +17309,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "Ordinance of 6 Oct 1986 cites SVG art. 106(7), repealed with effect 1 Jan 2013; historical basis."
+    "review_note": "Basis today: SVG art. 106(1) (general implementing power) and the 1982 convention, cited in the same Ingress, are in force; art. 106(7) was repealed with effect 1 Jan 2013."
   },
   {
     "kind": "brokenIngress",
@@ -17401,7 +17401,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "KlinV of 20 Sep 2013 cites HMG art. 54(7), repealed with effect 26 May 2021; historical basis."
+    "review_note": "Basis today: the HFG as a whole, TxG art. 36 and HMG art. 54(3) and (6), cited in the same Ingress, are in force; HMG art. 54(7) was repealed with effect 26 May 2021."
   },
   {
     "kind": "brokenIngress",
@@ -17423,7 +17423,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "AllergV of 11 Dec 2009 cites art. 6 of the Swissmedic Organisationsverordnung of 2001 (SR 812.216), in force when adopted and later repealed; historical basis."
+    "review_note": "Basis today: HMG art. 14(1), cited in the same Ingress, is in force; the Swissmedic organisation ordinance of 2001 (SR 812.216) was replaced, the Institute Council's rule-making power now resting on the HMG."
   },
   {
     "kind": "expired",
@@ -17564,7 +17564,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "VASA of 26 Sep 2008 cites USG art. 32e(5), repealed by the BG of 26 Sep 2014 (in force 2015); historical basis."
+    "review_note": "Basis today: USG art. 32e(1) and (2), cited in the same Ingress, are in force and cover the levy; art. 32e(5) was repealed with effect 1 Apr 2025 (AS 2025 178), not 2015."
   },
   {
     "kind": "brokenIngress",
@@ -17672,7 +17672,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "HKV Ingress (version of 16 Dec 2016) cites LGV art. 63(2), repealed with effect 1 Nov 2023; historical basis."
+    "review_note": "Basis today: LGV art. 47(5), 61(3), 62(2), 64(2), 67 and 95(3), cited in the same Ingress, are in force; art. 63 was repealed with effect 1 Nov 2023."
   },
   {
     "kind": "punctuation",
@@ -17781,9 +17781,9 @@
       ],
       "rule": "ingress_repealed_parent_art"
     },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "Reglement of 11 Oct 1972 cites AHVG art. 54(3)-(4), repealed with effect 1 Jan 2024; historical basis."
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "Orphan: rules of the arbitral tribunal of the AHV/IV Commission, whose art. 1 takes its jurisdiction from AHVG art. 54(3) and AHVV art. 105(4); both were repealed with effect 1 Jan 2024 (AS 2023 688, AS 2023 750) and the AHVG no longer mentions the tribunal. The rules are still listed as in force for a tribunal with no jurisdiction."
   },
   {
     "kind": "staleName",
@@ -17892,7 +17892,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "SVV of 2 Nov 2022 cites LwG art. 97(6), repealed by the BG of 16 Jun 2023 with effect 1 Jan 2025; historical basis."
+    "review_note": "Basis today: LwG art. 89(2), 93(4), 95(2), 96(3), 104(3), 105(3), 106(5), 107(3), 108(1), 166(4) and 177, cited in the same Ingress, are in force; art. 97(6) was repealed with effect 1 Jan 2025 and no SVV provision relies on it."
   },
   {
     "kind": "brokenIngress",
@@ -17922,7 +17922,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "SVV of 2 Nov 2022 cites LwG art. 107a(2), repealed by the BG of 16 Jun 2023 with effect 1 Jan 2025; historical basis."
+    "review_note": "Basis today: the other LwG bases cited in the same Ingress, notably art. 177 and 107(3), are in force; art. 107a was repealed with effect 1 Jan 2025 and no SVV provision cites it."
   },
   {
     "kind": "brokenIngress",
@@ -17949,7 +17949,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "PGesV of 31 Oct 2018 cites LwG art. 149(2), repealed with effect 1 Jan 2025; historical basis."
+    "review_note": "Basis today: LwG art. 148a(3), 152, 153, 168, 177, 180(3), WaG, USG and GTG bases cited in the same Ingress are in force; LwG art. 149(2) was repealed with effect 1 Jan 2025."
   },
   {
     "kind": "staleName",
@@ -18033,7 +18033,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "VMD of 26 Jun 2013 cites BGMD art. 1(3), repealed with effect 1 Apr 2021; historical basis."
+    "review_note": "Basis today: BGMD art. 2(2), 5(2), 6 and 7(1)(b), cited in the same Ingress, are in force; art. 1(3) was repealed with effect 1 Apr 2021, when the ordinance's art. 1 was rewritten to let the SBFI publish the list of professions."
   },
   {
     "kind": "punctuation",
