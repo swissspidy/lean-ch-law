@@ -148,6 +148,26 @@ def test_pointer_ignores_conduct_citation_without_comma():
     assert _run([law, _doc("10.2", [_art("5", text, cits)], srs=["10"])]) == []
 
 
+@pytest.mark.parametrize("raw,end", [("Artikel 50–51 des Gesetzes", "51"), ("Artikel 50a–50b des Gesetzes", "50b")])
+def test_pointer_range_targets_are_all_checked(raw, end):
+    first = raw.split()[1].split("–")[0]
+    law = _statute("10", [_art(first, "Mit Busse wird bestraft, wer Daten fälscht."),
+                          _art(end, "Der Bundesrat regelt den Zugang.")])
+    cit = {**_cit("10", first, raw), "is_range": True}
+    text = f"Wer Daten fälscht, wird nach {raw} bestraft."
+    out = lb.compute({"10": law, "10.2": _doc("10.2", [_art("5", text, [cit])], srs=["10"])})
+    assert [(c["kind"], c["cited"]["art"]) for c in out] == [("penaltyRefNotPenal", end)]
+
+
+def test_range_from_bare_article_to_lettered_one():
+    rng = {**_cit("10", "31", "Artikel 31–31b des Gesetzes"), "is_range": True}
+    assert lb.range_articles(rng) == ["31", "31a", "31b"]
+
+
+def test_paragraph_range_is_not_an_article_range():
+    assert lb.range_articles({**_cit("10", "15", "Art. 15 Abs. 1–3"), "is_range": True}) == []
+
+
 def test_coordinated_numbers_in_one_citation_record():
     law = _statute("10", [_art("50", "Mit Busse wird bestraft, wer Daten fälscht."),
                           _art("51", "Der Bundesrat regelt den Zugang.")])
@@ -241,6 +261,21 @@ def test_sensitive_data_basis_in_incorporated_statute():
 ])
 def test_negated_sensitive_mentions(text):
     assert lb.sensitive_mentions(text) == []
+
+
+def test_nicht_nur_is_not_a_negation():
+    text = "Das Amt darf nicht nur besonders schützenswerte Personendaten bearbeiten, sondern auch andere Personendaten."
+    assert lb.sensitive_mentions(text)
+    law = _statute("10", [_art("9", "Der Bundesrat regelt die Aufsicht.")])
+    assert _run([law, _doc("10.1", [_art("5", text)], srs=["10"])]) == [("sensitiveDataNoBasis", "SR 10.1 Art. 5")]
+
+
+def test_assembly_ordinance_is_checked():
+    law = _statute("10", [_art("9", "Der Bundesrat regelt den Zugang zu Daten.")])
+    pre = "Die Bundesversammlung der Schweizerischen Eidgenossenschaft, gestützt auf Artikel 9 des Gesetzes, verordnet:"
+    ordn = _doc("10.1", [_art("5", FINE)], pre=pre, srs=["10"], title="Verordnung der Bundesversammlung über X")
+    assert lb.is_ordinance(ordn) and not lb.is_ordinance(law)
+    assert _run([law, ordn]) == [("penaltyNoBasis", "SR 10.1 Art. 5")]
 
 
 def test_merge_reviews_rejects_bad_input():

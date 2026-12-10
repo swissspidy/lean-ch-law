@@ -142,6 +142,29 @@ def test_scoped_implementing_clause_is_not_statute_wide():
     assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 19")]
 
 
+@pytest.mark.parametrize("clause", [
+    "Der Bundesrat erlässt die Ausführungsbestimmungen zu diesem Gesetz.",
+    "Der Bundesrat erlässt die Vorschriften über den Vollzug dieses Gesetzes.",
+])
+def test_clause_naming_this_statute_is_statute_wide(clause):
+    law = _statute("10", [_art("19", ORDER), _art("30", clause)])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 30 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
+def test_sentence_range_does_not_cite_articles():
+    law = _statute("10", [_art("2", ORDER), _art("5", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 5 Absatz 1 Sätze 1–3 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [("delegationUncited", "SR 10 Art. 2")]
+
+
+def test_article_range_after_singular_paragraph_covers_the_middle():
+    # "Absatz 2" takes one number: "10–12" are articles again
+    law = _statute("10", [_art("11", ORDER), _art("5", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 5 Absatz 2 und 10–12 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+
+
 def test_vollzug_dieses_gesetzes_is_statute_wide():
     law = _statute("10", [_art("19", ORDER),
                           _art("106", "Der Bundesrat erlässt die zum Vollzug dieses Gesetzes notwendigen Vorschriften.")])
@@ -153,9 +176,10 @@ def test_vollzug_dieses_gesetzes_is_statute_wide():
     {"dst_sr": "10", "dst_art": "18", "raw": "Artikel 18 und 19 VWG"},
     {"dst_sr": "10", "dst_art": "18", "raw": "Artikel 18–20 VWG", "is_range": True},
     {"dst_sr": "10", "dst_art": "3", "raw": "Art. 3", "list_arts": ["7", "19"]},
+    {"dst_sr": "10", "dst_art": "19a", "raw": "Artikel 19a–19c VWG", "is_range": True},
 ])
 def test_joined_body_citation_covers_every_article(cit):
-    law = _statute("10", [_art("19", ORDER)])
+    law = _statute("10", [_art("19b" if cit["dst_art"] == "19a" else "19", ORDER)])
     ordinance = _ord("10.1", "Das Departement verordnet:", [_art("1", "Text.", citations=[cit])])
     assert _sites([law, ordinance]) == []
 

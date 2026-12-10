@@ -29,8 +29,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from detect_faults import ingress_items_with_paths  # noqa: E402
-from legal_basis import SENTENCE_SPLIT_RE, author, expand_coordinated, is_formal_statute, merge_reviews  # noqa: E402
+from detect_faults import _INGRESS_ITEM_RE, ingress_items_with_paths  # noqa: E402
+from legal_basis import (SENTENCE_SPLIT_RE, expand_coordinated, is_formal_statute, is_ordinance,  # noqa: E402
+                         merge_reviews, range_articles)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -50,9 +51,12 @@ GENERAL_RE = re.compile(
     r"|\bmit\s+dem\s+Vollzug\b[^.;]{0,60}\bbeauftragt|\bVollzug\b[^.;]{0,40}\bobliegt\s+dem\s+Bundesrat"
     r"|\bzu[mr]\s+(?:Vollzug|Ausführung|Durchführung)\s+dieses\s+Gesetzes\s+(?:notwendigen|erforderlichen|nötigen)"
     r"\s+(?:Vorschriften|Bestimmungen)"
+    r"|\b(?:Vorschriften|Bestimmungen)\s+über\s+den\s+(?:Vollzug|Ausführung|Durchführung)\s+dieses\s+Gesetzes"
 )
 # "Ausführungsbestimmungen zu Artikel 5" / "… über die Gebühren" implement one subject, not the statute.
-SCOPED_RE = re.compile(r"(?:bestimmungen|vorschriften)\s+(?:zu|zum|zur|über|betreffend|für)\b")
+# "… zu diesem Gesetz" / "… über den Vollzug dieses Gesetzes" still name the whole statute.
+SCOPED_RE = re.compile(r"(?:bestimmungen|vorschriften)\s+(?:zu|zum|zur|über|betreffend|für)\b"
+                       r"(?!\s+(?:(?:den|die|das)\s+(?:Vollzug|Ausführung|Durchführung)\s+)?(?:diesem|dieses)\s+Gesetz)")
 
 
 def general_clauses(doc: dict) -> set[str]:
@@ -72,16 +76,9 @@ TITLE_REF_RE = re.compile(r"([A-Za-zÄÖÜäöü-]+)\s+vom\s+" + DATE)
 ABBR_REF_RE = re.compile(r"\(([A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,20})\)")
 MARK_RE = re.compile(r"\[\[SR:([0-9.]+)\]\]")
 ART_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
+SUBUNIT_TAIL_RE = re.compile(r"\b(?:Abs(?:atz|ätze|\.)|Sätzen?|Satz|Ziffern?|Ziff\.|Buchstaben?|Bst\.|lit\.)\s*$",
+                             re.IGNORECASE)
 LETTER_RANGE_RE = re.compile(r"\b(\d+)([a-z])\s*[–-]\s*(\d+)([a-z])\b")
-# the unit a number belongs to: the last of these words before it
-UNIT_RE = re.compile(r"\b(?:Artikeln?|Art\.|Abs(?:atz|ätze|\.)|Buchstaben?|Bst\.|Ziffer[n]?|Ziff\.|lit\.|Satz|Sätze)",
-                     re.IGNORECASE)
-
-
-def _article_unit(text: str, pos: int) -> bool:
-    """True when the number at pos counts articles: the last unit word before it is "Artikel"."""
-    units = UNIT_RE.findall(text, 0, pos)
-    return bool(units) and units[-1].lower().startswith("art")
 
 
 def _norm(t: str) -> str:
@@ -149,17 +146,18 @@ class Index:
                 chunk = re.sub(r"\bvom\s+" + DATE, " ", chunk[m_art.start():])
                 nums = {_num(a) for a, _subs, _paths in ingress_items_with_paths(chunk)}
                 # "Artikel 10–12" cites 11 too; a paragraph range ("Artikel 10 Absätze 1–3") does not
-                # cite articles ("Artikel 1, 3 und 10 Absätze 1–3" still does not cite Art. 2): a range
-                # is expanded only where the last unit word before it is "Artikel"
+                # cite articles ("Artikel 1, 3 und 10 Absätze 1–3" does not cite Art. 2): a range is
+                # expanded only where the tokenizer read both of its ends as articles, at those places
+                starts = {mi.start(1) for mi in _INGRESS_ITEM_RE.finditer(chunk)}
+                # numbers right after a sub-unit word count sentences, letters or items ("Sätze 1–3")
+                in_subunit = lambda pos: SUBUNIT_TAIL_RE.search(chunk, 0, pos) is not None
                 for m in ART_RANGE_RE.finditer(chunk):
                     lo, hi = m.groups()
-                    if _article_unit(chunk, m.start()) and lo in nums and hi in nums \
-                            and int(lo) < int(hi) <= int(lo) + 50:
+                    if {m.start(1), m.start(2)} <= starts and not in_subunit(m.start()) and int(lo) < int(hi) <= int(lo) + 50:
                         nums |= {str(n) for n in range(int(lo), int(hi) + 1)}
                 for m in LETTER_RANGE_RE.finditer(chunk):  # "Artikel 25a–25g"
                     n1, a, n2, b = m.groups()
-                    if _article_unit(chunk, m.start()) and n1 == n2 and f"{n1}{a}" in nums \
-                            and f"{n1}{b}" in nums and a < b:
+                    if {m.start(1), m.start(3)} <= starts and not in_subunit(m.start()) and n1 == n2 and a < b:
                         nums |= {f"{n1}{chr(c)}" for c in range(ord(a), ord(b) + 1)}
             if sr in links and links[sr] is None:
                 pass
@@ -176,10 +174,7 @@ def cited_articles(c: dict) -> set[str]:
     "Art. 3, 7 und 9" as one record, and a range "Artikel 18–20" by its first article."""
     out = {_num(str(e["dst_art"])) for e in expand_coordinated(c)}
     out |= {_num(a) for a in c.get("list_arts", [])}
-    if c.get("is_range"):
-        m = re.search(r"\b(\d+)\s*(?:–|-|\bbis\b)\s*(\d+)\b", c.get("raw", ""))
-        if m and int(m.group(1)) < int(m.group(2)) <= int(m.group(1)) + 50:
-            out |= {str(n) for n in range(int(m.group(1)), int(m.group(2)) + 1)}
+    out |= set(range_articles(c))  # "Artikel 18–20", "Artikel 25a–25g"
     return out
 
 
@@ -279,7 +274,7 @@ def main() -> None:
         "scope": {"formal_statutes": len(statutes),
                   "statutes_with_orders": sum(1 for d in statutes if orders(d)),
                   "orders": sum(len(orders(d)) for d in statutes),
-                  "ordinances": sum(1 for d in docs.values() if author(d) != "parliament")},
+                  "ordinances": sum(1 for d in docs.values() if is_ordinance(d))},
         "by_kind": dict(Counter(c["kind"] for c in cands)),
         "by_review": dict(Counter(c["review"] for c in cands)),
         "candidates": cands,
