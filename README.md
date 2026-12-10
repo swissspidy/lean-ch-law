@@ -75,6 +75,8 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
 - **Findings in current law**: 697 (356 confirmed, 64 already known, 90 not an error, 35 false positives, 152 editorial). Of these, 514 are kernel-checked structural findings (110 `danglingRef`, 193 `refToInactive`, 96 `labelMarkupDefect`, …), 134 come from text comparison and 49 from pattern matches. The citation detectors `refToInactive` and `danglingRef` skip citations in transitional, final and commencement provisions (these mostly keep old law alive deliberately), unless the article carries a correction-style footnote (such findings are then reviewed by hand); the comparisons between languages still cover those provisions.
 - **Scheduled consolidations**: all 214 (212 trilingual, effective 2026–2033) are swapped into the corpus before they enter into force. Citing provisions that lapse on the same date and transitional *"in der Fassung vom"* savings clauses are excluded. Result: 38 new non-editorial findings, of which 36 were confirmed by hand (2 rejected), plus editorial items, and 28 current findings resolved. [`ChLaw/BillLint/Upcoming.lean`](ChLaw/BillLint/Upcoming.lean) kernel-checks 13 small slices (9 with findings, 4 clean). Caveat: an act whose own amendment has been adopted but not yet consolidated can show a broken citation that the amendment already fixes.
 - **Repeal impact** ([`tools/repeal_impact.py`](tools/repeal_impact.py)): this covers the 398 provisions (67 articles, 331 subdivisions) that a scheduled consolidation repeals, and lists every live provision or Ingress that still cites them. Of 105 such citations, 20 (from 18 sources) still break once all scheduled consolidations apply, and 4 of these are missed by the reference detectors. [`ChLaw/BillLint/RepealImpact.lean`](ChLaw/BillLint/RepealImpact.lean) checks the citation matching for the 74 target acts that have candidate citations.
+- **Consolidation vs. amendment** ([`tools/check_consolidations.py`](tools/check_consolidations.py)): for a consolidation step, this reads the amending AS/RO/RU texts (the Akoma Ntoso `<mod>` instructions, scoped to the act by its SR number) and the Fedlex impact metadata, then compares the old and new consolidation leaf by leaf in DE, FR and IT. It reports two kinds of faults: an amended unit whose text does not match the amendment (`notApplied`), and a unit that changed without any instruction behind it (`unexplainedChange`). Editorial normalisation (spaces in numbers, spelled-out abbreviations, case, markup splits) is not counted. [`ChLaw/Consolidation/Steps.lean`](ChLaw/Consolidation/Steps.lean) proves the exact fault list for the 5 configured steps ([`tools/consolidation_steps.json`](tools/consolidation_steps.json)). It finds CH-47, CH-48, CH-29 and CH-31 on its own. CH-56 is out of reach, because AS 2021 46 has no XML. Run over all 230 scheduled steps (`--future`), 158 come out clean and the other 72 carry 394 findings. The ones sampled are mostly extractor gaps (instruction forms not parsed, renumberings), so this mode only produces leads, not verdicts.
+- **Amounts from formulas** ([`tools/check_formulas.py`](tools/check_formulas.py)): occupational-pension and AHV/IV amounts that are set as fixed multiples of the minimum AHV pension (BVG Art. 2/7/8/46, BVV 2 Art. 3a/5, AHVG Art. 2/10, IVG Art. 3) are recomputed from the pension-adjustment ordinances (2021–2027) in all three languages. [`ChLaw/Formulas/Amounts.lean`](ChLaw/Formulas/Amounts.lean) proves that exactly one of 417 instances fails: the French BVV 2 Art. 5 entry threshold of 2027 (CH-48).
 
 ## Architecture
 
@@ -90,6 +92,7 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
    - `ChLaw/Faults/*.lean`: 16 Fault shards proving all 514 model-proved structural & trilingual-structure faults.
    - `ChLaw/BillLint/Upcoming.lean`: Kernel-checked slices of 13 real scheduled Fedlex consolidations (9 with findings + 4 non-vacuous clean passes).
    - `ChLaw/BillLint/RepealImpact.lean`: Per-act `decide` checks that the repeal-impact matching of extracted article citations is exact (one exact-list check per target act with candidate citations: 74 of 76; Ingress entries are not covered).
+   - `ChLaw/Consolidation/Steps.lean` / `ChLaw/Formulas/Amounts.lean`: exact fault lists of the consolidation-step and formula checks (kernel in `ChLaw/Kernel/Consolidation.lean` and `ChLaw/Kernel/Formula.lean`).
    - `ChLaw/BillLint/Demo.lean`: Self-contained **illustrative toy model** demonstrating `lintBill` on a 4-article slice inspired by OR, KAG, and StG.
 3. **Ingestion, Detection & Explorer Pipeline (`tools/`)**:
    - `fetch_fedlex.py`: Fedlex SPARQL (with date-based status fallback for acts omitting `jolux:inForceStatus`, cantonal constitution tagging, and a per-act re-query for acts the bulk query drops) + `curl --http2` parallel downloader that re-downloads any truncated / malformed XML (live + future DE/FR/IT XML).
@@ -117,6 +120,11 @@ python3 tools/parse_akn.py --xml-dir data/xml_future --parsed-dir data/parsed_fu
 # 3. Detect faults & lint all upcoming consolidations
 python3 tools/detect_faults.py
 python3 tools/lint_upcoming.py
+
+# 3b. Check consolidations against their amendments, and formula-derived amounts
+#     (add --future to scan every scheduled step; leads only)
+python3 tools/check_consolidations.py
+python3 tools/check_formulas.py
 
 # 4. Generate Lean 4 modules and verify every proof with Lean 4's kernel
 python3 tools/emit_lean.py

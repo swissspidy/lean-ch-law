@@ -71,6 +71,9 @@ LANG_ONLY_RE = re.compile(
 )
 REPEAL_RE = re.compile(r"^(aufgehoben|abrogée?s?|abrogat[oaie])\.?$", re.IGNORECASE)
 OMITTED_RE = re.compile(r"^[0-9a-z]{0,6}\s*[.…\s]*$")  # "…", "7...": a unit left out of the quotation
+# A unit an instruction only renumbers ("Bisheriger Abs. 1quater"): its text is the old one, not quoted.
+RENUMBER_RE = re.compile(r"^(bisherige[rs]?|ancien(?:ne)?|ex|attuale|previgente)\s+(abs|al|cpv|art|bst|let|lett|ziff|ch|n)\b",
+                         re.IGNORECASE)
 # An instruction that replaces a term throughout the act ("Ersatz eines Ausdrucks"): its changes are not
 # localised by the instruction, so a step with one is not checked for unexplained changes in that language.
 GLOBAL_RE = re.compile(
@@ -235,8 +238,8 @@ def editorially_equal(enacted: str, consolidated: str) -> bool:
     l'Office fédéral de la douane et de la sécurité des frontières (OFDF)"), which Fedlex does when the
     abbreviation is introduced in another provision of the act."""
     a, b = leaf_key(enacted), leaf_key(consolidated)
-    if a == b:
-        return True
+    if a == b or a.casefold() == b.casefold():
+        return True  # a change of case only ("PUBLICA" -> "Publica") is editorial
     squash = lambda x: re.sub(r"\s+", " ", x).strip()
     for abbr in set(ABBR_RE.findall(a)):
         tag = f"({abbr})"
@@ -254,7 +257,7 @@ def editorially_equal(enacted: str, consolidated: str) -> bool:
 def running_text(leaves: dict[str, str]) -> str:
     """An article's text in document order, with paragraph labels run into the text dropped."""
     t = " ".join(v for k, v in leaves.items() if k != "heading")
-    t = re.sub(r"(?<=[.;:]) \d+[a-z]* (?=[A-ZÀ-Ý])", " ", t)
+    t = re.sub(r"(?:^|(?<=[.;:]) )\d+[a-z]* (?=[A-ZÀ-Ý])", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -270,11 +273,16 @@ def num_text(e: ET.Element | None) -> str:
     return "".join(out)
 
 
+ART_NUM_RE = re.compile(r"^\d+[a-z]?(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|"
+                        r"undecies|duodecies|terdecies|quaterdecies|quindecies|sexdecies|septdecies)?(?![a-z])")
+
+
 def art_num_norm(s: str) -> str:
     s = norm_text(s).lower()
     s = re.sub(r"^(art\.?|article|articolo)\s*", "", s)
-    s = re.sub(r"\s+", "", s)
-    return s.rstrip(".")
+    s = re.sub(r"\s+", "", s).rstrip(".")
+    m = ART_NUM_RE.match(s)
+    return m.group(0) if m else s  # a footnote run into the label ("2nouvelle teneur selon …") is dropped
 
 
 def path_of(rel_eid: str) -> str:
@@ -420,6 +428,35 @@ def mods_by_act(scope: ET.Element) -> list[tuple[str, ET.Element]]:
     return out
 
 
+SECTION_ARTS_RE = re.compile(r"\((?:Art\.?|art\.?|articles?|articoli|artt?\.)\s*([^)]*)\)")
+
+
+def is_article_list(ref_text: str) -> bool:
+    """Whether a reference is a bare list or range of whole articles ("Art. 18 und 19", "Art. 26–28")."""
+    return bool(re.match(r"^\s*(?:art\.?|article|articolo|artt?\.)\s*[0-9]+[a-z]*(?:bis|ter|quater)?"
+                         r"(?:\s*(?:[–-]|und|et|e|sowie|,)\s*[0-9]+[a-z]*(?:bis|ter|quater)?)+\s*$",
+                         ref_text, re.IGNORECASE))
+
+
+def section_articles(ref_text: str) -> list[str]:
+    """Articles a reference to a part of the act lists in parentheses, ranges expanded over whole numbers
+    ("Art. 47–49" -> 47, 48, 49; "Art. 10a und 10b" -> 10a, 10b)."""
+    m = SECTION_ARTS_RE.search(ref_text) or re.match(r"^\((?:art\.?|article|articolo|artt?\.)\s*([^)]*)\)$",
+                                                     ref_text, re.IGNORECASE)
+    if not m:
+        return []
+    out: list[str] = []
+    for piece in re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*", m.group(1)):
+        r = re.match(r"^(\d+)([a-z]*)\s*[–-]\s*(\d+)([a-z]*)$", piece.strip())
+        if r and not r.group(2) and not r.group(4):
+            out += [str(n) for n in range(int(r.group(1)), int(r.group(3)) + 1)]
+        elif r:
+            out += [art_num_norm(r.group(1) + r.group(2)), art_num_norm(r.group(3) + r.group(4))]
+        elif re.match(r"^\d+[a-z]*(?:bis|ter|quater)?$", piece.strip()):
+            out.append(art_num_norm(piece))
+    return out
+
+
 def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
     """Instructions for SR `sr` under the amending act's element `fragment` (e.g. ``lvl_I``): for each `<mod>`
     the target article(s), the parts it covers, and the leaves of its quoted new text."""
@@ -429,7 +466,11 @@ def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
         scope = root
     found = mods_by_act(scope)
     if any(a == sr for a, _ in found):
-        found = [(a, m) for a, m in found if a in (sr, "")]
+        found = [(a, m) for a, m in found if a == sr]
+    elif scope is root:
+        # the fragment Fedlex names is not an element id of this act ("annex_", "lvl_II+2") and no
+        # instruction names the act: which instructions are its own cannot be told, so none are used
+        found = []
     elif any(a for a, _ in found):
         found = [(a, m) for a, m in found if a == ""]  # instructions for other acts only
     mods = []
@@ -441,12 +482,20 @@ def parse_mods(oc_path: Path, fragment: str, sr: str) -> list[dict]:
         entry = {"ref": ref_text, "global": bool(GLOBAL_RE.search(norm_text("".join(mod.itertext())))),
                  "targets": []}
         art, whole, paths = ref_coverage(ref_text)
+        if not art:
+            # a part of the act replaced or repealed as a whole: "6. Kapitel 2. Abschnitt (Art. 47 und 48)"
+            for listed in section_articles(ref_text):
+                entry["targets"].append({"art": listed, "whole": True, "paths": [], "leaves": {}})
         arts_in_qs = list(qs.iter(A + "article")) if qs is not None else []
         if arts_in_qs:
             for a in arts_in_qs:
                 num = art_num_norm(num_text(a.find(A + "num"))) or art
                 entry["targets"].append({"art": num, "whole": True, "paths": [],
                                          "leaves": article_leaves(a)})
+        elif art and is_article_list(ref_text):
+            # several whole articles ("Art. 18 und 19", "Art. 26–28"): replaced or repealed as a whole
+            for listed in section_articles("(" + ref_text + ")"):
+                entry["targets"].append({"art": listed, "whole": True, "paths": [], "leaves": {}})
         elif art:
             leaves = {}
             if qs is not None:
@@ -512,26 +561,49 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         checks: list[dict] = []
         global_replace = False
         unreadable = False
+        crosslang = False
+        # articles each source changes in this step, by Fedlex's analysis (None: the source names
+        # something other than articles too, e.g. the whole act, so its instructions are not filtered)
+        def impacted(src: str) -> set[str] | None:
+            tos = [i["to"] for i in step_imps if i["from"] == src and lang in i["langs"]]
+            arts = {art_num_norm(t[4:].replace("_", "")) for t in tos if t.startswith("art_")}
+            whole = any(t in ("text", "") or t.startswith(("lvl_", "tit_", "chap_", "part_")) for t in tos)
+            return None if whole else arts
+
+        uncertain: set[str] = set()   # articles an unreadable source changes: not compared
+        readable: list[tuple[str, str, list[dict]]] = []
         for src in sources:
-            m = re.match(r"(.*?)/((?:lvl|annex|disp|sec|art|chap|tit|ch|part|point)_.*)$", src)
+            m = re.match(r"(.*?)/((?:lvl|annex|disp|sec|art|chap|tit|ch|part|point|maintext|text)(?:_.*)?)$", src)
             oc, frag = (m.group(1), m.group(2)) if m else (src, "")
+            if frag in ("text", "maintext_"):
+                frag = ""
             if not any(lang in i["langs"] for i in step_imps if i["from"] == src):
                 continue
             ocp = oc_xml(oc, lang)
             mods = parse_mods(ocp, frag, sr) if ocp else []
+            arts = impacted(src)
             if not mods:
-                # no machine-readable instructions: fall back to the articles Fedlex's analysis names
+                # no machine-readable instructions: the articles Fedlex's analysis names are covered but not
+                # compared; if it names the act as a whole, coverage is unknown in this language
                 unreadable = True
                 step["skipped"].append(f"{lang}: no instructions readable in {oc[len(FEDLEX):]}"
                                        + ("" if ocp else " (no XML)"))
-                for i in step_imps:
-                    if i["from"] == src and lang in i["langs"] and i["to"].startswith("art_"):
-                        targets.append((art_num_norm(i["to"][4:].replace("_", "")), ""))
+                if arts is None:
+                    crosslang = True
+                else:
+                    for art in arts:
+                        targets.append((art, ""))
+                        uncertain.add(art)
                 continue
+            readable.append((oc, src, mods, arts))
+        candidates: dict[tuple[str, str], list[dict]] = {}
+        for oc, src, mods, arts in readable:
             for mod in mods:
                 global_replace |= mod["global"]
                 for t in mod["targets"]:
                     art = t["art"]
+                    if arts is not None and arts and art not in arts:
+                        continue  # an instruction of this act that takes effect at another date
                     cons_art = after.get(art)
                     cons_leaves = cons_art["leaves"] if cons_art else {}
                     if t["whole"]:
@@ -542,9 +614,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                             targets.append((art, p[2:]))
                     for path, txt in t["leaves"].items():
                         targets.append((art, path))
-                        if path in ("heading", "text") or path.startswith("u"):
+                        if path in ("heading", "text") or path.startswith("u") or art in uncertain:
                             continue  # headings and unnumbered heading lines: covered, not compared
-                        if not txt or OMITTED_RE.match(txt) or LANG_ONLY_RE.match(txt):
+                        if not txt or OMITTED_RE.match(txt) or LANG_ONLY_RE.match(txt) or RENUMBER_RE.match(txt):
                             continue
                         cpath = path
                         if cpath not in cons_leaves and cpath + "/intro" in cons_leaves:
@@ -555,15 +627,20 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         if expected != actual and cpath not in cons_leaves:
                             # the amending act's markup misplaces the unit (an Abs. tagged as an item of the
                             # one before): the instruction is applied if its text is elsewhere in the article
+                            bare = re.sub(r"^\d+[a-z]*\s+", "", txt)
                             for opath, otxt in cons_leaves.items():
                                 if leaf_fingerprints(txt, otxt)[1] == expected or \
-                                        leaf_fingerprints(re.sub(r"^\d+[a-z]*\s+", "", txt), otxt)[1] == \
-                                        leaf_fingerprints(re.sub(r"^\d+[a-z]*\s+", "", txt), otxt)[0]:
+                                        leaf_fingerprints(bare, otxt)[1] == leaf_fingerprints(bare, otxt)[0]:
                                     cpath, got, actual = opath, otxt, expected
                                     break
-                        checks.append({"art": art, "path": cpath, "expected": expected, "actual": actual,
-                                       "oc": oc[len(FEDLEX):], "ref": mod["ref"],
-                                       "text": txt[:400], "got": (got or "")[:400]})
+                        candidates.setdefault((art, cpath), []).append(
+                            {"art": art, "path": cpath, "expected": expected, "actual": actual,
+                             "oc": oc[len(FEDLEX):], "ref": mod["ref"], "text": txt[:400], "got": (got or "")[:400]})
+        # several acts of one step can enact the same unit (a later act amends what an earlier one enacted):
+        # the consolidation must carry one of them
+        for cands in candidates.values():
+            ok = [c for c in cands if c["expected"] == c["actual"]]
+            checks.append(ok[0] if ok else cands[-1])
         # leaves whose text changed between the two versions
         changes = []
         for art in sorted(set(before) | set(after)):
@@ -582,7 +659,19 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     continue  # placeholders and stray empty units on both sides
                 changes.append({"art": art, "path": path, "before": (b or "")[:400], "after": (a or "")[:400]})
         step["langs"][lang] = {"targets": sorted(set(targets)), "checks": checks, "changes": changes,
-                               "global": global_replace, "fallback": unreadable}
+                               "global": global_replace, "fallback": unreadable, "crosslang": crosslang}
+    # an act without readable instructions that Fedlex links to the act as a whole: its changes are not
+    # known, but it amends all languages alike, so a unit is covered where it changed in another language too
+    changed = {lang: {(c["art"], c["path"]) for c in d["changes"]} for lang, d in step["langs"].items()}
+    for lang, d in step["langs"].items():
+        others = [v for k, v in changed.items() if k != lang]
+        if d["crosslang"]:
+            mirrored = set().union(*others) if others else set()
+        else:
+            # a unit changed alike in every language is an amendment the extractor did not localise (an
+            # instruction it cannot read); a consolidation slip is made in one language, so only those count
+            mirrored = set.intersection(*others) if len(others) == 2 else set()
+        d["targets"] = sorted(set(map(tuple, d["targets"])) | (changed[lang] & mirrored))
     return step
 
 

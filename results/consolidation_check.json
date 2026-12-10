@@ -138,9 +138,9 @@
     "eli/oc/2019/287/text"
    ],
    "skipped": [
-    "de: no instructions readable in eli/oc/2019/287/text (no XML)",
-    "fr: no instructions readable in eli/oc/2019/287/text (no XML)",
-    "it: no instructions readable in eli/oc/2019/287/text (no XML)"
+    "de: no instructions readable in eli/oc/2019/287 (no XML)",
+    "fr: no instructions readable in eli/oc/2019/287 (no XML)",
+    "it: no instructions readable in eli/oc/2019/287 (no XML)"
    ],
    "instruction_leaves": {
     "de": 0,
