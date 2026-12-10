@@ -610,6 +610,17 @@ def test_verified_cases_link_only_listed_findings(faults_public, featured_data):
     assert sum(bool(c.get("findings")) for c in featured_data) >= 30
 
 
-def test_current_snapshot_is_fully_reviewed(summary_data):
-    """In the committed snapshot no finding awaits review (a refreshed snapshot may have some, labelled as such)."""
+def test_current_snapshot_is_fully_reviewed(summary_data, faults_public):
+    """In the committed snapshot no live or upcoming finding awaits review (a refreshed snapshot may have some,
+    labelled as such), and the published review totals agree with the rows."""
+    from collections import Counter
+
+    _, future = _hand_reviews_and_future()
     assert summary_data["by_review"].get("lead", 0) == 0
+    assert future["introduced_by_review"].get("lead", 0) == 0
+    live = Counter(f["review"] for f in faults_public)
+    upcoming = Counter(f["review"] for f in future["introduced_faults"])
+    assert {k: v for k, v in summary_data["by_review"].items() if v} == dict(live)
+    assert {k: v for k, v in future["introduced_by_review"].items() if v} == dict(upcoming)
+    sig = Counter(f.get("significance") for f in faults_public if f["review"] == "confirmed")
+    assert summary_data["confirmed_by_significance"] == {s: sig.get(s, 0) for s in ("substantive", "minor", "editorial")}
