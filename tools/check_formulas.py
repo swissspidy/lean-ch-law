@@ -88,10 +88,11 @@ def consolidation(eli: str, date: str, lang: str) -> dict | None:
     v = cc.versions(eli)
     if date not in v or lang not in v[date]:
         return None
-    p = cc.http_get(v[date][lang], cc.CACHE / "cc" / cc.slug(eli[len(cc.FEDLEX):]) / f"{date}-{lang}.xml")
-    if not p:
+    try:
+        p = cc.http_get(v[date][lang], cc.CACHE / "cc" / cc.slug(eli[len(cc.FEDLEX):]) / f"{date}-{lang}.xml")
+    except cc.FetchError as e:
         # a missing period or version would silently shift the base amounts: stop instead
-        raise SystemExit(f"cannot read {eli} ({date}, {lang}); no report written")
+        raise SystemExit(f"cannot read {eli} ({date}, {lang}): {e}; no report written") from e
     return cc.parse_consolidation(p)
 
 

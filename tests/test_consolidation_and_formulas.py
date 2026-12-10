@@ -249,3 +249,22 @@ def test_lean_statements_match_reports():
 ])
 def test_heading_editorial_equality(before, after, equal):
     assert cc.headings_equal(before, after) is equal
+
+
+def test_transient_download_errors_fail_instead_of_passing_for_missing(monkeypatch, tmp_path):
+    import urllib.error
+
+    def not_found(*a, **k):
+        raise urllib.error.HTTPError("u", 404, "Not Found", {}, None)
+
+    def reset(*a, **k):
+        raise ConnectionResetError("reset")
+
+    monkeypatch.setattr(cc.urllib.request, "urlopen", not_found)
+    assert cc.http_get("https://example.invalid/x.xml", tmp_path / "a.xml", missing_ok=True) is None  # listed but not served: a gap
+    with pytest.raises(cc.FetchError):
+        cc.http_get("https://example.invalid/x.xml", tmp_path / "b.xml")  # a consolidation Fedlex lists must be fetched
+    monkeypatch.setattr(cc.urllib.request, "urlopen", reset)
+    with pytest.raises(cc.FetchError):
+        cc.http_get("https://example.invalid/x.xml", tmp_path / "c.xml", missing_ok=True)
+    assert not any(tmp_path.iterdir())

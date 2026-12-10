@@ -41,6 +41,7 @@ import re
 import sys
 import tempfile
 import unicodedata
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -92,7 +93,14 @@ ITEM_TAIL_RE = re.compile(r"(?:[;,.:]|\s(?:und|oder|sowie|et|ou|e|o|ovvero|nonch
 
 # --------------------------------------------------------------------------------------------- fetching
 
-def http_get(url: str, dest: Path) -> Path | None:
+class FetchError(RuntimeError):
+    """A download that failed for a reason other than the file not existing (network, server error)."""
+
+
+def http_get(url: str, dest: Path, missing_ok: bool = False) -> Path:
+    """Fetch `url` into the cache. A file Fedlex lists but does not serve (404/410) returns None when
+    `missing_ok` (a permanent gap the caller reports); every other failure raises `FetchError`, so that a
+    transient error fails the step instead of passing for missing data."""
     if dest.exists() and dest.stat().st_size > 0:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -100,9 +108,15 @@ def http_get(url: str, dest: Path) -> Path | None:
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             data = r.read()
-    except Exception as e:  # missing manifestation, network error: the caller reports the gap
-        print(f"  ! {url}: {e}", file=sys.stderr)
-        return None
+    except urllib.error.HTTPError as e:
+        if missing_ok and e.code in (404, 410):
+            print(f"  ! {url}: {e}", file=sys.stderr)
+            return None
+        raise FetchError(f"{url}: {e}") from e
+    except Exception as e:  # noqa: BLE001 - network errors, timeouts
+        raise FetchError(f"{url}: {e}") from e
+    if not data:
+        raise FetchError(f"{url}: empty response")
     write_atomic(dest, data)
     return dest
 
@@ -195,7 +209,7 @@ SELECT ?lang ?url WHERE {{ <{oc}> jolux:isRealizedBy ?e . ?e jolux:language ?lan
     urls = sorted(r["url"] for r in rows if URI_LANG.get(r["lang"]) == lang)
     if not urls:
         return None
-    return http_get(urls[-1], CACHE / "oc" / slug(oc[len(FEDLEX):]) / f"{lang}.xml")
+    return http_get(urls[-1], CACHE / "oc" / slug(oc[len(FEDLEX):]) / f"{lang}.xml", missing_ok=True)
 
 
 # --------------------------------------------------------------------------------------------- text
@@ -630,11 +644,9 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         if not pv or not nv:
             step["skipped"].append(f"{lang}: no consolidation XML for {prev if not pv else nxt}")
             continue
+        # both versions are listed by Fedlex, so any failure to fetch them fails the step (FetchError)
         pp = http_get(pv, CACHE / "cc" / slug(sr) / f"{prev}-{lang}.xml")
         np_ = http_get(nv, CACHE / "cc" / slug(sr) / f"{nxt}-{lang}.xml")
-        if not pp or not np_:
-            step["skipped"].append(f"{lang}: download failed")
-            continue
         before, after = parse_consolidation(pp), parse_consolidation(np_)
         targets: list[tuple[str, str]] = []   # (article, path) the step's instructions cover; path "" = whole
         checks: list[dict] = []
