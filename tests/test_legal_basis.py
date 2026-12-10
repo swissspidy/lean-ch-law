@@ -144,7 +144,7 @@ def test_pointer_ignores_conduct_citation_without_comma():
     law = _statute("10", [_art("9", "Daten dürfen nicht gefälscht werden."),
                           _art("50", "Mit Busse wird bestraft, wer Daten fälscht.")])
     cits = [_cit("10", "50", "Artikel 50 des Gesetzes"), _cit("10", "9", "Artikel 9 des Gesetzes")]
-    text = "Wird bestraft nach Artikel 50 des Gesetzes bei Verletzung von Artikel 9 des Gesetzes."
+    text = "Wer Daten fälscht, wird bestraft nach Artikel 50 des Gesetzes bei Verletzung von Artikel 9 des Gesetzes."
     assert _run([law, _doc("10.2", [_art("5", text, cits)], srs=["10"])]) == []
 
 
