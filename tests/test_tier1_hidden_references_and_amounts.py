@@ -321,3 +321,22 @@ def test_shifted_paragraph_labels_are_not_compared_paragraph_by_paragraph(tmp_pa
     p.write_text(xml, encoding="utf-8")
     docs["it"][SR] = parse_akn.parse_xml_file(p, SR, "it", {}, {})
     assert _num_faults(docs) == []
+
+
+def test_elided_article_is_not_the_law_abbreviation():
+    assert detect_faults._act_kind("L’ordonnance du 20 juin 2014") == "ordinance"
+    assert detect_faults._act_kind("la L du 20 juin 2014") == "law"
+
+
+def test_french_citation_of_another_act_of_the_same_date_is_kept(tmp_path: Path):
+    """DE gives a repealed SR number for the law of 19 December 2001; FR cites the ordinance of the same day with a
+    bracket note: a different act, so the French finding stays."""
+    sr_note = "<authorialNote><p>SR 120.4</p></authorialNote>"
+    docs = _parse(tmp_path, {
+        "de": [f"Es gilt das Bundesgesetz vom 19. Dezember 2001{sr_note}."],
+        "fr": [f"L’ordonnance du 19 décembre 2001{_repealed_note('RO')} s’applique."],
+    })
+    faults = [{"kind": "refToInactive", "sr": SR, "part": "", "art_num": "9",
+               "evidence": {"type": "repealedSr", "cited_sr": "120.4"}}]
+    detect_faults.check_repealed_act_citations(docs, faults)
+    assert [f for f in faults if f["kind"] == "refToRepealedAct"], faults

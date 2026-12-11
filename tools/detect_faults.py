@@ -1840,7 +1840,8 @@ def _names_successor(note: str) -> bool:
 
 # the kind of act, so that a successor of another kind adopted on the same day is not taken for the act cited
 _ACT_KIND_RE = [
-    ("law", re.compile(r"\b(?:Bundesgesetz\w*|Gesetz\w*|BG|loi|LF|L|legge)\b")),
+    # "la L du …" is a law; "L’ordonnance" is the elided article
+    ("law", re.compile(r"\b(?:Bundesgesetz\w*|Gesetz\w*|BG|loi|LF|L(?!['’])|legge)\b")),
     ("ordinance", re.compile(r"\b(?:\w*[Vv]erordnung\w*|V|ordonnance|O|ordinanza)\b")),
     ("decree", re.compile(r"\b(?:Bundesbeschluss\w*|BB|arrêté|AF|decreto|DF)\b")),
 ]
@@ -1928,18 +1929,19 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
         if f["kind"] == "refToInactive" and (f.get("evidence") or {}).get("type") == "repealedSr":
             repealed_srs_by_art[(f["sr"], f.get("part", ""), f.get("art_num", ""))].add(f["evidence"].get("cited_sr", ""))
     # the date of each German citation whose SR footnote is that repealed SR number
-    sr_repealed_dates: dict[tuple[str, str, str], set[tuple[int, int, int]]] = {}
+    sr_repealed_dates: dict[tuple[str, str, str], set[tuple[tuple[int, int, int], str | None]]] = {}
     for key, srs in repealed_srs_by_art.items():
         de_art = next((x for x in docs_by_lang.get("de", {}).get(key[0], {}).get("articles", [])
                        if x.get("part", "") == key[1] and x["num"] == key[2]), None)
-        dates: set[tuple[int, int, int]] = set()
+        dates: set[tuple[tuple[int, int, int], str | None]] = set()
         for sn in (de_art or {}).get("sr_notes", []):
             if srs & set(sn["srs"]):
                 m = _DATED_ACT_RE["de"].search(sn["pre"])
                 while m and (m2 := _DATED_ACT_RE["de"].search(sn["pre"], m.start() + 1)):
                     m = m2
                 if m:
-                    dates |= _act_dates(sn["pre"][m.start():m.start() + 80])
+                    kind = _act_kind(sn["pre"][m.start():])
+                    dates |= {(d, kind) for d in _act_dates(sn["pre"][m.start():m.start() + 80])}
         sr_repealed_dates[key] = dates
     for lang in ("de", "fr", "it"):
         for sr, doc in docs_by_lang.get(lang, {}).items():
@@ -1964,7 +1966,11 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     if cited and close >= 0 and _successor_is_cited_act(pre[m.start():], n["note"], cited):
                         continue
                     key = (sr, a.get("part", ""), a["num"])
-                    if lang != "de" and cited and cited & sr_repealed_dates.get(key, set()):
+                    # the same citation only if date and, where both can be told, kind of act agree: another act
+                    # adopted the same day stays a finding
+                    k_cited = _act_kind(pre[m.start():])
+                    if lang != "de" and any(d in cited and (k is None or k_cited is None or k == k_cited)
+                                            for d, k in sr_repealed_dates.get(key, set())):
                         continue
                     # the sentence of the mention: back to the last sentence end before the act type, so that the
                     # date ('vom 19. Dezember') does not cut it
