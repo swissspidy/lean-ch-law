@@ -182,10 +182,9 @@ python3 tools/check_formulas.py
 python3 tools/check_quotes.py
 
 # 3d. Experimental: cantonal citations of federal law (17 LexWork cantons; the fetch pauses
-#     1 s between requests to each host and takes a few hours; needs data/parsed/de from step 2)
-python3 tools/fetch_cantonal.py
-python3 tools/parse_lexwork.py
-python3 tools/check_cantonal_fed_refs.py
+#     1 s between requests to each host and takes a few hours; needs data/parsed/de from step 2).
+#     Each step exits non-zero on a failed act; rerun the fetch (it only refetches what is missing) before going on
+python3 tools/fetch_cantonal.py && python3 tools/parse_lexwork.py && python3 tools/check_cantonal_fed_refs.py
 
 # 4. Generate Lean 4 modules and verify every proof with Lean 4's kernel
 python3 tools/emit_lean.py
