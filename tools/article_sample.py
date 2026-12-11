@@ -174,7 +174,7 @@ def summarize(sample: dict, reviews: list[dict], faults: list[dict]) -> dict:
     # findings that hold up (confirmed, or already known to Fedlex) at each sampled article
     found: dict[tuple[str, str, str], list[dict]] = {}
     for f in faults:
-        if f.get("review") in ("confirmed", "known"):
+        if f.get("review") in ("confirmed", "known", "editorial"):
             found.setdefault((f["sr"], f.get("part", ""), f.get("art_num", "")), []).append(f)
     rows = []
     for a in sample["articles"]:

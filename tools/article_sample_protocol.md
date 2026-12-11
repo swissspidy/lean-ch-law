@@ -34,6 +34,16 @@ Not a defect: differences of style or translation with the same legal meaning; "
 idioms; repealed paragraphs shown as "…" or "Aufgehoben"; footnotes that record amendment history; transitional
 provisions that cite old law on purpose; references to the old law in a repeal or amendment clause.
 
+Edge cases settled in the pilot (articles 0–19):
+
+- A plainly wrong date or reference inside an amendment-history footnote counts as **wording**, at most editorial.
+- A footnote present in one language only is not a defect when the article text agrees.
+- A missing word of urgency ("unverzüglich" with no equivalent) is **parity**, minor, only when nothing else in
+  that language conveys the timing.
+- Extraction artifacts (missing space between heading parts, stray line breaks) are not defects; check the XML
+  before recording a layout problem.
+- Punctuation slips (";" vs "." at the end of a list item, an unclosed parenthesis) are ignored.
+
 ## Significance
 
 - **substantive**: a reader could be misled about rights, duties, penalties, amounts, deadlines or the legal basis.
