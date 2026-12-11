@@ -144,9 +144,11 @@ def main() -> int:
                 continue
             try:
                 act = parse_act(json.loads(f.read_text(encoding="utf-8")), cdir.name)
-            except (ValueError, KeyError, TypeError) as e:
+            except (ValueError, KeyError, TypeError, AttributeError) as e:
                 errors += 1
-                print(f"[{cdir.name}] {f.name}: {e}", file=sys.stderr)
+                # drop the raw file too, so the next fetch downloads it again instead of reusing it
+                f.unlink()
+                print(f"[{cdir.name}] {f.name}: {e} (raw file removed, will be fetched again)", file=sys.stderr)
                 continue
             total += 1
             no_text += not act["has_text"]

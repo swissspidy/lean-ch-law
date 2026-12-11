@@ -190,7 +190,7 @@ CI (`.github/workflows/ci.yml`) runs the Lean build, audit, mutation harness, an
 
 ## Source Data & Disclaimer
 
-All statutory text and metadata come directly from the official Swiss federal publication platform **Fedlex** (`https://fedlex.data.admin.ch/sparqlendpoint` and `https://fedlex.data.admin.ch/filestore/`). Only official publications of the Swiss Federal Chancellery are legally authoritative.
+All federal statutory text and metadata come directly from the official Swiss federal publication platform **Fedlex** (`https://fedlex.data.admin.ch/sparqlendpoint` and `https://fedlex.data.admin.ch/filestore/`). Only official publications of the Swiss Federal Chancellery are legally authoritative. Cantonal text and metadata (experimental) come from the cantons' LexWork law collections (hosts listed in [`tools/fetch_cantonal.py`](tools/fetch_cantonal.py)); only each canton's official publication is legally authoritative.
 
 ## License
 

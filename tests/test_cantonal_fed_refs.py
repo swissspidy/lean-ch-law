@@ -378,3 +378,13 @@ def test_started_fetch_marks_cantons_incomplete():
                        {"canton": "BS", "finished_at": "t1", "complete": True}]}
     meta = fc.mark_started(old, ["BS"], "t2")
     assert [(c["canton"], c["complete"]) for c in meta["cantons"]] == [("AG", True), ("BS", False)]
+
+
+def test_unparsable_raw_act_is_dropped_for_refetch(tmp_path, monkeypatch):
+    raw = tmp_path / "cantonal" / "raw" / "AG"
+    raw.mkdir(parents=True)
+    (raw / "bad.json").write_text(json.dumps({"text_of_law": None}))
+    (raw / "_index.json").write_text("{}")
+    monkeypatch.setattr("sys.argv", ["parse_lexwork.py", "--data-dir", str(tmp_path)])
+    assert pl.main() == 1
+    assert not (raw / "bad.json").exists() and (raw / "_index.json").exists()
