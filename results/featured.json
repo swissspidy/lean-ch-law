@@ -87,12 +87,18 @@
     "site": "SR 831.441.1 Art. 5 [Upcoming 2027-01-01]",
     "title": "French BVV 2 consolidation for 1 Jan 2027 first gave the new LPP entry threshold as '2026'",
     "summary": "Art. 5 BVV 2 adjusts the thresholds of the occupational pensions act (BVG/LPP) to the AHV pension. The 2027 amendment (AS/RO/RU 2026 547) raises the entry threshold from CHF 22 680 to CHF 23 040 in all three languages. In the French consolidated text that Fedlex first published for 1 January 2027, the new amount in the table read '2026' instead of '23 040'. German and Italian were correct, and so is the published RO 2026 547. Fedlex has since republished the French text with 23 040.",
-    "de": "Bisherige Beträge Franken | Neue Beträge Franken — 22 680 | 23 040; 26 460 | 26 880; 90 720 | 92 160; 3780 | 3840",
-    "fr": "Anciens montants Francs | Nouveaux montants Francs — 22 680 | 2026; 26 460 | 26 880; 90 720 | 92 160; 3780 | 3840",
-    "it": "Importi precedenti in fr. | Nuovi importi in fr. — 22 680 | 23 040; 26 460 | 26 880; 90 720 | 92 160; 3 780 | 3 840",
+    "de": "Bisherige Beträge Franken | Neue Beträge Franken | 22 680 | 23 040 | 26 460 | 26 880 | 90 720 | 92 160 | 3780 | 3840",
+    "fr": "Anciens montants Francs | Nouveaux montants Francs | 22 680 | 2026 | 26 460 | 26 880 | 90 720 | 92 160 | 3780 | 3840",
+    "it": "Importi precedenti in fr. | Nuovi importi in fr. | 22 680 | 23 040 | 26 460 | 26 880 | 90 720 | 92 160 | 3 780 | 3 840",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/fr#art_5",
     "fedlex_status": "Fixed: Fedlex republished the French consolidation valid from 1 January 2027 (XML revision 2, seen 2026-12-11), which now reads 23 040.",
-    "findings": []
+    "findings": [],
+    "quote_status": {
+      "fr": {
+        "status": "superseded",
+        "note": "The French consolidation first gave the new entry threshold as '2026'; Fedlex has since corrected it to 23 040."
+      }
+    }
   },
   {
     "id": "CH-25",
@@ -421,9 +427,9 @@
     "site": "SR 142.204 Art. 34 Abs. 1 Bst. e",
     "title": "German VEV consolidation copied the Art. 34b amendment into Art. 34 (EES delegation)",
     "summary": "AS 2026 240 amended only VEV Art. 34b Abs. 1 (Visa Code; Bst. e on visas for seafarers). The German consolidated text also applied it to Art. 34 Abs. 1: its introduction now refers to the Visa Code and Bst. e duplicates the seafarers item, while the heading and the other letters still concern the Entry/Exit System. The French and Italian texts and the published AS text are correct.",
-    "de": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zum Visakodex […]: e. Weisungen zur Erteilung von Visa an den Schengen-Aussengrenzen an Seeleute (Art. 36 Abs. 2a);",
-    "fr": "Le SEM est compétent pour conclure des traités internationaux en vue de la reprise d’actes d’exécution de la Commission européenne relatifs au règlement (UE) 2017/2226 […]: e. les informations à fournir aux ressortissants de pays tiers dont les données doivent être enregistrées dans l’EES (art. 50, par. 4);",
-    "it": "La SEM ha la competenza di concludere trattati internazionali in vista del recepimento di atti di esecuzione della Commissione europea relativi al regolamento (UE) 2017/2226 […]: e. le informazioni da fornire ai cittadini di paesi terzi i cui dati sono registrati nell’EES (art. 50 par. 4);",
+    "de": "Das SEM ist zuständig für den Abschluss von völkerrechtlichen Verträgen zur Übernahme von Durchführungsrechtsakten der Europäischen Kommission zum Visakodex […] e. Weisungen zur Erteilung von Visa an den Schengen-Aussengrenzen an Seeleute (Art. 36 Abs. 2a);",
+    "fr": "Le SEM est compétent pour conclure des traités internationaux en vue de la reprise d’actes d’exécution de la Commission européenne relatifs au règlement (UE) 2017/2226 […] e. les informations à fournir aux ressortissants de pays tiers dont les données doivent être enregistrées dans l’EES (art. 50, par. 4);",
+    "it": "La SEM ha la competenza di concludere trattati internazionali in vista del recepimento di atti di esecuzione della Commissione europea relativi al regolamento (UE) 2017/2226 […] e. le informazioni da fornire ai cittadini di paesi terzi i cui dati sono registrati nell’EES (art. 50 par. 4);",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/493/de#art_34",
     "fedlex_status": "No footnote or correction notice on Fedlex, and no scheduled consolidation changes it (re-checked 2026-12-10).",
     "findings": [
@@ -476,7 +482,13 @@
     "fedlex_status": "No footnote or correction notice on Fedlex for the missing paragraphs, and no scheduled consolidation of SR 941.101 (re-checked 2026-12-10).",
     "findings": [
       "SR 941.101 Art. 6 (6)"
-    ]
+    ],
+    "quote_status": {
+      "de": {
+        "status": "not_in_consolidation",
+        "note": "Quoted from AS 2021 46 (German, p. 2); the German consolidation stops at Abs. 5."
+      }
+    }
   },
   {
     "id": "CH-03",
@@ -564,9 +576,9 @@
     "site": "SR 814.201 Art. 58 [Upcoming 2028-01-01]",
     "title": "Upcoming French consolidation of the Water Protection Ordinance (2028) leaves out the whole 2025 amendment",
     "summary": "Fedlex's French consolidated text scheduled for 1 January 2028 contains none of the changes made by RO 2025 450 (in force since 1 August 2025). Art. 58 is back in its 2011 wording, without the eligible-cost rules for nitrogen elimination and micropollutant measures under Art. 52 and 52a; Art. 41cter and 41cquater are missing, and Art. 41d carries the identifier of 41cter. The current French text and the scheduled German and Italian texts contain the amendment. Separately, in the Italian XML (current and scheduled) Art. 58 Abs. 5 lett. c ('i costi per le spese amministrative') is marked up as a stray heading after the article rather than as part of it.",
-    "de": "Für Abgeltungen nach den Artikeln 52 und 52a sind die Kosten anrechenbar für: die Errichtung von Anlagen und Einrichtungen zur Stickstoffelimination…",
+    "de": "Für Abgeltungen nach den Artikeln 52 und 52a sind die Kosten anrechenbar für: a. die Errichtung von Anlagen und Einrichtungen zur Stickstoffelimination…",
     "fr": "[REGRESSED TO 2011 TEXT] Ils comprennent également les coûts d’installations pilotes et, dans le cas des revitalisations d’eaux…",
-    "it": "Per le indennità di cui agli articoli 52 e 52a, sono computabili i costi relativi a: la realizzazione di impianti e installazioni per l’eliminazione dell’azoto…",
+    "it": "Per le indennità di cui agli articoli 52 e 52a, sono computabili i costi relativi a: a. la realizzazione di impianti e installazioni per l’eliminazione dell’azoto…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/fr#art_58",
     "fedlex_status": "Still present in the scheduled French consolidation (re-checked 2026-12-10).",
     "findings": [
@@ -646,7 +658,13 @@
       "SR 784.401 Art. 49 Abs. 1",
       "SR 784.401.11 Art. 10 Abs. 1",
       "SR 730.03 Art. 30aquinquies Abs. 6"
-    ]
+    ],
+    "quote_status": {
+      "de": {
+        "status": "summary",
+        "note": "A list of the provisions concerned in three acts, not a quotation."
+      }
+    }
   },
   {
     "id": "CH-30",
@@ -834,7 +852,7 @@
     "site": "SR 747.11 Art. 2 (Abs. 1 → Abs. 3)",
     "title": "German consolidated text of SR 747.11 Art. 2 drops the number of paragraph 2",
     "summary": "In the German consolidation (XML, HTML and PDF-A of 2023-07-01) the sentence 'Die Oberaufsicht steht dem Bundesrate zu.' appears as an unnumbered paragraph between Abs. 1 and Abs. 3 (in the XML it is folded into Abs. 1). French and Italian number it as paragraph 2. The wording of the law is unaffected, but a citation of Art. 2 Abs. 2 cannot be located in the German text.",
-    "de": "art_2/para_1 → art_2/para_3 (Abs. 2 lost its '2' in DE XML, HTML & PDF-A)",
+    "de": "1 Die kantonalen Aufsichtsbehörden über das Grundbuch… | Die Oberaufsicht steht dem Bundesrate zu. | 3 Die Vorschriften…",
     "fr": "1 Les autorités cantonales… | 2 L’autorité supérieure de surveillance est le Conseil fédéral. | 3 Les dispositions…",
     "it": "1 Le autorità cantonali… | 2 L’autorità superiore di vigilanza è il Consiglio federale. | 3 Sono applicabili…",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/40/62_63_63/de#art_2",

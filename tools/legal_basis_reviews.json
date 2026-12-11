@@ -5,7 +5,27 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "rechecked": true,
-  "note": "GeoIV Art. 51 threatens fines up to CHF 5000 for unauthorised access to, use of or passing on of geodata. The Federal Act on Geoinformation (GeoIG, SR 510.62), the only statute in its Ingress, contains no penal provision, no penal delegation and no blanket clause in any language (DE/FR/IT texts searched; no 'Busse', 'amende', 'multa', 'bestraft', 'puni'). The Ingress cites GeoIG Art. 3 Abs. 2, 5, 6, 9 Abs. 2, 12 Abs. 2, 13, 14 Abs. 2, 15 Abs. 3 and 46 Abs. 1 and 4 (46 is the transitional provision). Re-checked in the French OGéo Art. 51, which matches. Under Art. 1 StGB and Art. 164 Abs. 1 Bst. c BV a penalty needs a basis in a formal statute; whether a general power to issue implementing rules can carry a fine is debated, so this is a strong lead for a court, not a settled holding."
+  "note": "GeoIV Art. 51 threatens fines up to CHF 5000 for unauthorised access to, use of or passing on of geodata. The Federal Act on Geoinformation (GeoIG, SR 510.62), the only statute in its Ingress, contains no penal provision, no penal delegation and no blanket clause in any language (DE/FR/IT texts searched; no 'Busse', 'amende', 'multa', 'bestraft', 'puni'). The Ingress cites GeoIG Art. 3 Abs. 2, 5, 6, 9 Abs. 2, 12 Abs. 2, 13, 14 Abs. 2, 15 Abs. 3 and 46 Abs. 1 and 4 (46 is the transitional provision). Re-checked in the French OGéo Art. 51, which matches. Under Art. 1 StGB and Art. 164 Abs. 1 Bst. c BV a penalty needs a basis in a formal statute; whether a general power to issue implementing rules can carry a fine is debated, so this is a strong lead for a court, not a settled holding.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "510.620",
+    "eid": "art_51",
+    "text": "1 Mit Busse bis zu 5000 Franken wird bestraft, wer:"
+   },
+   {
+    "lang": "fr",
+    "sr": "510.620",
+    "eid": "art_51",
+    "text": "1 Est puni d'une amende de 5000 francs au plus, quiconque:"
+   },
+   {
+    "lang": "it",
+    "sr": "510.620",
+    "eid": "art_51",
+    "text": "1 È punito con la multa fino a 5000 franchi chi:"
+   }
+  ]
  },
  {
   "kind": "penaltyNoBasis",
