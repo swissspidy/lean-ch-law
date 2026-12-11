@@ -7927,6 +7927,7 @@
       "numsB": [
         "months:6"
       ],
+      "unit": "months",
       "path": "1"
     },
     "review": "confirmed",
@@ -7987,7 +7988,8 @@
       "numsB": [
         "chf:15",
         "chf:35"
-      ]
+      ],
+      "unit": "chf"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -8957,6 +8959,7 @@
       "numsB": [
         "years:10"
       ],
+      "unit": "years",
       "path": "2"
     },
     "review": "confirmed",
@@ -9519,6 +9522,7 @@
       "numsB": [
         "years:3"
       ],
+      "unit": "years",
       "path": "1"
     },
     "review": "confirmed",
@@ -10600,6 +10604,7 @@
       "numsB": [
         "years:2"
       ],
+      "unit": "years",
       "path": "h"
     },
     "review": "confirmed",
@@ -10683,6 +10688,7 @@
       "numsB": [
         "years:3"
       ],
+      "unit": "years",
       "path": "a"
     },
     "review": "confirmed",
@@ -10948,6 +10954,7 @@
         "chf:22",
         "chf:85114240"
       ],
+      "unit": "chf",
       "path": "1"
     },
     "review": "false_positive",
@@ -11910,7 +11917,8 @@
       ],
       "numsB": [
         "days:15"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
@@ -12464,7 +12472,8 @@
       ],
       "numsB": [
         "days:15"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
@@ -12492,7 +12501,8 @@
       ],
       "numsB": [
         "days:15"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
@@ -12520,7 +12530,8 @@
       ],
       "numsB": [
         "days:15"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
@@ -12657,7 +12668,8 @@
       ],
       "numsB": [
         "chf:100"
-      ]
+      ],
+      "unit": "chf"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -12687,7 +12699,8 @@
       ],
       "numsB": [
         "days:10"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -15003,7 +15016,8 @@
       ],
       "numsB": [
         "weeks:8"
-      ]
+      ],
+      "unit": "weeks"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -16201,7 +16215,8 @@
       ],
       "numsB": [
         "days:14"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
@@ -16229,7 +16244,8 @@
       ],
       "numsB": [
         "days:14"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
@@ -16257,7 +16273,8 @@
       ],
       "numsB": [
         "days:14"
-      ]
+      ],
+      "unit": "days"
     },
     "review": "not_an_error",
     "significance": "none",
