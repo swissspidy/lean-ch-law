@@ -1,0 +1,131 @@
+"""Quote check (tools/check_quotes.py).
+
+Synthetic tests pin the normalisation, elision and footnote rules on a small Akoma Ntoso act; the corpus test
+requires every quote of a verified case and every `quotes` entry of a hand review to be verbatim Fedlex text, and
+every confirmed substantive finding to carry such a quote.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+import check_quotes as cq
+from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+pytestmark = pytest.mark.tier1
+
+ROOT = Path(__file__).resolve().parent.parent
+REVIEW_FILES = [ROOT / p for p in cq.REVIEW_FILES]
+
+
+@pytest.fixture
+def tiny_corpus(tmp_path, monkeypatch):
+    """One act, SR 999.1, in German (live and upcoming) and French (live)."""
+    art1 = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=(
+        make_para_xml("art_1", "1", "Die Frist beträgt <i>zehn</i> Tage<authorialNote><p>Fassung gemäss Ziff. I "
+                                    "der V vom 1. Jan. 2020 (AS 2020 1).</p></authorialNote> ab Zustellung.")
+        + make_para_xml("art_1", "2", "Die Gebühr beträgt 40 Franken.")))
+    art2 = make_article_xml("art_2", "<b>Art. 2</b>", body_xml=make_para_xml("art_2", "1", "Aufgehoben."))
+    art1_fr = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml(
+        "art_1", "1", "Le délai est de dix jours à compter de la notification de l’autorité."))
+    art1_up = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml("art_1", "1", "Die Frist beträgt "
+                                                                                 "zwanzig Tage."))
+    files = {("xml", "de"): make_akn_xml(articles_xml=art1 + art2, preamble_xml="<p>gestützt auf Artikel 9 X,</p>",
+                                         sr="999.1"),
+             ("xml", "fr"): make_akn_xml(articles_xml=art1_fr, lang="fr", sr="999.1"),
+             ("xml_future", "de"): make_akn_xml(articles_xml=art1_up, sr="999.1")}
+    for (d, lang), xml in files.items():
+        p = tmp_path / d / lang / "999.1.xml"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(xml, encoding="utf-8")
+    monkeypatch.setattr(cq, "VERSIONS", (("live", tmp_path / "xml"), ("upcoming", tmp_path / "xml_future")))
+    cq.load_act.cache_clear()
+    yield tmp_path
+    cq.load_act.cache_clear()
+
+
+@pytest.mark.corpus_free
+def test_verbatim_quote_is_found_in_its_article(tiny_corpus):
+    assert cq.find("Die Frist beträgt zehn Tage ab Zustellung.", "de", "999.1", "art_1") == {"version": "live",
+                                                                                              "eid": "art_1"}
+    # markup (italics) and a no-break space are not part of the text
+    assert cq.find("Die Gebühr beträgt 40 Franken.", "de", "999.1", "art_1")
+    # without an eId the article that holds it is reported
+    assert cq.find("Gebühr beträgt 40", "de", "999.1")["eid"] == "art_1"
+
+
+@pytest.mark.corpus_free
+def test_changed_word_number_or_language_fails(tiny_corpus):
+    assert cq.find("Die Frist beträgt elf Tage", "de", "999.1") is None
+    assert cq.find("Die Gebühr beträgt 35 Franken.", "de", "999.1") is None
+    assert cq.find("die Frist beträgt zehn Tage", "de", "999.1") is None  # case counts
+    assert cq.find("Die Frist beträgt zehn Tage", "fr", "999.1") is None
+    assert cq.find("Die Frist beträgt zehn Tage", "de", "999.1", "art_2") is None  # wrong article
+    assert cq.find("Die Frist beträgt zehn Tage", "de", "999.2") is None  # no such act
+
+
+@pytest.mark.corpus_free
+def test_footnote_is_its_own_passage(tiny_corpus):
+    assert cq.find("Fassung gemäss Ziff. I der V vom 1. Jan. 2020 (AS 2020 1).", "de", "999.1", "art_1")
+    # a quote cannot run from the provision into the footnote that interrupts it
+    assert cq.find("zehn Tage Fassung gemäss", "de", "999.1") is None
+
+
+@pytest.mark.corpus_free
+def test_typographic_variants_match(tiny_corpus):
+    assert cq.find("de la notification de l'autorité", "fr", "999.1", "art_1")
+    assert cq.find("de la notification de l’autorité", "fr", "999.1", "art_1")
+
+
+@pytest.mark.corpus_free
+def test_elisions_and_joins_must_keep_order(tiny_corpus):
+    assert cq.find("…Die Frist beträgt … ab Zustellung.", "de", "999.1", "art_1")
+    assert cq.find("Die Frist beträgt […] Tage | Die Gebühr beträgt 40 Franken.", "de", "999.1", "art_1")
+    assert cq.find("ab Zustellung … Die Frist beträgt", "de", "999.1", "art_1") is None
+    # an editor's remark in square brackets is not part of the quote
+    assert cq.find("Die Gebühr beträgt 40 Franken. [sic: 35 in FR]", "de", "999.1", "art_1")
+
+
+@pytest.mark.corpus_free
+def test_upcoming_text_and_preamble(tiny_corpus):
+    assert cq.find("Die Frist beträgt zwanzig Tage.", "de", "999.1") == {"version": "upcoming", "eid": "art_1"}
+    assert cq.find("gestützt auf Artikel 9 X,", "de", "999.1", "preamble")
+
+
+@pytest.mark.corpus_free
+def test_note_fragments_ignore_apostrophes_in_words():
+    note = "FR says 'l’autorité compétente' where DE has «zuständige Behörde» and IT “l'autorità”; d'un"
+    assert cq.note_fragments(note) == ["l’autorité compétente", "zuständige Behörde"]
+    assert cq.site_srs("SR 641.611 Art. 49, SR 784.401 Art. 49 / 784.401.11 Art. 10") == ["641.611", "784.401",
+                                                                                         "784.401.11"]
+    assert cq.site_eid("SR 831.143.15 Ingress") == "preamble"
+    assert cq.site_eid("SR 951.311 Art. 122b Abs. 2") == "art_122b"
+
+
+@pytest.mark.corpus_free
+def test_review_quotes_are_well_formed():
+    """Every `quotes` entry names a language, an act, an eId and a non-empty text; no review quotes twice."""
+    for path in REVIEW_FILES:
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            qs = r.get("quotes", [])
+            assert isinstance(qs, list), r["site"]
+            seen = set()
+            for q in qs:
+                assert set(q) == {"lang", "sr", "eid", "text"}, (r["site"], q)
+                assert q["lang"] in ("de", "fr", "it") and q["sr"] and q["eid"] and q["text"].strip(), (r["site"], q)
+                key = (q["lang"], cq.norm(q["text"]))
+                assert key not in seen, (r["site"], q)
+                seen.add(key)
+
+
+def test_all_quotes_are_verbatim_fedlex_text():
+    """Against the fetched corpus in data/xml and data/xml_future."""
+    if not cq.corpus_available():
+        pytest.skip("needs the gitignored Fedlex corpus in data/xml")
+    cases = json.loads((ROOT / cq.FEATURED_FILE).read_text(encoding="utf-8"))
+    items = cq.featured_quotes(cases) + [q for p in cq.REVIEW_FILES for q in cq.review_quotes(p)]
+    failed = [r for r in cq.check(items) if not r["found"]]
+    assert not failed, "\n".join(f"{r['id']} {r['lang']}: {r['text'][:100]}" for r in failed[:20])
