@@ -613,23 +613,50 @@ def iso_date(d: str, month: str, y: str) -> str | None:
     return f"{y}-{m:02d}-{int(d):02d}" if m else None
 
 
-def staged_units(oc_path: Path, order: list[str]) -> list[tuple[str, str, str]]:
+def clause_acts(e: ET.Element) -> set[str]:
+    """The SR numbers a commencement clause names in its footnotes ("Artikel 27h … BVV 2 treten am …", SR
+    831.441.1 in a footnote)."""
+    return {rs for r in e.iter(A + "ref")
+            if (rs := next((v for k, v in r.attrib.items() if k.endswith("}rs") or k == "rs"), ""))}
+
+
+def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed: bool = True,
+                 unattributed: list[tuple[str, str, str]] | None = None) -> list[tuple[str, str, str]]:
     """(date, article, path) for the provisions an amending act puts into force at a date of their own
     ("Diese Verordnung tritt wie folgt in Kraft: a. die Artikel … und 118c Absatz 3 am 1. Januar 2028;
     b. die übrigen Bestimmungen am 1. Januar 2027"). Path "" is the whole article; `order` (the article
-    numbers of the consolidation in document order) expands ranges such as "80a–81e"."""
+    numbers of the consolidation in document order) expands ranges such as "80a–81e".
+
+    With `sr`, only the clauses that concern the act `sr`: those that name it alone in a footnote, and,
+    if `unnamed`, those that name no act. A clause that names it with other acts ("Artikel 2 … BVV 3 sowie
+    Artikel 15 … FZV treten am …") cannot be split between them: its (date, article, path) go to
+    `unattributed`, all of them, as they may be this act's."""
     root = ET.parse(oc_path).getroot()
     out: list[tuple[str, str, str]] = []
+    scanned = (A + "p", A + "blockList", A + "paragraph", A + "content")
     for e in root.iter():
-        if e.tag not in (A + "p", A + "blockList", A + "paragraph", A + "content") or e.find(".//" + A + "mod") is not None:
+        if e.tag not in scanned or e.find(".//" + A + "mod") is not None:
             continue
         txt = norm_text("".join(e.itertext()))
         if not COMMENCE_RE.search(txt) or len(txt) > 2000:
             continue
+        inner = [(c, norm_text("".join(c.itertext()))) for c in e.iter() if c is not e and c.tag in scanned]
         for m in STAGED_RE.finditer(txt):
             date = iso_date(*m.group(2, 3, 4))
             if not date:
                 continue
+            if sr is not None:
+                # the acts of the clause itself: the innermost element that holds the whole clause, not a
+                # container whose other clauses name other acts
+                clause = next((c for c, t in reversed(inner) if m.group(0) in t), e)
+                named = clause_acts(clause)
+                if named - {sr}:
+                    if sr in named and unattributed is not None:
+                        unattributed += [(date, a, p) for a, p in commenced_units(m.group(1), order)
+                                         if (date, a, p) not in unattributed]
+                    continue
+                if not named and not unnamed:
+                    continue
             for art, path in commenced_units(m.group(1), order):
                 if (date, art, path) not in out:
                     out.append((date, art, path))
@@ -716,12 +743,15 @@ def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
         if k % 2:
             joiner = piece.lower()
             continue
-        piece = piece.strip()
+        # "Artikel 7 … sowie Artikel 8 …": a later article named with its own word
+        piece, named = re.subn(r"^(?:die\s+|les\s+|l[’']|gli\s+)?(?:artikel|art\.|articles?|articoli|articolo)\s+(?=\d)",
+                               "", piece.strip(), flags=re.IGNORECASE)
         if not piece:
             continue
         if re.match(_QUAL, piece, re.IGNORECASE) and groups:
             groups[-1][1] += " " + piece
-        elif (re.fullmatch(r"\d+(?:\s*(?:bis|ter|quater))?", piece) and groups and joiner in ("und", "et", "e", "sowie")
+        elif (not named and re.fullmatch(r"\d+(?:\s*(?:bis|ter|quater))?", piece) and groups
+              and joiner in ("und", "et", "e", "sowie")
               and re.search(r"(?:absatz|abs\.|al\.|alinéa|cpv\.|capoverso)\s*\d+\s*(?:bis|ter|quater)?"
                             r"(?:\s+und\s+\d+\s*(?:bis|ter|quater)?)*$", groups[-1][1], re.IGNORECASE)):
             groups[-1][1] += " und " + piece     # "Absatz 2 und 3"
@@ -1055,12 +1085,22 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             # provisions this act puts into force after this step: not yet part of this consolidation
             # a commencement clause names articles without saying of which act: it is applied only when the
             # act's main text amends this act alone (amendments of other acts in its annex are not named there)
-            staged = staged_units(ocp, order) if staging_applies(ocp, sr) else []
-            later = [(a, p) for d, a, p in staged if d > nxt]
+            # a clause that names this act in a footnote speaks of it even in an act amending several
+            unattributed: list[tuple[str, str, str]] = []
+            staged = staged_units(ocp, order, sr, staging_applies(ocp, sr), unattributed)
+            if any(d > nxt for d, _, _ in unattributed):
+                step["skipped"].append(f"{lang}: provisions of {oc[len(FEDLEX):]} commencing later are named "
+                                       f"together with other acts: not told apart")
+            # what a joint clause puts into force later may be this act's: left out of this step, unchecked
+            later = [(a, p) for d, a, p in staged + unattributed if d > nxt]
             # a later stage of an act whose other provisions commenced before: only that stage's units
             now = [(a, p) for d, a, p in staged if d == nxt]
             main = main_commencement(ocp) if now else None
             only = now if main and main < nxt else None
+            if only is not None and any(d == nxt for d, _, _ in unattributed):
+                # a joint clause due now is not among `only`: its units go unchecked, so say so
+                step["skipped"].append(f"{lang}: provisions of {oc[len(FEDLEX):]} commencing now are named "
+                                       f"together with other acts: not told apart")
             for mod in mods:
                 global_replace |= mod["global"]
                 for t in mod["targets"]:
@@ -1130,9 +1170,19 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         expected, actual = leaf_fingerprints(txt, got)
                         if expected != actual and cpath not in cons_leaves and not REPEAL_RE.match(txt):
                             # the amending act's markup misplaces the unit (an Abs. tagged as an item of the
-                            # one before): the instruction is applied if its text is elsewhere in the article
+                            # one before): the instruction is applied if its text is elsewhere in the article.
+                            # Where the unit it names belongs to a list the consolidation has ("2/c/7" beside
+                            # "2/c/1"), the place is not misplaced: an untouched unit with the same words (an
+                            # item repeated in another list) does not show it applied
                             bare = re.sub(r"^\d+[a-z]*\s+", "", txt)
+                            parent = cpath.rsplit("/", 1)[0] if "/" in cpath else ""
+                            placed = bool(parent) and any(o == parent or o.startswith(parent + "/") for o in cons_leaves)
+                            old_leaves = before.get(art, {}).get("leaves", {})
                             for opath, otxt in cons_leaves.items():
+                                if placed and old_leaves.get(opath) == otxt:
+                                    continue
+                                if opath != path and opath in t["leaves"]:
+                                    continue  # a unit the instruction enacts itself is not where this one went
                                 if leaf_fingerprints(txt, otxt)[1] == expected or \
                                         leaf_fingerprints(bare, otxt)[1] == leaf_fingerprints(bare, otxt)[0]:
                                     cpath, got, actual = opath, otxt, expected
@@ -1184,8 +1234,11 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             mirrored = set().union(*others) if others else set()
         else:
             # a unit changed alike in every language is an amendment the extractor did not localise (an
-            # instruction it cannot read); a consolidation slip is made in one language, so only those count
-            mirrored = set.intersection(*others) if len(others) == 2 else set()
+            # instruction it cannot read); a consolidation slip is made in one language, so only those count.
+            # Changes a language's own global replacement explains ("Rektorenkonferenz" throughout) are no
+            # sign of an amendment of the others
+            unexplained = [v for k, v in changed.items() if k != lang and not step["langs"][k]["global"]]
+            mirrored = set.intersection(*unexplained) if len(unexplained) == 2 else set()
         own = [tuple(t) for t in d["targets"]]
         inferred = {u for u in changed[lang] & mirrored if not any(covers(t, *u) for t in own)}
         d["assumed"] = sorted(set(map(tuple, d["assumed"])) | inferred)

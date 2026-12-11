@@ -624,6 +624,121 @@ def test_repealed_paragraph_with_items_still_in_force(monkeypatch, tmp_path):
     assert run({"1": "Eins.", "3": "Aufgehoben"})[("4", "3")] == ("repealed", "repealed")
     assert run({"1": "Eins."})[("4", "3")] == ("repealed", "repealed")
 
+_INTRO = ('<p>Die V vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="100.1">SR 100.1</ref></p>'
+          '</authorialNote> wird wie folgt geändert:</p>')
+
+
+def _check_step(monkeypatch, tmp_path, mods: dict[str, str], before: dict, after: dict):
+    """check_step on one step of SR 100.1 whose amending act reads `mods[lang]`, between the article leaves
+    `before[lang]` and `after[lang]` ({art: {path: text}})."""
+    langs = tuple(mods)
+    ocs = {}
+    for lang, body in mods.items():
+        ocs[lang] = tmp_path / f"oc-{lang}.xml"
+        ocs[lang].write_text(_xml(_INTRO + body), encoding="utf-8")
+    versions = {f"{w}-{lang}": {a: {"eid": f"art_{a}", "leaves": dict(l)} for a, l in arts[lang].items()}
+                for w, arts in (("before", before), ("after", after)) for lang in langs}
+    monkeypatch.setattr(cc, "LANGS", langs)
+    monkeypatch.setattr(cc, "http_get", lambda url, path, **kw: url)
+    monkeypatch.setattr(cc, "parse_consolidation", lambda p: versions[p])
+    monkeypatch.setattr(cc, "oc_xml", lambda o, lang: ocs[lang])
+    imps = [{"date": "2026-01-01", "from": cc.FEDLEX + "eli/oc/2025/1", "to": "text", "langs": list(langs)}]
+    return cc.check_step("100.1", "cc", "2025-01-01", "2026-01-01",
+                         {"2025-01-01": {l: f"before-{l}" for l in langs},
+                          "2026-01-01": {l: f"after-{l}" for l in langs}}, imps)
+
+
+def _letter_mod(ref: str, letters: dict[str, str]) -> str:
+    points = "".join(f'<point eId="mod_u1/para_2/lbl_{l}"><num>{l}.</num><content><p>{t}</p></content></point>'
+                     for l, t in letters.items())
+    return (f'<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">{ref}</ref><quotedStructure>'
+            f'<paragraph eId="mod_u1/para_2"><list eId="mod_u1/para_2/list_1">{points}</list></paragraph>'
+            '</quotedStructure></mod></p>')
+
+
+@pytest.mark.parametrize("main, noted", [("2025-06-01", True), ("2026-01-01", False)])
+def test_joint_clause_due_now_is_a_gap(monkeypatch, tmp_path, main, noted):
+    # a stage due now leaves out the act's other units; a clause due now that names this act with others
+    # is among them, unchecked, unless the act's main text commences now too (then every unit is due)
+    def staged(p, order, sr=None, unnamed=True, unattributed=None):
+        unattributed.append(("2026-01-01", "9", ""))
+        return [("2026-01-01", "5", "")]
+    monkeypatch.setattr(cc, "staged_units", staged)
+    monkeypatch.setattr(cc, "main_commencement", lambda p: main)
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c", {"c": "Neu."})}
+    before = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt."}}}
+    after = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt.", "2/c": "Neu."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    assert any("commencing now are named together" in n for n in step["skipped"]) == noted
+
+
+@pytest.mark.parametrize("lst, units", [
+    ("7 des Gesetzes A sowie Artikel 8 des Gesetzes B", [("7", ""), ("8", "")]),
+    ("5 Absatz 2 und Artikel 9", [("5", "2"), ("9", "")]),
+    ("5 Absatz 2 und 3", [("5", "2"), ("5", "3")]),
+    ("12 et l’article 14", [("12", ""), ("14", "")]),
+])
+def test_commenced_units_with_the_article_word_repeated(lst, units):
+    # an article named again with its own word ("sowie Artikel 8") is a new article, not a paragraph
+    assert cc.commenced_units(lst, []) == units
+
+
+def test_joint_clause_commencing_later_is_not_checked_now(monkeypatch, tmp_path):
+    # "Artikel 4 des Gesetzes A sowie Artikel 8 des Gesetzes B treten am 1. Januar 2027 in Kraft": Art. 4
+    # may be this act's, so its amendment is not due at this step and an unchanged Art. 4 is no fault
+    def staged(p, order, sr=None, unnamed=True, unattributed=None):
+        unattributed += [("2027-01-01", "4", ""), ("2027-01-01", "8", "")]
+        return []
+    monkeypatch.setattr(cc, "staged_units", staged)
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c", {"c": "Neu."})}
+    unchanged = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, unchanged, unchanged)
+    assert not cc.step_findings(step)
+    assert any("commencing later are named together" in n for n in step["skipped"])
+
+
+def test_missing_item_is_not_found_in_an_untouched_list(monkeypatch, tmp_path):
+    # "Art. 4 Abs. 2 Bst. c" adds a letter whose words letter a already has: a consolidation without the
+    # new letter is not saved by the old one (found by tools/mutate_consolidations.py)
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c", {"c": "Hauptmann: 98 Tage."})}
+    before = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Hauptmann: 98 Tage;", "2/b": "Major: 50 Tage;"}}}
+    for after, ok in (({"2/intro": "Es gilt:", "2/a": "Hauptmann: 98 Tage;", "2/b": "Major: 50 Tage;",
+                        "2/c": "Hauptmann: 98 Tage."}, True),
+                      (before["de"]["4"], False)):
+        step = _check_step(monkeypatch, tmp_path, mods, before, {"de": {"4": after}})
+        checks = {(c["art"], c["path"]): c["expected"] == c["actual"] for c in step["langs"]["de"]["checks"]}
+        assert checks == {("4", "2/c"): ok}
+
+
+def test_missing_item_is_not_found_in_another_unit_of_the_instruction(monkeypatch, tmp_path):
+    # two new letters with the same words: one left out of the consolidation is not covered by the other
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c und d", {"c": "Daten über die Gesundheit;",
+                                                             "d": "Daten über die Gesundheit."})}
+    before = {"de": {"4": {"2/intro": "Er bearbeitet:", "2/a": "Personalien;", "2/b": "Adressen;"}}}
+    after = {"de": {"4": {**before["de"]["4"], "2/d": "Daten über die Gesundheit."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    checks = {(c["art"], c["path"]): c["expected"] == c["actual"] for c in step["langs"]["de"]["checks"]}
+    assert checks == {("4", "2/c"): False, ("4", "2/d"): True}
+
+
+def test_a_global_replacement_does_not_explain_another_language(monkeypatch, tmp_path):
+    # DE and FR replace a term throughout; IT has no such instruction. An IT change at the same place is
+    # not taken for an amendment the extractor could not read (found by tools/mutate_consolidations.py)
+    repl = {"de": '<p><mod eId="mod_u1">Ersatz eines Ausdrucks: In Art. 2 Abs. 4 wird „Rektoren" ersetzt.'
+                  '<ref fedlex:role="modification-reference">Art. 2 Abs. 4</ref></mod></p>',
+            "fr": '<p><mod eId="mod_u1">Remplacement d\'une expression: à l\'art. 2, al. 4, „recteurs" est remplacé.'
+                  '<ref fedlex:role="modification-reference">Art. 2 Abs. 4</ref></mod></p>'}
+    other = _letter_mod("Art. 9 Abs. 2 Bst. a", {"a": "Neu."})
+    mods = {**repl, "it": other}
+    before = {l: {"2": {"4": "Kapitel 5 und 9."}, "9": {"2/a": "Alt."}} for l in mods}
+    after = {"de": {"2": {"4": "Kapitel 5 und 9 (Rektorinnen)."}, "9": {"2/a": "Alt."}},
+             "fr": {"2": {"4": "Kapitel 5 und 9 (rectrices)."}, "9": {"2/a": "Alt."}},
+             "it": {"2": {"4": "Kapitel 6 und 9."}, "9": {"2/a": "Neu."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    assert step["langs"]["de"]["global"] and step["langs"]["fr"]["global"]
+    finds = {(f["kind"], f["lang"], f["art"], f["path"]) for f in cc.step_findings(step)}
+    assert ("unexplainedChange", "it", "2", "4") in finds
+
 def test_due_units_of_a_partly_deferred_repeal():
     # "Art. 98 Aufgehoben" with Abs. 3 Bst. h commencing later: the rest is checked as repealed now
     art = {"leaves": {"heading": "H", "1": "Eins.", "3/intro": "Die:", "3/a": "x;", "3/h": "y.", "4": "z."}}
@@ -647,3 +762,142 @@ def test_coordination_is_not_a_second_act(tmp_path):
     p = tmp_path / "oc.xml"
     p.write_text(_xml(body), encoding="utf-8")
     assert cc.main_text_acts(p) == {"100.1"} and cc.staging_applies(p, "100.1")
+
+
+def test_consolidation_mutants():
+    # tools/mutate_consolidations.py: one fault per mutant, at a unit the step's check can see
+    import mutate_consolidations as mc
+    assert mc.bump_number("Art. 12 Abs. 3") == "Art. 13 Abs. 3" and mc.bump_number("ohne Zahl") is None
+    assert mc.spread(list(range(10)), 3) == [0, 4, 9] and mc.spread([1], 3) == [1]
+    before = {"4": {"leaves": {"1": "Frist 30 Tage.", "2": "Alt.", "3": "Weg."}}}
+    after = {"4": {"leaves": {"1": "Frist 30 Tage.", "2": "Neu.", "3": "Aufgehoben"}}}
+    step = {"langs": {"de": {"global": False, "targets": [("4", "2"), ("4", "3")], "assumed": [],
+                             "changes": [], "checks": [
+                                 {"art": "4", "path": "2", "expected": "x", "actual": "x"},
+                                 {"art": "4", "path": "3", "expected": "repealed", "actual": "repealed"}]}}}
+    got = {(k, art, path): (new["4"]["leaves"].get(path), want)
+           for k, art, path, new, want, _, _ in mc.mutants(step, before, after, "de", 3)}
+    assert got == {("revert", "4", "2"): ("Alt.", "notApplied"),
+                   ("unrepeal", "4", "3"): ("Weg.", "notApplied"),
+                   ("stray", "4", "1"): ("Frist 31 Tage.", "unexplainedChange")}
+    assert after["4"]["leaves"]["2"] == "Neu."  # the step's own version is left as it was
+
+
+def test_commencement_clause_naming_its_act(tmp_path):
+    # an act amending two acts: a clause that names one of them in a footnote dates that act's provisions;
+    # a clause that names both cannot be split between them
+    def amend(rs):
+        return (f'<p>Das Gesetz vom 1. Jan. 2000<authorialNote><p><ref fedlex:rs="{rs}">SR {rs}</ref></p>'
+                '</authorialNote> wird wie folgt geändert:</p>'
+                '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 5 Abs. 2</ref><quotedStructure>'
+                '<paragraph eId="mod_u1/para_2"><num>2</num><content><p>Neu.</p></content></paragraph>'
+                '</quotedStructure></mod></p>')
+    def note(*rs):
+        return "".join(f'<authorialNote><p><ref fedlex:rs="{r}">SR {r}</ref></p></authorialNote>' for r in rs)
+    body = (amend("100.1") + amend("200.2") +
+            '<p>Diese Verordnung tritt unter Vorbehalt von Absatz 2 am 1. Januar 2027 in Kraft.</p>'
+            f'<p>Artikel 5 Absatz 2 des Gesetzes A{note("100.1")} tritt am 1. Januar 2028 in Kraft.</p>'
+            f'<p>Artikel 7 des Gesetzes A{note("100.1")} sowie Artikel 8 des Gesetzes B{note("200.2")} '
+            'treten am 1. Januar 2029 in Kraft.</p>')
+    p = tmp_path / "oc.xml"
+    p.write_text(_xml(body), encoding="utf-8")
+    assert not cc.staging_applies(p, "100.1")
+    unattributed = []
+    assert cc.staged_units(p, [], "100.1", False, unattributed) == [("2028-01-01", "5", "2")]
+    assert unattributed == [("2029-01-01", "7", ""), ("2029-01-01", "8", "")]
+    assert cc.staged_units(p, [], "200.2", False) == []
+    assert cc.staged_units(p, [], "300.3", False) == []
+    # clauses that share a container: each takes the acts of its own footnotes, not of its neighbours
+    for second, staged in (("Artikel 9 tritt am 1. Januar 2029 in Kraft.", []),
+                           (f"Artikel 9 des Gesetzes B{note('200.2')} tritt am 1. Januar 2029 in Kraft.", [])):
+        body = (amend("100.1") + amend("200.2") +
+                f'<paragraph eId="para_2"><content><p>Artikel 5 des Gesetzes A{note("100.1")} tritt am 1. Januar '
+                f'2028 in Kraft.</p><p>{second}</p></content></paragraph>')
+        p.write_text(_xml(body), encoding="utf-8")
+        unattributed = []
+        assert cc.staged_units(p, [], "100.1", False, unattributed) == [("2028-01-01", "5", "")] + staged
+        assert unattributed == []
+
+
+
+@pytest.mark.parametrize("out", ["results/consolidation_check.json", "ChLaw/Consolidation/Steps.lean",
+                                 "tools/consolidation_steps.json", "data/catalog.json",
+                                 "data/consol/sparql/mutants.json"])
+def test_consolidation_mutants_never_overwrite_the_check(monkeypatch, out):
+    import mutate_consolidations as mc
+    monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(ROOT / out)])
+    with pytest.raises(SystemExit) as e:
+        mc.main()
+    assert e.value.code == 2
+
+
+@pytest.mark.parametrize("linked", ["consol", "consol/sparql", "consol/cc/100_1", "consol/sparql/versions.json",
+                                    "hard:consol/sparql/versions.json"])
+def test_consolidation_mutants_never_write_into_a_linked_cache(monkeypatch, tmp_path, linked):
+    # the cache, a part of it at any depth or one file of it, kept elsewhere behind a symlink or under a
+    # second name (a hard link), is still the check's input
+    import mutate_consolidations as mc
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    hard = linked.startswith("hard:")
+    link = tmp_path / "root" / "data" / linked.removeprefix("hard:")
+    link.parent.mkdir(parents=True)
+    if link.suffix:
+        target = elsewhere / "mutants.json"
+        target.write_text("{}")
+        link.hardlink_to(target) if hard else link.symlink_to(target)
+    else:
+        link.symlink_to(elsewhere, target_is_directory=True)
+        target = elsewhere / "mutants.json"
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
+    assert mc.unsafe_out(tmp_path / "report.json") is None
+    other = tmp_path / "notes.txt"  # a .json name that leads to another kind of file
+    other.write_text("notes")
+    (tmp_path / "alias.json").symlink_to(other)
+    assert mc.unsafe_out(tmp_path / "alias.json") == "not a .json file"
+    monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(target)])
+    with pytest.raises(SystemExit) as e:
+        mc.main()
+    assert e.value.code == 2
+
+
+def test_consolidation_mutants_write_only_the_file_checked(monkeypatch, tmp_path):
+    # the report goes to the file that was checked, never through a link put in its place
+    import mutate_consolidations as mc
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
+    out = tmp_path / "report.json"
+    assert mc.write_report(out, {"results": []}) is None
+    assert json.loads(out.read_text()) == {"results": []}
+    out.write_text("x" * 100)  # a longer earlier report is replaced, not overwritten in part
+    assert mc.write_report(out, {"results": []}) is None and json.loads(out.read_text()) == {"results": []}
+    refused = tmp_path / "root" / "data" / "consol" / "sparql" / "new.json"  # a refused write leaves no file
+    refused.parent.mkdir(parents=True)
+    assert mc.write_report(refused, {"results": []}) is not None and not refused.exists()
+    # a directory redirected into data/ after the name was checked: refused, and nothing is created there
+    sparql = tmp_path / "root" / "data" / "consol" / "sparql"
+    (tmp_path / "moved").symlink_to(sparql, target_is_directory=True)
+    monkeypatch.setattr(mc, "unsafe_out", lambda o: None)
+    assert mc.write_report(tmp_path / "moved" / "late.json", {"results": []}) is not None
+    assert not (sparql / "late.json").exists()
+    monkeypatch.undo()
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
+    victim = tmp_path / "victim.json"
+    victim.write_text("keep")
+    out.unlink()
+    out.symlink_to(victim)
+    assert mc.write_report(out, {"results": []}) is not None
+    assert victim.read_text() == "keep"
+
+
+def test_consolidation_mutants_need_a_compared_language(monkeypatch):
+    # a step with no language to compare is not a clean step to mutate, nor one with findings
+    import mutate_consolidations as mc
+    monkeypatch.setattr(cc, "check_step", lambda *a: {"langs": {}, "skipped": ["de: no consolidation XML"]})
+    assert mc.run_step("100.1", "cc", "2025-01-01", "2026-01-01", {}, [], 3) == (False, [])
+    step = {"langs": {"de": {"checks": [{"expected": "a", "actual": "b", "art": "1", "path": "1"}],
+                             "changes": [], "targets": [], "assumed": [], "global": False}}}
+    monkeypatch.setattr(cc, "check_step", lambda *a: step)
+    assert mc.run_step("100.1", "cc", "2025-01-01", "2026-01-01", {}, [], 3) == (None, [])
