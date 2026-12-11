@@ -34,6 +34,8 @@ SAMPLE = ROOT / "tools" / "article_sample.json"
 REVIEWS = ROOT / "tools" / "article_sample_reviews.json"
 RECHECKS = ROOT / "tools" / "article_sample_rechecks.json"
 OUT = ROOT / "results" / "article_sample.json"
+SUMMARY = ROOT / "results" / "summary.json"
+CATALOG = ROOT / "data" / "catalog.json"
 
 LANGS = ("de", "fr", "it")
 SEED = 20261211
@@ -72,11 +74,46 @@ def frame() -> list[dict]:
     return out
 
 
+CORPUS, EXPORT = "corpus", "export"
+
+
+def _ref_date(path: Path) -> str:
+    """The file's ref_date, or "" when it is missing or unreadable (an unknown snapshot never matches)."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("ref_date", "") or ""
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+def current_snapshot(source: str = EXPORT) -> str:
+    """The Fedlex snapshot of the local corpus (data/catalog.json) or of the detector export (results/summary.json).
+
+    The two are rebuilt in separate steps, so after a refresh they can differ for a while.
+    """
+    return _ref_date(CATALOG if source == CORPUS else SUMMARY)
+
+
+def snapshot_mismatch(sample: dict, source: str = EXPORT) -> str | None:
+    """Why the local corpus or export cannot be used with this sample, or None if it can.
+
+    The reviews describe the text of the sample's snapshot; a refreshed corpus can carry other text under the same
+    article numbers, and a refreshed export other findings, so neither may be read against them.
+    """
+    want, have = sample.get("snapshot", ""), current_snapshot(source)
+    if want and have == want:
+        return None
+    where = "data/catalog.json" if source == CORPUS else "results/summary.json"
+    return (f"the sample was drawn from the Fedlex snapshot {want or '(unknown)'}, but the local {source} "
+            f"({where}) is from {have or '(unknown)'}")
+
+
 def draw(seed: int, size: int) -> dict:
+    snapshot = current_snapshot(CORPUS)
+    if not snapshot:
+        raise SystemExit("error: data/catalog.json gives no snapshot date for the parsed corpus; fetch it first")
     fr = frame()
     rng = random.Random(seed)
     picked = sorted(rng.sample(range(len(fr)), size))
-    snapshot = json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8")).get("ref_date", "")
     return {"seed": seed, "size": size, "frame_size": len(fr), "snapshot": snapshot,
             "articles": [{"i": i, **fr[k]} for i, k in enumerate(picked)]}
 
@@ -296,12 +333,25 @@ def main() -> int:
         print(f"drew {out['size']} of {out['frame_size']} articles (seed {out['seed']})")
         return 0
     if args.cmd == "cite":
+        # a lookup by explicit SR and article; the sample, if present, only tells whether to warn
+        try:
+            sample = json.loads(SAMPLE.read_text(encoding="utf-8")) if SAMPLE.exists() else None
+        except (OSError, ValueError):
+            sample = {}  # unreadable: an unknown snapshot, which warns
+        if sample is not None and (mismatch := snapshot_mismatch(sample if isinstance(sample, dict) else {}, CORPUS)):
+            print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
         cite(args.sr, args.num, args.lang)
         return 0
     sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    if args.cmd == "show" and (mismatch := snapshot_mismatch(sample, CORPUS)):
+        print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
     if args.cmd == "show":
         show(sample, args.start, args.to if args.to is not None else args.start)
         return 0
+    if mismatch := snapshot_mismatch(sample, EXPORT):
+        print(f"error: {mismatch}. Rebuild from that snapshot (README, Reproducing) before summarizing; the reviews "
+              "and the detector matches in them describe its text and findings only.", file=sys.stderr)
+        return 2
     reviews = json.loads(REVIEWS.read_text(encoding="utf-8")) if REVIEWS.exists() else []
     faults = json.loads((ROOT / "results" / "faults.json").read_text(encoding="utf-8"))
     faults = faults if isinstance(faults, list) else faults.get("faults", [])
