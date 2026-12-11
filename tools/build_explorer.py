@@ -271,7 +271,7 @@ def main(args: argparse.Namespace) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Errors in Swiss Federal Law · lean-ch-law</title>
   <meta name="description" content="An automated audit of {acts_de:,} Swiss federal acts in German, French and Italian: reviewed divergences between the official languages, broken cross-references and errors in scheduled Fedlex consolidations." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dc2626'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f1e8'/%3E%3Crect y='28' width='32' height='4' fill='%23b1221a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='24' font-weight='700' text-anchor='middle' fill='%231c1a16'%3E%C2%A7%3C/text%3E%3C/svg%3E" />
   <meta name="color-scheme" content="light dark" />
   <script>
     // Apply the pinned (or OS-preferred) theme before first paint.
@@ -286,106 +286,81 @@ def main(args: argparse.Namespace) -> None:
   </script>
   {STYLESHEET_LINK}
 </head>
-<body class="antialiased p-0 m-0">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+<body>
+  <div class="page">
 
-    <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[var(--border)]">
-      <div class="flex items-start gap-3.5 min-w-0">
-        <div class="w-10 h-10 rounded-lg bg-[var(--error)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="currentColor">
-            <rect x="9.5" y="4" width="5" height="16" rx="0.6" />
-            <rect x="4" y="9.5" width="16" height="5" rx="0.6" />
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">
-            Errors in Swiss Federal Law
-          </h1>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-            An automated audit of {acts_de:,} of {active_total:,} active federal acts in all three official languages (German, French, Italian), from the official Fedlex XML (snapshot {ref_date}): {arts_de:,} articles and {valid_refs:,} resolved cross-references.
-          </p>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
-        <a href="https://github.com/swissspidy/lean-ch-law" target="_blank" rel="noopener"
-           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
-          GitHub ↗
-        </a>
-        <a href="data/faults.csv" download
-           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
-          CSV ↓
-        </a>
-        <a href="data/summary.json" download
-           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
-          Summary ↓
-        </a>
-        <a href="data/featured.json" download
-           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
-          Verified cases ↓
-        </a>
-        <a href="data/future_amendments.json" download
-           class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium transition">
-          Upcoming ↓
-        </a>
-        <button id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme"
-                class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition cursor-pointer">
-          ◐
+    <!-- Masthead -->
+    <header class="masthead">
+      <p class="kicker">
+        <span>Audit report</span><span aria-hidden="true"> · </span><span>Swiss federal law</span><span aria-hidden="true"> · </span><span>DE · FR · IT</span><span aria-hidden="true"> · </span><span>Fedlex snapshot <time datetime="{ref_date}">{ref_date}</time></span>
+      </p>
+      <h1 class="masthead-title">Errors in Swiss Federal Law</h1>
+      <p class="masthead-deck">
+        An automated audit of {acts_de:,} of {active_total:,} active federal acts in all three official languages, read from the official Fedlex XML: {arts_de:,} articles and {valid_refs:,} resolved cross-references, with every finding reviewed one by one.
+      </p>
+      <nav class="masthead-links" aria-label="Project and downloads">
+        <a href="https://github.com/swissspidy/lean-ch-law" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a href="data/faults.csv" download>All findings (CSV)</a>
+        <a href="data/summary.json" download>Summary (JSON)</a>
+        <a href="data/featured.json" download>Verified cases (JSON)</a>
+        <a href="data/future_amendments.json" download>Upcoming (JSON)</a>
+        <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
+          <span aria-hidden="true">◐</span> Theme
         </button>
-      </div>
+      </nav>
     </header>
 
-    <!-- KPI Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Verified cases</div>
-        <div class="text-2xl font-semibold tabular-nums mt-1">{len(featured)}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">{n_enacted} in the enacted text · {n_unverified} of untraced origin · {n_consolidation} only in Fedlex's consolidated version · {n_upcoming} in texts not yet in force</div>
+    <!-- Ledger -->
+    <section class="ledger" aria-label="Key figures">
+      <div class="ledger-item">
+        <h2 class="ledger-label">Verified cases</h2>
+        <p class="ledger-figure">{len(featured)}</p>
+        <p class="ledger-note">{n_enacted} in the enacted text · {n_unverified} of untraced origin · {n_consolidation} only in Fedlex's consolidated version · {n_upcoming} in texts not yet in force</p>
       </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Confirmed on review</div>
-        <div class="text-2xl font-semibold tabular-nums mt-1">{n_conf:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">{by_sig.get("substantive", 0):,} substantive · {by_sig.get("minor", 0):,} minor · {by_sig.get("editorial", 0):,} typo-level; {n_rechecked:,} independently re-checked; {n_fp:,} false positives and {n_nae:,} non-errors rejected ({precision}% of reviewed detector findings held up)</div>
+      <div class="ledger-item">
+        <h2 class="ledger-label">Confirmed on review</h2>
+        <p class="ledger-figure">{n_conf:,}</p>
+        <p class="ledger-note">{by_sig.get("substantive", 0):,} substantive · {by_sig.get("minor", 0):,} minor · {by_sig.get("editorial", 0):,} typo-level; {n_rechecked:,} independently re-checked; {n_fp:,} false positives and {n_nae:,} non-errors rejected ({precision}% of reviewed detector findings held up)</p>
       </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Scheduled consolidations checked</div>
-        <div class="text-2xl font-semibold tabular-nums mt-1">{future_summary["acts_de"]:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">{fut_conf:,} new findings confirmed on review ({fut_sub} substantive) before entry into force ({future_year_span})</div>
+      <div class="ledger-item">
+        <h2 class="ledger-label">Scheduled consolidations checked</h2>
+        <p class="ledger-figure">{future_summary["acts_de"]:,}</p>
+        <p class="ledger-note">{fut_conf:,} new findings confirmed on review ({fut_sub} substantive) before entry into force ({future_year_span})</p>
       </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
-        <div class="text-xs text-[var(--muted-foreground)]">Cross-references resolved</div>
-        <div class="text-2xl font-semibold tabular-nums mt-1">{valid_refs:,}</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1">each checked by Lean 4 against the extracted article index</div>
+      <div class="ledger-item">
+        <h2 class="ledger-label">Cross-references resolved</h2>
+        <p class="ledger-figure">{valid_refs:,}</p>
+        <p class="ledger-note">each checked by Lean 4 against the extracted article index</p>
       </div>
     </section>
 
     <!-- How to read this page -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed space-y-2">
-      <h2 class="text-sm font-semibold">How to read this page</h2>
-      <ul class="list-disc pl-5 space-y-1 text-[var(--muted-foreground)]">
-        <li><strong class="text-[var(--foreground)]">Verified cases</strong> were checked one by one against the Fedlex XML in all three languages and, where it could be traced, the original publication in the Official Compilation (AS/RO/RU). Cases that are only a translation idiom, already footnoted by Fedlex or purely cosmetic are not listed there.</li>
-        <li><strong class="text-[var(--foreground)]">Only the Official Compilation is legally binding.</strong> The consolidated texts on Fedlex (the SR) are an editorial service of the Federal Chancellery. Each case says whether the error was enacted or only exists in the consolidated version.</li>
-        <li><strong class="text-[var(--foreground)]">Every other finding was also reviewed one by one</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically because a scheduled consolidation fixes them. Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
-        <li><strong class="text-[var(--foreground)]">Who reviewed:</strong> the code and the reviews were done with an AI coding assistant (Claude), not by a lawyer, and an AI review can be wrong. Confirmed findings therefore come in two levels. {n_rechecked:,} were checked a second time by an independent review against live Fedlex: every substantive finding in current law, every finding of a verified case, and random samples of the rest. Upcoming findings outside the verified cases had a single review. The other {n_conf - n_rechecked:,} had a single review. {sample_html} Findings are listed with the re-checked ones first.</li>
-        <li><strong class="text-[var(--foreground)]">What Lean 4 adds:</strong> the kernel re-checks every reference and every structural finding against the extracted model, e.g. that a cited paragraph really is absent from the parsed XML. It does not check the parsing or the legal reading. See <a href="#tab-proofs" class="text-[var(--primary)] hover:underline">Method</a>.</li>
-      </ul>
+    <section class="reader-notes" aria-labelledby="reader-notes-title">
+      <h2 id="reader-notes-title" class="section-label">How to read this page</h2>
+      <ol>
+        <li><strong>Verified cases</strong> were checked one by one against the Fedlex XML in all three languages and, where it could be traced, the original publication in the Official Compilation (AS/RO/RU). Cases that are only a translation idiom, already footnoted by Fedlex or purely cosmetic are not listed there.</li>
+        <li><strong>Only the Official Compilation is legally binding.</strong> The consolidated texts on Fedlex (the SR) are an editorial service of the Federal Chancellery. Each case says whether the error was enacted or only exists in the consolidated version.</li>
+        <li><strong>Every other finding was also reviewed one by one</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically because a scheduled consolidation fixes them. Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
+        <li><strong>Who reviewed:</strong> the code and the reviews were done with an AI coding assistant (Claude), not by a lawyer, and an AI review can be wrong. Confirmed findings therefore come in two levels. {n_rechecked:,} were checked a second time by an independent review against live Fedlex: every substantive finding in current law, every finding of a verified case, and random samples of the rest. Upcoming findings outside the verified cases had a single review. The other {n_conf - n_rechecked:,} had a single review. {sample_html} Findings are listed with the re-checked ones first.</li>
+        <li><strong>What Lean 4 adds:</strong> the kernel re-checks every reference and every structural finding against the extracted model, e.g. that a cited paragraph really is absent from the parsed XML. It does not check the parsing or the legal reading. See <a href="#tab-proofs">Method</a>.</li>
+      </ol>
     </section>
 
     <!-- Navigation Tabs -->
-    <nav class="flex items-center gap-1 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap text-sm" role="tablist" aria-label="Explorer sections">
-      <button data-tab="featured" id="tabbtn-featured" role="tab" aria-controls="tab-featured" aria-selected="true" tabindex="0" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] cursor-pointer">
+    <nav class="tablist" role="tablist" aria-label="Explorer sections">
+      <button data-tab="featured" id="tabbtn-featured" role="tab" aria-selected="true" tabindex="0" type="button" class="tab-btn">
         Verified cases ({len(featured)})
       </button>
-      <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-controls="tab-allfaults" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         All findings ({n_conf:,} confirmed)
       </button>
-      <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="linter" id="tabbtn-linter" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Upcoming changes
       </button>
-      <button data-tab="proofs" id="tabbtn-proofs" role="tab" aria-controls="tab-proofs" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="proofs" id="tabbtn-proofs" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Method &amp; proofs
       </button>
-      <button data-tab="analytics" id="tabbtn-analytics" role="tab" aria-controls="tab-analytics" aria-selected="false" tabindex="-1" class="tab-btn px-3.5 py-2.5 font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+      <button data-tab="analytics" id="tabbtn-analytics" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Corpus
       </button>
     </nav>
@@ -394,22 +369,22 @@ def main(args: argparse.Namespace) -> None:
     <section id="tab-featured" role="tabpanel" aria-labelledby="tabbtn-featured" tabindex="0" class="tab-panel space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5" id="family-filters">
-          <button data-fam="all" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All ({len(featured)})</button>
-          <button data-fam="language" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Languages disagree ({cat_counts["language"]})</button>
-          <button data-fam="citation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Broken citations ({cat_counts["citation"]})</button>
-          <button data-fam="consolidation" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Consolidation slips ({cat_counts["consolidation"]})</button>
-          <button data-fam="structure" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Numbering ({cat_counts["structure"]})</button>
-          <button data-fam="upcoming" class="fam-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Not yet in force ({cat_counts["upcoming"]})</button>
+          <button type="button" data-fam="all" aria-pressed="true" class="fam-btn chip">All ({len(featured)})</button>
+          <button type="button" data-fam="language" aria-pressed="false" class="fam-btn chip">Languages disagree ({cat_counts["language"]})</button>
+          <button type="button" data-fam="citation" aria-pressed="false" class="fam-btn chip">Broken citations ({cat_counts["citation"]})</button>
+          <button type="button" data-fam="consolidation" aria-pressed="false" class="fam-btn chip">Consolidation slips ({cat_counts["consolidation"]})</button>
+          <button type="button" data-fam="structure" aria-pressed="false" class="fam-btn chip">Numbering ({cat_counts["structure"]})</button>
+          <button type="button" data-fam="upcoming" aria-pressed="false" class="fam-btn chip">Not yet in force ({cat_counts["upcoming"]})</button>
         </div>
         <input id="search-input" type="search" aria-label="Search verified cases" placeholder="Search SR, act, article, or provenance..."
-               class="w-full sm:w-64 px-3 py-1.5 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
+               class="w-full sm:w-64 px-3 py-1.5 rounded-[var(--radius)] text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
       </div>
       <div id="findings-list" class="space-y-3"></div>
     </section>
 
     <!-- TAB 2: All Proved, Extracted & Mechanical Faults Browser -->
     <section id="tab-allfaults" role="tabpanel" aria-labelledby="tabbtn-allfaults" tabindex="0" class="tab-panel hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
         <p>Everything the detectors flagged in the current law. Each finding that is neither editorial nor already fixed by a scheduled consolidation was reviewed one by one, with an AI assistant, in German, French and Italian against the Fedlex XML, its footnotes, the cited act and the scheduled consolidations, and carries a one-line review note.
         <strong class="text-[var(--foreground)]">Confirmed</strong> ({n_conf:,}: {by_sig.get("substantive", 0):,} substantive, {by_sig.get("minor", 0):,} minor, {by_sig.get("editorial", 0):,} typo-level; {n_rechecked:,} of them independently re-checked and listed first) are real defects in the texts published on Fedlex, some in the binding AS/RO/RU text and some only in the consolidated SR text; most are minor, such as a citation of a provision that was renumbered while the intent stays obvious.
         <strong class="text-[var(--foreground)]">Already known</strong> ({n_known:,}) are flagged by Fedlex in a footnote or fixed by a scheduled consolidation; {n_known_auto:,} of them were classified automatically because a scheduled consolidation fixes them, and have no review note.
@@ -417,7 +392,7 @@ def main(args: argparse.Namespace) -> None:
         <strong class="text-[var(--foreground)]">Editorial</strong> ({by_review.get("editorial", 0):,}) are markup and wording issues that were not reviewed one by one: paragraph labels that differ only in the XML, unbalanced brackets, old agency names, transitional deadlines that have passed.{f" {n_lead:,} findings still await review." if n_lead else ""}</p>
         <p>A ✓ marks findings whose structural claim (for example: the target is missing, repealed or numbered twice in the extracted model) is re-checked by the Lean 4 kernel; text comparisons between the languages are not. The check is against the extracted model: a finding caused by the parser misreading the XML still passes it, which is why the findings were also reviewed by hand.</p>
       </div>
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 space-y-3">
         <div class="space-y-2 text-xs">
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
             <select id="all-review-select" aria-label="Verdict" class="ui-select">
@@ -458,7 +433,7 @@ def main(args: argparse.Namespace) -> None:
             </select>
           </div>
           <input id="all-search-input" type="search" aria-label="Filter findings" placeholder="Filter by SR (e.g. 220, 831.20), abbr, or detail..."
-                 class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
+                 class="w-full px-3 py-1.5 rounded-[var(--radius)] text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
         </div>
         <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
           <span id="all-count-label">Showing —</span>
@@ -488,22 +463,22 @@ def main(args: argparse.Namespace) -> None:
     <section id="tab-linter" role="tabpanel" aria-labelledby="tabbtn-linter" tabindex="0" class="tab-panel hidden space-y-4">
       <!-- Live Upcoming Consolidations Summary -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Scheduled consolidations</div>
           <div class="text-xl font-semibold tabular-nums mt-1">{future_summary["acts_de"]:,}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">{future_summary["acts_trilingual"]:,} with full DE/FR/IT XML</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">New findings, confirmed on review</div>
           <div class="text-xl font-semibold tabular-nums mt-1 text-[var(--error)]">{fut_conf:,}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">{fut_sub} substantive; {fut_by_review["false_positive"] + fut_by_review["not_an_error"]} rejected on review; plus {fut_by_review["editorial"]:,} editorial</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Current findings resolved</div>
           <div class="text-xl font-semibold tabular-nums mt-1 text-[var(--success)]">{future_summary["resolved_count"]:,}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">by the scheduled consolidations</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Kernel-checked slices</div>
           <div class="text-xl font-semibold tabular-nums mt-1">{len(future_summary["lean_verified_cases"])}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5"><code class="font-mono">ChLaw/BillLint/Upcoming.lean</code></div>
@@ -511,7 +486,7 @@ def main(args: argparse.Namespace) -> None:
       </div>
 
       <!-- Newly Introduced Regressions in Upcoming Consolidations -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-semibold">New findings in consolidations scheduled for {future_year_span}</h3>
@@ -522,7 +497,7 @@ def main(args: argparse.Namespace) -> None:
             <label class="inline-flex items-center gap-1.5 text-xs mt-1.5 text-[var(--muted-foreground)]"><input id="fut-show-editorial" type="checkbox" /> Show editorial and rejected items</label>
           </div>
           <input id="fut-fault-search" type="search" aria-label="Search upcoming findings" placeholder="Search upcoming alerts..."
-                 class="w-full sm:w-56 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                 class="w-full sm:w-56 px-2.5 py-1.5 rounded-[var(--radius)] text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
         </div>
         <div class="overflow-x-auto max-h-96 overflow-y-auto">
           <table class="w-full text-xs border-collapse">
@@ -542,11 +517,11 @@ def main(args: argparse.Namespace) -> None:
       </div>
 
       <!-- All Scheduled Consolidations Table -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 class="text-sm font-semibold">All Scheduled Future Fedlex Consolidations ({future_summary["acts_de"]})</h3>
           <input id="fut-act-search" type="search" aria-label="Filter scheduled consolidations" placeholder="Filter SR, abbr, or date..."
-                 class="w-full sm:w-56 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                 class="w-full sm:w-56 px-2.5 py-1.5 rounded-[var(--radius)] text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
         </div>
         <div class="overflow-x-auto max-h-96 overflow-y-auto">
           <table class="w-full text-xs border-collapse">
@@ -565,7 +540,7 @@ def main(args: argparse.Namespace) -> None:
         </div>
       </div>
       <!-- Lean 4 verified upcoming cases (ChLaw/BillLint/Upcoming.lean) -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <div>
           <h3 class="text-sm font-semibold">Kernel-checked slices (<code class="font-mono text-xs">ChLaw/BillLint/Upcoming.lean</code>)</h3>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Small extracts of real scheduled consolidations, checked by the Lean 4 kernel: for <span class="font-mono">catches_breakage</span> the linter reports the listed findings, for <span class="font-mono">clean_pass</span> it reports none.</p>
@@ -587,7 +562,7 @@ def main(args: argparse.Namespace) -> None:
       </div>
 
       <!-- Existing faults resolved by upcoming consolidations -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <h3 class="text-sm font-semibold">Current findings that scheduled consolidations resolve</h3>
         <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
           <table class="w-full text-xs border-collapse">
@@ -605,7 +580,7 @@ def main(args: argparse.Namespace) -> None:
       </div>
 
       <!-- Repeal impact of upcoming consolidations -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <div>
           <h3 class="text-sm font-semibold">Repeal impact: who still cites a provision that a scheduled consolidation repeals</h3>
           <p class="text-xs text-[var(--muted-foreground)] mt-1">{ri_sum.get("repealed_targets", 0):,} provisions repealed by scheduled consolidations;
@@ -638,7 +613,7 @@ def main(args: argparse.Namespace) -> None:
 
     <!-- TAB 4: Kernel & Proof Mutations -->
     <section id="tab-proofs" role="tabpanel" aria-labelledby="tabbtn-proofs" tabindex="0" class="tab-panel hidden space-y-4">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
         <h2 class="text-sm font-semibold">Pipeline</h2>
         <ol class="list-decimal pl-5 space-y-1 text-[var(--muted-foreground)]">
           <li>Fetch the Fedlex catalogue (SPARQL) and the Akoma Ntoso XML of every active federal act in German, French and Italian, plus every consolidation scheduled for a later date.</li>
@@ -667,24 +642,24 @@ def main(args: argparse.Namespace) -> None:
         <p class="text-[var(--muted-foreground)]">Inspired by <a class="text-[var(--primary)] hover:underline" href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">Lexifina's formalization of US federal law in Lean</a>. Source code and reproduction steps: <a class="text-[var(--primary)] hover:underline" href="https://github.com/swissspidy/lean-ch-law" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Unmodified controls</div>
           <div id="mut-ctrl" class="text-xl font-semibold tabular-nums mt-1">—</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Expected: PASS</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Neutral edits</div>
           <div id="mut-neut" class="text-xl font-semibold tabular-nums mt-1">—</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Expected: PASS</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4">
           <div class="text-xs text-[var(--muted-foreground)]">Mutants rejected</div>
           <div id="mut-kill" class="text-xl font-semibold tabular-nums mt-1 text-[var(--success)]">—</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Expected: rejected by the kernel</div>
         </div>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm font-semibold">Mutation runs (<code class="font-mono text-xs">tools/mutate_test.py</code>)</h2>
           <span class="text-xs text-[var(--muted-foreground)]">Each mutant changes one fact; Lean must reject it</span>
@@ -710,39 +685,39 @@ def main(args: argparse.Namespace) -> None:
     <!-- TAB 5: Corpus & Citation Graph -->
     <section id="tab-analytics" role="tabpanel" aria-labelledby="tabbtn-analytics" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
           <h3 class="text-sm font-semibold">Confirmed findings by area of law (SR 1–9)</h3>
           <div id="chart-domains" class="space-y-2"></div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
           <h3 class="text-sm font-semibold">Most-cited acts (citations from other acts)</h3>
           <div id="chart-cited" class="space-y-2"></div>
         </div>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
         <h3 class="text-sm font-semibold">Most frequently cited missing or repealed targets (all tiers)</h3>
         <div id="chart-broken" class="space-y-2"></div>
       </div>
 
       <div class="grid grid-cols-1 gap-4">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 space-y-3">
           <h3 class="text-sm font-semibold">Citation Graph Structure &amp; Cycles</h3>
           <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="p-3 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)]">
               <div class="text-[var(--muted-foreground)]">Unique Article Edges</div>
               <div class="text-lg font-semibold tabular-nums mt-0.5">{unique_edges:,}</div>
             </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="p-3 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)]">
               <div class="text-[var(--muted-foreground)]">Citation Cycles (SCCs)</div>
               <div class="text-lg font-semibold tabular-nums mt-0.5">{scc_count:,}</div>
             </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="p-3 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)]">
               <div class="text-[var(--muted-foreground)]">Largest Strongly Connected Component</div>
               <div class="text-lg font-semibold tabular-nums mt-0.5">{largest_scc:,} articles</div>
               <div class="text-[var(--muted-foreground)] mt-0.5">{largest_scc_sr}</div>
             </div>
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="p-3 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)]">
               <div class="text-[var(--muted-foreground)]">Most-Cited Articles</div>
               {top_art_html}
             </div>
@@ -754,7 +729,7 @@ def main(args: argparse.Namespace) -> None:
       </div>
     </section>
 
-    <footer class="pt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <footer class="colophon">
       <span>Data: Fedlex SPARQL and Akoma Ntoso XML (snapshot {ref_date}). Not an official publication; only the Official Compilation (AS/RO/RU) is legally binding.</span>
       <span class="font-mono">Lean 4.36.0 · Apache-2.0</span>
     </footer>
@@ -800,9 +775,6 @@ def main(args: argparse.Namespace) -> None:
         const active = b.dataset.tab === t;
         b.setAttribute("aria-selected", active ? "true" : "false");
         b.tabIndex = active ? 0 : -1;
-        b.className = "tab-btn px-3.5 py-2.5 font-medium border-b-2 cursor-pointer " + (active
-          ? "border-[var(--primary)] text-[var(--foreground)]"
-          : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
       }});
       document.querySelectorAll(".tab-panel").forEach(p => {{
         p.classList.toggle("hidden", p.id !== "tab-" + t);
@@ -863,7 +835,7 @@ def main(args: argparse.Namespace) -> None:
       }});
       const list = document.getElementById("findings-list");
       if (!filtered.length) {{
-        list.innerHTML = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl">No findings match your filter.</div>`;
+        list.innerHTML = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)]">No findings match your filter.</div>`;
         return;
       }}
       list.innerHTML = filtered.map(f => {{
@@ -875,50 +847,50 @@ def main(args: argparse.Namespace) -> None:
         }};
         const [whereLabel, whereCls] = WHERE[f.where] || ["", ""];
         const wherePill = whereLabel
-          ? `<span class="px-2 py-0.5 rounded-full border font-medium ${{whereCls}}">${{whereLabel}}</span>`
+          ? `<span class="px-2 py-0.5 rounded-[var(--radius-sm)] border font-medium ${{whereCls}}">${{whereLabel}}</span>`
           : "";
         const provPill = f.provenance
-          ? `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">${{esc(f.provenance)}}</span>`
+          ? `<span class="px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--background)] border border-[var(--border)]">${{esc(f.provenance)}}</span>`
           : "";
-        const kindPill = `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]" title="Detector${{f.basis === "proved" ? " (finding re-checked by the Lean 4 kernel)" : f.basis === "manual" ? ": none, found on review" : ""}}">${{esc(f.kind)}}${{f.basis === "proved" ? " ✓" : ""}}</span>`;
+        const kindPill = `<span class="px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--background)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]" title="Detector${{f.basis === "proved" ? " (finding re-checked by the Lean 4 kernel)" : f.basis === "manual" ? ": none, found on review" : ""}}">${{esc(f.kind)}}${{f.basis === "proved" ? " ✓" : ""}}</span>`;
         const fedlexNote = f.fedlex_status
           ? `<p class="text-xs mt-2"><span class="font-medium">Fedlex status:</span> <span class="text-[var(--muted-foreground)]">${{esc(f.fedlex_status)}}</span></p>`
           : "";
         const hasTri = f.fr || f.it;
         const quotesHtml = hasTri ? `
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-3 text-xs">
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="font-mono text-[10px] uppercase text-[var(--muted-foreground)] mb-1">DE (German)</div>
-              <div class="leading-relaxed">${{esc(f.de)}}</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="font-mono text-[10px] uppercase text-[var(--muted-foreground)] mb-1">FR (French)</div>
-              <div class="leading-relaxed">${{esc(f.fr)}}</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="font-mono text-[10px] uppercase text-[var(--muted-foreground)] mb-1">IT (Italian)</div>
-              <div class="leading-relaxed">${{esc(f.it)}}</div>
-            </div>
+          <div class="trilingual">
+            <figure class="lang-col" lang="de">
+              <figcaption><abbr title="German">DE</abbr></figcaption>
+              <blockquote>${{esc(f.de)}}</blockquote>
+            </figure>
+            <figure class="lang-col" lang="fr">
+              <figcaption><abbr title="French">FR</abbr></figcaption>
+              <blockquote>${{esc(f.fr)}}</blockquote>
+            </figure>
+            <figure class="lang-col" lang="it">
+              <figcaption><abbr title="Italian">IT</abbr></figcaption>
+              <blockquote>${{esc(f.it)}}</blockquote>
+            </figure>
           </div>` : `
-          <div class="mt-3 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono leading-relaxed">
+          <div class="quote-single">
             ${{esc(f.de)}}
           </div>`;
 
         return `
-          <article id="${{esc(f.id)}}" class="scroll-mt-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+          <article id="${{esc(f.id)}}" class="case-sheet">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <a href="#${{esc(f.id)}}" title="Permalink" class="font-mono font-semibold text-[var(--muted-foreground)] hover:underline">${{esc(f.id)}}</a>
+                <a href="#${{esc(f.id)}}" class="docket" aria-label="Permalink to case ${{esc(f.id)}}">${{esc(f.id)}}</a>
                 ${{wherePill}}
-                <span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] font-mono">${{esc(f.site)}}</span>
+                <span class="px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--background)] border border-[var(--border)] font-mono">${{esc(f.site)}}</span>
                 ${{provPill}}
                 ${{kindPill}}
               </div>
               <a href="${{esc(f.fedlex)}}" target="_blank" rel="noopener"
                  class="text-xs font-medium text-[var(--primary)] hover:underline">Official Fedlex ↗</a>
             </div>
-            <h3 class="text-sm sm:text-base font-semibold mt-2">${{esc(f.title)}}</h3>
-            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed">${{esc(f.summary)}}</p>
+            <h3 class="case-title">${{esc(f.title)}}</h3>
+            <p class="case-summary">${{esc(f.summary)}}</p>
             ${{quotesHtml}}
             ${{fedlexNote}}
           </article>`;
@@ -930,9 +902,7 @@ def main(args: argparse.Namespace) -> None:
       activeFam = fam;
       document.querySelectorAll(".fam-btn").forEach(b => {{
         const active = b.dataset.fam === activeFam;
-        b.className = "fam-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer " + (active
-          ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-          : "bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]");
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       }});
     }}
     document.querySelectorAll(".fam-btn").forEach(btn => {{
@@ -1156,8 +1126,8 @@ def main(args: argparse.Namespace) -> None:
             <span class="truncate">${{esc(r.label)}}</span>
             <span class="font-mono tabular-nums shrink-0">${{r.count.toLocaleString()}}</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
-            <div class="h-full rounded-full" style="width:${{Math.max(2, (r.count / max) * 100).toFixed(1)}}%; background:${{colorVar}}"></div>
+          <div class="w-full h-2 rounded-[var(--radius-sm)] bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+            <div class="h-full rounded-[var(--radius-sm)]" style="width:${{Math.max(2, (r.count / max) * 100).toFixed(1)}}%; background:${{colorVar}}"></div>
           </div>
         </div>`).join("");
     }}
