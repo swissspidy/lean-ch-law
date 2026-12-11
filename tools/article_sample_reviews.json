@@ -1,0 +1,3767 @@
+[
+ {
+  "i": 0,
+  "sr": "116",
+  "part": "",
+  "num": "1",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Cites Art. 18 Abs. 2 ArG for the number of public holidays; since the 1998 revision (in force 2000) Art. 18 Abs. 2 is about shifting the Sunday-work window, the holiday count (max. 8 cantonal holidays) is in Art. 20a Abs. 1 ArG."
+   }
+  ],
+  "note": "1 citation checked (ArG Art. 18 now off-topic; Art. 20a fits); DE/FR/IT otherwise agree."
+ },
+ {
+  "i": 1,
+  "sr": "120.72",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "No citations; DE/FR/IT agree."
+ },
+ {
+  "i": 2,
+  "sr": "121.3",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "No article citations; list a-f, paragraphs 2-3 (six months, annual) agree in DE/FR/IT. FR para. 2 adds nothing substantive."
+ },
+ {
+  "i": 3,
+  "sr": "128.41",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "2 citations checked (ISG Art. 50, 87) fit; DE/FR/IT agree."
+ },
+ {
+  "i": 4,
+  "sr": "128.41",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "2 citations checked (ISG Art. 57, 58) fit. FR para. 1 lacks 'unverzüglich'/'senza indugio' (FR 'dès lors que' only); doubtful, not recorded. FR heading 'adjudication(art.' missing space is an extraction artifact (heading/subheading are separate XML elements)."
+ },
+ {
+  "i": 5,
+  "sr": "142.20",
+  "part": "",
+  "num": "35",
+  "defects": [],
+  "note": "2 citations checked (AIG Art. 25, 62 Abs. 1) fit; five years, weekly return agree in DE/FR/IT."
+ },
+ {
+  "i": 6,
+  "sr": "142.20",
+  "part": "",
+  "num": "110i",
+  "defects": [],
+  "note": "Citation to Art. 40 of Regulations (EU) 2019/817 and 2019/818 (data controller) plausible; DE/FR/IT agree (FR 'ou' vs 'und' trivial)."
+ },
+ {
+  "i": 7,
+  "sr": "142.201",
+  "part": "",
+  "num": "52",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "'Militärstrafgesetzes von 13. Juni 1927' should read 'vom 13. Juni 1927'."
+   }
+  ],
+  "note": "Citations checked: AIG Art. 18 Bst. b, 21, 22, 30 Abs. 1 Bst. l; AsylG Art. 43 Abs. 1-3; StGB Art. 66a/66abis; MStG Art. 49a/49abis all exist and fit. DE footnote to let. e lacks the 2019 amendment mentioned in FR/IT but content is equivalent. IT let. d ends with '.' instead of ';' (trivial)."
+ },
+ {
+  "i": 8,
+  "sr": "142.201",
+  "part": "",
+  "num": "71b",
+  "defects": [],
+  "note": "Citations checked: VZAE Art. 71a Abs. 1, V-GSG Art. 17 Abs. 1, FZA, 2019 citizens' rights agreement; 90 working days agree. The '13 Nov. 2013' footnote sits at the end of let. d (inserted 2020) in all languages; probably belongs to para. 1 lead-in; history footnote only. IT let. a uses abbreviation ALC without full title (presumably defined earlier)."
+ },
+ {
+  "i": 9,
+  "sr": "142.201",
+  "part": "",
+  "num": "73b",
+  "defects": [],
+  "note": "Citations AIG Art. 42 Abs. 3, 43 Abs. 5 checked and fit; levels A2 oral / A1 written agree in DE/FR/IT."
+ },
+ {
+  "i": 10,
+  "sr": "142.201",
+  "part": "",
+  "num": "83a",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "substantive",
+    "langs": [
+     "it"
+    ],
+    "note": "IT para. 1 (version of 6 May 2026) says cantonal authorities 'impongono senza formalità ... la partenza dalla Svizzera, e se necessario il rinvio coatto' to foreigners already removed by a Schengen State; DE/FR say they 'können/peuvent' deport the foreigner to the home or origin State when a final removal decision of a Schengen State finds entry conditions under Art. 6(1) SBC unmet (optional vs mandatory, different object)."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Article footnote dates the amending ordinance '12 giu. 2005'; should be 12 giu. 2015 (RU 2015 1849)."
+   }
+  ],
+  "note": "Citations: Directive 2001/40/EC (Art. 7 costs), Decision 2004/191/EC, Schengen Borders Code Art. 6(1) fit. FR footnote missing closing parenthesis '(Schengen et Dublin (RO' (trivial)."
+ },
+ {
+  "i": 11,
+  "sr": "142.204",
+  "part": "",
+  "num": "34b",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para. 2: 'actes d'exécution du Conseil du l'UE' should read 'du Conseil de l'UE'."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Heading 'legati codice dei visti' is missing the preposition: 'legati al codice dei visti'."
+   }
+  ],
+  "note": "RVOG Art. 7a checked; Visa Code article/paragraph numbers agree across languages (5a/5bis, 2d/2quinquies, 1a/1bis, 2a/2bis = same). Visa Code itself not verifiable locally. IT let. e lacks the 2026 amendment footnote but text matches DE/FR."
+ },
+ {
+  "i": 12,
+  "sr": "142.205",
+  "part": "",
+  "num": "24",
+  "defects": [],
+  "note": "No citations; DE 'und' vs FR 'ou' trivial; agree."
+ },
+ {
+  "i": 13,
+  "sr": "142.31",
+  "part": "",
+  "num": "28",
+  "defects": [],
+  "note": "No citations. FR para. 2 'en garantissent la sécurité' vs DE/IT 'geordneten Betrieb'/'esercizio ordinato' is a looser translation; doubtful, not recorded."
+ },
+ {
+  "i": 14,
+  "sr": "152.11",
+  "part": "",
+  "num": "22",
+  "defects": [],
+  "note": "Citations checked: BGA Art. 9 Abs. 1, 11, 13 Abs. 1, 15 Abs. 1 (DSG procedure) and VwVG (SR 172.021, in force) fit; DE/FR/IT agree."
+ },
+ {
+  "i": 15,
+  "sr": "161.1",
+  "part": "",
+  "num": "17",
+  "defects": [],
+  "note": "No external citations; 200 seats and the full a.1-3/b/c procedure agree in DE/FR/IT."
+ },
+ {
+  "i": 16,
+  "sr": "161.116",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "Internal citation Art. 11 Abs. 2 Bst. a (third-party components) fits; definitions a-v and para. 2 agree. Minor translation nuances (FR o.3 'envoyées à l'électeur', FR r 'l'infrastructure') not substantive."
+ },
+ {
+  "i": 17,
+  "sr": "171.10",
+  "part": "",
+  "num": "38",
+  "defects": [],
+  "note": "No citations; three members per Bureau, majority of those voting agree in DE/FR/IT."
+ },
+ {
+  "i": 18,
+  "sr": "171.14",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "No citations; temporary para. 1bis shown as '…' (expired); DE/FR/IT agree."
+ },
+ {
+  "i": 19,
+  "sr": "171.21",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "No citations; DE/FR/IT agree (amendment footnote only in FR, history only)."
+ },
+ {
+  "i": 20,
+  "sr": "172.010.21",
+  "part": "",
+  "num": "38",
+  "defects": [],
+  "note": "Single sentence; DE/FR/IT agree (parties describe difference in writing and submit proposal)."
+ },
+ {
+  "i": 21,
+  "sr": "172.019.1",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "List a-d identical in all languages."
+ },
+ {
+  "i": 22,
+  "sr": "172.019.1",
+  "part": "",
+  "num": "41",
+  "defects": [],
+  "note": "Consultation of Digitalisierungsrat / Conseil TNI / Consiglio TDT before interdepartmental directives; consistent with Art. 40 para. 2."
+ },
+ {
+  "i": 23,
+  "sr": "172.021",
+  "part": "",
+  "num": "35",
+  "defects": [],
+  "note": "Paras 1-3 agree; no citations."
+ },
+ {
+  "i": 24,
+  "sr": "172.061.1",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Cited Art. 5 para. 3 VlG (SR 172.061) is BK coordination of consultations: fits. Para. 2 repealed shown as ellipsis."
+ },
+ {
+  "i": 25,
+  "sr": "172.121",
+  "part": "",
+  "num": "4",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Date of entry into force: DE/FR '1. Januar 1990' / '1er janvier 1990', IT 'Data dell'entrata in vigore: 24 gennaio 1990' (date of the Federal Council decision, not of entry into force)."
+   }
+  ],
+  "note": "Repealed decrees a-c and final clauses otherwise consistent; IT date confirmed in XML."
+ },
+ {
+  "i": 26,
+  "sr": "172.220.111.3",
+  "part": "",
+  "num": "106",
+  "defects": [],
+  "note": "Citations BPG Art. 19 para. 4, Art. 10 para. 3 let. a-d, f and para. 4; BPV Art. 105, 105b para. 3 all exist and fit; age 60 and annex 1 consistent. Doubtful: para. 2 let. d DE/IT 'sachlichen und persönlichen Gründen' / 'oggettivi e personali' vs FR 'objectives ou personnelles' - not recorded."
+ },
+ {
+  "i": 27,
+  "sr": "172.220.111.343.3",
+  "part": "",
+  "num": "66",
+  "defects": [],
+  "note": "30 francs flat rate in all languages."
+ },
+ {
+  "i": 28,
+  "sr": "172.220.111.343.3",
+  "part": "",
+  "num": "100",
+  "defects": [],
+  "note": "Para. 1-2 agree (DR with EFD/DFF; head of mission sets maximum); paras 3-4 repealed."
+ },
+ {
+  "i": 29,
+  "sr": "172.220.111.4",
+  "part": "",
+  "num": "52",
+  "defects": [],
+  "note": "EPA/OFPER/UFPER responsible for LMS Bund; consistent."
+ },
+ {
+  "i": 30,
+  "sr": "172.220.113",
+  "part": "",
+  "num": "36abis",
+  "defects": [],
+  "note": "Days 365/730, 90% from day 366, 12 months, cross-ref to para. 1 all consistent."
+ },
+ {
+  "i": 31,
+  "sr": "172.220.115",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "Paras 1-2 agree."
+ },
+ {
+  "i": 32,
+  "sr": "172.220.142.1",
+  "part": "",
+  "num": "56",
+  "defects": [],
+  "note": "Table 0-39 % to 70-100 % identical in all three; 5 points; ATSG Art. 17 para. 1 let. a and VR-ETH 1 Art. 52b paras 1-2 exist and fit."
+ },
+ {
+  "i": 33,
+  "sr": "172.220.142.1",
+  "part": "",
+  "num": "79",
+  "defects": [],
+  "note": "Hardship provisions; consistent."
+ },
+ {
+  "i": 34,
+  "sr": "172.327.8",
+  "part": "",
+  "num": "14",
+  "defects": [],
+  "note": "Copyright use right; paras 1-3 consistent."
+ },
+ {
+  "i": 35,
+  "sr": "173.110",
+  "part": "",
+  "num": "51",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para. 1 intro 'Il valore litigioso à determinato' - should read 'è determinato'."
+   }
+  ],
+  "note": "Para. 1 let. a-d, paras 2-4 (factor twenty) consistent; typo confirmed in XML."
+ },
+ {
+  "i": 36,
+  "sr": "173.110",
+  "part": "",
+  "num": "100",
+  "defects": [],
+  "note": "Deadlines 30/10/5/3 days, list items, PatG Art. 40d (SR 232.14), conventions SR 0.211.230.01/.02 checked; consistent."
+ },
+ {
+  "i": 37,
+  "sr": "173.110",
+  "part": "",
+  "num": "101",
+  "defects": [],
+  "note": "30 days, consistent."
+ },
+ {
+  "i": 38,
+  "sr": "173.413.2",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Reference to Art. 5 KR-PatGer (tariff table) exists and fits."
+ },
+ {
+  "i": 39,
+  "sr": "173.712.24",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "Self-organisation and regulation; consistent."
+ },
+ {
+  "i": 40,
+  "sr": "173.712.243",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Working groups and delegation; consistent."
+ },
+ {
+  "i": 41,
+  "sr": "195.1",
+  "part": "",
+  "num": "26",
+  "defects": [],
+  "note": "Exclusion grounds a-f identical."
+ },
+ {
+  "i": 42,
+  "sr": "195.1",
+  "part": "",
+  "num": "65",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Cites Art. 4 of the Federal Act of 24 March 2000 on processing personal data in the FDFA (fn SR 235.2); that act was replaced: SR 235.2 is now the Act of 18 December 2020, whose Art. 4 concerns disclosure of data to third parties for rescue/evacuation, unrelated to statistics. Reference should be updated to the 2020 act (and an appropriate provision)."
+   }
+  ],
+  "note": "Other citations SR 431.01 and RHG Art. 15 para. 1 (SR 431.02) exist and fit."
+ },
+ {
+  "i": 43,
+  "sr": "210",
+  "part": "",
+  "num": "100",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Amendment footnote dates the amending act 'LF del 28 set. 2019'; DE/FR (and AS 2019 3813) give 28 Sept. 2018."
+   }
+  ],
+  "note": "Article text: three months in all languages (IT 'al più tardi tre mesi dopo' = within three months)."
+ },
+ {
+  "i": 44,
+  "sr": "210",
+  "part": "",
+  "num": "327",
+  "defects": [],
+  "note": "Paras 1-3 consistent."
+ },
+ {
+  "i": 45,
+  "sr": "210",
+  "part": "",
+  "num": "450a",
+  "defects": [],
+  "note": "Grounds 1-3 and para. 2 consistent."
+ },
+ {
+  "i": 46,
+  "sr": "210",
+  "part": "",
+  "num": "588",
+  "defects": [],
+  "note": "Options and deemed acceptance under public inventory consistent."
+ },
+ {
+  "i": 47,
+  "sr": "210",
+  "part": "",
+  "num": "735",
+  "defects": [],
+  "note": "FR 'deux fonds réunis dans la même main' vs DE/IT beneficiary becomes owner: same meaning."
+ },
+ {
+  "i": 48,
+  "sr": "211.231",
+  "part": "",
+  "num": "22",
+  "defects": [],
+  "note": "Court restriction of power of disposal; consistent."
+ },
+ {
+  "i": 49,
+  "sr": "211.413.11",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "15 February deadline, SHAB publication; consistent."
+ },
+ {
+  "i": 50,
+  "sr": "211.423.1",
+  "part": "",
+  "num": "13",
+  "defects": [],
+  "note": "November notification, second-preceding year, 31 December; consistent."
+ },
+ {
+  "i": 51,
+  "sr": "211.432.11",
+  "part": "",
+  "num": "22b",
+  "defects": [],
+  "note": "Reference to Art. 22a TGBV (technical requirements for interface) exists and fits."
+ },
+ {
+  "i": 52,
+  "sr": "211.435.1",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "References to EÖBV Art. 10 para. 1 let. d, para. 2 let. b, Art. 14 para. 2 and 17 para. 2 exist and fit."
+ },
+ {
+  "i": 53,
+  "sr": "220",
+  "part": "",
+  "num": "132",
+  "defects": [],
+  "note": "Prescription computation; consistent."
+ },
+ {
+  "i": 54,
+  "sr": "220",
+  "part": "",
+  "num": "135",
+  "defects": [],
+  "note": "Interruption grounds 1-2 consistent."
+ },
+ {
+  "i": 55,
+  "sr": "220",
+  "part": "",
+  "num": "281",
+  "defects": [],
+  "note": "Art. 257a OR (Nebenkosten) exists and fits."
+ },
+ {
+  "i": 56,
+  "sr": "220",
+  "part": "",
+  "num": "301",
+  "defects": [],
+  "note": "ZPO SR 272 reference fits."
+ },
+ {
+  "i": 57,
+  "sr": "220",
+  "part": "",
+  "num": "414",
+  "defects": [],
+  "note": "Tariff / usual remuneration; consistent."
+ },
+ {
+  "i": 58,
+  "sr": "220",
+  "part": "",
+  "num": "505",
+  "defects": [],
+  "note": "Compared deadlines (six months, half-year interest, annual amortisation), bankruptcy/composition duties and loss of rights in DE/FR/IT; consistent."
+ },
+ {
+  "i": 59,
+  "sr": "220",
+  "part": "",
+  "num": "540",
+  "defects": [],
+  "note": "Compared mandate/agency-without-authority rules; consistent."
+ },
+ {
+  "i": 60,
+  "sr": "220",
+  "part": "",
+  "num": "656c",
+  "defects": [],
+  "note": "Compared rights linked to voting and special-investigation rights; consistent."
+ },
+ {
+  "i": 61,
+  "sr": "220",
+  "part": "",
+  "num": "1164",
+  "defects": [],
+  "note": "Compared powers of bondholders' community and cost rule; consistent."
+ },
+ {
+  "i": 62,
+  "sr": "221.213.11",
+  "part": "",
+  "num": "21",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 2 IT says 'indipendentemente da una procedura di consultazione' where DE 'ausserhalb eines Anfechtungsverfahrens' / FR 'procédure de contestation': should read 'procedura di contestazione'."
+   }
+  ],
+  "note": "Citations ZPO Art. 201 (conciliation authority tasks/legal advice) and 208 (settlement) fit."
+ },
+ {
+  "i": 63,
+  "sr": "221.215.324.1",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "Entry-into-force date 1 Feb 1985 identical."
+ },
+ {
+  "i": 64,
+  "sr": "221.229.1",
+  "part": "",
+  "num": "73",
+  "defects": [],
+  "note": "Compared form requirements for assignment/pledge; consistent."
+ },
+ {
+  "i": 65,
+  "sr": "221.302.3",
+  "part": "",
+  "num": "22a",
+  "defects": [],
+  "note": "RAG Art. 15 Abs. 3 (duty to report changes) fits; 30-day deadline identical."
+ },
+ {
+  "i": 66,
+  "sr": "221.302.3",
+  "part": "",
+  "num": "40",
+  "defects": [],
+  "note": "Hourly rate 250 francs identical; para 2 repealed in all."
+ },
+ {
+  "i": 67,
+  "sr": "231.1",
+  "part": "",
+  "num": "66",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 68,
+  "sr": "231.21",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 69,
+  "sr": "232.11",
+  "part": "",
+  "num": "59",
+  "defects": [],
+  "note": "Letters a-d consistent. Doubtful: IT amendment footnote cites 'all. 1 cifra II n. 9' of ZPO vs 'Ziff. II 10' in DE/FR; could not verify against AS 2010 1739, not recorded."
+ },
+ {
+  "i": 70,
+  "sr": "232.121",
+  "part": "",
+  "num": "11",
+  "defects": [],
+  "note": "Paris Convention date 20 March 1883 and letters a-c consistent."
+ },
+ {
+  "i": 71,
+  "sr": "232.14",
+  "part": "",
+  "num": "75",
+  "defects": [],
+  "note": "PatG Art. 72 (injunction) and 73 (damages) fit."
+ },
+ {
+  "i": 72,
+  "sr": "232.141",
+  "part": "",
+  "num": "18c",
+  "defects": [],
+  "note": "Two-month advance-payment limit identical."
+ },
+ {
+  "i": 73,
+  "sr": "232.141",
+  "part": "",
+  "num": "40",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Para 5bis refers to the priority document and translation 'nach den Absätzen 1 und 2', but para 2 was repealed on 1 Jan 2017 (AS 2016 4837); reference should be to para 1 only (or to the current translation rule)."
+   }
+  ],
+  "note": "16-month deadline identical; Art. 40 Abs. 1 lit. a cited in Abs. 5 fits."
+ },
+ {
+  "i": 74,
+  "sr": "232.141",
+  "part": "",
+  "num": "75",
+  "defects": [],
+  "note": "Art. 4 Abs. 1 PatV (official languages) and Art. 81 (amendment of patent) fit; IT-only footnote on para 4 with text agreeing, not a defect."
+ },
+ {
+  "i": 75,
+  "sr": "232.141",
+  "part": "",
+  "num": "127d",
+  "defects": [],
+  "note": "Art. 127b Abs. 1 lit. b (copy of first authorisation), PatG Art. 140n Abs. 1 lit. a/b, Art. 127e fit; letters consistent."
+ },
+ {
+  "i": 76,
+  "sr": "232.141",
+  "part": "",
+  "num": "127k",
+  "defects": [],
+  "note": "List a-r (no j) identical in all three; citations as in Art. 127d fit."
+ },
+ {
+  "i": 77,
+  "sr": "232.16",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "Two-year deadline, bad-faith exception consistent."
+ },
+ {
+  "i": 78,
+  "sr": "232.16",
+  "part": "",
+  "num": "50",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 79,
+  "sr": "232.22",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "SR 0.518.51 (Geneva Convention IV) in force and matches title."
+ },
+ {
+  "i": 80,
+  "sr": "235.25",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Kommunikation EDA used in act; consistent."
+ },
+ {
+  "i": 81,
+  "sr": "273",
+  "part": "",
+  "num": "38",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 82,
+  "sr": "291",
+  "part": "",
+  "num": "174",
+  "defects": [],
+  "note": "SchKG Art. 219 Abs. 4 (ranking classes, third class) fits."
+ },
+ {
+  "i": 83,
+  "sr": "311.0",
+  "part": "",
+  "num": "179bis",
+  "defects": [],
+  "note": "Penalty 3 years/fine, on complaint, consistent; footnote AS page differences reflect separate historic paginations."
+ },
+ {
+  "i": 84,
+  "sr": "311.0",
+  "part": "",
+  "num": "219",
+  "defects": [],
+  "note": "Penalties consistent."
+ },
+ {
+  "i": 85,
+  "sr": "311.039.1",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Consistent ('nachhaltig' vs 'axées sur le long terme' same meaning)."
+ },
+ {
+  "i": 86,
+  "sr": "311.1",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Art. 12-15 JStG are the protective measures; consistent."
+ },
+ {
+  "i": 87,
+  "sr": "311.1",
+  "part": "",
+  "num": "15",
+  "defects": [],
+  "note": "Art. 9 Abs. 3 (expertise), Art. 19c, StGB Art. 112 and 64 Abs. 1 fit."
+ },
+ {
+  "i": 88,
+  "sr": "312.0",
+  "part": "",
+  "num": "56",
+  "defects": [],
+  "note": "Degrees of kinship (third/second) consistent."
+ },
+ {
+  "i": 89,
+  "sr": "312.0",
+  "part": "",
+  "num": "356",
+  "defects": [],
+  "note": "StPO Art. 392 (extension of appeal decisions) fits."
+ },
+ {
+  "i": 90,
+  "sr": "312.0",
+  "part": "",
+  "num": "374",
+  "defects": [],
+  "note": "StGB Art. 19 Abs. 4, 263, 59-61, 63, 64, 67, 67b, 67e consistent; 'undVerfahren' is extraction artifact."
+ },
+ {
+  "i": 91,
+  "sr": "313.0",
+  "part": "",
+  "num": "94",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 92,
+  "sr": "314.1",
+  "part": "",
+  "num": "9",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para 2 let. i FR describes the objects as 'confisqués', whereas DE 'sichergestellten' / IT 'messi al sicuro' (= 'saisis' per Art. 8 FR); on the deadline form the objects are only seized, confiscation follows payment (Art. 8 al. 2)."
+   }
+  ],
+  "note": "30-day periods identical; Art. 7 (holder liability) fits."
+ },
+ {
+  "i": 93,
+  "sr": "321.0",
+  "part": "",
+  "num": "62",
+  "defects": [],
+  "note": "Penalties consistent; FR-only harmonisation footnote, text agrees."
+ },
+ {
+  "i": 94,
+  "sr": "321.0",
+  "part": "",
+  "num": "111",
+  "defects": [],
+  "note": "Penalties (5 years, life, 1 year), letters a-g and c-g consistent; GC footnotes consistent."
+ },
+ {
+  "i": 95,
+  "sr": "321.0",
+  "part": "",
+  "num": "149",
+  "defects": [],
+  "note": "Penalties consistent."
+ },
+ {
+  "i": 96,
+  "sr": "321.0",
+  "part": "",
+  "num": "197",
+  "defects": [],
+  "note": "List a-d (Verweis, Ausgangssperre, Busse, Arrest bis 5 Tage) identical in DE/FR/IT."
+ },
+ {
+  "i": 97,
+  "sr": "321.1",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "Scope provision; same meaning in all three."
+ },
+ {
+  "i": 98,
+  "sr": "331",
+  "part": "",
+  "num": "56",
+  "defects": [],
+  "note": "Checked StReG Art. 60, StReV Art. 25, StGB Art. 67e, MStG Art. 50e: all exist and fit; annex references identical; recipients in para 5 identical."
+ },
+ {
+  "i": 99,
+  "sr": "351.6",
+  "part": "",
+  "num": "32",
+  "defects": [],
+  "note": "List a-d identical; Rome Statute SR 0.312.1 in force."
+ },
+ {
+  "i": 100,
+  "sr": "351.6",
+  "part": "",
+  "num": "34",
+  "defects": [],
+  "note": "Statute Art. 72 (national security) cited consistently; IT 'non comprende e parla perfettamente' slightly loose but same meaning as DE."
+ },
+ {
+  "i": 101,
+  "sr": "354.1",
+  "part": "",
+  "num": "21",
+  "defects": [],
+  "note": "Entry-into-force clause, identical."
+ },
+ {
+  "i": 102,
+  "sr": "360.1",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "ZentG Art. 4 checked (cooperation duties of authorities); list a-j identical in all languages."
+ },
+ {
+  "i": 103,
+  "sr": "360.2",
+  "part": "",
+  "num": "29n",
+  "defects": [],
+  "note": "DSV/OPDo SR 235.11 and ISV/OSI SR 128.1 current; footnote placement differs only."
+ },
+ {
+  "i": 104,
+  "sr": "362.0",
+  "part": "",
+  "num": "5",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Cites Art. 21 Abs. 5 of the VOSTRA-Verordnung of 29 Sept. 2006, repealed and replaced by the StReV of 19 Oct. 2022 (SR 331); footnote SR 331 now leads to StReV whose Art. 21 is unrelated. Should cite the StReV."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "IT amendment footnotes to paras 1 and 3 date the amending ordinance '19 nov. 2022'; DE/FR give 19 Oct. 2022 (in force 22 Nov. 2022)."
+   }
+  ],
+  "note": "VOSTRA reference checked against SR 331 (now StReV 2022, Art. 21 is on data structure of basic judgments)."
+ },
+ {
+  "i": 105,
+  "sr": "371",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Single sentence, identical."
+ },
+ {
+  "i": 106,
+  "sr": "410.2",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Referendum/entry into force 1.2.2017 identical."
+ },
+ {
+  "i": 107,
+  "sr": "412.101.220.14",
+  "part": "",
+  "num": "20",
+  "defects": [],
+  "note": "Weights 50/30/20 identical; IT 'nota relativa all'insegnamento delle conoscenze professionali' is this act's IT term for Erfahrungsnote (cf. Art. 19 IT)."
+ },
+ {
+  "i": 108,
+  "sr": "412.101.220.17",
+  "part": "",
+  "num": "19",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "FR para 4 says 'La note d'expérience correspond à la moyenne ... des 8 notes semestrielles'; should be the grade for vocational-knowledge teaching (DE 'Note für den Unterricht in den Berufskenntnissen'), contradicting para 3."
+   }
+  ],
+  "note": "Pass conditions and weights 40/20/20/20, 8 semester grades and 4 competence checks identical."
+ },
+ {
+  "i": 109,
+  "sr": "412.101.220.18",
+  "part": "",
+  "num": "24",
+  "defects": [],
+  "note": "Repeal clause; date 1.12.2005 and AS 2006 367 identical."
+ },
+ {
+  "i": 110,
+  "sr": "412.101.220.19",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Arts. 4-6 exist (Fach-, Methoden-, Sozialkompetenz)."
+ },
+ {
+  "i": 111,
+  "sr": "412.101.220.33",
+  "part": "",
+  "num": "7",
+  "defects": [],
+  "note": "ArGV 5 Art. 4 para 1 and Art. 4a para 1 checked and fit. FR 'signes d'interdiction' vs DE 'Gebotszeichen'/IT 'simboli di obbligo' (mandatory signs) is a translation slip in standard SBFI template wording with no legal effect; not recorded."
+ },
+ {
+  "i": 112,
+  "sr": "412.101.220.36",
+  "part": "",
+  "num": "1",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Let. b: FR 'zones de protection de la forêt' vs DE 'Naturschutzgebieten' / IT 'aree naturali protette' (nature reserves)."
+   }
+  ],
+  "note": "Items a-g compared."
+ },
+ {
+  "i": 113,
+  "sr": "412.101.220.44",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Competence areas a-f and items compared; counts identical."
+ },
+ {
+  "i": 114,
+  "sr": "412.101.220.45",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Once per semester in all languages."
+ },
+ {
+  "i": 115,
+  "sr": "412.101.220.50",
+  "part": "",
+  "num": "23",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para 1 let. d: DE 'je einer Vertreterin oder einem Vertreter der Sozialpartner' / IT 'un rappresentante di ognuna delle parti sociali' (one per social partner) vs FR '1 représentant des partenaires sociaux' (one in total)."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "DE heading 'SchweizerischeKommission' missing space (present in the Fedlex XML)."
+   }
+  ],
+  "note": "Composition and tasks compared; XML checked for heading."
+ },
+ {
+  "i": 116,
+  "sr": "412.101.220.61",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Same template as #111; ArGV 5 Art. 4/4a fit. FR 'signes d'interdiction' vs 'Gebotszeichen' noted, not recorded."
+ },
+ {
+  "i": 117,
+  "sr": "412.101.220.62",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "4 days/week identical."
+ },
+ {
+  "i": 118,
+  "sr": "412.101.220.69",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Same template; ArGV 5 refs fit; FR 'signes d'interdiction' vs 'Gebotszeichen' noted, not recorded."
+ },
+ {
+  "i": 119,
+  "sr": "412.101.220.70",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "Weights 40/20/20/20 and 50/50, 8 semester grades, 4 competence checks identical."
+ },
+ {
+  "i": 120,
+  "sr": "412.101.220.87",
+  "part": "",
+  "num": "23",
+  "defects": [],
+  "note": "Course providers Swissmechanic/Swissmem identical."
+ },
+ {
+  "i": 121,
+  "sr": "412.101.221.06",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "3 years practice identical."
+ },
+ {
+  "i": 122,
+  "sr": "412.101.221.06",
+  "part": "",
+  "num": "16",
+  "defects": [],
+  "note": "BBV Art. 32 (5 years experience) checked; 3 years in field identical."
+ },
+ {
+  "i": 123,
+  "sr": "412.101.221.09",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "4 days, 1080 lessons/120 sport, 15-18 days of 8h identical."
+ },
+ {
+  "i": 124,
+  "sr": "412.101.221.11",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "ArGV 5 Art. 4/4a, Annex 2 identical."
+ },
+ {
+  "i": 125,
+  "sr": "412.101.221.16",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Table: days per course 3/5/4/8 (Geoinformation) and 3/5/5/7 (Vermessung) sum to 20; identical in all languages."
+ },
+ {
+  "i": 126,
+  "sr": "412.101.221.16",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "Entry into force 1.1.2025 identical."
+ },
+ {
+  "i": 127,
+  "sr": "412.101.221.18",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "List a-f identical."
+ },
+ {
+  "i": 128,
+  "sr": "412.101.221.38",
+  "part": "",
+  "num": "18",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Leftover hyphen 'Verord-nung' in para 1 let. b (in XML)."
+   }
+  ],
+  "note": "Weights 15/55/15/15, 23 h, 30 min identical; SR 412.101.241 in force and fits."
+ },
+ {
+  "i": 129,
+  "sr": "412.101.221.39",
+  "part": "",
+  "num": "16",
+  "defects": [],
+  "note": "Art. 20 para 3 of the act defines Erfahrungsnote incl. inter-company courses; fits."
+ },
+ {
+  "i": 130,
+  "sr": "412.101.221.48",
+  "part": "",
+  "num": "27",
+  "defects": [],
+  "note": "Entry into force 1.1.2019 identical."
+ },
+ {
+  "i": 131,
+  "sr": "412.101.221.51",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "List a-g identical."
+ },
+ {
+  "i": 132,
+  "sr": "412.101.221.60",
+  "part": "",
+  "num": "5",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Leftover hyphen 'Mass-nahmen' in para 5 (in XML)."
+   }
+  ],
+  "note": "ArGV 5 refs fit; Annex 2 identical."
+ },
+ {
+  "i": 133,
+  "sr": "412.101.221.63",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "4 days/week identical."
+ },
+ {
+  "i": 134,
+  "sr": "412.101.221.63",
+  "part": "",
+  "num": "26",
+  "defects": [],
+  "note": "Checked dates (31.12.2024, 1.1.2023) and cited Art. 16-22 (QV, Ausweise, Titel) in SR 412.101.221.63; all languages agree."
+ },
+ {
+  "i": 135,
+  "sr": "412.101.221.66",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Checked Art. 4 reference and list items a-d / a-c; agree."
+ },
+ {
+  "i": 136,
+  "sr": "412.101.221.69",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "Checked all weights (40/20/20/20, 60/20/20, 60/40), 8 semesters, 4 competence proofs, Art. 16 lit. c + Art. 32 BBV citation (Zulassung ausserhalb geregelten Bildungsgangs); agree."
+ },
+ {
+  "i": 137,
+  "sr": "412.101.221.78",
+  "part": "",
+  "num": "13",
+  "defects": [],
+  "note": "Compared all four paragraphs; agree."
+ },
+ {
+  "i": 138,
+  "sr": "412.101.221.90",
+  "part": "",
+  "num": "13",
+  "defects": [],
+  "note": "Checked percentages 100/60 and conditions; agree."
+ },
+ {
+  "i": 139,
+  "sr": "412.101.221.93",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Checked list a-c with items 1-4 incl. 2a/2b and Art. 1 Abs. 2 (Fachrichtungen a-c); agree."
+ },
+ {
+  "i": 140,
+  "sr": "412.101.222.31",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Compared both paragraphs; agree."
+ },
+ {
+  "i": 141,
+  "sr": "412.101.222.41",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "Three years, one year credited for EBA holders; IT 'il primo anno' vs 'ein Jahr' same meaning."
+ },
+ {
+  "i": 142,
+  "sr": "414.110.373.1",
+  "part": "",
+  "num": "13",
+  "defects": [],
+  "note": "Single sentence; agree."
+ },
+ {
+  "i": 143,
+  "sr": "414.110",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Para 4 repealed shown as '...'; rest agrees."
+ },
+ {
+  "i": 144,
+  "sr": "414.133.2",
+  "part": "",
+  "num": "1",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "substantive",
+    "langs": [
+     "it"
+    ],
+    "note": "Para. 3 IT adds a sentence absent in DE/FR: 'Il vicepresidente per l'educazione emana un regolamento per i programmi di studi dottorali.' (regulatory competence only in IT)."
+   }
+  ],
+  "note": "Cited Art. 15 Abs. 4, 16 Abs. 1, 18 Abs. 3 exist and concern VP for education tasks."
+ },
+ {
+  "i": 145,
+  "sr": "414.51",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Checked list a-f, para 4 a-e letter references and Art. 3 lit. a; agree."
+ },
+ {
+  "i": 146,
+  "sr": "415.01",
+  "part": "",
+  "num": "39",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para. 2 FR says 'Le certificat peut être recouvré' whereas DE/IT and the rest of the article speak of the recognition (Anerkennung/riconoscimento); should read 'La reconnaissance peut être recouvrée'."
+   }
+  ],
+  "note": "Para 1/3 agree; IT 'monitore o esperto ESA' matches ESA cadre (Art. 36, 38)."
+ },
+ {
+  "i": 147,
+  "sr": "415.01",
+  "part": "",
+  "num": "78a",
+  "defects": [],
+  "note": "Checked Art. 64 Abs. 2 BGS (SR 935.51) = reporting duty of sports organisations; fits. Lists agree."
+ },
+ {
+  "i": 148,
+  "sr": "415.011",
+  "part": "",
+  "num": "56",
+  "defects": [],
+  "note": "Single sentence; agree."
+ },
+ {
+  "i": 149,
+  "sr": "415.11",
+  "part": "",
+  "num": "28",
+  "defects": [],
+  "note": "Five years; Art. 25 IBSV is data of building information systems; fits."
+ },
+ {
+  "i": 150,
+  "sr": "418.01",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Six pupils, 70%; agree."
+ },
+ {
+  "i": 151,
+  "sr": "420.11",
+  "part": "",
+  "num": "35",
+  "defects": [],
+  "note": "Checked halves at end of Q1 and Q3; agree."
+ },
+ {
+  "i": 152,
+  "sr": "420.126",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Art. 1 Abs. 1 FIPBV covers EU R&I programmes; FR 'en cas d'accord' vs 'zugelassen' stylistic."
+ },
+ {
+  "i": 153,
+  "sr": "429.11",
+  "part": "",
+  "num": "16",
+  "defects": [],
+  "note": "List a-f compared; agree."
+ },
+ {
+  "i": 154,
+  "sr": "431.841",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Art. 2 lit. b VGWR = definition of Gebäude; fits. Paras 1-6 agree."
+ },
+ {
+  "i": 155,
+  "sr": "432.30",
+  "part": "",
+  "num": "28",
+  "defects": [],
+  "note": "Art. 6 (composition SNM) and Art. 16 Abs. 1 (Nutzniessung) fit; lists agree."
+ },
+ {
+  "i": 156,
+  "sr": "441.1",
+  "part": "",
+  "num": "22a",
+  "defects": [],
+  "note": "75%; lists agree."
+ },
+ {
+  "i": 157,
+  "sr": "442.123",
+  "part": "",
+  "num": "9",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Para. 2 DE 'zusammen mit Drittinstitution' lacks an article ('mit einer Drittinstitution')."
+   }
+  ],
+  "note": "Compared criteria. IT para 1 lit. c is a loose rendering (no explicit 'Sammlungsprofil'), and FR para 2 omits 'zusätzlichen/supplémentaires'; both judged translation looseness, not recorded."
+ },
+ {
+  "i": 158,
+  "sr": "442.128",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "10 000 visitors, criteria a-e; agree."
+ },
+ {
+  "i": 159,
+  "sr": "443.122",
+  "part": "",
+  "num": "28",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para. 2: DE 'lässt es ... begutachten' and IT 'sottopone per perizia' are mandatory when BAK lacks expertise; FR (amended 2020, footnote FR only) says 'l'OFC peut faire examiner' (optional)."
+   }
+  ],
+  "note": "Art. 19-25 = Weiterbildung; fits (IT 'all'estero' consistent with IT Art. 19)."
+ },
+ {
+  "i": 160,
+  "sr": "444.1",
+  "part": "",
+  "num": "31",
+  "defects": [],
+  "note": "Single sentence; agree."
+ },
+ {
+  "i": 161,
+  "sr": "444.11",
+  "part": "",
+  "num": "27",
+  "defects": [],
+  "note": "Art. 28 KGTG (Einziehung) and Art. 14 KGTG (Finanzhilfen) fit."
+ },
+ {
+  "i": 162,
+  "sr": "444.21",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Single sentence; agree."
+ },
+ {
+  "i": 163,
+  "sr": "446.2",
+  "part": "",
+  "num": "37",
+  "defects": [],
+  "note": "Two years; agree."
+ },
+ {
+  "i": 164,
+  "sr": "451",
+  "part": "",
+  "num": "16",
+  "defects": [],
+  "note": "FR period instead of comma before 'le Département' is punctuation, ignored. Art. 15 NHG fits."
+ },
+ {
+  "i": 165,
+  "sr": "453.0",
+  "part": "",
+  "num": "29",
+  "defects": [],
+  "note": "Checked Art. 30 Abs. 1, 30-32, 34-36, Art. 40 Abs. 2 Bst. c (BLV collects fees for EU live plants); all fit. IT 'esclusi quelli' gender slip ignored."
+ },
+ {
+  "i": 166,
+  "sr": "455.1",
+  "part": "",
+  "num": "96",
+  "defects": [],
+  "note": "2 and 10 years; agree."
+ },
+ {
+  "i": 167,
+  "sr": "455.1",
+  "part": "",
+  "num": "129",
+  "defects": [],
+  "note": "Compared three paragraphs; agree (footnote only in DE/FR for para 3 is not a defect)."
+ },
+ {
+  "i": 168,
+  "sr": "455.1",
+  "part": "",
+  "num": "225a",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para. 3 IT 'autorizzate prima dell'entrata in vigore della presente ordinanza' (2008) vs DE/FR 'dieser Änderung / présente modification' (2014): different cut-off date for ostrich holdings covered by the transition (now expired, 2024)."
+   }
+  ],
+  "note": "Para 2 lit. b cites Art. 102 Abs. 2 Bst. d, since repealed (2018) - expired transitional provision citing old law, not recorded. FR para 2 lit. c omits 'à titre professionnel' but refers to Art. 102 al. 5 which contains it; not recorded."
+ },
+ {
+  "i": 169,
+  "sr": "455.110.2",
+  "part": "",
+  "num": "8",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Heading 'Betrieb undWartung' missing space in the Fedlex XML itself; should be 'Betrieb und Wartung'."
+   }
+  ],
+  "note": "2 years interval, 3 years retention; agree."
+ },
+ {
+  "i": 170,
+  "sr": "510.301",
+  "part": "",
+  "num": "27a",
+  "defects": [],
+  "note": "Two months; LBA/BLA/BLEs; agree."
+ },
+ {
+  "i": 171,
+  "sr": "510.301",
+  "part": "",
+  "num": "68",
+  "defects": [],
+  "note": "275 francs; agree; para 5 repealed shown as '...'."
+ },
+ {
+  "i": 172,
+  "sr": "510.62",
+  "part": "",
+  "num": "21",
+  "defects": [],
+  "note": "Compared DE/FR/IT paras 1-3; no citations."
+ },
+ {
+  "i": 173,
+  "sr": "510.626",
+  "part": "",
+  "num": "27",
+  "defects": [],
+  "note": "Compared texts; footnotes agree."
+ },
+ {
+  "i": 174,
+  "sr": "511.41",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Checked 0.5 % in all langs; Art. 1 VPRA is the repayment-amount provision."
+ },
+ {
+  "i": 175,
+  "sr": "512.151",
+  "part": "",
+  "num": "15",
+  "defects": [],
+  "note": "Repeal clause; FR omits 'du DMF' in title of repealed ordinance, stylistic only."
+ },
+ {
+  "i": 176,
+  "sr": "512.21",
+  "part": "",
+  "num": "39",
+  "defects": [],
+  "note": "Checked Art. 24 MG (Funktionsänderung) fits; 26 days, list items and competent bodies agree."
+ },
+ {
+  "i": 177,
+  "sr": "512.21",
+  "part": "",
+  "num": "62",
+  "defects": [],
+  "note": "Checked days 63/69/75/75/75; Art. 41 Abs. 3 and Art. 13 MG fit."
+ },
+ {
+  "i": 178,
+  "sr": "512.271.1",
+  "part": "",
+  "num": "20",
+  "defects": [],
+  "note": "Table B/1-B/3, 12 days, 20 hours agree; DE header spacing is an extraction artifact."
+ },
+ {
+  "i": 179,
+  "sr": "512.271.5",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "Compared texts."
+ },
+ {
+  "i": 180,
+  "sr": "513.74",
+  "part": "",
+  "num": "6",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 3 IT 'Il comandate di truppa' should read 'comandante'."
+   }
+  ],
+  "note": "FR 'décision' vs DE 'Bewilligung' is the authorization decision (consistent with rest of FR act)."
+ },
+ {
+  "i": 181,
+  "sr": "514.31",
+  "part": "",
+  "num": "11",
+  "defects": [],
+  "note": "Compared paras 1-3; SVSAA/OCRNA/UCNEs used consistently throughout the act."
+ },
+ {
+  "i": 182,
+  "sr": "514.51",
+  "part": "",
+  "num": "30",
+  "defects": [],
+  "note": "Compared texts; footnotes agree."
+ },
+ {
+  "i": 183,
+  "sr": "516.41",
+  "part": "",
+  "num": "27",
+  "defects": [],
+  "note": "Date agrees."
+ },
+ {
+  "i": 184,
+  "sr": "520.1",
+  "part": "",
+  "num": "88",
+  "defects": [],
+  "note": "Checked Art. 44 Abs. 4 BZG (Meldepflichten) fits; fine 5000 CHF and cross-refs agree."
+ },
+ {
+  "i": 185,
+  "sr": "520.11",
+  "part": "",
+  "num": "102",
+  "defects": [],
+  "note": "Checked Art. 76 Abs. 2 ZSV (zivilschutznahe Umnutzung) fits; FR heading lacks 'einzelnen' and amendment footnote, not substantive."
+ },
+ {
+  "i": 186,
+  "sr": "520.13",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "Date agrees."
+ },
+ {
+  "i": 187,
+  "sr": "531.215.11",
+  "part": "",
+  "num": "5",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "IT refers to thresholds in 'allegati 1–5' while DE/FR say Anhänge/annexes 1–4."
+   }
+  ],
+  "note": "Act has 5 annexes; Art. 10 Abs. 4 separately exempts below the Annex 5 Ziff. 3 threshold. Annex 5 heading also cites Art. 5, so which reading is intended is unclear, but the languages diverge."
+ },
+ {
+  "i": 188,
+  "sr": "531.215.42",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Compared texts; plural/singular of threshold not substantive."
+ },
+ {
+  "i": 189,
+  "sr": "531.84",
+  "part": "",
+  "num": "15",
+  "defects": [],
+  "note": "Compared texts."
+ },
+ {
+  "i": 190,
+  "sr": "531",
+  "part": "",
+  "num": "61",
+  "defects": [],
+  "note": "Compared texts."
+ },
+ {
+  "i": 191,
+  "sr": "611.0",
+  "part": "",
+  "num": "62",
+  "defects": [],
+  "note": "Compared texts."
+ },
+ {
+  "i": 192,
+  "sr": "631.0",
+  "part": "",
+  "num": "61",
+  "defects": [],
+  "note": "Compared paras 1-4."
+ },
+ {
+  "i": 193,
+  "sr": "631.0",
+  "part": "",
+  "num": "92",
+  "defects": [],
+  "note": "Compared paras 1-6 and footnotes."
+ },
+ {
+  "i": 194,
+  "sr": "631.01",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "Checked Art. 3 Abs. 3 ZG fits; boundary points agree (FR 'Piz Roz' is a spelling variant of Piz Rots)."
+ },
+ {
+  "i": 195,
+  "sr": "631.01",
+  "part": "",
+  "num": "236",
+  "defects": [],
+  "note": "Checked Art. 127 Abs. 2 and 130 ZG fit; IT heading missing '(' is a punctuation slip, ignored."
+ },
+ {
+  "i": 196,
+  "sr": "631.012",
+  "part": "",
+  "num": "18",
+  "defects": [],
+  "note": "List items agree."
+ },
+ {
+  "i": 197,
+  "sr": "641.10",
+  "part": "",
+  "num": "32a",
+  "defects": [],
+  "note": "Checked Art. 32 Abs. 1, 2, 4 StG fit."
+ },
+ {
+  "i": 198,
+  "sr": "641.20",
+  "part": "",
+  "num": "29",
+  "defects": [],
+  "note": "Checked Art. 22 MWSTG (option) and Art. 19/61 DBG (Umstrukturierungen); 10 % agrees."
+ },
+ {
+  "i": 199,
+  "sr": "641.202.2",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Checked Art. 4 and 5 of the ordinance (export confirmation) fit; items a-g agree."
+ },
+ {
+  "i": 200,
+  "sr": "641.31",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Checked Art. 13 TStG (register). Amendment footnote on let. b differs (DE/IT: ZG 2005; FR: LF 19 Dec 2008), footnote only, not recorded."
+ },
+ {
+  "i": 201,
+  "sr": "641.31",
+  "part": "",
+  "num": "30",
+  "defects": [],
+  "note": "Five/ten years agree."
+ },
+ {
+  "i": 202,
+  "sr": "641.611.21",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Date agrees."
+ },
+ {
+  "i": 203,
+  "sr": "641.71",
+  "part": "",
+  "num": "8a",
+  "defects": [],
+  "note": "IT 'difesa nazionale' is the standard IT term for Gesamtverteidigung."
+ },
+ {
+  "i": 204,
+  "sr": "642.14",
+  "part": "",
+  "num": "57b",
+  "defects": [],
+  "note": "Checked FusG Art. 53-68 (Umwandlung), Art. 3 Abs. 1 Bst. a, Art. 29 Bst. b fit; one fifth agrees."
+ },
+ {
+  "i": 205,
+  "sr": "642.161",
+  "part": "",
+  "num": "3",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 2 IT 'è determinate la situazione' should read 'determinante'."
+   }
+  ],
+  "note": "Checked Art. 105 Abs. 3 and 106 DBG (örtliche Zuständigkeit) fit."
+ },
+ {
+  "i": 206,
+  "sr": "642.31",
+  "part": "",
+  "num": "3",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para 3 FR allows the surcharge only for 'prestations', omitting 'Verfügungen'/'decisioni' (decisions) covered in DE/IT."
+   }
+  ],
+  "note": "100-250 CHF, 50 %, Art. 1 Abs. 1 Bst. e (reproduction) checked."
+ },
+ {
+  "i": 207,
+  "sr": "651.11",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "Compared texts."
+ },
+ {
+  "i": 208,
+  "sr": "653.1",
+  "part": "",
+  "num": "26",
+  "defects": [],
+  "note": "Checked Art. 28 AIAG (Überprüfung) fits."
+ },
+ {
+  "i": 209,
+  "sr": "654.1",
+  "part": "",
+  "num": "32",
+  "defects": [],
+  "note": "Date and BRB agree."
+ },
+ {
+  "i": 210,
+  "sr": "661.1",
+  "part": "",
+  "num": "41",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "IT 'per le autorità delle tassa': grammatical error, should read 'della tassa' (FR 'autorités de la taxe')."
+   }
+  ],
+  "note": "Checked 90 days/10 years, Art. 40 al. 1 (revision grounds) and Art. 21 al. 1 last sentence (return of defective submissions for correction) fit; DE Ersatzbehörden = FR autorités de la taxe."
+ },
+ {
+  "i": 211,
+  "sr": "661.1",
+  "part": "",
+  "num": "45",
+  "defects": [],
+  "note": "20 francs threshold and repayment rule identical in DE/FR/IT."
+ },
+ {
+  "i": 212,
+  "sr": "661.1",
+  "part": "",
+  "num": "57",
+  "defects": [],
+  "note": "Deadline 10 January, form, enclosures and al. 2 (canton disposes of fees, reimbursements, fines) identical."
+ },
+ {
+  "i": 213,
+  "sr": "672.201",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "Dates 1 Sept 1967 / 31 Dec 1966 and reference to Art. 1 (relief under DTA) agree. Repeal footnote for al. 3 cites AS 1973 296 in DE but RO/RU 1973 294 in FR/IT; could be page of Art. 12 vs start page, not confident which is wrong (footnote only)."
+ },
+ {
+  "i": 214,
+  "sr": "680.11",
+  "part": "",
+  "num": "14",
+  "defects": [],
+  "note": "200 litres of pure alcohol and Art. 7 AlkG reference identical; 'Gewerbebrennereien'/'producteurs professionnels' same meaning."
+ },
+ {
+  "i": 215,
+  "sr": "700",
+  "part": "",
+  "num": "24f",
+  "defects": [],
+  "note": "Art. 5a al. 1-2 (Abbruchprämie, financing) and Art. 1 al. 2 let. bter/bquater (stabilisation goals) exist and fit."
+ },
+ {
+  "i": 216,
+  "sr": "721.100",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Four-year commitment credit, simple federal decree, special credits, separate message identical; no citations."
+ },
+ {
+  "i": 217,
+  "sr": "721.311",
+  "part": "",
+  "num": "7",
+  "defects": [],
+  "note": "Entry-into-force and execution clause identical."
+ },
+ {
+  "i": 218,
+  "sr": "721.832",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "1 May 1997 and 1997/1998 pro rata rule identical."
+ },
+ {
+  "i": 219,
+  "sr": "725.11",
+  "part": "",
+  "num": "15",
+  "defects": [],
+  "note": "Permit requirement in planning zones, Federal Council power and cantonal restoration measures identical."
+ },
+ {
+  "i": 220,
+  "sr": "725.11",
+  "part": "",
+  "num": "27",
+  "defects": [],
+  "note": "Submission to the Department and completeness check identical; footnote title variance in IT only."
+ },
+ {
+  "i": 221,
+  "sr": "725.111",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "Definitions, 24-hour opening, toilets, UVEK/DETEC/DATEC siting power and ASTRA approval identical in all three."
+ },
+ {
+  "i": 222,
+  "sr": "725.111",
+  "part": "",
+  "num": "22",
+  "defects": [],
+  "note": "ASTRA, BLW and BAFU roles identical."
+ },
+ {
+  "i": 223,
+  "sr": "730.0",
+  "part": "",
+  "num": "62",
+  "defects": [],
+  "note": "Art. 34 (compensation for hydropower remediation), Art. 15, 16-18, 73 al. 4-5, Art. 17 al. 1 checked and fit; 6 months, ElCom and civil courts identical."
+ },
+ {
+  "i": 224,
+  "sr": "730.0",
+  "part": "",
+  "num": "70",
+  "defects": [],
+  "note": "Fines 100 000 / 20 000 francs; all cited articles (9, 19, 25-27b, 30-31, 35, 39-43, 40 let. a, 41, 44, 57) exist and match subject matter."
+ },
+ {
+  "i": 225,
+  "sr": "730.0",
+  "part": "",
+  "num": "74",
+  "defects": [],
+  "note": "One-year deadlines, Art. 37, 63, 64 checked and fit; transitional rules identical."
+ },
+ {
+  "i": 226,
+  "sr": "730.03",
+  "part": "",
+  "num": "81",
+  "defects": [],
+  "note": "Art. 61 al. 1-3 EnFV are the imputable investment costs rules; fits. Extra title footnote in FR only (not a defect)."
+ },
+ {
+  "i": 227,
+  "sr": "732.1",
+  "part": "",
+  "num": "80",
+  "defects": [],
+  "note": "Art. 78 al. 4 (bankruptcy, contributions fall to funds) and Art. 79 al. 3 (Entsorgungsfonds covers federal costs) fit; content identical."
+ },
+ {
+  "i": 228,
+  "sr": "732.1",
+  "part": "",
+  "num": "89",
+  "defects": [],
+  "note": "Penalties 3 years / 1-10 years / Geldstrafe identical; list a-f identical (IT puts penalty clause at end of list)."
+ },
+ {
+  "i": 229,
+  "sr": "732.11",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Art. 7 let. c/d KEV and Art. 123 al. 2 StSV (dose limits by frequency) fit; 10^-3/10^-4, 1 mSv/100 mSv identical."
+ },
+ {
+  "i": 230,
+  "sr": "732.16",
+  "part": "",
+  "num": "18",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Refers to the Verordnung vom 12. Dez. 1996 über Taggelder und Vergütungen der Mitglieder ausserparlamentarischer Kommissionen (SR 172.311), repealed since 2010, with no pointer to the successor rules (RVOV, SR 172.010.1, Art. 8l ff.)."
+   }
+  ],
+  "note": "SR 172.311 confirmed repealed in catalog; IT footnote shows the repeal (RU 2009 6137) but none of the versions names the successor rules."
+ },
+ {
+  "i": 231,
+  "sr": "732.33",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Annex 3 exists in the act; ENSI/IFSN annual check identical."
+ },
+ {
+  "i": 232,
+  "sr": "734.0",
+  "part": "",
+  "num": "15a",
+  "defects": [],
+  "note": "Ownership of lines identical; no citations."
+ },
+ {
+  "i": 233,
+  "sr": "734.1",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "10-15 m, 70 cm, SEV/ASE guidelines identical; IT footnote gives an older ASE address (footnote only, not article text)."
+ },
+ {
+  "i": 234,
+  "sr": "734.732.1",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "Art. 14bis al. 3 StromVG checked: let. c-e are outflow waivers, let. e covers loan outflows (fits al. 2); let. f is 'Sicherheiten', so the range 'c-f' in al. 1 is slightly loose but identical in all languages and not clearly wrong. Conditions a-e identical."
+ },
+ {
+  "i": 235,
+  "sr": "741.01",
+  "part": "",
+  "num": "18",
+  "defects": [],
+  "note": "Content identical; stray comma in FR al. 2 ignored (punctuation)."
+ },
+ {
+  "i": 236,
+  "sr": "741.013",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "List a-i, MessMV SR 941.210 in force, METAS roles identical. FR footnote to al. 4 cites a 2025 amendment while DE/IT cite the 2012 version, but the texts agree in substance."
+ },
+ {
+  "i": 237,
+  "sr": "741.31",
+  "part": "",
+  "num": "45",
+  "defects": [],
+  "note": "Green card/plates conditions and notification to ASTRA identical."
+ },
+ {
+  "i": 238,
+  "sr": "741.41",
+  "part": "",
+  "num": "203",
+  "defects": [],
+  "note": "Art. 189 al. 5 VTS (additional safety connection for trailers without service brake) fits; 30 km/h identical."
+ },
+ {
+  "i": 239,
+  "sr": "741.622",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Content identical."
+ },
+ {
+  "i": 240,
+  "sr": "741.816",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "Logo and mention obligations identical. IT al. 2 'Tutto il materiale ... devono recare' has a subject-verb agreement slip; left as note (borderline stylistic)."
+ },
+ {
+  "i": 241,
+  "sr": "742.122",
+  "part": "",
+  "num": "11a",
+  "defects": [],
+  "note": "Prohibition to transfer train paths identical in substance. DE uses 'Eisenbahnverkehrsunternehmen' (term changed in 2013 throughout the act), FR/IT still say 'utilisateurs du réseau'/'utenti della rete' here while other articles in FR/IT use the new term; terminology not fully adapted, but same practical meaning, so not recorded."
+ },
+ {
+  "i": 242,
+  "sr": "742.141.1",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "VPVE 742.142.1, StFV 814.012, NISV 814.710, StromVV 734.71 all in force; dates match titles."
+ },
+ {
+  "i": 243,
+  "sr": "742.141.1",
+  "part": "",
+  "num": "43",
+  "defects": [],
+  "note": "Lists a-b identical."
+ },
+ {
+  "i": 244,
+  "sr": "742.141.1",
+  "part": "",
+  "num": "73",
+  "defects": [],
+  "note": "Content identical."
+ },
+ {
+  "i": 245,
+  "sr": "742.141.21",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Categories and years identical in DE/FR/IT; leftover 'oder'/'ou' before repealed let. d ignored as punctuation-level."
+ },
+ {
+  "i": 246,
+  "sr": "742.141.22",
+  "part": "",
+  "num": "15",
+  "defects": [],
+  "note": "Content identical."
+ },
+ {
+  "i": 247,
+  "sr": "742.141.22",
+  "part": "",
+  "num": "19",
+  "defects": [],
+  "note": "One repeat, second examiner, two-year bar and restart rule identical."
+ },
+ {
+  "i": 248,
+  "sr": "742.211",
+  "part": "",
+  "num": "52",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 1 no. 2: 'Dipartimento federale' duplicated ('del Dipartimento federale Dipartimento federale dell'ambiente...')."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 1 no. 6: 'compresi i noi per la locazione' should read 'noli' (hire charges)."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Para 1 Ziff. 2: typo 'Eidgenössichen' for 'Eidgenössischen'."
+   }
+  ],
+  "note": "Checked all 7 items and para 2 across languages; typos confirmed in XML."
+ },
+ {
+  "i": 249,
+  "sr": "742.411",
+  "part": "",
+  "num": "28",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Heading cites 'art. 16, al. 3, LTM' (climate-friendly vehicles, Federal Council rules); DE/IT correctly cite Art. 15 Abs. 2 GüTG (digital automatic coupling grants). FR should read 'art. 15, al. 2, LTM' (as in FR Art. 29)."
+   }
+  ],
+  "note": "Checked GüTG Art. 15/16 and neighbouring OTM articles 26, 29."
+ },
+ {
+  "i": 250,
+  "sr": "743.011.11",
+  "part": "",
+  "num": "35",
+  "defects": [],
+  "note": "Date 1 July 2022 identical; IT missing final period ignored."
+ },
+ {
+  "i": 251,
+  "sr": "744.103",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Conditions a/b and max five years agree."
+ },
+ {
+  "i": 252,
+  "sr": "745.1",
+  "part": "",
+  "num": "32d",
+  "defects": [],
+  "note": "Principles a-d and 2a-b agree; footnote wording differences only."
+ },
+ {
+  "i": 253,
+  "sr": "745.11",
+  "part": "",
+  "num": "32",
+  "defects": [],
+  "note": "Simple provision, identical."
+ },
+ {
+  "i": 254,
+  "sr": "747.11",
+  "part": "",
+  "num": "11",
+  "defects": [],
+  "note": "Cited Art. 10 Abs. 2 Ziff. 1-7, 8, 9 and Abs. 3 of SR 747.11 exist and fit (7bis deliberately omitted in all languages)."
+ },
+ {
+  "i": 255,
+  "sr": "747.111",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "Fee 200-500 CHF, Art. 16 (exceptions by EDA) fits; SR 172.041.0 in force."
+ },
+ {
+  "i": 256,
+  "sr": "747.201.1",
+  "part": "",
+  "num": "7",
+  "defects": [],
+  "note": "Numbers 3 children/2 adults, 12 years agree; IT-only footnote not a defect."
+ },
+ {
+  "i": 257,
+  "sr": "747.201.1",
+  "part": "",
+  "num": "136",
+  "defects": [],
+  "note": "Freeboard values 30/35/40/25 cm, 20 cm, 80 % agree; Art. 113 Abs. 2 fits."
+ },
+ {
+  "i": 258,
+  "sr": "747.201.1",
+  "part": "",
+  "num": "146a",
+  "defects": [],
+  "note": "50 % reduction and other content agree."
+ },
+ {
+  "i": 259,
+  "sr": "747.201.2",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Same meaning."
+ },
+ {
+  "i": 260,
+  "sr": "747.223.1",
+  "part": "",
+  "num": "1.10",
+  "defects": [],
+  "note": "Same meaning (Fahrzeuge/bâtiments/navi)."
+ },
+ {
+  "i": 261,
+  "sr": "747.223.1",
+  "part": "",
+  "num": "14.04",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 2: IT says 'caratteristiche di costruzione menzionate nei permessi di costruzione' (building permits); DE 'Zulassungsurkunde', FR 'permis de navigation'; IT elsewhere uses 'documento d'ammissione'."
+   }
+  ],
+  "note": "Three-year interval, paras 3-4 agree."
+ },
+ {
+  "i": 262,
+  "sr": "747.224.211",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "km 170,00 and 149,10 agree."
+ },
+ {
+  "i": 263,
+  "sr": "747.30",
+  "part": "",
+  "num": "149",
+  "defects": [],
+  "note": "Text agrees; harmonisation footnote only in FR (not a defect). Swiss Maritime Navigation Office still exists."
+ },
+ {
+  "i": 264,
+  "sr": "748.112.11",
+  "part": "",
+  "num": "31",
+  "defects": [],
+  "note": "Fees 25/50/50/120 CHF agree."
+ },
+ {
+  "i": 265,
+  "sr": "748.127.7",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "Regulation (EU) 965/2012 in all versions."
+ },
+ {
+  "i": 266,
+  "sr": "748.131.1",
+  "part": "",
+  "num": "27g",
+  "defects": [],
+  "note": "Same meaning."
+ },
+ {
+  "i": 267,
+  "sr": "748.132.1",
+  "part": "",
+  "num": "40a",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de",
+     "fr"
+    ],
+    "note": "Para 1 was amended to a plural subject ('Die Erbringer... zeichnen'/'Les prestataires... enregistrent') but paras 2-4 keep singular 'Er'/'Il'; IT consistently singular."
+   }
+  ],
+  "note": "Citations VSZV (SR 742.161) Art. 3/4 and MLFV (SR 748.02) Art. 40 exist; doubtful: VSZV Art. 4 now only defines public-transport terms (aviation via Art. 3 b and EU 996/2010), so 'Art. 3 und 4' fits only partly - not recorded."
+ },
+ {
+  "i": 268,
+  "sr": "748.217.1",
+  "part": "",
+  "num": "23",
+  "defects": [],
+  "note": "Same meaning."
+ },
+ {
+  "i": 269,
+  "sr": "748.217.1",
+  "part": "",
+  "num": "59",
+  "defects": [],
+  "note": "One month and conditions a/b agree."
+ },
+ {
+  "i": 270,
+  "sr": "748.411",
+  "part": "",
+  "num": "8",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 5: 'interesse reale del mittente' (sender) should be 'del passeggero' (DE 'des Reisenden', FR 'du passager')."
+   }
+  ],
+  "note": "21 days, 1288 SDR and paras 1-6 agree otherwise."
+ },
+ {
+  "i": 271,
+  "sr": "780.11",
+  "part": "",
+  "num": "42",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 1 intro garbled: 'Il tipo di informazione IR_13_ EMAIL comprende su utenti...' lacks 'le seguenti indicazioni' (and stray space in type name)."
+   }
+  ],
+  "note": "List items 1a-d, 2a-j, para 3 letter references agree; Art. 19 VÜPF (identification) fits."
+ },
+ {
+  "i": 272,
+  "sr": "780.11",
+  "part": "",
+  "num": "47",
+  "defects": [],
+  "note": "Identifiers ICCID/IMSI/SUPI agree."
+ },
+ {
+  "i": 273,
+  "sr": "780.11",
+  "part": "",
+  "num": "57",
+  "defects": [],
+  "note": "Art. 56 reference consistent."
+ },
+ {
+  "i": 274,
+  "sr": "783.01",
+  "part": "",
+  "num": "35",
+  "defects": [],
+  "note": "Art. 29 VPG (universal service offers) fits; items a-c agree."
+ },
+ {
+  "i": 275,
+  "sr": "784.101.1",
+  "part": "",
+  "num": "43",
+  "defects": [],
+  "note": "Same meaning."
+ },
+ {
+  "i": 276,
+  "sr": "784.104.2",
+  "part": "",
+  "num": "47",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Para 1: 'der gesuchstellende Person' should be 'der gesuchstellenden Person' (same slip recurs elsewhere in the act)."
+   }
+  ],
+  "note": "Art. 25 VID (general allocation conditions) fits."
+ },
+ {
+  "i": 277,
+  "sr": "784.104",
+  "part": "",
+  "num": "22",
+  "defects": [],
+  "note": "20 November, items a-d, para 1bis agree."
+ },
+ {
+  "i": 278,
+  "sr": "784.40",
+  "part": "",
+  "num": "22",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 1: typo '(art. 77) ein secondo luogo' for 'e in secondo luogo'."
+   }
+  ],
+  "note": "1 %, Art. 77 (research) and Art. 58 (new technologies) fit."
+ },
+ {
+  "i": 279,
+  "sr": "784.401",
+  "part": "",
+  "num": "83",
+  "defects": [],
+  "note": "Art. 109a Abs. 1 Bst. a RTVG (training) fits; 80 %, list a-e and cost items agree."
+ },
+ {
+  "i": 280,
+  "sr": "810.11",
+  "part": "",
+  "num": "5b",
+  "defects": [],
+  "note": "Three cycles, written consent agree; IT 'gravidanza plurima' vs birth of multiples same meaning."
+ },
+ {
+  "i": 281,
+  "sr": "810.112.2",
+  "part": "",
+  "num": "15b",
+  "defects": [],
+  "note": "Art. 16 and 17 FMedV exist and fit broadly; DE lacks 'gegebenenfalls' in c (style)."
+ },
+ {
+  "i": 282,
+  "sr": "810.112.2",
+  "part": "",
+  "num": "17",
+  "defects": [],
+  "note": "Art. 24 FMedG (documentation of donor data) fits."
+ },
+ {
+  "i": 283,
+  "sr": "810.301",
+  "part": "",
+  "num": "47",
+  "defects": [],
+  "note": "EDI/WBF identical."
+ },
+ {
+  "i": 284,
+  "sr": "810.306",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Items a-d and para 2 agree."
+ },
+ {
+  "i": 285,
+  "sr": "811.11",
+  "part": "",
+  "num": "60a",
+  "defects": [],
+  "note": "Same meaning."
+ },
+ {
+  "i": 286,
+  "sr": "811.21",
+  "part": "",
+  "num": "16",
+  "defects": [],
+  "note": "Compared lists a-h in DE/FR/IT; internal ref to let. b fits. No defect."
+ },
+ {
+  "i": 287,
+  "sr": "812.121.1",
+  "part": "",
+  "num": "65c",
+  "defects": [],
+  "note": "Single sentence, identical in all three."
+ },
+ {
+  "i": 288,
+  "sr": "812.21",
+  "part": "",
+  "num": "90",
+  "defects": [],
+  "note": "Checked VStrR/ZG/MWSTG footnotes and paragraphs 1-4; consistent."
+ },
+ {
+  "i": 289,
+  "sr": "812.212.1",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Checked HMG Art. 30 (cantonal dispensing licence) and Art. 9 Abs. 2 Bst. a-cbis/2bis; fit. Annex 2/3 references consistent. IT omits 'cantonale' before Art. 30 LATer but Art. 30 licence is cantonal by definition."
+ },
+ {
+  "i": 290,
+  "sr": "812.212.23",
+  "part": "",
+  "num": "28",
+  "defects": [],
+  "note": "HMG Art. 14 Abs. 2 (simplified authorisation for parallel imports from equivalent systems) fits. Article-level footnotes differ between languages (DE/IT 2009, FR 2023) but are amendment history only."
+ },
+ {
+  "i": 291,
+  "sr": "812.214.4",
+  "part": "",
+  "num": "14",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para. 3 IT says the livestock holders find that they themselves notified incorrect usage data ('constatino di aver notificato dati ... inesatti'); DE/FR: incorrect consumption data were reported (by the vet) for their holding."
+   }
+  ],
+  "note": "Paragraphs 1-2 consistent."
+ },
+ {
+  "i": 292,
+  "sr": "812.214.6",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Paragraphs 1-3 consistent."
+ },
+ {
+  "i": 293,
+  "sr": "812.215.4",
+  "part": "",
+  "num": "42",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 294,
+  "sr": "812.219",
+  "part": "",
+  "num": "85",
+  "defects": [],
+  "note": "IvDV Art. 16 Abs. 2 (affixing UDI) fits; dates and classes identical."
+ },
+ {
+  "i": 295,
+  "sr": "814.021",
+  "part": "",
+  "num": "21",
+  "defects": [],
+  "note": "HHV has Annexes 1-3; Art. 21 names Annexes 1 and 2 in all languages consistently. No defect."
+ },
+ {
+  "i": 296,
+  "sr": "814.20",
+  "part": "",
+  "num": "67",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 297,
+  "sr": "814.201",
+  "part": "",
+  "num": "32a",
+  "defects": [],
+  "note": "Intervals (10 years, 2 years, annually) and 250 000 l identical."
+ },
+ {
+  "i": 298,
+  "sr": "814.610",
+  "part": "",
+  "num": "3",
+  "defects": [],
+  "note": "Definitions consistent."
+ },
+ {
+  "i": 299,
+  "sr": "814.710",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Consistent; IT missing final full stop (ignored)."
+ },
+ {
+  "i": 300,
+  "sr": "814.711",
+  "part": "",
+  "num": "30",
+  "defects": [],
+  "note": "Date identical."
+ },
+ {
+  "i": 301,
+  "sr": "814.812.34",
+  "part": "",
+  "num": "12",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Para. 1 requires 'sämtliche Weiterbildungen gemäss Artikel 9 Absatz 3 ChemRRV', but ChemRRV Art. 9 Abs. 3 only lets the department limit validity; continuing training is in Art. 9 Abs. 2 / Art. 10 (same mismatch in ChemRRV Art. 23a Abs. 3)."
+   }
+  ],
+  "note": "Dates (31.12.2025, 30.6.2026, 1.1.2027, 1.1.2000, 31.12.2029, 1.1.2026) identical. ChemRRV Art. 23a Abs. 2 and register ordinance (SR 814.88) exist. SR 412.101.220.83 now holds the SBFI ordinance of 23 May 2025, but the transitional provision intentionally refers to the 2008 training ordinance; not recorded."
+ },
+ {
+  "i": 302,
+  "sr": "814.812.35",
+  "part": "",
+  "num": "12",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "substantive",
+    "langs": [
+     "it"
+    ],
+    "note": "IT 'sia per ... sia per' (a permit for both horticulture and herbicides in special areas) vs DE 'oder' / FR 'soit ... soit' (a permit for one or the other)."
+   }
+  ],
+  "note": "ChemRRV Art. 23a Abs. 2 exists."
+ },
+ {
+  "i": 303,
+  "sr": "814.812.38",
+  "part": "",
+  "num": "11",
+  "defects": [],
+  "note": "Anhang 2 Ziff. 6 (Gebühr) exists; ChemGebV SR 813.153.1 in force."
+ },
+ {
+  "i": 304,
+  "sr": "814.911",
+  "part": "",
+  "num": "39",
+  "defects": [],
+  "note": "FrSV Art. 19, 20, 21, 22 and the cited letters exist and fit; letters identical across languages."
+ },
+ {
+  "i": 305,
+  "sr": "817.02",
+  "part": "",
+  "num": "95a",
+  "defects": [],
+  "note": "Dates identical."
+ },
+ {
+  "i": 306,
+  "sr": "817.022.108",
+  "part": "",
+  "num": "80",
+  "defects": [],
+  "note": "VLtH Art. 79 Abs. 2-3 define Sauermolke/gesäuerte Molke; analogous application fits."
+ },
+ {
+  "i": 307,
+  "sr": "817.022.12",
+  "part": "",
+  "num": "136",
+  "defects": [],
+  "note": "Definitions equivalent (DE 'vergorene Kartoffelmaische' vs FR/IT saccharified and fermented potatoes: same meaning)."
+ },
+ {
+  "i": 308,
+  "sr": "817.022.12",
+  "part": "",
+  "num": "158",
+  "defects": [],
+  "note": "Art. 151-153 are liqueur definitions (Art. 152 repealed within the range; not a defect). Consistent."
+ },
+ {
+  "i": 309,
+  "sr": "817.022.17",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 310,
+  "sr": "817.023.21",
+  "part": "",
+  "num": "38",
+  "defects": [],
+  "note": "LIV (SR 817.022.16) in force; Anhang 11 'NICHT ESSBAR' symbol exists and points back to Art. 38 Abs. 3 Bst. b; x-height 3 mm identical."
+ },
+ {
+  "i": 311,
+  "sr": "817.023.41",
+  "part": "",
+  "num": "28",
+  "defects": [],
+  "note": "Transitional provision citing Art. 80 Abs. 7 of the former LGV (2005) on purpose; dates identical across languages. Not recorded."
+ },
+ {
+  "i": 312,
+  "sr": "817.042",
+  "part": "",
+  "num": "45",
+  "defects": [],
+  "note": "Consistent."
+ },
+ {
+  "i": 313,
+  "sr": "817.190",
+  "part": "",
+  "num": "6a",
+  "defects": [],
+  "note": "Consistent (FR restructures addressee but same meaning)."
+ },
+ {
+  "i": 314,
+  "sr": "818.101.1",
+  "part": "",
+  "num": "97",
+  "defects": [
+   {
+    "category": "structure",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "IT keeps the old sentence 'Le verbalizzazioni sono conservate per un anno.' before the new second sentence, so it appears twice; DE/FR have only the new sentence."
+   }
+  ],
+  "note": "DE/FR consistent."
+ },
+ {
+  "i": 315,
+  "sr": "818.321",
+  "part": "",
+  "num": "29",
+  "defects": [],
+  "note": "30 days, BAG/OFSP/UFSP identical."
+ },
+ {
+  "i": 316,
+  "sr": "822.116",
+  "part": "",
+  "num": "1",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para. 1 let. a FR ends the ordinance title with the stray fragment 'diplôme fédéral de médecine'."
+   }
+  ],
+  "note": "Cited 2001 ordinance repealed but footnote points to successor SR 811.112.0. Lists b-d and years of practice identical."
+ },
+ {
+  "i": 317,
+  "sr": "822.321",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Art. 6 (Auflagen) fits; consistent."
+ },
+ {
+  "i": 318,
+  "sr": "823.201",
+  "part": "",
+  "num": "8b",
+  "defects": [],
+  "note": "EntsG Art. 2 Abs. 1 (and Bst. b-f), Art. 7 Abs. 1 Bst. a, EntsV Art. 1 checked; fit. Lists consistent."
+ },
+ {
+  "i": 319,
+  "sr": "824.012.2",
+  "part": "",
+  "num": "11",
+  "defects": [],
+  "note": "ZDG Art. 29 Abs. 1 Bst. e and ZDV Art. 67 fit; 65 Rappen identical."
+ },
+ {
+  "i": 320,
+  "sr": "831.10",
+  "part": "",
+  "num": "29sexies",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para. 3 IT ends the splitting period when 'il coniuge più anziano' (the older spouse) reaches reference age; DE/FR say the first spouse to reach it ('der erste Ehegatte', 'le premier des conjoints'). These differ for transitional-generation women with a lower reference age."
+   }
+  ],
+  "note": "Paras 1-2 (16 years, triple minimum pension, Art. 34) consistent."
+ },
+ {
+  "i": 321,
+  "sr": "831.101",
+  "part": "",
+  "num": "6ter",
+  "defects": [],
+  "note": "DBG Art. 14 (Aufwandbesteuerung) fits; letters consistent."
+ },
+ {
+  "i": 322,
+  "sr": "831.101",
+  "part": "",
+  "num": "60",
+  "defects": [],
+  "note": "AHVV Art. 50-56quater exist; AHVG Art. 21 Abs. 1 fits."
+ },
+ {
+  "i": 323,
+  "sr": "831.111",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "One-year deadline identical."
+ },
+ {
+  "i": 324,
+  "sr": "831.301",
+  "part": "",
+  "num": "6",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para. 2 IT renders 'Stiefmutter'/'belle-mère' as 'madrina' (godmother); should be 'matrigna' (stepmother)."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "fr"
+    ],
+    "note": "FR amendment footnote on article reads 'Anicennement' instead of 'Anciennement'."
+   }
+  ],
+  "note": "Compared para. 1 a-b and para. 2 across languages; footnote on Art. 19/20 BVG n/a."
+ },
+ {
+  "i": 325,
+  "sr": "831.301",
+  "part": "",
+  "num": "17e",
+  "defects": [],
+  "note": "Checked 10 000 Fr. reduction, 1 January reference date; Art. 11a para. 2-3 ELG exists and concerns renunciation of assets. IT footnote 'gen' missing dot ignored."
+ },
+ {
+  "i": 326,
+  "sr": "831.40",
+  "part": "",
+  "num": "20a",
+  "defects": [],
+  "note": "Checked list a-c, c.1-2 (50 %), five years, para. 2; Art. 19, 20 BVG cited with footnote updating to 19, 19a, 20. FR 'personnes à charge' vs 'erheblich unterstützt' is translation."
+ },
+ {
+  "i": 327,
+  "sr": "831.435.1",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Checked lists para. 2 a-f and para. 3 a-b. IT para. 2 let. e renders 'Rückdeckung' as 'misure di sicurezza supplementari' (loose translation, not recorded)."
+ },
+ {
+  "i": 328,
+  "sr": "832.10",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Checked Art. 3 para. 1 and 3 KVG cited (timely affiliation within three months; extension to persons without residence); para. 2bis consistent."
+ },
+ {
+  "i": 329,
+  "sr": "832.10",
+  "part": "",
+  "num": "47a",
+  "defects": [],
+  "note": "Checked paras 1-7, fine up to 20 000 Fr., EDI/DFI, reference to para. 5."
+ },
+ {
+  "i": 330,
+  "sr": "832.102.5",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Entry into force 1 January 2026 in all languages."
+ },
+ {
+  "i": 331,
+  "sr": "832.112.4",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "Art. 65 paras 1quater-1octies KVG and Art. 66 KVG exist and match (minimum share, federal contribution)."
+ },
+ {
+  "i": 332,
+  "sr": "832.202",
+  "part": "",
+  "num": "74",
+  "defects": [],
+  "note": "Art. 66 para. 1 let. c UVG concerns enterprises extracting/processing components of earth's crust; list of substances matches (IT 'metalli' for Erze is a loose translation)."
+ },
+ {
+  "i": 333,
+  "sr": "832.30",
+  "part": "",
+  "num": "11e",
+  "defects": [],
+  "note": "Checked lists a-c, b.1-5; Art. 6a VUV (worker consultation) and Art. 71-77 VUV (occupational medical preventive examinations) fit."
+ },
+ {
+  "i": 334,
+  "sr": "834.11",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Art. 11 EOG (calculation of allowance) exists and fits as delegation basis; content matches across languages."
+ },
+ {
+  "i": 335,
+  "sr": "834.11",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "Art. 16d para. 3 EOG (early end on resumption of work) fits first half-sentence citation."
+ },
+ {
+  "i": 336,
+  "sr": "837.0",
+  "part": "",
+  "num": "70",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "FR says the contribution 'couvre partiellement' the costs; DE/IT (text revised 2002, FR without amendment footnote) say it covers the costs, with no 'partially'."
+   }
+  ],
+  "note": "Compared composition (flat-rate lodging/meals plus one weekly trip)."
+ },
+ {
+  "i": 337,
+  "sr": "837.02",
+  "part": "",
+  "num": "36",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "IT footnote on 'fondo di compensazione' reads 'Di detta mod. é tenuto conto in tutto i testo' (should be 'è tenuto conto in tutto il testo')."
+   }
+  ],
+  "note": "Art. 22a para. 4 AVIG (accident premium, one third borne by fund) fits; one third matches."
+ },
+ {
+  "i": 338,
+  "sr": "837.21",
+  "part": "",
+  "num": "50",
+  "defects": [],
+  "note": "Checked who may appeal (BSV/OFAS/UFAS, implementing bodies), registered letter."
+ },
+ {
+  "i": 339,
+  "sr": "842",
+  "part": "",
+  "num": "56",
+  "defects": [],
+  "note": "Para. 2 repealed shown as '…'; paras 1 and 3 match."
+ },
+ {
+  "i": 340,
+  "sr": "861.1",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Checked para. 1-3; FR 'ou' vs DE 'und' in para. 2 let. a is not a substantive difference."
+ },
+ {
+  "i": 341,
+  "sr": "910.13",
+  "part": "",
+  "num": "80",
+  "defects": [],
+  "note": "Checked deadlines 31 Oct / 30 June, eight years, Art. 57 DZV (commitment duration) and Art. 35 para. 2 DZV (small structures max share) fit."
+ },
+ {
+  "i": 342,
+  "sr": "910.13",
+  "part": "",
+  "num": "112",
+  "defects": [],
+  "note": "Execution provision, paras 1-4 match."
+ },
+ {
+  "i": 343,
+  "sr": "910.181",
+  "part": "",
+  "num": "11",
+  "defects": [],
+  "note": "Checked list a-d; TSV SR 916.401 in force (bee colony identification). FR passive phrasing without addressee is translation."
+ },
+ {
+  "i": 344,
+  "sr": "915.7",
+  "part": "",
+  "num": "12",
+  "defects": [],
+  "note": "Checked criteria a-d, 50 % cap, two institutions."
+ },
+ {
+  "i": 345,
+  "sr": "916.01",
+  "part": "",
+  "num": "46",
+  "defects": [],
+  "note": "Checked 20 kg gross, Annex 3, para. 2 a-b, para. 4 BAZG/OFDF/UDSC."
+ },
+ {
+  "i": 346,
+  "sr": "916.121.100",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "Art. 4 para. 1 let. b VEAGOG (periods with AKZA, BLW-set dates) exists and fits; Annex 1."
+ },
+ {
+  "i": 347,
+  "sr": "916.161",
+  "part": "",
+  "num": "68",
+  "defects": [],
+  "note": "Checked para. 3 a-c and para. 6 reference to Art. 45 PSMV (deadlines on change/withdrawal) which fits."
+ },
+ {
+  "i": 348,
+  "sr": "916.20",
+  "part": "",
+  "num": "23",
+  "defects": [],
+  "note": "All cited PGesV articles 6, 7, 8, 9, 10, 11, 13, 15, 16, 18-20, 37, 42 exist with matching subjects; lists a-i match."
+ },
+ {
+  "i": 349,
+  "sr": "916.307",
+  "part": "",
+  "num": "74",
+  "defects": [],
+  "note": "Single sentence; matches."
+ },
+ {
+  "i": 350,
+  "sr": "916.310",
+  "part": "",
+  "num": "74",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "DE heading reads 'Einfuhr vonNachkommen bei Fuss der Mutter' (missing space; present in the Fedlex XML itself)."
+   }
+  ],
+  "note": "Checked six months, 21 days, seven days, documents a-b."
+ },
+ {
+  "i": 351,
+  "sr": "916.40",
+  "part": "",
+  "num": "9a",
+  "defects": [],
+  "note": "Checked para. 1 and list a-c."
+ },
+ {
+  "i": 352,
+  "sr": "916.401",
+  "part": "",
+  "num": "156",
+  "defects": [],
+  "note": "Paras 1-3 match."
+ },
+ {
+  "i": 353,
+  "sr": "916.401",
+  "part": "",
+  "num": "240",
+  "defects": [],
+  "note": "Checked Taylorella equigenitalis, BLV/OSAV may admit other methods."
+ },
+ {
+  "i": 354,
+  "sr": "916.441.22",
+  "part": "",
+  "num": "13a",
+  "defects": [],
+  "note": "Single sentence; FR heading phrasing differs but same meaning."
+ },
+ {
+  "i": 355,
+  "sr": "916.443.10",
+  "part": "",
+  "num": "25",
+  "defects": [],
+  "note": "Checked lists a-c, para. 2-3 (certified copies, electronic GGED)."
+ },
+ {
+  "i": 356,
+  "sr": "916.443.10",
+  "part": "",
+  "num": "26",
+  "defects": [],
+  "note": "Paras 1-3 match."
+ },
+ {
+  "i": 357,
+  "sr": "916.443.10",
+  "part": "",
+  "num": "96",
+  "defects": [],
+  "note": "Paras 1-3 match (BLV/EDI)."
+ },
+ {
+  "i": 358,
+  "sr": "916.443.11",
+  "part": "",
+  "num": "19a",
+  "defects": [],
+  "note": "List a-c matches."
+ },
+ {
+  "i": 359,
+  "sr": "916.443.11",
+  "part": "",
+  "num": "23",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "DE amendment footnote reads 'Fassung gamäss' instead of 'gemäss'."
+   }
+  ],
+  "note": "Art. 22 EDAV-EU (duties of handling agents) exists and fits."
+ },
+ {
+  "i": 360,
+  "sr": "916.443.11",
+  "part": "",
+  "num": "33",
+  "defects": [],
+  "note": "Reference to Annex 11 Appendix 5 of the Agricultural Agreement (treaty, not verified in detail); languages agree."
+ },
+ {
+  "i": 361,
+  "sr": "916.472",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "AllgGebV Art. 12 (due date) and 14 (limitation) exist; Art. 15-18 cover border-control fees (Art. 18 now permit fees, plausibly intended within the range; not recorded)."
+ },
+ {
+  "i": 362,
+  "sr": "916.51",
+  "part": "",
+  "num": "5",
+  "defects": [
+   {
+    "category": "reference",
+    "significance": "minor",
+    "langs": [
+     "de",
+     "fr",
+     "it"
+    ],
+    "note": "Cites Art. 26-28 of the LGV of 23 Nov 2005 (SR 817.02), repealed and replaced by the LGV of 16 Dec 2016 under the same SR number; the footnote now leads to Art. 26-28 on microorganisms/irradiation, not labelling; no pointer to the current labelling rules."
+   }
+  ],
+  "note": "Compared paras 1-3 in DE/FR/IT; cited SR 817.02 Art. 26 and 28 (current LGV 2016)."
+ },
+ {
+  "i": 363,
+  "sr": "922.01",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Checked conditions a-c, al. 2-3; Art. 13 Abs. 4 JSV (reporting of marked animals) fits."
+ },
+ {
+  "i": 364,
+  "sr": "930.31",
+  "part": "",
+  "num": "5",
+  "defects": [],
+  "note": "Compared four paras; FR para 2 makes the units the subject, same meaning."
+ },
+ {
+  "i": 365,
+  "sr": "930.31",
+  "part": "",
+  "num": "6",
+  "defects": [],
+  "note": "FR omits 'von/per le imprese' in al. 1, implied by context; not recorded."
+ },
+ {
+  "i": 366,
+  "sr": "935.41",
+  "part": "",
+  "num": "4",
+  "defects": [],
+  "note": "Compared lists a 1-9, b 1-2, c; Art. 8 BPS (direct participation in hostilities) fits; Geneva Convention SR footnotes identical."
+ },
+ {
+  "i": 367,
+  "sr": "935.51",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "Compared conditions a1-5, b-e; IT a4 'tassazione corretta della casa da gioco' paraphrases the Spielbankenabgabe, same meaning."
+ },
+ {
+  "i": 368,
+  "sr": "935.511",
+  "part": "",
+  "num": "115",
+  "defects": [],
+  "note": "Rates 20%, 80%, tranche steps a-e identical; Art. 120 Abs. 3 BGS (reduction in first four years) fits."
+ },
+ {
+  "i": 369,
+  "sr": "935.81",
+  "part": "",
+  "num": "41",
+  "defects": [],
+  "note": "Compared both paras; no defect."
+ },
+ {
+  "i": 370,
+  "sr": "941.206",
+  "part": "",
+  "num": "1",
+  "defects": [],
+  "note": "Single sentence; no defect."
+ },
+ {
+  "i": 371,
+  "sr": "941.221.2",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "Nine classes listed identically in all three."
+ },
+ {
+  "i": 372,
+  "sr": "941.251",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "52 kV, 5 kA, exclusions a-b identical."
+ },
+ {
+  "i": 373,
+  "sr": "941.311",
+  "part": "",
+  "num": "166a",
+  "defects": [],
+  "note": "Art. 25 EMKG (Schmelzbewilligung requirements) and Art. 168-168c EMKV exist and fit."
+ },
+ {
+  "i": 374,
+  "sr": "941.411",
+  "part": "",
+  "num": "45",
+  "defects": [],
+  "note": "Annex 4, one-year validity identical."
+ },
+ {
+  "i": 375,
+  "sr": "942.211",
+  "part": "",
+  "num": "13",
+  "defects": [],
+  "note": "Para 1bis repealed shown as '...'; no defect."
+ },
+ {
+  "i": 376,
+  "sr": "946.231.127.6",
+  "part": "",
+  "num": "2a",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "it"
+    ],
+    "note": "Para 2 let. c: IT allows exceptions only for purposes compatible with the UN Security Council resolutions; DE/FR also 'mit dieser Verordnung / conformes à la présente ordonnance'."
+   },
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Amendment footnote says 'cifra II dell'O del 18 ott. 2017'; DE/FR and other IT footnotes of the same act cite cifra I."
+   }
+  ],
+  "note": "Checked para 1-2, a-c; footnote compared with other footnotes in the XML."
+ },
+ {
+  "i": 377,
+  "sr": "946.231.137.6",
+  "part": "",
+  "num": "8",
+  "defects": [],
+  "note": "No defect."
+ },
+ {
+  "i": 378,
+  "sr": "946.231.156.5",
+  "part": "",
+  "num": "7",
+  "defects": [],
+  "note": "Art. 2-4 and 6 of the ordinance exist (6 = Meldepflichten); Art. 9 EmbG (Vergehen) and 10 (Übertretungen) fit."
+ },
+ {
+  "i": 379,
+  "sr": "946.231",
+  "part": "",
+  "num": "10",
+  "defects": [],
+  "note": "Amounts 100 000/40 000, 5 years identical; IT moves the penalty to the end of the list, same content; BBl page numbers differ by language as usual."
+ },
+ {
+  "i": 380,
+  "sr": "946.231",
+  "part": "",
+  "num": "18",
+  "defects": [],
+  "note": "Date 1 Jan 2003, ACF 30 Oct 2002 identical."
+ },
+ {
+  "i": 381,
+  "sr": "946.511",
+  "part": "",
+  "num": "2",
+  "defects": [],
+  "note": "No defect."
+ },
+ {
+  "i": 382,
+  "sr": "950.11",
+  "part": "",
+  "num": "15",
+  "defects": [],
+  "note": "Art. 9 Abs. 2 FIDLEG (key information document in distance advice) and Art. 63 Bst. c fit."
+ },
+ {
+  "i": 383,
+  "sr": "950.11",
+  "part": "",
+  "num": "36",
+  "defects": [],
+  "note": "Art. 31 Abs. 4 FIDLEG (Registrierungsstelle Gewähr) fits loosely; two persons minimum identical."
+ },
+ {
+  "i": 384,
+  "sr": "951.31",
+  "part": "",
+  "num": "21",
+  "defects": [],
+  "note": "Art. 26 FIDLEG cited consistently; para 3 FR condensed, same meaning."
+ },
+ {
+  "i": 385,
+  "sr": "951.31",
+  "part": "",
+  "num": "69",
+  "defects": [],
+  "note": "Investment list and a-d identical."
+ },
+ {
+  "i": 386,
+  "sr": "951.31",
+  "part": "",
+  "num": "139",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "it"
+    ],
+    "note": "Footnote to para 2 reads 'Introdotto dal della LF del 28 set. 2012': the provision number (n. I) is missing (confirmed in XML)."
+   }
+  ],
+  "note": "Compared both paras; footnote checked in XML."
+ },
+ {
+  "i": 387,
+  "sr": "951.311",
+  "part": "",
+  "num": "51",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Para 1: 'Kollektivvermögendelegieren' missing space (present in the XML)."
+   }
+  ],
+  "note": "Art. 36 Abs. 3 KAG (delegation of investment decisions) and Art. 64 KKV exist and fit."
+ },
+ {
+  "i": 388,
+  "sr": "951.311",
+  "part": "dup2",
+  "num": "126z",
+  "defects": [],
+  "note": "No defect; KmGK/SCmPC/SAcCol consistent."
+ },
+ {
+  "i": 389,
+  "sr": "952.033.11",
+  "part": "",
+  "num": "5",
+  "defects": [
+   {
+    "category": "wording",
+    "significance": "editorial",
+    "langs": [
+     "de"
+    ],
+    "note": "Footnote to IFRS 10 reads 'abgerufen warden' instead of 'werden'."
+   }
+  ],
+  "note": "Art. 32 Abs. 3 ERV (IRB expected-loss deduction) and Art. 16-24 HBEV-FINMA (prudent valuation) fit; FR/IT identical."
+ },
+ {
+  "i": 390,
+  "sr": "952.033.21",
+  "part": "",
+  "num": "9",
+  "defects": [],
+  "note": "250 days, 100%, Art. 95 and Art. 15 KreV-FINMA (MPOR) fit."
+ },
+ {
+  "i": 391,
+  "sr": "952.033.41",
+  "part": "",
+  "num": "23",
+  "defects": [],
+  "note": "Art. 81a Abs. 1 and 85 ERV fit; 5. Abschnitt of the act is 'Marktrisiken von Optionen'."
+ },
+ {
+  "i": 392,
+  "sr": "954.1",
+  "part": "",
+  "num": "34",
+  "defects": [],
+  "note": "No defect."
+ },
+ {
+  "i": 393,
+  "sr": "954.195.1",
+  "part": "",
+  "num": "14",
+  "defects": [],
+  "note": "10/20/40 Börsentage identical; Art. 130 Abs. 2, 131 Bst. e FinfraG and Art. 13 Abs. 5 UEV fit. Doubtful, not recorded: IT al. 3 'è ridotto' vs DE 'kann verkürzt werden', and IT al. 6 'l'offerta può essere sospesa' vs 'der Vollzug kann aufgeschoben werden'."
+ },
+ {
+  "i": 394,
+  "sr": "955.023",
+  "part": "",
+  "num": "13",
+  "defects": [],
+  "note": "15 000 francs identical."
+ },
+ {
+  "i": 395,
+  "sr": "956.126",
+  "part": "",
+  "num": "18",
+  "defects": [],
+  "note": "No defect."
+ },
+ {
+  "i": 396,
+  "sr": "958.111",
+  "part": "",
+  "num": "6",
+  "defects": [
+   {
+    "category": "parity",
+    "significance": "minor",
+    "langs": [
+     "fr"
+    ],
+    "note": "Para 2 let. e: FR 'en cas défaillance d'une contrepartie centrale' (default of the CCP itself, and missing 'de'); DE/IT: default of a participant of a central counterparty."
+   }
+  ],
+  "note": "Compared criteria a-h."
+ },
+ {
+  "i": 397,
+  "sr": "958.111",
+  "part": "",
+  "num": "34",
+  "defects": [],
+  "note": "Art. 135 Abs. 1 and 4 FinfraG (threshold, FINMA rules) fit."
+ },
+ {
+  "i": 398,
+  "sr": "961.011.1",
+  "part": "",
+  "num": "42",
+  "defects": [],
+  "note": "Art. 54 AVO (technical provisions) fits."
+ },
+ {
+  "i": 399,
+  "sr": "961.011",
+  "part": "",
+  "num": "141",
+  "defects": [],
+  "note": "Art. 152 Abs. 3 AVO (no allocation with negative balance) fits."
+ }
+]
