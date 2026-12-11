@@ -2,6 +2,7 @@
  "note": "Candidates from an automated check, not reviewed.",
  "federal_ref_date": "2026-12-11",
  "cantonal_fetched_at": "2026-12-11T22:08:59.699612+00:00",
+ "cantonal_fetch_complete": true,
  "totals": {
   "acts": 9917,
   "sr_footnotes": 9640,
@@ -42,6 +43,8 @@
    "inactive": 11,
    "inactive_act": 7,
    "no_federal_text": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 49
   },
   "AI": {
@@ -51,6 +54,8 @@
    "predecessor": 1,
    "article_refs": 4,
    "ok": 4,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 1
   },
   "AR": {
@@ -66,6 +71,8 @@
    "sr_footnote_not_single": 2,
    "inactive": 4,
    "act_not_yet_in_force": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 24
   },
   "BL": {
@@ -83,6 +90,8 @@
    "no_federal_text": 4,
    "unknown_sr": 2,
    "sr_footnote_not_single": 3,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 63
   },
   "BS": {
@@ -100,6 +109,8 @@
    "no_federal_text": 1,
    "acts_without_text": 1,
    "sr_chapter": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 44
   },
   "FR": {
@@ -113,6 +124,8 @@
    "dangling": 2,
    "predecessor": 2,
    "unknown_sr": 2,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 12
   },
   "GL": {
@@ -126,6 +139,8 @@
    "act_not_yet_in_force": 1,
    "inactive_act": 1,
    "outside_main": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 3
   },
   "LU": {
@@ -143,6 +158,8 @@
    "sr_chapter": 3,
    "f_suffix": 1,
    "inactive_act": 11,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 66
   },
   "NW": {
@@ -162,6 +179,8 @@
    "acts_without_text": 2,
    "target_not_yet_in_force": 1,
    "act_not_yet_in_force": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 84
   },
   "OW": {
@@ -179,6 +198,8 @@
    "inactive_act": 20,
    "predecessor": 21,
    "unknown_sr": 6,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 69
   },
   "SG": {
@@ -196,6 +217,8 @@
    "unknown_sr": 5,
    "outside_main": 2,
    "dangling": 3,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 79
   },
   "SH": {
@@ -211,6 +234,8 @@
    "act_not_yet_in_force": 1,
    "inactive_act": 11,
    "unknown_sr": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 51
   },
   "SO": {
@@ -228,6 +253,8 @@
    "inactive_act": 21,
    "unknown_sr": 5,
    "no_federal_text": 4,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 99
   },
   "TG": {
@@ -244,6 +271,8 @@
    "inactive_act": 2,
    "acts_without_text": 1,
    "sr_chapter": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 14
   },
   "UR": {
@@ -252,6 +281,8 @@
    "article_refs": 4,
    "ok": 4,
    "sr_footnote_not_single": 2,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 0
   },
   "VS": {
@@ -260,6 +291,8 @@
    "article_refs": 24,
    "ok": 23,
    "inactive": 1,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 1
   },
   "ZG": {
@@ -278,6 +311,8 @@
    "sr_chapter": 9,
    "outside_main": 12,
    "act_not_yet_in_force": 2,
+   "fetched_at": "2026-12-11T22:08:59.699612+00:00",
+   "complete": true,
    "findings": 84
   }
  },

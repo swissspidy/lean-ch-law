@@ -87,6 +87,27 @@ def http_get(url: str, retries: int = 3) -> bytes:
     raise AssertionError("unreachable")
 
 
+def now_iso() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def check_response(raw: dict, systematic_number: str) -> int | None:
+    """The version id of a show_as_json response, after checking that it is the requested act."""
+    tol = raw["text_of_law"]
+    if tol.get("systematic_number") != systematic_number:
+        raise ValueError(f"response is for {tol.get('systematic_number')!r}, not {systematic_number!r}")
+    return (tol.get("selected_version") or {}).get("structured_document_id")
+
+
+def merge_fetch_meta(old: dict, results: list[dict]) -> dict:
+    """Per-canton fetch records: a run replaces the records of the cantons it fetched and keeps the others,
+    so each canton's data carries the time and outcome of the run that last fetched it."""
+    cantons = {c["canton"]: c for c in old.get("cantons", [])}
+    for r in results:
+        cantons[r["canton"]] = r
+    return {"cantons": [cantons[c] for c in sorted(cantons)]}
+
+
 def write_atomic(path: Path, data: bytes) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_bytes(data)
@@ -103,7 +124,8 @@ def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -
     acts = index_acts(index)
     if limit is not None:
         acts = acts[:limit]
-    stats = {"canton": canton, "host": host, "listed": len(acts), "cached": 0, "fetched": 0, "failed": []}
+    stats = {"canton": canton, "host": host, "listed": len(acts), "cached": 0, "fetched": 0, "failed": [],
+             "version_changed": []}
     for a in acts:
         sn = a["systematic_number"]
         dest = out / act_filename(sn)
@@ -113,9 +135,11 @@ def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"
         try:
             data = http_get(url)
-            json.loads(data)  # store only well-formed JSON
+            got = check_response(json.loads(data), sn)  # store only well-formed JSON for this act
             write_atomic(dest, data)
             stats["fetched"] += 1
+            if got != a.get("structured_document_id"):
+                stats["version_changed"].append(sn)  # a new version was published after the index was read
         except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
             stats["failed"].append([sn, str(e)[:200]])
         time.sleep(delay)
@@ -124,6 +148,8 @@ def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -
     for stale in out.glob("*.json"):
         if not stale.name.startswith("_") and stale.name not in listed:
             stale.unlink()
+    stats["finished_at"] = now_iso()
+    stats["complete"] = limit is None and not stats["failed"]
     return stats
 
 
@@ -150,12 +176,16 @@ def main() -> int:
             try:
                 s = fut.result()
             except Exception as e:  # one canton's outage should not lose the others
-                s = {"canton": c, "error": str(e)[:300]}
+                s = {"canton": c, "error": str(e)[:300], "finished_at": now_iso(), "complete": False}
             results.append(s)
             print(json.dumps(s, ensure_ascii=False), flush=True)
-    meta = {"fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "cantons": sorted(results, key=lambda s: s["canton"])}
-    (out_root / "_fetch.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    meta_path = out_root / "_fetch.json"
+    try:
+        old = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {}
+    meta = merge_fetch_meta(old, results)
+    write_atomic(meta_path, json.dumps(meta, ensure_ascii=False, indent=1).encode("utf-8"))
     return 1 if any("error" in s or s.get("failed") for s in results) else 0
 
 

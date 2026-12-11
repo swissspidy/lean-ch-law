@@ -323,3 +323,27 @@ def test_same_target_cited_twice_in_one_provision_is_one_candidate(fed):
                    {"a": "SR 999.1", "b": "SR 999.1"})
     fs = _check(raw, fed)
     assert _kinds(fs) == [("cantonalDanglingRef", "Art. 4")] and len({f["id"] for f in fs}) == len(fs)
+
+
+# --- fetch records ----------------------------------------------------------------------------------
+
+import fetch_cantonal as fc  # noqa: E402
+
+
+def test_response_must_be_the_requested_act():
+    raw = {"text_of_law": {"systematic_number": "100.2", "selected_version": {"structured_document_id": 5}}}
+    with pytest.raises(ValueError):
+        fc.check_response(raw, "100.1")
+    assert fc.check_response(raw, "100.2") == 5
+
+
+def test_fetch_records_merge_per_canton(tmp_path):
+    old = {"cantons": [{"canton": "AG", "finished_at": "t1", "complete": True},
+                       {"canton": "BS", "finished_at": "t1", "complete": True}]}
+    meta = fc.merge_fetch_meta(old, [{"canton": "BS", "finished_at": "t2", "complete": False}])
+    assert [(c["canton"], c["finished_at"], c["complete"]) for c in meta["cantons"]] == [
+        ("AG", "t1", True), ("BS", "t2", False)]
+    (tmp_path / "_fetch.json").write_text(json.dumps(meta))
+    recs = cf.fetch_records(tmp_path / "_fetch.json", ["AG", "BS", "ZG"])
+    assert recs == {"AG": {"fetched_at": "t1", "complete": True}, "BS": {"fetched_at": "t2", "complete": False},
+                    "ZG": {"fetched_at": "", "complete": False}}

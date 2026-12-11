@@ -357,6 +357,17 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
     return list({f["id"]: f for f in reversed(findings)}.values())[::-1]
 
 
+def fetch_records(meta_path: Path, cantons) -> dict[str, dict]:
+    """{canton: {fetched_at, complete}} from data/cantonal/raw/_fetch.json. A canton without a record (or
+    whose last fetch failed, stopped early or was limited) is marked incomplete."""
+    try:
+        recs = {r["canton"]: r for r in json.loads(meta_path.read_text(encoding="utf-8")).get("cantons", [])}
+    except (OSError, ValueError):
+        recs = {}
+    return {c: {"fetched_at": recs.get(c, {}).get("finished_at", ""),
+                "complete": bool(recs.get(c, {}).get("complete"))} for c in cantons}
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -380,14 +391,17 @@ def main() -> int:
             findings.extend(check_act(act, fed, stats))
     findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"]))
     kinds = Counter(x["kind"] for x in findings)
-    fetch_meta = parsed_root.parent / "raw" / "_fetch.json"
+    fetch = fetch_records(parsed_root.parent / "raw" / "_fetch.json", per_canton)
     out = {
         "note": "Candidates from an automated check, not reviewed.",
         "federal_ref_date": fed.ref_date,
-        "cantonal_fetched_at": json.loads(fetch_meta.read_text())["fetched_at"] if fetch_meta.exists() else "",
+        # the oldest per-canton fetch, and whether every canton's last fetch was complete
+        "cantonal_fetched_at": min((r["fetched_at"] for r in fetch.values() if r["fetched_at"]), default=""),
+        "cantonal_fetch_complete": all(r["complete"] for r in fetch.values()),
         "totals": dict(sum(per_canton.values(), Counter())),
         "by_kind": dict(sorted(kinds.items())),
-        "by_canton": {c: dict(s) | {"findings": sum(1 for x in findings if x["canton"] == c)} for c, s in per_canton.items()},
+        "by_canton": {c: dict(s) | fetch[c] | {"findings": sum(1 for x in findings if x["canton"] == c)}
+                      for c, s in per_canton.items()},
         "findings": findings,
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
