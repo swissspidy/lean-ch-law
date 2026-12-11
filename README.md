@@ -28,6 +28,14 @@ Inspired by [Lexifina's formal verification of US federal law in Lean](https://l
 - **Not in Lean**: the 134 text comparisons between languages (`trilingualRefMismatch`, `trilingualNumMismatch`, and the semantic detectors `trilingualBoundFlip`, `trilingualNegFlip`, `trilingualPenalMismatch`, `trilingualConjunctionFlip`) and the 49 pattern matches (`brokenIngress` footnote checks, `staleName`, `expired`).
 - **Mutation testing** ([`tools/mutate_test.py`](tools/mutate_test.py)) changes one fact at a time (a path, a status, a language tag, the reported site) and checks that Lean rejects the modified proof, so the proofs are not vacuous.
 
+### Model-assisted comparison of the languages (pilot)
+
+The detectors compare the languages by markers: numbers, cited provisions, negations, bounds, "and"/"or", kinds of penalty. A sentence, condition or addressee that one language drops, or a "supplemented" that became "replaced", passes them all. [`tools/llm_parity.py`](tools/llm_parity.py) gives the three versions of each paragraph to a language model (Claude Haiku 5.5, Message Batches API) and keeps its findings as leads; nothing from it enters the Lean model or the counts above.
+
+- **Pilot (2026-12-11, 8 acts, about 2,100 paragraphs)**: SR 142.312, 232.14, 747.301, 812.212.5, 817.022.41, 834.1, 941.101 and 951.311, chosen because they contain verified cases. Without being told where they were, the model found 6 of the 8 verified cases in them (CH-12, CH-24, CH-37, CH-42, CH-51, CH-56) and missed CH-41 (Italian omits "must not be misleading") and CH-46 (Italian "e" for "oder"/"ou").
+- **Reviews** ([`tools/llm_parity_reviews.json`](tools/llm_parity_reviews.json); single review, not yet re-checked): of the 15 high-confidence candidates the detectors do not report, plus one medium one, 13 are **confirmed** (2 substantive, 10 minor, 1 editorial), 1 is the known case CH-12 and 2 are false positives from a markup defect (the FR and IT XML of SR 232.14 give Art. 86l the eId of Art. 86k). Nine of the 13 are already in the binding AS/RO/RU text, two only in Fedlex's consolidated text (DE SR 232.14 Art. 50a Abs. 4, IT SR 951.311 Art. 7 Bst. b), and two date from 1956 texts that Fedlex has not digitised. The substantive ones: in SR 142.312 the Italian Art. 18 Abs. 1 gives six months instead of seven to claim seized assets back on leaving (RU 2017 6545), and the Italian Art. 74 Abs. 3 lets material aid *replace* the return-assistance lump sum where DE/FR let it *supplement* it (RU 2018 2875). Medium- and low-confidence candidates are in [`results/llm_parity.json`](results/llm_parity.json) without review.
+- **Running it**: `python3 tools/llm_parity.py prepare --sr <SR> …` (or `--all`), then `submit` and `collect` (needs Anthropic API credentials: `ant auth login` or `ANTHROPIC_API_KEY`, and `pip install anthropic`). Each chunk is sent twice by default and the findings are unioned, because a single pass misses some.
+
 ## Verified cases (re-checked against live Fedlex on 2026-12-10; data from the Fedlex snapshot `2026-12-11`)
 
 | ID | Site | Where | Provenance | Finding |
@@ -115,6 +123,7 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
    - `lint_upcoming.py`: Full-corpus swap linter across all 223 scheduled future consolidations (excluding sunsetting callers and transitional `"in der Fassung vom"` savings clauses) + `Upcoming.lean` emitter.
    - `legal_basis.py`: Per-provision legal-basis check (penalties and sensitive data in ordinances against the formal statutes they rest on), with reviews merged from `tools/legal_basis_reviews.json`.
    - `unused_delegations.py`: Reverse check: statutes that order the Federal Council to make rules no ordinance makes, with reviews merged from `tools/unused_delegations_reviews.json`.
+   - `llm_parity.py`: Model-assisted comparison of DE/FR/IT paragraph by paragraph (Message Batches API), writing leads to `results/llm_parity.json` with reviews merged from `tools/llm_parity_reviews.json`; not part of the Lean model.
    - `repeal_impact.py`: Repeal-impact report (citations and Ingress bases of every repealed provision, classified) + `RepealImpact.lean` emitter, run by `lint_upcoming.py`.
    - `emit_lean.py`: Sharded Lean 4 module generator with duplicate-key and clean-path assertions.
    - `audit.sh`: Zero-`sorry` / zero-`native_decide` static audit, full `lake build`, import parity, `#print axioms`, and JSON ↔ Lean count parity.

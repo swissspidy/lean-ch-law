@@ -1,0 +1,143 @@
+[
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 18 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "Asylum Ordinance 2: people who leave Switzerland on their own within seven months of their asylum application (DE 'innerhalb von sieben Monaten', FR 'dans les sept mois') can ask the SEM to pay back the assets taken from them; the Italian Abs. 1 says 'entro sei mesi' (six months), while the Italian Abs. 2 of the same article keeps 'sette mesi'. Enacted so in RU 2017 6545 (eli/oc/2017/721, PDF-A checked in DE/FR/IT); no Fedlex note; the consolidation scheduled for 1 Jan 2027 keeps it. An Italian reader loses a month of the refund window."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 74 Abs. 3",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "Individual return assistance: the lump sum 'kann durch eine materielle Zusatzhilfe ergänzt werden' (FR 'peut être complété'), i.e. material aid comes on top of it; the Italian says the lump sum 'può essere sostituita' (can be replaced) by it. Abs. 4 (material aid up to CHF 3000, or 5000) is the same in all three. Enacted so in RU 2018 2875 (eli/oc/2018/440, PDF-A checked in DE/IT); no Fedlex note; unchanged in the 2027 consolidation."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 50 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "Quarterly partial payments by the SEM to the cantons: DE 'in der Höhe von 80 Prozent der vorgesehenen Kosten', FR 'se montant à 80 %'; IT 'di un importo minimo pari all’80 per cento' (at least 80 %). In the original Italian text (RU 1999 2318, eli/oc/1999/360, PDF-A checked); no Fedlex note; unchanged in the 2027 consolidation. Advance payments between Confederation and cantons, settled against the half-yearly accounts of Abs. 1, hence minor."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 68 Abs. 6",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "Federal contributions for return counselling require the cantons' activity report for the preceding calendar year (DE 'vorhergehende Kalenderjahr', FR 'année civile précédente'); the Italian requires one 'per l’anno civile successivo' (following year), which cannot exist when the contributions are paid in the first quarter (Abs. 5). Enacted so by the amendment of 24 Oct 2007 (RU 2007 5585, eli/oc/2007/768, PDF-A checked in DE/FR/IT); the consolidated Art. 68 carries no footnote for that recast. Unchanged in the 2027 consolidation. The Italian reading is impossible, so its intent is clear."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 30a Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "The SEM adjusts the base lump sums if the product deviates by at least 10 % and 'die Voraussetzungen nach den Absätzen 2 oder 3 erfüllt sind' (IT 'capoverso 2 o 3'); the French requires 'les conditions mentionnées aux al. 2 et 3', which cannot both hold: Abs. 2 is the condition for an increase, Abs. 3 for a decrease. Enacted so in RO 2018 2875 (eli/oc/2018/440, PDF-A checked in DE/FR/IT); unchanged in the 2027 consolidation. Read literally, the French never allows an adjustment; the intent is clear."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 40e Abs. 6",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "Compulsory licences: the court withdraws the licence 'auf Antrag' (IT 'dietro richiesta') when the circumstances that justified it have ceased; the French 'il retire la licence à l’ayant droit si…' omits the request, so withdrawal reads as ex officio. Enacted so in RO 2008 2551 (eli/oc/2008/366, PDF-A checked in DE/FR/IT); unchanged in the 2027 consolidation. Minor because civil courts decide on the parties' motions anyway (Dispositionsmaxime)."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 50a Abs. 4",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "sr_consolidation",
+  "rechecked": false,
+  "note": "Deposit of biological material: the Federal Council regulates the deposit, the information on the material, the reference to the deposit and access to the deposited samples (FR 'et l’accès aux échantillons déposés', IT 'nonché l’accesso ai campioni depositati'). The German consolidated text stops after 'an den Hinweis auf die Hinterlegung' without the last item or a full stop. AS 2008 2551 (eli/oc/2008/366, PDF-A) reads '… sowie den Zugang zu den hinterlegten Proben.', so only the German SR consolidation is wrong; the 2027 consolidation repeats it. The delegation is exercised in PatV either way."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 8a Abs. 2",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "The Italian reservation of Art. 1a Abs. 1 is verified case CH-12 (Italian SR consolidation error; RU 2009 2615 correct), found there on review; the model found it again blind."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 86k Abs. 1",
+  "verdict": "false_positive",
+  "significance": "none",
+  "rechecked": false,
+  "note": "The DE/FR/IT texts of Art. 86k agree. The pilot keyed articles by eId, and the FR and IT XML give Art. 86l the eId art_86_k, so the pilot compared German Art. 86k with French/Italian Art. 86l. A markup defect, not a divergence in meaning; llm_parity.py now keys a repeated eId by the printed article number."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 86l Abs. 1",
+  "verdict": "false_positive",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Same markup defect as Art. 86k (the FR and IT XML give Art. 86l the eId art_86_k); aligned by article number, the three versions of Art. 86l agree."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 747.301 Art. 20 Abs. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "Maritime Navigation Ordinance: an applicant for a Swiss certificate of competency must show that they have reached the prescribed minimum age (DE 'Mindestalter', IT 'età minima'); the French says 'l’âge maximum fixé'. The French Art. 21 Abs. 1 itself reads 'L’âge minimum est de 23 ans…', so the intent is clear. Abs. 3 has no amendment footnote, so it dates from the original ordinance of 20 Nov 1956, which Fedlex has not digitised; origin not traced. No Fedlex note; no consolidation scheduled."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 747.301 annex_III/lvl_u1/lvl_A/lvl_I Art. 1 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "editorial",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "Annex III (model crew contract), Art. 1 Abs. 1: the French cites Art. 84 of the 'loi fédérale du 23 novembre 1953 sur la navigation maritime'; the Act is of 23 September 1953 (IT '23 settembre 1953', and the French text itself elsewhere). The title identifies the Act, so editorial. Origin not traced (1956 text not digitised)."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 126l Abs. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "L-QIF minimum assets: when the fund management extends the deadline, it must inform the custodian bank and the audit firm without delay (DE 'die Depotbank und die Prüfgesellschaft', IT 'la banca depositaria e la società di audit'); the French names only 'la société d’audit'. Enacted so in RO 2024 73 (eli/oc/2024/73, XML checked in DE/FR/IT); no Fedlex note."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 7",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "sr_consolidation",
+  "rechecked": false,
+  "note": "Authorisation documents, Bst. b: the partnership agreement for the limited partnership for collective investment (DE 'KmGK', FR 'SCmPC'); the Italian consolidated text says 'nel caso della SICAF', which is a different legal form already covered by Bst. a. RU 2024 73 Ziff. I Abs. 2 (eli/oc/2024/73, XML) orders 'società in accomandita per investimenti collettivi di capitale' to be replaced by 'SAcCol' in Art. 7 Bst. b, and the original text (RU 2006 5787) named the partnership; so only the Italian SR consolidation is wrong."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 41 Abs. 2ter",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "When FINMA examined every provision on approving a fund contract, it examines every provision again on its amendment if the fund is to be offered abroad and foreign law requires it (DE 'und das ausländische Recht es verlangt', FR 'et si le droit étranger l’exige'). The Italian sentence ends '…se il fondo d’investimento è destinato ad essere offerto all’estero e', without the second condition. Already truncated in RU 2019 4459 (FIDLEV annex 11, eli/oc/2019/759, PDF-A), whose parallel Art. 35a Abs. 3 is complete; no Fedlex note."
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 74 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "enacted",
+  "rechecked": false,
+  "note": "Money-market instruments issued or guaranteed by, Bst. f, the OECD (DE 'Organisation für wirtschaftliche Zusammenarbeit (OECD)', FR 'Organisation de coopération et de développement économiques (OCDE)'). The Italian spells out 'Organizzazione per la sicurezza e la cooperazione in Europa', the OSCE, with the abbreviation '(OCSE)', which is the Italian for OECD. In the original RU 2006 5787 (eli/oc/2006/859, PDF-A); RU 2019 4633 amended only Bst. k. (The German name also lacks 'und Entwicklung'.)"
+ }
+]
