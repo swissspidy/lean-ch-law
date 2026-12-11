@@ -91,6 +91,12 @@ jobs:
           python3 tools/build_explorer.py
           echo "LEAN_CH_LAW_REQUIRE_CORPUS=1" >> "$GITHUB_ENV"
 
+      # Every quotation published as Fedlex text (verified cases, review evidence) must still be verbatim in the
+      # fetched XML; a quote that Fedlex has since changed fails here and sends its finding back for review.
+      - name: Quotes are verbatim Fedlex text
+        if: env.FULL_CORPUS == 'true'
+        run: python3 tools/check_quotes.py --require-corpus
+
       # Without the (gitignored) Fedlex corpus, audit.sh checks Lean <-> JSON parity against the
       # committed exports and pytest skips the corpus-dependent tests. With FULL_CORPUS every
       # check runs against freshly fetched data and a missing corpus is a hard failure.
