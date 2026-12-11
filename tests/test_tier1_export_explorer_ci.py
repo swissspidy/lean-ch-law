@@ -598,8 +598,10 @@ def test_exported_rows_match_their_hand_reviews(faults_public):
             assert f["review"] in ("editorial", "known", "lead"), f"{scope} {f['site']} {f['kind']}"
             assert "significance" not in f and "review_note" not in f, f["site"]
             if f["review"] == "known":
-                # only a scheduled fix is accepted automatically; a footnote hint is always read by hand
-                assert scope == "live" and (f["kind"], f["site"], f["detail"]) in resolved, f["site"]
+                # only a scheduled fix is accepted automatically, and an act cited by date whose own Fedlex footnote
+                # names its successor ("Siehe heute: …"); any other footnote hint is read by hand
+                successor = f["kind"] == "refToRepealedAct" and (f.get("evidence") or {}).get("successor") is True
+                assert scope == "live" and ((f["kind"], f["site"], f["detail"]) in resolved or successor), f["site"]
 
 
 def test_verified_cases_link_only_listed_findings(faults_public, featured_data):

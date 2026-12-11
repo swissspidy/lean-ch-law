@@ -5,10 +5,10 @@
   "total_added_arts": 187,
   "total_repealed_arts": 38,
   "total_modified_arts": 827,
-  "introduced_faults_count": 48,
+  "introduced_faults_count": 49,
   "excluded_sunsetting_callers": 10,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 30,
+  "resolved_faults_count": 32,
   "introduced_by_kind": {
     "brokenIngress": 4,
     "danglingRef": 10,
@@ -18,6 +18,7 @@
     "punctuation": 1,
     "refToInactive": 10,
     "trilingualArtMissing": 7,
+    "trilingualNumMismatch": 1,
     "trilingualRefMismatch": 5,
     "trilingualSubMismatch": 4
   },
@@ -25,6 +26,7 @@
     "danglingRef": 3,
     "labelMarkupDefect": 11,
     "refToInactive": 10,
+    "refToRepealedAct": 2,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 2,
     "trilingualSubMismatch": 3
@@ -974,6 +976,25 @@
       "case": "CH-30"
     },
     {
+      "kind": "trilingualNumMismatch",
+      "family": "parity",
+      "basis": "extracted",
+      "sr": "831.30",
+      "abbr": "ELG",
+      "dst_sr": "831.30",
+      "site": "SR 831.30 Art. 10 (1/b/2/_tab_11)",
+      "art_eid": "art_10",
+      "detail": "Numeric mismatch (chf) in paragraph 1/b/2/_tab_11: IT has ['1800', '2200', '2340'] while other two languages have ['1800', '2220', '2340'].",
+      "quote": "[DE]: für die vierte Person zusätzlich: 2340 Franken in der Region 1, 2220 Franken in der Region 2 und 1800 Franken in der Region 3, || [FR]: pour la quatrième personne: un supplément de 2340 francs dans la région 1, 222",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_10",
+      "review": "confirmed",
+      "significance": "substantive",
+      "review_note": "ELG Art. 10 Abs. 1 Bst. b Ziff. 2 as consolidated for 1 Jan 2027: the rent maximum added for a fourth person in region 2 is CHF 2220 in DE/FR but 2200 in IT (region 1 2340 and region 3 1800 match). RU 2026 434 does not amend Ziff. 2, and the IT footnotes name no other source for the new amounts, so where the IT figure comes from was not traced. Live text (CHF 2160) matches in all three languages."
+    },
+    {
       "kind": "labelMarkupDefect",
       "family": "numbering",
       "basis": "extracted",
@@ -1442,6 +1463,28 @@
       "detail": "Subdivision 'a' is live in ['it'] but absent/repealed in ['de', 'fr'] (and 6 other diverging subdivisions: 1, 2, 2/a, 2/b, 3 (+1 more)).",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/854/de#art_98"
+    },
+    {
+      "kind": "refToRepealedAct",
+      "family": "reference",
+      "sr": "783.1",
+      "abbr": "POG",
+      "site": "SR 783.1 Art. 3",
+      "art_eid": "art_3",
+      "detail": "Cites the act 'Solidarbürgschaftsverordnung vom 25. März 2020', which Fedlex's footnote marks as repealed ('[AS 2020 1077 1207 1233 Art. 21 3799]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+      "future_date": "2033-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/587/de#art_3"
+    },
+    {
+      "kind": "refToRepealedAct",
+      "family": "reference",
+      "sr": "946.202",
+      "abbr": "GKG",
+      "site": "SR 946.202 Art. 2",
+      "art_eid": "art_2",
+      "detail": "Cites the act 'Atomgesetz vom 23. Dezember 1959', which Fedlex's footnote marks as repealed ('[AS 1960 541; 1987 544; 1993 901 Anhang Ziff. 9; 1994 1933 Art. 48 Ziff. 1; 1995 4954; 2002 3673 Art … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/1697_1697_1697/de#art_2"
     }
   ],
   "acts": [
@@ -8880,9 +8923,9 @@
       }
     ]
   },
-  "elapsed_sec": 87.63,
+  "elapsed_sec": 61.75,
   "introduced_by_review": {
-    "confirmed": 36,
+    "confirmed": 37,
     "known": 0,
     "not_an_error": 1,
     "false_positive": 5,

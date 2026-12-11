@@ -267,6 +267,7 @@ NON_KERNEL_FAULT_KINDS = frozenset(
         "trilingualConjunctionFlip",
         "expired",
         "staleName",
+        "refToRepealedAct",
     }
 )
 

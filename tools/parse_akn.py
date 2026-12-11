@@ -160,6 +160,102 @@ def extract_text_and_inline_srs(elem: ET.Element, keep_inline_sr_marker: bool = 
     return norm_ws("".join(parts)), inline_srs, notes
 
 
+# Marks where a footnote of another kind stood in the text before a repealed-act footnote
+FOOTNOTE_BOUNDARY = "\u2016"
+# Fedlex footnote for a cited act that has been repealed: the act's AS/RO/RU references in brackets
+# ('[AS 2002 377, 2005 4571 … AS 2011 1031 Art. 31 Abs. 1]'), sometimes followed by the successor
+# ('Siehe heute: die V vom 4. März 2011 (SR 120.4).')
+REPEALED_ACT_NOTE_RE = re.compile(r"^\[\s*(?:AS|RO|RU|BS|CS|RS)\s+\d{1,4}\s+\d+")
+
+
+def extract_repealed_act_notes(art_el: ET.Element, sr_notes: list[dict] | None = None) -> list[dict]:
+    """Footnotes in an article's text (not its number or heading) that mark a cited act as repealed, each with the
+    text of its paragraph up to the footnote: {"pre": "... im Sinne von Artikel 6 der Verordnung vom 19. Dezember
+    2001", "note": "[AS 2002 377, …]. Siehe heute: …", "post": "über die … durchgeführt werden."}. The parser drops these footnotes from the text, and a
+    citation by date or title gives no SR number, so without them such citations are never checked.
+    With `sr_notes`, also collects each SR footnote with the text before it ({"srs": ["120.4"], "pre": "… vom 19.
+    Dezember 2001"}), so that a date can be tied to the SR number the German text gives for it."""
+    out: list[dict] = []
+    parent = {c: e for e in art_el.iter() for c in e}
+
+    def para_of(e: ET.Element) -> ET.Element | None:
+        """The block's list item or statutory paragraph (the article if none); None for a block inside a footnote."""
+        while e is not art_el and e.tag.split("}")[-1] not in ("paragraph", "item"):
+            e = parent.get(e, art_el)
+            if e.tag.split("}")[-1] == "authorialNote":
+                return None
+        return e
+
+    # blocks in document order with their list item or statutory paragraph; a footnote's "post" may run on into
+    # the next block of the same one ("…2001[note]</p><p>wird aufgehoben.</p>"), never into the next item or paragraph
+    blocks: list[tuple[ET.Element, list[str], list[tuple[dict, int]]]] = []
+    for blk in art_el.iter():
+        if blk.tag.split("}")[-1] not in ("p", "listIntroduction", "listWrapUp"):
+            continue
+        blk_para = para_of(blk)
+        if blk_para is None:
+            continue
+        parts: list[str] = []
+        found: list[tuple[dict, int]] = []
+
+        def walk(e: ET.Element, top: bool = False) -> None:
+            tag = e.tag.split("}")[-1]
+            if tag == "authorialNote":
+                nt = norm_ws("".join(e.itertext()))
+                if not REPEALED_ACT_NOTE_RE.match(nt):
+                    if sr_notes is not None and nt and not HISTORY_NOTE_RE.search(nt):
+                        m = INLINE_SR_RE.match(nt.rstrip("."))
+                        srs = re.findall(r"[0-9]+(?:\.[0-9]+)+|[0-9]{3}", m.group(1)) if m else []
+                        if srs:
+                            pre_sr = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts)).replace(FOOTNOTE_BOUNDARY, ""))
+                            sr_notes.append({"srs": srs, "pre": pre_sr[-300:]})
+                    # another act's footnote ends that citation: a later act must not be read as part of its title
+                    parts.append(f" {FOOTNOTE_BOUNDARY} ")
+                else:
+                    pre = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts)))
+                    # The bracketed AS list can run to hundreds of characters; keep its start and all of
+                    # what follows it ("Siehe heute: …"), which says whether Fedlex names a successor.
+                    close = nt.find("]")
+                    head, tail = (nt[: close + 1], nt[close + 1 :]) if close >= 0 else (nt, "")
+                    if len(head) > 120:
+                        head = head[:100] + " … ]"
+                    rec = {"pre": pre[-300:], "note": (head + tail)[:500]}
+                    out.append(rec)
+                    found.append((rec, len(parts)))
+                if e.tail:
+                    parts.append(e.tail)
+                return
+            if tag in ("p", "listIntroduction", "listWrapUp") and not top:
+                # a nested block is walked on its own
+                if e.tail:
+                    parts.append(e.tail)
+                return
+            if e.text:
+                parts.append(e.text)
+            for ch in e:
+                walk(ch)
+            if e.tail and not top:
+                parts.append(e.tail)
+
+        walk(blk, top=True)
+        blocks.append((blk_para, parts, found))
+
+    def clean(t: str) -> str:
+        return norm_ws(_MARKER_STRIP_RE.sub("", t).replace(FOOTNOTE_BOUNDARY, ""))
+
+    # the rest of the sentence after this very footnote: a repeal or amendment clause puts its verb there
+    for i, (para, parts, found) in enumerate(blocks):
+        for rec, at in found:
+            post = clean("".join(parts[at:]))
+            j = i + 1
+            # an unfinished sentence goes on in the next block of the same list item or statutory paragraph
+            while len(post) < 200 and not post.endswith((".", ";", ",", ":")) and j < len(blocks) and blocks[j][0] is para:
+                post = norm_ws(post + " " + clean("".join(blocks[j][1])))
+                j += 1
+            rec["post"] = post[:200]
+    return out
+
+
 _RANGE_CONJ_RE = r"(?:und|et|e|bis|à|a|–|—|\u2212|-)"
 _DEAD_TAIL_RE = r"(?:…|\.\.\.|aufgehoben|abrog\w*|$)"
 
@@ -616,8 +712,8 @@ EXTERNAL_CUE_RE = {
         rf"(?:(?:des|der|jenes|jener|desselben|derselben)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|{_BARE_EXT_NOUN_DE}\b)",
         re.IGNORECASE,
     ),
-    "fr": re.compile(rf"^(?:[\s,–-]+{_WTOK_FR}){{0,24}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision|charte)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit|pacte)|de\s+l'(?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
-    "it": re.compile(rf"^(?:[\s,–-]+{_WTOK_IT}){{0,24}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione|carta)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto|patto)|dell'(?:ordinanza|accordo|atto))", re.IGNORECASE),
+    "fr": re.compile(rf"^(?:[\s,–-]+{_WTOK_FR}){{0,24}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision|charte)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit|pacte)|de\s+l['’](?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
+    "it": re.compile(rf"^(?:[\s,–-]+{_WTOK_IT}){{0,24}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione|carta)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto|patto)|dell['’](?:ordinanza|accordo|atto))", re.IGNORECASE),
 }
 
 # Same-act explicit phrases ("dieses Gesetzes", "des vorliegenden Gesetzes", "de la présente loi", "della presente legge")
@@ -833,6 +929,9 @@ _HALF_UNIT_SUBS = [
     (re.compile(r"\b(?:un|1)\s+anno\s+e\s+mezzo\b", re.IGNORECASE), "1.5 anni"),
     (re.compile(r"\b(?:une|1)\s+semaine\s+et\s+demie?\b", re.IGNORECASE), "1.5 semaines"),
     (re.compile(r"\b(?:una|1)\s+settimana\s+e\s+mezz[ao]\b", re.IGNORECASE), "1.5 settimane"),
+    # plural: "3 jours et demi", "4 giorni e mezzo", "2 ans et demi" -> "3.5 jours"
+    (re.compile(r"\b(\d{1,3})\s+(jours|ans|années|semaines|mois|giorni|anni|settimane|mesi)\s+(?:et\s+demie?|e\s+mezz[oa])\b",
+                re.IGNORECASE), r"\1.5 \2"),
 ]
 
 
@@ -2685,6 +2784,13 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "quantities": quantities,
             "notes": art_notes[:3],
         }
+        if art_status == "inForce":
+            sr_notes: list[dict] = []
+            ra_notes = extract_repealed_act_notes(art_el, sr_notes)
+            if ra_notes:
+                art_rec["repealed_act_notes"] = ra_notes
+            if sr_notes:
+                art_rec["sr_notes"] = sr_notes
         if sunset_subs:
             # the same path cleaning as `subs` (scope segments dropped)
             art_rec["sunset_subs"] = sorted({"/".join(sg for sg in sp.split("/") if sg and not _SCOPE_SEG_RE.fullmatch(sg))
