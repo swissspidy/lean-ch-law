@@ -29,7 +29,8 @@ def tiny_corpus(tmp_path, monkeypatch):
                                     "der V vom 1. Jan. 2020 (AS 2020 1).</p></authorialNote> ab Zustellung.")
         + make_para_xml("art_1", "2", "Die Gebühr beträgt 40 Franken.")
         + make_para_xml("art_1", "3", "Die Busse beträgt höchstens 123 040 Franken oder 5 Tagessätze.")
-        + make_para_xml("art_1", "4", "100 Franken werden zurückerstattet.")))
+        + make_para_xml("art_1", "4", "100 Franken werden zurückerstattet.")
+        + make_para_xml("art_1", "5", "Der Satz beträgt 2,5 Prozent, höchstens 1.75 Franken.")))
     art2 = make_article_xml("art_2", "<b>Art. 2</b>", body_xml=make_para_xml("art_2", "1", "Aufgehoben."))
     art1_fr = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml(
         "art_1", "1", "Le délai est de dix jours à compter de la notification de l’autorité."))
@@ -197,6 +198,16 @@ def test_numbers_are_not_cut_out_of_larger_numbers(tiny_corpus):
 
 
 @pytest.mark.corpus_free
+def test_decimal_amounts_are_whole_numbers(tiny_corpus):
+    assert cq.find("Der Satz beträgt 2,5 Prozent", "de", "999.1", "art_1")
+    assert cq.find("Der Satz beträgt 2", "de", "999.1") is None  # stops before ",5"
+    assert cq.find("5 Prozent", "de", "999.1") is None  # starts after "2,"
+    assert cq.find("höchstens 1.75 Franken.", "de", "999.1", "art_1")
+    assert cq.find("höchstens 1", "de", "999.1") is None and cq.find("75 Franken.", "de", "999.1") is None
+    assert cq.find("2,5 Prozent, höchstens", "de", "999.1", "art_1")  # a comma after a number is punctuation
+
+
+@pytest.mark.corpus_free
 def test_a_quote_may_name_a_paragraph(tiny_corpus):
     assert cq.find("Die Gebühr beträgt 40 Franken.", "de", "999.1", "art_1/para_2") == {"version": "live",
                                                                                          "eid": "art_1/para_2"}
@@ -257,6 +268,28 @@ def test_harvest_without_apply_prints_proposals_and_writes_nothing(tiny_corpus, 
     assert cq.harvest(apply=True) == 0
     assert json.loads(path.read_text(encoding="utf-8"))[0]["quotes"] == [
         {"lang": "de", "sr": "999.1", "eid": "art_1", "text": "Die Gebühr beträgt 40 Franken"}]
+    assert not (tiny_corpus / "r.json.tmp").exists()
+
+
+@pytest.mark.corpus_free
+def test_harvest_apply_does_not_overwrite_a_file_edited_meanwhile(tiny_corpus, monkeypatch, capsys):
+    reviews = [{"scope": "live", "kind": "k", "site": "SR 999.1 Art. 1", "verdict": "confirmed",
+                "significance": "minor", "note": "DE says 'Die Gebühr beträgt 40 Franken'."}]
+    path = tiny_corpus / "r.json"
+    path.write_text(json.dumps(reviews, ensure_ascii=False, indent=1), encoding="utf-8")
+    monkeypatch.setattr(cq, "ROOT", tiny_corpus)
+    monkeypatch.setattr(cq, "REVIEW_FILES", ("r.json",))
+    edited = json.dumps(reviews + [{"note": "added by hand meanwhile"}], indent=1)
+    real_find = cq.find
+
+    def find_and_edit(*a, **k):  # someone saves the file while the harvest runs
+        path.write_text(edited, encoding="utf-8")
+        return real_find(*a, **k)
+
+    monkeypatch.setattr(cq, "find", find_and_edit)
+    assert cq.harvest(apply=True) == 1
+    assert path.read_text(encoding="utf-8") == edited
+    assert "NOT WRITTEN: r.json changed while harvesting" in capsys.readouterr().err
 
 
 def test_all_quotes_are_verbatim_fedlex_text():

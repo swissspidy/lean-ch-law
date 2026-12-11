@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import functools
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -184,21 +185,27 @@ def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
 
 
 _GROUP_SEP = " '"  # thousands separators after normalisation: 23 040, 23'040
+_DECIMAL_SEP = ".,"  # decimal marks: 2,5 and 2.5 are one number
 _DIGITS_ACROSS_BLOCK_RE = re.compile("\\d\x00\\d")  # a digit, a block boundary, a digit
 
 
 def _cuts_number(p: str, i: int, piece: str) -> bool:
-    """Whether `piece` at p[i:] starts or ends inside a larger number (23 040 in 123 040, 4 in 40, 23 in 23 040).
+    """Whether `piece` at p[i:] starts or ends inside a larger number (23 040 in 123 040, 4 in 40, 23 in 23 040, 2 or
+    5 in 2,5).
     A block boundary (BLOCK) is no thousands separator: "1" BLOCK "100 Franken" holds the number 100."""
     j = i + len(piece)
     if piece[0].isdigit() and i > 0:
         if p[i - 1].isdigit():
+            return True
+        if p[i - 1] in _DECIMAL_SEP and i > 1 and p[i - 2].isdigit():
             return True
         if (p[i - 1] in _GROUP_SEP and i > 1 and p[i - 2].isdigit()
                 and re.match(r"\d{3}(?!\d)", piece)):
             return True
     if piece[-1].isdigit() and j < len(p):
         if p[j].isdigit():
+            return True
+        if p[j] in _DECIMAL_SEP and j + 1 < len(p) and p[j + 1].isdigit():
             return True
         if p[j] in _GROUP_SEP and re.match(r"\d{3}(?!\d)", p[j + 1:j + 5]):
             return True
@@ -433,8 +440,10 @@ def harvest(apply: bool) -> int:
         print("No Fedlex corpus in data/xml.", file=sys.stderr)
         return 1
     found_total = missed_total = 0
+    conflicts = []
     for path in REVIEW_FILES:
-        reviews = json.loads((ROOT / path).read_text(encoding="utf-8"))
+        original = (ROOT / path).read_text(encoding="utf-8")
+        reviews = json.loads(original)
         changed = False
         for r in reviews:
             have = {(q["lang"], norm(q["text"])) for q in r.get("quotes", [])}
@@ -474,11 +483,18 @@ def harvest(apply: bool) -> int:
                 r["quotes"] = r.get("quotes", []) + new
                 changed = True
         if changed:  # keep each file's layout (indent 1, with or without a final newline)
-            old = (ROOT / path).read_text(encoding="utf-8")
-            text = json.dumps(reviews, ensure_ascii=False, indent=1) + ("\n" if old.endswith("\n") else "")
-            (ROOT / path).write_text(text, encoding="utf-8")
+            target = ROOT / path
+            if target.read_text(encoding="utf-8") != original:  # edited since it was read: do not overwrite
+                conflicts.append(path)
+                continue
+            text = json.dumps(reviews, ensure_ascii=False, indent=1) + ("\n" if original.endswith("\n") else "")
+            tmp = target.with_name(target.name + ".tmp")
+            tmp.write_text(text, encoding="utf-8")
+            os.replace(tmp, target)  # atomic: an interrupted write leaves the old file whole
     print(f"{found_total} note fragments located verbatim, {missed_total} not (translations, glosses or misquotes)")
-    return 0
+    for path in conflicts:
+        print(f"  NOT WRITTEN: {path} changed while harvesting; run --harvest --apply again", file=sys.stderr)
+    return 1 if conflicts else 0
 
 
 def main() -> int:
