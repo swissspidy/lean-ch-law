@@ -1813,8 +1813,10 @@ _OLD_LAW_CTX_RE = re.compile(
 # before the citation only, since after it "ersetzt" is mostly reimbursement ("Die Auslagen werden nach der
 # Verordnung vom … ersetzt")
 _REPLACES_ACT_RE = re.compile(
-    r"\b(?:ersetz(?:t|en)\s+(?:hiermit\s+)?(?:die|den|das|diejenige)|remplacen?t?\s+(?:la|le|les|l['’]|celle|celui|ceux)|"
-    r"sostituisc\w*\s+(?:la|il|lo|l['’]|i|le|gli|quell\w*))\b",
+    # the subject can stand between verb and object ("ersetzt dieser Beschluss den Bundesbeschluss vom …")
+    r"\b(?:ersetz(?:t|en)\s+(?:[^\s.;:]+\s+){0,3}?(?:die|den|das|diejenige)|"
+    r"remplacen?t?\s+(?:[^\s.;:]+\s+){0,3}?(?:la|le|les|l['’]|celle|celui|ceux)|"
+    r"sostituisc\w*\s+(?:[^\s.;:]+\s+){0,3}?(?:la|il|lo|l['’]|i|le|gli|quell\w*))\b",
     re.IGNORECASE,
 )
 # Fedlex words the pointer to the successor in many ways, typos and lost spaces included ("Voir maintenat",

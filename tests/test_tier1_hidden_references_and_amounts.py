@@ -248,6 +248,12 @@ def test_replacement_clause_is_not_reported(tmp_path: Path):
         "fr": [f"La présente ordonnance remplace celle du 19 décembre 2001{_repealed_note('RO')}."],
     })
     assert _repealed_act_faults(docs) == []
+    # SR 941.16 Art. 2: the subject stands between the verb and the act replaced
+    docs = _parse(tmp_path, {
+        "de": [f"Mit Inkrafttreten der NKV ersetzt dieser Beschluss den Bundesbeschluss vom 1. März 2011"
+               f"{_repealed_note('AS')} über den Beitritt."],
+    })
+    assert _repealed_act_faults(docs) == []
 
 
 def test_plural_half_units_are_read_as_halves():
