@@ -316,7 +316,9 @@ def ensure_xml(sr: str, act: dict) -> dict[str, Path] | None:
 
 def cmd_prepare(args) -> None:
     catalog = load_catalog()
-    srs = sorted(catalog) if args.all else args.sr
+    # --all: the audit's scope, domestic acts without the cantonal constitutions (SR 131.2xx).
+    srs = sorted(sr for sr, a in catalog.items() if a.get("domestic") and not a.get("is_cantonal_constitution")) \
+        if args.all else args.sr
     if not srs:
         sys.exit("give --sr (repeatable) or --all")
     WORK.mkdir(parents=True, exist_ok=True)
@@ -508,7 +510,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare", help="align acts by paragraph and write chunks")
     p.add_argument("--sr", action="append", default=[], help="SR number (repeatable)")
-    p.add_argument("--all", action="store_true", help="every active act in data/catalog.json")
+    p.add_argument("--all", action="store_true", help="every domestic act in data/catalog.json, as audited")
     p.add_argument("--chunk-chars", type=int, default=40000)
     p.set_defaults(fn=cmd_prepare)
     s = sub.add_parser("submit", help="send the chunks as a Message Batch")
