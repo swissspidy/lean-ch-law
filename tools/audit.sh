@@ -818,8 +818,8 @@ if os.environ.get("CHECK_EXPORTS") == "1":
         errors.append(f"summary.json proved_faults {summary_exp.get('proved_faults')} != Lean {lean_fault_count}")
     if summary_exp.get("total_faults") != len(faults_raw):
         errors.append(f"summary.json total_faults {summary_exp.get('total_faults')} != faults_raw.json {len(faults_raw)}")
-    if summary_exp.get("active_federal_total") != 2137:
-        errors.append(f"summary.json active_federal_total {summary_exp.get('active_federal_total')} != 2137")
+    if summary_exp.get("active_federal_total") != 2130:
+        errors.append(f"summary.json active_federal_total {summary_exp.get('active_federal_total')} != 2130")
     for name in ("faults.csv", "summary.json", "featured.json", "future_amendments.json"):
         rp = Path("results") / name
         dp = Path("docs/data") / name

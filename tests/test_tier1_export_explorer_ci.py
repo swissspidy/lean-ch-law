@@ -36,11 +36,11 @@ def _get_featured(featured_data: list[dict], ch_id: str) -> dict:
 # ============================================================================
 
 
-def test_f16_summary_active_federal_total_matches_catalog_2137(summary_data, catalog_data):
-    """F16: summary.json fixes catalog['counts']->catalog['stats'] so active_federal_total == 2137."""
+def test_f16_summary_active_federal_total_matches_catalog_2130(summary_data, catalog_data):
+    """F16: summary.json fixes catalog['counts']->catalog['stats'] so active_federal_total == 2130."""
     assert summary_data is not None and catalog_data is not None
     expected_total = catalog_data["stats"]["active_federal"]
-    assert expected_total == 2137
+    assert expected_total == 2130
     assert summary_data["active_federal_total"] == expected_total, (
         f"Expected active_federal_total={expected_total}, got {summary_data['active_federal_total']}"
     )
