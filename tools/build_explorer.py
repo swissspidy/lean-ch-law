@@ -304,8 +304,8 @@ def main(args: argparse.Namespace) -> None:
         <a href="data/summary.json" download>Summary (JSON)</a>
         <a href="data/featured.json" download>Verified cases (JSON)</a>
         <a href="data/future_amendments.json" download>Upcoming (JSON)</a>
-        <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
-          <span aria-hidden="true">◐</span> Theme
+        <button id="theme-toggle" type="button" class="theme-toggle">
+          Dark theme
         </button>
       </nav>
     </header>
@@ -755,14 +755,20 @@ def main(args: argparse.Namespace) -> None:
     const pinnedTheme = () => {{
       try {{ const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "light" ? t : null; }} catch (e) {{ return null; }}
     }};
-    const applyTheme = () => document.documentElement.setAttribute("data-theme", pinnedTheme() || systemTheme());
-    document.getElementById("theme-toggle").addEventListener("click", () => {{
+    const themeBtn = document.getElementById("theme-toggle");
+    const setTheme = t => {{
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "Light theme" : "Dark theme";
+    }};
+    const applyTheme = () => setTheme(pinnedTheme() || systemTheme());
+    applyTheme();
+    themeBtn.addEventListener("click", () => {{
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       try {{
         if (next === systemTheme()) localStorage.removeItem(THEME_KEY);
         else localStorage.setItem(THEME_KEY, next);
       }} catch (e) {{}}
-      document.documentElement.setAttribute("data-theme", next);
+      setTheme(next);
     }});
     darkQuery.addEventListener("change", applyTheme);
     window.addEventListener("storage", e => {{ if (e.key === THEME_KEY) applyTheme(); }});

@@ -1815,6 +1815,30 @@ _SUCCESSOR_NOTE_RE = re.compile(
     re.IGNORECASE,
 )
 
+_AMEND_OR_REPEAL_VERB_RE = re.compile(
+    r"\b(?:wird|werden)\s+(?:wie\s+folgt\s+)?(?:aufgehoben|geändert|ersetzt)|"
+    r"\b(?:est|sont)\s+(?:abrogée?s?|modifiée?s?|remplacée?s?)|\bmodifiée?s?\s+comme\s+suit|"
+    r"\b(?:è|sono)\s+(?:abrogat[aoie]|modificat[aoie]|sostituit[aoie])|\bmodificat[aoie]\s+come\s+segue",
+    re.IGNORECASE,
+)
+_AMEND_OR_REPEAL_HEADING_RE = re.compile(
+    r"\b(?:Aufhebung|Änderung\w*\s+(?:bisherigen|anderer|des\s+bisherigen)|Abrogation|Modification\s+(?:du\s+droit|d['’]autres)|"
+    r"Abrogazione|Modifica\s+(?:del\s+diritto|di\s+altri))",
+    re.IGNORECASE,
+)
+
+
+def _text_after(a: dict, pre: str, width: int = 200) -> str:
+    """Up to the end of the sentence (at most `width` characters), the text that follows `pre` in the article's
+    paragraphs: what comes after a footnote anchored at the end of `pre`."""
+    tail = pre[-60:]
+    for txt in (a.get("para_texts") or {}).values():
+        i = txt.find(tail)
+        if i >= 0:
+            rest = txt[i + len(tail): i + len(tail) + width]
+            return re.split(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)[.;](?:\s|$)", rest, maxsplit=1)[0]
+    return ""
+
 
 def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
     """Live provisions that cite an act by type and date (no SR number) which Fedlex's own footnote marks as
@@ -1828,7 +1852,7 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
             for a in doc["articles"]:
                 if a["status"] != "inForce" or a.get("is_transitional") or a.get("is_commencement"):
                     continue
-                if TRANSITIONAL_TEXT_RE.search(a.get("heading", "") or ""):
+                if TRANSITIONAL_TEXT_RE.search(a.get("heading", "") or "") or _AMEND_OR_REPEAL_HEADING_RE.search(a.get("heading", "") or ""):
                     continue
                 for n in a.get("repealed_act_notes", []):
                     pre = n["pre"]
@@ -1841,6 +1865,11 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     cuts = [c.end() for c in re.finditer(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)(?<!Bst)(?<!Ziff)[.;:]\s+(?=[A-ZÄÖÜÉÈ])", head)]
                     sent = pre[(cuts[-1] if cuts else 0):]
                     if _OLD_LAW_CTX_RE.search(sent):
+                        continue
+                    # the rest of the sentence after the footnote: repeal and amendment clauses put the verb there
+                    # ("L'ordonnance du 4 mars 1996 … est abrogée", "Die Verordnung vom … wird wie folgt geändert")
+                    post = _text_after(a, pre)
+                    if _OLD_LAW_CTX_RE.search(post) or _AMEND_OR_REPEAL_VERB_RE.search(post):
                         continue
                     key = (sr, a.get("part", ""), a["num"])
                     h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": False})
@@ -1869,7 +1898,7 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                 f"Cites the act '{mention[:120]}', which Fedlex's footnote marks as repealed "
                 f"('{note[:120]}'); languages: {', '.join(l.upper() for l in ('de', 'fr', 'it') if l in langs)}.{succ}"
             ),
-            "evidence": {"type": "mechanical", "rule": "repealed_act_footnote", "langs": sorted(langs)},
+            "evidence": {"type": "mechanical", "rule": "repealed_act_footnote", "langs": sorted(langs), "successor": h["successor"]},
         })
 
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):

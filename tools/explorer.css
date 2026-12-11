@@ -78,7 +78,7 @@
   :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   input[type="search"]:focus-visible { outline-offset: 0; }
   /* Fragment links (#tab-…) focus the panel on load; keep that ring visible but quiet. */
-  [role="tabpanel"]:focus-visible { outline-color: color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 6px; border-radius: 0.75rem; }
+  [role="tabpanel"]:focus-visible { outline-color: color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 6px; border-radius: var(--radius); }
 }
 
 @layer components {
@@ -219,6 +219,12 @@
     padding: 1rem 1.25rem 1.125rem 0;
     border-block-end: 1px solid var(--border);
   }
+  /* Label, figure and note share rows across items, so a two-line label does not push its figure down. */
+  @supports (grid-template-rows: subgrid) {
+    .ledger { grid-template-rows: auto auto 1fr; }
+    .ledger-item { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+    .ledger-label { align-self: end; }
+  }
   @media (width >= 64rem) {
     .ledger-item { border-block-end: 0; }
     .ledger-item + .ledger-item { padding-inline-start: 1.25rem; border-inline-start: 1px solid var(--border); }
@@ -327,6 +333,7 @@
     border: 1px solid var(--border);
     border-block-start: 3px solid var(--foreground);
   }
+  .case-sheet > :first-child { font-family: var(--font-sans); }
   .case-sheet:target { border-block-start-color: var(--primary); outline: 2px solid var(--primary); outline-offset: 3px; }
   .docket {
     font-family: var(--font-mono);
@@ -400,3 +407,7 @@
   .chip[aria-pressed="true"] { background: Highlight; color: HighlightText; border-color: Highlight; }
   .case-sheet, .reader-notes { border-color: CanvasText; }
 }
+
+/* Small explanatory text inside the panels is set in the serif: give it a readable size.
+   Unlayered, after the utilities, so it wins over `text-xs`. Tables keep the compact sans. */
+.tab-panel .text-xs:not(table, table *) { font-size: 0.8125rem; line-height: 1.55; }
