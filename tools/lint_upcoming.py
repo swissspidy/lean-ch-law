@@ -981,6 +981,7 @@ def main():
     }
     df.check_trilingual_parity(post_by_lang_parity, post_faults)
     df.check_wording_and_outdated(post_de, post_lookups, catalog, post_faults)
+    df.check_repealed_act_citations(post_by_lang, post_faults)
 
     post_keys = {fault_key(f) for f in post_faults}
 

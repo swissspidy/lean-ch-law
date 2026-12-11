@@ -5713,7 +5713,8 @@
   "detail": "Numeric mismatch (months) in paragraph 1: IT has ['6'] while other two languages have ['7'].",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "AsylV 2 Art. 18(1): the IT text gives 'entro sei mesi' for the self-departure window that entitles a person to a refund of seized assets, while DE/FR say seven months, as do AsylG Art. 87(2) and Art. 18(2) in all languages; IT is wrong."
+  "note": "AsylV 2 Art. 18(1): the IT text gives 'entro sei mesi' for the self-departure window that entitles a person to a refund of seized assets, while DE/FR say seven months, as do AsylG Art. 87(2) and Art. 18(2) in all languages; IT is wrong. Re-checked blind on live Fedlex 2026-12-11.",
+  "rechecked": true
  },
  {
   "scope": "live",
@@ -5722,7 +5723,8 @@
   "detail": "Numeric mismatch (years) in paragraph 2: IT has ['10'] while other two languages have ['2'].",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "ToG Art. 9(2): IT says unregistered topographies lose protection 'dieci anni' after first distribution, while DE/FR say two years; IT is wrong and makes Abs. 2 pointless next to the 10-year term in Abs. 1."
+  "note": "ToG Art. 9(2): IT says unregistered topographies lose protection 'dieci anni' after first distribution, while DE/FR say two years; IT is wrong and makes Abs. 2 pointless next to the 10-year term in Abs. 1. Re-checked blind on live Fedlex 2026-12-11.",
+  "rechecked": true
  },
  {
   "scope": "live",
@@ -5731,7 +5733,8 @@
   "detail": "Numeric mismatch (years) in paragraph 1: IT has ['3'] while other two languages have ['1'].",
   "verdict": "confirmed",
   "significance": "substantive",
-  "note": "MStG Art. 162(1): DE/FR (harmonised by AS 2023 259) punish endangerment by explosives with criminal intent with a custodial sentence of at least one year, but IT still reads 'pena detentiva sino a tre anni o pena pecuniaria' and its footnote only shows the 1941 version; the IT penalty range is wrong."
+  "note": "MStG Art. 162(1): DE/FR (harmonised by AS 2023 259) punish endangerment by explosives with criminal intent with a custodial sentence of at least one year, but IT still reads 'pena detentiva sino a tre anni o pena pecuniaria' and its footnote only shows the 1941 version; the IT penalty range is wrong. Re-checked blind on live Fedlex 2026-12-11.",
+  "rechecked": true
  },
  {
   "scope": "live",
@@ -5768,5 +5771,14 @@
   "verdict": "false_positive",
   "significance": "none",
   "note": "Aussonderungsvertrag ETH 1905 Art. 3(1): the amounts are identical in all languages (Fr. 85/m2, total 114 240); the IT layout 'a fr. 85 114 240' was merged by the parser into one number because of the thousands-space separator."
+ },
+ {
+  "scope": "upcoming",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 831.30 Art. 10 (1/b/2/_tab_11)",
+  "detail": "Numeric mismatch (chf) in paragraph 1/b/2/_tab_11: IT has ['1800', '2200', '2340'] while other two languages have ['1800', '2220', '2340'].",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "note": "ELG Art. 10 Abs. 1 Bst. b Ziff. 2 as consolidated for 1 Jan 2027: the rent maximum added for a fourth person in region 2 is CHF 2220 in DE/FR but 2200 in IT (region 1 2340 and region 3 1800 match). RU 2026 434 does not amend Ziff. 2, and the IT footnotes name no other source for the new amounts, so where the IT figure comes from was not traced. Live text (CHF 2160) matches in all three languages."
  }
 ]

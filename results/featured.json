@@ -843,5 +843,53 @@
       "SR 747.11 Art. 2 (1 .. 3)",
       "SR 747.11 Art. 2 (2)"
     ]
+  },
+  {
+    "id": "CH-60",
+    "severity": "high",
+    "category": "language",
+    "where": "unverified",
+    "family": "parity",
+    "kind": "trilingualNumMismatch",
+    "basis": "extracted",
+    "provenance": "Origin not traced (Art. 9 has no amendment footnote, so the text dates from the original AS/RO/RU 1993 1828, which was not checked)",
+    "sr": "231.2",
+    "abbr": "ToG / LTo / LTo",
+    "act": "Topographies Act (Bundesgesetz über den Schutz von Topographien von Halbleitererzeugnissen)",
+    "site": "SR 231.2 Art. 9 Abs. 2",
+    "title": "Topographies Act Art. 9 Abs. 2: protection of unregistered chip layouts ends after 2 years (DE/FR) vs. 10 years (IT)",
+    "summary": "Art. 9 Abs. 1 protects a registered semiconductor topography for ten years, subject to Abs. 2. Abs. 2 ends the protection of topographies that were never registered two years after first distribution in German and French; the Italian text says ten years, which would make the reservation in Abs. 1 pointless. The Italian 'dieci anni' also occurs in Abs. 1, so comparing the article as a whole hides the divergence; it shows only paragraph by paragraph.",
+    "de": "Der Schutz von Topographien, die nicht zum Registereintrag angemeldet worden sind, erlischt zwei Jahre nach dem Tag, an dem die Topographie erstmals verbreitet wurde.",
+    "fr": "La protection des topographies dont l’enregistrement n’a pas été demandé prend fin deux ans après que les topographies ont été mises en circulation pour la première fois.",
+    "it": "La protezione delle topografie la cui registrazione non è stata domandata prende fine dieci anni dopo che le topografie sono state messe in circolazione per la prima volta.",
+    "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/1828_1828_1828/it#art_9",
+    "fedlex_status": "No footnote or correction notice in the Fedlex snapshot of 2026-12-11, and no scheduled consolidation of the act.",
+    "findings": [
+      "SR 231.2 Art. 9 (2)"
+    ]
+  },
+  {
+    "id": "CH-61",
+    "severity": "high",
+    "category": "language",
+    "where": "unverified",
+    "family": "parity",
+    "kind": "trilingualNumMismatch",
+    "basis": "extracted",
+    "provenance": "Origin not traced (Art. 18 last amended by AS/RO/RU 2017 6545; the RU text was not checked)",
+    "sr": "142.312",
+    "abbr": "AsylV 2 / OA 2 / OAsi 2",
+    "act": "Asylum Ordinance 2 (Asylverordnung 2 über Finanzierungsfragen)",
+    "site": "SR 142.312 Art. 18 Abs. 1",
+    "title": "Asylum Ordinance 2 Art. 18 Abs. 1: seized assets are refunded on departure within 7 months (DE/FR) vs. 6 months (IT)",
+    "summary": "Asylum seekers and others who leave Switzerland on their own within a set period after applying can ask the SEM to refund assets taken from them. German and French give seven months in Abs. 1; Italian gives 'sei mesi' (six). Abs. 2 says seven months in all three languages, and so does the enabling provision, AsylG Art. 87 Abs. 2.",
+    "de": "…die innerhalb von sieben Monaten nach Einreichung des Asylgesuches oder des Gesuchs um vorübergehende Schutzgewährung selbständig ausreisen, können beim SEM vor ihrer Ausreise um die Auszahlung der ihnen abgenommenen Vermögenswerte nachsuchen.",
+    "fr": "…qui quittent la Suisse de manière autonome dans les sept mois suivant le dépôt de leur demande d’asile ou de leur demande de protection provisoire peuvent demander au SEM que les valeurs patrimoniales qui leur avaient été retirées leur soient restituées avant leur départ.",
+    "it": "…che lasciano autonomamente la Svizzera entro sei mesi dal deposito della domanda d’asilo o della domanda di concessione della protezione provvisoria possono chiedere alla SEM la restituzione dei valori patrimoniali prelevati.",
+    "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/360/it#art_18",
+    "fedlex_status": "No footnote or correction notice in the Fedlex snapshot of 2026-12-11; the consolidation scheduled for 2026-07-14 still says 'sei mesi' in Italian.",
+    "findings": [
+      "SR 142.312 Art. 18 (1)"
+    ]
   }
 ]
