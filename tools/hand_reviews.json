@@ -1209,6 +1209,15 @@
  {
   "scope": "live",
   "kind": "refToInactive",
+  "site": "SR 814.501 Art. 10",
+  "detail": "Inline footnote cites SR 747.224.141, which is officially repealed in Fedlex.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "StSV Art. 10 let. b no. 4 (DE/FR/IT) exempts packages under the DETEC ordinance of 2 March 2010 bringing the ADN into force (SR 747.224.141), which Fedlex records as no longer in force since 1 Jan 2025 (dateNoLongerInForce); the ADN itself (SR 0.747.208) remains in force."
+ },
+ {
+  "scope": "live",
+  "kind": "refToInactive",
   "site": "SR 814.501 Art. 46 Abs. 2/c",
   "detail": "Cites 'Artikel 9 Absatz 4 HMG' -> subdivision '4' in SR 812.21 Art. 9 is repealed.",
   "verdict": "confirmed",

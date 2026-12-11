@@ -149,6 +149,18 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
         if date_end and (not entry["date_no_longer_in_force"] or date_end < entry["date_no_longer_in_force"]):
             entry["date_no_longer_in_force"] = date_end
 
+    # Fedlex leaves some expired acts on enforcement status 0 (in force) although their own
+    # jolux:dateNoLongerInForce has passed (e.g. the Rhine navigation ordinances SR 747.224.x,
+    # which ended on 2025-01-01). Such an act has no applicable consolidation and no XML; the
+    # date is the first day it is no longer in force, so treat it as repealed from that day on.
+    expired = 0
+    for entry in acts.values():
+        end = entry["date_no_longer_in_force"]
+        if entry["status"] == "inForce" and end and end <= ref_date:
+            entry["status"] = "repealed"
+            expired += 1
+    print(f"    -> {expired} acts past their dateNoLongerInForce treated as repealed")
+
     print("[2/4] Fetching titles & abbreviations (DE/FR/IT) for active acts (including missing inForceStatus)...")
     q_titles = """
 PREFIX jolux: <http://data.legilux.public.lu/resource/ontology/jolux#>

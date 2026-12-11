@@ -2,14 +2,14 @@
   "fetched_at": "2026-12-09T10:35:37.600677+00:00",
   "ref_date": "2026-12-08",
   "stats": {
-    "active_total": 5364,
-    "active_domestic": 2163,
-    "active_federal": 2137,
+    "active_total": 5343,
+    "active_domestic": 2156,
+    "active_federal": 2130,
     "active_cantonal_constitutions": 26,
     "active_federal_with_de_xml": 2128,
     "active_federal_with_all3_xml": 2128,
     "active_federal_with_future_xml": 214,
-    "repealed_only_srs": 3609,
+    "repealed_only_srs": 3630,
     "not_yet_in_force_srs": 70,
     "other_known_srs": 37,
     "all_known_srs": 9080
@@ -3390,28 +3390,6 @@
         "de": "Abkommen vom 30. September 1954 zwischen der Schweizerischen Eidgenossenschaft und dem Vereinigten Königreich von Grossbritannien und Nordirland zur Vermeidung der Doppelbesteuerung auf dem Gebiete der Steuern vom Einkommen",
         "fr": "Convention du 30 septembre 1954 entre la Confédération suisse et le Royaume-Uni de Grande-Bretagne et d'Irlande du Nord en vue d'éviter les doubles impositions en matière d'impôts sur le revenu",
         "it": "Convenzione del 30 settembre 1954 tra la Confederazione Svizzera e il Regno Unito della Gran Bretagna e dell'Irlanda del Nord intesa a evitare i casi di doppia imposizione in materia d'imposte sul reddito"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.831.109.518.1": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1957/283_282_293",
-      "sr": "0.831.109.518.1",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1957-04-01",
-      "date_end": "2026-09-15",
-      "date_no_longer_in_force": "2026-09-15",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Abkommen vom 14. November 1955 zwischen der Schweizerischen Eidgenossenschaft und dem Grossherzogtum Luxemburg über Sozialversicherung (mit Schlussprotokoll)",
-        "fr": "Convention du 14 novembre 1955 entre la Confédération suisse et le Grand-Duché de Luxembourg en matière d'assurances sociales (avec protocole final)",
-        "it": "Convenzione del 14 novembre 1955 tra la Confederazione Svizzera e il Granducato del Lussemburgo su le assicurazioni sociali (con Protocollo finale)"
       },
       "abbrs": {},
       "xml": {},
@@ -13307,50 +13285,6 @@
       "future_xml": {},
       "future_date": ""
     },
-    "0.232.161": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1977/1359_1359_1359",
-      "sr": "0.232.161",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1977-07-10",
-      "date_end": "2019-06-02",
-      "date_no_longer_in_force": "2019-06-02",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Internationales Übereinkommen vom 2. Dezember 1961 zum Schutz von Pflanzenzüchtungen (mit Anlage)",
-        "fr": "Convention internationale du 2 décembre 1961 pour la protection des obtentions végétales (avec annexe)",
-        "it": "Convenzione internazionale del 2 dicembre 1961 per la protezione delle nuove piante (con All.)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.232.161.1": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1977/1382_1382_1382",
-      "sr": "0.232.161.1",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1977-07-10",
-      "date_end": "2019-06-02",
-      "date_no_longer_in_force": "2019-06-02",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Zusatzvereinbarung vom 10. November 1972 zur Änderung des Internationalen Übereinkommens zum Schutz von Pflanzenzüchtungen",
-        "fr": "Acte additionnel du 10 novembre 1972 portant modification de la Convention internationale pour la protection des obtentions végétales",
-        "it": "Atto addizionale del 10 novembre 1972 che modifica la Convenzione internazionale per la protezione delle nuove piante"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "232.141": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/1977/2027_2027_2027",
       "sr": "232.141",
@@ -14610,28 +14544,6 @@
         "de": "Vertrag vom 1. Juli 1968 über die Nichtverbreitung von Kernwaffen",
         "fr": "Traité du 1<sup>er</sup> juillet 1968 sur la non-prolifération des armes nucléaires",
         "it": "Trattato del 1<sup>o</sup> luglio 1968 di non proliferazione nucleare"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.741.619.514.36": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1979/1157_1157_1157",
-      "sr": "0.741.619.514.36",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1979-07-10",
-      "date_end": "2021-01-01",
-      "date_no_longer_in_force": "2021-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Briefwechsel vom 5. Februar/10. Juli 1979 über die Erweiterung des Geltungsbereichs des Abkommen vom 20. Dezember 1974 zwischen der Schweiz und Grossbritannien über den internationalen Güterverkehr auf der Strasse auf das Fürstentum Liechtenstein",
-        "fr": "Echange de lettres des 5 février/10 juillet 1979 concernant l'extension à la Principauté de Liechtenstein de l'accord du 20 décembre 1974 entre la Suisse et la Grande- Bretagne relatif aux transports internationaux de marchandises par route",
-        "it": "Scambio di lettere del 5 febbraio/10 luglio 1979 concernente l'estensione al Principato del Liechtenstein dell'Accordo del 20 dicembre 1974 tra la Svizzera e la Gran Bretagna concernente i trasporti internazionali di merci"
       },
       "abbrs": {},
       "xml": {},
@@ -24978,28 +24890,6 @@
       },
       "future_date": "2027-01-01"
     },
-    "747.224.111.1": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1994/1776_1776_1776",
-      "sr": "747.224.111.1",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1995-01-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Verordnung vom 10. Juni 1994 über die Inkraftsetzung der Rheinschifffahrtspolizeiverordnung",
-        "fr": "Ordonnance du 10 juin 1994 mettant en vigueur le règlement de police pour la navigation du Rhin",
-        "it": "Ordinanza del 10 giugno 1994 sulla messa in vigore del regolamento di polizia per la navigazione sul Reno"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "431.903": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/1993/2253_2253_2253",
       "sr": "431.903",
@@ -34454,28 +34344,6 @@
         "de": "Vereinbarung vom 13. November 2000 zwischen dem Eidgenössischen Departement für Umwelt, Verkehr, Energie und Kommunikation und der Provinz Ontario vertreten durch den Transportminister betreffend Führerausweise",
         "fr": "Arrangement du 13 novembre 2000 entre le Département fédéral de l'environnement, des transports, de l'énergie et de la communication et la Province de l'Ontario représentée par le Ministre des transports concernant le permis de conduire",
         "it": "Accordo del 13 novembre 2000 tra il Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni e la Provincia dell'Ontario, rappresentata del Ministro dei trasporti, concernente le licenze di condurre"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "747.224.221.1": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2002/331",
-      "sr": "747.224.221.1",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2002-07-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Verordnung vom 19. April 2002 über die Inkraftsetzung der Verordnung über die Erteilung von Patenten für den Hochrhein",
-        "fr": "Ordonnance du 19 avril 2002 mettant en vigueur le règlement relatif à la délivrance des patentes du Rhin supérieur",
-        "it": "Ordinanza del 19 aprile 2002 sulla messa in vigore del regolamento concernente il rilascio delle patenti per il Reno superiore"
       },
       "abbrs": {},
       "xml": {},
@@ -49308,50 +49176,6 @@
       "future_xml": {},
       "future_date": ""
     },
-    "0.362.380.024": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2009/844",
-      "sr": "0.362.380.024",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2009-10-21",
-      "date_end": "2025-07-15",
-      "date_no_longer_in_force": "2025-07-15",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Notenaustausch vom 28. März 2008 zwischen der Schweiz und der Europäischen Union betreffend die Übernahme des Rahmenbeschlusses 2006/960/JI des Rates vom 18. Dezember 2006 über die Vereinfachung des Austauschs von Informationen und Erkenntnissen zwischen den Strafverfolgungsbehörden der Mitgliedstaaten der Europäischen Union (Weiterentwicklung des Schengen-Besitzstands)",
-        "fr": "Echange de notes du 28 mars 2008 entre la Suisse et l'Union européenne concernant la reprise de la décision-cadre 2006/960/JAI du Conseil du 18 décembre 2006 relative à la simplification de l'échange d'informations et de renseignements entre les services répressifs des Etats membres de l'Union européenne (Développement de l'acquis Schengen)",
-        "it": "Scambio di note del 28 marzo 2008 tra la Svizzera e l'Unione europea concernente il recepimento della decisione quadro 2006/960/GAI del Consiglio, del 18 dicembre 2006, relativa alla semplificazione dello scambio di informazioni e intelligence tra le autorità degli Stati membri dell'Unione europea incaricate dell'applicazione della legge (Sviluppo dell'acquis di Schengen)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "747.224.141": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2010/251",
-      "sr": "747.224.141",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2011-01-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Verordnung des UVEK vom 2. März 2010 über die Inkraftsetzung des Europäischen Übereinkommens über die internationale Beförderung von gefährlichen Gütern auf Binnenwasserstrassen",
-        "fr": "Ordonnance du DETEC du 2 mars 2010 mettant en vigueur l'Accord européen relatif au transport international des marchandises dangereuses par voies de navigation intérieures",
-        "it": "Ordinanza del DATEC del 2 marzo 2010 sulla messa in vigore dell'Accordo europeo sul trasporto internazionale di merci pericolose per via navigabile interna"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "412.101.221.39": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/2010/761",
       "sr": "412.101.221.39",
@@ -57136,28 +56960,6 @@
       "future_xml": {},
       "future_date": ""
     },
-    "0.916.118.1": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2012/690",
-      "sr": "0.916.118.1",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2012-10-01",
-      "date_end": "2026-09-30",
-      "date_no_longer_in_force": "2026-09-30",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Internationales Kakao-Übereinkommen von 2010 vom 25. Juni 2010 (mit Anlagen)",
-        "fr": "Accord international sur le cacao, 2010 du 25 juin 2010 (avec annexes)",
-        "it": "Accordo internazionale del 2010 sul cacao del 25 giugno 2010 (con allegati)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "412.101.222.08": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/2014/463",
       "sr": "412.101.222.08",
@@ -61249,28 +61051,6 @@
         "de": "Vereinbarung vom 28. Januar 2014 zwischen dem Schweizerischen Bundesrat und der Regierung der Republik Finnland über den gegenseitigen Schutz klassifizierter Informationen (mit Anhängen)",
         "fr": "Accord du 28 janvier 2014 entre le Conseil fédéral suisse et le Gouvernement de la République de Finlande concernant la protection réciproque des informations classifiées (avec annexes)",
         "it": "Accordo del 28 gennaio 2014 tra il Consiglio federale svizzero e il Governo della Repubblica di Finlandia sulla reciproca protezione delle informazioni classificate (con all.)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.362.380.062": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2015/43",
-      "sr": "0.362.380.062",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2015-01-20",
-      "date_end": "2024-07-05",
-      "date_no_longer_in_force": "2024-07-05",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Notenaustausch vom 7. November 2013 zwischen der Schweiz und der Europäischen Union betreffend die Übernahme der Verordnung (EU) Nr. 1053/2013 zur Einführung eines Evaluierungs- und Überwachungsmechanismus für die Überprüfung der Anwendung des Schengen-Besitzstands (Weiterentwicklung des Schengen-Besitzstands)",
-        "fr": "Echange de notes du 7 novembre 2013 entre la Suisse et l'Union européenne concernant la reprise du Règlement (UE) n<sup>o</sup> 1053/2013 portant création d'un mécanisme d'évaluation et de contrôle destiné à vérifier l'application de l'acquis de Schengen (Développement de l'acquis de Schengen)",
-        "it": "Scambio di note del 7 novembre 2013 tra la Svizzera e l'Unione europea concernente il recepimento del Regolamento (UE) n. 1053/2013 che istituisce un meccanismo di valutazione e di controllo per verificare l'applicazione dell'acquis di Schengen (Sviluppo dell'acquis di Schengen)"
       },
       "abbrs": {},
       "xml": {},
@@ -66210,28 +65990,6 @@
         "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/777/20190101/it/xml/fedlex-data-admin-ch-eli-cc-2018-777-20190101-it-xml-8.xml"
       },
       "consolidation_date": "2019-01-01",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "653.241.6": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2019/314",
-      "sr": "653.241.6",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2019-06-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Bundesbeschluss\tvom 14. Dezember 2018 über die Genehmigung des Abkommens mit Hongkong über den automatischen Informationsaustausch über Finanzkonten",
-        "fr": "Arrêté fédéral du 14 décembre 2018 portant approbation de l'Accord avec Hong Kong concernant l'échange automatique de renseignements relatifs aux comptes financiers",
-        "it": "Decreto federale del 14 dicembre 2018 che approva l'Accordo con Hong Kong sullo scambio automatico di informazioni relative a conti finanziari"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
       "future_xml": {},
       "future_date": ""
     },
@@ -72001,50 +71759,6 @@
         "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/786/20230101/it/xml/fedlex-data-admin-ch-eli-cc-2022-786-20230101-it-xml-3.xml"
       },
       "consolidation_date": "2023-01-01",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.362.381.012": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2023/49",
-      "sr": "0.362.381.012",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2023-01-11",
-      "date_end": "2024-05-10",
-      "date_no_longer_in_force": "2024-05-10",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Notenaustausch vom 11. Januar 2023 zwischen der Schweiz und der Europäischen Union betreffend die Übernahme des Durchführungsbeschlusses (EU) 2022/2459 über die Anwendung einer erhöhten Visumgebühr in Bezug auf Gambia (Weiterentwicklung des Schengen-Besitzstands)",
-        "fr": "Échange de notes du 11 janvier 2023 entre la Suisse et l’Union européenne concernant la reprise de la décision d’exécution (UE) 2022/2459 relative à l’application d’une augmentation des droits de visa en ce qui concerne la Gambie (Développement de l’acquis de Schengen)",
-        "it": "Scambio di note dell’11 gennaio 2023 tra la Svizzera e l’Unione europea concernente il recepimento della decisione di esecuzione (UE) 2022/2459 relativa all’applicazione di un aumento dei diritti per i visti nei confronti della Gambia (Sviluppo dell’acquis di Schengen)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "747.224.121": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2023/93",
-      "sr": "747.224.121",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2023-04-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Verordnung des BAV vom 22. Februar 2023 über die Inkraftsetzung der Rheinschiffspersonalverordnung",
-        "fr": "Ordonnance de l’OFT du 22 février 2023 portant mise en vigueur du règlement relatif au personnel de la navigation sur le Rhin",
-        "it": "Ordinanza dell’UFT del 22 febbraio 2023 sulla messa in vigore del regolamento concernente il personale di navigazione sul Reno"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
       "future_xml": {},
       "future_date": ""
     },
@@ -89361,28 +89075,6 @@
       "future_xml": {},
       "future_date": ""
     },
-    "0.822.715.5": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/56/968_1014_1273",
-      "sr": "0.822.715.5",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1941-05-23",
-      "date_end": "2024-06-06",
-      "date_no_longer_in_force": "2024-06-06",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Übereinkommen Nr. 45 vom 21. Juni 1935 über die Beschäftigung von Frauen bei Untertagarbeiten in Bergwerken jeder Art",
-        "fr": "Convention n<sup>o</sup> 45 du 21 juin 1935 concernant l'emploi des femmes aux travaux souterrains dans les mines de toutes catégories",
-        "it": "Convenzione n. 45 del 21 giugno 1935 concernente l'impiego delle donne in lavori sotterranei nelle miniere di qualsiasi categoria"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "0.817.281": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/52/432_449_445",
       "sr": "0.817.281",
@@ -92018,28 +91710,6 @@
         "de": "Vereinbarung vom 17. Dezember 1953 zwischen dem Eidgenössischen Post- und Eisenbahndepartement und dem Bundesminister für Verkehr der Bundesrepublik Deutschland über den gewerblichen Strassenpersonen- und -güterverkehr (mit Anlagen)",
         "fr": "Accord du 17 décembre 1953 entre le Département fédéral des postes et des chemins de fer et le ministre des transports de la République fédérale d'Allemagne sur le transport professionnel de personnes et de choses par route (avec annexes)",
         "it": "Accordo del 17 dicembre 1953 tra il Dipartimento federale delle poste e delle ferrovie e il Ministro dei trasporti della Repubblica federale di Germania concernente il trasporto professionale di persone e di cose con autoveicoli (con All.)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.831.109.518.12": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1957/295_294_306",
-      "sr": "0.831.109.518.12",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1957-02-27",
-      "date_end": "2026-09-15",
-      "date_no_longer_in_force": "2026-09-15",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Verwaltungsvereinbarung vom 27. Februar 1957 betreffend die Durchführung des zwischen der Schweiz und dem Grossherzogtum Luxemburg abgeschlossenen Abkommens über Sozialversicherung",
-        "fr": "Arrangement administratif du 27 février 1957 relatif aux modalités d'application de la Convention conclue entre la Suisse et le Grand-Duché de Luxembourg en matière d'assurances sociales",
-        "it": "Accordo Amministrativo del 27 febbraio 1957 concernente l'applicazione della Convenzione tra la Confederazione Svizzera e il Granducato del Lussemburgo su le assicurazioni sociali"
       },
       "abbrs": {},
       "xml": {},
@@ -101521,28 +101191,6 @@
         "fr": "Note du 20 avril 1993 des Seychelles concernant l'application aux Seychelles du Traité d'extradition du 26 novembre 1880 entre la Suisse et la Grande-Bretagne",
         "de": "Note der Seychellen vom 20. April 1993 über die Anwendbarkeit des schweizerisch-britischen  Auslieferungsvertrages von 1880 und des Zusatzabkommens von 1934 zwischen der Schweiz und den Seychellen",
         "it": "Nota della Repubblica delle Seychelles del 20 aprile 1993 concernente l'applicazione alle Seychelles del Trattato d'estradizione del 26 novembre 1880 tra la Svizzera e la Gran-Bretagna"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "747.224.111": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/1994/1776_1776_1776-2",
-      "sr": "747.224.111",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1995-01-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Rheinschifffahrtspolizeiverordnung vom 1. Dezember 1993",
-        "fr": "Règlement de police pour la navigation du Rhin du 1<sup>er</sup> décembre 1993",
-        "it": "Regolamento di polizia per la navigazione sul Reno del 1<sup>o</sup> dicembre 1993"
       },
       "abbrs": {},
       "xml": {},
@@ -116296,50 +115944,6 @@
       "future_xml": {},
       "future_date": ""
     },
-    "0.142.392.680.01": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2013/882",
-      "sr": "0.142.392.680.01",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2014-01-01",
-      "date_end": "2026-01-26",
-      "date_no_longer_in_force": "2026-01-26",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Notenaustausch vom 14. August 2013 zwischen der Schweiz und der Europäischen Union betreffend die Übernahme der Verordnung (EU) Nr. 604/2013 zur Festlegung der Kriterien und Verfahren zur Bestimmung des Mitgliedstaats, der für die Prüfung eines Antrags auf internationalen Schutz zuständig ist (Weiterentwicklung des Dublin/Eurodac-Besitzstands)",
-        "fr": "Échange de notes du 14 août 2013 entre la Suisse et l'Union européenne concernant la reprise du règlement UE n<sup>o</sup> 604/2013 établissant les critères et mécanismes de détermination de l'État membre responsable de l'examen d'une demande de protection internationale (Développement de l'acquis de Dublin/Eurodac)",
-        "it": "Scambio di note del 14 agosto 2013 tra la Svizzera e l'Unione europea concernente il recepimento del regolamento (UE) n. 604/2013 che stabilisce i criteri e i meccanismi di determinazione dello Stato membro competente per l'esame di una domanda di protezione internazionale (Sviluppo dell'acquis «Dublino/Eurodac»)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.142.392.680.02": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2014/174",
-      "sr": "0.142.392.680.02",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2014-03-17",
-      "date_end": "2026-01-26",
-      "date_no_longer_in_force": "2026-01-26",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Notenaustausch vom 17. März 2014 zwischen der Schweiz und der Europäischen Union betreffend die Übernahme der Durchführungsverordnung (EU) Nr. 118/2014 zur Änderung der Verordnung (EG) Nr. 1560/2003 mit den Dublin-Durchführungsbestimmungen (Weiterentwicklung des Dublin/Eurodac-Besitzstands)",
-        "fr": "Échange de notes du 17 mars 2014 entre la Suisse et l'Union européenne concernant la reprise du règlement (UE) n<sup>o</sup> 118/2014 modifiant le règlement (CE) n<sup>o</sup> 1560/2003 portant modalités d'application de Dublin (Développement de l'acquis de «Dublin/Eurodac»)",
-        "it": "Scambio di note del 17 marzo 2014 tra la Svizzera e l'Unione europea concernente il recepimento del regolamento (UE) n. 118/2014 che modifica il regolamento (CE) n. 1560/2003 recante modalità di applicazione di Dublino (Sviluppo dell'acquis di «Dublino/Eurodac»)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "412.101.222.07": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/2014/462",
       "sr": "412.101.222.07",
@@ -116363,28 +115967,6 @@
         "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/462/20260101/it/xml/fedlex-data-admin-ch-eli-cc-2014-462-20260101-it-xml.xml"
       },
       "consolidation_date": "2026-01-01",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "0.142.392.680.03": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2015/434",
-      "sr": "0.142.392.680.03",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2015-07-20",
-      "date_end": "2026-01-26",
-      "date_no_longer_in_force": "2026-01-26",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Notenaustausch vom 14. August 2013 zwischen der Schweiz und der Europäischen Union betreffend die Übernahme der Verordnung (EU) Nr. 603/2013 über die Errichtung von «Eurodac» sowie zur Änderung der Verordnung (EU) Nr. 1077/2011 zur Errichtung der IT-Agentur (Weiterentwicklung des Dublin/Eurodac-Besitzstands)",
-        "fr": "Échange de notes du 14 août 2013 entre la Suisse et l'Union européenne concernant la reprise du règlement (UE) n<sup>o</sup> 603/2013 relatif à la création d'Eurodac et modifiant le règlement (UE) n<sup>o</sup> 1077/2011 portant création de l'Agence IT (Développement de l'acquis de Dublin/Eurodac)",
-        "it": "Scambio di note del 14 agosto 2013 tra la Svizzera e l'Unione europea concernente il recepimento del regolamento (UE) n. 603/2013 che istituisce l'«Eurodac» e che modifica il regolamento (UE) n. 1077/2011 che istituisce l'agenzia IT (Sviluppo dell'acquis di «Dublino/Eurodac»)"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
       "future_xml": {},
       "future_date": ""
     },
@@ -120493,28 +120075,6 @@
         "it": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2016/785/20170101/it/xml/fedlex-data-admin-ch-eli-cc-2016-785-20170101-it-xml-10.xml"
       },
       "consolidation_date": "2017-01-01",
-      "future_xml": {},
-      "future_date": ""
-    },
-    "747.224.131": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/2019/505",
-      "sr": "747.224.131",
-      "domestic": true,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "2020-01-01",
-      "date_end": "2025-01-01",
-      "date_no_longer_in_force": "2025-01-01",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Verordnung des UVEK vom 16. August 2019 über die Inkraftsetzung der Rheinschiffsuntersuchungsordnung",
-        "fr": "Ordonnance du DETEC du 16 août 2019 portant mise en vigueur le règlement de visite des bateaux du Rhin",
-        "it": "Ordinanza del DATEC del 16 agosto 2019 sulla messa in vigore del regolamento per l'ispezione dei battelli del Reno"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
       "future_xml": {},
       "future_date": ""
     },
@@ -131074,28 +130634,6 @@
       "future_xml": {},
       "future_date": ""
     },
-    "0.832.311.10": {
-      "eli": "https://fedlex.data.admin.ch/eli/cc/57/903_937_963",
-      "sr": "0.832.311.10",
-      "domestic": false,
-      "is_cantonal_constitution": false,
-      "status": "inForce",
-      "status_code": "0",
-      "date_entry": "1942-07-04",
-      "date_end": "2024-06-06",
-      "date_no_longer_in_force": "2024-06-06",
-      "next_consolidation_date": "",
-      "titles": {
-        "de": "Übereinkommen Nr. 62 vom 23. Juni 1937 über Unfallverhütungsvorschriften bei Hochbauarbeiten",
-        "fr": "Convention n<sup>o</sup> 62 du 23 juin 1937 concernant les prescriptions de sécurité dans l'industrie du bâtiment",
-        "it": "Convenzione n. 62 del 23 giugno 1937 concernente le prescrizioni di sicurezza nell'industria edilizia"
-      },
-      "abbrs": {},
-      "xml": {},
-      "consolidation_date": "",
-      "future_xml": {},
-      "future_date": ""
-    },
     "0.276.197.141": {
       "eli": "https://fedlex.data.admin.ch/eli/cc/52/226_226_218",
       "sr": "0.276.197.141",
@@ -132055,6 +131593,9 @@
     "0.142.118.182",
     "0.142.118.185",
     "0.142.118.189",
+    "0.142.392.680.01",
+    "0.142.392.680.02",
+    "0.142.392.680.03",
     "0.142.397.12",
     "0.192.110.942.5",
     "0.192.120.299",
@@ -132088,6 +131629,8 @@
     "0.232.121.41",
     "0.232.142.201",
     "0.232.149.136",
+    "0.232.161",
+    "0.232.161.1",
     "0.235.233.6",
     "0.274.11",
     "0.274.111",
@@ -132123,6 +131666,7 @@
     "0.362.380.013",
     "0.362.380.018",
     "0.362.380.019",
+    "0.362.380.024",
     "0.362.380.025",
     "0.362.380.031",
     "0.362.380.032",
@@ -132135,6 +131679,7 @@
     "0.362.380.058",
     "0.362.380.059",
     "0.362.380.060",
+    "0.362.380.062",
     "0.362.380.063",
     "0.362.380.064",
     "0.362.380.068",
@@ -132144,6 +131689,7 @@
     "0.362.380.077",
     "0.362.380.082",
     "0.362.381.004",
+    "0.362.381.012",
     "0.402.268.1",
     "0.415.3",
     "0.420.513.1",
@@ -132347,6 +131893,7 @@
     "0.741.619.418.1",
     "0.741.619.454",
     "0.741.619.487.1",
+    "0.741.619.514.36",
     "0.741.619.514.81",
     "0.741.619.516.1",
     "0.741.619.649.1",
@@ -132406,6 +131953,7 @@
     "0.822.711.5",
     "0.822.712.5",
     "0.822.712.6",
+    "0.822.715.5",
     "0.822.716.8",
     "0.822.717.3",
     "0.822.722.3",
@@ -132414,6 +131962,8 @@
     "0.831.109.332.12",
     "0.831.109.349.101",
     "0.831.109.349.13",
+    "0.831.109.518.1",
+    "0.831.109.518.12",
     "0.831.109.573.12",
     "0.831.109.654.11",
     "0.831.109.741.1",
@@ -132421,6 +131971,7 @@
     "0.831.109.818.1",
     "0.831.109.818.12",
     "0.832.295.14",
+    "0.832.311.10",
     "0.836.951.4",
     "0.837.471",
     "0.854.913.61",
@@ -132432,6 +131983,7 @@
     "0.854.934.92",
     "0.916.111.311.1",
     "0.916.117.2",
+    "0.916.118.1",
     "0.916.118.11",
     "0.916.125",
     "0.916.149",
@@ -133904,6 +133456,7 @@
     "642.91",
     "642.911",
     "651",
+    "653.241.6",
     "661.0",
     "661.2",
     "662",
@@ -134178,6 +133731,8 @@
     "747.224.051.1",
     "747.224.051.2",
     "747.224.051.3",
+    "747.224.111",
+    "747.224.111.1",
     "747.224.111.2",
     "747.224.112",
     "747.224.112.1",
@@ -134185,13 +133740,16 @@
     "747.224.114.2",
     "747.224.114.3",
     "747.224.114.4",
+    "747.224.121",
     "747.224.121.1",
     "747.224.123",
     "747.224.123.1",
+    "747.224.131",
     "747.224.131.1",
     "747.224.131.2",
     "747.224.132",
     "747.224.132.1",
+    "747.224.141",
     "747.224.141.1",
     "747.224.141.2",
     "747.224.142",
@@ -134201,6 +133759,7 @@
     "747.224.151",
     "747.224.151.1",
     "747.224.213",
+    "747.224.221.1",
     "747.224.222",
     "747.224.231",
     "747.224.241",

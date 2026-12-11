@@ -216,7 +216,7 @@ def test_t4_full_cross_layer_corpus_parity_audit(
 ):
     """Full cross-layer audit: catalog <-> faults_raw <-> faults <-> summary <-> CSV <-> docs/data <-> HTML <-> Lean."""
     assert catalog_data is not None and summary_data is not None
-    assert summary_data["active_federal_total"] == catalog_data["stats"]["active_federal"] == 2137
+    assert summary_data["active_federal_total"] == catalog_data["stats"]["active_federal"] == 2130
     assert summary_data["cantonal_constitutions_excluded"] == 26
 
     _, csv_rows = faults_csv_rows
@@ -619,19 +619,19 @@ def test_t4_featured_showcase_complete_editorial_and_provenance_audit(featured_d
 
 
 def test_t4_catalog_stats_and_summary_coverage_parity(catalog_data, summary_data):
-    """Catalog E2E: active_federal (2137), cantonal constitutions excluded (26), trilingual XML coverage.
+    """Catalog E2E: active_federal (2130), cantonal constitutions excluded (26), trilingual XML coverage.
 
     The number of acts with XML is a property of the Fedlex snapshot (2,128 for ref_date
     2026-12-08 once SchKG SR 281.1 is recovered), so it is compared to the catalog, not hard-coded.
     """
     assert catalog_data is not None and summary_data is not None
     stats = catalog_data["stats"]
-    assert stats["active_federal"] == 2137
+    assert stats["active_federal"] == 2130
     assert stats["active_cantonal_constitutions"] == 26
     assert stats["active_federal_with_all3_xml"] >= 2126
     assert summary_data["acts_de"] == stats["active_federal_with_de_xml"]
     assert summary_data["acts_trilingual"] == stats["active_federal_with_all3_xml"]
-    assert summary_data["active_federal_total"] == 2137
+    assert summary_data["active_federal_total"] == 2130
     assert summary_data["cantonal_constitutions_excluded"] == 26
 
 
