@@ -4705,15 +4705,6 @@
  {
   "scope": "upcoming",
   "kind": "refToInactive",
-  "site": "SR 741.013.1 Art. 37 Abs. 1",
-  "detail": "Cites 'Art. 47 Abs. 1 SKV' -> SR 741.013 Art. 47und48, which is repealed.",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "note": "VSKV-ASTRA Art. 37 Abs. 1 cites SKV Art. 47 Abs. 1 and Art. 44 Abs. 1 Bst. a-e; from 1.1.2027 SKV Art. 47-48 are repealed and Art. 44 just refers to the ISKV (AS 2026 723)."
- },
- {
-  "scope": "upcoming",
-  "kind": "refToInactive",
   "site": "SR 784.401.11 Art. 10 Abs. 1",
   "detail": "Cites 'Artikel 57 Absatz 1 RTVG' -> SR 784.40 Art. 57, which is repealed.",
   "verdict": "confirmed",
