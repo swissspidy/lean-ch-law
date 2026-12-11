@@ -661,7 +661,7 @@ def test_joint_clause_due_now_is_a_gap(monkeypatch, tmp_path, main, noted):
     # a stage due now leaves out the act's other units; a clause due now that names this act with others
     # is among them, unchecked, unless the act's main text commences now too (then every unit is due)
     def staged(p, order, sr=None, unnamed=True, unattributed=None):
-        unattributed.append("2026-01-01")
+        unattributed.append(("2026-01-01", "9", ""))
         return [("2026-01-01", "5", "")]
     monkeypatch.setattr(cc, "staged_units", staged)
     monkeypatch.setattr(cc, "main_commencement", lambda p: main)
@@ -670,6 +670,20 @@ def test_joint_clause_due_now_is_a_gap(monkeypatch, tmp_path, main, noted):
     after = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt.", "2/c": "Neu."}}}
     step = _check_step(monkeypatch, tmp_path, mods, before, after)
     assert any("commencing now are named together" in n for n in step["skipped"]) == noted
+
+
+def test_joint_clause_commencing_later_is_not_checked_now(monkeypatch, tmp_path):
+    # "Artikel 4 des Gesetzes A sowie Artikel 8 des Gesetzes B treten am 1. Januar 2027 in Kraft": Art. 4
+    # may be this act's, so its amendment is not due at this step and an unchanged Art. 4 is no fault
+    def staged(p, order, sr=None, unnamed=True, unattributed=None):
+        unattributed += [("2027-01-01", "4", ""), ("2027-01-01", "8", "")]
+        return []
+    monkeypatch.setattr(cc, "staged_units", staged)
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. c", {"c": "Neu."})}
+    unchanged = {"de": {"4": {"2/intro": "Es gilt:", "2/a": "Alt."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, unchanged, unchanged)
+    assert not cc.step_findings(step)
+    assert any("commencing later are named together" in n for n in step["skipped"])
 
 
 def test_missing_item_is_not_found_in_an_untouched_list(monkeypatch, tmp_path):
@@ -779,7 +793,7 @@ def test_commencement_clause_naming_its_act(tmp_path):
     assert not cc.staging_applies(p, "100.1")
     unattributed = []
     assert cc.staged_units(p, [], "100.1", False, unattributed) == [("2028-01-01", "5", "2")]
-    assert unattributed == ["2029-01-01"]
+    assert unattributed == [("2029-01-01", "7", "")]
     assert cc.staged_units(p, [], "200.2", False) == []
     assert cc.staged_units(p, [], "300.3", False) == []
     # clauses that share a container: each takes the acts of its own footnotes, not of its neighbours
@@ -835,6 +849,24 @@ def test_consolidation_mutants_never_write_into_a_linked_cache(monkeypatch, tmp_
     with pytest.raises(SystemExit) as e:
         mc.main()
     assert e.value.code == 2
+
+
+def test_consolidation_mutants_write_only_the_file_checked(monkeypatch, tmp_path):
+    # the report goes to the file that was checked, never through a link put in its place
+    import mutate_consolidations as mc
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
+    out = tmp_path / "report.json"
+    assert mc.write_report(out, {"results": []}) is None
+    assert json.loads(out.read_text()) == {"results": []}
+    out.write_text("x" * 100)  # a longer earlier report is replaced, not overwritten in part
+    assert mc.write_report(out, {"results": []}) is None and json.loads(out.read_text()) == {"results": []}
+    victim = tmp_path / "victim.json"
+    victim.write_text("keep")
+    out.unlink()
+    out.symlink_to(victim)
+    assert mc.write_report(out, {"results": []}) is not None
+    assert victim.read_text() == "keep"
 
 
 def test_consolidation_mutants_need_a_compared_language(monkeypatch):

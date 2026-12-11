@@ -26,6 +26,7 @@ import functools
 import json
 import os
 import re
+import stat
 import sys
 from pathlib import Path
 
@@ -49,13 +50,13 @@ def _install_memos():
 
     @functools.lru_cache(maxsize=None)
     def staged(p, order, sr, unnamed):
-        unattributed: list[str] = []
-        return base_staged(p, list(order), sr, unnamed, unattributed), tuple(unattributed)
+        joint: list[tuple[str, str, str]] = []
+        return base_staged(p, list(order), sr, unnamed, joint), tuple(joint)
 
     def staged_units(p, order, sr=None, unnamed=True, unattributed=None):
-        units, dates = staged(p, tuple(order), sr, unnamed)
+        units, joint = staged(p, tuple(order), sr, unnamed)
         if unattributed is not None:
-            unattributed.extend(dates)
+            unattributed.extend(joint)
         return copy.deepcopy(units)
     cc.staged_units = staged_units
 
@@ -199,6 +200,31 @@ def unsafe_out(out: Path) -> str | None:
     return None
 
 
+def write_report(out: Path, report: dict) -> str | None:
+    """Write the report to `out`, bound to the file checked: it is opened first (never through a final
+    symlink), then checked again by name, and written only if the name still leads to that very file.
+    Returns why it was not written, or None."""
+    try:
+        fd = os.open(out, os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o644)
+    except OSError as e:
+        return f"cannot open: {e.strerror}"
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink > 1:
+            return "not a plain file of its own"
+        if why := unsafe_out(out):
+            return why
+        try:
+            same = os.path.samestat(st, os.stat(out))
+        except OSError:
+            same = False
+        if not same:
+            return "the name was redirected while the report was written"
+        f.truncate(0)
+        f.write(json.dumps(report, ensure_ascii=False, indent=1))
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--future", action="store_true", help="use every scheduled future step, not only the configured")
@@ -275,11 +301,9 @@ def main():
         print(f"NO MUTANTS {u}")
     for e in errors:
         print(f"ERROR {e}", file=sys.stderr)
-    if args.out:
-        if why := unsafe_out(Path(args.out)):  # again: links may have changed during the run
-            sys.exit(f"--out not written: {why}")
-        Path(args.out).write_text(json.dumps({"results": results, "errors": errors, "no_mutants": unexercised},
-                                             ensure_ascii=False, indent=1))
+    if args.out and (why := write_report(Path(args.out), {"results": results, "errors": errors,
+                                                           "no_mutants": unexercised})):
+        sys.exit(f"--out not written: {why}")
     if not results:
         sys.exit("no mutants: no clean step to mutate")
     sys.exit(1 if survivors or errors else 0)

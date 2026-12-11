@@ -621,7 +621,7 @@ def clause_acts(e: ET.Element) -> set[str]:
 
 
 def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed: bool = True,
-                 unattributed: list[str] | None = None) -> list[tuple[str, str, str]]:
+                 unattributed: list[tuple[str, str, str]] | None = None) -> list[tuple[str, str, str]]:
     """(date, article, path) for the provisions an amending act puts into force at a date of their own
     ("Diese Verordnung tritt wie folgt in Kraft: a. die Artikel … und 118c Absatz 3 am 1. Januar 2028;
     b. die übrigen Bestimmungen am 1. Januar 2027"). Path "" is the whole article; `order` (the article
@@ -629,7 +629,8 @@ def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed
 
     With `sr`, only the clauses that concern the act `sr`: those that name it alone in a footnote, and,
     if `unnamed`, those that name no act. A clause that names it with other acts ("Artikel 2 … BVV 3 sowie
-    Artikel 15 … FZV treten am …") cannot be split between them: its dates go to `unattributed`."""
+    Artikel 15 … FZV treten am …") cannot be split between them: its (date, article, path) go to
+    `unattributed`, all of them, as they may be this act's."""
     root = ET.parse(oc_path).getroot()
     out: list[tuple[str, str, str]] = []
     scanned = (A + "p", A + "blockList", A + "paragraph", A + "content")
@@ -650,8 +651,9 @@ def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed
                 clause = next((c for c, t in reversed(inner) if m.group(0) in t), e)
                 named = clause_acts(clause)
                 if named - {sr}:
-                    if sr in named and unattributed is not None and date not in unattributed:
-                        unattributed.append(date)
+                    if sr in named and unattributed is not None:
+                        unattributed += [(date, a, p) for a, p in commenced_units(m.group(1), order)
+                                         if (date, a, p) not in unattributed]
                     continue
                 if not named and not unnamed:
                     continue
@@ -1081,17 +1083,18 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
             # a commencement clause names articles without saying of which act: it is applied only when the
             # act's main text amends this act alone (amendments of other acts in its annex are not named there)
             # a clause that names this act in a footnote speaks of it even in an act amending several
-            unattributed: list[str] = []
+            unattributed: list[tuple[str, str, str]] = []
             staged = staged_units(ocp, order, sr, staging_applies(ocp, sr), unattributed)
-            if any(d > nxt for d in unattributed):
+            if any(d > nxt for d, _, _ in unattributed):
                 step["skipped"].append(f"{lang}: provisions of {oc[len(FEDLEX):]} commencing later are named "
                                        f"together with other acts: not told apart")
-            later = [(a, p) for d, a, p in staged if d > nxt]
+            # what a joint clause puts into force later may be this act's: left out of this step, unchecked
+            later = [(a, p) for d, a, p in staged + unattributed if d > nxt]
             # a later stage of an act whose other provisions commenced before: only that stage's units
             now = [(a, p) for d, a, p in staged if d == nxt]
             main = main_commencement(ocp) if now else None
             only = now if main and main < nxt else None
-            if only is not None and nxt in unattributed:
+            if only is not None and any(d == nxt for d, _, _ in unattributed):
                 # a joint clause due now is not among `only`: its units go unchecked, so say so
                 step["skipped"].append(f"{lang}: provisions of {oc[len(FEDLEX):]} commencing now are named "
                                        f"together with other acts: not told apart")
