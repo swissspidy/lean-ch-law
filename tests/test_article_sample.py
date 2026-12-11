@@ -92,3 +92,34 @@ def test_summarize_skips_unreviewed_articles():
     out = A.summarize(_sample(5), [{"i": 0, "sr": "1", "part": "", "num": "0", "defects": [], "note": ""}], [])
     assert out["reviewed"] == 1 and out["any_defect"]["count"] == 0
     assert out["detector_recall"]["share"] is None
+
+
+def test_summarize_applies_recheck():
+    sample = _sample(6)
+    d = lambda sig: {"category": "parity", "significance": sig, "langs": ["fr"], "note": "x"}
+    reviews = [{"i": i, "sr": "1", "part": "", "num": str(i), "defects": [], "note": ""} for i in range(6)]
+    reviews[0]["defects"] = [d("substantive")]  # second review: minor -> counts as minor
+    reviews[1]["defects"] = [d("minor")]  # second review: clean -> dropped
+    reviews[2]["defects"] = [d("editorial")]  # not rechecked -> kept
+    second = [{"i": 0, "defects": [d("minor")]}, {"i": 1, "defects": []},
+              {"i": 3, "defects": [d("minor")]}, {"i": 4, "defects": []}]
+    out = A.summarize(sample, reviews, [], {"reviews": second})
+    assert out["any_defect"]["count"] == 2 and out["non_editorial"]["count"] == 1
+    assert out["substantive"]["count"] == 0
+    assert out["recheck"] == {"first_defective_rechecked": 2, "held": 1, "first_clean_rechecked": 2,
+                              "second_found_defect": [3], "second_found_non_editorial": [3]}
+    # half of the rechecked clean articles had a defect: 2 + 0.5 * 3 clean articles
+    assert out["adjusted"]["any_defect"]["count"] == 3.5
+    assert {x["site"] for x in out["defects"]} == {"SR 1 Art. 0", "SR 1 Art. 2"}
+    capped = [x for x in out["defects"] if x["site"] == "SR 1 Art. 0"][0]
+    assert capped["significance"] == "minor" and capped["first_significance"] == "substantive"
+
+
+def test_rechecks_cover_every_first_defect():
+    if not REVIEWS or not A.RECHECKS.exists():
+        pytest.skip("no rechecks yet")
+    rc = json.loads(A.RECHECKS.read_text(encoding="utf-8"))
+    defective = sorted(r["i"] for r in REVIEWS if r["defects"])
+    assert rc["first_defective"] == defective
+    assert {r["i"] for r in rc["reviews"]} == set(defective) | set(rc["first_clean"])
+    assert not set(rc["first_clean"]) & set(defective)

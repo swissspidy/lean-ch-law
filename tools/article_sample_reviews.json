@@ -2145,7 +2145,10 @@
      "fr",
      "it"
     ],
-    "note": "Refers to the Verordnung vom 12. Dez. 1996 über Taggelder und Vergütungen der Mitglieder ausserparlamentarischer Kommissionen (SR 172.311), repealed since 2010, with no pointer to the successor rules (RVOV, SR 172.010.1, Art. 8l ff.)."
+    "note": "Refers to the Verordnung vom 12. Dez. 1996 über Taggelder und Vergütungen der Mitglieder ausserparlamentarischer Kommissionen (SR 172.311), repealed since 2010, with no pointer to the successor rules (RVOV, SR 172.010.1, Art. 8l ff.).",
+    "detected_by": [
+     "refToInactive"
+    ]
    }
   ],
   "note": "SR 172.311 confirmed repealed in catalog; IT footnote shows the repeal (RU 2009 6137) but none of the versions names the successor rules."
@@ -2972,7 +2975,10 @@
     "note": "Para. 1 let. a FR ends the ordinance title with the stray fragment 'diplôme fédéral de médecine'."
    }
   ],
-  "note": "Cited 2001 ordinance repealed but footnote points to successor SR 811.112.0. Lists b-d and years of practice identical."
+  "note": "Cited 2001 ordinance repealed but footnote points to successor SR 811.112.0. Lists b-d and years of practice identical.",
+  "unmatched_findings": {
+   "refToRepealedAct": "The finding is the citation of the repealed 2001 ordinance, which Fedlex footnotes with its successor (known, so not a defect under the protocol); the defect recorded here is a different one."
+  }
  },
  {
   "i": 317,

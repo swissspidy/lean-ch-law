@@ -5,51 +5,102 @@
  "sample_size": 400,
  "reviewed": 400,
  "any_defect": {
-  "count": 54,
-  "share": 0.135,
+  "count": 50,
+  "share": 0.125,
   "ci95": [
-   0.105,
-   0.172
+   0.0961,
+   0.161
   ],
   "articles_in_frame": [
-   7493,
-   12277
+   6861,
+   11495
   ]
  },
  "non_editorial": {
-  "count": 31,
-  "share": 0.0775,
+  "count": 28,
+  "share": 0.07,
   "ci95": [
-   0.0551,
-   0.1079
+   0.0489,
+   0.0993
   ],
   "articles_in_frame": [
-   3936,
-   7703
+   3489,
+   7089
   ]
  },
  "substantive": {
-  "count": 3,
-  "share": 0.0075,
+  "count": 1,
+  "share": 0.0025,
   "ci95": [
-   0.0026,
-   0.0218
+   0.0004,
+   0.014
   ],
   "articles_in_frame": [
-   182,
-   1557
+   32,
+   1001
   ]
  },
  "detector_recall": {
-  "defective_articles": 54,
-  "with_detector_finding": 2,
-  "share": 0.037,
+  "defective_articles": 50,
+  "with_detector_finding": 1,
+  "share": 0.02,
   "ci95": [
-   0.0102,
-   0.1254
+   0.0035,
+   0.105
   ]
  },
- "review_missed_detector_finding": [],
+ "detector_recall_non_editorial": {
+  "defective_articles": 28,
+  "with_detector_finding": 1,
+  "share": 0.0357,
+  "ci95": [
+   0.0063,
+   0.1771
+  ]
+ },
+ "findings_at_sampled_articles": [
+  {
+   "site": "SR 732.16 Art. 18",
+   "kind": "refToInactive",
+   "review": "confirmed",
+   "matched": true,
+   "note": ""
+  },
+  {
+   "site": "SR 822.116 Art. 1",
+   "kind": "refToRepealedAct",
+   "review": "known",
+   "matched": false,
+   "note": "The finding is the citation of the repealed 2001 ordinance, which Fedlex footnotes with its successor (known, so not a defect under the protocol); the defect recorded here is a different one."
+  }
+ ],
+ "recheck": {
+  "first_defective_rechecked": 54,
+  "held": 50,
+  "first_clean_rechecked": 40,
+  "second_found_defect": [
+   90,
+   102,
+   286,
+   288,
+   393
+  ],
+  "second_found_non_editorial": [
+   393
+  ]
+ },
+ "adjusted": {
+  "any_defect": {
+   "count": 93.2,
+   "share": 0.2331,
+   "articles_in_frame": 16642
+  },
+  "non_editorial": {
+   "count": 36.6,
+   "share": 0.0916,
+   "articles_in_frame": 6541
+  }
+ },
  "defects": [
   {
    "site": "SR 116 Art. 1",
@@ -204,15 +255,6 @@
    "note": "FR para 4 says 'La note d'expérience correspond à la moyenne ... des 8 notes semestrielles'; should be the grade for vocational-knowledge teaching (DE 'Note für den Unterricht in den Berufskenntnissen'), contradicting para 3."
   },
   {
-   "site": "SR 412.101.220.36 Art. 1",
-   "category": "parity",
-   "significance": "minor",
-   "langs": [
-    "fr"
-   ],
-   "note": "Let. b: FR 'zones de protection de la forêt' vs DE 'Naturschutzgebieten' / IT 'aree naturali protette' (nature reserves)."
-  },
-  {
    "site": "SR 412.101.220.50 Art. 23",
    "category": "parity",
    "significance": "minor",
@@ -251,11 +293,12 @@
   {
    "site": "SR 414.133.2 Art. 1",
    "category": "parity",
-   "significance": "substantive",
+   "significance": "minor",
    "langs": [
     "it"
    ],
-   "note": "Para. 3 IT adds a sentence absent in DE/FR: 'Il vicepresidente per l'educazione emana un regolamento per i programmi di studi dottorali.' (regulatory competence only in IT)."
+   "note": "Para. 3 IT adds a sentence absent in DE/FR: 'Il vicepresidente per l'educazione emana un regolamento per i programmi di studi dottorali.' (regulatory competence only in IT).",
+   "first_significance": "substantive"
   },
   {
    "site": "SR 415.01 Art. 39",
@@ -356,7 +399,10 @@
     "fr",
     "it"
    ],
-   "note": "Refers to the Verordnung vom 12. Dez. 1996 über Taggelder und Vergütungen der Mitglieder ausserparlamentarischer Kommissionen (SR 172.311), repealed since 2010, with no pointer to the successor rules (RVOV, SR 172.010.1, Art. 8l ff.)."
+   "note": "Refers to the Verordnung vom 12. Dez. 1996 über Taggelder und Vergütungen der Mitglieder ausserparlamentarischer Kommissionen (SR 172.311), repealed since 2010, with no pointer to the successor rules (RVOV, SR 172.010.1, Art. 8l ff.).",
+   "detected_by": [
+    "refToInactive"
+   ]
   },
   {
    "site": "SR 742.211 Art. 52",
@@ -450,15 +496,6 @@
    "note": "Para 1: typo '(art. 77) ein secondo luogo' for 'e in secondo luogo'."
   },
   {
-   "site": "SR 812.214.4 Art. 14",
-   "category": "parity",
-   "significance": "minor",
-   "langs": [
-    "it"
-   ],
-   "note": "Para. 3 IT says the livestock holders find that they themselves notified incorrect usage data ('constatino di aver notificato dati ... inesatti'); DE/FR: incorrect consumption data were reported (by the vet) for their holding."
-  },
-  {
    "site": "SR 814.812.34 Art. 12",
    "category": "reference",
    "significance": "minor",
@@ -472,11 +509,12 @@
   {
    "site": "SR 814.812.35 Art. 12",
    "category": "parity",
-   "significance": "substantive",
+   "significance": "minor",
    "langs": [
     "it"
    ],
-   "note": "IT 'sia per ... sia per' (a permit for both horticulture and herbicides in special areas) vs DE 'oder' / FR 'soit ... soit' (a permit for one or the other)."
+   "note": "IT 'sia per ... sia per' (a permit for both horticulture and herbicides in special areas) vs DE 'oder' / FR 'soit ... soit' (a permit for one or the other).",
+   "first_significance": "substantive"
   },
   {
    "site": "SR 818.101.1 Art. 97",
@@ -495,15 +533,6 @@
     "fr"
    ],
    "note": "Para. 1 let. a FR ends the ordinance title with the stray fragment 'diplôme fédéral de médecine'."
-  },
-  {
-   "site": "SR 831.10 Art. 29sexies",
-   "category": "parity",
-   "significance": "minor",
-   "langs": [
-    "it"
-   ],
-   "note": "Para. 3 IT ends the splitting period when 'il coniuge più anziano' (the older spouse) reaches reference age; DE/FR say the first spouse to reach it ('der erste Ehegatte', 'le premier des conjoints'). These differ for transitional-generation women with a lower reference age."
   },
   {
    "site": "SR 831.301 Art. 6",
@@ -531,15 +560,6 @@
     "fr"
    ],
    "note": "FR says the contribution 'couvre partiellement' the costs; DE/IT (text revised 2002, FR without amendment footnote) say it covers the costs, with no 'partially'."
-  },
-  {
-   "site": "SR 837.02 Art. 36",
-   "category": "wording",
-   "significance": "editorial",
-   "langs": [
-    "it"
-   ],
-   "note": "IT footnote on 'fondo di compensazione' reads 'Di detta mod. é tenuto conto in tutto i testo' (should be 'è tenuto conto in tutto il testo')."
   },
   {
    "site": "SR 916.310 Art. 74",

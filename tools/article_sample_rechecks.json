@@ -1,0 +1,1431 @@
+{
+ "seed": 20261212,
+ "about": "Second blind review of every article the first review found defective and of 40 drawn at random from those it found clean, mixed so the reviewer could not tell them apart.",
+ "first_defective": [
+  0,
+  7,
+  10,
+  11,
+  25,
+  35,
+  42,
+  43,
+  62,
+  73,
+  92,
+  104,
+  108,
+  112,
+  115,
+  128,
+  132,
+  144,
+  146,
+  157,
+  159,
+  168,
+  169,
+  180,
+  187,
+  205,
+  206,
+  210,
+  230,
+  248,
+  249,
+  261,
+  267,
+  270,
+  271,
+  276,
+  278,
+  291,
+  301,
+  302,
+  314,
+  316,
+  320,
+  324,
+  336,
+  337,
+  350,
+  359,
+  362,
+  376,
+  386,
+  387,
+  389,
+  396
+ ],
+ "first_clean": [
+  8,
+  39,
+  50,
+  54,
+  56,
+  58,
+  75,
+  76,
+  83,
+  90,
+  102,
+  135,
+  155,
+  158,
+  166,
+  173,
+  178,
+  183,
+  195,
+  200,
+  215,
+  220,
+  252,
+  272,
+  286,
+  288,
+  289,
+  298,
+  319,
+  325,
+  330,
+  341,
+  344,
+  364,
+  370,
+  375,
+  381,
+  384,
+  390,
+  393
+ ],
+ "reviews": [
+  {
+   "i": 0,
+   "sr": "116",
+   "part": "",
+   "num": "1",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Cites Art. 18 Abs. 2 ArG (SR 822.11) for the number of cantonal public holidays; since the 1998 revision (in force 1.8.2000) Art. 18 Abs. 2 concerns shifting the Sunday-work period and the holiday rule is Art. 20a Abs. 1 ArG."
+    }
+   ],
+   "note": "Rest of text agrees in DE/FR/IT."
+  },
+  {
+   "i": 7,
+   "sr": "142.201",
+   "part": "",
+   "num": "52",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "'des Militärstrafgesetzes von 13. Juni 1927' should read 'vom 13. Juni 1927'."
+    }
+   ],
+   "note": "Checked AIG 18, 21, 22, 30 Abs. 1 Bst. l; AsylG 43; StGB 66a/66abis; MStG 49a/49abis: all exist and fit. IT let. d ends with '.' (punctuation, ignored)."
+  },
+  {
+   "i": 8,
+   "sr": "142.201",
+   "part": "",
+   "num": "71b",
+   "defects": [],
+   "note": "Checked VZAE 71a Abs. 1, Annex 3, V-GSG Art. 17 Abs. 1, FZA and UK citizens' rights agreement SRs. IT let. a gives only 'ALC' without full title (style). Amendment footnote dates consistent."
+  },
+  {
+   "i": 10,
+   "sr": "142.201",
+   "part": "",
+   "num": "83a",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "substantive",
+     "langs": [
+      "it"
+     ],
+     "note": "IT para. 1 still has a different (older) rule: cantonal authorities 'impongono senza formalità' departure from Switzerland (and forced return if needed) to foreigners already removed by a Schengen state; DE/FR (version of 6 May 2026): cantonal authorities 'können/peuvent' deport to the home or origin state under Directive 2001/40/EC when a final Schengen removal decision finds the entry conditions of Art. 6(1) SBC not met."
+    },
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "IT amendment footnote dates the ordinance 'O del 12 giu. 2005'; should be 12 June 2015 (as DE/FR and RU 2015 1849)."
+    }
+   ],
+   "note": "Directive/decision citations and Schengen Borders Code footnotes consistent; FR footnote missing ')' ignored."
+  },
+  {
+   "i": 11,
+   "sr": "142.204",
+   "part": "",
+   "num": "34b",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "fr"
+     ],
+     "note": "Para. 2: 'du Conseil du l’UE' should read 'du Conseil de l’UE'."
+    },
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Heading 'Conclusione di trattati internazionali legati codice dei visti' is missing 'al' ('legati al codice dei visti')."
+    }
+   ],
+   "note": "Visa Code paragraph numbering (5a/5bis, 2d/2quinquies, 1a/1bis, 2a/2bis, 25a/25bis) corresponds between languages. Art. 1 Abs. 4 Bst. c VEV and RVOG 7a exist. IT para. 2 let. a 'riammissione di propri cittadini' vs DE/FR 'illegal aufhältige Personen' – looser translation, not recorded."
+  },
+  {
+   "i": 25,
+   "sr": "172.121",
+   "part": "",
+   "num": "4",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Date of entry into force given as '24 gennaio 1990' (the date of the Federal Council decision); DE/FR give 1 January 1990."
+    }
+   ],
+   "note": "Repealed decrees and footnotes otherwise consistent."
+  },
+  {
+   "i": 35,
+   "sr": "173.110",
+   "part": "",
+   "num": "51",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Para. 1: 'Il valore litigioso à determinato' should read 'è determinato'."
+    }
+   ],
+   "note": "Content of let. a–d and paras. 2–4 matches across languages."
+  },
+  {
+   "i": 39,
+   "sr": "173.712.24",
+   "part": "",
+   "num": "6",
+   "defects": [],
+   "note": "Short organisational article; DE/FR/IT agree."
+  },
+  {
+   "i": 42,
+   "sr": "195.1",
+   "part": "",
+   "num": "65",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Cites Art. 4 of the federal act of 24 March 2000 on processing personal data in the FDFA; that act was replaced by the act of 18 Dec 2020 (SR 235.2), whose Art. 4 concerns disclosure to third parties (statistics now Art. 29 Abs. 1 Bst. d)."
+    }
+   ],
+   "note": "BStatG and RHG Art. 15 Abs. 1 fit. IT space before final '.' (punctuation, ignored)."
+  },
+  {
+   "i": 43,
+   "sr": "210",
+   "part": "",
+   "num": "100",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "IT amendment footnote dates the LF '28 set. 2019'; it is the LF of 28 Sept. 2018 (AS/RO/RU 2019 3813), as in DE/FR."
+    }
+   ],
+   "note": "IT 'al più tardi tre mesi dopo' equivalent to 'innerhalb von drei Monaten'."
+  },
+  {
+   "i": 50,
+   "sr": "211.423.1",
+   "part": "",
+   "num": "13",
+   "defects": [],
+   "note": "DE/FR/IT agree on November notice, 31 December deletion, second-preceding year."
+  },
+  {
+   "i": 54,
+   "sr": "220",
+   "part": "",
+   "num": "135",
+   "defects": [],
+   "note": "Items 1-2 agree in DE/FR/IT; ZPO footnote consistent."
+  },
+  {
+   "i": 56,
+   "sr": "220",
+   "part": "",
+   "num": "301",
+   "defects": [],
+   "note": "Cites ZPO (SR 272), in force; consistent."
+  },
+  {
+   "i": 58,
+   "sr": "220",
+   "part": "",
+   "num": "505",
+   "defects": [],
+   "note": "Six months, semester interest, annual amortisation and duties agree in all languages."
+  },
+  {
+   "i": 62,
+   "sr": "221.213.11",
+   "part": "",
+   "num": "21",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Para. 2: 'indipendentemente da una procedura di consultazione' should be 'contestazione' (DE Anfechtungsverfahren, FR procédure de contestation)."
+    }
+   ],
+   "note": "ZPO 201 and 208 exist and fit."
+  },
+  {
+   "i": 73,
+   "sr": "232.141",
+   "part": "",
+   "num": "40",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Para. 5bis refers to the translation 'nach den Absätzen 1 und 2' / 'al. 1 et 2' / 'capoversi 1 e 2', but para. 2 (which dealt with the translation) was repealed with effect from 1 Jan. 2017; the reference to para. 2 is stale."
+    }
+   ],
+   "note": "16-month deadline and other content agree."
+  },
+  {
+   "i": 75,
+   "sr": "232.141",
+   "part": "",
+   "num": "127d",
+   "defects": [],
+   "note": "Art. 127b para. 1 let. b, 127e and PatG Art. 140n para. 1 let. a/b exist and fit. DE 'Art 140n' lacks the period after 'Art' (punctuation slip, ignored)."
+  },
+  {
+   "i": 76,
+   "sr": "232.141",
+   "part": "",
+   "num": "127k",
+   "defects": [],
+   "note": "Cites Art. 127b Abs. 1 Bst. b PatV and Art. 140n Abs. 1 Bst. a/b PatG: exist and fit. List skips j (usual). DE Bst. p writes '(Art 140n' without the abbreviation dot (in XML) - punctuation slip, ignored. FR Abs. 4 lacks the amendment footnote - footnote only."
+  },
+  {
+   "i": 83,
+   "sr": "311.0",
+   "part": "",
+   "num": "179bis",
+   "defects": [],
+   "note": "Penalty (3 years or monetary penalty, on complaint) agrees. Footnotes differ (FR cites 2021 harmonisation, AS page 319 vs 327) - footnote history only."
+  },
+  {
+   "i": 90,
+   "sr": "312.0",
+   "part": "",
+   "num": "374",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Heading 'Voraussetzungen undVerfahren' is missing a space (present in XML)."
+    }
+   ],
+   "note": "StGB 19 Abs. 4, 59–61, 63, 64, 67, 67b, 67e, 263 exist. FR/IT consistent."
+  },
+  {
+   "i": 92,
+   "sr": "314.1",
+   "part": "",
+   "num": "9",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Para. 2 let. i: FR 'confisqués' (confiscated) where DE 'sichergestellten' / IT 'messi al sicuro' (provisionally seized) – different legal concept in the reflection-period form."
+    }
+   ],
+   "note": "OBG Art. 7 fits para. 3. Thirty days consistent."
+  },
+  {
+   "i": 102,
+   "sr": "360.1",
+   "part": "",
+   "num": "4",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "fr"
+     ],
+     "note": "FR footnotes to let. b, h, i, j read 'en vigueur depuis le 1erer juin 2022' (literal in XML: <sup>er</sup>er); should be '1er juin 2022'."
+    }
+   ],
+   "note": "Cites Art. 4 ZentG (SR 360) and BWIS/LMSI (SR 120): exist and fit. DE/FR/IT lists a-j agree. 'Untersuchungsrichter' listed as an example only."
+  },
+  {
+   "i": 104,
+   "sr": "362.0",
+   "part": "",
+   "num": "5",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Para. 2 cites 'Art. 21 Abs. 5 der VOSTRA-Verordnung vom 29. September 2006 (SR 331)'; that ordinance has been replaced by the StReV of 19 Oct. 2022 (now SR 331), whose Art. 21 has no para. 5 and deals with data structure of judgments; the reference should point to the current StReV provision."
+    },
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "IT amendment footnotes (paras. 1 and 3) date the ordinance '19 nov. 2022'; it is of 19 Oct. 2022 (as DE/FR)."
+    }
+   ],
+   "note": "Rest of content agrees across languages."
+  },
+  {
+   "i": 108,
+   "sr": "412.101.220.17",
+   "part": "",
+   "num": "19",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "FR para. 4 begins 'La note d'expérience correspond à la moyenne ... des 8 notes semestrielles'; it should be the note for the teaching of vocational knowledge ('note de l'enseignement des connaissances professionnelles'), as in DE/IT; as written it contradicts para. 3."
+    }
+   ],
+   "note": "Weightings 40/20/20/20 and pass conditions agree."
+  },
+  {
+   "i": 112,
+   "sr": "412.101.220.36",
+   "part": "",
+   "num": "1",
+   "defects": [],
+   "note": "Job profile; FR let. b 'zones de protection de la forêt' vs DE 'Naturschutzgebieten'/IT 'aree naturali protette' looks like a translation slip (nature reserves), but a descriptive profile without legal consequence; left in note."
+  },
+  {
+   "i": 115,
+   "sr": "412.101.220.50",
+   "part": "",
+   "num": "23",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Heading 'SchweizerischeKommission' is missing a space (present in XML)."
+    },
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Para. 1 let. d: FR '1 représentant des partenaires sociaux' (one in total) vs DE 'je einer Vertreterin oder einem Vertreter der Sozialpartner' / IT 'un rappresentante di ognuna delle parti sociali' (one per social partner)."
+    }
+   ],
+   "note": "Other composition numbers (7–9, at least 1) match."
+  },
+  {
+   "i": 128,
+   "sr": "412.101.221.38",
+   "part": "",
+   "num": "18",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "DE para. 1 let. b 'Verord-nung' contains a stray hyphen (present in the XML); should read 'Verordnung'."
+    }
+   ],
+   "note": "23 h, 30 min, weightings 15/55/15/15 agree; SR 412.101.241 in force and fits."
+  },
+  {
+   "i": 132,
+   "sr": "412.101.221.60",
+   "part": "",
+   "num": "5",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "DE para. 5 'Mass-nahmen' contains a stray hyphen (present in the XML); should read 'Massnahmen'."
+    }
+   ],
+   "note": "ArGV 5 Art. 4 para. 1 and Art. 4a para. 1 exist and fit."
+  },
+  {
+   "i": 135,
+   "sr": "412.101.221.66",
+   "part": "",
+   "num": "8",
+   "defects": [],
+   "note": "Art. 4 exists. Lists match."
+  },
+  {
+   "i": 144,
+   "sr": "414.133.2",
+   "part": "",
+   "num": "1",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "IT para. 3 has an extra second sentence ('Il vicepresidente per l'educazione emana un regolamento per i programmi di studi dottorali.') absent from DE/FR."
+    }
+   ],
+   "note": "Arts. 15 para. 4, 16 para. 1, 18 para. 3 exist and fit (VP tasks)."
+  },
+  {
+   "i": 146,
+   "sr": "415.01",
+   "part": "",
+   "num": "39",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "FR al. 2 says 'Le certificat peut être recouvré' while the article (and DE/IT) concern the recognition ('Anerkennung'/'riconoscimento'); should read 'La reconnaissance peut être recouvrée'."
+    }
+   ],
+   "note": "Art. 35 SpoFöV cited: duties of ESA cadres, fits. Validity period (end of second following calendar year) agrees."
+  },
+  {
+   "i": 155,
+   "sr": "432.30",
+   "part": "",
+   "num": "28",
+   "defects": [],
+   "note": "Cites Art. 6 and Art. 16 Abs. 1 MSG: exist and fit."
+  },
+  {
+   "i": 157,
+   "sr": "442.123",
+   "part": "",
+   "num": "9",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Para. 2 omits 'additional' (DE 'zusätzlichen', IT 'supplementari'): FR reads as if only the para. 2 criteria apply to joint acquisitions."
+    }
+   ],
+   "note": "DE para. 2 'zusammen mit Drittinstitution' lacks an article (minor grammar, not recorded). IT para. 1 let. c paraphrases ('opportunità in relazione all’inserimento') – noted, not recorded."
+  },
+  {
+   "i": 158,
+   "sr": "442.128",
+   "part": "",
+   "num": "4",
+   "defects": [],
+   "note": "10 000 visitors and conditions a-e agree."
+  },
+  {
+   "i": 159,
+   "sr": "443.122",
+   "part": "",
+   "num": "28",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Al. 2: DE 'lässt es die Gesuche ... begutachten' and IT 'sottopone per perizia' make expert review mandatory when the BAK lacks expertise; FR (amended 18.11.2020, footnote in FR only) says 'l'OFC peut faire examiner' (discretionary)."
+    }
+   ],
+   "note": "Cites Art. 19-25: exist (further training). IT 3a 'formazione continua all'estero' adds 'abroad' - the programmes are international, so not recorded."
+  },
+  {
+   "i": 166,
+   "sr": "455.1",
+   "part": "",
+   "num": "96",
+   "defects": [],
+   "note": "2/10 years agree."
+  },
+  {
+   "i": 168,
+   "sr": "455.1",
+   "part": "",
+   "num": "225a",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Abs. 3: DE/FR refer to holdings authorised at the entry into force of 'this amendment' (23.10.2013 amendment, in force 1.1.2014); IT says 'prima dell'entrata in vigore della presente ordinanza' (the 2008 ordinance)."
+    }
+   ],
+   "note": "Cites Art. 101/102 as amended 2013 on purpose (transitional). FR let. c (amended 2018, FR only) drops 'à titre professionnel' but refers to art. 102 al. 5 which contains it - noted, not recorded."
+  },
+  {
+   "i": 169,
+   "sr": "455.110.2",
+   "part": "",
+   "num": "8",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Heading 'Betrieb undWartung' is missing a space (present in XML)."
+    }
+   ],
+   "note": "Two years / three years consistent."
+  },
+  {
+   "i": 173,
+   "sr": "510.626",
+   "part": "",
+   "num": "27",
+   "defects": [],
+   "note": "Consistent. IT footnote lacks 'all.' (footnote, not recorded)."
+  },
+  {
+   "i": 178,
+   "sr": "512.271.1",
+   "part": "",
+   "num": "20",
+   "defects": [],
+   "note": "Header gluing ('Tageindividuelles', 'derFlugstunden', 'Bedarf,jedoch') comes from <br/> in the XML: extraction artifact. Figures (46, 12, 20) consistent."
+  },
+  {
+   "i": 180,
+   "sr": "513.74",
+   "part": "",
+   "num": "6",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Para. 3: 'Il comandate di truppa' should read 'comandante'."
+    }
+   ],
+   "note": "FR 'décision' vs 'Bewilligung' – same meaning."
+  },
+  {
+   "i": 183,
+   "sr": "516.41",
+   "part": "",
+   "num": "27",
+   "defects": [],
+   "note": "Entry into force 1.1.2018 in all languages."
+  },
+  {
+   "i": 187,
+   "sr": "531.215.11",
+   "part": "",
+   "num": "5",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "substantive",
+     "langs": [
+      "it"
+     ],
+     "note": "IT refers to thresholds in 'allegati 1–5'; DE/FR 'Anhänge 1–4'. Annex 5 (cereals/feed) has its own exemption without payment in Art. 10 Abs. 4, so IT wrongly extends the payment condition to Annex 5 goods."
+    }
+   ],
+   "note": "Five annexes exist; other articles correctly use 1–5."
+  },
+  {
+   "i": 195,
+   "sr": "631.01",
+   "part": "",
+   "num": "236",
+   "defects": [],
+   "note": "ZG Art. 127 para. 2 and Art. 130 exist and fit; IT heading lacks opening parenthesis (punctuation, ignored)."
+  },
+  {
+   "i": 200,
+   "sr": "641.31",
+   "part": "",
+   "num": "9",
+   "defects": [],
+   "note": "Content agrees; TStG Art. 13 register exists. Footnote on para. 1 let. b differs (FR cites LF of 19 Dec. 2008, DE/IT the Customs Act 2005) - amendment history, not clearly wrong, not recorded."
+  },
+  {
+   "i": 205,
+   "sr": "642.161",
+   "part": "",
+   "num": "3",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Para. 2: 'è determinate la situazione' should read 'determinante'."
+    }
+   ],
+   "note": "DBG 105 Abs. 3 and 106 exist."
+  },
+  {
+   "i": 206,
+   "sr": "642.31",
+   "part": "",
+   "num": "3",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Al. 3: DE/IT allow surcharges for 'Verfügungen und Dienstleistungen'/'decisioni e prestazioni'; FR mentions only 'prestations', omitting decisions."
+    }
+   ],
+   "note": "Rates 100-250 CHF and 50 % agree. Art. 1 Abs. 1 Bst. e (reproduction of documents) exists and fits."
+  },
+  {
+   "i": 210,
+   "sr": "661.1",
+   "part": "",
+   "num": "41",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "IT 'autorità delle tassa' should be 'autorità della tassa' (in XML)."
+    }
+   ],
+   "note": "90 days/10 years agree; WPEV Arts. 40 para. 1 and 21 para. 1 exist and fit."
+  },
+  {
+   "i": 215,
+   "sr": "700",
+   "part": "",
+   "num": "24f",
+   "defects": [],
+   "note": "RPG 5a Abs. 1–2 and Art. 1 Abs. 2 Bst. bter/bquater exist and fit."
+  },
+  {
+   "i": 220,
+   "sr": "725.11",
+   "part": "",
+   "num": "27",
+   "defects": [],
+   "note": "Content agrees; IT footnote title of the 1999 act is its official Italian title."
+  },
+  {
+   "i": 230,
+   "sr": "732.16",
+   "part": "",
+   "num": "18",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Cites the ordinance of 12 Dec 1996 on per diems of extraparliamentary commissions (SR 172.311), repealed in 2009 (AS 2009 6137); the rules are now in RVOV Art. 8l ff. No pointer to the successor."
+    }
+   ],
+   "note": "IT footnote already marks the act as repealed."
+  },
+  {
+   "i": 248,
+   "sr": "742.211",
+   "part": "",
+   "num": "52",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Item 2: 'Eidgenössichen' should read 'Eidgenössischen'."
+    },
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Item 2: 'Dipartimento federale' is repeated ('del Dipartimento federale Dipartimento federale dell’ambiente…')."
+    },
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Item 6: 'compresi i noi per la locazione' should read 'noli'."
+    }
+   ],
+   "note": "Items 1–7 and para. 2 match."
+  },
+  {
+   "i": 249,
+   "sr": "742.411",
+   "part": "",
+   "num": "28",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Heading cites 'art. 16, al. 3, LTM' (climate-friendly vehicles, delegation); DE/IT correctly cite Art. 15 Abs. 2 GüTG (digital automatic coupling contributions)."
+    }
+   ],
+   "note": "Neighbouring FR articles 26 and 29 cite art. 15 LTM."
+  },
+  {
+   "i": 252,
+   "sr": "745.1",
+   "part": "",
+   "num": "32d",
+   "defects": [],
+   "note": "Content agrees. Footnotes on the new expression differ (IT says change made throughout the text, DE/FR only in provisions named in AS; FR typo 'compe') - footnote matters only, not recorded."
+  },
+  {
+   "i": 261,
+   "sr": "747.223.1",
+   "part": "",
+   "num": "14.04",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Al. 2: IT 'permessi di costruzione' (building permits) for DE 'Zulassungsurkunde' / FR 'permis de navigation'; elsewhere the IT text uses 'documento di ammissione'."
+    }
+   ],
+   "note": "Three-year interval and conformity-declaration rule agree."
+  },
+  {
+   "i": 267,
+   "sr": "748.132.1",
+   "part": "",
+   "num": "40a",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr"
+     ],
+     "note": "Abs. 1 (amended 2023) has a plural subject ('Die Erbringer ... zeichnen', 'Les prestataires ... enregistrent') while Abs. 2-4 continue with singular 'Er'/'Il'; IT is consistently singular ('Il fornitore'). Grammatical mismatch left by the amendment."
+    }
+   ],
+   "note": "Cites VSZV (SR 742.161) Art. 3/4 and MLFV (SR 748.02) Art. 40: exist. VSZV Art. 4 now defines public-transport terms, not aviation (Art. 3 Bst. b covers civil aviation) - doubtful whether it ever fit; noted only."
+  },
+  {
+   "i": 270,
+   "sr": "748.411",
+   "part": "",
+   "num": "8",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "IT para. 5 speaks of the 'interesse reale del mittente' (sender) in a passenger-baggage provision; should be the passenger ('passeggero'), as DE/FR 'Reisenden/passager'."
+    }
+   ],
+   "note": "1288 SDR, 21 days agree."
+  },
+  {
+   "i": 271,
+   "sr": "780.11",
+   "part": "",
+   "num": "42",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "IT para. 1 intro is garbled: 'Il tipo di informazione IR_13_ EMAIL comprende su utenti di servizi...' - object missing ('le seguenti indicazioni') and stray space in 'IR_13_ EMAIL' (both in XML)."
+    }
+   ],
+   "note": "Art. 19 VÜPF exists; lists agree across languages."
+  },
+  {
+   "i": 272,
+   "sr": "780.11",
+   "part": "",
+   "num": "47",
+   "defects": [],
+   "note": "Identifiers list (ICCID, IMSI, SUPI, device) agrees."
+  },
+  {
+   "i": 276,
+   "sr": "784.104.2",
+   "part": "",
+   "num": "47",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Abs. 1: 'Ist ein Domain-Namen' should be 'Domain-Name', and 'der gesuchstellende Person' should be 'der gesuchstellenden Person' (confirmed in XML)."
+    }
+   ],
+   "note": "Cites Art. 25 VID: general allocation conditions, fits."
+  },
+  {
+   "i": 278,
+   "sr": "784.40",
+   "part": "",
+   "num": "22",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Para. 1: 'ein secondo luogo' should read 'e in secondo luogo'."
+    }
+   ],
+   "note": "Art. 58 and 77, 1 % consistent."
+  },
+  {
+   "i": 286,
+   "sr": "811.21",
+   "part": "",
+   "num": "16",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Let. e: 'all’in-teresse generale' contains a stray hyphen (U+002D in XML)."
+    }
+   ],
+   "note": "Duties a-h agree."
+  },
+  {
+   "i": 288,
+   "sr": "812.21",
+   "part": "",
+   "num": "90",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "fr",
+      "it"
+     ],
+     "note": "Stray hyphens in XML: FR al. 3 'compé-tence', IT cpv. 2 'persegui-mento'."
+    }
+   ],
+   "note": "Cites VStrR, ZG, MWSTG: in force; BAZG adaptation footnoted."
+  },
+  {
+   "i": 289,
+   "sr": "812.212.1",
+   "part": "",
+   "num": "8",
+   "defects": [],
+   "note": "HMG Art. 9 para. 2 let. a-cbis, 2bis and Art. 30 exist and fit; content agrees."
+  },
+  {
+   "i": 291,
+   "sr": "812.214.4",
+   "part": "",
+   "num": "14",
+   "defects": [],
+   "note": "IT para. 3 'constatino di aver notificato dati … inesatti' suggests the keepers themselves reported the data (DE: data reported for their holding) – loose translation; consequence unchanged, so only noted."
+  },
+  {
+   "i": 298,
+   "sr": "814.610",
+   "part": "",
+   "num": "3",
+   "defects": [],
+   "note": "Definitions agree."
+  },
+  {
+   "i": 301,
+   "sr": "814.812.34",
+   "part": "",
+   "num": "12",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Para. 1 requires 'sämtliche Weiterbildungen gemäss Artikel 9 Absatz 3 ChemRRV'; ChemRRV Art. 9 Abs. 3 only lets the department limit validity; continuing training is in Art. 9 Abs. 2 / Art. 10. (The same wording appears in ChemRRV Art. 23a Abs. 3.)"
+    }
+   ],
+   "note": "Para. 2 cites the SBFI ordinance of 8 May 2008 with SR 412.101.220.83, which now holds the ordinance of 23 May 2025; transitional reference to old law, not recorded. 'Art. 23a Abs. 2 ChemRRV' in para. 2 concerns replacement of old authorisations, not apprentices; doubtful, so only noted. Dates consistent."
+  },
+  {
+   "i": 302,
+   "sr": "814.812.35",
+   "part": "",
+   "num": "12",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "IT 'sia per ... sia per' (both ... and) suggests a permit for both horticulture and herbicides, whereas DE 'oder' / FR 'soit ... soit' give a permit for one or the other."
+    }
+   ],
+   "note": "ChemRRV Art. 23a para. 2 exists and fits."
+  },
+  {
+   "i": 314,
+   "sr": "818.101.1",
+   "part": "",
+   "num": "97",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "IT repeats the old second sentence: 'Le verbalizzazioni sono conservate per un anno. Le verbalizzazioni sono conservate per un anno separatamente dal sistema ...'; the 2022 amendment replaced the sentence, so the first one is a leftover."
+    }
+   ],
+   "note": "DE/FR: one year, kept separately."
+  },
+  {
+   "i": 316,
+   "sr": "822.116",
+   "part": "",
+   "num": "1",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "FR para. 1 let. a ends with the stray fragment 'diplôme fédéral de médecine' after the ordinance title, making the sentence garbled."
+    }
+   ],
+   "note": "Cited 2001 ordinance repealed but footnote points to SR 811.112.0; Arts. 4-6 exist; 2/2/3 years agree."
+  },
+  {
+   "i": 319,
+   "sr": "824.012.2",
+   "part": "",
+   "num": "11",
+   "defects": [],
+   "note": "65 Rappen; cites Art. 29 Abs. 1 Bst. e ZDG (SR 824.0) and Art. 67 ZDV: fit."
+  },
+  {
+   "i": 320,
+   "sr": "831.10",
+   "part": "",
+   "num": "29sexies",
+   "defects": [],
+   "note": "Age 16, triple minimum pension, Art. 34 consistent. IT para. 3 'coniuge più anziano' vs DE 'erste Ehegatte [der] das Referenzalter erreicht' can differ during the AHV 21 transition (different reference ages); doubtful, so only noted."
+  },
+  {
+   "i": 324,
+   "sr": "831.301",
+   "part": "",
+   "num": "6",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "fr"
+     ],
+     "note": "FR footnote: 'Anicennement art. 4' should be 'Anciennement'."
+    },
+    {
+     "category": "wording",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Cpv. 2: 'dalla madrina' (godmother) should be 'dalla matrigna' (stepmother), cf. DE 'Stiefmutter', FR 'belle-mère'."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "i": 325,
+   "sr": "831.301",
+   "part": "",
+   "num": "17e",
+   "defects": [],
+   "note": "ELG Art. 11a paras. 2-3 exist and fit; CHF 10 000 agrees."
+  },
+  {
+   "i": 330,
+   "sr": "832.102.5",
+   "part": "",
+   "num": "4",
+   "defects": [],
+   "note": "1 Jan. 2026 agrees."
+  },
+  {
+   "i": 336,
+   "sr": "837.0",
+   "part": "",
+   "num": "70",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "FR says the contribution 'couvre partiellement les frais'; DE/IT say it covers the costs (no 'partially'). FR also lacks the 2002 amendment footnote and keeps the older heading."
+    }
+   ],
+   "note": "Composition (lump sum + one weekly trip) otherwise agrees."
+  },
+  {
+   "i": 337,
+   "sr": "837.02",
+   "part": "",
+   "num": "36",
+   "defects": [],
+   "note": "AVIG 22a Abs. 4 fits; one third consistent. IT footnote 'in tutto i testo' is a typo in an adaptation footnote (not recorded)."
+  },
+  {
+   "i": 341,
+   "sr": "910.13",
+   "part": "",
+   "num": "80",
+   "defects": [],
+   "note": "Deadlines 31 Oct./30 June, 8 years agree; DZV Arts. 57 and 35 para. 2 exist and fit."
+  },
+  {
+   "i": 344,
+   "sr": "915.7",
+   "part": "",
+   "num": "12",
+   "defects": [],
+   "note": "50 % and criteria agree."
+  },
+  {
+   "i": 350,
+   "sr": "916.310",
+   "part": "",
+   "num": "74",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "DE heading 'Einfuhr vonNachkommen bei Fuss der Mutter' lacks a space (in the XML heading itself)."
+    }
+   ],
+   "note": "6 months/21 days/7 days agree."
+  },
+  {
+   "i": 359,
+   "sr": "916.443.11",
+   "part": "",
+   "num": "23",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Amendment footnote reads 'Fassung gamäss' instead of 'gemäss' (the same typo appears throughout the act's footnotes)."
+    }
+   ],
+   "note": "Art. 22 fits; IT 'sdoganamento' is used consistently in the act for Abfertigung."
+  },
+  {
+   "i": 362,
+   "sr": "916.51",
+   "part": "",
+   "num": "5",
+   "defects": [
+    {
+     "category": "reference",
+     "significance": "minor",
+     "langs": [
+      "de",
+      "fr",
+      "it"
+     ],
+     "note": "Cites Art. 26–28 of the LGV of 23 Nov 2005; that ordinance was replaced by the LGV of 16 Dec 2016 (same SR 817.02), whose Art. 26–28 cover other topics (e.g. microorganisms); labelling rules are now in the LIV."
+    }
+   ],
+   "note": "Paras. 2–3 consistent."
+  },
+  {
+   "i": 364,
+   "sr": "930.31",
+   "part": "",
+   "num": "5",
+   "defects": [],
+   "note": "Content agrees."
+  },
+  {
+   "i": 370,
+   "sr": "941.206",
+   "part": "",
+   "num": "1",
+   "defects": [],
+   "note": "Agrees."
+  },
+  {
+   "i": 375,
+   "sr": "942.211",
+   "part": "",
+   "num": "13",
+   "defects": [],
+   "note": "Agrees; 1bis repealed shown as '…'."
+  },
+  {
+   "i": 376,
+   "sr": "946.231.127.6",
+   "part": "",
+   "num": "2a",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Cpv. 2 lett. c: DE/FR allow exceptions for purposes compatible 'with this ordinance or with' the relevant UN Security Council resolutions; IT mentions only the resolutions."
+    }
+   ],
+   "note": "IT footnote says 'cifra II' while DE/FR say Ziff. I; IT footnotes in this act are mixed - doubtful, not recorded."
+  },
+  {
+   "i": 381,
+   "sr": "946.511",
+   "part": "",
+   "num": "2",
+   "defects": [],
+   "note": "Agrees."
+  },
+  {
+   "i": 384,
+   "sr": "951.31",
+   "part": "",
+   "num": "21",
+   "defects": [],
+   "note": "Cites Art. 26 FIDLEG: exists and fits. IT cpv. 2-3 address 'i titolari dell'autorizzazione e i loro mandatari' instead of the persons of cpv. 1 - close enough, noted only."
+  },
+  {
+   "i": 386,
+   "sr": "951.31",
+   "part": "",
+   "num": "139",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "it"
+     ],
+     "note": "Footnote to para. 2 reads 'Introdotto dal della LF del 28 set. 2012' – 'n. I' is missing."
+    }
+   ],
+   "note": "Text consistent."
+  },
+  {
+   "i": 387,
+   "sr": "951.311",
+   "part": "",
+   "num": "51",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Abs. 1: missing space 'Kollektivvermögendelegieren' (in XML)."
+    }
+   ],
+   "note": "Cites Art. 36 Abs. 3 KAG and Art. 64 KKV: exist and fit."
+  },
+  {
+   "i": 389,
+   "sr": "952.033.11",
+   "part": "",
+   "num": "5",
+   "defects": [
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "DE footnote to IFRS 10: 'abgerufen warden' should be 'abgerufen werden' (in XML)."
+    }
+   ],
+   "note": "ERV Art. 32 para. 3 and HBEV-FINMA Arts. 16-24 exist and fit."
+  },
+  {
+   "i": 390,
+   "sr": "952.033.21",
+   "part": "",
+   "num": "9",
+   "defects": [],
+   "note": "Cites Art. 95, Art. 15, Anhang 1 Ziff. 6: fit; 250 days and 100 % agree."
+  },
+  {
+   "i": 393,
+   "sr": "954.195.1",
+   "part": "",
+   "num": "14",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "it"
+     ],
+     "note": "Cpv. 3: DE/FR say the period 'kann ... verkürzt werden'/'peut être réduit' (discretionary); IT says 'questo termine è ridotto' (mandatory on request)."
+    }
+   ],
+   "note": "Durations 10/20/40/10 days agree. IT cpv. 6 'l'offerta può essere sospesa' vs DE 'Vollzug ... aufgeschoben' - imprecise but context clear, noted only. Cites FinfraG 130/131 and UEV 13 Abs. 5: fit."
+  },
+  {
+   "i": 396,
+   "sr": "958.111",
+   "part": "",
+   "num": "6",
+   "defects": [
+    {
+     "category": "parity",
+     "significance": "minor",
+     "langs": [
+      "fr"
+     ],
+     "note": "Let. e: FR 'en cas défaillance d’une contrepartie centrale' (default of the CCP, also missing 'de') vs DE/IT default of a participant of a CCP."
+    },
+    {
+     "category": "wording",
+     "significance": "editorial",
+     "langs": [
+      "de"
+     ],
+     "note": "Let. c: 'in einem angemessenem Verhältnis' should read 'angemessenen'."
+    }
+   ],
+   "note": "Annex 1 referenced consistently."
+  }
+ ]
+}
