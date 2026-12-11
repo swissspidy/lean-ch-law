@@ -743,12 +743,15 @@ def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
         if k % 2:
             joiner = piece.lower()
             continue
-        piece = piece.strip()
+        # "Artikel 7 … sowie Artikel 8 …": a later article named with its own word
+        piece, named = re.subn(r"^(?:die\s+|les\s+|l[’']|gli\s+)?(?:artikel|art\.|articles?|articoli|articolo)\s+(?=\d)",
+                               "", piece.strip(), flags=re.IGNORECASE)
         if not piece:
             continue
         if re.match(_QUAL, piece, re.IGNORECASE) and groups:
             groups[-1][1] += " " + piece
-        elif (re.fullmatch(r"\d+(?:\s*(?:bis|ter|quater))?", piece) and groups and joiner in ("und", "et", "e", "sowie")
+        elif (not named and re.fullmatch(r"\d+(?:\s*(?:bis|ter|quater))?", piece) and groups
+              and joiner in ("und", "et", "e", "sowie")
               and re.search(r"(?:absatz|abs\.|al\.|alinéa|cpv\.|capoverso)\s*\d+\s*(?:bis|ter|quater)?"
                             r"(?:\s+und\s+\d+\s*(?:bis|ter|quater)?)*$", groups[-1][1], re.IGNORECASE)):
             groups[-1][1] += " und " + piece     # "Absatz 2 und 3"

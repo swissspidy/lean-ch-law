@@ -672,6 +672,17 @@ def test_joint_clause_due_now_is_a_gap(monkeypatch, tmp_path, main, noted):
     assert any("commencing now are named together" in n for n in step["skipped"]) == noted
 
 
+@pytest.mark.parametrize("lst, units", [
+    ("7 des Gesetzes A sowie Artikel 8 des Gesetzes B", [("7", ""), ("8", "")]),
+    ("5 Absatz 2 und Artikel 9", [("5", "2"), ("9", "")]),
+    ("5 Absatz 2 und 3", [("5", "2"), ("5", "3")]),
+    ("12 et l’article 14", [("12", ""), ("14", "")]),
+])
+def test_commenced_units_with_the_article_word_repeated(lst, units):
+    # an article named again with its own word ("sowie Artikel 8") is a new article, not a paragraph
+    assert cc.commenced_units(lst, []) == units
+
+
 def test_joint_clause_commencing_later_is_not_checked_now(monkeypatch, tmp_path):
     # "Artikel 4 des Gesetzes A sowie Artikel 8 des Gesetzes B treten am 1. Januar 2027 in Kraft": Art. 4
     # may be this act's, so its amendment is not due at this step and an unchanged Art. 4 is no fault
@@ -793,7 +804,7 @@ def test_commencement_clause_naming_its_act(tmp_path):
     assert not cc.staging_applies(p, "100.1")
     unattributed = []
     assert cc.staged_units(p, [], "100.1", False, unattributed) == [("2028-01-01", "5", "2")]
-    assert unattributed == [("2029-01-01", "7", "")]
+    assert unattributed == [("2029-01-01", "7", ""), ("2029-01-01", "8", "")]
     assert cc.staged_units(p, [], "200.2", False) == []
     assert cc.staged_units(p, [], "300.3", False) == []
     # clauses that share a container: each takes the acts of its own footnotes, not of its neighbours
@@ -861,6 +872,9 @@ def test_consolidation_mutants_write_only_the_file_checked(monkeypatch, tmp_path
     assert json.loads(out.read_text()) == {"results": []}
     out.write_text("x" * 100)  # a longer earlier report is replaced, not overwritten in part
     assert mc.write_report(out, {"results": []}) is None and json.loads(out.read_text()) == {"results": []}
+    refused = tmp_path / "root" / "data" / "consol" / "sparql" / "new.json"  # a refused write leaves no file
+    refused.parent.mkdir(parents=True)
+    assert mc.write_report(refused, {"results": []}) is not None and not refused.exists()
     victim = tmp_path / "victim.json"
     victim.write_text("keep")
     out.unlink()

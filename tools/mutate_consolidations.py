@@ -204,25 +204,41 @@ def write_report(out: Path, report: dict) -> str | None:
     """Write the report to `out`, bound to the file checked: it is opened first (never through a final
     symlink), then checked again by name, and written only if the name still leads to that very file.
     Returns why it was not written, or None."""
+    flags = os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0)
     try:
-        fd = os.open(out, os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o644)
+        try:
+            fd, created = os.open(out, flags | os.O_CREAT | os.O_EXCL, 0o644), True
+        except FileExistsError:
+            fd, created = os.open(out, flags), False
     except OSError as e:
         return f"cannot open: {e.strerror}"
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         st = os.fstat(fd)
+        why = None
         if not stat.S_ISREG(st.st_mode) or st.st_nlink > 1:
-            return "not a plain file of its own"
-        if why := unsafe_out(out):
-            return why
+            why = "not a plain file of its own"
+        else:
+            why = unsafe_out(out)
+            if why is None:
+                try:
+                    same = os.path.samestat(st, os.stat(out))
+                except OSError:
+                    same = False
+                if not same:
+                    why = "the name was redirected while the report was written"
+        if why is None:
+            f.truncate(0)
+            f.write(json.dumps(report, ensure_ascii=False, indent=1))
+            return None
+    if created:
+        # the empty file it made must not stay behind (a cache slot the check would read): removed, if the
+        # name still leads to it
         try:
-            same = os.path.samestat(st, os.stat(out))
+            if os.path.samestat(st, os.lstat(out)):
+                os.unlink(out)
         except OSError:
-            same = False
-        if not same:
-            return "the name was redirected while the report was written"
-        f.truncate(0)
-        f.write(json.dumps(report, ensure_ascii=False, indent=1))
-    return None
+            pass
+    return why
 
 
 def main():
