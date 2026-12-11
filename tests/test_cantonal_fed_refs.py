@@ -364,6 +364,12 @@ def test_abbreviation_followed_by_its_own_title_names_one_act():
     assert [g.group(1) for g in cf.attributed_groups("gemäss Art. 4 TestG (Testgesetz)")] == ["4"]
     # an abbreviation with its expansion, then another act: still two acts
     assert cf.names_two_acts(" SchKG (Schuldbetreibungsgesetz) sind die Banken nach dem Bankengesetz")
+    assert [g.group(1) for g in cf.attributed_groups("gemäss Art. 4 TestG (Testgesetz, TestG)")] == ["4"]
+    assert [g.group(1) for g in cf.attributed_groups("nach Art. 4 BankG (Bundesgesetz über die Banken)")] == ["4"]
+
+
+def test_parenthetical_clause_naming_another_act_is_not_a_title():
+    assert cf.attributed_groups("nach Art. 4 OR (vorbehalten bleibt das Testgesetz)") == []
 
 
 @pytest.mark.parametrize("raw", [{}, {"text_of_law": None}, {"text_of_law": []}, [],
@@ -385,6 +391,11 @@ def test_unparsable_raw_act_is_dropped_for_refetch(tmp_path, monkeypatch):
     raw.mkdir(parents=True)
     (raw / "bad.json").write_text(json.dumps({"text_of_law": None}))
     (raw / "_index.json").write_text("{}")
+    meta = tmp_path / "cantonal" / "raw" / "_fetch.json"
+    meta.write_text(json.dumps({"cantons": [{"canton": "AG", "finished_at": "t1", "complete": True},
+                                            {"canton": "BS", "finished_at": "t1", "complete": True}]}))
     monkeypatch.setattr("sys.argv", ["parse_lexwork.py", "--data-dir", str(tmp_path)])
     assert pl.main() == 1
     assert not (raw / "bad.json").exists() and (raw / "_index.json").exists()
+    recs = cf.fetch_records(meta, ["AG", "BS"])
+    assert recs["AG"]["complete"] is False and recs["BS"]["complete"] is True

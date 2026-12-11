@@ -122,7 +122,10 @@ ACT_WORD_RE = re.compile(r"(?:Bundes)?[Gg]esetz(?:es|buch)?\b|Verordnung\b|Regle
                          r"\w+(?:gesetz|verordnung)(?:es)?\b")
 
 
-OWN_EXPANSION_RE = re.compile(r"\s*\([^()]*\)")
+# '(Testgesetz)', '(Testgesetz, TestG)', '(Bundesgesetz über Tests)': a parenthetical that is only a title, whose
+# head noun is an act word; '(vorbehalten bleibt das Testgesetz)' is a clause and is not skipped
+TITLE_EXPANSION_RE = re.compile(r"\s*\(\s*((?:[A-ZÄÖÜ][\w-]*\s+und\s+)?[A-ZÄÖÜ][\w-]*)"
+                                r"(?:\s+(?:über|vom|zur|zum|betreffend)\b[^()]*|,\s*[A-ZÄÖÜ][\w-]*)?\s*\)")
 
 
 def names_two_acts(tail: str) -> bool:
@@ -133,8 +136,8 @@ def names_two_acts(tail: str) -> bool:
     if not m:
         return False
     rest = tail[m.end():]
-    expansion = OWN_EXPANSION_RE.match(rest)  # 'Art. 4 TestG (Testgesetz)[1]': the abbreviation's own title
-    if expansion:
+    expansion = TITLE_EXPANSION_RE.match(rest)  # 'Art. 4 TestG (Testgesetz)[1]': the abbreviation's own title
+    if expansion and ACT_WORD_RE.fullmatch(expansion.group(1).split()[-1]):
         rest = rest[expansion.end():]
     return bool(ACT_WORD_RE.search(rest))
 

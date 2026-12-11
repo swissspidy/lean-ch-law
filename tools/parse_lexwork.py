@@ -127,6 +127,21 @@ def parse_act(raw: dict, canton: str) -> dict | None:
     return act
 
 
+def invalidate_fetch(meta_path: Path, canton: str, filename: str) -> None:
+    """Mark a canton's fetch record incomplete in _fetch.json; its next complete fetch replaces the record."""
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return  # no record: the checker already treats the canton as incomplete
+    for rec in meta.get("cantons", []):
+        if rec.get("canton") == canton:
+            rec["complete"] = False
+            rec.setdefault("dropped_unparsable", []).append(filename)
+    tmp = meta_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(meta_path)
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -146,7 +161,9 @@ def main() -> int:
                 act = parse_act(json.loads(f.read_text(encoding="utf-8")), cdir.name)
             except (ValueError, KeyError, TypeError, AttributeError) as e:
                 errors += 1
-                # drop the raw file too, so the next fetch downloads it again instead of reusing it
+                # drop the raw file too, so the next fetch downloads it again instead of reusing it, and mark
+                # the canton incomplete until then: the act is now missing from its corpus
+                invalidate_fetch(raw_root / "_fetch.json", cdir.name, f.name)
                 f.unlink()
                 print(f"[{cdir.name}] {f.name}: {e} (raw file removed, will be fetched again)", file=sys.stderr)
                 continue
