@@ -101,8 +101,10 @@ def test_summarize_applies_recheck():
     reviews[0]["defects"] = [d("substantive")]  # second review: minor -> counts as minor
     reviews[1]["defects"] = [d("minor")]  # second review: clean -> dropped
     reviews[2]["defects"] = [d("editorial")]  # not rechecked -> kept
-    second = [{"i": 0, "defects": [d("minor")]}, {"i": 1, "defects": []},
-              {"i": 3, "defects": [d("minor")]}, {"i": 4, "defects": []}]
+    second = [{"i": i, "sr": "1", "part": "", "num": str(i), "defects": ds}
+              for i, ds in ((0, [d("minor")]), (1, []), (3, [d("minor")]), (4, []))]
+    # a second review of an article that is not in the sample is ignored, whatever its position
+    second.append({"i": 2, "sr": "9", "part": "", "num": "2", "defects": []})
     out = A.summarize(sample, reviews, [], {"reviews": second})
     assert out["any_defect"]["count"] == 2 and out["non_editorial"]["count"] == 1
     assert out["substantive"]["count"] == 0

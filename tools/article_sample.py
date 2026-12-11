@@ -188,7 +188,10 @@ def summarize(sample: dict, reviews: list[dict], faults: list[dict], rechecks: d
     at a sampled article but match no recorded defect are listed with the reason given in `unmatched_findings`.
     """
     by_key = {(r["sr"], r.get("part", ""), r["num"]): r for r in reviews}
-    second = {r["i"]: r for r in (rechecks or {}).get("reviews", [])}
+    # second reviews are joined by article, not by sample position, so a redrawn sample cannot mix them up
+    pos_of = {(a["sr"], a["part"], a["num"]): a["i"] for a in sample["articles"]}
+    second = {pos_of[k]: r for r in (rechecks or {}).get("reviews", [])
+              if (k := (r["sr"], r.get("part", ""), r["num"])) in pos_of}
     # findings that hold up (confirmed, known to Fedlex, or editorial) at each sampled article
     found: dict[tuple[str, str, str], list[dict]] = {}
     for f in faults:
