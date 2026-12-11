@@ -35,6 +35,7 @@ REVIEWS = ROOT / "tools" / "article_sample_reviews.json"
 RECHECKS = ROOT / "tools" / "article_sample_rechecks.json"
 OUT = ROOT / "results" / "article_sample.json"
 SUMMARY = ROOT / "results" / "summary.json"
+CATALOG = ROOT / "data" / "catalog.json"
 
 LANGS = ("de", "fr", "it")
 SEED = 20261211
@@ -73,31 +74,43 @@ def frame() -> list[dict]:
     return out
 
 
-def current_snapshot() -> str:
-    """The Fedlex snapshot the local corpus and detector export were built from."""
-    if not SUMMARY.exists():
-        return ""
-    return json.loads(SUMMARY.read_text(encoding="utf-8")).get("ref_date", "")
+CORPUS, EXPORT = "corpus", "export"
 
 
-def snapshot_mismatch(sample: dict) -> str | None:
-    """Why the local corpus and export cannot be used with this sample, or None if they can.
+def _ref_date(path: Path) -> str:
+    return json.loads(path.read_text(encoding="utf-8")).get("ref_date", "") if path.exists() else ""
+
+
+def current_snapshot(source: str = EXPORT) -> str:
+    """The Fedlex snapshot of the local corpus (data/catalog.json) or of the detector export (results/summary.json).
+
+    The two are rebuilt in separate steps, so after a refresh they can differ for a while.
+    """
+    return _ref_date(CATALOG if source == CORPUS else SUMMARY)
+
+
+def snapshot_mismatch(sample: dict, source: str = EXPORT) -> str | None:
+    """Why the local corpus or export cannot be used with this sample, or None if it can.
 
     The reviews describe the text of the sample's snapshot; a refreshed corpus can carry other text under the same
     article numbers, and a refreshed export other findings, so neither may be read against them.
     """
-    have = current_snapshot()
-    if have == sample.get("snapshot"):
+    want, have = sample.get("snapshot", ""), current_snapshot(source)
+    if want and have == want:
         return None
-    return (f"the sample was drawn from the Fedlex snapshot {sample.get('snapshot') or '(none)'}, but the local "
-            f"corpus and results/ are from {have or '(unknown: results/summary.json is missing)'}")
+    where = "data/catalog.json" if source == CORPUS else "results/summary.json"
+    return (f"the sample was drawn from the Fedlex snapshot {want or '(unknown)'}, but the local {source} "
+            f"({where}) is from {have or '(unknown)'}")
 
 
 def draw(seed: int, size: int) -> dict:
+    snapshot = current_snapshot(CORPUS)
+    if not snapshot:
+        raise SystemExit("error: data/catalog.json gives no snapshot date for the parsed corpus; fetch it first")
     fr = frame()
     rng = random.Random(seed)
     picked = sorted(rng.sample(range(len(fr)), size))
-    return {"seed": seed, "size": size, "frame_size": len(fr), "snapshot": current_snapshot(),
+    return {"seed": seed, "size": size, "frame_size": len(fr), "snapshot": snapshot,
             "articles": [{"i": i, **fr[k]} for i, k in enumerate(picked)]}
 
 
@@ -316,16 +329,15 @@ def main() -> int:
         print(f"drew {out['size']} of {out['frame_size']} articles (seed {out['seed']})")
         return 0
     sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
-    mismatch = snapshot_mismatch(sample)
-    if mismatch and args.cmd in ("show", "cite"):
-        print(f"warning: {mismatch}; the text shown is not the text under review", file=sys.stderr)
+    if args.cmd in ("show", "cite") and (mismatch := snapshot_mismatch(sample, CORPUS)):
+        print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
     if args.cmd == "cite":
         cite(args.sr, args.num, args.lang)
         return 0
     if args.cmd == "show":
         show(sample, args.start, args.to if args.to is not None else args.start)
         return 0
-    if mismatch:
+    if mismatch := snapshot_mismatch(sample, EXPORT):
         print(f"error: {mismatch}. Rebuild from that snapshot (README, Reproducing) before summarizing; the reviews "
               "and the detector matches in them describe its text and findings only.", file=sys.stderr)
         return 2

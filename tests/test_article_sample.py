@@ -128,15 +128,39 @@ def test_rechecks_cover_every_first_defect():
 
 
 def test_snapshot_mismatch(tmp_path, monkeypatch):
-    summary = tmp_path / "summary.json"
+    summary, catalog = tmp_path / "summary.json", tmp_path / "catalog.json"
     monkeypatch.setattr(A, "SUMMARY", summary)
+    monkeypatch.setattr(A, "CATALOG", catalog)
     sample = {"snapshot": "2026-12-11"}
-    assert "unknown" in A.snapshot_mismatch(sample)
+    assert "(unknown)" in A.snapshot_mismatch(sample)
     summary.write_text(json.dumps({"ref_date": "2026-12-11"}), encoding="utf-8")
     assert A.snapshot_mismatch(sample) is None
+    # the corpus is checked on its own: a refreshed corpus with a stale export still mismatches
+    catalog.write_text(json.dumps({"ref_date": "2027-03-01"}), encoding="utf-8")
+    msg = A.snapshot_mismatch(sample, A.CORPUS)
+    assert "2026-12-11" in msg and "2027-03-01" in msg and "catalog.json" in msg
+    assert A.snapshot_mismatch(sample, A.EXPORT) is None
     summary.write_text(json.dumps({"ref_date": "2027-03-01"}), encoding="utf-8")
-    msg = A.snapshot_mismatch(sample)
-    assert "2026-12-11" in msg and "2027-03-01" in msg
+    assert "summary.json" in A.snapshot_mismatch(sample)
+    # a sample without a snapshot never matches, even an export without one
+    summary.write_text(json.dumps({}), encoding="utf-8")
+    assert A.snapshot_mismatch({"snapshot": ""}) is not None
+
+
+def test_draw_refuses_unknown_snapshot(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "CATALOG", tmp_path / "missing.json")
+    with pytest.raises(SystemExit):
+        A.draw(1, 1)
+
+
+def test_show_warns_on_another_corpus(tmp_path, monkeypatch, capsys):
+    catalog = tmp_path / "catalog.json"
+    catalog.write_text(json.dumps({"ref_date": "2027-03-01"}), encoding="utf-8")
+    monkeypatch.setattr(A, "CATALOG", catalog)
+    monkeypatch.setattr(A, "show", lambda *a: None)
+    monkeypatch.setattr("sys.argv", ["article_sample.py", "show", "0"])
+    assert A.main() == 0
+    assert "2027-03-01" in capsys.readouterr().err
 
 
 def test_summarize_refuses_another_snapshot(tmp_path, monkeypatch, capsys):
@@ -157,3 +181,5 @@ def test_committed_estimate_matches_snapshot():
     assert A.snapshot_mismatch(SAMPLE) is None
     est = json.loads(A.OUT.read_text(encoding="utf-8"))
     assert est["snapshot"] == SAMPLE["snapshot"] == A.current_snapshot()
+    if A.CATALOG.exists():
+        assert A.snapshot_mismatch(SAMPLE, A.CORPUS) is None
