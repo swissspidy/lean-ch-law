@@ -9,6 +9,12 @@ Two kinds of quotation are checked against the Akoma Ntoso XML (data/xml, data/x
   tools/unused_delegations_reviews.json): a list of {"lang", "sr", "eid", "text"}. Each must occur in the element
   with that eId (an article, `preamble`, or any other eId) of that act, in that language, in the live or scheduled
   text. A review note may still quote more loosely (an English gloss, a translation); only `quotes` is evidence.
+  Every confirmed substantive finding needs such evidence: its own `quotes`, or the quotes of the verified case
+  that lists it (tests/test_quotes.py).
+
+A verified case may mark one language's text as not a current quotation (`quote_status`, see QUOTE_STATUSES):
+text Fedlex has since corrected, text quoted from the AS/RO/RU because the consolidation lacks it, or a one-line
+summary. A corrected or missing text must then still be absent from the consolidation, so the mark cannot go stale.
 
 Matching is verbatim after a light normalisation that only removes typographic variance: Unicode NFC, any run of
 white space (including no-break and thin spaces) as one space, typographic apostrophes as ', typographic double
@@ -187,14 +193,38 @@ def site_srs(site: str) -> list[str]:
     return srs
 
 
+# A verified case may mark a language's text as not a current Fedlex quotation, with a note saying why:
+#   superseded            the text as Fedlex first published it, since corrected (it must no longer be found);
+#   not_in_consolidation  quoted from the AS/RO/RU because the consolidation lacks it (it must not be found there);
+#   summary               a one-line list of the provisions concerned, shown instead of quotes (only for a case
+#                         without FR/IT quotes, which the explorer shows as a single line, not as quotations).
+QUOTE_STATUSES = ("superseded", "not_in_consolidation", "summary")
+
+
 def featured_quotes(cases: list[dict]) -> list[dict]:
     out = []
     for c in cases:
+        status = c.get("quote_status", {})
         for lang in LANGS:
             if c.get(lang):
+                st = status.get(lang, {}).get("status", "")
                 out.append({"source": FEATURED_FILE, "id": c["id"], "lang": lang, "srs": site_srs(c["site"]),
-                            "text": c[lang]})
+                            "text": c[lang], "status": st})
     return out
+
+
+def quote_status_errors(cases: list[dict]) -> list[str]:
+    """Malformed quote_status entries: unknown status, no note, no such quote, or a summary among quotations."""
+    errs = []
+    for c in cases:
+        for lang, st in c.get("quote_status", {}).items():
+            if lang not in LANGS or not c.get(lang):
+                errs.append(f"{c['id']}: quote_status for missing {lang} text")
+            if st.get("status") not in QUOTE_STATUSES or not st.get("note", "").strip():
+                errs.append(f"{c['id']} {lang}: quote_status needs a status in {QUOTE_STATUSES} and a note")
+            if st.get("status") == "summary" and (c.get("fr") or c.get("it")):
+                errs.append(f"{c['id']} {lang}: a summary is only allowed for a case shown without FR/IT quotes")
+    return errs
 
 
 def review_quotes(path: str) -> list[dict]:
@@ -206,17 +236,31 @@ def review_quotes(path: str) -> list[dict]:
     return out
 
 
+def case_findings(cases: list[dict]) -> set[tuple[str, str]]:
+    """(scope, site) of every finding a verified case lists: the case's own DE/FR/IT quotes are its evidence."""
+    return {("upcoming" if c.get("where") == "upcoming" else "live", s) for c in cases for s in c.get("findings", [])}
+
+
+def has_case(review: dict, in_case: set[tuple[str, str]]) -> bool:
+    return (review.get("scope", "live"), review["site"]) in in_case
+
+
 def check(items: list[dict]) -> list[dict]:
+    """Each item with `found` (where it occurs, or None) and `ok`: a quotation must be found; a text marked
+    superseded or not_in_consolidation must not be (else the mark is stale); a summary is not checked."""
     results = []
     for it in items:
+        status = it.get("status", "")
         hit = None
-        for sr in it["srs"]:
-            hit = find(it["text"], it["lang"], sr, it.get("eid", ""))
-            if hit:
-                hit["sr"] = sr
-                break
+        if status != "summary":
+            for sr in it["srs"]:
+                hit = find(it["text"], it["lang"], sr, it.get("eid", ""))
+                if hit:
+                    hit["sr"] = sr
+                    break
+        ok = status == "summary" or (bool(hit) if not status else not hit)
         results.append({**{k: it[k] for k in ("source", "id", "lang", "text")}, "srs": it["srs"],
-                        "eid": it.get("eid", ""), "found": hit})
+                        "eid": it.get("eid", ""), "status": status, "found": hit, "ok": ok})
     return results
 
 
@@ -228,30 +272,41 @@ def run_check(require_corpus: bool) -> int:
     cases = json.loads((ROOT / FEATURED_FILE).read_text(encoding="utf-8"))
     items = featured_quotes(cases) + [q for p in REVIEW_FILES for q in review_quotes(p)]
     res = check(items)
-    failed = [r for r in res if not r["found"]]
+    errors = quote_status_errors(cases)
+    failed = [r for r in res if not r["ok"]]
     by_source = {}
     for r in res:
         s = by_source.setdefault(r["source"], {"quotes": 0, "verbatim": 0})
         s["quotes"] += 1
-        s["verbatim"] += bool(r["found"])
+        s["verbatim"] += bool(r["found"]) and not r["status"]
+        if r["status"]:
+            s.setdefault("marked", {}).setdefault(r["status"], 0)
+            s["marked"][r["status"]] += 1
     reviews = [r for p in REVIEW_FILES for r in json.loads((ROOT / p).read_text(encoding="utf-8"))]
+    substantive = [r for r in reviews if r["verdict"] == "confirmed" and r["significance"] == "substantive"]
+    in_case = case_findings(cases)
     summary = {
         "quotes": len(res),
-        "verbatim": len(res) - len(failed),
+        "verbatim": sum(bool(r["found"]) and not r["status"] for r in res),
+        "marked": sum(bool(r["status"]) for r in res),
         "by_source": by_source,
         "reviews": len(reviews),
         "reviews_with_quotes": sum(bool(r.get("quotes")) for r in reviews),
-        "confirmed_substantive": sum(r["verdict"] == "confirmed" and r["significance"] == "substantive" for r in reviews),
-        "confirmed_substantive_with_quotes": sum(r["verdict"] == "confirmed" and r["significance"] == "substantive"
-                                                 and bool(r.get("quotes")) for r in reviews),
-        "failed": [{k: r[k] for k in ("source", "id", "lang", "srs", "eid", "text")} for r in failed],
+        "confirmed_substantive": len(substantive),
+        "confirmed_substantive_with_quotes": sum(bool(r.get("quotes")) for r in substantive),
+        "confirmed_substantive_in_verified_case": sum(not r.get("quotes") and has_case(r, in_case) for r in substantive),
+        "failed": [{k: r[k] for k in ("source", "id", "lang", "srs", "eid", "status", "text")} for r in failed],
+        "errors": errors,
     }
     RESULT_FILE.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{summary['verbatim']} of {summary['quotes']} quotes verbatim "
+    print(f"{summary['verbatim']} of {summary['quotes']} quotes verbatim, {summary['marked']} marked as not current "
           f"({summary['reviews_with_quotes']} of {summary['reviews']} reviews carry quotes)")
     for r in failed:
-        print(f"  NOT FOUND [{r['source']}] {r['id']} ({r['lang']}, {', '.join(r['srs'])} {r['eid']}): {r['text'][:120]}")
-    return 1 if failed else 0
+        what = f"STILL FOUND although marked {r['status']}" if r["status"] else "NOT FOUND"
+        print(f"  {what} [{r['source']}] {r['id']} ({r['lang']}, {', '.join(r['srs'])} {r['eid']}): {r['text'][:120]}")
+    for e in errors:
+        print(f"  BAD quote_status: {e}")
+    return 1 if failed or errors else 0
 
 
 # --- harvesting quotes from review notes -------------------------------------------------------------------------
@@ -266,14 +321,20 @@ def note_fragments(note: str) -> list[str]:
     return [next(g for g in m.groups() if g) for m in _NOTE_QUOTE_RE.finditer(note)]
 
 
-_ART_RE = re.compile(r"\bArt\.\s*(\d+[a-z]*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?)", re.I)
+_LATIN = "bis|ter|quater|quinquies|sexies|septies|octies|novies|decies"
+_ART_RE = re.compile(rf"\bArt\.\s*(\d+)([a-z]?)({_LATIN})?(?![a-z])")
+_EID_RE = re.compile(r"\((art_[0-9a-z_]+)\)")
 
 
 def site_eid(site: str) -> str:
+    """Fedlex eId of the article a finding's site names: 'Art. 12bquater' -> art_12_b_quater, Ingress -> preamble."""
     if "Ingress" in site:
         return "preamble"
+    m = _EID_RE.search(site)
+    if m:
+        return m.group(1)
     m = _ART_RE.search(site)
-    return "art_" + m.group(1) if m else ""
+    return "art_" + "_".join(x for x in m.groups() if x) if m else ""
 
 
 def harvest(apply: bool) -> int:
@@ -293,11 +354,16 @@ def harvest(apply: bool) -> int:
             for frag in note_fragments(r["note"]):
                 if any(norm(frag) == t for _, t in have):
                     continue
+                words = len(re.findall(r"\w+", frag))
                 hit = None
                 for sr in srs:
                     for lang in LANGS:
-                        # the cited article first, then any element of the act
-                        h = (find(frag, lang, sr, eid0) if eid0 and sr == srs[0] else None) or find(frag, lang, sr)
+                        # Evidence must say something: at least two words in the cited article itself, or at least
+                        # four words anywhere else in the acts the review names (else 'kann' or 'Art. 24' would
+                        # match some unrelated article).
+                        h = find(frag, lang, sr, eid0) if eid0 and sr == srs[0] and words >= 2 else None
+                        if not h and words >= 4:
+                            h = find(frag, lang, sr)
                         if h and h["eid"]:
                             hit = {"lang": lang, "sr": sr, "eid": h["eid"], "text": frag}
                             break

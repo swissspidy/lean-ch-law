@@ -5,7 +5,15 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "rechecked": true,
-  "note": "Cycle Paths Act (Veloweggesetz) Art. 19: the cantons must draw up their cycle-path plans within five years of 1 Jan 2023 (by 31 Dec 2027) and carry them out within twenty; DETEC may extend these deadlines 'ausnahmsweise', and Abs. 3 orders the Federal Council to set the conditions for an extension. No ordinance rests on the Act: no Ingress names it, no ordinance text mentions cycle-path deadlines (DE 'Veloweg', FR 'voies cyclables' searched across the corpus; only the signalling and 30-zone ordinances use the term), and Fedlex lists no act with 'Velo' in its title besides the Act itself. Re-checked in the French ('Le Conseil fédéral fixe les conditions…') and Italian texts, which carry the same order. Once the first deadline passes, DETEC would decide extensions without the conditions the Act requires the Federal Council to lay down."
+  "note": "Cycle Paths Act (Veloweggesetz) Art. 19: the cantons must draw up their cycle-path plans within five years of 1 Jan 2023 (by 31 Dec 2027) and carry them out within twenty; DETEC may extend these deadlines 'ausnahmsweise', and Abs. 3 orders the Federal Council to set the conditions for an extension. No ordinance rests on the Act: no Ingress names it, no ordinance text mentions cycle-path deadlines (DE 'Veloweg', FR 'voies cyclables' searched across the corpus; only the signalling and 30-zone ordinances use the term), and Fedlex lists no act with 'Velo' in its title besides the Act itself. Re-checked in the French ('Le Conseil fédéral fixe les conditions…') and Italian texts, which carry the same order. Once the first deadline passes, DETEC would decide extensions without the conditions the Act requires the Federal Council to lay down.",
+  "quotes": [
+   {
+    "lang": "fr",
+    "sr": "705",
+    "eid": "art_19",
+    "text": "Le Conseil fédéral fixe les conditions…"
+   }
+  ]
  },
  {
   "kind": "statuteWithoutOrdinance",
@@ -13,7 +21,21 @@
   "verdict": "confirmed",
   "significance": "minor",
   "rechecked": true,
-  "note": "Underground Freight Transport Act (UGüTG), in force since 1 Aug 2022, Art. 35: the BAV may publish data on operators, including sensitive data on their compliance with safety rules, and the Federal Council 'regelt die Einzelheiten, insbesondere die Form der Bekanntgabe' (FR 'Le Conseil fédéral règle les modalités'). No ordinance under the Act exists in the corpus or in Fedlex's titles; the Act's other powers to make rules (Art. 8, 27, 39) are 'kann' clauses. Minor because no underground freight operator exists yet, so there are no data to publish."
+  "note": "Underground Freight Transport Act (UGüTG), in force since 1 Aug 2022, Art. 35: the BAV may publish data on operators, including sensitive data on their compliance with safety rules, and the Federal Council 'regelt die Einzelheiten, insbesondere die Form der Bekanntgabe' (FR 'Le Conseil fédéral règle les modalités'). No ordinance under the Act exists in the corpus or in Fedlex's titles; the Act's other powers to make rules (Art. 8, 27, 39) are 'kann' clauses. Minor because no underground freight operator exists yet, so there are no data to publish.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "749.1",
+    "eid": "art_35",
+    "text": "regelt die Einzelheiten, insbesondere die Form der Bekanntgabe"
+   },
+   {
+    "lang": "fr",
+    "sr": "749.1",
+    "eid": "art_35",
+    "text": "Le Conseil fédéral règle les modalités"
+   }
+  ]
  },
  {
   "kind": "statuteWithoutOrdinance",
@@ -21,7 +43,15 @@
   "verdict": "confirmed",
   "significance": "minor",
   "rechecked": true,
-  "note": "Federal Act of 1962 on subsidies for fighting rheumatic diseases, Art. 8: 'Der Bundesrat bestimmt durch Verordnung' the conditions and calculation of the subsidies and the costs that count under Art. 4 (FR 'règle par voie d'ordonnance'). Its only implementing ordinance (SR 818.211, 1963) was repealed with effect from 1 Jan 1986 (Fedlex metadata); none replaced it. The subsidies are 'kann' grants (Art. 2), so without an ordinance the Act is a dead letter that stays in force. Minor: no one is harmed, but the Act should be repealed or the order dropped."
+  "note": "Federal Act of 1962 on subsidies for fighting rheumatic diseases, Art. 8: 'Der Bundesrat bestimmt durch Verordnung' the conditions and calculation of the subsidies and the costs that count under Art. 4 (FR 'règle par voie d'ordonnance'). Its only implementing ordinance (SR 818.211, 1963) was repealed with effect from 1 Jan 1986 (Fedlex metadata); none replaced it. The subsidies are 'kann' grants (Art. 2), so without an ordinance the Act is a dead letter that stays in force. Minor: no one is harmed, but the Act should be repealed or the order dropped.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "818.21",
+    "eid": "art_8",
+    "text": "Der Bundesrat bestimmt durch Verordnung"
+   }
+  ]
  },
  {
   "kind": "statuteWithoutOrdinance",
@@ -140,7 +170,15 @@
   "site": "SR 823.20 Art. 7a",
   "verdict": "not_an_error",
   "significance": null,
-  "note": "EntsV (SR 823.201) Art. 16b-16e regulate the performance agreements, inspection tasks and the number of controls; they cite 'Artikel 7a … des Gesetzes', which the citation parser does not resolve."
+  "note": "EntsV (SR 823.201) Art. 16b-16e regulate the performance agreements, inspection tasks and the number of controls; they cite 'Artikel 7a … des Gesetzes', which the citation parser does not resolve.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "823.201",
+    "eid": "art_16_a",
+    "text": "Artikel 7a … des Gesetzes"
+   }
+  ]
  },
  {
   "kind": "delegationUncited",
@@ -168,7 +206,15 @@
   "site": "SR 311.0 Art. 349e",
   "verdict": "open",
   "significance": null,
-  "note": "Art. 349e (in force since 2019, Schengen data-protection directive) lets authorities disclose personal data in emergencies to private recipients in third states, and the Federal Council 'regelt die Einzelheiten'. No ordinance in the corpus cites Art. 349e or regulates such disclosures; the police and Schengen ordinances searched (e.g. N-SIS-Verordnung, IRSG rules) cover other channels. Not every police-data ordinance was read, so this stays open."
+  "note": "Art. 349e (in force since 2019, Schengen data-protection directive) lets authorities disclose personal data in emergencies to private recipients in third states, and the Federal Council 'regelt die Einzelheiten'. No ordinance in the corpus cites Art. 349e or regulates such disclosures; the police and Schengen ordinances searched (e.g. N-SIS-Verordnung, IRSG rules) cover other channels. Not every police-data ordinance was read, so this stays open.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "311.0",
+    "eid": "art_349_e",
+    "text": "regelt die Einzelheiten"
+   }
+  ]
  },
  {
   "kind": "delegationUncited",

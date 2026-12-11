@@ -102,7 +102,9 @@ def test_note_fragments_ignore_apostrophes_in_words():
     assert cq.site_srs("SR 641.611 Art. 49, SR 784.401 Art. 49 / 784.401.11 Art. 10") == ["641.611", "784.401",
                                                                                          "784.401.11"]
     assert cq.site_eid("SR 831.143.15 Ingress") == "preamble"
-    assert cq.site_eid("SR 951.311 Art. 122b Abs. 2") == "art_122b"
+    assert cq.site_eid("SR 951.311 Art. 122b Abs. 2") == "art_122_b"
+    assert cq.site_eid("SR 414.205.7 Art. 12bquater") == "art_12_b_quater"
+    assert cq.site_eid("SR 814.201 Art. 41cter (art_41_c_ter)") == "art_41_c_ter"
 
 
 @pytest.mark.corpus_free
@@ -121,11 +123,59 @@ def test_review_quotes_are_well_formed():
                 seen.add(key)
 
 
+@pytest.mark.corpus_free
+def test_committed_quote_report_is_clean():
+    """The committed report lists no failed quote and accounts for every quote in the review files."""
+    report = json.loads((ROOT / "results/quote_check.json").read_text(encoding="utf-8"))
+    assert report["failed"] == [] and report["errors"] == []
+    assert report["verbatim"] + report["marked"] == report["quotes"]
+    n_review_quotes = sum(len(r.get("quotes", [])) for p in REVIEW_FILES
+                          for r in json.loads(p.read_text(encoding="utf-8")))
+    reviewed = sum(v["quotes"] for k, v in report["by_source"].items() if k != cq.FEATURED_FILE)
+    assert reviewed == n_review_quotes
+    assert (report["confirmed_substantive_with_quotes"] + report["confirmed_substantive_in_verified_case"]
+            == report["confirmed_substantive"])
+
+
+@pytest.mark.corpus_free
+def test_every_confirmed_substantive_finding_quotes_fedlex():
+    """A substantive finding is shown with Fedlex text: quotes of its own, or those of the verified case listing it."""
+    cases = json.loads((ROOT / cq.FEATURED_FILE).read_text(encoding="utf-8"))
+    in_case = cq.case_findings(cases)
+    for path in REVIEW_FILES:
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            if r["verdict"] == "confirmed" and r["significance"] == "substantive":
+                assert r.get("quotes") or cq.has_case(r, in_case), f"{path.name}: {r['site']} ({r['kind']}) has no quote"
+
+
+@pytest.mark.corpus_free
+def test_quote_status_marks_are_well_formed():
+    cases = json.loads((ROOT / cq.FEATURED_FILE).read_text(encoding="utf-8"))
+    assert cq.quote_status_errors(cases) == []
+    bad = [{"id": "X", "de": "a", "fr": "b", "it": "c", "quote_status": {"de": {"status": "summary", "note": "n"}}},
+           {"id": "Y", "de": "a", "quote_status": {"de": {"status": "superseded"}}},
+           {"id": "Z", "de": "a", "quote_status": {"fr": {"status": "superseded", "note": "n"}}}]
+    assert len(cq.quote_status_errors(bad)) == 3
+
+
+@pytest.mark.corpus_free
+def test_marked_text_must_stay_absent(tiny_corpus):
+    """A text marked superseded passes only while Fedlex no longer has it; a summary is never searched."""
+    items = [{"source": "s", "id": "a", "lang": "de", "srs": ["999.1"], "text": "Die Frist beträgt elf Tage",
+              "status": "superseded"},
+             {"source": "s", "id": "b", "lang": "de", "srs": ["999.1"], "text": "Die Frist beträgt zehn Tage",
+              "status": "superseded"},
+             {"source": "s", "id": "c", "lang": "de", "srs": ["999.1"], "text": "Art. 1 → Art. 2", "status": "summary"},
+             {"source": "s", "id": "d", "lang": "de", "srs": ["999.1"], "text": "Die Frist beträgt elf Tage"}]
+    assert [r["ok"] for r in cq.check(items)] == [True, False, True, False]
+
+
 def test_all_quotes_are_verbatim_fedlex_text():
     """Against the fetched corpus in data/xml and data/xml_future."""
     if not cq.corpus_available():
         pytest.skip("needs the gitignored Fedlex corpus in data/xml")
     cases = json.loads((ROOT / cq.FEATURED_FILE).read_text(encoding="utf-8"))
     items = cq.featured_quotes(cases) + [q for p in cq.REVIEW_FILES for q in cq.review_quotes(p)]
-    failed = [r for r in cq.check(items) if not r["found"]]
+    assert cq.quote_status_errors(cases) == []
+    failed = [r for r in cq.check(items) if not r["ok"]]
     assert not failed, "\n".join(f"{r['id']} {r['lang']}: {r['text'][:100]}" for r in failed[:20])
