@@ -160,6 +160,49 @@ def extract_text_and_inline_srs(elem: ET.Element, keep_inline_sr_marker: bool = 
     return norm_ws("".join(parts)), inline_srs, notes
 
 
+# Fedlex footnote for a cited act that has been repealed: the act's AS/RO/RU references in brackets
+# ('[AS 2002 377, 2005 4571 … AS 2011 1031 Art. 31 Abs. 1]'), sometimes followed by the successor
+# ('Siehe heute: die V vom 4. März 2011 (SR 120.4).')
+REPEALED_ACT_NOTE_RE = re.compile(r"^\[\s*(?:AS|RO|RU|BS|CS|RS)\s+\d{1,4}\s+\d+")
+
+
+def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
+    """Footnotes in an article's text (not its number or heading) that mark a cited act as repealed, each with the
+    text of its paragraph up to the footnote: {"pre": "... im Sinne von Artikel 6 der Verordnung vom 19. Dezember
+    2001", "note": "[AS 2002 377, …]. Siehe heute: …"}. The parser drops these footnotes from the text, and a
+    citation by date or title gives no SR number, so without them such citations are never checked."""
+    out: list[dict] = []
+    for blk in art_el.iter():
+        if blk.tag.split("}")[-1] not in ("p", "listIntroduction", "listWrapUp"):
+            continue
+        parts: list[str] = []
+
+        def walk(e: ET.Element, top: bool = False) -> None:
+            tag = e.tag.split("}")[-1]
+            if tag == "authorialNote":
+                nt = norm_ws("".join(e.itertext()))
+                if REPEALED_ACT_NOTE_RE.match(nt):
+                    pre = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts)))
+                    out.append({"pre": pre[-300:], "note": nt[:400]})
+                if e.tail:
+                    parts.append(e.tail)
+                return
+            if tag in ("p", "listIntroduction", "listWrapUp") and not top:
+                # a nested block is walked on its own
+                if e.tail:
+                    parts.append(e.tail)
+                return
+            if e.text:
+                parts.append(e.text)
+            for ch in e:
+                walk(ch)
+            if e.tail and not top:
+                parts.append(e.tail)
+
+        walk(blk, top=True)
+    return out
+
+
 _RANGE_CONJ_RE = r"(?:und|et|e|bis|à|a|–|—|\u2212|-)"
 _DEAD_TAIL_RE = r"(?:…|\.\.\.|aufgehoben|abrog\w*|$)"
 
@@ -616,8 +659,8 @@ EXTERNAL_CUE_RE = {
         rf"(?:(?:des|der|jenes|jener|desselben|derselben)\s+{_EXT_MOD_DE}{_EXT_NOUN_DE}|{_BARE_EXT_NOUN_DE}\b)",
         re.IGNORECASE,
     ),
-    "fr": re.compile(rf"^(?:[\s,–-]+{_WTOK_FR}){{0,24}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision|charte)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit|pacte)|de\s+l'(?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
-    "it": re.compile(rf"^(?:[\s,–-]+{_WTOK_IT}){{0,24}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione|carta)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto|patto)|dell'(?:ordinanza|accordo|atto))", re.IGNORECASE),
+    "fr": re.compile(rf"^(?:[\s,–-]+{_WTOK_FR}){{0,24}}\s+(?:de\s+la\s+(?:loi|Constitution|convention|directive|décision|charte)|du\s+(?:code|règlement|traité|statut|protocole|décret|tarif|droit|pacte)|de\s+l['’](?:ordonnance|accord|arrêté|acte))", re.IGNORECASE),
+    "it": re.compile(rf"^(?:[\s,–-]+{_WTOK_IT}){{0,24}}\s+(?:della\s+(?:legge|Costituzione|convenzione|direttiva|decisione|carta)|del\s+(?:codice|regolamento|trattato|statuto|protocollo|decreto|diritto|patto)|dell['’](?:ordinanza|accordo|atto))", re.IGNORECASE),
 }
 
 # Same-act explicit phrases ("dieses Gesetzes", "des vorliegenden Gesetzes", "de la présente loi", "della presente legge")
@@ -2685,6 +2728,10 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "quantities": quantities,
             "notes": art_notes[:3],
         }
+        if art_status == "inForce":
+            ra_notes = extract_repealed_act_notes(art_el)
+            if ra_notes:
+                art_rec["repealed_act_notes"] = ra_notes
         if sunset_subs:
             # the same path cleaning as `subs` (scope segments dropped)
             art_rec["sunset_subs"] = sorted({"/".join(sg for sg in sp.split("/") if sg and not _SCOPE_SEG_RE.fullmatch(sg))

@@ -1693,6 +1693,185 @@ def classify_sub_mismatch(arts: dict[str, dict], sp: str, present: list[str], ab
     return "label" if no_shortfall() else "content"
 
 
+
+def _unit_values(qty_lists, unit: str) -> list[str]:
+    """Distinct values of one unit ('years') in lists of extracted quantities (['years:2', 'chf:40'])."""
+    return sorted({x.split(":")[1] for v in qty_lists for x in v if x.startswith(unit + ":")})
+
+
+def _natural_path_key(sp: str) -> list:
+    """Sort subdivision paths '2' < '2/a' < '10' rather than as strings."""
+    return [(0, int(m), "") if m.isdigit() else (1, 0, m) for m in re.split(r"[/ ]", sp)]
+
+
+def _num_parity_verdict(unit: str, vals: dict[str, list[str]], texts: dict[str, str]):
+    """Compare the values of one unit across DE/FR/IT. Returns None when there is nothing to compare or the values
+    agree, "skip" when a known idiom explains the difference, "open" when the values differ but give no verdict
+    (no two languages agree, or one side's values all occur on the other side as well, so the divergence may be
+    hidden by pooling), or a dict describing the divergence of the odd language."""
+    if not (vals["de"] and vals["fr"] and vals["it"]):
+        return None
+    if vals["de"] == vals["fr"] == vals["it"]:
+        return None
+    odd = None
+    if vals["de"] == vals["fr"] and vals["it"] != vals["de"]:
+        odd = ("de", "it", vals["de"], vals["it"])
+    elif vals["de"] == vals["it"] and vals["fr"] != vals["de"]:
+        odd = ("de", "fr", vals["de"], vals["fr"])
+    elif vals["fr"] == vals["it"] and vals["de"] != vals["fr"]:
+        odd = ("fr", "de", vals["fr"], vals["de"])
+    if not odd:
+        return "open"
+    l_maj, l_odd, maj, mino = odd
+    diff_maj = set(maj) - set(mino)
+    diff_min = set(mino) - set(maj)
+    if not (diff_min and diff_maj):
+        return "open"
+    # Skip strict-vs-inclusive integer phrasing equivalence ("< 50 ans" == "bis zum vollendeten 49. Altersjahr" / "fino a 49 anni",
+    # "bis zum Alter von sieben Tagen" == "moins de huit jours")
+    # whole counts only (days, weeks, months, years): 'höchstens 4 Prozent' and 'moins de 5 pour cent'
+    # differ for 4.5 percent, so percentages and CHF amounts keep the mismatch
+    if unit in ("days", "weeks", "months", "years") and len(diff_maj) == 1 and len(diff_min) == 1:
+        v_maj = next(iter(diff_maj))
+        v_min = next(iter(diff_min))
+        if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
+            hi_v = str(max(int(v_maj), int(v_min)))
+            hi_lang = l_odd if v_min == hi_v else l_maj
+            if _strict_inclusive_bound_pair(
+                unit, hi_v, str(min(int(v_maj), int(v_min))), texts[hi_lang],
+                [texts[lg] for lg in ("de", "fr", "it") if lg != hi_lang],
+            ):
+                return "skip"
+    if len(diff_maj) == 1 and len(diff_min) == 1:
+        if _is_elliptical_duration_pair(unit, next(iter(diff_maj)), next(iter(diff_min)), dict(texts), l_odd):
+            return "skip"
+    # Skip a period split into a deadline plus a follow-on period ("entro cinque anni … nei tre anni successivi" == 8 years)
+    if unit in ("days", "weeks", "months", "years") and len(diff_maj) == 1 and all(v.replace(".", "").isdigit() for v in set(maj) | set(mino)) and any(
+        float(x) + float(y) == float(next(iter(diff_maj)))
+        and _follow_on_period_pair(unit, x, y, texts[l_odd])
+        for x in mino for y in mino if x != y
+    ):
+        return "skip"
+    # "14 Tage" vs "quinze jours" / "quindici giorni" is the usual French/Italian way to say two weeks:
+    # a literal one-day divergence, but a gotcha rather than a substantive translation error
+    fortnight = unit == "days" and len(diff_maj) == 1 and len(diff_min) == 1 \
+        and {next(iter(diff_maj)), next(iter(diff_min))} == {"14", "15"}
+    if fortnight:
+        # only the idiom when both FR and IT say 15 or the 15 is spelled out; 'dans les 14 jours' vs
+        # 'entro 15 giorni' (SR 747.201.1 Art. 84) is a real one-day divergence
+        langs_15 = [l for l in ("de", "fr", "it") if "15" in vals[l]]
+        fortnight = set(langs_15) == {"fr", "it"} or all(
+            re.search(r"\b(?:quinze\s+jours|quindici\s+giorni)\b", texts[l], re.IGNORECASE)
+            for l in langs_15
+        )
+    return {
+        "l_maj": l_maj,
+        "l_odd": l_odd,
+        "maj": maj,
+        "mino": mino,
+        "s_maj": [f"{unit}:{v}" for v in maj],
+        "s_min": [f"{unit}:{v}" for v in mino],
+        "idiom_note": (
+            " Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage)."
+            if fortnight else ""
+        ),
+    }
+
+
+# An act cited by type and date ("der Verordnung vom 19. Dezember 2001", "de l'ordonnance du 1er juillet 1998",
+# "dell'ordinanza del 19 dicembre 2001"), optionally followed by its title, right before its footnote
+_MONTHS = (
+    r"(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jan\.|Feb\.|Febr\.|Aug\.|Sept\.|Okt\.|Nov\.|Dez\.|"
+    r"janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|janv\.|févr\.|sept\.|oct\.|nov\.|déc\.|"
+    r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|gen\.|feb\.|apr\.|mag\.|giu\.|lug\.|ago\.|set\.|ott\.|dic\.)"
+)
+_DATED_ACT_RE = {
+    "de": re.compile(
+        r"\b(?:\w*(?:[Vv]erordnung|[Gg]esetz(?:es)?|[Bb]eschluss(?:es)?|[Rr]eglement(?:s)?|[Ee]rlass(?:es)?|[Dd]ekret(?:s)?|[Ww]eisungen|[Rr]ichtlinien)|V|BG|BB|BRB|VO)"
+        rf"\s+vom\s+\d{{1,2}}\.?\s*{_MONTHS}\s+\d{{4}}[^.;:]{{0,220}}$"
+    ),
+    "fr": re.compile(
+        r"\b(?:ordonnance|loi|arrêté|règlement|décret|directives|O|LF|AF|ACF)"
+        rf"\s+du\s+(?:1er|\d{{1,2}})\s+{_MONTHS}\s+\d{{4}}[^.;:]{{0,220}}$",
+        re.IGNORECASE,
+    ),
+    "it": re.compile(
+        r"\b(?:ordinanza|legge|decreto|regolamento|direttive|O|LF|DF|DCF)"
+        rf"\s+del(?:l['’]\s*)?\s*\d{{1,2}}°?\s+{_MONTHS}\s+\d{{4}}[^.;:]{{0,220}}$",
+        re.IGNORECASE,
+    ),
+}
+# Context that cites old law on purpose: repeal clauses, earlier versions, transitional rules
+_OLD_LAW_CTX_RE = re.compile(
+    r"\b(?:aufgehoben|Aufhebung|bisherig\w*|altrechtlich\w*|früher\w*|in\s+der\s+Fassung|ausser\s+Kraft|weiterhin|"
+    r"nach\s+altem\s+Recht|vor\s+(?:dem\s+)?Inkrafttreten|Übergang\w*|"
+    r"abrog\w*|ancien\w*|dans\s+sa\s+teneur|teneur\s+du|anciennement|transitoire\w*|avant\s+l['’]entrée\s+en\s+vigueur|"
+    r"abrogat\w*|previgente|precedente|nel\s+tenore|nella\s+versione|transitori\w*|prima\s+dell['’]entrata\s+in\s+vigore)",
+    re.IGNORECASE,
+)
+_SUCCESSOR_NOTE_RE = re.compile(
+    r"\b(?:Siehe\s+(?:heute|jetzt|nunmehr)|Heute\s*:|Voir\s+(?:actuellement|aujourd['’]hui|désormais)|Actuellement\s*:|"
+    r"Vedi\s+(?:ora|oggi|adesso)|Ora\s*:|Oggi\s*:)",
+    re.IGNORECASE,
+)
+
+
+def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
+    """Live provisions that cite an act by type and date (no SR number) which Fedlex's own footnote marks as
+    repealed ('[AS 2002 377, …]'). The citation detectors only see citations they can resolve to an SR number,
+    so these were never checked. One finding per article; languages are merged. When the footnote names a
+    successor ('Siehe heute: …') the detail says so, since Fedlex then already points the reader to the current
+    law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
+    hits: dict[tuple[str, str, str], dict] = {}
+    for lang in ("de", "fr", "it"):
+        for sr, doc in docs_by_lang.get(lang, {}).items():
+            for a in doc["articles"]:
+                if a["status"] != "inForce" or a.get("is_transitional") or a.get("is_commencement"):
+                    continue
+                if TRANSITIONAL_TEXT_RE.search(a.get("heading", "") or ""):
+                    continue
+                for n in a.get("repealed_act_notes", []):
+                    pre = n["pre"]
+                    m = _DATED_ACT_RE[lang].search(pre)
+                    if not m:
+                        continue
+                    # the sentence of the mention: back to the last sentence end before the act type, so that the
+                    # date ('vom 19. Dezember') does not cut it
+                    head = pre[: m.start()]
+                    cuts = [c.end() for c in re.finditer(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)(?<!Bst)(?<!Ziff)[.;:]\s+(?=[A-ZÄÖÜÉÈ])", head)]
+                    sent = pre[(cuts[-1] if cuts else 0):]
+                    if _OLD_LAW_CTX_RE.search(sent):
+                        continue
+                    key = (sr, a.get("part", ""), a["num"])
+                    h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": False})
+                    h["langs"].setdefault(lang, (pre[m.start():].strip(), n["note"]))
+                    if _SUCCESSOR_NOTE_RE.search(n["note"]):
+                        h["successor"] = True
+    for (sr, part, num), h in sorted(hits.items()):
+        langs = h["langs"]
+        first = next(l for l in ("de", "fr", "it") if l in langs)
+        mention, note = langs[first]
+        doc_de = docs_by_lang.get("de", {}).get(sr, h["doc"])
+        succ = " Fedlex's footnote names a successor." if h["successor"] else " Fedlex's footnote names no successor."
+        faults.append({
+            "kind": "refToRepealedAct",
+            "family": "reference",
+            "basis": "mechanical",
+            "sr": sr,
+            "dst_sr": sr,
+            "abbr": doc_de.get("abbr", ""),
+            "site": format_site(sr, num, part),
+            "art_eid": h["a"]["eid"],
+            "art_num": num,
+            "part": part,
+            "quote": " || ".join(f"[{l.upper()}]: {langs[l][0][:200]}" for l in ("de", "fr", "it") if l in langs),
+            "detail": (
+                f"Cites the act '{mention[:120]}', which Fedlex's footnote marks as repealed "
+                f"('{note[:120]}'); languages: {', '.join(l.upper() for l in ('de', 'fr', 'it') if l in langs)}.{succ}"
+            ),
+            "evidence": {"type": "mechanical", "rule": "repealed_act_footnote", "langs": sorted(langs)},
+        })
+
 def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
     ratio_cache: dict[tuple[str, str, str], float] = {}
     """Compare DE, FR, and IT versions of every act by canonical (part, normalized article number)."""
@@ -1918,99 +2097,64 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 continue
 
             # 3. Trilingual numeric quantity parity — extracted (NOT kernel-proved, Issue #1)
-            for unit in ("chf", "pct", "days", "weeks", "months", "years"):
-                vals = {
-                    l: sorted({x.split(":")[1] for v in by_key[l][key]["quantities"].values() for x in v if x.startswith(unit + ":")})
-                    for l in ("de", "fr", "it")
+            # First over the whole article; where that gives no verdict for a unit, paragraph by paragraph, since
+            # pooling hides a divergence whose value appears in another paragraph (SR 231.2 Art. 9: Abs. 1 says
+            # ten years in all three languages, Abs. 2 two years in DE/FR but ten in IT)
+            art_texts = {l: by_key[l][key]["full_text"] for l in ("de", "fr", "it")}
+            art_q = {l: by_key[l][key]["quantities"] for l in ("de", "fr", "it")}
+
+            def _num_fault(unit: str, verdict: dict, sp: str | None, txts: dict[str, str]) -> dict:
+                extra = f"({sp})" if sp else ""
+                where = f" in paragraph {sp}" if sp else ""
+                return {
+                    "kind": "trilingualNumMismatch",
+                    "family": "parity",
+                    "basis": "extracted",
+                    "sr": sr,
+                    "dst_sr": sr,
+                    "abbr": docs["de"]["abbr"],
+                    "site": format_site(sr, a_de["num"], part, extra),
+                    "art_eid": eid,
+                    "art_num": a_de["num"],
+                    "part": part,
+                    "quote": f"[DE]: {txts['de'][:140]} || [FR]: {txts['fr'][:140]} || [IT]: {txts['it'][:140]}",
+                    "detail": (
+                        f"Numeric mismatch ({unit}){where}: {verdict['l_odd'].upper()} has {verdict['mino']} while other "
+                        f"two languages have {verdict['maj']}.{verdict['idiom_note']}"
+                    ),
+                    "evidence": {
+                        "type": "langNumMismatch",
+                        "langA": verdict["l_maj"],
+                        "langB": verdict["l_odd"],
+                        "numsA": verdict["s_maj"],
+                        "numsB": verdict["s_min"],
+                    },
                 }
-                if not (vals["de"] and vals["fr"] and vals["it"]):
-                    continue
-                if vals["de"] == vals["fr"] == vals["it"]:
-                    continue
-                odd = None
-                if vals["de"] == vals["fr"] and vals["it"] != vals["de"]:
-                    odd = ("de", "it", vals["de"], vals["it"])
-                elif vals["de"] == vals["it"] and vals["fr"] != vals["de"]:
-                    odd = ("de", "fr", vals["de"], vals["fr"])
-                elif vals["fr"] == vals["it"] and vals["de"] != vals["fr"]:
-                    odd = ("fr", "de", vals["fr"], vals["de"])
-                if not odd:
-                    continue
-                l_maj, l_odd, maj, mino = odd
-                diff_maj = set(maj) - set(mino)
-                diff_min = set(mino) - set(maj)
-                if diff_min and diff_maj:
-                    # Skip strict-vs-inclusive integer phrasing equivalence ("< 50 ans" == "bis zum vollendeten 49. Altersjahr" / "fino a 49 anni",
-                    # "bis zum Alter von sieben Tagen" == "moins de huit jours")
-                    # whole counts only (days, weeks, months, years): 'höchstens 4 Prozent' and 'moins de 5 pour cent'
-                    # differ for 4.5 percent, so percentages and CHF amounts keep the mismatch
-                    if unit in ("days", "weeks", "months", "years") and len(diff_maj) == 1 and len(diff_min) == 1:
-                        v_maj = next(iter(diff_maj))
-                        v_min = next(iter(diff_min))
-                        if v_maj.isdigit() and v_min.isdigit() and abs(int(v_maj) - int(v_min)) == 1:
-                            hi_v = str(max(int(v_maj), int(v_min)))
-                            hi_lang = l_odd if v_min == hi_v else l_maj
-                            if _strict_inclusive_bound_pair(
-                                unit, hi_v, str(min(int(v_maj), int(v_min))), by_key[hi_lang][key]["full_text"],
-                                [by_key[lg][key]["full_text"] for lg in ("de", "fr", "it") if lg != hi_lang],
-                            ):
-                                continue
-                    if len(diff_maj) == 1 and len(diff_min) == 1:
-                        if _is_elliptical_duration_pair(
-                            unit,
-                            next(iter(diff_maj)),
-                            next(iter(diff_min)),
-                            {l: by_key[l][key]["full_text"] for l in ("de", "fr", "it")},
-                            l_odd,
-                        ):
-                            continue
-                    # Skip a period split into a deadline plus a follow-on period ("entro cinque anni … nei tre anni successivi" == 8 years)
-                    if unit in ("days", "weeks", "months", "years") and len(diff_maj) == 1 and all(v.replace(".", "").isdigit() for v in set(maj) | set(mino)) and any(
-                        float(x) + float(y) == float(next(iter(diff_maj)))
-                        and _follow_on_period_pair(unit, x, y, by_key[l_odd][key]["full_text"])
-                        for x in mino for y in mino if x != y
-                    ):
-                        continue
-                    s_maj = [f"{unit}:{v}" for v in maj]
-                    s_min = [f"{unit}:{v}" for v in mino]
-                    # "14 Tage" vs "quinze jours" / "quindici giorni" is the usual French/Italian way to say two weeks:
-                    # a literal one-day divergence, but a gotcha rather than a substantive translation error
-                    fortnight = unit == "days" and len(diff_maj) == 1 and len(diff_min) == 1 \
-                        and {next(iter(diff_maj)), next(iter(diff_min))} == {"14", "15"}
-                    if fortnight:
-                        # only the idiom when both FR and IT say 15 or the 15 is spelled out; 'dans les 14 jours' vs
-                        # 'entro 15 giorni' (SR 747.201.1 Art. 84) is a real one-day divergence
-                        langs_15 = [l for l in ("de", "fr", "it") if "15" in vals[l]]
-                        fortnight = set(langs_15) == {"fr", "it"} or all(
-                            re.search(r"\b(?:quinze\s+jours|quindici\s+giorni)\b", by_key[l][key]["full_text"], re.IGNORECASE)
-                            for l in langs_15
-                        )
-                    idiom_note = (
-                        " Low severity: likely the 'quinze jours' / 'quindici giorni' idiom for two weeks (14 Tage)."
-                        if fortnight else ""
-                    )
-                    faults.append({
-                        "kind": "trilingualNumMismatch",
-                        "family": "parity",
-                        "basis": "extracted",
-                        "sr": sr,
-                        "dst_sr": sr,
-                        "abbr": docs["de"]["abbr"],
-                        "site": format_site(sr, a_de["num"], part),
-                        "art_eid": eid,
-                        "art_num": a_de["num"],
-                        "part": part,
-                        "quote": f"[DE]: {a_de['full_text'][:140]} || [FR]: {a_fr['full_text'][:140]} || [IT]: {a_it['full_text'][:140]}",
-                        "detail": f"Numeric mismatch ({unit}): {l_odd.upper()} has {mino} while other two languages have {maj}.{idiom_note}",
-                        "evidence": {
-                            "type": "langNumMismatch",
-                            "langA": l_maj,
-                            "langB": l_odd,
-                            "numsA": s_maj,
-                            "numsB": s_min,
-                        },
-                    })
+
+            num_units = ("chf", "pct", "days", "weeks", "months", "years")
+            open_units = []
+            art_hit = False
+            for unit in num_units:
+                vals = {l: _unit_values(art_q[l].values(), unit) for l in ("de", "fr", "it")}
+                verdict = _num_parity_verdict(unit, vals, art_texts)
+                if verdict == "open":
+                    open_units.append(unit)
+                elif isinstance(verdict, dict):
+                    faults.append(_num_fault(unit, verdict, None, art_texts))
+                    art_hit = True
                     break
+            if not art_hit and open_units:
+                common_paths = sorted(set(art_q["de"]) & set(art_q["fr"]) & set(art_q["it"]), key=_natural_path_key)
+                for sp in common_paths:
+                    p_txts = {
+                        l: by_key[l][key].get("para_texts", {}).get(sp) or art_texts[l] for l in ("de", "fr", "it")
+                    }
+                    for unit in open_units:
+                        vals = {l: _unit_values([art_q[l][sp]], unit) for l in ("de", "fr", "it")}
+                        verdict = _num_parity_verdict(unit, vals, p_txts)
+                        if isinstance(verdict, dict):
+                            faults.append(_num_fault(unit, verdict, sp, p_txts))
+                            break
 
             # 4. Trilingual cross-reference parity — extracted (NOT kernel-proved, Issue #1)
             ref_flagged = False
@@ -3021,6 +3165,7 @@ def main():
     valid_refs, graph_stats = check_references(docs_de, lookups_de, catalog, faults)
     check_trilingual_parity(docs_by_lang, faults)
     check_wording_and_outdated(docs_de, lookups_de, catalog, faults)
+    check_repealed_act_citations(docs_by_lang, faults)
 
     # Summarize
     by_family = defaultdict(int)

@@ -40,6 +40,9 @@ inductive Family where
 inductive FaultKind where
   -- reference
   | danglingRef | refToInactive | wrongReference
+  -- an act cited by date or title (no SR number) that Fedlex's footnote marks as repealed; a pattern
+  -- match on the footnote, not kernel-checked
+  | refToRepealedAct
   -- numbering
   | duplicateDesignation | designationGap
   -- a subdivision label that differs across languages while the text appears to be present in all of them
@@ -61,7 +64,7 @@ inductive FaultKind where
   deriving DecidableEq, Repr, Inhabited
 
 def FaultKind.family : FaultKind → Family
-  | .danglingRef | .refToInactive | .wrongReference => .reference
+  | .danglingRef | .refToInactive | .wrongReference | .refToRepealedAct => .reference
   | .duplicateDesignation | .designationGap | .labelMarkupDefect => .numbering
   | .punctuation | .figureSlip | .wordingSlip => .wording
   | .expired | .staleName | .brokenIngress => .outdated

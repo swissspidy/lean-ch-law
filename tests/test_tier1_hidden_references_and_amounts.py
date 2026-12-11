@@ -1,0 +1,133 @@
+"""Tier 1: divergences hidden by pooling an article's numbers, and acts cited by date whose footnote marks them
+as repealed (synthetic Akoma Ntoso; no corpus needed)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import detect_faults
+import parse_akn
+from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+SR = "999.520"
+
+
+def _parse(tmp_path: Path, texts: dict[str, list[str]], sr: str = SR) -> dict[str, dict[str, dict]]:
+    """One article 'Art. 9' per language with the given paragraphs (inner XML allowed)."""
+    docs: dict[str, dict[str, dict]] = {"de": {}, "fr": {}, "it": {}}
+    for lang, paras in texts.items():
+        body = "".join(make_para_xml("art_9", str(i), t) for i, t in enumerate(paras, start=1))
+        xml = make_akn_xml(sr=sr, lang=lang, articles_xml=make_article_xml("art_9", "<b>Art. 9</b>", body_xml=body))
+        p = tmp_path / f"{sr}_{lang}.xml"
+        p.write_text(xml, encoding="utf-8")
+        docs[lang][sr] = parse_akn.parse_xml_file(p, sr, lang, {}, {})
+    return docs
+
+
+def _num_faults(docs: dict[str, dict[str, dict]]) -> list[dict]:
+    faults: list[dict] = []
+    detect_faults.check_trilingual_parity(docs, faults)
+    return [f for f in faults if f["kind"] == "trilingualNumMismatch"]
+
+
+TOPOGRAPHY = {
+    "de": [
+        "Der Schutz erlischt zehn Jahre nach der Anmeldung.",
+        "Der Schutz nicht angemeldeter Topographien erlischt {de} Jahre nach der ersten Verbreitung.",
+    ],
+    "fr": [
+        "La protection prend fin dix ans après la demande.",
+        "La protection des topographies non enregistrées prend fin {fr} ans après la première mise en circulation.",
+    ],
+    "it": [
+        "La protezione prende fine dieci anni dopo la domanda.",
+        "La protezione delle topografie non registrate prende fine {it} anni dopo la prima messa in circolazione.",
+    ],
+}
+
+
+def _topography(de: str, fr: str, it: str) -> dict[str, list[str]]:
+    words = {"de": de, "fr": fr, "it": it}
+    return {l: [p.format(**{l: words[l]}) if "{" in p else p for p in paras] for l, paras in TOPOGRAPHY.items()}
+
+
+def test_num_mismatch_hidden_by_another_paragraph_is_reported_per_paragraph(tmp_path: Path):
+    """SR 231.2 Art. 9: the Italian 'dieci anni' in Abs. 2 also occurs in Abs. 1, so pooling the article's values
+    shows no value unique to Italian; the paragraph pass reports it."""
+    hits = _num_faults(_parse(tmp_path, _topography("zwei", "deux", "dieci")))
+    assert len(hits) == 1, hits
+    f = hits[0]
+    assert f["site"] == f"SR {SR} Art. 9 (2)"
+    assert f["evidence"]["langB"] == "it"
+    assert f["evidence"]["numsA"] == ["years:2"] and f["evidence"]["numsB"] == ["years:10"]
+
+
+def test_num_parity_matching_paragraphs_emit_nothing(tmp_path: Path):
+    assert _num_faults(_parse(tmp_path, _topography("zwei", "deux", "due"))) == []
+
+
+def test_num_mismatch_visible_at_article_level_stays_one_article_finding(tmp_path: Path):
+    """A value unique to one language at article level keeps the article-level site (no duplicate per paragraph)."""
+    hits = _num_faults(_parse(tmp_path, _topography("zwei", "deux", "tre")))
+    assert [f["site"] for f in hits] == [f"SR {SR} Art. 9"]
+
+
+def _repealed_note(prefix: str) -> str:
+    return f"<authorialNote><p>[{prefix} 2002 377, 2005 4571]. Siehe heute: die V vom 4. März 2011 (SR 120.4).</p></authorialNote>"
+
+
+def _repealed_act_faults(docs: dict[str, dict[str, dict]]) -> list[dict]:
+    faults: list[dict] = []
+    detect_faults.check_repealed_act_citations(docs, faults)
+    return faults
+
+
+def test_act_cited_by_date_with_repealed_footnote_is_reported(tmp_path: Path):
+    docs = _parse(tmp_path, {
+        "de": [f"Es können Sicherheitsprüfungen im Sinne von Artikel 6 der Verordnung vom 19. Dezember 2001"
+               f"{_repealed_note('AS')} über die Personensicherheitsprüfungen durchgeführt werden."],
+        "fr": [f"Des contrôles peuvent être effectués conformément à l’art. 6 de l’ordonnance du 19 décembre 2001 "
+               f"sur les contrôles de sécurité{_repealed_note('RO')}."],
+        "it": [f"Possono essere eseguiti controlli ai sensi dell’articolo 6 dell’ordinanza del 19 dicembre 2001"
+               f"{_repealed_note('RU')} sui controlli di sicurezza."],
+    })
+    hits = _repealed_act_faults(docs)
+    assert len(hits) == 1, hits
+    f = hits[0]
+    assert f["kind"] == "refToRepealedAct" and f["family"] == "reference" and f["basis"] == "mechanical"
+    assert f["site"] == f"SR {SR} Art. 9"
+    assert f["evidence"]["langs"] == ["de", "fr", "it"]
+    assert "Verordnung vom 19. Dezember 2001" in f["detail"] and "names a successor" in f["detail"]
+
+
+def test_deliberate_old_law_citation_is_not_reported(tmp_path: Path):
+    docs = _parse(tmp_path, {
+        "de": [f"Bewilligungen nach der bisherigen Verordnung vom 19. Dezember 2001{_repealed_note('AS')} bleiben gültig."],
+        "fr": [f"Les autorisations selon l’ancienne ordonnance du 19 décembre 2001{_repealed_note('RO')} restent valables."],
+        "it": [f"Le autorizzazioni secondo la previgente ordinanza del 19 dicembre 2001{_repealed_note('RU')} restano valide."],
+    })
+    assert _repealed_act_faults(docs) == []
+
+
+def test_footnote_without_brackets_is_not_a_repealed_act(tmp_path: Path):
+    """A plain 'SR …' footnote is an act in force; the citation detectors resolve it by SR number."""
+    note = "<authorialNote><p>SR 120.4</p></authorialNote>"
+    docs = _parse(tmp_path, {
+        "de": [f"Es gilt die Verordnung vom 4. März 2011{note}."],
+        "fr": [f"L’ordonnance du 4 mars 2011{note} s’applique."],
+        "it": [f"Si applica l’ordinanza del 4 marzo 2011{note}."],
+    })
+    assert _repealed_act_faults(docs) == []
+
+
+def test_french_and_italian_article_of_a_dated_act_is_not_attributed_to_the_citing_act(tmp_path: Path):
+    """'art. 6 de l’ordonnance du …' (typographic apostrophe) names another act; it must not become a citation of
+    the citing act's own Art. 6."""
+    docs = _parse(tmp_path, {
+        "fr": ["Des contrôles peuvent être effectués conformément à l’art. 6 de l’ordonnance du 19 décembre 2001."],
+        "it": ["Possono essere eseguiti controlli ai sensi dell’articolo 6 dell’ordinanza del 19 dicembre 2001."],
+    })
+    for lang in ("fr", "it"):
+        art = docs[lang][SR]["articles"][0]
+        own = [c for c in art["citations"] if c.get("dst_sr") == SR and c.get("dst_art") == "6"]
+        assert own == [], (lang, own)
