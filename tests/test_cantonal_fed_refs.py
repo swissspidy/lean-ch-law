@@ -282,3 +282,44 @@ def test_f_suffix_means_following(fed):
 
 def test_article_of_another_act_joined_by_und_in_der():
     assert cf.attributed_groups("das Mindestalter in Art. 30 des Arbeitsgesetzes und in der Verordnung 5") == []
+
+
+# --- review follow-ups (PR #45) --------------------------------------------------------------------
+
+def test_sr_list_without_repeated_prefix_is_multi():
+    assert cf.parse_sr_footnote("SR 741.03 und 741.031") == "multi"
+    assert cf.parse_sr_footnote("SR 741.21, Art. 107 Abs. 3") == ("741.21", "Art. 107 Abs. 3")
+
+
+def test_space_separated_letter_suffix():
+    assert cf.item_targets("30 d und 83 a") == [("30d", "", False), ("83a", "", False)]
+    assert cf.item_targets("8 bis 12") == [("8", "", True), ("12", "", True)]
+
+
+def test_plural_subdivision_labels():
+    assert cf.item_targets("30 Absatz 1 Buchstaben a und b") == [("30", "1/a", False)]
+    assert cf.item_targets("1 Absatz 2 Buchstaben d und e") == [("1", "2/d", False)]
+
+
+@pytest.mark.parametrize("clause, expected", [
+    ("im Sinn der Artikel 9 und 24 SchKG sind alle Bankinstitute, die dem Bundesgesetz über die Banken", []),
+    ("im Sinne von Art. 24 SchKG sind die übrigen dem Bundesgesetz über die Banken (Bankengesetz, BankG)", []),
+    ("im Sinne von Art. 24 BankG", ["24"]),
+    ("nach Art. 3 des Bundesgesetzes über Tests (Testgesetz, TestG)", ["3"]),
+])
+def test_group_named_by_another_acts_abbreviation(clause, expected):
+    assert [g.group(1) for g in cf.attributed_groups(clause)] == expected
+
+
+def test_annex_article_in_footnote_is_not_resolved(fed):
+    stats = Counter()
+    raw = _raw_act(f"gemäss dem Testgesetz{_fn_anchor('a', 1)}", [], {"a": "SR 999.1, Art. 4 Anhang 1"})
+    assert cf.check_act(pl.parse_act(raw, "XX"), fed, stats) == []
+    assert stats["outside_main"] == 1
+
+
+def test_same_target_cited_twice_in_one_provision_is_one_candidate(fed):
+    raw = _raw_act(f"nach Art. 4 TestG{_fn_anchor('a', 1)} und erneut nach Art. 4 TestG{_fn_anchor('b', 2)}", [],
+                   {"a": "SR 999.1", "b": "SR 999.1"})
+    fs = _check(raw, fed)
+    assert _kinds(fs) == [("cantonalDanglingRef", "Art. 4")] and len({f["id"] for f in fs}) == len(fs)

@@ -54,14 +54,16 @@ def parse_sr_footnote(text: str):
     if not m:
         return None
     note = m.group(2).strip()
-    if re.search(r"\bSR\s*\d", note):
+    # 'SR 741.03 und SR 741.031' and 'SR 741.03 und 741.031' name two acts ('SR 741.21, Art. 107' names one)
+    if re.search(r"\bSR\s*\d", note) or re.match(r"^(?:und|sowie|bzw\.|oder|,|;|/)\s*\d{1,3}(?:\.\d+)+", note):
         return "multi"
     return m.group(1), re.sub(r"^[\s.,;:/]+", "", note).strip()
 
 LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
 # 'Art. 52f bis' is Art. 52fbis, but 'Art. 8 bis 12' is the range Art. 8–12
-NUM = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
-SUBUNIT = r"(?:Abs\.|Absatz|Absätze|Ziff\.|Ziffer|lit\.|Bst\.|Buchstabe)"
+# 'Artikel 30 d' is Art. 30d: a lone letter after a space (not 'f.', not the start of a word)
+NUM = rf"\d+(?:[a-z]|\s[a-z](?![\w.]))?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
+SUBUNIT = r"(?:Abs\.|Absatz|Absätze|Ziff\.|Ziffern?|lit\.|Bst\.|Buchstaben?)(?![\w])"
 SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w]))*"
 ITEM = rf"{NUM}{SUB}(?:\s*(?:–|-|bis\s+(?:Art\.\s*)?(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
 CONN = r"\s*(?:,|und|sowie|bzw\.|oder)\s*(?:Art\.\s*)?"
@@ -114,6 +116,19 @@ def title_date(title: str) -> tuple[int, int, int] | None:
     return d[0][1] if d else None
 
 
+ABBR_LEAD_RE = re.compile(r"^\s*[A-ZÄÖÜ][\w-]*[A-ZÄÖÜ][\w-]*\b")
+ACT_WORD_RE = re.compile(r"(?:Bundes)?[Gg]esetz(?:es|buch)?\b|Verordnung\b|Reglement\b|Abkommen\b|Konkordat\b|Beschluss\b|"
+                         r"\w+(?:gesetz|verordnung)(?:es)?\b")
+
+
+def names_two_acts(tail: str) -> bool:
+    """'Art. 9 und 24 SchKG sind alle Bankinstitute, die dem Bundesgesetz über die Banken[1]': the group's own
+    act is named by an abbreviation right after it, and the footnoted act only later. 'Art. 24 BankG[1]'
+    and 'Art. 3 des Bundesgesetzes über Tests (Testgesetz, TestG)[1]' name one act."""
+    m = ABBR_LEAD_RE.match(tail)
+    return bool(m and ACT_WORD_RE.search(tail[m.end():]))
+
+
 def closes_parenthetical(tail: str) -> bool:
     """The article group sits in a parenthesis that closes before the marker, and more text follows:
     '(Art. 243 Abs. 1 ZPO), 2. Streitigkeiten nach dem Gleichstellungsgesetz[1]'. A parenthesis closing
@@ -138,7 +153,7 @@ def attributed_groups(clause: str) -> list[re.Match]:
         return []
     last = groups[-1]
     tail = clause[last.end():]
-    if len(tail) > 250 or OTHER_INSTRUMENT_RE.search(tail) or closes_parenthetical(tail):
+    if len(tail) > 250 or OTHER_INSTRUMENT_RE.search(tail) or closes_parenthetical(tail) or names_two_acts(tail):
         return []
     picked = [last]
     for g in reversed(groups[:-1]):
@@ -327,6 +342,9 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                 continue
             # articles named in the footnote itself ('SR 741.21, Art. 107 Abs. 3') or in the clause
             group_texts = [g.group(1) for g in GROUP_RE.finditer(note)] if note.startswith("Art") else []
+            if group_texts and OUTSIDE_MAIN_RE.search(note):
+                stats["outside_main"] += 1
+                continue
             if not group_texts:
                 groups = attributed_groups(clause)
                 if groups and OUTSIDE_MAIN_RE.search(clause[groups[0].start():]):
@@ -335,7 +353,8 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                 group_texts = [g.group(1) for g in groups]
             if group_texts:
                 check_articles(unit, sr, clause, group_texts, ack)
-    return findings
+    # a provision that cites the same target twice yields one candidate (the first)
+    return list({f["id"]: f for f in reversed(findings)}.values())[::-1]
 
 
 def main() -> int:
