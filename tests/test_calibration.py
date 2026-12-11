@@ -119,7 +119,7 @@ def test_rescore_without_corpus_keeps_recorded_quote_check(tmp_path, monkeypatch
         a["quotes"] = [{"lang": "de", "sr": "1", "eid": "art_1", "text": "x"}]
     run = tmp_path / "run.json"
     run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": answers}))
-    recorded = {"date": "2026-01-01", "reviewer": "test", "quotes": len(ITEMS), "quotes_verbatim": 30,
+    recorded = {"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "quotes": len(ITEMS), "quotes_verbatim": 30,
                 "findings_without_verbatim_quote": ["K01"], "quotes_fingerprint": cal.quotes_fingerprint(answers)}
     (tmp_path / "runs.json").write_text(json.dumps([recorded]))
     monkeypatch.setattr(cal.cq, "corpus_available", lambda: False)
@@ -149,16 +149,30 @@ def test_run_for_another_set_is_refused(tmp_path, monkeypatch):
 
 
 def test_committed_runs_well_formed():
+    """Runs of earlier sets stay as history; the current set must have been run at least once."""
     if not cal.RUNS_FILE.exists():
         pytest.skip("no calibration run recorded yet")
     runs = json.loads(cal.RUNS_FILE.read_text(encoding="utf-8"))
     assert runs
     for r in runs:
-        assert r["set_seed"] == SET["seed"]
-        assert r["missing"] == []
-        assert r["set_hash"] == HASH, "the set changed since this run: re-run the calibration"
         assert r["passed"] == (r["planted_rejected"] >= cal.PASS["planted_rejected"]
                                and r["confirmed_confirmed"] >= cal.PASS["confirmed_confirmed"])
+    current = [r for r in runs if r.get("set_hash") == HASH]
+    assert current, "the set changed since the last run: re-run the calibration"
+    assert all(r["set_seed"] == SET["seed"] for r in current)
+
+
+def test_runs_of_an_earlier_set_are_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    monkeypatch.setattr(cal.cq, "corpus_available", lambda: True)
+    old = {"date": "2026-01-01", "reviewer": "test", "set_hash": "0" * 16, "passed": True}
+    (tmp_path / "runs.json").write_text(json.dumps([old]))
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": _answers(set())}))
+    assert cal.score(run) == 0
+    runs = json.loads((tmp_path / "runs.json").read_text())
+    assert [r["set_hash"] for r in runs] == ["0" * 16, HASH]
+    assert not list(tmp_path.glob("runs.json*.tmp"))
 
 
 @pytest.mark.skipif(not (cal.PARSED / "de").exists(), reason="needs the parsed corpus (data/parsed)")

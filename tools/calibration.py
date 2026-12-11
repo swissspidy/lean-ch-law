@@ -24,9 +24,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import check_quotes as cq
@@ -223,6 +225,20 @@ def prompt(batch: int) -> str:
     return PROMPT.format(root=ROOT, items=json.dumps(items, ensure_ascii=False, indent=1))
 
 
+def _write_atomic(path: Path, text: str) -> None:
+    """Write through a staging file of this run's own and an atomic replace: an interrupted write leaves the old
+    ledger whole."""
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
 def score(run_path: Path) -> int:
     """Score a run file: {"date": ..., "reviewer": ..., "set_hash": ..., "answers": {<id>: <answer>, ...}} (the
     batches' answers merged; set_hash as `--prompt` prints it). A run answered against another set is refused.
@@ -273,7 +289,9 @@ def score(run_path: Path) -> int:
         "disagreements": [{k: r[k] for k in ("id", "group", "truth", "verdict")} for r in rows if not agrees(r)],
     }
     runs = json.loads(RUNS_FILE.read_text(encoding="utf-8")) if RUNS_FILE.exists() else []
-    same = [x for x in runs if x["date"] == result["date"] and x["reviewer"] == result["reviewer"]]
+    # a run is identified by date, reviewer and set: results of earlier sets stay in the ledger as history
+    same = [x for x in runs if (x["date"], x["reviewer"], x.get("set_hash")) ==
+            (result["date"], result["reviewer"], result["set_hash"])]
     if not check:
         print("Fedlex XML not on disk (data/xml): quotes not checked", file=sys.stderr)
         if same and same[-1].get("quotes_verbatim") is not None and same[-1].get("quotes_fingerprint") == qfp:
@@ -281,7 +299,7 @@ def score(run_path: Path) -> int:
                 result[k] = same[-1][k]
     runs = [x for x in runs if x not in same]
     runs.append(result)
-    RUNS_FILE.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    _write_atomic(RUNS_FILE, json.dumps(runs, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(result, ensure_ascii=False, indent=1))
     return 0 if result["passed"] else 1
 
