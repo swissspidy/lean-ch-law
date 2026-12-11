@@ -163,6 +163,17 @@ def test_cite_works_without_sample(tmp_path, monkeypatch):
     assert A.main() == 0 and seen == [("101", "1", "de")]
 
 
+def test_cite_works_with_unreadable_sample(tmp_path, monkeypatch, capsys):
+    bad = tmp_path / "article_sample.json"
+    bad.write_text("{truncated", encoding="utf-8")
+    monkeypatch.setattr(A, "SAMPLE", bad)
+    seen = []
+    monkeypatch.setattr(A, "cite", lambda *a: seen.append(a))
+    monkeypatch.setattr("sys.argv", ["article_sample.py", "cite", "101", "1"])
+    assert A.main() == 0 and seen == [("101", "1", "de")]
+    assert "warning" in capsys.readouterr().err
+
+
 def test_draw_refuses_unknown_snapshot(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "CATALOG", tmp_path / "missing.json")
     with pytest.raises(SystemExit):

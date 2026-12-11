@@ -334,7 +334,11 @@ def main() -> int:
         return 0
     if args.cmd == "cite":
         # a lookup by explicit SR and article; the sample, if present, only tells whether to warn
-        if SAMPLE.exists() and (mismatch := snapshot_mismatch(json.loads(SAMPLE.read_text(encoding="utf-8")), CORPUS)):
+        try:
+            sample = json.loads(SAMPLE.read_text(encoding="utf-8")) if SAMPLE.exists() else None
+        except (OSError, ValueError):
+            sample = {}  # unreadable: an unknown snapshot, which warns
+        if sample is not None and (mismatch := snapshot_mismatch(sample if isinstance(sample, dict) else {}, CORPUS)):
             print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
         cite(args.sr, args.num, args.lang)
         return 0
