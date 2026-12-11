@@ -3,6 +3,7 @@
   "date": "2026-12-11",
   "reviewer": "Claude (blind subagents, one per batch)",
   "set_seed": 20261211,
+  "set_hash": "a07eb0ae53908796",
   "planted_rejected": 12,
   "confirmed_confirmed": 12,
   "rejected_rejected": 9,
@@ -10,6 +11,7 @@
   "passed": true,
   "missing": [],
   "quotes": 71,
+  "quotes_fingerprint": "7cea6261ec90a7b0",
   "quotes_verbatim": 68,
   "findings_without_verbatim_quote": [
    "K13",

@@ -22,6 +22,7 @@ rejected findings is reported, not required, because the first review can be wro
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -200,6 +201,21 @@ Findings:
 """
 
 
+def _digest(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def set_hash(data: dict) -> str:
+    """Fingerprint of the set a run was answered against: its seed and every item (what was shown and the truth)."""
+    return _digest({"seed": data["seed"], "items": data["items"]})
+
+
+def quotes_fingerprint(answers: dict) -> str:
+    """Fingerprint of the quote inputs, so a check recorded earlier is reused only for the very same quotes."""
+    return _digest(sorted([i, q.get("lang"), q.get("sr"), q.get("eid", ""), q.get("text")]
+                          for i, a in answers.items() for q in (a or {}).get("quotes", [])))
+
+
 def prompt(batch: int) -> str:
     data = json.loads(SET_FILE.read_text(encoding="utf-8"))
     items = [{"id": it["id"], "kind": it["kind"], "site": it["site"], "detail": it["detail"]}
@@ -208,15 +224,21 @@ def prompt(batch: int) -> str:
 
 
 def score(run_path: Path) -> int:
-    """Score a run file: {"date": ..., "reviewer": ..., "answers": {<id>: <answer>, ...}} (the batches' answers merged).
+    """Score a run file: {"date": ..., "reviewer": ..., "set_hash": ..., "answers": {<id>: <answer>, ...}} (the
+    batches' answers merged; set_hash as `--prompt` prints it). A run answered against another set is refused.
 
     An item with no answer counts against its group and is listed under `missing` and as a disagreement. Quotes are
     checked only when the Fedlex XML is on disk; without it the quote counts are left as recorded before (or null),
-    never rewritten as failures.
+    never rewritten as failures, and reused only if the quotes are unchanged.
     """
     data = json.loads(SET_FILE.read_text(encoding="utf-8"))
     run = json.loads(run_path.read_text(encoding="utf-8"))
+    if run.get("set_hash") != set_hash(data):
+        print(f"{run_path}: set_hash {run.get('set_hash')!r} is not the current set's {set_hash(data)!r}; "
+              "the answers were given for another set, re-run the batches", file=sys.stderr)
+        return 2
     answers = run["answers"]
+    qfp = quotes_fingerprint(answers)
     check = cq.corpus_available()
     rows = []
     for it in data["items"]:
@@ -240,12 +262,12 @@ def score(run_path: Path) -> int:
     conf_conf = count("confirmed", lambda r: r["verdict"] in ("confirmed", "known"))
     rej_rej = count("rejected", lambda r: r["verdict"] in ("not_an_error", "false_positive"))
     result = {
-        "date": run["date"], "reviewer": run["reviewer"], "set_seed": data["seed"],
+        "date": run["date"], "reviewer": run["reviewer"], "set_seed": data["seed"], "set_hash": run["set_hash"],
         "planted_rejected": planted_rej, "confirmed_confirmed": conf_conf, "rejected_rejected": rej_rej,
         "of_each": N_EACH,
         "passed": planted_rej >= PASS["planted_rejected"] and conf_conf >= PASS["confirmed_confirmed"],
         "missing": [r["id"] for r in rows if r["verdict"] == "missing"],
-        "quotes": sum(r["quotes"] for r in rows),
+        "quotes": sum(r["quotes"] for r in rows), "quotes_fingerprint": qfp,
         "quotes_verbatim": sum(r["quotes_verbatim"] for r in rows) if check else None,
         "findings_without_verbatim_quote": [r["id"] for r in rows if not r["quotes_verbatim"]] if check else None,
         "disagreements": [{k: r[k] for k in ("id", "group", "truth", "verdict")} for r in rows if not agrees(r)],
@@ -254,7 +276,7 @@ def score(run_path: Path) -> int:
     same = [x for x in runs if x["date"] == result["date"] and x["reviewer"] == result["reviewer"]]
     if not check:
         print("Fedlex XML not on disk (data/xml): quotes not checked", file=sys.stderr)
-        if same and same[-1].get("quotes_verbatim") is not None and same[-1].get("quotes") == result["quotes"]:
+        if same and same[-1].get("quotes_verbatim") is not None and same[-1].get("quotes_fingerprint") == qfp:
             for k in ("quotes_verbatim", "findings_without_verbatim_quote"):
                 result[k] = same[-1][k]
     runs = [x for x in runs if x not in same]
@@ -274,6 +296,7 @@ def main() -> int:
         build()
     elif args.prompt:
         print(prompt(args.prompt))
+        print(f"set_hash: {set_hash(json.loads(SET_FILE.read_text(encoding='utf-8')))}", file=sys.stderr)
     elif args.score:
         return score(args.score)
     else:

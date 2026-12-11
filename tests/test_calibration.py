@@ -20,6 +20,7 @@ pytestmark = pytest.mark.tier1
 ROOT = Path(__file__).resolve().parent.parent
 SET = json.loads(cal.SET_FILE.read_text(encoding="utf-8"))
 ITEMS = SET["items"]
+HASH = cal.set_hash(SET)
 
 
 def test_set_shape():
@@ -84,7 +85,7 @@ def test_score_pass_marks(tmp_path, monkeypatch, flip_planted, flip_confirmed, p
             {it["id"] for it in ITEMS if it["group"] == "confirmed"}.__iter__())
     chosen = {next(flip[0]) for _ in range(flip_planted)} | {next(flip[1]) for _ in range(flip_confirmed)}
     run = tmp_path / "run.json"
-    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "answers": _answers(chosen)}))
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": _answers(chosen)}))
     assert cal.score(run) == (0 if passed else 1)
     res = json.loads((tmp_path / "runs.json").read_text())[-1]
     assert res["passed"] is passed
@@ -103,7 +104,7 @@ def test_missing_answers_are_disagreements(tmp_path, monkeypatch):
     for i in skipped:
         del answers[i]
     run = tmp_path / "run.json"
-    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "answers": answers}))
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": answers}))
     cal.score(run)
     res = json.loads((tmp_path / "runs.json").read_text())[-1]
     assert res["missing"] == sorted(skipped, key=[it["id"] for it in ITEMS].index)
@@ -117,19 +118,34 @@ def test_rescore_without_corpus_keeps_recorded_quote_check(tmp_path, monkeypatch
     for a in answers.values():
         a["quotes"] = [{"lang": "de", "sr": "1", "eid": "art_1", "text": "x"}]
     run = tmp_path / "run.json"
-    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "answers": answers}))
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": answers}))
     recorded = {"date": "2026-01-01", "reviewer": "test", "quotes": len(ITEMS), "quotes_verbatim": 30,
-                "findings_without_verbatim_quote": ["K01"]}
+                "findings_without_verbatim_quote": ["K01"], "quotes_fingerprint": cal.quotes_fingerprint(answers)}
     (tmp_path / "runs.json").write_text(json.dumps([recorded]))
     monkeypatch.setattr(cal.cq, "corpus_available", lambda: False)
     cal.score(run)
     runs = json.loads((tmp_path / "runs.json").read_text())
     assert len(runs) == 1
     assert runs[0]["quotes_verbatim"] == 30 and runs[0]["findings_without_verbatim_quote"] == ["K01"]
-    (tmp_path / "runs.json").unlink()
+    # same number of quotes, different text: the recorded check does not apply
+    answers[ITEMS[0]["id"]]["quotes"][0]["text"] = "y"
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": answers}))
     cal.score(run)
     res = json.loads((tmp_path / "runs.json").read_text())[-1]
+    assert res["quotes"] == len(ITEMS)
     assert res["quotes_verbatim"] is None and res["findings_without_verbatim_quote"] is None
+
+
+def test_run_for_another_set_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    run = tmp_path / "run.json"
+    for h in (None, "0" * 16):
+        body = {"date": "2026-01-01", "reviewer": "test", "answers": _answers(set())}
+        if h:
+            body["set_hash"] = h
+        run.write_text(json.dumps(body))
+        assert cal.score(run) == 2
+    assert not (tmp_path / "runs.json").exists()
 
 
 def test_committed_runs_well_formed():
@@ -140,6 +156,7 @@ def test_committed_runs_well_formed():
     for r in runs:
         assert r["set_seed"] == SET["seed"]
         assert r["missing"] == []
+        assert r["set_hash"] == HASH, "the set changed since this run: re-run the calibration"
         assert r["passed"] == (r["planted_rejected"] >= cal.PASS["planted_rejected"]
                                and r["confirmed_confirmed"] >= cal.PASS["confirmed_confirmed"])
 

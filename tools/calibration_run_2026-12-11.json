@@ -1,6 +1,7 @@
 {
  "date": "2026-12-11",
  "reviewer": "Claude (blind subagents, one per batch)",
+ "set_hash": "a07eb0ae53908796",
  "answers": {
   "K01": {
    "verdict": "not_an_error",
