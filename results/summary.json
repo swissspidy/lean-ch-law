@@ -3,17 +3,17 @@
   "acts_trilingual": 2128,
   "articles_de": 74408,
   "subdivisions_de": 277356,
-  "total_faults": 697,
+  "total_faults": 698,
   "by_basis": {
     "extracted": 134,
     "mechanical": 49,
-    "proved": 514
+    "proved": 515
   },
   "by_family": {
     "numbering": 103,
     "outdated": 85,
     "parity": 188,
-    "reference": 303,
+    "reference": 304,
     "wording": 18
   },
   "by_kind": {
@@ -24,7 +24,7 @@
     "expired": 24,
     "labelMarkupDefect": 96,
     "punctuation": 18,
-    "refToInactive": 193,
+    "refToInactive": 194,
     "staleName": 23,
     "trilingualArtMissing": 10,
     "trilingualBoundFlip": 1,
@@ -160,9 +160,9 @@
       }
     ]
   },
-  "elapsed_sec": 67.09,
+  "elapsed_sec": 74.58,
   "by_review": {
-    "confirmed": 364,
+    "confirmed": 365,
     "known": 64,
     "not_an_error": 82,
     "false_positive": 35,
@@ -171,7 +171,7 @@
   },
   "review_by_kind": {
     "refToInactive": {
-      "confirmed": 139,
+      "confirmed": 140,
       "known": 17,
       "not_an_error": 24,
       "false_positive": 4,
@@ -264,12 +264,12 @@
   },
   "confirmed_by_significance": {
     "substantive": 51,
-    "minor": 273,
+    "minor": 274,
     "editorial": 40
   },
   "confirmed_rechecked": 162,
   "ref_date": "2026-12-08",
-  "active_federal_total": 2137,
+  "active_federal_total": 2130,
   "cantonal_constitutions_excluded": 26,
   "featured_verified_count": 35,
   "mutation_test": {

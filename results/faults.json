@@ -5632,6 +5632,27 @@
     "family": "reference",
     "basis": "proved",
     "sr": "814.501",
+    "dst_sr": "747.224.141",
+    "abbr": "StSV",
+    "site": "SR 814.501 Art. 10",
+    "art_eid": "art_10",
+    "art_num": "10",
+    "part": "",
+    "quote": "Von der Bewilligungspflicht sind ausgenommen: das Transportieren von radioaktivem Material, das die Aktivitätskonzentration für freigestellte Stoffe oder die Aktivitätsgrenzwerte für freigestellte Sendungen unterschreitet, die festgelegt sind in: Anlage A Unterabschnitt 2.2.7.2 T",
+    "detail": "Inline footnote cites SR 747.224.141, which is officially repealed in Fedlex.",
+    "evidence": {
+      "type": "repealedSr",
+      "cited_sr": "747.224.141"
+    },
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "StSV Art. 10 let. b no. 4 (DE/FR/IT) exempts packages under the DETEC ordinance of 2 March 2010 bringing the ADN into force (SR 747.224.141), which Fedlex records as no longer in force since 1 Jan 2025 (dateNoLongerInForce); the ADN itself (SR 0.747.208) remains in force."
+  },
+  {
+    "kind": "refToInactive",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "814.501",
     "dst_sr": "812.21",
     "abbr": "StSV",
     "site": "SR 814.501 Art. 46 Abs. 2/c",
