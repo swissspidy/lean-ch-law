@@ -1,0 +1,3608 @@
+{
+ "seed": 20261211,
+ "size": 400,
+ "frame_size": 71386,
+ "snapshot": "2026-12-11",
+ "articles": [
+  {
+   "i": 0,
+   "sr": "116",
+   "abbr": "",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1994/1340_1340_1340/de#art_1"
+  },
+  {
+   "i": 1,
+   "sr": "120.72",
+   "abbr": "VSB",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/546/de#art_5"
+  },
+  {
+   "i": 2,
+   "sr": "121.3",
+   "abbr": "VAND",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/497/de#art_10"
+  },
+  {
+   "i": 3,
+   "sr": "128.41",
+   "abbr": "VBSV",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/737/de#art_2"
+  },
+  {
+   "i": 4,
+   "sr": "128.41",
+   "abbr": "VBSV",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/737/de#art_10"
+  },
+  {
+   "i": 5,
+   "sr": "142.20",
+   "abbr": "AIG",
+   "part": "",
+   "num": "35",
+   "eid": "art_35",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_35"
+  },
+  {
+   "i": 6,
+   "sr": "142.20",
+   "abbr": "AIG",
+   "part": "",
+   "num": "110i",
+   "eid": "art_110_i",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_110_i"
+  },
+  {
+   "i": 7,
+   "sr": "142.201",
+   "abbr": "VZAE",
+   "part": "",
+   "num": "52",
+   "eid": "art_52",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_52"
+  },
+  {
+   "i": 8,
+   "sr": "142.201",
+   "abbr": "VZAE",
+   "part": "",
+   "num": "71b",
+   "eid": "art_71_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_71_b"
+  },
+  {
+   "i": 9,
+   "sr": "142.201",
+   "abbr": "VZAE",
+   "part": "",
+   "num": "73b",
+   "eid": "art_73_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_73_b"
+  },
+  {
+   "i": 10,
+   "sr": "142.201",
+   "abbr": "VZAE",
+   "part": "",
+   "num": "83a",
+   "eid": "art_83_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_83_a"
+  },
+  {
+   "i": 11,
+   "sr": "142.204",
+   "abbr": "VEV",
+   "part": "",
+   "num": "34b",
+   "eid": "art_34_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/493/de#art_34_b"
+  },
+  {
+   "i": 12,
+   "sr": "142.205",
+   "abbr": "VIntA",
+   "part": "",
+   "num": "24",
+   "eid": "art_24",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/511/de#art_24"
+  },
+  {
+   "i": 13,
+   "sr": "142.31",
+   "abbr": "AsylG",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_28"
+  },
+  {
+   "i": 14,
+   "sr": "152.11",
+   "abbr": "VBGA",
+   "part": "",
+   "num": "22",
+   "eid": "art_22",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/371/de#art_22"
+  },
+  {
+   "i": 15,
+   "sr": "161.1",
+   "abbr": "BPR",
+   "part": "",
+   "num": "17",
+   "eid": "art_17",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1978/688_688_688/de#art_17"
+  },
+  {
+   "i": 16,
+   "sr": "161.116",
+   "abbr": "VEleS",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/336/de#art_2"
+  },
+  {
+   "i": 17,
+   "sr": "171.10",
+   "abbr": "ParlG",
+   "part": "",
+   "num": "38",
+   "eid": "art_38",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/510/de#art_38"
+  },
+  {
+   "i": 18,
+   "sr": "171.14",
+   "abbr": "GRS",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/515/de#art_25"
+  },
+  {
+   "i": 19,
+   "sr": "171.21",
+   "abbr": "PRG",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1988/1162_1162_1162/de#art_4"
+  },
+  {
+   "i": 20,
+   "sr": "172.010.21",
+   "abbr": "VILB",
+   "part": "",
+   "num": "38",
+   "eid": "art_38",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/857/de#art_38"
+  },
+  {
+   "i": 21,
+   "sr": "172.019.1",
+   "abbr": "DigiV",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/235/de#art_1"
+  },
+  {
+   "i": 22,
+   "sr": "172.019.1",
+   "abbr": "DigiV",
+   "part": "",
+   "num": "41",
+   "eid": "art_41",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/235/de#art_41"
+  },
+  {
+   "i": 23,
+   "sr": "172.021",
+   "abbr": "VwVG",
+   "part": "",
+   "num": "35",
+   "eid": "art_35",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1969/737_757_755/de#art_35"
+  },
+  {
+   "i": 24,
+   "sr": "172.061.1",
+   "abbr": "VlV",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/543/de#art_4"
+  },
+  {
+   "i": 25,
+   "sr": "172.121",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1990/254_254_254/de#art_4"
+  },
+  {
+   "i": 26,
+   "sr": "172.220.111.3",
+   "abbr": "BPV",
+   "part": "",
+   "num": "106",
+   "eid": "art_106",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_106"
+  },
+  {
+   "i": 27,
+   "sr": "172.220.111.343.3",
+   "abbr": "VBPV-EDA",
+   "part": "",
+   "num": "66",
+   "eid": "art_66",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/427/de#art_66"
+  },
+  {
+   "i": 28,
+   "sr": "172.220.111.343.3",
+   "abbr": "VBPV-EDA",
+   "part": "",
+   "num": "100",
+   "eid": "art_100",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/427/de#art_100"
+  },
+  {
+   "i": 29,
+   "sr": "172.220.111.4",
+   "abbr": "BPDV",
+   "part": "",
+   "num": "52",
+   "eid": "art_52",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/793/de#art_52"
+  },
+  {
+   "i": 30,
+   "sr": "172.220.113",
+   "abbr": "PVO-ETH",
+   "part": "",
+   "num": "36abis",
+   "eid": "art_36_a_bis",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/279/de#art_36_a_bis"
+  },
+  {
+   "i": 31,
+   "sr": "172.220.115",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/850/de#art_2"
+  },
+  {
+   "i": 32,
+   "sr": "172.220.142.1",
+   "abbr": "VR-ETH 1",
+   "part": "",
+   "num": "56",
+   "eid": "art_56",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/191/de#art_56"
+  },
+  {
+   "i": 33,
+   "sr": "172.220.142.1",
+   "abbr": "VR-ETH 1",
+   "part": "",
+   "num": "79",
+   "eid": "art_79",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/191/de#art_79"
+  },
+  {
+   "i": 34,
+   "sr": "172.327.8",
+   "abbr": "",
+   "part": "",
+   "num": "14",
+   "eid": "art_14",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/6_6_6/de#art_14"
+  },
+  {
+   "i": 35,
+   "sr": "173.110",
+   "abbr": "BGG",
+   "part": "",
+   "num": "51",
+   "eid": "art_51",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/218/de#art_51"
+  },
+  {
+   "i": 36,
+   "sr": "173.110",
+   "abbr": "BGG",
+   "part": "",
+   "num": "100",
+   "eid": "art_100",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/218/de#art_100"
+  },
+  {
+   "i": 37,
+   "sr": "173.110",
+   "abbr": "BGG",
+   "part": "",
+   "num": "101",
+   "eid": "art_101",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/218/de#art_101"
+  },
+  {
+   "i": 38,
+   "sr": "173.413.2",
+   "abbr": "KR-PatGer",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/893/de#art_4"
+  },
+  {
+   "i": 39,
+   "sr": "173.712.24",
+   "abbr": "",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/652/de#art_6"
+  },
+  {
+   "i": 40,
+   "sr": "173.712.243",
+   "abbr": "",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/177/de#art_3"
+  },
+  {
+   "i": 41,
+   "sr": "195.1",
+   "abbr": "ASG",
+   "part": "",
+   "num": "26",
+   "eid": "art_26",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/653/de#art_26"
+  },
+  {
+   "i": 42,
+   "sr": "195.1",
+   "abbr": "ASG",
+   "part": "",
+   "num": "65",
+   "eid": "art_65",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/653/de#art_65"
+  },
+  {
+   "i": 43,
+   "sr": "210",
+   "abbr": "ZGB",
+   "part": "",
+   "num": "100",
+   "eid": "art_100",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_100"
+  },
+  {
+   "i": 44,
+   "sr": "210",
+   "abbr": "ZGB",
+   "part": "",
+   "num": "327",
+   "eid": "art_327",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_327"
+  },
+  {
+   "i": 45,
+   "sr": "210",
+   "abbr": "ZGB",
+   "part": "",
+   "num": "450a",
+   "eid": "art_450_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_450_a"
+  },
+  {
+   "i": 46,
+   "sr": "210",
+   "abbr": "ZGB",
+   "part": "",
+   "num": "588",
+   "eid": "art_588",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_588"
+  },
+  {
+   "i": 47,
+   "sr": "210",
+   "abbr": "ZGB",
+   "part": "",
+   "num": "735",
+   "eid": "art_735",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_735"
+  },
+  {
+   "i": 48,
+   "sr": "211.231",
+   "abbr": "PartG",
+   "part": "",
+   "num": "22",
+   "eid": "art_22",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/782/de#art_22"
+  },
+  {
+   "i": 49,
+   "sr": "211.413.11",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/55/427_433_388/de#art_2"
+  },
+  {
+   "i": 50,
+   "sr": "211.423.1",
+   "abbr": "VPV",
+   "part": "",
+   "num": "13",
+   "eid": "art_13",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/33/913_943_962/de#art_13"
+  },
+  {
+   "i": 51,
+   "sr": "211.432.11",
+   "abbr": "TGBV",
+   "part": "",
+   "num": "22b",
+   "eid": "art_22_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/3/de#art_22_b"
+  },
+  {
+   "i": 52,
+   "sr": "211.435.1",
+   "abbr": "EÖBV",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/29/de#art_19"
+  },
+  {
+   "i": 53,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "132",
+   "eid": "art_132",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_132"
+  },
+  {
+   "i": 54,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "135",
+   "eid": "art_135",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_135"
+  },
+  {
+   "i": 55,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "281",
+   "eid": "art_281",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_281"
+  },
+  {
+   "i": 56,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "301",
+   "eid": "art_301",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_301"
+  },
+  {
+   "i": 57,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "414",
+   "eid": "art_414",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_414"
+  },
+  {
+   "i": 58,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "505",
+   "eid": "art_505",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_505"
+  },
+  {
+   "i": 59,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "540",
+   "eid": "art_540",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_540"
+  },
+  {
+   "i": 60,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "656c",
+   "eid": "art_656_c",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_656_c"
+  },
+  {
+   "i": 61,
+   "sr": "220",
+   "abbr": "OR",
+   "part": "",
+   "num": "1164",
+   "eid": "art_1164",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_1164"
+  },
+  {
+   "i": 62,
+   "sr": "221.213.11",
+   "abbr": "VMWG",
+   "part": "",
+   "num": "21",
+   "eid": "art_21",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_21"
+  },
+  {
+   "i": 63,
+   "sr": "221.215.324.1",
+   "abbr": "",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1985/185_185_185/de#art_25"
+  },
+  {
+   "i": 64,
+   "sr": "221.229.1",
+   "abbr": "VVG",
+   "part": "",
+   "num": "73",
+   "eid": "art_73",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/24/719_735_717/de#art_73"
+  },
+  {
+   "i": 65,
+   "sr": "221.302.3",
+   "abbr": "RAV",
+   "part": "",
+   "num": "22a",
+   "eid": "art_22_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/534/de#art_22_a"
+  },
+  {
+   "i": 66,
+   "sr": "221.302.3",
+   "abbr": "RAV",
+   "part": "",
+   "num": "40",
+   "eid": "art_40",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/534/de#art_40"
+  },
+  {
+   "i": 67,
+   "sr": "231.1",
+   "abbr": "URG",
+   "part": "",
+   "num": "66",
+   "eid": "art_66",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/de#art_66"
+  },
+  {
+   "i": 68,
+   "sr": "231.21",
+   "abbr": "ToV",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/1834_1834_1834/de#art_8"
+  },
+  {
+   "i": 69,
+   "sr": "232.11",
+   "abbr": "MSchG",
+   "part": "",
+   "num": "59",
+   "eid": "art_59",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/274_274_274/de#art_59"
+  },
+  {
+   "i": 70,
+   "sr": "232.121",
+   "abbr": "DesV",
+   "part": "",
+   "num": "11",
+   "eid": "art_11",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/183/de#art_11"
+  },
+  {
+   "i": 71,
+   "sr": "232.14",
+   "abbr": "PatG",
+   "part": "",
+   "num": "75",
+   "eid": "art_75",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1955/871_893_899/de#art_75"
+  },
+  {
+   "i": 72,
+   "sr": "232.141",
+   "abbr": "PatV",
+   "part": "",
+   "num": "18c",
+   "eid": "art_18_c",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/2027_2027_2027/de#art_18_c"
+  },
+  {
+   "i": 73,
+   "sr": "232.141",
+   "abbr": "PatV",
+   "part": "",
+   "num": "40",
+   "eid": "art_40",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/2027_2027_2027/de#art_40"
+  },
+  {
+   "i": 74,
+   "sr": "232.141",
+   "abbr": "PatV",
+   "part": "",
+   "num": "75",
+   "eid": "art_75",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/2027_2027_2027/de#art_75"
+  },
+  {
+   "i": 75,
+   "sr": "232.141",
+   "abbr": "PatV",
+   "part": "",
+   "num": "127d",
+   "eid": "art_127_d",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/2027_2027_2027/de#art_127_d"
+  },
+  {
+   "i": 76,
+   "sr": "232.141",
+   "abbr": "PatV",
+   "part": "",
+   "num": "127k",
+   "eid": "art_127_k",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/2027_2027_2027/de#art_127_k"
+  },
+  {
+   "i": 77,
+   "sr": "232.16",
+   "abbr": "",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/862_862_862/de#art_19"
+  },
+  {
+   "i": 78,
+   "sr": "232.16",
+   "abbr": "",
+   "part": "",
+   "num": "50",
+   "eid": "art_50",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1977/862_862_862/de#art_50"
+  },
+  {
+   "i": 79,
+   "sr": "232.22",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1954/1297_1327_1355/de#art_2"
+  },
+  {
+   "i": 80,
+   "sr": "235.25",
+   "abbr": "",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/650/de#art_12"
+  },
+  {
+   "i": 81,
+   "sr": "273",
+   "abbr": "BZP",
+   "part": "",
+   "num": "38",
+   "eid": "art_38",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1948/485_473_421/de#art_38"
+  },
+  {
+   "i": 82,
+   "sr": "291",
+   "abbr": "IPRG",
+   "part": "",
+   "num": "174",
+   "eid": "art_174",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_174"
+  },
+  {
+   "i": 83,
+   "sr": "311.0",
+   "abbr": "StGB",
+   "part": "",
+   "num": "179bis",
+   "eid": "art_179_bis",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_179_bis"
+  },
+  {
+   "i": 84,
+   "sr": "311.0",
+   "abbr": "StGB",
+   "part": "",
+   "num": "219",
+   "eid": "art_219",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_219"
+  },
+  {
+   "i": 85,
+   "sr": "311.039.1",
+   "abbr": "",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/390/de#art_3"
+  },
+  {
+   "i": 86,
+   "sr": "311.1",
+   "abbr": "JStG",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/551/de#art_5"
+  },
+  {
+   "i": 87,
+   "sr": "311.1",
+   "abbr": "JStG",
+   "part": "",
+   "num": "15",
+   "eid": "art_15",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/551/de#art_15"
+  },
+  {
+   "i": 88,
+   "sr": "312.0",
+   "abbr": "StPO",
+   "part": "",
+   "num": "56",
+   "eid": "art_56",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/267/de#art_56"
+  },
+  {
+   "i": 89,
+   "sr": "312.0",
+   "abbr": "StPO",
+   "part": "",
+   "num": "356",
+   "eid": "art_356",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/267/de#art_356"
+  },
+  {
+   "i": 90,
+   "sr": "312.0",
+   "abbr": "StPO",
+   "part": "",
+   "num": "374",
+   "eid": "art_374",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/267/de#art_374"
+  },
+  {
+   "i": 91,
+   "sr": "313.0",
+   "abbr": "VStrR",
+   "part": "",
+   "num": "94",
+   "eid": "art_94",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1974/1857_1857_1857/de#art_94"
+  },
+  {
+   "i": 92,
+   "sr": "314.1",
+   "abbr": "OBG",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/725/de#art_9"
+  },
+  {
+   "i": 93,
+   "sr": "321.0",
+   "abbr": "MStG",
+   "part": "",
+   "num": "62",
+   "eid": "art_62",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/43/359_375_369/de#art_62"
+  },
+  {
+   "i": 94,
+   "sr": "321.0",
+   "abbr": "MStG",
+   "part": "",
+   "num": "111",
+   "eid": "art_111",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/43/359_375_369/de#art_111"
+  },
+  {
+   "i": 95,
+   "sr": "321.0",
+   "abbr": "MStG",
+   "part": "",
+   "num": "149",
+   "eid": "art_149",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/43/359_375_369/de#art_149"
+  },
+  {
+   "i": 96,
+   "sr": "321.0",
+   "abbr": "MStG",
+   "part": "",
+   "num": "197",
+   "eid": "art_197",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/43/359_375_369/de#art_197"
+  },
+  {
+   "i": 97,
+   "sr": "321.1",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/462/de#art_2"
+  },
+  {
+   "i": 98,
+   "sr": "331",
+   "abbr": "StReV",
+   "part": "",
+   "num": "56",
+   "eid": "art_56",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/698/de#art_56"
+  },
+  {
+   "i": 99,
+   "sr": "351.6",
+   "abbr": "ZISG",
+   "part": "",
+   "num": "32",
+   "eid": "art_32",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/237/de#art_32"
+  },
+  {
+   "i": 100,
+   "sr": "351.6",
+   "abbr": "ZISG",
+   "part": "",
+   "num": "34",
+   "eid": "art_34",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/237/de#art_34"
+  },
+  {
+   "i": 101,
+   "sr": "354.1",
+   "abbr": "",
+   "part": "",
+   "num": "21",
+   "eid": "art_21",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/25/524_573_523/de#art_21"
+  },
+  {
+   "i": 102,
+   "sr": "360.1",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/29/de#art_4"
+  },
+  {
+   "i": 103,
+   "sr": "360.2",
+   "abbr": "",
+   "part": "",
+   "num": "29n",
+   "eid": "art_29_n",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/697/de#art_29_n"
+  },
+  {
+   "i": 104,
+   "sr": "362.0",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/179/de#art_5"
+  },
+  {
+   "i": 105,
+   "sr": "371",
+   "abbr": "",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/633/de#art_10"
+  },
+  {
+   "i": 106,
+   "sr": "410.2",
+   "abbr": "BiZG",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/41/de#art_3"
+  },
+  {
+   "i": 107,
+   "sr": "412.101.220.14",
+   "abbr": "",
+   "part": "",
+   "num": "20",
+   "eid": "art_20",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/678/de#art_20"
+  },
+  {
+   "i": 108,
+   "sr": "412.101.220.17",
+   "abbr": "",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/394/de#art_19"
+  },
+  {
+   "i": 109,
+   "sr": "412.101.220.18",
+   "abbr": "",
+   "part": "",
+   "num": "24",
+   "eid": "art_24",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/778/de#art_24"
+  },
+  {
+   "i": 110,
+   "sr": "412.101.220.19",
+   "abbr": "",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/36/de#art_3"
+  },
+  {
+   "i": 111,
+   "sr": "412.101.220.33",
+   "abbr": "",
+   "part": "",
+   "num": "7",
+   "eid": "art_7",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/841/de#art_7"
+  },
+  {
+   "i": 112,
+   "sr": "412.101.220.36",
+   "abbr": "",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/396/de#art_1"
+  },
+  {
+   "i": 113,
+   "sr": "412.101.220.44",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/336/de#art_4"
+  },
+  {
+   "i": 114,
+   "sr": "412.101.220.45",
+   "abbr": "",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/463/de#art_12"
+  },
+  {
+   "i": 115,
+   "sr": "412.101.220.50",
+   "abbr": "",
+   "part": "",
+   "num": "23",
+   "eid": "art_23",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/626/de#art_23"
+  },
+  {
+   "i": 116,
+   "sr": "412.101.220.61",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/628/de#art_5"
+  },
+  {
+   "i": 117,
+   "sr": "412.101.220.62",
+   "abbr": "",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/629/de#art_6"
+  },
+  {
+   "i": 118,
+   "sr": "412.101.220.69",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/363/de#art_5"
+  },
+  {
+   "i": 119,
+   "sr": "412.101.220.70",
+   "abbr": "",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/602/de#art_19"
+  },
+  {
+   "i": 120,
+   "sr": "412.101.220.87",
+   "abbr": "",
+   "part": "",
+   "num": "23",
+   "eid": "art_23",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/571/de#art_23"
+  },
+  {
+   "i": 121,
+   "sr": "412.101.221.06",
+   "abbr": "",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/367/de#art_10"
+  },
+  {
+   "i": 122,
+   "sr": "412.101.221.06",
+   "abbr": "",
+   "part": "",
+   "num": "16",
+   "eid": "art_16",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/367/de#art_16"
+  },
+  {
+   "i": 123,
+   "sr": "412.101.221.09",
+   "abbr": "",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/550/de#art_8"
+  },
+  {
+   "i": 124,
+   "sr": "412.101.221.11",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/259/de#art_5"
+  },
+  {
+   "i": 125,
+   "sr": "412.101.221.16",
+   "abbr": "",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/178/de#art_8"
+  },
+  {
+   "i": 126,
+   "sr": "412.101.221.16",
+   "abbr": "",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/178/de#art_25"
+  },
+  {
+   "i": 127,
+   "sr": "412.101.221.18",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/756/de#art_5"
+  },
+  {
+   "i": 128,
+   "sr": "412.101.221.38",
+   "abbr": "",
+   "part": "",
+   "num": "18",
+   "eid": "art_18",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/451/de#art_18"
+  },
+  {
+   "i": 129,
+   "sr": "412.101.221.39",
+   "abbr": "",
+   "part": "",
+   "num": "16",
+   "eid": "art_16",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/761/de#art_16"
+  },
+  {
+   "i": 130,
+   "sr": "412.101.221.48",
+   "abbr": "",
+   "part": "",
+   "num": "27",
+   "eid": "art_27",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/518/de#art_27"
+  },
+  {
+   "i": 131,
+   "sr": "412.101.221.51",
+   "abbr": "",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2010/867/de#art_6"
+  },
+  {
+   "i": 132,
+   "sr": "412.101.221.60",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/425/de#art_5"
+  },
+  {
+   "i": 133,
+   "sr": "412.101.221.63",
+   "abbr": "",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/610/de#art_6"
+  },
+  {
+   "i": 134,
+   "sr": "412.101.221.63",
+   "abbr": "",
+   "part": "",
+   "num": "26",
+   "eid": "art_26",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/610/de#art_26"
+  },
+  {
+   "i": 135,
+   "sr": "412.101.221.66",
+   "abbr": "",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/706/de#art_8"
+  },
+  {
+   "i": 136,
+   "sr": "412.101.221.69",
+   "abbr": "",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/428/de#art_19"
+  },
+  {
+   "i": 137,
+   "sr": "412.101.221.78",
+   "abbr": "",
+   "part": "",
+   "num": "13",
+   "eid": "art_13",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/332/de#art_13"
+  },
+  {
+   "i": 138,
+   "sr": "412.101.221.90",
+   "abbr": "",
+   "part": "",
+   "num": "13",
+   "eid": "art_13",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/82/de#art_13"
+  },
+  {
+   "i": 139,
+   "sr": "412.101.221.93",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/46/de#art_4"
+  },
+  {
+   "i": 140,
+   "sr": "412.101.222.31",
+   "abbr": "",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/270/de#art_12"
+  },
+  {
+   "i": 141,
+   "sr": "412.101.222.41",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/433/de#art_2"
+  },
+  {
+   "i": 142,
+   "sr": "414.110.373.1",
+   "abbr": "",
+   "part": "",
+   "num": "13",
+   "eid": "art_13",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/532/de#art_13"
+  },
+  {
+   "i": 143,
+   "sr": "414.110",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/210_210_210/de#art_5"
+  },
+  {
+   "i": 144,
+   "sr": "414.133.2",
+   "abbr": "",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/300/de#art_1"
+  },
+  {
+   "i": 145,
+   "sr": "414.51",
+   "abbr": "BIZMB",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/164/de#art_4"
+  },
+  {
+   "i": 146,
+   "sr": "415.01",
+   "abbr": "SpoFöV",
+   "part": "",
+   "num": "39",
+   "eid": "art_39",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/461/de#art_39"
+  },
+  {
+   "i": 147,
+   "sr": "415.01",
+   "abbr": "SpoFöV",
+   "part": "",
+   "num": "78a",
+   "eid": "art_78_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/461/de#art_78_a"
+  },
+  {
+   "i": 148,
+   "sr": "415.011",
+   "abbr": "VSpoFöP",
+   "part": "",
+   "num": "56",
+   "eid": "art_56",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/462/de#art_56"
+  },
+  {
+   "i": 149,
+   "sr": "415.11",
+   "abbr": "IBSV",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/597/de#art_28"
+  },
+  {
+   "i": 150,
+   "sr": "418.01",
+   "abbr": "SSchV",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/772/de#art_10"
+  },
+  {
+   "i": 151,
+   "sr": "420.11",
+   "abbr": "V-FIFG",
+   "part": "",
+   "num": "35",
+   "eid": "art_35",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/814/de#art_35"
+  },
+  {
+   "i": 152,
+   "sr": "420.126",
+   "abbr": "FIPBV",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/72/de#art_10"
+  },
+  {
+   "i": 153,
+   "sr": "429.11",
+   "abbr": "MetV",
+   "part": "",
+   "num": "16",
+   "eid": "art_16",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/452/de#art_16"
+  },
+  {
+   "i": 154,
+   "sr": "431.841",
+   "abbr": "VGWR",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/376/de#art_3"
+  },
+  {
+   "i": 155,
+   "sr": "432.30",
+   "abbr": "MSG",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/598/de#art_28"
+  },
+  {
+   "i": 156,
+   "sr": "441.1",
+   "abbr": "SpG",
+   "part": "",
+   "num": "22a",
+   "eid": "art_22_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/821/de#art_22_a"
+  },
+  {
+   "i": 157,
+   "sr": "442.123",
+   "abbr": "",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/290/de#art_9"
+  },
+  {
+   "i": 158,
+   "sr": "442.128",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/15/de#art_4"
+  },
+  {
+   "i": 159,
+   "sr": "443.122",
+   "abbr": "IPFiV",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/292/de#art_28"
+  },
+  {
+   "i": 160,
+   "sr": "444.1",
+   "abbr": "KGTG",
+   "part": "",
+   "num": "31",
+   "eid": "art_31",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/317/de#art_31"
+  },
+  {
+   "i": 161,
+   "sr": "444.11",
+   "abbr": "KGTV",
+   "part": "",
+   "num": "27",
+   "eid": "art_27",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/318/de#art_27"
+  },
+  {
+   "i": 162,
+   "sr": "444.21",
+   "abbr": "VKHBK",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2026/51/de#art_4"
+  },
+  {
+   "i": 163,
+   "sr": "446.2",
+   "abbr": "JSFVG",
+   "part": "",
+   "num": "37",
+   "eid": "art_37",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/331/de#art_37"
+  },
+  {
+   "i": 164,
+   "sr": "451",
+   "abbr": "NHG",
+   "part": "",
+   "num": "16",
+   "eid": "art_16",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1966/1637_1694_1679/de#art_16"
+  },
+  {
+   "i": 165,
+   "sr": "453.0",
+   "abbr": "VCITES",
+   "part": "",
+   "num": "29",
+   "eid": "art_29",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/601/de#art_29"
+  },
+  {
+   "i": 166,
+   "sr": "455.1",
+   "abbr": "TSchV",
+   "part": "",
+   "num": "96",
+   "eid": "art_96",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/416/de#art_96"
+  },
+  {
+   "i": 167,
+   "sr": "455.1",
+   "abbr": "TSchV",
+   "part": "",
+   "num": "129",
+   "eid": "art_129",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/416/de#art_129"
+  },
+  {
+   "i": 168,
+   "sr": "455.1",
+   "abbr": "TSchV",
+   "part": "",
+   "num": "225a",
+   "eid": "art_225_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/416/de#art_225_a"
+  },
+  {
+   "i": 169,
+   "sr": "455.110.2",
+   "abbr": "VTSchS",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/694/de#art_8"
+  },
+  {
+   "i": 170,
+   "sr": "510.301",
+   "abbr": "VVA",
+   "part": "",
+   "num": "27a",
+   "eid": "art_27_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/161/de#art_27_a"
+  },
+  {
+   "i": 171,
+   "sr": "510.301",
+   "abbr": "VVA",
+   "part": "",
+   "num": "68",
+   "eid": "art_68",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/161/de#art_68"
+  },
+  {
+   "i": 172,
+   "sr": "510.62",
+   "abbr": "GeoIG",
+   "part": "",
+   "num": "21",
+   "eid": "art_21",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/388/de#art_21"
+  },
+  {
+   "i": 173,
+   "sr": "510.626",
+   "abbr": "LVV",
+   "part": "",
+   "num": "27",
+   "eid": "art_27",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/394/de#art_27"
+  },
+  {
+   "i": 174,
+   "sr": "511.41",
+   "abbr": "VPRA",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2026/172/de#art_5"
+  },
+  {
+   "i": 175,
+   "sr": "512.151",
+   "abbr": "VAusb-VBS",
+   "part": "",
+   "num": "15",
+   "eid": "art_15",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/679/de#art_15"
+  },
+  {
+   "i": 176,
+   "sr": "512.21",
+   "abbr": "VMDP",
+   "part": "",
+   "num": "39",
+   "eid": "art_39",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/810/de#art_39"
+  },
+  {
+   "i": 177,
+   "sr": "512.21",
+   "abbr": "VMDP",
+   "part": "",
+   "num": "62",
+   "eid": "art_62",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/810/de#art_62"
+  },
+  {
+   "i": 178,
+   "sr": "512.271.1",
+   "abbr": "VAmFD",
+   "part": "",
+   "num": "20",
+   "eid": "art_20",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/214/de#art_20"
+  },
+  {
+   "i": 179,
+   "sr": "512.271.5",
+   "abbr": "VFAI",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/774/de#art_1"
+  },
+  {
+   "i": 180,
+   "sr": "513.74",
+   "abbr": "VUM",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/568/de#art_6"
+  },
+  {
+   "i": 181,
+   "sr": "514.31",
+   "abbr": "VFBF",
+   "part": "",
+   "num": "11",
+   "eid": "art_11",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/163/de#art_11"
+  },
+  {
+   "i": 182,
+   "sr": "514.51",
+   "abbr": "KMG",
+   "part": "",
+   "num": "30",
+   "eid": "art_30",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794/de#art_30"
+  },
+  {
+   "i": 183,
+   "sr": "516.41",
+   "abbr": "MJV",
+   "part": "",
+   "num": "27",
+   "eid": "art_27",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/814/de#art_27"
+  },
+  {
+   "i": 184,
+   "sr": "520.1",
+   "abbr": "BZG",
+   "part": "",
+   "num": "88",
+   "eid": "art_88",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/887/de#art_88"
+  },
+  {
+   "i": 185,
+   "sr": "520.11",
+   "abbr": "ZSV",
+   "part": "",
+   "num": "102",
+   "eid": "art_102",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/888/de#art_102"
+  },
+  {
+   "i": 186,
+   "sr": "520.13",
+   "abbr": "",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/603/de#art_6"
+  },
+  {
+   "i": 187,
+   "sr": "531.215.11",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/310/de#art_5"
+  },
+  {
+   "i": 188,
+   "sr": "531.215.42",
+   "abbr": "",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/315/de#art_3"
+  },
+  {
+   "i": 189,
+   "sr": "531.84",
+   "abbr": "",
+   "part": "",
+   "num": "15",
+   "eid": "art_15",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2026/351/de#art_15"
+  },
+  {
+   "i": 190,
+   "sr": "531",
+   "abbr": "LVG",
+   "part": "",
+   "num": "61",
+   "eid": "art_61",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/308/de#art_61"
+  },
+  {
+   "i": 191,
+   "sr": "611.0",
+   "abbr": "FHG",
+   "part": "",
+   "num": "62",
+   "eid": "art_62",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/227/de#art_62"
+  },
+  {
+   "i": 192,
+   "sr": "631.0",
+   "abbr": "ZG",
+   "part": "",
+   "num": "61",
+   "eid": "art_61",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/249/de#art_61"
+  },
+  {
+   "i": 193,
+   "sr": "631.0",
+   "abbr": "ZG",
+   "part": "",
+   "num": "92",
+   "eid": "art_92",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/249/de#art_92"
+  },
+  {
+   "i": 194,
+   "sr": "631.01",
+   "abbr": "ZV",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/250/de#art_1"
+  },
+  {
+   "i": 195,
+   "sr": "631.01",
+   "abbr": "ZV",
+   "part": "",
+   "num": "236",
+   "eid": "art_236",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/250/de#art_236"
+  },
+  {
+   "i": 196,
+   "sr": "631.012",
+   "abbr": "ZEV",
+   "part": "",
+   "num": "18",
+   "eid": "art_18",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/252/de#art_18"
+  },
+  {
+   "i": 197,
+   "sr": "641.10",
+   "abbr": "StG",
+   "part": "",
+   "num": "32a",
+   "eid": "art_32_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1974/11_11_11/de#art_32_a"
+  },
+  {
+   "i": 198,
+   "sr": "641.20",
+   "abbr": "MWSTG",
+   "part": "",
+   "num": "29",
+   "eid": "art_29",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/615/de#art_29"
+  },
+  {
+   "i": 199,
+   "sr": "641.202.2",
+   "abbr": "",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/186/de#art_3"
+  },
+  {
+   "i": 200,
+   "sr": "641.31",
+   "abbr": "TStG",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1969/645_665_663/de#art_9"
+  },
+  {
+   "i": 201,
+   "sr": "641.31",
+   "abbr": "TStG",
+   "part": "",
+   "num": "30",
+   "eid": "art_30",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1969/645_665_663/de#art_30"
+  },
+  {
+   "i": 202,
+   "sr": "641.611.21",
+   "abbr": "ETrV",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/427/de#art_12"
+  },
+  {
+   "i": 203,
+   "sr": "641.71",
+   "abbr": "",
+   "part": "",
+   "num": "8a",
+   "eid": "art_8_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/855/de#art_8_a"
+  },
+  {
+   "i": 204,
+   "sr": "642.14",
+   "abbr": "StHG",
+   "part": "",
+   "num": "57b",
+   "eid": "art_57_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_57_b"
+  },
+  {
+   "i": 205,
+   "sr": "642.161",
+   "abbr": "MindStV",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/841/de#art_3"
+  },
+  {
+   "i": 206,
+   "sr": "642.31",
+   "abbr": "GebV ESTV",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/284/de#art_3"
+  },
+  {
+   "i": 207,
+   "sr": "651.11",
+   "abbr": "StAhiV",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/785/de#art_1"
+  },
+  {
+   "i": 208,
+   "sr": "653.1",
+   "abbr": "AIAG",
+   "part": "",
+   "num": "26",
+   "eid": "art_26",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/259/de#art_26"
+  },
+  {
+   "i": 209,
+   "sr": "654.1",
+   "abbr": "ALBAG",
+   "part": "",
+   "num": "32",
+   "eid": "art_32",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/645/de#art_32"
+  },
+  {
+   "i": 210,
+   "sr": "661.1",
+   "abbr": "WPEV",
+   "part": "",
+   "num": "41",
+   "eid": "art_41",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4324_4324_4324/de#art_41"
+  },
+  {
+   "i": 211,
+   "sr": "661.1",
+   "abbr": "WPEV",
+   "part": "",
+   "num": "45",
+   "eid": "art_45",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4324_4324_4324/de#art_45"
+  },
+  {
+   "i": 212,
+   "sr": "661.1",
+   "abbr": "WPEV",
+   "part": "",
+   "num": "57",
+   "eid": "art_57",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4324_4324_4324/de#art_57"
+  },
+  {
+   "i": 213,
+   "sr": "672.201",
+   "abbr": "",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1967/1129_1169_1163/de#art_25"
+  },
+  {
+   "i": 214,
+   "sr": "680.11",
+   "abbr": "AlkV",
+   "part": "",
+   "num": "14",
+   "eid": "art_14",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/568/de#art_14"
+  },
+  {
+   "i": 215,
+   "sr": "700",
+   "abbr": "RPG",
+   "part": "",
+   "num": "24f",
+   "eid": "art_24_f",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1979/1573_1573_1573/de#art_24_f"
+  },
+  {
+   "i": 216,
+   "sr": "721.100",
+   "abbr": "",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1993/234_234_234/de#art_10"
+  },
+  {
+   "i": 217,
+   "sr": "721.311",
+   "abbr": "",
+   "part": "",
+   "num": "7",
+   "eid": "art_7",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/54/289_289_299/de#art_7"
+  },
+  {
+   "i": 218,
+   "sr": "721.832",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/1006_1006_1006/de#art_4"
+  },
+  {
+   "i": 219,
+   "sr": "725.11",
+   "abbr": "NSG",
+   "part": "",
+   "num": "15",
+   "eid": "art_15",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1960/525_569_555/de#art_15"
+  },
+  {
+   "i": 220,
+   "sr": "725.11",
+   "abbr": "NSG",
+   "part": "",
+   "num": "27",
+   "eid": "art_27",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1960/525_569_555/de#art_27"
+  },
+  {
+   "i": 221,
+   "sr": "725.111",
+   "abbr": "NSV",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/796/de#art_6"
+  },
+  {
+   "i": 222,
+   "sr": "725.111",
+   "abbr": "NSV",
+   "part": "",
+   "num": "22",
+   "eid": "art_22",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/796/de#art_22"
+  },
+  {
+   "i": 223,
+   "sr": "730.0",
+   "abbr": "EnG",
+   "part": "",
+   "num": "62",
+   "eid": "art_62",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/762/de#art_62"
+  },
+  {
+   "i": 224,
+   "sr": "730.0",
+   "abbr": "EnG",
+   "part": "",
+   "num": "70",
+   "eid": "art_70",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/762/de#art_70"
+  },
+  {
+   "i": 225,
+   "sr": "730.0",
+   "abbr": "EnG",
+   "part": "",
+   "num": "74",
+   "eid": "art_74",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/762/de#art_74"
+  },
+  {
+   "i": 226,
+   "sr": "730.03",
+   "abbr": "EnFV",
+   "part": "",
+   "num": "81",
+   "eid": "art_81",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/766/de#art_81"
+  },
+  {
+   "i": 227,
+   "sr": "732.1",
+   "abbr": "KEG",
+   "part": "",
+   "num": "80",
+   "eid": "art_80",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/723/de#art_80"
+  },
+  {
+   "i": 228,
+   "sr": "732.1",
+   "abbr": "KEG",
+   "part": "",
+   "num": "89",
+   "eid": "art_89",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2004/723/de#art_89"
+  },
+  {
+   "i": 229,
+   "sr": "732.11",
+   "abbr": "KEV",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/68/de#art_8"
+  },
+  {
+   "i": 230,
+   "sr": "732.16",
+   "abbr": "VKNS",
+   "part": "",
+   "num": "18",
+   "eid": "art_18",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/793/de#art_18"
+  },
+  {
+   "i": 231,
+   "sr": "732.33",
+   "abbr": "NFSV",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/780/de#art_5"
+  },
+  {
+   "i": 232,
+   "sr": "734.0",
+   "abbr": "EleG",
+   "part": "",
+   "num": "15a",
+   "eid": "art_15_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/19/259_252_257/de#art_15_a"
+  },
+  {
+   "i": 233,
+   "sr": "734.1",
+   "abbr": "",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1994/1185_1185_1185/de#art_19"
+  },
+  {
+   "i": 234,
+   "sr": "734.732.1",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/167/de#art_2"
+  },
+  {
+   "i": 235,
+   "sr": "741.01",
+   "abbr": "SVG",
+   "part": "",
+   "num": "18",
+   "eid": "art_18",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de#art_18"
+  },
+  {
+   "i": 236,
+   "sr": "741.013",
+   "abbr": "SKV",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/296/de#art_9"
+  },
+  {
+   "i": 237,
+   "sr": "741.31",
+   "abbr": "VVV",
+   "part": "",
+   "num": "45",
+   "eid": "art_45",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1959/1271_1321_1317/de#art_45"
+  },
+  {
+   "i": 238,
+   "sr": "741.41",
+   "abbr": "VTS",
+   "part": "",
+   "num": "203",
+   "eid": "art_203",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4425_4425_4425/de#art_203"
+  },
+  {
+   "i": 239,
+   "sr": "741.622",
+   "abbr": "GGBV",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/268/de#art_9"
+  },
+  {
+   "i": 240,
+   "sr": "741.816",
+   "abbr": "",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2026/532/de#art_19"
+  },
+  {
+   "i": 241,
+   "sr": "742.122",
+   "abbr": "NZV",
+   "part": "",
+   "num": "11a",
+   "eid": "art_11_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1999/142/de#art_11_a"
+  },
+  {
+   "i": 242,
+   "sr": "742.141.1",
+   "abbr": "EBV",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1902_1902_1902/de#art_4"
+  },
+  {
+   "i": 243,
+   "sr": "742.141.1",
+   "abbr": "EBV",
+   "part": "",
+   "num": "43",
+   "eid": "art_43",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1902_1902_1902/de#art_43"
+  },
+  {
+   "i": 244,
+   "sr": "742.141.1",
+   "abbr": "EBV",
+   "part": "",
+   "num": "73",
+   "eid": "art_73",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1902_1902_1902/de#art_73"
+  },
+  {
+   "i": 245,
+   "sr": "742.141.21",
+   "abbr": "VTE",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/800/de#art_12"
+  },
+  {
+   "i": 246,
+   "sr": "742.141.22",
+   "abbr": "ZSTEBV",
+   "part": "",
+   "num": "15",
+   "eid": "art_15",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/6/de#art_15"
+  },
+  {
+   "i": 247,
+   "sr": "742.141.22",
+   "abbr": "ZSTEBV",
+   "part": "",
+   "num": "19",
+   "eid": "art_19",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/6/de#art_19"
+  },
+  {
+   "i": 248,
+   "sr": "742.211",
+   "abbr": "VZEG",
+   "part": "",
+   "num": "52",
+   "eid": "art_52",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/34/19_20_22/de#art_52"
+  },
+  {
+   "i": 249,
+   "sr": "742.411",
+   "abbr": "GüTV",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/776/de#art_28"
+  },
+  {
+   "i": 250,
+   "sr": "743.011.11",
+   "abbr": "SeilV",
+   "part": "",
+   "num": "35",
+   "eid": "art_35",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/333/de#art_35"
+  },
+  {
+   "i": 251,
+   "sr": "744.103",
+   "abbr": "STUV",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/597/de#art_9"
+  },
+  {
+   "i": 252,
+   "sr": "745.1",
+   "abbr": "PBG",
+   "part": "",
+   "num": "32d",
+   "eid": "art_32_d",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/680/de#art_32_d"
+  },
+  {
+   "i": 253,
+   "sr": "745.11",
+   "abbr": "VPB",
+   "part": "",
+   "num": "32",
+   "eid": "art_32",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2009/739/de#art_32"
+  },
+  {
+   "i": 254,
+   "sr": "747.11",
+   "abbr": "",
+   "part": "",
+   "num": "11",
+   "eid": "art_11",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/40/62_63_63/de#art_11"
+  },
+  {
+   "i": 255,
+   "sr": "747.111",
+   "abbr": "",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1986/1135_1135_1135/de#art_25"
+  },
+  {
+   "i": 256,
+   "sr": "747.201.1",
+   "abbr": "BSV",
+   "part": "",
+   "num": "7",
+   "eid": "art_7",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de#art_7"
+  },
+  {
+   "i": 257,
+   "sr": "747.201.1",
+   "abbr": "BSV",
+   "part": "",
+   "num": "136",
+   "eid": "art_136",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de#art_136"
+  },
+  {
+   "i": 258,
+   "sr": "747.201.1",
+   "abbr": "BSV",
+   "part": "",
+   "num": "146a",
+   "eid": "art_146_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de#art_146_a"
+  },
+  {
+   "i": 259,
+   "sr": "747.201.2",
+   "abbr": "VZSchB",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/152/de#art_10"
+  },
+  {
+   "i": 260,
+   "sr": "747.223.1",
+   "abbr": "BSO",
+   "part": "",
+   "num": "1.10",
+   "eid": "art_1_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de#art_1_10"
+  },
+  {
+   "i": 261,
+   "sr": "747.223.1",
+   "abbr": "BSO",
+   "part": "",
+   "num": "14.04",
+   "eid": "art_14_04",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de#art_14_04"
+  },
+  {
+   "i": 262,
+   "sr": "747.224.211",
+   "abbr": "",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/311/de#art_1"
+  },
+  {
+   "i": 263,
+   "sr": "747.30",
+   "abbr": "SSG",
+   "part": "",
+   "num": "149",
+   "eid": "art_149",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1956/1305_1395_1407/de#art_149"
+  },
+  {
+   "i": 264,
+   "sr": "748.112.11",
+   "abbr": "GebV-BAZL",
+   "part": "",
+   "num": "31",
+   "eid": "art_31",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/720/de#art_31"
+  },
+  {
+   "i": 265,
+   "sr": "748.127.7",
+   "abbr": "",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/278/de#art_1"
+  },
+  {
+   "i": 266,
+   "sr": "748.131.1",
+   "abbr": "VIL",
+   "part": "",
+   "num": "27g",
+   "eid": "art_27_g",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1994/3050_3050_3050/de#art_27_g"
+  },
+  {
+   "i": 267,
+   "sr": "748.132.1",
+   "abbr": "VFSD",
+   "part": "",
+   "num": "40a",
+   "eid": "art_40_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/595_595_595/de#art_40_a"
+  },
+  {
+   "i": 268,
+   "sr": "748.217.1",
+   "abbr": "LBG",
+   "part": "",
+   "num": "23",
+   "eid": "art_23",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1960/1245_1301_1297/de#art_23"
+  },
+  {
+   "i": 269,
+   "sr": "748.217.1",
+   "abbr": "LBG",
+   "part": "",
+   "num": "59",
+   "eid": "art_59",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1960/1245_1301_1297/de#art_59"
+  },
+  {
+   "i": 270,
+   "sr": "748.411",
+   "abbr": "LTrV",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/556/de#art_8"
+  },
+  {
+   "i": 271,
+   "sr": "780.11",
+   "abbr": "VÜPF",
+   "part": "",
+   "num": "42",
+   "eid": "art_42",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/32/de#art_42"
+  },
+  {
+   "i": 272,
+   "sr": "780.11",
+   "abbr": "VÜPF",
+   "part": "",
+   "num": "47",
+   "eid": "art_47",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/32/de#art_47"
+  },
+  {
+   "i": 273,
+   "sr": "780.11",
+   "abbr": "VÜPF",
+   "part": "",
+   "num": "57",
+   "eid": "art_57",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/32/de#art_57"
+  },
+  {
+   "i": 274,
+   "sr": "783.01",
+   "abbr": "VPG",
+   "part": "",
+   "num": "35",
+   "eid": "art_35",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/586/de#art_35"
+  },
+  {
+   "i": 275,
+   "sr": "784.101.1",
+   "abbr": "FDV",
+   "part": "",
+   "num": "43",
+   "eid": "art_43",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/166/de#art_43"
+  },
+  {
+   "i": 276,
+   "sr": "784.104.2",
+   "abbr": "VID",
+   "part": "",
+   "num": "47",
+   "eid": "art_47",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2014/701/de#art_47"
+  },
+  {
+   "i": 277,
+   "sr": "784.104",
+   "abbr": "AEFV",
+   "part": "",
+   "num": "22",
+   "eid": "art_22",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/2879_2879_2879/de#art_22"
+  },
+  {
+   "i": 278,
+   "sr": "784.40",
+   "abbr": "RTVG",
+   "part": "",
+   "num": "22",
+   "eid": "art_22",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/150/de#art_22"
+  },
+  {
+   "i": 279,
+   "sr": "784.401",
+   "abbr": "RTVV",
+   "part": "",
+   "num": "83",
+   "eid": "art_83",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/151/de#art_83"
+  },
+  {
+   "i": 280,
+   "sr": "810.11",
+   "abbr": "FMedG",
+   "part": "",
+   "num": "5b",
+   "eid": "art_5_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2000/554/de#art_5_b"
+  },
+  {
+   "i": 281,
+   "sr": "810.112.2",
+   "abbr": "FMedV",
+   "part": "",
+   "num": "15b",
+   "eid": "art_15_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2000/555/de#art_15_b"
+  },
+  {
+   "i": 282,
+   "sr": "810.112.2",
+   "abbr": "FMedV",
+   "part": "",
+   "num": "17",
+   "eid": "art_17",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2000/555/de#art_17"
+  },
+  {
+   "i": 283,
+   "sr": "810.301",
+   "abbr": "HFV",
+   "part": "",
+   "num": "47",
+   "eid": "art_47",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/642/de#art_47"
+  },
+  {
+   "i": 284,
+   "sr": "810.306",
+   "abbr": "KlinV-Mep",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/553/de#art_5"
+  },
+  {
+   "i": 285,
+   "sr": "811.11",
+   "abbr": "MedBG",
+   "part": "",
+   "num": "60a",
+   "eid": "art_60_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/537/de#art_60_a"
+  },
+  {
+   "i": 286,
+   "sr": "811.21",
+   "abbr": "GesBG",
+   "part": "",
+   "num": "16",
+   "eid": "art_16",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/16/de#art_16"
+  },
+  {
+   "i": 287,
+   "sr": "812.121.1",
+   "abbr": "BetmKV",
+   "part": "",
+   "num": "65c",
+   "eid": "art_65_c",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/362/de#art_65_c"
+  },
+  {
+   "i": 288,
+   "sr": "812.21",
+   "abbr": "HMG",
+   "part": "",
+   "num": "90",
+   "eid": "art_90",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/422/de#art_90"
+  },
+  {
+   "i": 289,
+   "sr": "812.212.1",
+   "abbr": "AMBV",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/786/de#art_8"
+  },
+  {
+   "i": 290,
+   "sr": "812.212.23",
+   "abbr": "VAZV",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/558/de#art_28"
+  },
+  {
+   "i": 291,
+   "sr": "812.214.4",
+   "abbr": "ISABV-V",
+   "part": "",
+   "num": "14",
+   "eid": "art_14",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/702/de#art_14"
+  },
+  {
+   "i": 292,
+   "sr": "812.214.6",
+   "abbr": "",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/594/de#art_5"
+  },
+  {
+   "i": 293,
+   "sr": "812.215.4",
+   "abbr": "",
+   "part": "",
+   "num": "42",
+   "eid": "art_42",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/595/de#art_42"
+  },
+  {
+   "i": 294,
+   "sr": "812.219",
+   "abbr": "IvDV",
+   "part": "",
+   "num": "85",
+   "eid": "art_85",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/291/de#art_85"
+  },
+  {
+   "i": 295,
+   "sr": "814.021",
+   "abbr": "HHV",
+   "part": "",
+   "num": "21",
+   "eid": "art_21",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/306/de#art_21"
+  },
+  {
+   "i": 296,
+   "sr": "814.20",
+   "abbr": "GSchG",
+   "part": "",
+   "num": "67",
+   "eid": "art_67",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1992/1860_1860_1860/de#art_67"
+  },
+  {
+   "i": 297,
+   "sr": "814.201",
+   "abbr": "GSchV",
+   "part": "",
+   "num": "32a",
+   "eid": "art_32_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_32_a"
+  },
+  {
+   "i": 298,
+   "sr": "814.610",
+   "abbr": "VeVA",
+   "part": "",
+   "num": "3",
+   "eid": "art_3",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/551/de#art_3"
+  },
+  {
+   "i": 299,
+   "sr": "814.710",
+   "abbr": "NISV",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2000/38/de#art_9"
+  },
+  {
+   "i": 300,
+   "sr": "814.711",
+   "abbr": "V-NISSG",
+   "part": "",
+   "num": "30",
+   "eid": "art_30",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/183/de#art_30"
+  },
+  {
+   "i": 301,
+   "sr": "814.812.34",
+   "abbr": "VFB-L",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/864/de#art_12"
+  },
+  {
+   "i": 302,
+   "sr": "814.812.35",
+   "abbr": "VFB-SB",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/865/de#art_12"
+  },
+  {
+   "i": 303,
+   "sr": "814.812.38",
+   "abbr": "VFB-K",
+   "part": "",
+   "num": "11",
+   "eid": "art_11",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/505/de#art_11"
+  },
+  {
+   "i": 304,
+   "sr": "814.911",
+   "abbr": "FrSV",
+   "part": "",
+   "num": "39",
+   "eid": "art_39",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/614/de#art_39"
+  },
+  {
+   "i": 305,
+   "sr": "817.02",
+   "abbr": "LGV",
+   "part": "",
+   "num": "95a",
+   "eid": "art_95_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/63/de#art_95_a"
+  },
+  {
+   "i": 306,
+   "sr": "817.022.108",
+   "abbr": "VLtH",
+   "part": "",
+   "num": "80",
+   "eid": "art_80",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/152/de#art_80"
+  },
+  {
+   "i": 307,
+   "sr": "817.022.12",
+   "abbr": "",
+   "part": "",
+   "num": "136",
+   "eid": "art_136",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/220/de#art_136"
+  },
+  {
+   "i": 308,
+   "sr": "817.022.12",
+   "abbr": "",
+   "part": "",
+   "num": "158",
+   "eid": "art_158",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/220/de#art_158"
+  },
+  {
+   "i": 309,
+   "sr": "817.022.17",
+   "abbr": "VLpH",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/181/de#art_4"
+  },
+  {
+   "i": 310,
+   "sr": "817.023.21",
+   "abbr": "",
+   "part": "",
+   "num": "38",
+   "eid": "art_38",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/164/de#art_38"
+  },
+  {
+   "i": 311,
+   "sr": "817.023.41",
+   "abbr": "",
+   "part": "",
+   "num": "28",
+   "eid": "art_28",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/811/de#art_28"
+  },
+  {
+   "i": 312,
+   "sr": "817.042",
+   "abbr": "LMVV",
+   "part": "",
+   "num": "45",
+   "eid": "art_45",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2020/460/de#art_45"
+  },
+  {
+   "i": 313,
+   "sr": "817.190",
+   "abbr": "VSFK",
+   "part": "",
+   "num": "6a",
+   "eid": "art_6_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/66/de#art_6_a"
+  },
+  {
+   "i": 314,
+   "sr": "818.101.1",
+   "abbr": "EpV",
+   "part": "",
+   "num": "97",
+   "eid": "art_97",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/298/de#art_97"
+  },
+  {
+   "i": 315,
+   "sr": "818.321",
+   "abbr": "TabPV",
+   "part": "",
+   "num": "29",
+   "eid": "art_29",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/491/de#art_29"
+  },
+  {
+   "i": 316,
+   "sr": "822.116",
+   "abbr": "",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/3121_3121_3121/de#art_1"
+  },
+  {
+   "i": 317,
+   "sr": "822.321",
+   "abbr": "",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1949/543_546_548/de#art_9"
+  },
+  {
+   "i": 318,
+   "sr": "823.201",
+   "abbr": "EntsV",
+   "part": "",
+   "num": "8b",
+   "eid": "art_8_b",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/232/de#art_8_b"
+  },
+  {
+   "i": 319,
+   "sr": "824.012.2",
+   "abbr": "ZDV-WBF",
+   "part": "",
+   "num": "11",
+   "eid": "art_11",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/745/de#art_11"
+  },
+  {
+   "i": 320,
+   "sr": "831.10",
+   "abbr": "AHVG",
+   "part": "",
+   "num": "29sexies",
+   "eid": "art_29_sexies",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_sexies"
+  },
+  {
+   "i": 321,
+   "sr": "831.101",
+   "abbr": "AHVV",
+   "part": "",
+   "num": "6ter",
+   "eid": "art_6_ter",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_6_ter"
+  },
+  {
+   "i": 322,
+   "sr": "831.101",
+   "abbr": "AHVV",
+   "part": "",
+   "num": "60",
+   "eid": "art_60",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_60"
+  },
+  {
+   "i": 323,
+   "sr": "831.111",
+   "abbr": "VFV",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1961/419_429_439/de#art_8"
+  },
+  {
+   "i": 324,
+   "sr": "831.301",
+   "abbr": "ELV",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_6"
+  },
+  {
+   "i": 325,
+   "sr": "831.301",
+   "abbr": "ELV",
+   "part": "",
+   "num": "17e",
+   "eid": "art_17_e",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_17_e"
+  },
+  {
+   "i": 326,
+   "sr": "831.40",
+   "abbr": "BVG",
+   "part": "",
+   "num": "20a",
+   "eid": "art_20_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_20_a"
+  },
+  {
+   "i": 327,
+   "sr": "831.435.1",
+   "abbr": "BVV 1",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/460/de#art_12"
+  },
+  {
+   "i": 328,
+   "sr": "832.10",
+   "abbr": "KVG",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_5"
+  },
+  {
+   "i": 329,
+   "sr": "832.10",
+   "abbr": "KVG",
+   "part": "",
+   "num": "47a",
+   "eid": "art_47_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_47_a"
+  },
+  {
+   "i": 330,
+   "sr": "832.102.5",
+   "abbr": "",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/315/de#art_4"
+  },
+  {
+   "i": 331,
+   "sr": "832.112.4",
+   "abbr": "VPVK",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/581/de#art_1"
+  },
+  {
+   "i": 332,
+   "sr": "832.202",
+   "abbr": "UVV",
+   "part": "",
+   "num": "74",
+   "eid": "art_74",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/de#art_74"
+  },
+  {
+   "i": 333,
+   "sr": "832.30",
+   "abbr": "VUV",
+   "part": "",
+   "num": "11e",
+   "eid": "art_11_e",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1968_1968_1968/de#art_11_e"
+  },
+  {
+   "i": 334,
+   "sr": "834.11",
+   "abbr": "EOV",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/187/de#art_9"
+  },
+  {
+   "i": 335,
+   "sr": "834.11",
+   "abbr": "EOV",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/187/de#art_25"
+  },
+  {
+   "i": 336,
+   "sr": "837.0",
+   "abbr": "AVIG",
+   "part": "",
+   "num": "70",
+   "eid": "art_70",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_70"
+  },
+  {
+   "i": 337,
+   "sr": "837.02",
+   "abbr": "AVIV",
+   "part": "",
+   "num": "36",
+   "eid": "art_36",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de#art_36"
+  },
+  {
+   "i": 338,
+   "sr": "837.21",
+   "abbr": "ÜLV",
+   "part": "",
+   "num": "50",
+   "eid": "art_50",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/376/de#art_50"
+  },
+  {
+   "i": 339,
+   "sr": "842",
+   "abbr": "WFG",
+   "part": "",
+   "num": "56",
+   "eid": "art_56",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/423/de#art_56"
+  },
+  {
+   "i": 340,
+   "sr": "861.1",
+   "abbr": "KBFHV",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/316/de#art_10"
+  },
+  {
+   "i": 341,
+   "sr": "910.13",
+   "abbr": "DZV",
+   "part": "",
+   "num": "80",
+   "eid": "art_80",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_80"
+  },
+  {
+   "i": 342,
+   "sr": "910.13",
+   "abbr": "DZV",
+   "part": "",
+   "num": "112",
+   "eid": "art_112",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2013/765/de#art_112"
+  },
+  {
+   "i": 343,
+   "sr": "910.181",
+   "abbr": "",
+   "part": "",
+   "num": "11",
+   "eid": "art_11",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/2519_2519_2519/de#art_11"
+  },
+  {
+   "i": 344,
+   "sr": "915.7",
+   "abbr": "VLF",
+   "part": "",
+   "num": "12",
+   "eid": "art_12",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/652/de#art_12"
+  },
+  {
+   "i": 345,
+   "sr": "916.01",
+   "abbr": "AEV",
+   "part": "",
+   "num": "46",
+   "eid": "art_46",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/770/de#art_46"
+  },
+  {
+   "i": 346,
+   "sr": "916.121.100",
+   "abbr": "",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/565/de#art_2"
+  },
+  {
+   "i": 347,
+   "sr": "916.161",
+   "abbr": "PSMV",
+   "part": "",
+   "num": "68",
+   "eid": "art_68",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/565/de#art_68"
+  },
+  {
+   "i": 348,
+   "sr": "916.20",
+   "abbr": "PGesV",
+   "part": "",
+   "num": "23",
+   "eid": "art_23",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/682/de#art_23"
+  },
+  {
+   "i": 349,
+   "sr": "916.307",
+   "abbr": "FMV",
+   "part": "",
+   "num": "74",
+   "eid": "art_74",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/772/de#art_74"
+  },
+  {
+   "i": 350,
+   "sr": "916.310",
+   "abbr": "TZV",
+   "part": "",
+   "num": "74",
+   "eid": "art_74",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2025/723/de#art_74"
+  },
+  {
+   "i": 351,
+   "sr": "916.40",
+   "abbr": "TSG",
+   "part": "",
+   "num": "9a",
+   "eid": "art_9_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1966/1565_1621_1604/de#art_9_a"
+  },
+  {
+   "i": 352,
+   "sr": "916.401",
+   "abbr": "TSV",
+   "part": "",
+   "num": "156",
+   "eid": "art_156",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3716_3716_3716/de#art_156"
+  },
+  {
+   "i": 353,
+   "sr": "916.401",
+   "abbr": "TSV",
+   "part": "",
+   "num": "240",
+   "eid": "art_240",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3716_3716_3716/de#art_240"
+  },
+  {
+   "i": 354,
+   "sr": "916.441.22",
+   "abbr": "VTNP",
+   "part": "",
+   "num": "13a",
+   "eid": "art_13_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/372/de#art_13_a"
+  },
+  {
+   "i": 355,
+   "sr": "916.443.10",
+   "abbr": "EDAV-DS",
+   "part": "",
+   "num": "25",
+   "eid": "art_25",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/843/de#art_25"
+  },
+  {
+   "i": 356,
+   "sr": "916.443.10",
+   "abbr": "EDAV-DS",
+   "part": "",
+   "num": "26",
+   "eid": "art_26",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/843/de#art_26"
+  },
+  {
+   "i": 357,
+   "sr": "916.443.10",
+   "abbr": "EDAV-DS",
+   "part": "",
+   "num": "96",
+   "eid": "art_96",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/843/de#art_96"
+  },
+  {
+   "i": 358,
+   "sr": "916.443.11",
+   "abbr": "EDAV-EU",
+   "part": "",
+   "num": "19a",
+   "eid": "art_19_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/846/de#art_19_a"
+  },
+  {
+   "i": 359,
+   "sr": "916.443.11",
+   "abbr": "EDAV-EU",
+   "part": "",
+   "num": "23",
+   "eid": "art_23",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/846/de#art_23"
+  },
+  {
+   "i": 360,
+   "sr": "916.443.11",
+   "abbr": "EDAV-EU",
+   "part": "",
+   "num": "33",
+   "eid": "art_33",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/846/de#art_33"
+  },
+  {
+   "i": 361,
+   "sr": "916.472",
+   "abbr": "",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1985/1727_1727_1727/de#art_6"
+  },
+  {
+   "i": 362,
+   "sr": "916.51",
+   "abbr": "LDV",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/738/de#art_5"
+  },
+  {
+   "i": 363,
+   "sr": "922.01",
+   "abbr": "JSV",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1988/517_517_517/de#art_8"
+  },
+  {
+   "i": 364,
+   "sr": "930.31",
+   "abbr": "UEG",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/118/de#art_5"
+  },
+  {
+   "i": 365,
+   "sr": "930.31",
+   "abbr": "UEG",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/118/de#art_6"
+  },
+  {
+   "i": 366,
+   "sr": "935.41",
+   "abbr": "BPS",
+   "part": "",
+   "num": "4",
+   "eid": "art_4",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/450/de#art_4"
+  },
+  {
+   "i": 367,
+   "sr": "935.51",
+   "abbr": "BGS",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/795/de#art_8"
+  },
+  {
+   "i": 368,
+   "sr": "935.511",
+   "abbr": "VGS",
+   "part": "",
+   "num": "115",
+   "eid": "art_115",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/796/de#art_115"
+  },
+  {
+   "i": 369,
+   "sr": "935.81",
+   "abbr": "PsyG",
+   "part": "",
+   "num": "41",
+   "eid": "art_41",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/268/de#art_41"
+  },
+  {
+   "i": 370,
+   "sr": "941.206",
+   "abbr": "ZMessV",
+   "part": "",
+   "num": "1",
+   "eid": "art_1",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/876/de#art_1"
+  },
+  {
+   "i": 371,
+   "sr": "941.221.2",
+   "abbr": "",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1986/2022_2022_2022/de#art_9"
+  },
+  {
+   "i": 372,
+   "sr": "941.251",
+   "abbr": "EMmV",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/578/de#art_2"
+  },
+  {
+   "i": 373,
+   "sr": "941.311",
+   "abbr": "EMKV",
+   "part": "",
+   "num": "166a",
+   "eid": "art_166_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/50/363_375_420/de#art_166_a"
+  },
+  {
+   "i": 374,
+   "sr": "941.411",
+   "abbr": "SprstV",
+   "part": "",
+   "num": "45",
+   "eid": "art_45",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/78/de#art_45"
+  },
+  {
+   "i": 375,
+   "sr": "942.211",
+   "abbr": "PBV",
+   "part": "",
+   "num": "13",
+   "eid": "art_13",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1978/2081_2081_2081/de#art_13"
+  },
+  {
+   "i": 376,
+   "sr": "946.231.127.6",
+   "abbr": "",
+   "part": "",
+   "num": "2a",
+   "eid": "art_2_a",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/280/de#art_2_a"
+  },
+  {
+   "i": 377,
+   "sr": "946.231.137.6",
+   "abbr": "",
+   "part": "",
+   "num": "8",
+   "eid": "art_8",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/148/de#art_8"
+  },
+  {
+   "i": 378,
+   "sr": "946.231.156.5",
+   "abbr": "",
+   "part": "",
+   "num": "7",
+   "eid": "art_7",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2023/335/de#art_7"
+  },
+  {
+   "i": 379,
+   "sr": "946.231",
+   "abbr": "EmbG",
+   "part": "",
+   "num": "10",
+   "eid": "art_10",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/564/de#art_10"
+  },
+  {
+   "i": 380,
+   "sr": "946.231",
+   "abbr": "EmbG",
+   "part": "",
+   "num": "18",
+   "eid": "art_18",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/564/de#art_18"
+  },
+  {
+   "i": 381,
+   "sr": "946.511",
+   "abbr": "NV",
+   "part": "",
+   "num": "2",
+   "eid": "art_2",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/1900_1900_1900/de#art_2"
+  },
+  {
+   "i": 382,
+   "sr": "950.11",
+   "abbr": "FIDLEV",
+   "part": "",
+   "num": "15",
+   "eid": "art_15",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/759/de#art_15"
+  },
+  {
+   "i": 383,
+   "sr": "950.11",
+   "abbr": "FIDLEV",
+   "part": "",
+   "num": "36",
+   "eid": "art_36",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2019/759/de#art_36"
+  },
+  {
+   "i": 384,
+   "sr": "951.31",
+   "abbr": "KAG",
+   "part": "",
+   "num": "21",
+   "eid": "art_21",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/822/de#art_21"
+  },
+  {
+   "i": 385,
+   "sr": "951.31",
+   "abbr": "KAG",
+   "part": "",
+   "num": "69",
+   "eid": "art_69",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/822/de#art_69"
+  },
+  {
+   "i": 386,
+   "sr": "951.31",
+   "abbr": "KAG",
+   "part": "",
+   "num": "139",
+   "eid": "art_139",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/822/de#art_139"
+  },
+  {
+   "i": 387,
+   "sr": "951.311",
+   "abbr": "KKV",
+   "part": "",
+   "num": "51",
+   "eid": "art_51",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/859/de#art_51"
+  },
+  {
+   "i": 388,
+   "sr": "951.311",
+   "abbr": "KKV",
+   "part": "dup2",
+   "num": "126z",
+   "eid": "art_126_z",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2006/859/de#art_126_z"
+  },
+  {
+   "i": 389,
+   "sr": "952.033.11",
+   "abbr": "LROV-FINMA",
+   "part": "",
+   "num": "5",
+   "eid": "art_5",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/140/de#art_5"
+  },
+  {
+   "i": 390,
+   "sr": "952.033.21",
+   "abbr": "KreV-FINMA",
+   "part": "",
+   "num": "9",
+   "eid": "art_9",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/141/de#art_9"
+  },
+  {
+   "i": 391,
+   "sr": "952.033.41",
+   "abbr": "MarV-FINMA",
+   "part": "",
+   "num": "23",
+   "eid": "art_23",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/142/de#art_23"
+  },
+  {
+   "i": 392,
+   "sr": "954.1",
+   "abbr": "FINIG",
+   "part": "",
+   "num": "34",
+   "eid": "art_34",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/801/de#art_34"
+  },
+  {
+   "i": 393,
+   "sr": "954.195.1",
+   "abbr": "UEV",
+   "part": "",
+   "num": "14",
+   "eid": "art_14",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/745/de#art_14"
+  },
+  {
+   "i": 394,
+   "sr": "955.023",
+   "abbr": "GwV-BAZG",
+   "part": "",
+   "num": "13",
+   "eid": "art_13",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2022/597/de#art_13"
+  },
+  {
+   "i": 395,
+   "sr": "956.126",
+   "abbr": "",
+   "part": "",
+   "num": "18",
+   "eid": "art_18",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2021/552/de#art_18"
+  },
+  {
+   "i": 396,
+   "sr": "958.111",
+   "abbr": "FinfraV-FINMA",
+   "part": "",
+   "num": "6",
+   "eid": "art_6",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/855/de#art_6"
+  },
+  {
+   "i": 397,
+   "sr": "958.111",
+   "abbr": "FinfraV-FINMA",
+   "part": "",
+   "num": "34",
+   "eid": "art_34",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/855/de#art_34"
+  },
+  {
+   "i": 398,
+   "sr": "961.011.1",
+   "abbr": "AVO-FINMA",
+   "part": "",
+   "num": "42",
+   "eid": "art_42",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/377/de#art_42"
+  },
+  {
+   "i": 399,
+   "sr": "961.011",
+   "abbr": "AVO",
+   "part": "",
+   "num": "141",
+   "eid": "art_141",
+   "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/735/de#art_141"
+  }
+ ]
+}

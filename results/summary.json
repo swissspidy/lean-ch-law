@@ -3,17 +3,17 @@
   "acts_trilingual": 2129,
   "articles_de": 74423,
   "subdivisions_de": 277400,
-  "total_faults": 690,
+  "total_faults": 945,
   "by_basis": {
-    "extracted": 134,
-    "mechanical": 49,
+    "extracted": 140,
+    "mechanical": 298,
     "proved": 507
   },
   "by_family": {
     "numbering": 95,
     "outdated": 85,
-    "parity": 188,
-    "reference": 304,
+    "parity": 194,
+    "reference": 553,
     "wording": 18
   },
   "by_kind": {
@@ -25,12 +25,13 @@
     "labelMarkupDefect": 88,
     "punctuation": 18,
     "refToInactive": 194,
+    "refToRepealedAct": 249,
     "staleName": 23,
     "trilingualArtMissing": 10,
     "trilingualBoundFlip": 1,
     "trilingualConjunctionFlip": 1,
     "trilingualNegFlip": 2,
-    "trilingualNumMismatch": 11,
+    "trilingualNumMismatch": 17,
     "trilingualPenalMismatch": 2,
     "trilingualRefMismatch": 117,
     "trilingualSubMismatch": 44
@@ -160,12 +161,12 @@
       }
     ]
   },
-  "elapsed_sec": 85.08,
+  "elapsed_sec": 60.48,
   "by_review": {
-    "confirmed": 365,
-    "known": 64,
-    "not_an_error": 82,
-    "false_positive": 35,
+    "confirmed": 383,
+    "known": 273,
+    "not_an_error": 109,
+    "false_positive": 36,
     "editorial": 144,
     "lead": 0
   },
@@ -191,6 +192,13 @@
       "false_positive": 8,
       "substantive": 2
     },
+    "refToRepealedAct": {
+      "confirmed": 13,
+      "known": 5,
+      "not_an_error": 27,
+      "false_positive": 0,
+      "substantive": 0
+    },
     "trilingualSubMismatch": {
       "confirmed": 25,
       "known": 0,
@@ -206,11 +214,11 @@
       "substantive": 1
     },
     "trilingualNumMismatch": {
-      "confirmed": 4,
+      "confirmed": 9,
       "known": 0,
       "not_an_error": 7,
-      "false_positive": 0,
-      "substantive": 4
+      "false_positive": 1,
+      "substantive": 9
     },
     "trilingualArtMissing": {
       "confirmed": 3,
@@ -263,15 +271,15 @@
     }
   },
   "confirmed_by_significance": {
-    "substantive": 51,
-    "minor": 274,
+    "substantive": 56,
+    "minor": 287,
     "editorial": 40
   },
-  "confirmed_rechecked": 162,
+  "confirmed_rechecked": 167,
   "ref_date": "2026-12-11",
   "active_federal_total": 2130,
   "cantonal_constitutions_excluded": 26,
-  "featured_verified_count": 35,
+  "featured_verified_count": 37,
   "mutation_test": {
     "total_runs": 107,
     "controls_passed": 18,

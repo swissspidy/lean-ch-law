@@ -1,0 +1,35 @@
+{
+  "quotes": 329,
+  "verbatim": 326,
+  "marked": 3,
+  "by_source": {
+    "tools/featured_cases.json": {
+      "quotes": 109,
+      "verbatim": 106,
+      "marked": {
+        "superseded": 1,
+        "not_in_consolidation": 1,
+        "summary": 1
+      }
+    },
+    "tools/hand_reviews.json": {
+      "quotes": 211,
+      "verbatim": 211
+    },
+    "tools/legal_basis_reviews.json": {
+      "quotes": 3,
+      "verbatim": 3
+    },
+    "tools/unused_delegations_reviews.json": {
+      "quotes": 6,
+      "verbatim": 6
+    }
+  },
+  "reviews": 649,
+  "reviews_with_quotes": 170,
+  "confirmed_substantive": 68,
+  "confirmed_substantive_with_quotes": 48,
+  "confirmed_substantive_in_verified_case": 20,
+  "failed": [],
+  "errors": []
+}
