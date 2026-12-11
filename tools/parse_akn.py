@@ -893,6 +893,9 @@ _HALF_UNIT_SUBS = [
     (re.compile(r"\b(?:un|1)\s+anno\s+e\s+mezzo\b", re.IGNORECASE), "1.5 anni"),
     (re.compile(r"\b(?:une|1)\s+semaine\s+et\s+demie?\b", re.IGNORECASE), "1.5 semaines"),
     (re.compile(r"\b(?:una|1)\s+settimana\s+e\s+mezz[ao]\b", re.IGNORECASE), "1.5 settimane"),
+    # plural: "3 jours et demi", "4 giorni e mezzo", "2 ans et demi" -> "3.5 jours"
+    (re.compile(r"\b(\d{1,3})\s+(jours|ans|années|semaines|mois|giorni|anni|settimane|mesi)\s+(?:et\s+demie?|e\s+mezz[oa])\b",
+                re.IGNORECASE), r"\1.5 \2"),
 ]
 
 

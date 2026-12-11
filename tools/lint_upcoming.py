@@ -241,6 +241,22 @@ def baseline_endpoint(paths: set[str], dst_path: str, cited_path: str | None) ->
     return None
 
 
+_LANG_URL_DATE_RE = re.compile(r"/(\d{4})(\d{2})(\d{2})/(?:de|fr|it)/xml/")
+
+
+def lang_future_date(meta: dict, lang: str) -> str:
+    """Effective date of one language's future text (the catalog's `future_date` is the earliest over DE/FR/IT)."""
+    if lang == "de":
+        return ri.de_future_date(meta)
+    d = (meta.get("future_date_by_lang") or {}).get(lang, "")
+    if d:
+        return d
+    m = _LANG_URL_DATE_RE.search((meta.get("future_xml") or {}).get(lang, "") or "")
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    return meta.get("future_date", "") or ""
+
+
 def finding_dates(is_ref_like: bool, dst_meta: dict, src_meta: dict) -> tuple[str, str]:
     """(target date, source date) a finding takes effect on. Reference and Ingress findings come
     from the German texts, so they use the German text's own date (`de_future_date`), which can be
@@ -1036,6 +1052,10 @@ def main():
         src_end = src_meta.get("date_end", "") or ""
         is_ref_like = (f["family"] == "reference" or f["kind"] == "brokenIngress")
         dst_fdate, src_fdate = finding_dates(is_ref_like, dst_meta, src_meta)
+        if f["kind"] == "refToRepealedAct":
+            # read in every language, not only German: the finding takes effect with the earliest text that has it
+            langs = ev.get("langs") or ["de"]
+            dst_fdate = src_fdate = min((lang_future_date(src_meta, lg) for lg in langs), default=src_fdate) or src_fdate
 
         if (
             is_ref_like

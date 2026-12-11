@@ -10030,37 +10030,6 @@
     "review": "editorial"
   },
   {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "412.101.220.42",
-    "dst_sr": "412.101.220.42",
-    "abbr": "",
-    "site": "SR 412.101.220.42 Art. 8 (1)",
-    "art_eid": "art_8",
-    "art_num": "8",
-    "part": "",
-    "quote": "[DE]: Die Bildung in beruflicher Praxis erfolgt im 1. Bildungsjahr im Durchschnitt an 3,5 Tagen und im 2.–4. Bildungsjahr im Durchschnitt an 4 Tag || [FR]: La formation à la pratique professionnelle dure en moyenne 3 jours et demi par semaine au cours de la 1re année de formation et en moyenne 4 || [IT]: La formazione professionale pratica si svolge in media su 3,5 giorni alla settimana nel primo anno di formazione e su quattro giorni dal sec",
-    "detail": "Numeric mismatch (days) in paragraph 1: FR has ['3', '4'] while other two languages have ['3.5', '4'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "numsA": [
-        "days:3.5",
-        "days:4"
-      ],
-      "numsB": [
-        "days:3",
-        "days:4"
-      ],
-      "path": "1"
-    },
-    "review": "false_positive",
-    "significance": "none",
-    "review_note": "Metallbaukonstrukteur BiVo Art. 8(1): FR '3 jours et demi' equals DE/IT 3.5 days; the detector misread 'et demi'."
-  },
-  {
     "kind": "labelMarkupDefect",
     "family": "numbering",
     "basis": "proved",
@@ -10292,35 +10261,6 @@
       "path": "c/5"
     },
     "review": "editorial"
-  },
-  {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "412.101.220.95",
-    "dst_sr": "412.101.220.95",
-    "abbr": "",
-    "site": "SR 412.101.220.95 Art. 8 (1)",
-    "art_eid": "art_8",
-    "art_num": "8",
-    "part": "",
-    "quote": "[DE]: Die Bildung in beruflicher Praxis erfolgt über die ganze Dauer der beruflichen Grundbildung im Durchschnitt an 4.5 Tagen pro Woche. || [FR]: La formation à la pratique professionnelle s’étend sur toute la durée de la formation professionnelle initiale, en moyenne à raison de 4 jou || [IT]: La formazione professionale pratica si svolge in media su 4,5 giorni alla settimana per tutta la durata della formazione professionale di ba",
-    "detail": "Numeric mismatch (days) in paragraph 1: FR has ['4'] while other two languages have ['4.5'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "numsA": [
-        "days:4.5"
-      ],
-      "numsB": [
-        "days:4"
-      ],
-      "path": "1"
-    },
-    "review": "false_positive",
-    "significance": "none",
-    "review_note": "Agrarpraktiker BiVo Art. 8(1): FR '4 jours et demi' equals DE/IT 4.5 days; the detector misread 'et demi'."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10666,35 +10606,6 @@
     "significance": "substantive",
     "review_note": "Floor-layer training ordinance Art. 10 Bst. h: a relevant university degree qualifies a trainer with at least 3 years' practice in DE ('mindestens 3 Jahren') and FR ('au moins 3 ans') but 2 in IT ('almeno due anni'); Bst. g says three years in all three. Letters align; no correction note. Re-checked blind on live Fedlex 2026-12-11.",
     "rechecked": true
-  },
-  {
-    "kind": "trilingualNumMismatch",
-    "family": "parity",
-    "basis": "extracted",
-    "sr": "412.101.221.82",
-    "dst_sr": "412.101.221.82",
-    "abbr": "",
-    "site": "SR 412.101.221.82 Art. 6 (1)",
-    "art_eid": "art_6",
-    "art_num": "6",
-    "part": "",
-    "quote": "[DE]: Die Bildung in beruflicher Praxis erfolgt über die ganze Dauer der beruflichen Grundbildung im Durchschnitt an 3,5 Tagen pro Woche. || [FR]: La formation à la pratique professionnelle s’étend sur toute la durée de la formation professionnelle initiale, en moyenne à raison de 3 jou || [IT]: La formazione professionale pratica si svolge in media su 3,5 giorni alla settimana per tutta la durata della formazione professionale di ba",
-    "detail": "Numeric mismatch (days) in paragraph 1: FR has ['3'] while other two languages have ['3.5'].",
-    "evidence": {
-      "type": "langNumMismatch",
-      "langA": "de",
-      "langB": "fr",
-      "numsA": [
-        "days:3.5"
-      ],
-      "numsB": [
-        "days:3"
-      ],
-      "path": "1"
-    },
-    "review": "false_positive",
-    "significance": "none",
-    "review_note": "Fotograf EFZ BiVo Art. 6(1): FR '3 jours et demi' equals DE/IT 3.5 days; the detector misread 'et demi'."
   },
   {
     "kind": "labelMarkupDefect",
@@ -20144,181 +20055,6 @@
     "kind": "refToRepealedAct",
     "family": "reference",
     "basis": "mechanical",
-    "sr": "412.101.220.25",
-    "dst_sr": "412.101.220.25",
-    "abbr": "",
-    "site": "SR 412.101.220.25 Art. 22",
-    "art_eid": "art_22",
-    "art_num": "22",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 1999 704 II 9]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Reifenpraktiker/in BiVo (SR 412.101.220.25) Art. 22(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.220.84",
-    "dst_sr": "412.101.220.84",
-    "abbr": "",
-    "site": "SR 412.101.220.84 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651; 2000 1157; 2028 5949 cifra II]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Orthopädist/in EFZ BiVo (SR 412.101.220.84) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'. The IT footnote also contains a typo, 'RU 2028 5949' instead of 2008."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.220.98",
-    "dst_sr": "412.101.220.98",
-    "abbr": "",
-    "site": "SR 412.101.220.98 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651; 2000 1157; 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Holzbildhauer/in EFZ BiVo (SR 412.101.220.98) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.220.99",
-    "dst_sr": "412.101.220.99",
-    "abbr": "",
-    "site": "SR 412.101.220.99 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651; 2000 1157; 2008 5949 cifra I, cifra II]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Holzhandwerker/in EFZ BiVo (SR 412.101.220.99) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.221.00",
-    "dst_sr": "412.101.221.00",
-    "abbr": "",
-    "site": "SR 412.101.221.00 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Korb- und Flechtwerkgestalter/in EFZ BiVo (SR 412.101.221.00) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.221.01",
-    "dst_sr": "412.101.221.01",
-    "abbr": "",
-    "site": "SR 412.101.221.01 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Küfer/in EFZ BiVo (SR 412.101.221.01) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.221.05",
-    "dst_sr": "412.101.221.05",
-    "abbr": "",
-    "site": "SR 412.101.221.05 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 n. II. RU 2009 6137 n. II 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Vergolder-Einrahmer/in EFZ BiVo (SR 412.101.221.05) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'. Art. 23 was reworded in 2018 (AS 2018 51) and still kept the stale citation."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
     "sr": "412.101.221.09",
     "dst_sr": "412.101.221.09",
     "abbr": "",
@@ -20341,56 +20077,6 @@
     "review": "confirmed",
     "significance": "minor",
     "review_note": "Tierpfleger/in EFZ BiVo (SR 412.101.221.09) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.221.13",
-    "dst_sr": "412.101.221.13",
-    "abbr": "",
-    "site": "SR 412.101.221.13 Art. 24",
-    "art_eid": "art_24",
-    "art_num": "24",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Fahrzeugschlosser/in EFZ BiVo (SR 412.101.221.13) Art. 24(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "412.101.221.14",
-    "dst_sr": "412.101.221.14",
-    "abbr": "",
-    "site": "SR 412.101.221.14 Art. 23",
-    "art_eid": "art_23",
-    "art_num": "23",
-    "part": "",
-    "quote": "[IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "Glasmaler/in EFZ BiVo (SR 412.101.221.14) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
   },
   {
     "kind": "refToRepealedAct",
@@ -21131,8 +20817,8 @@
     "art_eid": "art_4",
     "art_num": "4",
     "part": "",
-    "quote": "[DE]: Bundesbeschluss vom 25. Juni 1903",
-    "detail": "Cites the act 'Bundesbeschluss vom 25. Juni 1903', which Fedlex's footnote marks as repealed ('[BS 5 152]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+    "quote": "[DE]: Bundesgesetzes vom 17. Juni 1874",
+    "detail": "Cites the act 'Bundesgesetzes vom 17. Juni 1874', which Fedlex's footnote marks as repealed ('[BS 1 173; AS 1962 789 Art. 11 Abs. 3. SR 161.1 Art. 89 Bst. b]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -21143,7 +20829,7 @@
     },
     "review": "not_an_error",
     "significance": "none",
-    "review_note": "Bundesbeschluss on the Swiss Red Cross (SR 513.51) Art. 4 is the clause that itself replaces the Bundesbeschluss of 25 June 1903; it is a historical repeal clause."
+    "review_note": "Bundesbeschluss on the Swiss Red Cross (SR 513.51) Art. 4: the clause instructing the Federal Council to publish the decree under the 1874 referendum act (repealed by the BPR, SR 161.1 Art. 89) is a spent publication clause; the same article also replaces the 1903 decree."
   },
   {
     "kind": "refToRepealedAct",
@@ -21585,31 +21271,6 @@
       "successor": true
     },
     "review": "known"
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "732.16",
-    "dst_sr": "732.16",
-    "abbr": "VKNS",
-    "site": "SR 732.16 Art. 18",
-    "art_eid": "art_18",
-    "art_num": "18",
-    "part": "",
-    "quote": "[IT]: ordinanza del 12 dicembre 1996",
-    "detail": "Cites the act 'ordinanza del 12 dicembre 1996', which Fedlex's footnote marks as repealed ('[RU 1997 167. RU 2009 6137 II n. 2]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "it"
-      ],
-      "successor": false
-    },
-    "review": "confirmed",
-    "significance": "minor",
-    "review_note": "VKNS Art. 18 (DE/FR/IT) applies the Taggeld-Verordnung of 12 Dec 1996 (SR 172.311) to commission members' pay, but it was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 2); pay is now set by RVOV Art. 8m ff. Only the IT footnote marks the repeal; DE/FR still give 'SR 172.311'."
   },
   {
     "kind": "refToRepealedAct",
@@ -24106,52 +23767,6 @@
     "kind": "refToRepealedAct",
     "family": "reference",
     "basis": "mechanical",
-    "sr": "916.40",
-    "dst_sr": "916.40",
-    "abbr": "TSG",
-    "site": "SR 916.40 Art. 3a",
-    "art_eid": "art_3_a",
-    "art_num": "3a",
-    "part": "",
-    "quote": "[FR]: loi du 20 juin 2014 sur les denrées alimentaires",
-    "detail": "Cites the act 'loi du 20 juin 2014 sur les denrées alimentaires', which Fedlex's footnote marks as repealed ('[RO 1995 1469, 1996 1725 annexe ch. 3, 1998 3033 annexe ch. 5, 2001 2790 annexe ch. 5, 2002 775, 200 … ]. Voir actuellem'); footnote in that form in: FR. Fedlex's footnote names a successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "fr"
-      ],
-      "successor": true
-    },
-    "review": "known"
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "916.40",
-    "dst_sr": "916.40",
-    "abbr": "TSG",
-    "site": "SR 916.40 Art. 52",
-    "art_eid": "art_52",
-    "art_num": "52",
-    "part": "",
-    "quote": "[FR]: loi du 18 mars 2005 sur les douanes, à la loi du 12 juin 2009 sur la TVA, à la loi du 20 juin 2014 sur les denrées alimentaires",
-    "detail": "Cites the act 'loi du 18 mars 2005 sur les douanes, à la loi du 12 juin 2009 sur la TVA, à la loi du 20 juin 2014 sur les denrées alime', which Fedlex's footnote marks as repealed ('[RO 1995 1469, 1996 1725 annexe ch. 3, 1998 3033 annexe ch. 5, 2001 2790 annexe ch. 5, 2002 775, 200 … ]. Voir actuellem'); footnote in that form in: FR. Fedlex's footnote names a successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "fr"
-      ],
-      "successor": true
-    },
-    "review": "known"
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
     "sr": "916.401",
     "dst_sr": "916.401",
     "abbr": "TSV",
@@ -24491,31 +24106,6 @@
       "successor": true
     },
     "review": "known"
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "941.16",
-    "dst_sr": "941.16",
-    "abbr": "",
-    "site": "SR 941.16 Art. 2",
-    "art_eid": "art_2",
-    "art_num": "2",
-    "part": "",
-    "quote": "[DE]: Bundesbeschluss vom 1. März 2011",
-    "detail": "Cites the act 'Bundesbeschluss vom 1. März 2011', which Fedlex's footnote marks as repealed ('[AS 2011 2305]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "de"
-      ],
-      "successor": false
-    },
-    "review": "not_an_error",
-    "significance": "none",
-    "review_note": "Bundesbeschluss of 10 Sept 2020 on the IMF NAB (SR 941.16) Art. 2 is the clause that itself replaces the Bundesbeschluss of 1 March 2011; this is intentional."
   },
   {
     "kind": "refToRepealedAct",

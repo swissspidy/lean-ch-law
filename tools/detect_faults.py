@@ -1805,6 +1805,8 @@ _DATED_ACT_RE = {
 _OLD_LAW_CTX_RE = re.compile(
     r"\b(?:aufgehoben|Aufhebung|bisherig\w*|altrechtlich\w*|früher\w*|in\s+der\s+Fassung|ausser\s+Kraft|weiterhin|"
     r"nach\s+altem\s+Recht|vor\s+(?:dem\s+)?Inkrafttreten|Übergang\w*|"
+    # a clause by which this act replaces the one cited ("ersetzt die Verordnung vom …", "remplace celle du …")
+    r"ersetz(?:t|en)|remplacen?t?|sostituisc\w*|"
     r"abrog\w*|ancien\w*|dans\s+sa\s+teneur|teneur\s+du|anciennement|transitoire\w*|avant\s+l['’]entrée\s+en\s+vigueur|"
     r"abrogat\w*|previgente|precedente|nel\s+tenore|nella\s+versione|transitori\w*|prima\s+dell['’]entrata\s+in\s+vigore)",
     re.IGNORECASE,
@@ -1843,6 +1845,27 @@ def _text_after(a: dict, pre: str, width: int = 200) -> str:
     return ""
 
 
+# Day, month and year of an act's date in DE/FR/IT ("19. Dezember 2001", "1er juillet 1998", "4 dic. 2016"), so that
+# a citation can be compared with the act a footnote names
+_MONTH_PREFIX = (
+    ("janv", 1), ("jan", 1), ("gen", 1), ("févr", 2), ("fév", 2), ("feb", 2), ("mär", 3), ("mar", 3), ("apr", 4), ("avr", 4),
+    ("mai", 5), ("mag", 5), ("juin", 6), ("juil", 7), ("jun", 6), ("jul", 7), ("giu", 6), ("lug", 7), ("aug", 8),
+    ("août", 8), ("aoû", 8), ("ago", 8), ("sep", 9), ("set", 9), ("okt", 10), ("oct", 10), ("ott", 10), ("nov", 11),
+    ("dez", 12), ("déc", 12), ("dic", 12),
+)
+_ACT_DATE_RE = re.compile(r"\b(\d{1,2})(?:er|°)?\.?\s*([A-Za-zÀ-ÿ]{3,})\.?\s*(\d{4})\b")
+
+
+def _act_dates(text: str) -> set[tuple[int, int, int]]:
+    out = set()
+    for d, mon, y in _ACT_DATE_RE.findall(text):
+        low = mon.lower()
+        num = next((n for pre, n in _MONTH_PREFIX if low.startswith(pre)), None)
+        if num:
+            out.add((int(d), num, int(y)))
+    return out
+
+
 _SENT_END_RE = re.compile(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)[.;](?:\s|$)")
 
 
@@ -1853,6 +1876,13 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
     article names a successor ('Siehe heute: …') the evidence says so, since Fedlex then already points the reader
     to the current law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
     hits: dict[tuple[str, str, str], dict] = {}
+    # articles whose German footnote already cites a repealed SR number (refToInactive): an Italian or French
+    # bracket note at a citation of the same date is that citation, not a second defect
+    sr_repealed_arts = {
+        (f["sr"], f.get("part", ""), f.get("art_num", ""))
+        for f in faults
+        if f["kind"] == "refToInactive" and (f.get("evidence") or {}).get("type") == "repealedSr"
+    }
     for lang in ("de", "fr", "it"):
         for sr, doc in docs_by_lang.get(lang, {}).items():
             for a in doc["articles"]:
@@ -1865,6 +1895,22 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     m = _DATED_ACT_RE[lang].search(pre)
                     if not m:
                         continue
+                    # in a list ("à la loi du … sur les douanes, à la loi du … sur la TVA, à la loi du …[note]") the
+                    # footnote belongs to the last dated act before it
+                    while (m2 := _DATED_ACT_RE[lang].search(pre, m.start() + 1)):
+                        m = m2
+                    cited = _act_dates(pre[m.start():m.start() + 80])
+                    # the footnote's successor is the very act cited: the text is current, only the note is stale
+                    # (TSG Art. 3a FR cites the Foodstuffs Act of 20 June 2014, with the 1992 act's repeal note)
+                    close = n["note"].find("]")
+                    if cited and close >= 0 and cited & _act_dates(n["note"][close + 1:]):
+                        continue
+                    key = (sr, a.get("part", ""), a["num"])
+                    if key in sr_repealed_arts and lang != "de":
+                        de_art = next((x for x in docs_by_lang.get("de", {}).get(sr, {}).get("articles", [])
+                                       if x.get("part", "") == key[1] and x["num"] == key[2]), None)
+                        if de_art and cited and cited & _act_dates(de_art["full_text"]):
+                            continue
                     # the sentence of the mention: back to the last sentence end before the act type, so that the
                     # date ('vom 19. Dezember') does not cut it
                     head = pre[: m.start()]
@@ -1878,7 +1924,6 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     post = _SENT_END_RE.split(post, maxsplit=1)[0] if post is not None else _text_after(a, pre)
                     if _OLD_LAW_CTX_RE.search(post) or _AMEND_OR_REPEAL_VERB_RE.search(post):
                         continue
-                    key = (sr, a.get("part", ""), a["num"])
                     h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": True, "some_successor": False})
                     h["langs"].setdefault(lang, (pre[m.start():].strip(), n["note"]))
                     # the article is merged into one finding, so it counts as pointing to the current law only if

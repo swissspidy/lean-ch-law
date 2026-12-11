@@ -3,17 +3,17 @@
   "acts_trilingual": 2129,
   "articles_de": 74423,
   "subdivisions_de": 277400,
-  "total_faults": 961,
+  "total_faults": 945,
   "by_basis": {
-    "extracted": 143,
-    "mechanical": 311,
+    "extracted": 140,
+    "mechanical": 298,
     "proved": 507
   },
   "by_family": {
     "numbering": 95,
     "outdated": 85,
-    "parity": 197,
-    "reference": 566,
+    "parity": 194,
+    "reference": 553,
     "wording": 18
   },
   "by_kind": {
@@ -25,13 +25,13 @@
     "labelMarkupDefect": 88,
     "punctuation": 18,
     "refToInactive": 194,
-    "refToRepealedAct": 262,
+    "refToRepealedAct": 249,
     "staleName": 23,
     "trilingualArtMissing": 10,
     "trilingualBoundFlip": 1,
     "trilingualConjunctionFlip": 1,
     "trilingualNegFlip": 2,
-    "trilingualNumMismatch": 20,
+    "trilingualNumMismatch": 17,
     "trilingualPenalMismatch": 2,
     "trilingualRefMismatch": 117,
     "trilingualSubMismatch": 44
@@ -161,12 +161,12 @@
       }
     ]
   },
-  "elapsed_sec": 59.17,
+  "elapsed_sec": 60.47,
   "by_review": {
-    "confirmed": 393,
-    "known": 275,
-    "not_an_error": 110,
-    "false_positive": 39,
+    "confirmed": 383,
+    "known": 273,
+    "not_an_error": 109,
+    "false_positive": 36,
     "editorial": 144,
     "lead": 0
   },
@@ -193,9 +193,9 @@
       "substantive": 2
     },
     "refToRepealedAct": {
-      "confirmed": 23,
+      "confirmed": 13,
       "known": 5,
-      "not_an_error": 28,
+      "not_an_error": 27,
       "false_positive": 0,
       "substantive": 0
     },
@@ -217,7 +217,7 @@
       "confirmed": 9,
       "known": 0,
       "not_an_error": 7,
-      "false_positive": 4,
+      "false_positive": 1,
       "substantive": 9
     },
     "trilingualArtMissing": {
@@ -272,7 +272,7 @@
   },
   "confirmed_by_significance": {
     "substantive": 56,
-    "minor": 297,
+    "minor": 287,
     "editorial": 40
   },
   "confirmed_rechecked": 167,

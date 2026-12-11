@@ -208,3 +208,34 @@ def test_successor_note_variants_are_recognised():
     ]
     assert all(detect_faults._SUCCESSOR_NOTE_RE.search(n) for n in named)
     assert not detect_faults._SUCCESSOR_NOTE_RE.search("[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I]")
+
+
+def test_stale_note_on_the_current_act_is_not_reported(tmp_path: Path):
+    """TSG Art. 3a FR cites the Foodstuffs Act of 20 June 2014 but carries the 1992 act's repeal note, whose
+    successor is that very act: the citation is current."""
+    note = ("<authorialNote><p>[RO 1995 1469, 1996 1725]. Voir actuellement la L du 20 juin 2014 (RS 817.0).</p>"
+            "</authorialNote>")
+    docs = _parse(tmp_path, {"fr": [f"Dans le cadre de la loi du 20 juin 2014 sur les denrées alimentaires{note}."]})
+    assert _repealed_act_faults(docs) == []
+
+
+def test_footnote_in_a_list_belongs_to_the_last_dated_act(tmp_path: Path):
+    docs = _parse(tmp_path, {"fr": [
+        f"Sont applicables la loi du 18 mars 2005 sur les douanes, la loi du 12 juin 2009 sur la TVA et "
+        f"l’ordonnance du 19 décembre 2001 sur les contrôles{_repealed_note('RO')} ."
+    ]})
+    hits = _repealed_act_faults(docs)
+    assert len(hits) == 1 and "19 décembre 2001" in hits[0]["detail"] and "douanes" not in hits[0]["detail"], hits
+
+
+def test_replacement_clause_is_not_reported(tmp_path: Path):
+    docs = _parse(tmp_path, {
+        "de": [f"Diese Verordnung tritt sofort in Kraft und ersetzt die Verordnung vom 19. Dezember 2001{_repealed_note('AS')}."],
+        "fr": [f"La présente ordonnance remplace celle du 19 décembre 2001{_repealed_note('RO')}."],
+    })
+    assert _repealed_act_faults(docs) == []
+
+
+def test_plural_half_units_are_read_as_halves():
+    assert parse_akn.extract_quantities("en moyenne 3 jours et demi par semaine et 4 jours") == ["days:3.5", "days:4"]
+    assert parse_akn.extract_quantities("2 anni e mezzo") == ["years:2.5"]
