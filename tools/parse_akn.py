@@ -168,24 +168,26 @@ FOOTNOTE_BOUNDARY = "\u2016"
 REPEALED_ACT_NOTE_RE = re.compile(r"^\[\s*(?:AS|RO|RU|BS|CS|RS)\s+\d{1,4}\s+\d+")
 
 
-def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
+def extract_repealed_act_notes(art_el: ET.Element, sr_notes: list[dict] | None = None) -> list[dict]:
     """Footnotes in an article's text (not its number or heading) that mark a cited act as repealed, each with the
     text of its paragraph up to the footnote: {"pre": "... im Sinne von Artikel 6 der Verordnung vom 19. Dezember
     2001", "note": "[AS 2002 377, …]. Siehe heute: …", "post": "über die … durchgeführt werden."}. The parser drops these footnotes from the text, and a
-    citation by date or title gives no SR number, so without them such citations are never checked."""
+    citation by date or title gives no SR number, so without them such citations are never checked.
+    With `sr_notes`, also collects each SR footnote with the text before it ({"srs": ["120.4"], "pre": "… vom 19.
+    Dezember 2001"}), so that a date can be tied to the SR number the German text gives for it."""
     out: list[dict] = []
     parent = {c: e for e in art_el.iter() for c in e}
 
     def para_of(e: ET.Element) -> ET.Element | None:
-        """The block's statutory paragraph (the article if none); None for a block inside a footnote."""
-        while e is not art_el and e.tag.split("}")[-1] != "paragraph":
+        """The block's list item or statutory paragraph (the article if none); None for a block inside a footnote."""
+        while e is not art_el and e.tag.split("}")[-1] not in ("paragraph", "item"):
             e = parent.get(e, art_el)
             if e.tag.split("}")[-1] == "authorialNote":
                 return None
         return e
 
-    # blocks in document order with their statutory paragraph; a footnote's "post" may run on into the next
-    # block of the same paragraph ("…2001[note]</p><p>wird aufgehoben.</p>"), never into the next paragraph
+    # blocks in document order with their list item or statutory paragraph; a footnote's "post" may run on into
+    # the next block of the same one ("…2001[note]</p><p>wird aufgehoben.</p>"), never into the next item or paragraph
     blocks: list[tuple[ET.Element, list[str], list[tuple[dict, int]]]] = []
     for blk in art_el.iter():
         if blk.tag.split("}")[-1] not in ("p", "listIntroduction", "listWrapUp"):
@@ -201,6 +203,12 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
             if tag == "authorialNote":
                 nt = norm_ws("".join(e.itertext()))
                 if not REPEALED_ACT_NOTE_RE.match(nt):
+                    if sr_notes is not None and nt and not HISTORY_NOTE_RE.search(nt):
+                        m = INLINE_SR_RE.match(nt.rstrip("."))
+                        srs = re.findall(r"[0-9]+(?:\.[0-9]+)+|[0-9]{3}", m.group(1)) if m else []
+                        if srs:
+                            pre_sr = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts)).replace(FOOTNOTE_BOUNDARY, ""))
+                            sr_notes.append({"srs": srs, "pre": pre_sr[-300:]})
                     # another act's footnote ends that citation: a later act must not be read as part of its title
                     parts.append(f" {FOOTNOTE_BOUNDARY} ")
                 else:
@@ -240,7 +248,7 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
         for rec, at in found:
             post = clean("".join(parts[at:]))
             j = i + 1
-            # an unfinished sentence goes on in the next block of the same statutory paragraph
+            # an unfinished sentence goes on in the next block of the same list item or statutory paragraph
             while len(post) < 200 and not post.endswith((".", ";", ",", ":")) and j < len(blocks) and blocks[j][0] is para:
                 post = norm_ws(post + " " + clean("".join(blocks[j][1])))
                 j += 1
@@ -2777,9 +2785,12 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "notes": art_notes[:3],
         }
         if art_status == "inForce":
-            ra_notes = extract_repealed_act_notes(art_el)
+            sr_notes: list[dict] = []
+            ra_notes = extract_repealed_act_notes(art_el, sr_notes)
             if ra_notes:
                 art_rec["repealed_act_notes"] = ra_notes
+            if sr_notes:
+                art_rec["sr_notes"] = sr_notes
         if sunset_subs:
             # the same path cleaning as `subs` (scope segments dropped)
             art_rec["sunset_subs"] = sorted({"/".join(sg for sg in sp.split("/") if sg and not _SCOPE_SEG_RE.fullmatch(sg))

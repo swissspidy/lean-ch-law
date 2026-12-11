@@ -1805,10 +1805,16 @@ _DATED_ACT_RE = {
 _OLD_LAW_CTX_RE = re.compile(
     r"\b(?:aufgehoben|Aufhebung|bisherig\w*|altrechtlich\w*|früher\w*|in\s+der\s+Fassung|ausser\s+Kraft|weiterhin|"
     r"nach\s+altem\s+Recht|vor\s+(?:dem\s+)?Inkrafttreten|Übergang\w*|"
-    # a clause by which this act replaces the one cited ("ersetzt die Verordnung vom …", "remplace celle du …")
-    r"ersetz(?:t|en)|remplacen?t?|sostituisc\w*|"
     r"abrog\w*|ancien\w*|dans\s+sa\s+teneur|teneur\s+du|anciennement|transitoire\w*|avant\s+l['’]entrée\s+en\s+vigueur|"
     r"abrogat\w*|previgente|precedente|nel\s+tenore|nella\s+versione|transitori\w*|prima\s+dell['’]entrata\s+in\s+vigore)",
+    re.IGNORECASE,
+)
+# a clause by which this act replaces the one cited ("ersetzt die Verordnung vom …", "remplace celle du …"); read
+# before the citation only, since after it "ersetzt" is mostly reimbursement ("Die Auslagen werden nach der
+# Verordnung vom … ersetzt")
+_REPLACES_ACT_RE = re.compile(
+    r"\b(?:ersetz(?:t|en)\s+(?:hiermit\s+)?(?:die|den|das|diejenige)|remplacen?t?\s+(?:la|le|les|l['’]|celle|celui|ceux)|"
+    r"sostituisc\w*\s+(?:la|il|lo|l['’]|i|le|gli|quell\w*))\b",
     re.IGNORECASE,
 )
 # Fedlex words the pointer to the successor in many ways, typos and lost spaces included ("Voir maintenat",
@@ -1819,6 +1825,16 @@ _SUCCESSOR_NOTE_RE = re.compile(
     r"\]\.?\s*(?:Heute|Jetzt|Actuellement|Désormais|Ora|Oggi)\b",
     re.IGNORECASE,
 )
+
+_SUCCESSOR_TARGET_RE = re.compile(r"\b(?:SR|RS)\s*\d|\b\d{4}\b")
+
+
+def _names_successor(note: str) -> bool:
+    """The note points to the current law and names it: an SR/RS number or a dated act after the pointer (a note
+    cut off at 'Siehe heute:' names none)."""
+    m = _SUCCESSOR_NOTE_RE.search(note)
+    return bool(m and _SUCCESSOR_TARGET_RE.search(note, m.end()))
+
 
 _AMEND_OR_REPEAL_VERB_RE = re.compile(
     r"\b(?:wird|werden)\s+(?:wie\s+folgt\s+)?(?:aufgehoben|geändert|ersetzt)|"
@@ -1878,11 +1894,24 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
     hits: dict[tuple[str, str, str], dict] = {}
     # articles whose German footnote already cites a repealed SR number (refToInactive): an Italian or French
     # bracket note at a citation of the same date is that citation, not a second defect
-    sr_repealed_arts = {
-        (f["sr"], f.get("part", ""), f.get("art_num", ""))
-        for f in faults
-        if f["kind"] == "refToInactive" and (f.get("evidence") or {}).get("type") == "repealedSr"
-    }
+    repealed_srs_by_art: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+    for f in faults:
+        if f["kind"] == "refToInactive" and (f.get("evidence") or {}).get("type") == "repealedSr":
+            repealed_srs_by_art[(f["sr"], f.get("part", ""), f.get("art_num", ""))].add(f["evidence"].get("cited_sr", ""))
+    # the date of each German citation whose SR footnote is that repealed SR number
+    sr_repealed_dates: dict[tuple[str, str, str], set[tuple[int, int, int]]] = {}
+    for key, srs in repealed_srs_by_art.items():
+        de_art = next((x for x in docs_by_lang.get("de", {}).get(key[0], {}).get("articles", [])
+                       if x.get("part", "") == key[1] and x["num"] == key[2]), None)
+        dates: set[tuple[int, int, int]] = set()
+        for sn in (de_art or {}).get("sr_notes", []):
+            if srs & set(sn["srs"]):
+                m = _DATED_ACT_RE["de"].search(sn["pre"])
+                while m and (m2 := _DATED_ACT_RE["de"].search(sn["pre"], m.start() + 1)):
+                    m = m2
+                if m:
+                    dates |= _act_dates(sn["pre"][m.start():m.start() + 80])
+        sr_repealed_dates[key] = dates
     for lang in ("de", "fr", "it"):
         for sr, doc in docs_by_lang.get(lang, {}).items():
             for a in doc["articles"]:
@@ -1906,17 +1935,14 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     if cited and close >= 0 and cited & _act_dates(n["note"][close + 1:]):
                         continue
                     key = (sr, a.get("part", ""), a["num"])
-                    if key in sr_repealed_arts and lang != "de":
-                        de_art = next((x for x in docs_by_lang.get("de", {}).get(sr, {}).get("articles", [])
-                                       if x.get("part", "") == key[1] and x["num"] == key[2]), None)
-                        if de_art and cited and cited & _act_dates(de_art["full_text"]):
-                            continue
+                    if lang != "de" and cited and cited & sr_repealed_dates.get(key, set()):
+                        continue
                     # the sentence of the mention: back to the last sentence end before the act type, so that the
                     # date ('vom 19. Dezember') does not cut it
                     head = pre[: m.start()]
                     cuts = [c.end() for c in re.finditer(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)(?<!Bst)(?<!Ziff)[.;:]\s+(?=[A-ZÄÖÜÉÈ])", head)]
                     sent = pre[(cuts[-1] if cuts else 0):]
-                    if _OLD_LAW_CTX_RE.search(sent):
+                    if _OLD_LAW_CTX_RE.search(sent) or _REPLACES_ACT_RE.search(sent):
                         continue
                     # the rest of the sentence after the footnote: repeal and amendment clauses put the verb there
                     # ("L'ordonnance du 4 mars 1996 … est abrogée", "Die Verordnung vom … wird wie folgt geändert")
@@ -1928,7 +1954,7 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     h["langs"].setdefault(lang, (pre[m.start():].strip(), n["note"]))
                     # the article is merged into one finding, so it counts as pointing to the current law only if
                     # every repealed-act citation in it, in every language, has a footnote naming the successor
-                    if _SUCCESSOR_NOTE_RE.search(n["note"]):
+                    if _names_successor(n["note"]):
                         h["some_successor"] = True
                     else:
                         h["successor"] = False

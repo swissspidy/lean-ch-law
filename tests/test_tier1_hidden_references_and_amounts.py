@@ -218,8 +218,10 @@ def test_successor_note_variants_are_recognised():
         "[RU 2000 1555]. Vedo ora l’O del 9 giu. 2017 (RS 431.841).",
         "[RU 2005 5493].Ora l’O del 16 dic. 2016 (RS 817.190).",
     ]
-    assert all(detect_faults._SUCCESSOR_NOTE_RE.search(n) for n in named)
-    assert not detect_faults._SUCCESSOR_NOTE_RE.search("[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I]")
+    assert all(detect_faults._names_successor(n) for n in named)
+    assert not detect_faults._names_successor("[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I]")
+    # the pointer without the act it points to names no successor
+    assert not detect_faults._names_successor("[AS 2002 377, 2005 4571]. Siehe heute:")
 
 
 def test_stale_note_on_the_current_act_is_not_reported(tmp_path: Path):
@@ -251,3 +253,41 @@ def test_replacement_clause_is_not_reported(tmp_path: Path):
 def test_plural_half_units_are_read_as_halves():
     assert parse_akn.extract_quantities("en moyenne 3 jours et demi par semaine et 4 jours") == ["days:3.5", "days:4"]
     assert parse_akn.extract_quantities("2 anni e mezzo") == ["years:2.5"]
+
+
+def test_reimbursement_after_the_citation_is_not_a_replacement_clause(tmp_path: Path):
+    docs = _parse(tmp_path, {
+        "de": [f"Die Auslagen werden nach der Verordnung vom 19. Dezember 2001{_repealed_note('AS')} ersetzt."],
+    })
+    assert len(_repealed_act_faults(docs)) == 1
+
+
+def test_text_after_does_not_run_into_the_next_list_item(tmp_path: Path):
+    body = (f"<blockList><listIntroduction>Es gelten:</listIntroduction>"
+            f"<item><num>a.</num><p>die Verordnung vom 19. Dezember 2001{_repealed_note('AS')}</p></item>"
+            f"<item><num>b.</num><p>Die Verordnung vom 3. Mai 2002 wird aufgehoben.</p></item></blockList>")
+    docs = _parse(tmp_path, {"de": [f"x</p>{body}<p>y"]})
+    assert len(_repealed_act_faults(docs)) == 1
+
+
+def test_italian_note_is_dropped_only_at_the_citation_german_gives_a_repealed_sr_for(tmp_path: Path):
+    """DE cites act A with a repealed SR number and mentions act B (3 May 2002) without a footnote; IT cites B with
+    a bracket note. B is not A, so the Italian finding stays."""
+    sr_note = "<authorialNote><p>SR 120.4</p></authorialNote>"
+    docs = _parse(tmp_path, {
+        "de": [f"Es gilt die Verordnung vom 19. Dezember 2001{sr_note}.", "Die Verordnung vom 3. Mai 2002 gilt auch."],
+        "it": ["Si applica l’ordinanza del 19 dicembre 2001.",
+               f"Si applica anche l’ordinanza del 3 maggio 2002{_repealed_note('RU')}."],
+    })
+    faults = [{"kind": "refToInactive", "sr": SR, "part": "", "art_num": "9",
+               "evidence": {"type": "repealedSr", "cited_sr": "120.4"}}]
+    detect_faults.check_repealed_act_citations(docs, faults)
+    assert [f for f in faults if f["kind"] == "refToRepealedAct"], faults
+    # the same citation German gives the repealed SR number for is not a second finding
+    docs2 = _parse(tmp_path, {
+        "de": [f"Es gilt die Verordnung vom 19. Dezember 2001{sr_note}."],
+        "it": [f"Si applica l’ordinanza del 19 dicembre 2001{_repealed_note('RU')}."],
+    })
+    faults2 = [dict(faults[0])]
+    detect_faults.check_repealed_act_citations(docs2, faults2)
+    assert not [f for f in faults2 if f["kind"] == "refToRepealedAct"], faults2
