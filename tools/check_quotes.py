@@ -7,8 +7,8 @@ Two kinds of quotation are checked against the Akoma Ntoso XML (data/xml, data/x
   the provision. They are searched in the act(s) named in the case's site, in the live and the scheduled text;
 * the `quotes` evidence of each hand review (tools/hand_reviews.json, tools/legal_basis_reviews.json,
   tools/unused_delegations_reviews.json): a list of {"lang", "sr", "eid", "text"}. Each must occur in the element
-  with that eId (an article, `preamble`, or any other eId) of that act, in that language, in the live or scheduled
-  text. A review note may still quote more loosely (an English gloss, a translation); only `quotes` is evidence.
+  with that eId (an article, `preamble`, a paragraph such as `art_9/para_1`, or any other eId) of that act, in that
+  language, in the live or scheduled text. A review note may still quote more loosely (an English gloss, a translation); only `quotes` is evidence.
   Every confirmed substantive finding needs such evidence: its own `quotes`, or the quotes of the verified case
   that lists it (tests/test_quotes.py).
 
@@ -18,10 +18,13 @@ summary. A corrected or missing text must then still be absent from the consolid
 
 Matching is verbatim after a light normalisation that only removes typographic variance: Unicode NFC, any run of
 white space (including no-break and thin spaces) as one space, typographic apostrophes as ', typographic double
-quotes as ", non-breaking and soft hyphens, and en/em dashes as -. Case, words, numbers and punctuation must match.
+quotes as ", non-breaking and soft hyphens, and en/em dashes as -. Case, words, numbers and punctuation must match, and a number in the quote must be a whole number in the text.
 A quote may elide text with "…", "[…]" or "..." and join separate passages with " | "; each piece must then occur,
 in order within the same element. A bracketed editor's remark ("[copy-paste overwrite …]") is not part of the
 quote. Footnotes (authorialNote) are matched as separate passages, never inside the sentence they interrupt.
+
+XML downloaded from a URL the catalog no longer lists (the `.url` marker fetch_fedlex writes) is ignored, as the
+parser ignores it; a text the catalog lists but that cannot be read fails any check that did not find the quote.
 
 Without the (gitignored) corpus nothing can be checked: the script says so and exits 0 unless --require-corpus.
 
@@ -40,10 +43,13 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from parse_akn import xml_matches_catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 LANGS = ("de", "fr", "it")
 VERSIONS = (("live", DATA / "xml"), ("upcoming", DATA / "xml_future"))
+CATALOG_ROLE = {"live": ("live", "xml"), "upcoming": ("future", "future_xml")}
 REVIEW_FILES = ("tools/hand_reviews.json", "tools/legal_basis_reviews.json", "tools/unused_delegations_reviews.json")
 FEATURED_FILE = "tools/featured_cases.json"
 RESULT_FILE = ROOT / "results" / "quote_check.json"
@@ -116,12 +122,33 @@ def sr_file(sr: str) -> str:
     return re.sub(r"[^0-9A-Za-z._-]", "_", sr) + ".xml"
 
 
+@functools.lru_cache(maxsize=1)
+def catalog_acts() -> dict[str, dict] | None:
+    """The catalog's current acts by SR number (data/catalog.json), or None without a catalog."""
+    path = DATA / "catalog.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8")).get("active_by_sr", {})
+
+
+def expected(sr: str, lang: str, version: str) -> bool:
+    """Whether the catalog lists a text of this act, language and version (so its XML must be there)."""
+    acts = catalog_acts()
+    if acts is None:
+        return version == "live"
+    return bool((acts.get(sr, {}).get(CATALOG_ROLE[version][1]) or {}).get(lang))
+
+
 @functools.lru_cache(maxsize=256)
 def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
-    """eId -> passages for every element with an eId, plus '' for the whole act; None if there is no such XML."""
+    """eId -> passages for every element with an eId, plus '' for the whole act; None if there is no such XML, or
+    if the file was downloaded from a URL the catalog no longer lists for that version (as the parser does)."""
     base = dict(VERSIONS)[version]
     path = base / lang / sr_file(sr)
     if not path.exists():
+        return None
+    acts = catalog_acts()
+    if acts is not None and not xml_matches_catalog(path, acts.get(sr, {}), lang, CATALOG_ROLE[version][0]):
         return None
     root = ET.parse(path).getroot()
     body = root.find(f".//{AKN}act")
@@ -130,23 +157,50 @@ def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
     elements: dict[str, list[str]] = {}
     for el in body.iter():
         eid = el.get("eId")
-        if eid and "/" not in eid and eid not in elements:
+        if eid and eid not in elements:  # nested eIds (art_9/para_1) too, so a quote may name a paragraph
             elements[eid] = passages(el)
     for tag in ("preamble",):
         el = body.find(f".//{AKN}{tag}")
         if el is not None and tag not in elements:
             elements[tag] = passages(el)
-    whole = [p for k, v in elements.items() for p in v]
-    elements[""] = whole
+    # the whole act once: top-level elements only (a nested element's text is already in its parent's)
+    elements[""] = [p for k, v in elements.items() if "/" not in k for p in v]
     return elements
 
 
+_GROUP_SEP = " '"  # thousands separators after normalisation: 23 040, 23'040
+
+
+def _cuts_number(p: str, i: int, piece: str) -> bool:
+    """Whether `piece` at p[i:] starts or ends inside a larger number (23 040 in 123 040, 4 in 40, 23 in 23 040)."""
+    j = i + len(piece)
+    if piece[0].isdigit() and i > 0:
+        if p[i - 1].isdigit():
+            return True
+        if (p[i - 1] in _GROUP_SEP and i > 1 and p[i - 2].isdigit()
+                and re.match(r"\d{3}(?!\d)", piece)):
+            return True
+    if piece[-1].isdigit() and j < len(p):
+        if p[j].isdigit():
+            return True
+        if p[j] in _GROUP_SEP and re.match(r"\d{3}(?!\d)", p[j + 1:j + 5]):
+            return True
+    return False
+
+
+def _find_piece(p: str, piece: str, pos: int) -> int:
+    i = p.find(piece, pos)
+    while i >= 0 and _cuts_number(p, i, piece):
+        i = p.find(piece, i + 1)
+    return i
+
+
 def in_passages(ps: list[str], texts: list[str]) -> bool:
-    """All pieces occur in order within one passage."""
+    """All pieces occur in order within one passage, none of them cut out of a larger number."""
     for p in texts:
         pos = 0
         for piece in ps:
-            i = p.find(piece, pos)
+            i = _find_piece(p, piece, pos)
             if i < 0:
                 break
             pos = i + len(piece)
@@ -236,9 +290,16 @@ def review_quotes(path: str) -> list[dict]:
     return out
 
 
+def case_has_quotes(case: dict) -> bool:
+    """Whether the case shows at least one current quotation (a text with no quote_status), which is checked."""
+    return any(case.get(lang) and lang not in case.get("quote_status", {}) for lang in LANGS)
+
+
 def case_findings(cases: list[dict]) -> set[tuple[str, str]]:
-    """(scope, site) of every finding a verified case lists: the case's own DE/FR/IT quotes are its evidence."""
-    return {("upcoming" if c.get("where") == "upcoming" else "live", s) for c in cases for s in c.get("findings", [])}
+    """(scope, site) of every finding a verified case with checked quotes lists: those quotes are its evidence. A
+    case shown only as a summary (or only with texts marked not current) is no evidence."""
+    return {("upcoming" if c.get("where") == "upcoming" else "live", s)
+            for c in cases if case_has_quotes(c) for s in c.get("findings", [])}
 
 
 def has_case(review: dict, in_case: set[tuple[str, str]]) -> bool:
@@ -247,20 +308,27 @@ def has_case(review: dict, in_case: set[tuple[str, str]]) -> bool:
 
 def check(items: list[dict]) -> list[dict]:
     """Each item with `found` (where it occurs, or None) and `ok`: a quotation must be found; a text marked
-    superseded or not_in_consolidation must not be (else the mark is stale); a summary is not checked."""
+    superseded or not_in_consolidation must not be (else the mark is stale); a summary is not checked.
+    `unavailable` lists the texts (sr, version) the catalog lists but that could not be read: a quotation not found
+    may be in them, and the absence of a marked text is not established, so either fails."""
     results = []
     for it in items:
         status = it.get("status", "")
         hit = None
+        unavailable = []
         if status != "summary":
             for sr in it["srs"]:
                 hit = find(it["text"], it["lang"], sr, it.get("eid", ""))
                 if hit:
                     hit["sr"] = sr
                     break
-        ok = status == "summary" or (bool(hit) if not status else not hit)
+            if not hit:
+                unavailable = [f"{sr} {v}" for sr in it["srs"] for v, _ in VERSIONS
+                               if expected(sr, it["lang"], v) and load_act(sr, it["lang"], v) is None]
+        ok = status == "summary" or (bool(hit) if not status else not hit and not unavailable)
         results.append({**{k: it[k] for k in ("source", "id", "lang", "text")}, "srs": it["srs"],
-                        "eid": it.get("eid", ""), "status": status, "found": hit, "ok": ok})
+                        "eid": it.get("eid", ""), "status": status, "found": hit, "unavailable": unavailable,
+                        "ok": ok})
     return results
 
 
@@ -295,14 +363,17 @@ def run_check(require_corpus: bool) -> int:
         "confirmed_substantive": len(substantive),
         "confirmed_substantive_with_quotes": sum(bool(r.get("quotes")) for r in substantive),
         "confirmed_substantive_in_verified_case": sum(not r.get("quotes") and has_case(r, in_case) for r in substantive),
-        "failed": [{k: r[k] for k in ("source", "id", "lang", "srs", "eid", "status", "text")} for r in failed],
+        "failed": [{k: r[k] for k in ("source", "id", "lang", "srs", "eid", "status", "unavailable", "text")}
+                   for r in failed],
         "errors": errors,
     }
     RESULT_FILE.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{summary['verbatim']} of {summary['quotes']} quotes verbatim, {summary['marked']} marked as not current "
           f"({summary['reviews_with_quotes']} of {summary['reviews']} reviews carry quotes)")
     for r in failed:
-        what = f"STILL FOUND although marked {r['status']}" if r["status"] else "NOT FOUND"
+        what = f"STILL FOUND although marked {r['status']}" if r["status"] and r["found"] else "NOT FOUND"
+        if r["unavailable"]:
+            what += f" (could not read {', '.join(r['unavailable'])})"
         print(f"  {what} [{r['source']}] {r['id']} ({r['lang']}, {', '.join(r['srs'])} {r['eid']}): {r['text'][:120]}")
     for e in errors:
         print(f"  BAD quote_status: {e}")
@@ -373,6 +444,9 @@ def harvest(apply: bool) -> int:
                     new.append(hit)
                     have.add((hit["lang"], norm(frag)))
                     found_total += 1
+                    if not apply:
+                        print(f"  proposed [{path}] {r['site']} ({r['kind']}): "
+                              f"{json.dumps(hit, ensure_ascii=False)}")
                 else:
                     missed_total += 1
                     print(f"  not located [{path}] {r['site']} ({r['kind']}): '{frag}'")

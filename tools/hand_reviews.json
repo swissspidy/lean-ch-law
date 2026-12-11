@@ -5917,7 +5917,21 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "note": "MinöStV Art. 49 Abs. 1 Bst. a grants refunds to licensed transport firms under Art. 18 Abs. 1bis MinöStG, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393); no MinöStV amendment in snapshot.",
-  "rechecked": true
+  "rechecked": true,
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "641.611",
+    "eid": "art_49",
+    "text": "zum Zweck der Personenbeförderung ausserhalb des Ortsverkehrs nach Artikel 18 Absatz 1bis MinöStG durchführen"
+   },
+   {
+    "lang": "de",
+    "sr": "641.61",
+    "eid": "art_18",
+    "text": "Aufgehoben durch Ziff. I 9 des BG vom 20. März 2026 über das Entlastungspaket 2027 für den Bundeshaushalt"
+   }
+  ]
  },
  {
   "scope": "upcoming",
@@ -5982,7 +5996,21 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "note": "RTVV, though amended by V of 4.11.2026 (AS 2026 620), keeps section 'Unterstützung der Verbreitung von Radioprogrammen (Art. 57 RTVG)' and Art. 49 while RTVG Art. 57 is repealed from 1.1.2027.",
-  "rechecked": true
+  "rechecked": true,
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "784.401",
+    "eid": "art_49",
+    "text": "Ein Beitrag nach Artikel 57 Absatz 1 RTVG wird an Veranstalter von Radioprogrammen mit einem Abgabenanteil ausgerichtet"
+   },
+   {
+    "lang": "de",
+    "sr": "784.40",
+    "eid": "art_57",
+    "text": "Aufgehoben durch Ziff. I 14 des BG vom 20. März 2026 über das Entlastungspaket 2027 für den Bundeshaushalt, mit Wirkung seit 1. Jan. 2027"
+   }
+  ]
  },
  {
   "scope": "upcoming",
