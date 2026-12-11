@@ -78,7 +78,11 @@ CORPUS, EXPORT = "corpus", "export"
 
 
 def _ref_date(path: Path) -> str:
-    return json.loads(path.read_text(encoding="utf-8")).get("ref_date", "") if path.exists() else ""
+    """The file's ref_date, or "" when it is missing or unreadable (an unknown snapshot never matches)."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("ref_date", "") or ""
+    except (OSError, ValueError, AttributeError):
+        return ""
 
 
 def current_snapshot(source: str = EXPORT) -> str:
@@ -328,12 +332,15 @@ def main() -> int:
         SAMPLE.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"drew {out['size']} of {out['frame_size']} articles (seed {out['seed']})")
         return 0
-    sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
-    if args.cmd in ("show", "cite") and (mismatch := snapshot_mismatch(sample, CORPUS)):
-        print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
     if args.cmd == "cite":
+        # a lookup by explicit SR and article; the sample, if present, only tells whether to warn
+        if SAMPLE.exists() and (mismatch := snapshot_mismatch(json.loads(SAMPLE.read_text(encoding="utf-8")), CORPUS)):
+            print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
         cite(args.sr, args.num, args.lang)
         return 0
+    sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    if args.cmd == "show" and (mismatch := snapshot_mismatch(sample, CORPUS)):
+        print(f"warning: {mismatch}; the text shown may not be the text under review", file=sys.stderr)
     if args.cmd == "show":
         show(sample, args.start, args.to if args.to is not None else args.start)
         return 0
