@@ -180,9 +180,9 @@ def unsafe_out(out: Path) -> str | None:
     """Why the report must not be written to `out`, or None. It has its own format: never in place of the
     check's committed report, proofs or step list, nor of anything under data/ (the catalog and the cached
     corpus the check reads), wherever symlinks put them, nor of a file with another name (a hard link)."""
-    if out.suffix != ".json":
-        return "not a .json file"
     dest = out.resolve()
+    if out.suffix != ".json" or dest.suffix != ".json":  # the name given and the file it leads to
+        return "not a .json file"
     if dest in {cc.OUT_JSON.resolve(), cc.OUT_LEAN.resolve(), cc.STEPS_CFG.resolve()}:
         return "the check's report, Steps.lean or the step list"
     data = cc.ROOT / "data"

@@ -827,6 +827,10 @@ def test_consolidation_mutants_never_write_into_a_linked_cache(monkeypatch, tmp_
     monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
     monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
     assert mc.unsafe_out(tmp_path / "report.json") is None
+    other = tmp_path / "notes.txt"  # a .json name that leads to another kind of file
+    other.write_text("notes")
+    (tmp_path / "alias.json").symlink_to(other)
+    assert mc.unsafe_out(tmp_path / "alias.json") == "not a .json file"
     monkeypatch.setattr("sys.argv", ["mutate_consolidations.py", "--out", str(target)])
     with pytest.raises(SystemExit) as e:
         mc.main()
