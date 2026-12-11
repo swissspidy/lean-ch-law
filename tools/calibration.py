@@ -192,7 +192,8 @@ For each finding decide:
 Answer with one JSON object and nothing else: {{"<id>": {{"verdict": "...", "note": "one sentence",
 "quotes": [{{"lang": "de|fr|it", "sr": "<SR>", "eid": "<eId of the article, e.g. art_12_a, or preamble>",
 "text": "<words copied exactly from that element>"}}]}}, ...}}. Give at least one quote per finding, copied
-character for character from the XML text (you may elide with "…"); quotes are checked by machine.
+character for character from the XML text (you may elide with "…"); quotes are checked by machine. A footnote
+is a separate passage: quote it on its own, never run a quote from the text into the footnote or across its mark.
 
 Findings:
 {items}

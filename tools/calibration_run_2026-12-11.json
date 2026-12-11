@@ -1,0 +1,648 @@
+{
+ "date": "2026-12-11",
+ "reviewer": "Claude (blind subagents, one per batch)",
+ "answers": {
+  "K01": {
+   "verdict": "not_an_error",
+   "note": "Art. 14 cites the range 'Art. 752 ff.' OR on director liability; although Art. 752 (prospectus liability) was repealed, the following liability articles 753 ff. remain in force, so the reference still works.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "742.31",
+     "eid": "art_14",
+     "text": "gelten die Artikel 752ff. des Obligationenrechts"
+    },
+    {
+     "lang": "de",
+     "sr": "220",
+     "eid": "art_752",
+     "text": "Aufgehoben durch Anhang Ziff. 1 des Finanzdienstleistungsgesetzes vom 15. Juni 2018"
+    }
+   ]
+  },
+  "K05": {
+   "verdict": "false_positive",
+   "note": "All three languages give 85 francs per m2 and 114 240 as total; in IT 'fr. 85' merely sits directly before the separate table cell '114 240', so the detector glued the numbers.",
+   "quotes": [
+    {
+     "lang": "it",
+     "sr": "414.110.1",
+     "eid": "art_3",
+     "text": "1344 m2 a fr. 85"
+    },
+    {
+     "lang": "de",
+     "sr": "414.110.1",
+     "eid": "art_3",
+     "text": "1344 m2 à 85 Franken"
+    }
+   ]
+  },
+  "K09": {
+   "verdict": "false_positive",
+   "note": "The Italian text of Art. 5 para. 1 has letter a ('i profili d’integrazione') just like DE and FR.",
+   "quotes": [
+    {
+     "lang": "it",
+     "sr": "816.111",
+     "eid": "art_5",
+     "text": "a. i profili d’integrazione;"
+    },
+    {
+     "lang": "de",
+     "sr": "816.111",
+     "eid": "art_5",
+     "text": "a. die Integrationsprofile;"
+    }
+   ]
+  },
+  "K13": {
+   "verdict": "known",
+   "note": "The 1905 convention still relies on Art. 40 of the 1854 ETH Act, which Fedlex's bracketed footnote marks as repealed (replaced via SR 414.110 Art. 40).",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "414.110.1",
+     "eid": "art_11",
+     "text": "im Sinne des Artikels 40 des Bundesgesetzes vom 7. Februar 1854 [BS 4 103; AS 1959 535, 1970 1089 Art. 17 Abs. 1 und 3; SR 172.010 Art. 70. SR 414.110 Art. 40 Ziff. 1]."
+    }
+   ]
+  },
+  "K17": {
+   "verdict": "confirmed",
+   "note": "The Banking Ordinance of 30 April 2014 is SR 952.02; the footnote 'SR 952.01' (in all three languages) points to a non-existent number.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "221.432",
+     "eid": "art_2",
+     "text": "(Art. 25–42 der Bankenverordnung vom 30. April 2014 SR 952.01)"
+    },
+    {
+     "lang": "fr",
+     "sr": "221.432",
+     "eid": "art_2",
+     "text": "de l’ordonnance du 30 avril 2014 sur les banques RS 952.01"
+    }
+   ]
+  },
+  "K21": {
+   "verdict": "false_positive",
+   "note": "Art. 2 para. 1 let. a–c of SR 631.053 exists and is in force (permitted devices), so the internal reference is valid.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "631.053",
+     "eid": "art_4",
+     "text": "Die Geräte nach Artikel 2 Absatz 1 Buchstaben a–c dürfen eingesetzt werden"
+    },
+    {
+     "lang": "de",
+     "sr": "631.053",
+     "eid": "art_2",
+     "text": "Das BAZG kann Geräte einsetzen, die:"
+    }
+   ]
+  },
+  "K25": {
+   "verdict": "confirmed",
+   "note": "The German Art. 138a lacks the second sentence requiring conformity with Art. 107, 110, 136, 137 and 138 that FR and IT contain.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "747.201.1",
+     "eid": "art_138_a",
+     "text": "Die zulässige Personenzahl von Vergnügungsschiffen mit nur einem Schiffsrumpf wird nach Anhang 18 bestimmt."
+    },
+    {
+     "lang": "fr",
+     "sr": "747.201.1",
+     "eid": "art_138_a",
+     "text": "Il doit en outre être conforme aux dispositions des art. 107, 110, 136, 137 et 138."
+    }
+   ]
+  },
+  "K29": {
+   "verdict": "known",
+   "note": "Art. 12 para. 3 still refers to Art. 40 No. 1 of the repealed 1854 ETH Act, and Fedlex's bracketed footnote '[BS 4 103]' marks it as no longer in force.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "414.110.1",
+     "eid": "art_12",
+     "text": "im Sinne des Artikels 40 Ziffer 1 des Bundesgesetzes vom 7. Februar 1854 [BS 4 103]"
+    }
+   ]
+  },
+  "K33": {
+   "verdict": "false_positive",
+   "note": "Art. 6 of SR 414.134.2 has paragraphs 1 to 3, so the reference to Art. 6 para. 1 is valid.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "414.134.2",
+     "eid": "art_12",
+     "text": "wie die MAS- und EM-Programme (Art. 6 Abs. 1)"
+    },
+    {
+     "lang": "de",
+     "sr": "414.134.2",
+     "eid": "art_6",
+     "text": "1 Die MAS- und die EM-Programme dienen dazu"
+    }
+   ]
+  },
+  "K02": {
+   "verdict": "confirmed",
+   "note": "The Italian text cites 'art. 7121' of the Civil Code where DE and FR correctly cite art. 712l (renovation fund of condominium owners); the letter l was mistyped as the digit 1, and no footnote flags it.",
+   "quotes": [
+    {
+     "lang": "it",
+     "sr": "642.116.2",
+     "eid": "art_1",
+     "text": "i versamenti al fondo di riparazione o di rinnovazione (art. 7121 del Codice civile svizzero"
+    },
+    {
+     "lang": "fr",
+     "sr": "642.116.2",
+     "eid": "art_1",
+     "text": "les versements dans le fonds de réparation ou de rénovation (art. 712"
+    }
+   ]
+  },
+  "K06": {
+   "verdict": "false_positive",
+   "note": "'Artikel 8' in Art. 2 para. 8 refers to Art. 8 of the Futtermittel-Verordnung of 26 October 2011, not to SR 916.020.1 itself.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "916.020.1",
+     "eid": "art_2",
+     "text": "die Vorgaben nach Artikel 8 und dem 4. Kapitel der Futtermittel-Verordnung vom 26. Oktober 2011 erfüllen"
+    }
+   ]
+  },
+  "K10": {
+   "verdict": "not_an_error",
+   "note": "Art. 60 deliberately refers to the repealed 1947 federal decree to identify the cooperatives that received loans under it; the bracketed citation itself shows it as repealed, so this is a deliberate reference to old law.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "842.1",
+     "eid": "art_60",
+     "text": "Oktober 1947 [BS 10 964; AS 1958 93. BBl 1994 III 895 Ziff. I 1]"
+    },
+    {
+     "lang": "fr",
+     "sr": "842.1",
+     "eid": "art_60",
+     "text": "octobre 1947 tendant à encourager la construction de logements pour le personnel de la Confédération"
+    }
+   ]
+  },
+  "K14": {
+   "verdict": "false_positive",
+   "note": "FR says 'quatorze jours' (14 days), the same as DE '14 Tage' and IT 'quattordici giorni'; the text contains no 28.",
+   "quotes": [
+    {
+     "lang": "fr",
+     "sr": "414.110.2",
+     "eid": "art_2",
+     "text": "Les participants reçoivent en règle générale quatorze jours avant la séance:"
+    },
+    {
+     "lang": "de",
+     "sr": "414.110.2",
+     "eid": "art_2",
+     "text": "erhalten in der Regel 14 Tage vor der Sitzung zugestellt:"
+    }
+   ]
+  },
+  "K18": {
+   "verdict": "false_positive",
+   "note": "Art. 5 para. 2 exists and is in force in the Italian text, as it is in DE and FR.",
+   "quotes": [
+    {
+     "lang": "it",
+     "sr": "412.101.221.98",
+     "eid": "art_5",
+     "text": "Dette prescrizioni e raccomandazioni sono fornite in tutti i luoghi di formazione e considerate nelle procedure di qualificazione."
+    }
+   ]
+  },
+  "K22": {
+   "verdict": "false_positive",
+   "note": "The French '5/c' and '5/v' are not subdivisions: they are variable labels (c, v, LCWL, T, D, KG) explaining the formula, which the FR XML marks up as list items; DE and IT define the same variables as plain text.",
+   "quotes": [
+    {
+     "lang": "fr",
+     "sr": "747.201.1",
+     "eid": "art_143_a",
+     "text": "coefficient à fixer par le chantier naval ou l’exploitant du bateau, mais ne devant pas être inférieur à 0,4;"
+    },
+    {
+     "lang": "it",
+     "sr": "747.201.1",
+     "eid": "art_143_a",
+     "text": "è il coefficiente fissato dal cantiere di costruzione o dal gestore del natante, comunque non minore di 0,4;"
+    }
+   ]
+  },
+  "K26": {
+   "verdict": "false_positive",
+   "note": "Paras. 2bis and 2ter of Art. 13 were repealed with effect from 1 July 2003 in all three languages; the German placeholder only looked live because of how the number is marked up.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "837.0",
+     "eid": "art_13",
+     "text": "Aufgehoben durch Ziff. I des BG vom 22. März 2002, mit Wirkung seit 1. Juli 2003"
+    },
+    {
+     "lang": "fr",
+     "sr": "837.0",
+     "eid": "art_13",
+     "text": "Abrogés par le ch. I de la LF du 22 mars 2002"
+    }
+   ]
+  },
+  "K30": {
+   "verdict": "false_positive",
+   "note": "Art. 5 of SR 981 (including para. 3) is in force; what was repealed is a sentence of Art. 2 para. 2 that comes right after the reference.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "981",
+     "eid": "art_5",
+     "text": "Sie stellt fest, ob ein Gesuchsteller die persönlichen und sachlichen Voraussetzungen für die Ausrichtung einer Entschädigung erfüllt"
+    },
+    {
+     "lang": "de",
+     "sr": "981",
+     "eid": "art_2",
+     "text": "seine Verfügung ist nicht bindend für den Entscheid über die Entschädigung (Art. 5 Abs. 3)."
+    }
+   ]
+  },
+  "K34": {
+   "verdict": "false_positive",
+   "note": "Art. 1 para. 1 of SR 946.231.10 (freezing of funds) is in force; only para. 3 was amended in 2023 and para. 4 was added.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "946.231.10",
+     "eid": "art_1",
+     "text": "Gelder und wirtschaftliche Ressourcen, die sich im Eigentum oder unter der Kontrolle der im Anhang aufgeführten natürlichen Personen, Unternehmen und Organisationen befinden, sind gesperrt."
+    }
+   ]
+  },
+  "K03": {
+   "verdict": "false_positive",
+   "note": "SR 412.101.220.88 Art. 19 does have a paragraph 6 (on the experience grade lapsing when admission is based on Art. 16 let. c), so the reference in Art. 21 is valid.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "412.101.220.88",
+     "eid": "art_21",
+     "text": "unter dem Vorbehalt von Artikel 19 Absatz 6, die Erfahrungsnote"
+    },
+    {
+     "lang": "de",
+     "sr": "412.101.220.88",
+     "eid": "art_19",
+     "text": "Erfolgte die Zulassung zum Qualifikationsverfahren mit Abschlussprüfung gestützt auf Artikel 16 Buchstabe c, so entfällt die Erfahrungsnote"
+    }
+   ]
+  },
+  "K07": {
+   "verdict": "not_an_error",
+   "note": "The sentence deliberately refers to credits granted under the repealed Covid-19 ordinance, and lets PostFinance continue them until they are fully amortised under the successor Covid-19 Act.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "783.1",
+     "eid": "art_3",
+     "text": "gewährten Kredite längstens bis zu deren vollständiger Amortisation nach Massgabe von Artikel 3 des Covid‑19-Solidarbürgschaftsgesetzes vom 18. Dezember 2020"
+    }
+   ]
+  },
+  "K11": {
+   "verdict": "false_positive",
+   "note": "Art. 27b(bis) exists and is in force in DE as well; the 'bis' superscript is only misplaced in the XML markup (in the heading, split as <sup>bi</sup><sup>s</sup>), so the detector did not see it.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "946.231.116.9",
+     "eid": "art_27_b_bis",
+     "text": "Ausnahme vom Verbot von Transaktionen mit bestimmten Banken"
+    },
+    {
+     "lang": "fr",
+     "sr": "946.231.116.9",
+     "eid": "art_27_b_bis",
+     "text": "Dérogation à l’interdiction liée aux transactions avec certaines banques"
+    }
+   ]
+  },
+  "K15": {
+   "verdict": "confirmed",
+   "note": "DE and FR Art. 5 list four items, but the IT text stops at item 3 and leaves out item 4 (other short-term banking business), with no footnote explaining the gap.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "211.423.4",
+     "eid": "art_5",
+     "text": "andere kurzfristige Bankgeschäfte nur insoweit, als die Ausgabe der Pfandbriefe und die Gewährung der Darlehen es erfordern."
+    },
+    {
+     "lang": "fr",
+     "sr": "211.423.4",
+     "eid": "art_5",
+     "text": "d’autres opérations de banque à court terme"
+    },
+    {
+     "lang": "it",
+     "sr": "211.423.4",
+     "eid": "art_5",
+     "text": "come pure in fondi, in vista dell’erezione di locali commerciali in proprio."
+    }
+   ]
+  },
+  "K19": {
+   "verdict": "confirmed",
+   "note": "The ingress cites Art. 35 para. 3 StADG as its basis, but that paragraph was repealed with effect from 1 Jan 2026, and the ingress footnotes do not flag it.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "672.951.4",
+     "eid": "preamble",
+     "text": "gestützt auf Artikel 35 Absatz 3 des Bundesgesetzes vom 18. Juni 2021"
+    },
+    {
+     "lang": "de",
+     "sr": "672.2",
+     "eid": "art_35",
+     "text": "Aufgehoben durch Anhang des BB vom 14. Juni 2024"
+    }
+   ]
+  },
+  "K23": {
+   "verdict": "known",
+   "note": "Art. 23 para. 3 still refers to the Commissions Ordinance of 3 June 1996; the square-bracket footnote at that spot shows Fedlex already marks it as repealed, in all three languages.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "412.101.221.09",
+     "eid": "art_23",
+     "text": "Die Kommission fällt nicht in den Geltungsbereich der Kommissionenverordnung vom 3. Juni 1996"
+    },
+    {
+     "lang": "fr",
+     "sr": "412.101.221.09",
+     "eid": "art_23",
+     "text": "La commission ne relève pas du champ d’application de l’ordonnance du 3 juin 1996 sur les commissions"
+    }
+   ]
+  },
+  "K27": {
+   "verdict": "confirmed",
+   "note": "Art. 173 para. 1 let. g still makes it an offence to breach the artificial-insemination rules of Art. 145, but Art. 145 was repealed in 2014, and no footnote flags this.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "910.1",
+     "eid": "art_173",
+     "text": "den Vorschriften über die künstliche Besamung nach Artikel 145 zuwiderhandelt;"
+    },
+    {
+     "lang": "de",
+     "sr": "910.1",
+     "eid": "art_145",
+     "text": "Aufgehoben durch Ziff. I des BG vom 22. März 2013"
+    }
+   ]
+  },
+  "K31": {
+   "verdict": "confirmed",
+   "note": "FR let. d cites art. 20, al. 2, let. a, ch. 2, LEFin, but the threshold rule is in Art. 24 para. 2 let. a no. 2 FinIA (as DE and IT say); Art. 20 FinIA is about qualified managers.",
+   "quotes": [
+    {
+     "lang": "fr",
+     "sr": "954.11",
+     "eid": "art_34",
+     "text": "la valeur des placements collectifs au sens de l’art. 20, al. 2, let. a, ch. 2, LEFin"
+    },
+    {
+     "lang": "de",
+     "sr": "954.11",
+     "eid": "art_34",
+     "text": "Der Wert der kollektiven Kapitalanlagen nach Artikel 24 Absatz 2 Buchstabe a Ziffer 2 FINIG"
+    },
+    {
+     "lang": "fr",
+     "sr": "954.1",
+     "eid": "art_20",
+     "text": "Dirigeants qualifiés"
+    }
+   ]
+  },
+  "K35": {
+   "verdict": "false_positive",
+   "note": "FR Art. 16 let. c has sub-item 3 present and in force, the same as DE and IT.",
+   "quotes": [
+    {
+     "lang": "fr",
+     "sr": "412.101.221.94",
+     "eid": "art_16",
+     "text": "démontre qu’elle satisfait aux exigences des procédures de qualification."
+    }
+   ]
+  },
+  "K04": {
+   "verdict": "false_positive",
+   "note": "Art. 55 para. 5 sets a 30-day decision period in all three languages and no 60 appears anywhere in FR Art. 55; the 60-day figures belong to Art. 35, 36 and 56.",
+   "quotes": [
+    {
+     "lang": "fr",
+     "sr": "810.305",
+     "eid": "art_55",
+     "text": "L’OFSP rend une décision dans les 30 jours"
+    },
+    {
+     "lang": "de",
+     "sr": "810.305",
+     "eid": "art_55",
+     "text": "Das BAG entscheidet innerhalb von 30 Tagen"
+    },
+    {
+     "lang": "it",
+     "sr": "810.305",
+     "eid": "art_55",
+     "text": "L’UFSP decide entro 30 giorni"
+    }
+   ]
+  },
+  "K08": {
+   "verdict": "false_positive",
+   "note": "The only period in years in Art. IV (§ 39) is three years in DE, FR and IT alike; the DE '6' is a list number, not a year count.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "742.141.3",
+     "eid": "art_IV",
+     "text": "nicht mehr als drei Jahre verflossen sein"
+    },
+    {
+     "lang": "fr",
+     "sr": "742.141.3",
+     "eid": "art_IV",
+     "text": "ne peut dépasser trois ans"
+    },
+    {
+     "lang": "it",
+     "sr": "742.141.3",
+     "eid": "art_IV",
+     "text": "non deve superare tre anni"
+    }
+   ]
+  },
+  "K12": {
+   "verdict": "confirmed",
+   "note": "All three languages cite Art. 22b para. 2 GwG on cantonal supervisory authorities, but the GwG consolidated as of 1 Oct 2026 has no Art. 22b (only 22a) and no future version adds it; Art. 12 lit. d assigns supervision of advisers to SROs.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "955.23",
+     "eid": "art_2",
+     "text": "Artikel 22b Absatz 2 GwG von kantonalen Aufsichtsbehörden"
+    },
+    {
+     "lang": "fr",
+     "sr": "955.23",
+     "eid": "art_2",
+     "text": "selon l’art. 22b, al. 2, LBA, lorsqu’elles émanent d’autorités cantonales de surveillance"
+    },
+    {
+     "lang": "de",
+     "sr": "955.0",
+     "eid": "art_12",
+     "text": "bei den anerkannten Selbstregulierungsorganisationen"
+    }
+   ]
+  },
+  "K16": {
+   "verdict": "confirmed",
+   "note": "Art. 5 para. 1 lit. a still cites Art. 100bis StGB, which no longer exists in SR 311.0 (the work-education measure for young adults is now in Art. 61), and no footnote flags this, either in the live text or in the 2027 consolidation.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "341",
+     "eid": "art_5",
+     "text": "junge Erwachsene zur Arbeitserziehung aufnehmen (Art. 100bis StGB"
+    },
+    {
+     "lang": "fr",
+     "sr": "341",
+     "eid": "art_5",
+     "text": "assument l’éducation au travail de jeunes adultes (art. 100bis CP"
+    }
+   ]
+  },
+  "K20": {
+   "verdict": "false_positive",
+   "note": "Art. 2 para. 1 lit. a no. 11 exists and defines 'Ruderboot', which is exactly what Art. 134 para. 4bis lit. a refers to; the detector was misled by the markup of the numbered list.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "747.201.1",
+     "eid": "art_134",
+     "text": "für Ruderboote (Art. 2 Bst. a Ziff. 11)"
+    },
+    {
+     "lang": "de",
+     "sr": "747.201.1",
+     "eid": "art_2",
+     "text": "Ruderboot: ein Schiff, das nur mittels Ruder"
+    }
+   ]
+  },
+  "K24": {
+   "verdict": "confirmed",
+   "note": "The footnote gives BVV 2 / OPP 2 as SR 831.411.1, but that ordinance is SR 831.441.1 (which contains Art. 1k), and the typo appears in all three languages.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "172.220.141.1",
+     "eid": "art_17",
+     "text": "Artikel 1k der Verordnung vom 18. April 1984"
+    },
+    {
+     "lang": "de",
+     "sr": "172.220.141.1",
+     "eid": "art_17",
+     "text": "831.411.1"
+    }
+   ]
+  },
+  "K28": {
+   "verdict": "false_positive",
+   "note": "Art. 20 has a para. 1 (marked up as art_20/para_1), which removes the experience grade for candidates trained outside regulated education, so the reference in Art. 21 para. 3 lit. b is correct.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "412.101.221.87",
+     "eid": "art_21",
+     "text": "unter dem Vorbehalt von Artikel 20 Absatz 1, die Erfahrungsnote"
+    },
+    {
+     "lang": "de",
+     "sr": "412.101.221.87",
+     "eid": "art_20",
+     "text": "so entfällt die Erfahrungsnote"
+    }
+   ]
+  },
+  "K32": {
+   "verdict": "known",
+   "note": "Art. 24 para. 3 still refers to the Kommissionenverordnung of 3 June 1996, which was repealed in 2009; the DE/FR footnotes just say SR 172.31, but the IT footnote at the same spot gives it in the bracketed form Fedlex uses for repealed acts, ending with the repealing AS 2009 6137.",
+   "quotes": [
+    {
+     "lang": "de",
+     "sr": "412.101.221.13",
+     "eid": "art_24",
+     "text": "Die Kommission fällt nicht in den Geltungsbereich der Kommissionenverordnung vom 3. Juni 1996"
+    },
+    {
+     "lang": "it",
+     "sr": "412.101.221.13",
+     "eid": "art_24",
+     "text": "cifra II n. 1]"
+    }
+   ]
+  },
+  "K36": {
+   "verdict": "confirmed",
+   "note": "For transmission of data, DE and IT correctly cite Art. 59g KVV ('Übermittlung der Daten'), while FR cites 59h, which covers cantonal processing rules.",
+   "quotes": [
+    {
+     "lang": "fr",
+     "sr": "833.11",
+     "eid": "art_13_b",
+     "text": "Les art. 59f, 59h et 59i de l’OAMal"
+    },
+    {
+     "lang": "de",
+     "sr": "833.11",
+     "eid": "art_13_b",
+     "text": "die Artikel 59f, 59g und 59i KVV"
+    },
+    {
+     "lang": "de",
+     "sr": "832.102",
+     "eid": "art_59_g",
+     "text": "Übermittlung der Daten"
+    }
+   ]
+  }
+ }
+}

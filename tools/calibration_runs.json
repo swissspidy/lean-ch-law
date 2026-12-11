@@ -1,0 +1,38 @@
+[
+ {
+  "date": "2026-12-11",
+  "reviewer": "Claude (blind subagents, one per batch)",
+  "set_seed": 20261211,
+  "planted_rejected": 12,
+  "confirmed_confirmed": 12,
+  "rejected_rejected": 9,
+  "of_each": 12,
+  "passed": true,
+  "quotes": 71,
+  "quotes_verbatim": 68,
+  "findings_without_verbatim_quote": [
+   "K13",
+   "K17"
+  ],
+  "disagreements": [
+   {
+    "id": "K12",
+    "group": "rejected",
+    "truth": "not_an_error",
+    "verdict": "confirmed"
+   },
+   {
+    "id": "K13",
+    "group": "rejected",
+    "truth": "not_an_error",
+    "verdict": "known"
+   },
+   {
+    "id": "K29",
+    "group": "rejected",
+    "truth": "not_an_error",
+    "verdict": "known"
+   }
+  ]
+ }
+]
