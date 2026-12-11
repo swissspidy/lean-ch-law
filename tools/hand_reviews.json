@@ -5237,5 +5237,536 @@
   "verdict": "confirmed",
   "significance": "minor",
   "note": "KLV Art. 4 let. a (2027, DE/FR/IT) still bases the chiropractors' analyses on Art. 62 al. 1 let. b KVV, but from 1 Jan 2027 (AS/RO/RU 2026 725) KVV Art. 62 has no let. b in al. 1; the rule is now in Art. 62 al. 2 let. a."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 170.32 Art. 2",
+  "detail": "Cites the act 'Bundesgesetzes vom 26. März 1934', which Fedlex's footnote marks as repealed ('[BS 1 152; AS 1962 773 Art. 60 Abs. 2, 1977 2249 I 121, 1987 226, 2000 273 Anhang Ziff. 1 414, 2003  … ]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "VG Art. 2(3) (DE/FR/IT) reserves the Garantiegesetz of 26 March 1934, which ParlG Anhang Ziff. I 1 (AS 2003 3543) repealed from 1 Dec 2003, the same act that reworded VG Art. 2; immunity rules are now in ParlG Art. 16 ff. and RVOG Art. 61a ff., and the footnote names no successor."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 171.115 Art. 11",
+  "detail": "Cites the act 'Verordnung vom 21. Dezember 1990', which Fedlex's footnote marks as repealed ('[AS 1991 210. AS 2007 7011 Art. 16].'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "ParlVV Art. 11(3) (DE/FR/IT) declares the Akkreditierungs-Verordnung of 21 Dec 1990 applicable by analogy, but that ordinance was repealed by AS 2007 7011 Art. 16 and replaced by the Akkreditierungsverordnung of 30 Nov 2007 (SR 170.61), which the footnote does not mention."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 211.413.11 Art. 7",
+  "detail": "Cites the act 'Verordnung vom 4. März 1920', which Fedlex's footnote marks as repealed ('[AS 36 160]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Bundesgericht ordinance of 1939 on the Eigentumsvorbehaltsregister, Art. 7: the commencement clause replaces the Verordnung of 4 March 1920 and keeps it for clean-ups already announced in 1939; this is a historical repeal and transitional rule that has been spent."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 232.23 Art. 11",
+  "detail": "Cites the act 'Bundesgesetz vom 25. März 1954', which Fedlex's footnote marks as repealed ('[AS 1954 1293; BBl 1962 I 1046 Ziff. 2]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "UN-Namensschutzgesetz of 15 Dec 1961 (SR 232.23) Art. 11 is the provision that itself repeals the WHO emblem act of 25 March 1954; the citation is the repeal clause plus a savings rule, so it is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 282.11 Art. 8",
+  "detail": "Cites the act 'Bundesgesetzes vom 11. Oktober 1902', which Fedlex's footnote marks as repealed ('[BS 9 521; AS 1954 559 Ziff. I 5, 1956 1215, 1965 321 Art. 60, 1969 500, 1971 1190, 1977 2249 Ziff.  … ]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "SchGG (SR 282.11) Art. 8(2) (DE/FR/IT) reserves Art. 23 of the Forstpolizeigesetz of 11 Oct 1902, which the Waldgesetz repealed (AS 1992 2521 Art. 54 lit. a, in force 1 Jan 1993); alienation of public forest is now governed by WaG Art. 25 (SR 921.0). The footnote names no successor."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.220.25 Art. 22",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 1999 704 II 9]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Reifenpraktiker/in BiVo (SR 412.101.220.25) Art. 22(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.220.84 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651; 2000 1157; 2028 5949 cifra II]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Orthopädist/in EFZ BiVo (SR 412.101.220.84) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'. The IT footnote also contains a typo, 'RU 2028 5949' instead of 2008."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.220.98 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651; 2000 1157; 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Holzbildhauer/in EFZ BiVo (SR 412.101.220.98) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.220.99 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651; 2000 1157; 2008 5949 cifra I, cifra II]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Holzhandwerker/in EFZ BiVo (SR 412.101.220.99) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.00 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Korb- und Flechtwerkgestalter/in EFZ BiVo (SR 412.101.221.00) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.01 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Küfer/in EFZ BiVo (SR 412.101.221.01) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.05 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 n. II. RU 2009 6137 n. II 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Vergolder-Einrahmer/in EFZ BiVo (SR 412.101.221.05) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'. Art. 23 was reworded in 2018 (AS 2018 51) and still kept the stale citation."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.09 Art. 23",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Tierpfleger/in EFZ BiVo (SR 412.101.221.09) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.13 Art. 24",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Fahrzeugschlosser/in EFZ BiVo (SR 412.101.221.13) Art. 24(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.14 Art. 23",
+  "detail": "Cites the act 'ordinanza del 3 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 1651, 2000 1157, 2008 5949 cifra II. RU 2009 6137 cifra II n. 1]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Glasmaler/in EFZ BiVo (SR 412.101.221.14) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. Only the IT footnote marks the act as repealed; DE/FR footnotes still give a plain 'SR 172.31'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.17 Art. 24",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1].'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Bauwerktrenner/in EFZ BiVo (SR 412.101.221.17) Art. 24(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.18 Art. 24",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1].'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Betonwerker/in EFZ BiVo (SR 412.101.221.18) Art. 24(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.19 Art. 24",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1].'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Oberflächenbeschichter/in EFZ BiVo (SR 412.101.221.19) Art. 24(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.20 Art. 23",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1].'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Oberflächenpraktiker/in EBA BiVo (SR 412.101.221.20) Art. 23(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 412.101.221.53 Art. 24",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Graveur/in EFZ BiVo (SR 412.101.221.53) Art. 24(2) (DE/FR/IT) says the Swiss commission for vocational development and quality 'is not within the scope of' the Kommissionenverordnung of 3 June 1996, but the Kommissionenverordnung of 3 June 1996 (SR 172.31) was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 1); extra-parliamentary commissions are now governed by Art. 8a ff. RVOV (SR 172.010.1); the exclusion is stale though its intent is clear. This ordinance dates from 22 Oct 2010, so it cited the act after it had already been repealed."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 414.110.1 Art. 11",
+  "detail": "Cites the act 'Bundesgesetzes vom 7. Februar 1854', which Fedlex's footnote marks as repealed ('[BS 4 103; AS 1959 535, 1970 1089 Art. 17 Abs. 1 und 3; SR 172.010 Art. 70. SR 414.110 Art. 40 Ziff. 1].'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Aussonderungsvertrag ETH 1905 Art. 11 (DE/FR/IT) is a historical contract between the Confederation and Zurich that defines the ETH's usage right 'im Sinne des Art. 40' of the 1854 ETH law (later repealed by SR 414.110 Art. 40); the incorporation by reference is deliberate and historical."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 414.110.1 Art. 12",
+  "detail": "Cites the act 'Bundesgesetzes vom 7. Februar 1854', which Fedlex's footnote marks as repealed ('[BS 4 103]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Aussonderungsvertrag ETH 1905 Art. 12(3) (DE/FR/IT) keeps the ETH's general usage right 'im Sinne des Art. 40 Ziff. 1' of the 1854 ETH law; this is a deliberate reference in a historical contract, not a live statutory cross-reference."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 414.146 Art. 1",
+  "detail": "Cites the act 'Dozentenverordnung vom 16. November 1983', which Fedlex's footnote marks as repealed ('[AS 1983 1641, 1989 238, 1993 837, 1994 295, 1995 586 3865, 2003 1119]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Ordinance on transferring pre-1995 ETH professors to PUBLICA (SR 414.146) Art. 1 (DE/FR/IT) computes the exit benefit from the pension regime of the Dozentenverordnung of 16 Nov 1983, which this ordinance's own Art. 4 repealed; the reference is a deliberate transitional one."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 414.205.3 Art. 4",
+  "detail": "Cites the act 'Universitätsförderungsgesetz vom 8. Oktober 1999', which Fedlex's footnote marks as repealed ('[AS 2000 948; 2003 187 Anhang Ziff. II 3; 2004 2013; 2007 5779 Ziff. II 5; 2008 307, 3437 Ziff. II 1 … ]'); footnote in that form in: DE, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Akkreditierungsverordnung HFKG Art. 4(2)(c) (DE/FR/IT) admits institutions that were recognised as eligible for subsidies under the UFG of 8 Oct 1999 (and the FHSG), per HFKG Art. 75(2); defining a grandfather rule by the repealed act is deliberate."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 442.1 Art. 2",
+  "detail": "Cites the act 'Bundesgesetz vom 6. Oktober 1995', which Fedlex's footnote marks as repealed ('[AS 1996 2280 2514. AS 2009 6605 Anhang Ziff. I].'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "KFG Art. 2(1)(c) (DE/FR/IT) reserves the BG of 6 Oct 1995 on aid for Romansh and Italian language and culture, which the Sprachengesetz repealed (AS 2009 6605 Anhang Ziff. I) with effect from 1 Jan 2010, before the KFG entered into force; the relevant aid is now in SpG Art. 22 (SR 441.1)."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 512.413 Art. 10",
+  "detail": "Cites the act 'ordinanza del 23 giugno 2005', which Fedlex's footnote marks as repealed ('[RU 2005 2505]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "VABUA Art. 10 is a transitional provision that keeps the VBS ordinance of 23 June 2005 (AS 2005 2505) for courses already running at commencement; this is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 513.51 Art. 4",
+  "detail": "Cites the act 'Bundesbeschluss vom 25. Juni 1903', which Fedlex's footnote marks as repealed ('[BS 5 152]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Bundesbeschluss on the Swiss Red Cross (SR 513.51) Art. 4 is the clause that itself replaces the Bundesbeschluss of 25 June 1903; it is a historical repeal clause."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 631.253.41 Art. 3",
+  "detail": "Cites the act 'Verordnung vom 13. Dezember 1957', which Fedlex's footnote marks as repealed ('[AS 1957 1047]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Ordinance of 26 March 1965 (SR 631.253.41) Art. 3 is the commencement and repeal clause that abrogates the Verordnung of 13 Dec 1957 among others; the reference is intentional and spent."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 641.711 Art. 51",
+  "detail": "Cites the act 'Verordnung vom 2. Juni 2017', which Fedlex's footnote marks as repealed ('[AS 2017 3477; 2019 1477]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "CO2-V Art. 51(5) (DE/FR/IT), in the version in force since 1 Jan 2020, lets CO2 monitoring plans drawn up under the tkm ordinance of 2 June 2017 count as monitoring concepts; this is a deliberate bridging rule for aircraft operators entering the Swiss ETS. The footnote brackets the 2017 ordinance but does not give the repealing reference."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 672.1 Art. 2",
+  "detail": "Cites the act 'Bundesgesetz vom 17. Juni 1874', which Fedlex's footnote marks as repealed ('[BS 1 173; AS 1962 789 Art. 11 Abs. 3. SR 161.1 Art. 89 Bst. b]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Bundesbeschluss of 1 Oct 1952 (SR 672.1) Art. 2 is a spent publication and commencement clause under the 1874 referendum law (repealed by the BPR, SR 161.1 Art. 89); the reference is historical."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 732.16 Art. 18",
+  "detail": "Cites the act 'ordinanza del 12 dicembre 1996', which Fedlex's footnote marks as repealed ('[RU 1997 167. RU 2009 6137 II n. 2]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "VKNS Art. 18 (DE/FR/IT) applies the Taggeld-Verordnung of 12 Dec 1996 (SR 172.311) to commission members' pay, but it was repealed with effect from 1 Jan 2010 (AS 2009 6137 Ziff. II 2); pay is now set by RVOV Art. 8m ff. Only the IT footnote marks the repeal; DE/FR still give 'SR 172.311'."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 734.0 Art. 32",
+  "detail": "Cites the act 'Bundesgesetzes vom 23. März 1877', which Fedlex's footnote marks as repealed ('[AS 3 241; 21 386. BS 8 3 Art. 95 Abs. 1]. Obschon das bestehende Bundesrecht keine der genannten Vorschrift entsprechen'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "EleG Art. 32 (DE/FR/IT) refers to the local authority under Art. 4 of the Fabrikgesetz of 23 March 1877 (repealed, BS 8 3 Art. 95); Fedlex's footnote explicitly says the article still applies although current federal law has no equivalent provision."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 741.41 Art. 3",
+  "detail": "Cites the act 'Verordnung vom 22. Oktober 1986', which Fedlex's footnote marks as repealed ('[AS 1986 1836; 1987 1168; 1990 1488; 1993 3127; 1994 167 Ziff. IV; 1995 4425 Anhang 1 Ziff. II 7; 19 … ]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "VTS Art. 3(3) (DE/FR/IT) defines the abbreviation FAV 1 for the repealed Verordnung of 22 Oct 1986 on exhaust emissions of light motor vehicles; the abbreviation is used in transitional rules (e.g. Art. 222) for vehicles with old FAV 1 approvals, so the reference is deliberate."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 748.03 Art. 12",
+  "detail": "Cites the act 'ordinanza del 1° luglio 2015', which Fedlex's footnote marks as repealed ('[RU 2015 2479]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "VFAL Art. 12 is a transitional provision that keeps the ordinance of 1 July 2015 (repealed by VFAL Art. 13) for proceedings pending at commencement; this is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 783.1 Art. 3",
+  "detail": "Cites the act 'Solidarbürgschaftsverordnung vom 25. März 2020', which Fedlex's footnote marks as repealed ('[AS 2020 1077 1207 1233 Art. 21 3799]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "POG Art. 3(3) second sentence (DE/FR/IT; added in 2020 for the period until 2032) allows PostFinance to continue credits granted under Art. 19 of the Covid-19-SBüV of 25 March 2020; the reference to credits granted under the old ordinance is deliberate."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 810.215.7 Art. 4",
+  "detail": "Cites the act 'ordinanza del 26 giugno 1996', which Fedlex's footnote marks as repealed ('[RU 1996 2309, 1999 1403, 2001 1508 3294 n. II 10, 2002 82. RU 2007 1961 art. 54]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Transplantationsgebührenverordnung Art. 4 is a transitional provision that applies Art. 35-39 of the 1996 Transplantatverordnung (repealed by AS 2007 1961) to proceedings pending at commencement; this is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 814.501 Art. 105",
+  "detail": "Cites the act 'Strahlenschutzverordnung vom 22. Juni 1994', which Fedlex's footnote marks as repealed ('[AS 1994 1947; 1995 4959 Ziff. II 2; 1996 2129; 2000 107, 934, 2894; 2001 3294 Ziff. II 7, 2005 601  … ]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "StSV 2017 Art. 105(1)(b) (DE/FR/IT) deliberately exempts material that was released or discharged under the StSV of 22 June 1994 (repealed by StSV Art. 200); this is a grandfather rule."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 817.45 Art. 6",
+  "detail": "Cites the act 'Verordnung vom 15. April 1992', which Fedlex's footnote marks as repealed ('[AS 1992 1022, 1996 150. AS 1999 655 Art. 23 Bst. a]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "VLKA Art. 6(2) (DE/FR/IT) requires security checks under the Verordnung of 15 April 1992 on security checks in the federal administration, which was repealed in 1999 (AS 1999 655 Art. 23 lit. a); personnel security screening is now governed by the ISG and its ordinance on personnel security checks (SR 128.31)."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 842.1 Art. 60",
+  "detail": "Cites the act 'Bundesbeschluss vom 7. Oktober 1947', which Fedlex's footnote marks as repealed ('[BS 10 964; AS 1958 93. BBl 1994 III 895 Ziff. I 1]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "WFV Art. 60 (DE/FR/IT) deliberately addresses housing cooperatives that received loans under the repealed Bundesbeschluss of 7 Oct 1947 on housing for federal staff; it is a scope rule for existing loans."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 842.18 Art. 2",
+  "detail": "Cites the act 'Bundesbeschluss vom 7. Oktober 1947', which Fedlex's footnote marks as repealed ('[BS 10 964; AS 1958 93. BBl 1994 III 895 Ziff. I 1]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Ordinance on housing cooperatives of federal staff (SR 842.18) Art. 2(a) (DE/FR/IT) defines its scope by loans received under the repealed Bundesbeschluss of 7 Oct 1947; this is deliberate."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 843.1 Art. 61",
+  "detail": "Cites the act 'Bundesgesetzes vom 28. Juni 1974', which Fedlex's footnote marks as repealed ('[AS 1975 392; 1980 1798; 1985 387; 1991 857 Anhang Ziff. 24, 1992 288 Anhang Ziff. 43. AS 1997 2995 Art. 25].'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "VWEG Art. 61(3) refers to development concepts under the IHG of 28 June 1974 (repealed by the IHG of 1997, AS 1997 2995); the provision sets conditions for granting new WEG aid, which has not been granted since 2002, so it is spent. Otherwise it would be a minor stale reference."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 851.1 Art. 22",
+  "detail": "Cites the act 'Bundesgesetz vom 26. März 1931', which Fedlex's footnote marks as repealed ('[BS 1 121; AS 1949 221; 1987 1665; 1988 332; 1990 1587 Art. 3 Abs. 2; 1991 362 Ziff. II 11, 1034 Zif … ]. Die Heimschaff'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "ZUG Art. 22 (DE/FR/IT) reserves repatriation under the ANAG of 26 March 1931 (repealed 1 Jan 2008, AS 2007 5437); Fedlex's footnote states that the AIG (SR 142.20) no longer provides for repatriation, so this part of the reservation is empty."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 901.0 Art. 21",
+  "detail": "Cites the act 'Bundesgesetz vom 21. März 1997', which Fedlex's footnote marks as repealed ('[AS 1997 2995; 2000 179, 187 Art. 9; 2002 290, 2504;2003 267; 2004 3439 Art. 1; 2006 2197 Anhang Ziff. 122, 2359 Art. 1]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Regional Policy Act (SR 901.0) Art. 21(2) (DE/FR/IT) deliberately credits to the fund the repayments of loans granted under the IHG of 21 March 1997, which this act repealed; the reference is a deliberate transitional financing rule."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 910.13 Art. 39",
+  "detail": "Cites the act 'Sömmerungsbeitragsverordnung vom 29. März 2000', which Fedlex's footnote marks as repealed ('[AS 2000 1105;2002 1140;2005 2695 Ziff. II 17. AS 2007 6139 Art. 29]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "DZV Art. 39(4) (DE/FR/IT) deliberately keeps the normal stocking rate fixed under the Sömmerungsbeitragsverordnung of 29 March 2000 (repealed by AS 2007 6139) until it is adjusted under Art. 41; this is a continuity rule."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 916.344 Art. 18",
+  "detail": "Cites the act 'Stilllegungsverordnung vom 13. Januar 1993', which Fedlex's footnote marks as repealed ('[AS 1993 865, 1598 Anhang 2 Ziff. 5; 1994 784. AS 1995 217 Ziff. I 2]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "HBV Art. 18 (DE/FR/IT) deliberately addresses farms that received contributions in 1994 under the Stilllegungsverordnung of 13 Jan 1993 (repealed by AS 1995 217); it is a savings rule with a 20-year horizon and is now largely spent."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 941.16 Art. 2",
+  "detail": "Cites the act 'Bundesbeschluss vom 1. März 2011', which Fedlex's footnote marks as repealed ('[AS 2011 2305]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Bundesbeschluss of 10 Sept 2020 on the IMF NAB (SR 941.16) Art. 2 is the clause that itself replaces the Bundesbeschluss of 1 March 2011; this is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 946.231.143.6 Art. 27",
+  "detail": "Cites the act 'Verordnung vom 19. Januar 2011', which Fedlex's footnote marks as repealed ('[AS 2011 383; 2012 3869; 2013 255 Ziff. I 15, 955, 2155, 3285, 5499;2014 3055, 3365, 4697;2015 1369, 2727, 2843]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Iran sanctions ordinance of 12 Dec 2025 Art. 27 (DE/FR/IT) deliberately extends the no-claims clause to measures under the predecessor ordinances of 2007, 2011 and 2015; the reference is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 946.231.149.82 Art. 6",
+  "detail": "Cites the act 'Verordnung vom 21. Februar 2011', which Fedlex's footnote marks as repealed ('[AS 2011 869, 961, 1195]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Libya sanctions ordinance (SR 946.231.149.82) Art. 6 (DE/FR/IT) deliberately covers measures under the predecessor ordinance of 21 Feb 2011, which its Art. 10 repealed; this is a no-claims clause."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 946.231.157.5 Art. 7",
+  "detail": "Cites the act 'Verordnung vom 28. Juni 2006', which Fedlex's footnote marks as repealed ('[AS 2006 2759; 2008 4549; 2012 2885]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Myanmar sanctions ordinance (SR 946.231.157.5) Art. 7 (DE/FR/IT) deliberately extends the no-claims clause to measures under the predecessor ordinance of 28 June 2006. Only the DE footnote brackets it as repealed."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 946.231.176.72 Art. 30",
+  "detail": "Cites the act 'ordinanza del 27 agosto 2014', which Fedlex's footnote marks as repealed ('[RU 2014 2803, 4059; 2015 809, 1015, 2311, 3821; 2016 995, 3435, 3881; 2017 1681, 4037, 5065, 7657;  … ]'); footnote in that form in: IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Ukraine sanctions ordinance (SR 946.231.176.72) Art. 30 (DE/FR/IT) deliberately covers measures under the predecessor ordinances of 27 Aug 2014 and 2 April 2014 (repealed by Art. 34); this is a no-claims clause."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 946.513.8 Art. 2",
+  "detail": "Cites the act 'Verordnung vom 5. Dezember 1994', which Fedlex's footnote marks as repealed ('[AS 1995 1024; 1997 1008 Anhang Ziff. 5, 1016 Anhang 5; 1998 54 Anhang Ziff. 6; 2000 741 Art. 10 Zif … ]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "VIPaV Art. 2(a)(2) (DE/FR/IT) still lists the Verordnung of 5 Dec 1994 on electrical installations of railways (VEAB) among the railway rules in the exception list, but it was repealed by AS 2011 6233 Anhang 2 Ziff. II; its content now sits in the EBV and AB-EBV, which are already listed."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 951.26 Art. 1",
+  "detail": "Cites the act 'Solidarbürgschaftsverordnung vom 25. März 2020', which Fedlex's footnote marks as repealed ('[AS 2020 1077, 1207, 1233 Art. 21, 3799]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Covid-19-SBüG Art. 1 (DE/FR/IT) deliberately defines its subject as the guarantees and credits granted under the Covid-19-SBüV of 25 March 2020, which the act replaced; this is intentional."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 142.312 Art. 18 (1)",
+  "detail": "Numeric mismatch (months) in paragraph 1: IT has ['6'] while other two languages have ['7'].",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "note": "AsylV 2 Art. 18(1): the IT text gives 'entro sei mesi' for the self-departure window that entitles a person to a refund of seized assets, while DE/FR say seven months, as do AsylG Art. 87(2) and Art. 18(2) in all languages; IT is wrong."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 231.2 Art. 9 (2)",
+  "detail": "Numeric mismatch (years) in paragraph 2: IT has ['10'] while other two languages have ['2'].",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "note": "ToG Art. 9(2): IT says unregistered topographies lose protection 'dieci anni' after first distribution, while DE/FR say two years; IT is wrong and makes Abs. 2 pointless next to the 10-year term in Abs. 1."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 321.0 Art. 162 (1)",
+  "detail": "Numeric mismatch (years) in paragraph 1: IT has ['3'] while other two languages have ['1'].",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "note": "MStG Art. 162(1): DE/FR (harmonised by AS 2023 259) punish endangerment by explosives with criminal intent with a custodial sentence of at least one year, but IT still reads 'pena detentiva sino a tre anni o pena pecuniaria' and its footnote only shows the 1941 version; the IT penalty range is wrong."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 412.101.220.42 Art. 8 (1)",
+  "detail": "Numeric mismatch (days) in paragraph 1: FR has ['3', '4'] while other two languages have ['3.5', '4'].",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "Metallbaukonstrukteur BiVo Art. 8(1): FR '3 jours et demi' equals DE/IT 3.5 days; the detector misread 'et demi'."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 412.101.220.95 Art. 8 (1)",
+  "detail": "Numeric mismatch (days) in paragraph 1: FR has ['4'] while other two languages have ['4.5'].",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "Agrarpraktiker BiVo Art. 8(1): FR '4 jours et demi' equals DE/IT 4.5 days; the detector misread 'et demi'."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 412.101.221.82 Art. 6 (1)",
+  "detail": "Numeric mismatch (days) in paragraph 1: FR has ['3'] while other two languages have ['3.5'].",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "Fotograf EFZ BiVo Art. 6(1): FR '3 jours et demi' equals DE/IT 3.5 days; the detector misread 'et demi'."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 414.110.1 Art. 3 (1)",
+  "detail": "Numeric mismatch (chf) in paragraph 1: IT has ['1', '110', '19', '22', '85114240'] while other two languages have ['1', '110', '114240', '19', '22', '85'].",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "Aussonderungsvertrag ETH 1905 Art. 3(1): the amounts are identical in all languages (Fr. 85/m2, total 114 240); the IT layout 'a fr. 85 114 240' was merged by the parser into one number because of the thousands-space separator."
  }
 ]
