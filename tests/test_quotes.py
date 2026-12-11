@@ -190,7 +190,10 @@ def test_numbers_are_not_cut_out_of_larger_numbers(tiny_corpus):
     # a paragraph number is its own block: "4" + "100 Franken" is not the number 4 100
     assert cq.find("100 Franken werden zurückerstattet.", "de", "999.1", "art_1/para_4")
     assert cq.find("100 Franken werden", "de", "999.1")["eid"] == "art_1"
-    assert cq.find("4 100 Franken", "de", "999.1")  # across the block boundary, as before
+    # ... nor may a quote join them into one: across the boundary they must be quoted apart
+    assert cq.find("4 100 Franken", "de", "999.1") is None
+    assert cq.find("4 | 100 Franken", "de", "999.1", "art_1")
+    assert cq.find("oder 5 Tagessätze. 4", "de", "999.1", "art_1")  # text across a boundary still matches
 
 
 @pytest.mark.corpus_free

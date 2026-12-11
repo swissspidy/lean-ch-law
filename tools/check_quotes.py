@@ -184,6 +184,7 @@ def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
 
 
 _GROUP_SEP = " '"  # thousands separators after normalisation: 23 040, 23'040
+_DIGITS_ACROSS_BLOCK_RE = re.compile("\\d\x00\\d")  # a digit, a block boundary, a digit
 
 
 def _cuts_number(p: str, i: int, piece: str) -> bool:
@@ -205,9 +206,10 @@ def _cuts_number(p: str, i: int, piece: str) -> bool:
 
 
 def _find_piece(p: str, flat: str, piece: str, pos: int) -> int:
-    """First match of `piece` in `flat` (the passage with BLOCK as space) from `pos` that cuts no number of `p`."""
+    """First match of `piece` in `flat` (the passage with BLOCK as space) from `pos` that cuts no number of `p` and
+    forms none across a block boundary ("4" BLOCK "100 Franken" is not the amount 4 100: quote it as "4 | 100")."""
     i = flat.find(piece, pos)
-    while i >= 0 and _cuts_number(p, i, piece):
+    while i >= 0 and (_cuts_number(p, i, piece) or _DIGITS_ACROSS_BLOCK_RE.search(p, i, i + len(piece))):
         i = flat.find(piece, i + 1)
     return i
 
