@@ -13,7 +13,7 @@ import pytest
 import check_cantonal_fed_refs as cf
 import parse_lexwork as pl
 
-pytestmark = pytest.mark.tier1
+pytestmark = [pytest.mark.tier1, pytest.mark.corpus_free]
 
 
 def _fn_anchor(fid: str, n: int) -> str:
@@ -33,7 +33,9 @@ def _para(num: str, html: str, children=()) -> dict:
 
 def _article(num: str, heading: str, children) -> dict:
     return {"type": "article", "number": {"de": num}, "text": {"de": heading},
-            "html_content": {"de": f"<div class='article'>{num} {heading}</div>"}, "children": list(children)}
+            "html_content": {"de": f"<div class='article'><div class='article_number'><span class='number'>{num}</span>"
+                                   f"</div><div class='article_title'>{heading}</div></div>"},
+            "children": list(children)}
 
 
 def _raw_act(ingress: str, articles, footnotes: dict[str, str], sn="100.1", titles=None) -> dict:
@@ -163,8 +165,9 @@ def test_act_level_status(fed):
                    f"und das Strafgesetzbuch{_fn_anchor('c', 3)}", [],
                    {"a": "SR 999.2", "b": "SR 999.3", "c": "SR 131.0"})
     fs = _check(raw, fed)
+    # not-yet-in-force acts are not reported: Fedlex gives that status to old intercantonal concordats
     assert sorted((f["kind"], f["target_sr"]) for f in fs) == [
-        ("cantonalRefToInactiveAct", "999.2"), ("cantonalRefToInactiveAct", "999.3"), ("cantonalRefToUnknownSr", "131.0")]
+        ("cantonalRefToInactiveAct", "999.2"), ("cantonalRefToUnknownSr", "131.0")]
 
 
 def test_predecessor_act_by_date(fed):
@@ -199,3 +202,83 @@ def test_only_single_sr_footnotes_are_used(fed):
 def test_finding_ids_are_stable(fed):
     raw = _raw_act(f"gestützt auf Art. 4 TestG{_fn_anchor('a', 1)}", [], {"a": "SR 999.1"})
     assert [f["id"] for f in _check(raw, fed)] == [f["id"] for f in _check(raw, fed)]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("SR 832.10", ("832.10", "")),
+    ("SR 741.21 , Art. 107 Abs. 3", ("741.21", "Art. 107 Abs. 3")),
+    ("SR 817.0 . Ersetzt durch das Bundesgesetz vom 20. Juni 2014", ("817.0", "Ersetzt durch das Bundesgesetz vom 20. Juni 2014")),
+    ("SR 822.221 und SR 741.013 , Art. 20–22", "multi"),
+    ("SRL Nr. 20", None),
+    ("Fassung gemäss Beschluss", None),
+])
+def test_parse_sr_footnote(text, expected):
+    assert cf.parse_sr_footnote(text) == expected
+
+
+def test_article_named_in_the_footnote(fed):
+    raw = _raw_act(f"gestützt auf das Bundesgesetz über Tests{_fn_anchor('a', 1)}", [], {"a": "SR 999.1, Art. 4"})
+    assert _kinds(_check(raw, fed)) == [("cantonalDanglingRef", "Art. 4")]
+
+
+def test_footnote_that_notes_the_replacement_is_acknowledged(fed):
+    raw = _raw_act(f"gestützt auf das alte Gesetz{_fn_anchor('a', 1)}", [], {"a": "SR 999.2. Ersetzt durch das TestG"})
+    (f,) = _check(raw, fed)
+    assert f["kind"] == "cantonalRefToInactiveAct" and f["acknowledged"] is True
+
+
+def test_sr_chapter_numbers_are_not_typos(fed):
+    """'in Ausführung der Bundesgesetzgebung über Tests' with footnote 'SR 999': a chapter, not an act."""
+    stats = Counter()
+    raw = _raw_act(f"in Ausführung der Bundesgesetzgebung über Tests{_fn_anchor('a', 1)}", [], {"a": "SR 999"})
+    assert cf.check_act(pl.parse_act(raw, "XX"), fed, stats) == []
+    assert stats["sr_chapter"] == 1
+
+
+def test_paragraph_letter_written_as_1a(fed, tmp_path):
+    """'Art. 1 Absatz 2a' is read as Art. 1 Abs. 2 Bst. a when there is no paragraph 2a."""
+    doc = json.loads((tmp_path / "parsed" / "de" / "999.1.json").read_text())
+    doc["articles"][0]["subs"].append(["2/a", "inForce"])
+    (tmp_path / "parsed" / "de" / "999.1.json").write_text(json.dumps(doc))
+    fed2 = cf.FederalModel(tmp_path)
+    raw = _raw_act(f"nach Art. 1 Absatz 2a TestG{_fn_anchor('a', 1)}", [], {"a": "SR 999.1"})
+    assert _check(raw, fed2) == []
+
+
+def test_bis_before_another_article_is_a_range():
+    assert cf.item_targets("35 bis Art. 35b") == [("35", "", True), ("35b", "", True)]
+
+
+def test_article_heading_number_is_not_a_citation(fed):
+    raw = _raw_act("", [_article("Art. 6a", f"Umsetzung (TestG{_fn_anchor('a', 1)})", [])], {"a": "SR 999.1"})
+    assert _check(raw, fed) == []
+
+
+def test_decimal_chapter_numbers_are_chapters(fed):
+    """SR numbers branch digit by digit: 'SR 999.' prefixes like '99' and the decimal level '999.1x' chapters."""
+    fed.status["916.401"] = "inForce"
+    fed.chapters = {k[:i] for k in fed.status for i in range(1, len(k)) if k[i - 1] != "."} - set(fed.status)
+    assert {"9", "91", "916", "916.4", "916.40"} <= fed.chapters
+
+
+def test_article_in_an_earlier_sentence_is_not_attributed():
+    assert cf.attributed_groups("gemäss Art. 12ter Abs. 8. Die Vorschriften des Verwaltungsgerichtsgesetzes") == []
+    assert [g.group(1) for g in cf.attributed_groups("Art. 5 des Bundesgesetzes vom 1. Januar 2000")] == ["5"]
+
+
+@pytest.mark.parametrize("clause, expected", [
+    ("(Art. 243 Abs. 1 ZPO), 2. Streitigkeiten nach dem Gleichstellungsgesetz", []),
+    ("2. die Förderung (Art. 103 Abs. 2 ChemV)", ["103 Abs. 2"]),
+    ("nach Art. 3 des Bundesgesetzes über Tests (Testgesetz, TestG)", ["3"]),
+])
+def test_parenthetical_closing_before_the_marker(clause, expected):
+    assert [g.group(1) for g in cf.attributed_groups(clause)] == expected
+
+
+def test_f_suffix_means_following(fed):
+    raw = _raw_act(f"gemäss Artikel 1f. des Testgesetzes{_fn_anchor('a', 1)}", [], {"a": "SR 999.1"})
+    assert _check(raw, fed) == []
+
+
+def test_article_of_another_act_joined_by_und_in_der():
+    assert cf.attributed_groups("das Mindestalter in Art. 30 des Arbeitsgesetzes und in der Verordnung 5") == []

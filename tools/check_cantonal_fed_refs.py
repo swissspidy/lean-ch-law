@@ -41,25 +41,43 @@ from detect_faults import sub_status  # noqa: E402
 
 FN_RE = re.compile(r"⟦fn:([^⟧]+)⟧")
 SR_NUM = r"0?\.?\d{1,3}(?:\.\d+)*"
-# a footnote that is one SR number and nothing else of substance ('SR 832.10', 'SR 832.10.')
-SR_FOOTNOTE_RE = re.compile(rf"^SR\s*({SR_NUM})\s*\.?\s*$")
+# a footnote that starts with an SR number: 'SR 832.10', 'SR 741.21, Art. 107 Abs. 3',
+# 'SR 817.0. Ersetzt durch das Bundesgesetz …', 'SR 822.221 und SR 741.013, Art. 20–22'
+SR_FOOTNOTE_RE = re.compile(rf"^SR\s*({SR_NUM})(?![\d])\s*(.*)$")
+ACK_RE = re.compile(r"\b(?:ersetzt|aufgehoben|abgelöst|nicht mehr in Kraft|seit\s+(?:dem\s+)?\d)", re.I)
+
+
+def parse_sr_footnote(text: str):
+    """(sr, note) for a footnote that names one SR number, 'multi' for one that names several, else None.
+    The note is what follows the number, without leading punctuation ('Art. 107 Abs. 3', 'Ersetzt durch …')."""
+    m = SR_FOOTNOTE_RE.match(text)
+    if not m:
+        return None
+    note = m.group(2).strip()
+    if re.search(r"\bSR\s*\d", note):
+        return "multi"
+    return m.group(1), re.sub(r"^[\s.,;:/]+", "", note).strip()
 
 LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
 # 'Art. 52f bis' is Art. 52fbis, but 'Art. 8 bis 12' is the range Art. 8–12
-NUM = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?(?![\w])"
+NUM = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
 SUBUNIT = r"(?:Abs\.|Absatz|Absätze|Ziff\.|Ziffer|lit\.|Bst\.|Buchstabe)"
-SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w]))*"
-ITEM = rf"{NUM}{SUB}(?:\s*(?:–|-|bis\s+(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
+SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w]))*"
+ITEM = rf"{NUM}{SUB}(?:\s*(?:–|-|bis\s+(?:Art\.\s*)?(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
 CONN = r"\s*(?:,|und|sowie|bzw\.|oder)\s*(?:Art\.\s*)?"
 GROUP_RE = re.compile(rf"\b(?:Art(?:ikel[ns]?|\.)|Artt\.)\s*({ITEM}(?:{CONN}{ITEM})*)")
-ITEM_RE = re.compile(rf"({NUM})({SUB})(?:\s*(?:–|-|bis\s+(?=\d))\s*({NUM})({SUB}))?(\s*ff?\.)?")
-SUB_PART_RE = re.compile(rf"{SUBUNIT}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])")
+ITEM_RE = re.compile(rf"({NUM})({SUB})(?:\s*(?:–|-|bis\s+(?:Art\.\s*)?(?=\d))\s*({NUM})({SUB}))?(\s*ff?\.)?")
+SUB_PART_RE = re.compile(rf"{SUBUNIT}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w])")
 # text that may sit between two article groups of one instrument ('Art. 5 und den Art. 7')
 CONNECTOR_GAP_RE = re.compile(r"^[\s,]*(?:(?:und|sowie|bzw\.|oder|den|die|der|dem|in|im)\s*,?\s*)*$")
 # between the last article group and the marker: something that names or introduces another instrument
 OTHER_INSTRUMENT_RE = re.compile(
     r"\bArt(?:ikel|\.)|§|;|\bsowie\b|\bin Verbindung mit\b|\bi\.\s*V\.\s*m\.|\bbzw\.|\boder\b|"
-    r"\bund\s+(?:der|des|dem|den|die|das)\b|\b(?:Kantonsverfassung|KV)\b|⟦fn:")
+    r"\bund\s+(?:(?:in|im|nach|gemäss|zur|zum)\s+)?(?:der|des|dem|den|die|das)\b|\b(?:Kantonsverfassung|KV)\b|⟦fn:|"
+    # a new sentence ('… Abs. 8. Die Vorschriften des Verwaltungsgerichtsgesetzes'): a word of three or
+    # more lower-case letters, a full stop, a capital ('vom 1. Januar' and 'Abs. 2' are not sentence ends)
+    r"(?<![A-Za-zÄÖÜäöü])[a-zäöüß]{3,}\.\s+[A-ZÄÖÜ]|\d\.\s+(?:Die|Der|Das|Sie|Er|Es|Im|In|Bei|Für)\b|"
+    r"^\s*\.\s+[A-ZÄÖÜ]")  # the sentence ends right after the article group
 # the cited unit lies outside the main body, whose numbering the federal model resolves
 OUTSIDE_MAIN_RE = re.compile(r"Schlusstitel|SchlT|Übergangsbestimmung|Schlussbestimmung|Anhang|Anh\.|Ziff\.\s*\d+\s*Anh")
 MONTHS = {m: i for i, m in enumerate(
@@ -96,6 +114,21 @@ def title_date(title: str) -> tuple[int, int, int] | None:
     return d[0][1] if d else None
 
 
+def closes_parenthetical(tail: str) -> bool:
+    """The article group sits in a parenthesis that closes before the marker, and more text follows:
+    '(Art. 243 Abs. 1 ZPO), 2. Streitigkeiten nach dem Gleichstellungsgesetz[1]'. A parenthesis closing
+    right at the marker ('(Art. 103 Abs. 2 ChemV)[1]') keeps the group."""
+    depth = 0
+    for i, ch in enumerate(tail):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                return bool(re.search(r"\w", tail[i + 1:]))
+    return False
+
+
 def attributed_groups(clause: str) -> list[re.Match]:
     """The article groups in `clause` (the text before a footnote marker) that belong to the footnoted act:
     the last group, if no other instrument is named between it and the marker, plus the groups before it
@@ -105,7 +138,7 @@ def attributed_groups(clause: str) -> list[re.Match]:
         return []
     last = groups[-1]
     tail = clause[last.end():]
-    if len(tail) > 250 or OTHER_INSTRUMENT_RE.search(tail):
+    if len(tail) > 250 or OTHER_INSTRUMENT_RE.search(tail) or closes_parenthetical(tail):
         return []
     picked = [last]
     for g in reversed(groups[:-1]):
@@ -158,6 +191,9 @@ class FederalModel:
             self.status[sr] = "otherStatus"
         for sr in self.active:
             self.status[sr] = "inForce"
+        # SR chapter numbers ('923' for fisheries): prefixes of known SR numbers that are not acts
+        # (SR numbers branch digit by digit: 916.401 sits in 9, 91, 916, 916.4 and 916.40)
+        self.chapters = {k[:i] for k in self.status for i in range(1, len(k)) if k[i - 1] != "."} - set(self.status)
         self.parsed_dir = data_dir / "parsed" / "de"
         self._docs: dict[str, dict | None] = {}
 
@@ -200,74 +236,105 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             "clause": clause[-300:], "link": act["link"], "version_id": act["version_id"], **extra,
         })
 
+    def check_articles(unit: dict, sr: str, clause: str, group_texts: list[str], ack: dict):
+        doc = fed.doc(sr)
+        if doc is None:
+            stats["no_federal_text"] += 1
+            return
+        for gt in group_texts:
+            for num, path, in_range in item_targets(gt):
+                stats["article_refs"] += 1
+                art = doc["_lookup"].get(num)
+                target = f"Art. {num}" + (f" ({path})" if path else "")
+                if art is None and re.fullmatch(r"\d+f", num) and num[:-1] in doc["_lookup"]:
+                    # 'Art. 517f.' is mostly 'Art. 517 f.' (and the following one), not an Art. 517f
+                    stats["f_suffix"] += 1
+                    continue
+                if art is None:
+                    # the 1874 constitution also had SR 101: a pre-2000 cantonal act may cite it
+                    if sr == "101" and act.get("date_of_decision", "") < "2000":
+                        stats["old_constitution"] += 1
+                        continue
+                    stats["dangling"] += 1
+                    report("cantonalDanglingRef", unit, sr, target, clause,
+                           f"SR {sr} has no Art. {num}", range_endpoint=in_range, **ack)
+                    continue
+                exists, live = True, art["status"] == "inForce"
+                if path and art.get("parsed_subs"):
+                    exists, live, _ = sub_status(art, path)
+                    # 'Absatz 1a' in cantonal texts often means paragraph 1, letter a
+                    pm = re.fullmatch(r"(\d+)([a-z])", path)
+                    if not exists and pm:
+                        exists, live, _ = sub_status(art, f"{pm.group(1)}/{pm.group(2)}")
+                if not exists:
+                    stats["dangling"] += 1
+                    report("cantonalDanglingRef", unit, sr, target, clause,
+                           f"SR {sr} Art. {num} has no subdivision {path}", **ack)
+                elif not live and art["status"] == "notYetInForce":
+                    stats["target_not_yet_in_force"] += 1  # mostly a version scheduled to replace a live one
+                elif not live:
+                    stats["inactive"] += 1
+                    what = f"{art['raw_num']} is {art['status']}" if art["status"] != "inForce" else \
+                        f"{art['raw_num']} subdivision {path} is not in force"
+                    report("cantonalRefToInactive", unit, sr, target, clause, f"SR {sr} {what}", **ack)
+                else:
+                    stats["ok"] += 1
+
     for unit in act["units"]:
         text = unit["text"]
         prev_end = 0
         for m in FN_RE.finditer(text):
             clause, prev_end = text[prev_end:m.start()], m.end()
-            fn_text = fns.get(m.group(1), "")
-            sm = SR_FOOTNOTE_RE.match(fn_text)
-            if not sm:
-                if fn_text.startswith("SR"):
-                    stats["sr_footnote_not_single"] += 1
+            fn = parse_sr_footnote(fns.get(m.group(1), ""))
+            if fn is None:
                 continue
-            sr = sm.group(1)
+            if fn == "multi":
+                stats["sr_footnote_not_single"] += 1
+                continue
+            sr, note = fn
             stats["sr_footnotes"] += 1
+            # the canton already says, in this footnote, that the act was replaced or repealed
+            ack = {"footnote_note": note, "acknowledged": bool(ACK_RE.search(note))} if note else {}
             st = fed.status.get(sr)
             if st is None:
+                if sr in fed.chapters:  # 'Bundesgesetzgebung über die Fischerei' -> SR 923
+                    stats["sr_chapter"] += 1
+                    continue
                 stats["unknown_sr"] += 1
-                report("cantonalRefToUnknownSr", unit, sr, f"SR {sr}", clause, f"SR {sr} is not a Fedlex SR number")
+                report("cantonalRefToUnknownSr", unit, sr, f"SR {sr}", clause, f"SR {sr} is not a Fedlex SR number", **ack)
+                continue
+            if st == "notYetInForce":
+                # Fedlex gives this status to intercantonal concordats concluded decades ago (SR 279,
+                # 281.22, 743.22): it does not say whether the concordat still applies, so it is not reported
+                stats["act_not_yet_in_force"] += 1
                 continue
             if st != "inForce":
                 stats["inactive_act"] += 1
-                report("cantonalRefToInactiveAct", unit, sr, f"SR {sr}", clause, f"SR {sr} is {st}", act_status=st)
+                report("cantonalRefToInactiveAct", unit, sr, f"SR {sr}", clause,
+                       f"Fedlex status of SR {sr}: {st}", act_status=st, **ack)
                 continue
-            # the act's date in the clause, nearest the marker, against the date in the federal title
+            # the act's date in the clause, nearest the marker, against the date in the federal title;
             # a date counts only if nothing between it and the marker introduces another instrument
-            dates = [d for d in act_dates(clause[-300:]) if not OTHER_INSTRUMENT_RE.search(clause[-300:][d[0]:])]
+            tail = clause[-300:]
+            dates = [d for d in act_dates(tail) if not OTHER_INSTRUMENT_RE.search(tail[d[0]:])]
             fed_date = title_date(fed.title(sr))
             if dates and fed_date and dates[-1][1] != fed_date:
                 cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
                 have = "%02d.%02d.%04d" % fed_date[::-1]
                 stats["predecessor"] += 1
                 report("cantonalPredecessorAct", unit, sr, f"SR {sr}", clause,
-                       f"clause cites an act of {cited}; SR {sr} is now the act of {have}", cited_date=cited)
+                       f"clause cites an act of {cited}; SR {sr} is now the act of {have}", cited_date=cited, **ack)
                 continue
-            groups = attributed_groups(clause)
-            if not groups:
-                continue
-            if OUTSIDE_MAIN_RE.search(clause[groups[0].start():]):
-                stats["outside_main"] += 1
-                continue
-            doc = fed.doc(sr)
-            if doc is None:
-                stats["no_federal_text"] += 1
-                continue
-            for g in groups:
-                for num, path, in_range in item_targets(g.group(1)):
-                    stats["article_refs"] += 1
-                    art = doc["_lookup"].get(num)
-                    target = f"Art. {num}" + (f" ({path})" if path else "")
-                    if art is None:
-                        # the 1874 constitution also had SR 101: a pre-2000 cantonal act may cite it
-                        if sr == "101" and act.get("date_of_decision", "") < "2000":
-                            stats["old_constitution"] += 1
-                            continue
-                        stats["dangling"] += 1
-                        report("cantonalDanglingRef", unit, sr, target, clause,
-                               f"SR {sr} has no Art. {num}", range_endpoint=in_range)
-                        continue
-                    exists, live, _ = sub_status(art, path) if path and art.get("parsed_subs") else (True, art["status"] == "inForce", None)
-                    if not exists:
-                        stats["dangling"] += 1
-                        report("cantonalDanglingRef", unit, sr, target, clause,
-                               f"SR {sr} Art. {num} has no subdivision {path}")
-                    elif not live:
-                        stats["inactive"] += 1
-                        report("cantonalRefToInactive", unit, sr, target, clause,
-                               f"SR {sr} {art['raw_num']} is {art['status']}" + (f" (subdivision {path})" if path else ""))
-                    else:
-                        stats["ok"] += 1
+            # articles named in the footnote itself ('SR 741.21, Art. 107 Abs. 3') or in the clause
+            group_texts = [g.group(1) for g in GROUP_RE.finditer(note)] if note.startswith("Art") else []
+            if not group_texts:
+                groups = attributed_groups(clause)
+                if groups and OUTSIDE_MAIN_RE.search(clause[groups[0].start():]):
+                    stats["outside_main"] += 1
+                    continue
+                group_texts = [g.group(1) for g in groups]
+            if group_texts:
+                check_articles(unit, sr, clause, group_texts, ack)
     return findings
 
 

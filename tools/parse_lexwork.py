@@ -34,6 +34,7 @@ INGRESS_RE = re.compile(r"<div class=[\"']ingress_foundation[\"']>(.*?)</div>", 
 # headings under which provisions are transitional, final or commencement clauses
 TRANSITIONAL_RE = re.compile(r"Übergang|Schluss-?\s*und|Schlussbestimmung|Inkrafttreten|Aufhebung bisherigen", re.I)
 
+ARTICLE_NUMBER_RE = re.compile(r"<div class=[\"']article_number[\"']>.*?</div>", re.S)
 CHANGE_MARK_RE = re.compile(r"\s*\*\s*$")
 
 FN = "⟦fn:{}⟧"
@@ -104,7 +105,8 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             trans = trans or bool(TRANSITIONAL_RE.search(heading))
             para = ""
             if MARKER_RE.search(h):
-                units.append({"site": art, "text": plain(h), "transitional": trans})
+                # the heading only: the article's own number ('Art. 6a') is not a citation
+                units.append({"site": art, "text": plain(ARTICLE_NUMBER_RE.sub("", h)), "transitional": trans})
         elif kind == "paragraph":
             nm = NUMBER_SPAN_RE.search(h)
             para = CHANGE_MARK_RE.sub("", nm.group(1)) if nm else ""
