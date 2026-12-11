@@ -276,11 +276,21 @@ SELECT DISTINCT ?dateApp ?dateEnd ?xmlUrl WHERE {{
   ?manif jolux:isExemplifiedBy ?xmlUrl .
 }}
 """
+            # Under load the endpoint can answer this query with no rows and no error, too (seen
+            # for SR 672.946.3 and SR 196.127.85), so an empty answer is asked again a few times
+            # before the gap is accepted.
+            rows = []
             try:
-                rows = sparql(q_one, timeout=60)
+                for attempt in range(3):
+                    rows = sparql(q_one, timeout=60)
+                    if rows:
+                        break
+                    time.sleep(2 * (attempt + 1))
             except Exception as e:  # keep the catalog build going; the gap stays visible in stats
                 print(f"       ! {act['sr']} {lang_code}: {e}", flush=True)
                 continue
+            if not rows:
+                print(f"       - {act['sr']} {lang_code}: no current XML", flush=True)
             best = None
             for r in rows:
                 cand = (r["dateApp"][:10], rev_num(r["xmlUrl"]), r["xmlUrl"], r.get("dateEnd", "")[:10])
