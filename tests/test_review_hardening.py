@@ -1325,3 +1325,22 @@ def test_old_constitution_citations_end_to_end(dst_art, dst_sub, reported):
     faults: list[dict] = []
     df.check_references(docs, {sr: df.build_art_lookup(d) for sr, d in docs.items()}, catalog, faults)
     assert any(f["sr"] == "200" and f.get("dst_sr") == "101" for f in faults) is reported
+
+
+def test_upcoming_lint_keys_numeric_mismatches_by_unit():
+    """A duration divergence fixed and a percentage divergence introduced in the same paragraph are two findings."""
+    import lint_upcoming as lu
+    base = {"kind": "trilingualNumMismatch", "family": "parity", "sr": "999.1", "part": "", "art_num": "4",
+            "evidence": {"type": "langNumMismatch", "langA": "de", "langB": "it", "path": "2", "unit": "years"}}
+    pct = {**base, "evidence": {**base["evidence"], "unit": "pct"}}
+    assert lu.fault_key(base) != lu.fault_key(pct)
+
+
+def test_merged_repealed_act_citation_is_resolved_on_the_last_language_date():
+    import lint_upcoming as lu
+    meta = {"future_date": "2027-01-01",
+            "future_date_by_lang": {"de": "2027-01-01", "fr": "2027-01-01", "it": "2028-01-01"},
+            "future_xml": {}}
+    f = {"kind": "refToRepealedAct", "evidence": {"langs": ["de", "it"]}}
+    assert lu.resolved_date(f, meta) == max("2028-01-01", lu.lang_future_date(meta, "de"))
+    assert lu.resolved_date({"kind": "brokenRef", "evidence": {}}, meta) == "2027-01-01"

@@ -59,6 +59,7 @@ def fault_key(f: dict) -> tuple:
         ev.get("cited_sr", ""),
         "" if per_article else ev.get("langA", ""),
         "" if per_article else ev.get("langB", ""),
+        ev.get("unit", ""),
     )
 
 
@@ -239,6 +240,32 @@ def baseline_endpoint(paths: set[str], dst_path: str, cited_path: str | None) ->
     if not dst_path and paths:
         return sorted(paths)[0]
     return None
+
+
+_LANG_URL_DATE_RE = re.compile(r"/(\d{4})(\d{2})(\d{2})/(?:de|fr|it)/xml/")
+
+
+def lang_future_date(meta: dict, lang: str) -> str:
+    """Effective date of one language's future text (the catalog's `future_date` is the earliest over DE/FR/IT)."""
+    if lang == "de":
+        return ri.de_future_date(meta)
+    d = (meta.get("future_date_by_lang") or {}).get(lang, "")
+    if d:
+        return d
+    m = _LANG_URL_DATE_RE.search((meta.get("future_xml") or {}).get(lang, "") or "")
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    return meta.get("future_date", "") or ""
+
+
+def resolved_date(f: dict, meta: dict) -> str:
+    """When a current finding is gone. A repealed-act citation read in several languages is gone only once every
+    one of them has its new text, so it takes the latest of their dates, not the catalog's earliest."""
+    if f["kind"] == "refToRepealedAct":
+        dates = [d for d in (lang_future_date(meta, lg) for lg in f.get("evidence", {}).get("langs") or ["de"]) if d]
+        if dates:
+            return max(dates)
+    return meta.get("future_date", "")
 
 
 def finding_dates(is_ref_like: bool, dst_meta: dict, src_meta: dict) -> tuple[str, str]:
@@ -981,6 +1008,7 @@ def main():
     }
     df.check_trilingual_parity(post_by_lang_parity, post_faults)
     df.check_wording_and_outdated(post_de, post_lookups, catalog, post_faults)
+    df.check_repealed_act_citations(post_by_lang, post_faults)
 
     post_keys = {fault_key(f) for f in post_faults}
 
@@ -1035,6 +1063,10 @@ def main():
         src_end = src_meta.get("date_end", "") or ""
         is_ref_like = (f["family"] == "reference" or f["kind"] == "brokenIngress")
         dst_fdate, src_fdate = finding_dates(is_ref_like, dst_meta, src_meta)
+        if f["kind"] == "refToRepealedAct":
+            # read in every language, not only German: the finding takes effect with the earliest text that has it
+            langs = ev.get("langs") or ["de"]
+            dst_fdate = src_fdate = min((lang_future_date(src_meta, lg) for lg in langs), default=src_fdate) or src_fdate
 
         if (
             is_ref_like
@@ -1165,7 +1197,7 @@ def main():
                 "site": f["site"],
                 "art_eid": f.get("art_eid", ""),
                 "detail": f["detail"],
-                "future_date": catalog["active_by_sr"].get(f["sr"], {}).get("future_date", ""),
+                "future_date": resolved_date(f, catalog["active_by_sr"].get(f["sr"], {})),
                 "fedlex": canonical_fedlex_url(
                     catalog["active_by_sr"].get(f["sr"], {}), f.get("art_eid", "")
                 ),
