@@ -404,7 +404,7 @@ def instances : List Instance := [
   ⟨"SR 831.441.1 (BVV 2) Art. 5: minimum coordinated salary (previous)", .de, "2027-01-01", .linear 3780 1 8 30240⟩,
   ⟨"SR 831.441.1 (BVV 2) Art. 5: minimum coordinated salary", .de, "2027-01-01", .linear 3840 1 8 30720⟩,
   ⟨"SR 831.441.1 (BVV 2) Art. 5: entry threshold (previous)", .fr, "2027-01-01", .linear 22680 3 4 30240⟩,
-  ⟨"SR 831.441.1 (BVV 2) Art. 5: entry threshold", .fr, "2027-01-01", .linear 2026 3 4 30720⟩,
+  ⟨"SR 831.441.1 (BVV 2) Art. 5: entry threshold", .fr, "2027-01-01", .linear 23040 3 4 30720⟩,
   ⟨"SR 831.441.1 (BVV 2) Art. 5: coordination deduction (previous)", .fr, "2027-01-01", .linear 26460 7 8 30240⟩,
   ⟨"SR 831.441.1 (BVV 2) Art. 5: coordination deduction", .fr, "2027-01-01", .linear 26880 7 8 30720⟩,
   ⟨"SR 831.441.1 (BVV 2) Art. 5: upper limit (previous)", .fr, "2027-01-01", .linear 90720 3 1 30240⟩,
@@ -568,7 +568,7 @@ def instances : List Instance := [
 theorem instances_count : instances.length = 549 := by decide
 
 theorem violations_exact : violations instances = [
-  ("SR 831.441.1 (BVV 2) Art. 5: entry threshold", .fr, "2027-01-01")
+
 ] := by decide
 
 end ChLaw.Formulas.Amounts

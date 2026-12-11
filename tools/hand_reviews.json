@@ -5201,5 +5201,50 @@
   "verdict": "known",
   "significance": "minor",
   "note": "Fedlex footnotes the citation of BankG Art. 23sexies: 'Dieser Art. ist aufgehoben. Siehe heute: Art. 42 FINMAG.'"
+ },
+ {
+  "scope": "upcoming",
+  "kind": "danglingRef",
+  "site": "SR 172.220.113.40 Art. 32 Abs. 4",
+  "detail": "Cites 'Artikel 41c–41e' -> SR 172.220.113 Art. 41c, which does not exist in SR 172.220.113 (PVO-ETH).",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+ },
+ {
+  "scope": "upcoming",
+  "kind": "danglingRef",
+  "site": "SR 172.220.113.40 Art. 32 Abs. 4",
+  "detail": "Cites 'Art. 42d PVO-ETH' -> SR 172.220.113 Art. 42d, which does not exist in SR 172.220.113 (PVO-ETH).",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+ },
+ {
+  "scope": "upcoming",
+  "kind": "danglingRef",
+  "site": "SR 172.220.113.40 Art. 32 Abs. 4",
+  "detail": "Cites 'Art. 42g PVO-ETH' -> SR 172.220.113 Art. 42g, which does not exist in SR 172.220.113 (PVO-ETH).",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+ },
+ {
+  "scope": "upcoming",
+  "kind": "danglingRef",
+  "site": "SR 172.220.113.40 Art. 32c Abs. 1",
+  "detail": "Cites 'Artikel 41f und 47a PVO-ETH' -> SR 172.220.113 Art. 41f, which does not exist in SR 172.220.113 (PVO-ETH).",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+ },
+ {
+  "scope": "upcoming",
+  "kind": "danglingRef",
+  "site": "SR 832.112.31 Art. 4 Abs. a",
+  "detail": "Cites 'Artikel 62 Absatz 1 Buchstabe b KVV' -> subdivision '1/b' does not exist in SR 832.102 Art. 62.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "KLV Art. 4 let. a (2027, DE/FR/IT) still bases the chiropractors' analyses on Art. 62 al. 1 let. b KVV, but from 1 Jan 2027 (AS/RO/RU 2026 725) KVV Art. 62 has no let. b in al. 1; the rule is now in Art. 62 al. 2 let. a."
  }
 ]

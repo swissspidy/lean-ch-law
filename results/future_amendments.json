@@ -1,21 +1,22 @@
 {
-  "ref_date": "2026-12-08",
-  "acts_with_future_de": 214,
-  "acts_with_future_trilingual": 212,
-  "total_added_arts": 179,
+  "ref_date": "2026-12-11",
+  "acts_with_future_de": 223,
+  "acts_with_future_trilingual": 221,
+  "total_added_arts": 187,
   "total_repealed_arts": 38,
-  "total_modified_arts": 782,
-  "introduced_faults_count": 42,
+  "total_modified_arts": 827,
+  "introduced_faults_count": 48,
   "excluded_sunsetting_callers": 10,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 28,
+  "resolved_faults_count": 30,
   "introduced_by_kind": {
     "brokenIngress": 4,
-    "danglingRef": 5,
+    "danglingRef": 10,
     "designationGap": 1,
     "duplicateDesignation": 1,
-    "labelMarkupDefect": 4,
-    "refToInactive": 11,
+    "labelMarkupDefect": 5,
+    "punctuation": 1,
+    "refToInactive": 10,
     "trilingualArtMissing": 7,
     "trilingualRefMismatch": 5,
     "trilingualSubMismatch": 4
@@ -23,14 +24,14 @@
   "resolved_by_kind": {
     "danglingRef": 3,
     "labelMarkupDefect": 11,
-    "refToInactive": 9,
+    "refToInactive": 10,
     "trilingualArtMissing": 1,
-    "trilingualRefMismatch": 1,
+    "trilingualRefMismatch": 2,
     "trilingualSubMismatch": 3
   },
   "cross_act_unmodified_callers": 9,
   "cross_act_breakages": 9,
-  "cross_act_total": 17,
+  "cross_act_total": 21,
   "lean_verified_cases": [
     {
       "sr": "172.220.111.3",
@@ -87,21 +88,21 @@
       "unmodified_cross_act_count": 0
     },
     {
-      "sr": "741.013",
-      "abbr": "SKV",
-      "effective": "2027-01-01",
-      "kind": "catches_breakage",
-      "count": 1,
-      "cross_act_count": 1,
-      "unmodified_cross_act_count": 0
-    },
-    {
       "sr": "824.0",
       "abbr": "ZDG",
       "effective": "2027-01-01",
       "kind": "catches_breakage",
       "count": 2,
       "cross_act_count": 2,
+      "unmodified_cross_act_count": 0
+    },
+    {
+      "sr": "832.102",
+      "abbr": "KVV",
+      "effective": "2027-01-01",
+      "kind": "catches_breakage",
+      "count": 1,
+      "cross_act_count": 1,
       "unmodified_cross_act_count": 0
     },
     {
@@ -262,6 +263,82 @@
       "review_note": "New BPV Art. 63e Abs. 3 (AS 2026 101, DE/FR/IT) cites 'Abs. 1bis Bst. d', copied from old Art. 88f; the 'hohe Belastung' criterion is now Art. 63e Abs. 2 Bst. d."
     },
     {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "extracted",
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "dst_sr": "172.220.113",
+      "site": "SR 172.220.113.40 Art. 32 Abs. 4",
+      "art_eid": "art_32",
+      "detail": "Cites 'Artikel 41c–41e' -> SR 172.220.113 Art. 41c, which does not exist in SR 172.220.113 (PVO-ETH).",
+      "quote": "Auf die berufliche Vorsorge finden die Artikel 41c–41e, und 42a–42k PVO-ETH Anwendung, mit Ausnahme der Bestimmungen über den für die Versicherung massgebenden Lohn (Art. 42d PVO-ETH) und über die Vorsorgepläne (Art. 42g",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_32",
+      "review": "false_positive",
+      "significance": "none",
+      "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "extracted",
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "dst_sr": "172.220.113",
+      "site": "SR 172.220.113.40 Art. 32 Abs. 4",
+      "art_eid": "art_32",
+      "detail": "Cites 'Art. 42d PVO-ETH' -> SR 172.220.113 Art. 42d, which does not exist in SR 172.220.113 (PVO-ETH).",
+      "quote": "Auf die berufliche Vorsorge finden die Artikel 41c–41e, und 42a–42k PVO-ETH Anwendung, mit Ausnahme der Bestimmungen über den für die Versicherung massgebenden Lohn (Art. 42d PVO-ETH) und über die Vorsorgepläne (Art. 42g",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_32",
+      "review": "false_positive",
+      "significance": "none",
+      "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "extracted",
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "dst_sr": "172.220.113",
+      "site": "SR 172.220.113.40 Art. 32 Abs. 4",
+      "art_eid": "art_32",
+      "detail": "Cites 'Art. 42g PVO-ETH' -> SR 172.220.113 Art. 42g, which does not exist in SR 172.220.113 (PVO-ETH).",
+      "quote": "Auf die berufliche Vorsorge finden die Artikel 41c–41e, und 42a–42k PVO-ETH Anwendung, mit Ausnahme der Bestimmungen über den für die Versicherung massgebenden Lohn (Art. 42d PVO-ETH) und über die Vorsorgepläne (Art. 42g",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_32",
+      "review": "false_positive",
+      "significance": "none",
+      "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "extracted",
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "dst_sr": "172.220.113",
+      "site": "SR 172.220.113.40 Art. 32c Abs. 1",
+      "art_eid": "art_32_c",
+      "detail": "Cites 'Artikel 41f und 47a PVO-ETH' -> SR 172.220.113 Art. 41f, which does not exist in SR 172.220.113 (PVO-ETH).",
+      "quote": "Die Artikel 41f und 47a PVO-ETH sind sinngemäss anwendbar.",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_32_c",
+      "review": "false_positive",
+      "significance": "none",
+      "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
+    },
+    {
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -313,7 +390,7 @@
       "detail": "Cites 'Art. 34a Abs. 1 Bst. a CO2-Gesetz' -> SR 641.71 Art. 34a, which is repealed.",
       "quote": "folgende Massnahmen im Rahmen von Projekten zur direkten Nutzung der Geothermie für die Wärmebereitstellung (Art. 34a Abs. 1 Bst. a CO2-Gesetz), die die Anforderungen nach Anhang 12 erfüllen:",
       "impact_type": "cross_act_unmodified_caller",
-      "src_date_end": "2026-12-31",
+      "src_date_end": "2030-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112",
       "review": "confirmed",
@@ -372,31 +449,12 @@
       "detail": "Cites 'Artikel 12 Absatz 1bis der Energieverordnu' -> subdivision '1bis' does not exist in SR 730.01 Art. 12.",
       "quote": "mit Abnahme des Herkunftsnachweises im Falle von Photovoltaikanlagen ohne Eigenverbrauch mit einer Leistung von mindestens 100 kW und weniger als 150 kW: maximal die anrechenbaren Kosten nach Ziffer 1, oder, falls die Mi",
       "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
+      "src_date_end": "2030-12-31",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/226/de#art_4",
       "review": "confirmed",
       "significance": "minor",
       "review_note": "StromVV Art. 4 Abs. 3 Bst. e Ziff. 1bis (DE/FR/IT) cites minimum tariff in EnV Art. 12 Abs. 1bis; from 1.1.2027 it is EnV Art. 12a (AS 2026 298) and Art. 12 has no Abs. 1bis."
-    },
-    {
-      "kind": "refToInactive",
-      "family": "reference",
-      "basis": "proved",
-      "sr": "741.013.1",
-      "abbr": "VSKV-ASTRA",
-      "dst_sr": "741.013",
-      "site": "SR 741.013.1 Art. 37 Abs. 1",
-      "art_eid": "art_37",
-      "detail": "Cites 'Art. 47 Abs. 1 SKV' -> SR 741.013 Art. 47und48, which is repealed.",
-      "quote": "Die Kantone übermitteln an die zentrale Datenbank des ASTRA (Art. 47 Abs. 1 SKV):",
-      "impact_type": "modified_act",
-      "src_date_end": "2026-12-31",
-      "future_date": "2027-01-01",
-      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37",
-      "review": "confirmed",
-      "significance": "minor",
-      "review_note": "VSKV-ASTRA Art. 37 Abs. 1 cites SKV Art. 47 Abs. 1 and Art. 44 Abs. 1 Bst. a-e; from 1.1.2027 SKV Art. 47-48 are repealed and Art. 44 just refers to the ISKV (AS 2026 723)."
     },
     {
       "kind": "refToInactive",
@@ -477,6 +535,25 @@
       "review": "confirmed",
       "significance": "minor",
       "review_note": "SR 824.095 Art. 4 Bst. f Ziff. 3, inserted by V of 19.6.2026 in force 1.1.2027 (AS 2026 392), covers 'Finanzhilfen nach Art. 47 ZDG', repealed the same day (AS 2026 393)."
+    },
+    {
+      "kind": "danglingRef",
+      "family": "reference",
+      "basis": "proved",
+      "sr": "832.112.31",
+      "abbr": "KLV",
+      "dst_sr": "832.102",
+      "site": "SR 832.112.31 Art. 4 Abs. a",
+      "art_eid": "art_4",
+      "detail": "Cites 'Artikel 62 Absatz 1 Buchstabe b KVV' -> subdivision '1/b' does not exist in SR 832.102 Art. 62.",
+      "quote": "Analysen: die Analysen sind gestützt auf Artikel 62 Absatz 1 Buchstabe b KVV in der Analysenliste separat bezeichnet;",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_4",
+      "review": "confirmed",
+      "significance": "minor",
+      "review_note": "KLV Art. 4 let. a (2027, DE/FR/IT) still bases the chiropractors' analyses on Art. 62 al. 1 let. b KVV, but from 1 Jan 2027 (AS/RO/RU 2026 725) KVV Art. 62 has no let. b in al. 1; the rule is now in Art. 62 al. 2 let. a."
     },
     {
       "kind": "danglingRef",
@@ -715,6 +792,27 @@
       "review_note": "HKSV future IT lacks Art. 9c (transitional rule for 2024 amendment, delivery year 2025) and mislabels 9b with 9c’s footnote; present in DE/FR and today’s IT."
     },
     {
+      "kind": "labelMarkupDefect",
+      "family": "numbering",
+      "basis": "extracted",
+      "sr": "741.621",
+      "abbr": "SDR",
+      "dst_sr": "741.621",
+      "site": "SR 741.621 Art. 3 (f)",
+      "art_eid": "art_3",
+      "detail": "Subdivision label 'f' is used in ['de', 'it'] but not in ['fr'], while the text appears to be present in all three languages (and 1 other diverging subdivisions: g). Low severity: likely an editorial label or markup defect (empty, placeholder or mistyped number, or a label run into the text) rather than a difference in content; the label difference is a detector observation in the future text (not kernel-checked), the text match is a heuristic (equal number of text blocks, a label run into the text, or no shortfall in text length).",
+      "quote": "[DE]: ISKV für die Verordnung vom 25. November 2026 über das Informationssystem Strassenverkehrskontrollen;",
+      "impact_type": "modified_act",
+      "added_gaps": [
+        "f@fr",
+        "g@fr"
+      ],
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2002/685/de#art_3",
+      "review": "editorial"
+    },
+    {
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -940,6 +1038,23 @@
       "review_note": "IAMV Ingress cites BPG Art. 27 Abs. 5 und 6; Abs. 6 (retrieval procedure) is repealed from 1.1.2027 by BG of 20.6.2025 (AS 2026 96)."
     },
     {
+      "kind": "punctuation",
+      "family": "wording",
+      "basis": "extracted",
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "dst_sr": "172.220.113.40",
+      "site": "SR 172.220.113.40 Art. 13",
+      "art_eid": "art_13",
+      "detail": "Unbalanced parentheses in official normative text.",
+      "quote": "Der ETH-Rat kann das Arbeitsverhältnis von Professorinnen und Professoren auf Antrag der Präsidentin oder des Präsidenten der ETH im Sinne von Artikel 10 Absatz 3 BPG unter Einhaltung einer Kündigungsfrist von sechs Mona",
+      "impact_type": "modified_act",
+      "src_date_end": "2026-12-31",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_13",
+      "review": "editorial"
+    },
+    {
       "kind": "brokenIngress",
       "family": "outdated",
       "basis": "mechanical",
@@ -1122,6 +1237,17 @@
     {
       "kind": "refToInactive",
       "family": "reference",
+      "sr": "941.204.1",
+      "abbr": "MeAV-EJPD",
+      "site": "SR 941.204.1 Art. 5",
+      "art_eid": "art_5",
+      "detail": "Inline footnote cites SR 817.06, which is officially repealed in Fedlex.",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/608/de#art_5"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
       "sr": "956.122",
       "abbr": "FINMA-GebV",
       "site": "SR 956.122 Art. 3 Abs. 1/a",
@@ -1129,6 +1255,17 @@
       "detail": "Cites 'Art. 15 Abs. 2 Bst. a FINMAG' -> subdivision '2/a' in SR 956.1 Art. 15 is repealed.",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/749/de#art_3"
+    },
+    {
+      "kind": "trilingualRefMismatch",
+      "family": "parity",
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "site": "SR 172.220.113.40 Art. 32",
+      "art_eid": "art_32",
+      "detail": "Cross-references diverge (FR differs from DE+IT): DE=['16', '17', '18', '19', '22', '42a', '47a', '60b'], FR=['16', '17', '18', '19', '22c', '42a', '47a', '60b'], IT=['16', '17', '18', '19', '22', '42a', '47a', '60b'] (missing=['22'], extra=['22c']).",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_32"
     },
     {
       "kind": "labelMarkupDefect",
@@ -1312,7 +1449,7 @@
       "sr": "101",
       "abbr": "BV",
       "title_de": "Bundesverfassung der Schweizerischen Eidgenossenschaft vom 18. April 1999",
-      "current_date": "2024-03-03",
+      "current_date": "2026-03-08",
       "future_date": "2029-01-01",
       "langs_available": [
         "de",
@@ -1818,6 +1955,31 @@
         "43"
       ],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2005/764/de"
+    },
+    {
+      "sr": "172.220.113.40",
+      "abbr": "",
+      "title_de": "Verordnung des ETH-Rates vom 18. September 2003 über die Professorinnen und Professoren der Eidgenössischen Technischen Hochschulen (Professorenverordnung ETH)",
+      "current_date": "2023-09-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 3,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 8,
+      "added_subs": 0,
+      "repealed_subs": 2,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [
+        "32a",
+        "32b",
+        "32c"
+      ],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de"
     },
     {
       "sr": "172.220.114",
@@ -3724,9 +3886,9 @@
       "added_arts": 0,
       "repealed_arts": 1,
       "removed_arts": 2,
-      "modified_arts": 2,
+      "modified_arts": 1,
       "added_subs": 0,
-      "repealed_subs": 1,
+      "repealed_subs": 0,
       "sample_repealed_arts": [
         "26abis"
       ],
@@ -3770,9 +3932,9 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 1,
-      "added_subs": 0,
-      "repealed_subs": 0,
+      "modified_arts": 4,
+      "added_subs": 2,
+      "repealed_subs": 4,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de"
@@ -3824,10 +3986,10 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de"
     },
     {
-      "sr": "741.58",
-      "abbr": "IVZV",
-      "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Verkehrszulassung (IVZV)",
-      "current_date": "2026-01-01",
+      "sr": "741.57",
+      "abbr": "ISUV",
+      "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Strassenverkehrsunfälle (ISUV)",
+      "current_date": "2025-06-01",
       "future_date": "2027-01-01",
       "langs_available": [
         "de",
@@ -3838,10 +4000,34 @@
       "repealed_arts": 0,
       "removed_arts": 0,
       "modified_arts": 1,
-      "added_subs": 0,
+      "added_subs": 1,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/782/de"
+    },
+    {
+      "sr": "741.58",
+      "abbr": "IVZV",
+      "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Verkehrszulassung (IVZV)",
+      "current_date": "2026-01-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 2,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 2,
+      "added_subs": 1,
+      "repealed_subs": 0,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [
+        "5bis",
+        "8bis"
+      ],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2018/783/de"
     },
     {
@@ -3858,8 +4044,8 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 0,
-      "added_subs": 0,
+      "modified_arts": 3,
+      "added_subs": 2,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
@@ -3906,6 +4092,27 @@
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/785/de"
+    },
+    {
+      "sr": "744.103",
+      "abbr": "STUV",
+      "title_de": "Verordnung vom 2. September 2015 über die Strassentransportunternehmen (STUV)",
+      "current_date": "2025-05-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 0,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 1,
+      "added_subs": 1,
+      "repealed_subs": 0,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/597/de"
     },
     {
       "sr": "783.0",
@@ -4168,6 +4375,27 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1988/1931_1931_1931/de"
     },
     {
+      "sr": "814.018",
+      "abbr": "VOCV",
+      "title_de": "Verordnung vom 12. November 1997 über die Lenkungsabgabe auf flüchtigen organischen Verbindungen (VOCV)",
+      "current_date": "2026-06-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 0,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 1,
+      "added_subs": 0,
+      "repealed_subs": 0,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1997/2972_2972_2972/de"
+    },
+    {
       "sr": "814.201",
       "abbr": "GSchV",
       "title_de": "Gewässerschutzverordnung vom 28. Oktober 1998 (GSchV)",
@@ -4369,6 +4597,27 @@
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2015/892/de"
+    },
+    {
+      "sr": "822.221",
+      "abbr": "ARV 1",
+      "title_de": "Verordnung vom 19. Juni 1995 über die Arbeits- und Ruhezeit der berufsmässigen Motorfahrzeugführer und -führerinnen (Chauffeurverordnung, ARV 1)",
+      "current_date": "2026-10-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 0,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 1,
+      "added_subs": 0,
+      "repealed_subs": 0,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4031_4031_4031/de"
     },
     {
       "sr": "824.0",
@@ -4610,8 +4859,8 @@
       "added_arts": 2,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 4,
-      "added_subs": 1,
+      "modified_arts": 6,
+      "added_subs": 3,
       "repealed_subs": 0,
       "sample_repealed_arts": [],
       "sample_added_arts": [
@@ -4634,9 +4883,9 @@
       "added_arts": 0,
       "repealed_arts": 0,
       "removed_arts": 0,
-      "modified_arts": 4,
+      "modified_arts": 6,
       "added_subs": 1,
-      "repealed_subs": 0,
+      "repealed_subs": 2,
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1961/29_29_29/de"
@@ -4852,6 +5101,51 @@
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de"
+    },
+    {
+      "sr": "832.10",
+      "abbr": "KVG",
+      "title_de": "Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG)",
+      "current_date": "2026-07-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 0,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 13,
+      "added_subs": 19,
+      "repealed_subs": 4,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de"
+    },
+    {
+      "sr": "832.102",
+      "abbr": "KVV",
+      "title_de": "Verordnung vom 27. Juni 1995 über die Krankenversicherung (KVV)",
+      "current_date": "2026-10-22",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 2,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 6,
+      "added_subs": 17,
+      "repealed_subs": 22,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [
+        "35b",
+        "35c"
+      ],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de"
     },
     {
       "sr": "832.106",
@@ -5788,6 +6082,27 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/314/de"
     },
     {
+      "sr": "941.204.1",
+      "abbr": "MeAV-EJPD",
+      "title_de": "Verordnung des EJPD vom 10. September 2012 über die Mengenangabe im Offenverkauf und auf Fertigpackungen (MeAV-EJPD)",
+      "current_date": "2025-01-01",
+      "future_date": "2027-01-01",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 0,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 2,
+      "added_subs": 1,
+      "repealed_subs": 0,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/608/de"
+    },
+    {
       "sr": "941.27",
       "abbr": "EIMG",
       "title_de": "Bundesgesetz vom 17. Juni 2011 über das Eidgenössische Institut für Metrologie (EIMG)",
@@ -5893,6 +6208,29 @@
       "sample_repealed_arts": [],
       "sample_added_arts": [],
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/352/de"
+    },
+    {
+      "sr": "946.231.149.82",
+      "abbr": "",
+      "title_de": "Verordnung vom 30. März 2011 über Massnahmen gegenüber Libyen",
+      "current_date": "2025-08-20",
+      "future_date": "2026-12-12",
+      "langs_available": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "added_arts": 1,
+      "repealed_arts": 0,
+      "removed_arts": 0,
+      "modified_arts": 2,
+      "added_subs": 4,
+      "repealed_subs": 0,
+      "sample_repealed_arts": [],
+      "sample_added_arts": [
+        "4a"
+      ],
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2011/203/de"
     },
     {
       "sr": "946.513.8",
@@ -6095,32 +6433,31 @@
   ],
   "repeal_impact": {
     "summary": {
-      "repealed_targets": 398,
+      "repealed_targets": 431,
       "repealed_articles": 67,
-      "repealed_subdivisions": 331,
-      "target_acts": 76,
-      "targets_with_inbound": 52,
-      "impacted_provisions": 105,
-      "impacted_source_provisions": 98,
-      "breaks_source_provisions": 18,
+      "repealed_subdivisions": 364,
+      "target_acts": 81,
+      "targets_with_inbound": 59,
+      "impacted_provisions": 114,
+      "impacted_source_provisions": 107,
+      "breaks_source_provisions": 21,
       "by_via": {
-        "citation": 99,
+        "citation": 108,
         "ingress": 6
       },
       "by_status": {
-        "breaks": 20,
-        "caller_amended_text_unpublished": 2,
+        "breaks": 22,
         "caller_expires_first": 13,
-        "caller_updated": 60,
-        "stale_basis": 4,
+        "caller_updated": 70,
+        "stale_basis": 3,
         "transitional_savings": 6
       },
-      "breaks": 20,
+      "breaks": 22,
       "breaks_cross_act": 18,
       "ingress_loses_all_bases": 1,
-      "breaks_caught_by_lint": 16,
+      "breaks_caught_by_lint": 18,
       "breaks_not_caught_by_lint": 4,
-      "lean_theorems": 74
+      "lean_theorems": 79
     },
     "targets": [
       {
@@ -6129,6 +6466,14 @@
         "abbr": "",
         "future_date": "2027-01-01",
         "impacted": 6,
+        "breaks": 2
+      },
+      {
+        "target": "SR 641.71 Art. 34a",
+        "sr": "641.71",
+        "abbr": "",
+        "future_date": "2027-01-01",
+        "impacted": 5,
         "breaks": 2
       },
       {
@@ -6151,14 +6496,6 @@
         "target": "SR 730.01 Art. 12 Abs. 1bis",
         "sr": "730.01",
         "abbr": "EnV",
-        "future_date": "2027-01-01",
-        "impacted": 2,
-        "breaks": 2
-      },
-      {
-        "target": "SR 741.013 Art. 44 Abs. 1",
-        "sr": "741.013",
-        "abbr": "SKV",
         "future_date": "2027-01-01",
         "impacted": 2,
         "breaks": 2
@@ -6212,17 +6549,33 @@
         "breaks": 1
       },
       {
-        "target": "SR 741.013 Art. 44 Abs. 1/d",
-        "sr": "741.013",
-        "abbr": "SKV",
+        "target": "SR 832.102 Art. 33 Abs. b",
+        "sr": "832.102",
+        "abbr": "KVV",
         "future_date": "2027-01-01",
         "impacted": 1,
         "breaks": 1
       },
       {
-        "target": "SR 741.013 Art. 47",
-        "sr": "741.013",
-        "abbr": "SKV",
+        "target": "SR 832.102 Art. 33 Abs. d",
+        "sr": "832.102",
+        "abbr": "KVV",
+        "future_date": "2027-01-01",
+        "impacted": 1,
+        "breaks": 1
+      },
+      {
+        "target": "SR 832.102 Art. 33 Abs. e",
+        "sr": "832.102",
+        "abbr": "KVV",
+        "future_date": "2027-01-01",
+        "impacted": 1,
+        "breaks": 1
+      },
+      {
+        "target": "SR 832.102 Art. 62 Abs. 1/b",
+        "sr": "832.102",
+        "abbr": "KVV",
         "future_date": "2027-01-01",
         "impacted": 1,
         "breaks": 1
@@ -6253,14 +6606,6 @@
       },
       {
         "target": "SR 641.71 Art. 34",
-        "sr": "641.71",
-        "abbr": "",
-        "future_date": "2027-01-01",
-        "impacted": 5,
-        "breaks": 0
-      },
-      {
-        "target": "SR 641.71 Art. 34a",
         "sr": "641.71",
         "abbr": "",
         "future_date": "2027-01-01",
@@ -6316,6 +6661,14 @@
         "breaks": 0
       },
       {
+        "target": "SR 832.102 Art. 62 Abs. 1/a",
+        "sr": "832.102",
+        "abbr": "KVV",
+        "future_date": "2027-01-01",
+        "impacted": 3,
+        "breaks": 0
+      },
+      {
         "target": "SR 172.220.1 Art. 27 Abs. 6",
         "sr": "172.220.1",
         "abbr": "BPG",
@@ -6351,6 +6704,14 @@
         "target": "SR 420.231 Art. 34",
         "sr": "420.231",
         "abbr": "",
+        "future_date": "2027-01-01",
+        "impacted": 2,
+        "breaks": 0
+      },
+      {
+        "target": "SR 741.013 Art. 44 Abs. 1",
+        "sr": "741.013",
+        "abbr": "SKV",
         "future_date": "2027-01-01",
         "impacted": 2,
         "breaks": 0
@@ -6476,6 +6837,14 @@
         "breaks": 0
       },
       {
+        "target": "SR 741.013 Art. 44 Abs. 1/d",
+        "sr": "741.013",
+        "abbr": "SKV",
+        "future_date": "2027-01-01",
+        "impacted": 1,
+        "breaks": 0
+      },
+      {
         "target": "SR 741.013 Art. 44 Abs. 2",
         "sr": "741.013",
         "abbr": "SKV",
@@ -6487,6 +6856,30 @@
         "target": "SR 741.013 Art. 46",
         "sr": "741.013",
         "abbr": "SKV",
+        "future_date": "2027-01-01",
+        "impacted": 1,
+        "breaks": 0
+      },
+      {
+        "target": "SR 741.013 Art. 47",
+        "sr": "741.013",
+        "abbr": "SKV",
+        "future_date": "2027-01-01",
+        "impacted": 1,
+        "breaks": 0
+      },
+      {
+        "target": "SR 741.013.1 Art. 37 Abs. 1",
+        "sr": "741.013.1",
+        "abbr": "VSKV-ASTRA",
+        "future_date": "2027-01-01",
+        "impacted": 1,
+        "breaks": 0
+      },
+      {
+        "target": "SR 832.102 Art. 28 Abs. 1bis",
+        "sr": "832.102",
+        "abbr": "KVV",
         "future_date": "2027-01-01",
         "impacted": 1,
         "breaks": 0
@@ -6682,6 +7075,40 @@
         "via": "citation",
         "status": "breaks",
         "status_date": "",
+        "src_sr": "641.711",
+        "src_abbr": "",
+        "src_site": "SR 641.711 Art. 112 Abs. a",
+        "src_path": "a",
+        "src_eid": "art_112",
+        "dst_sr": "641.71",
+        "dst_abbr": "",
+        "target": "SR 641.71 Art. 34a",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": true,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
+      },
+      {
+        "via": "citation",
+        "status": "breaks",
+        "status_date": "",
+        "src_sr": "641.711",
+        "src_abbr": "",
+        "src_site": "SR 641.711 Art. 112 Abs. b",
+        "src_path": "b",
+        "src_eid": "art_112",
+        "dst_sr": "641.71",
+        "dst_abbr": "",
+        "target": "SR 641.71 Art. 34a",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": true,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
+      },
+      {
+        "via": "citation",
+        "status": "breaks",
+        "status_date": "",
         "src_sr": "730.03",
         "src_abbr": "EnFV",
         "src_site": "SR 730.03 Art. 30aquinquies Abs. 6",
@@ -6728,74 +7155,6 @@
         "same_act": false,
         "caught_by_lint": true,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/766/de#art_30_a_quinquies"
-      },
-      {
-        "via": "citation",
-        "status": "breaks",
-        "status_date": "",
-        "src_sr": "741.013.1",
-        "src_abbr": "VSKV-ASTRA",
-        "src_site": "SR 741.013.1 Art. 37 Abs. 1/a",
-        "src_path": "1/a",
-        "src_eid": "art_37",
-        "dst_sr": "741.013",
-        "dst_abbr": "SKV",
-        "target": "SR 741.013 Art. 44 Abs. 1",
-        "future_date": "2027-01-01",
-        "same_act": false,
-        "caught_by_lint": false,
-        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
-      },
-      {
-        "via": "citation",
-        "status": "breaks",
-        "status_date": "",
-        "src_sr": "741.013.1",
-        "src_abbr": "VSKV-ASTRA",
-        "src_site": "SR 741.013.1 Art. 37 Abs. 1/b",
-        "src_path": "1/b",
-        "src_eid": "art_37",
-        "dst_sr": "741.013",
-        "dst_abbr": "SKV",
-        "target": "SR 741.013 Art. 44 Abs. 1",
-        "future_date": "2027-01-01",
-        "same_act": false,
-        "caught_by_lint": false,
-        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
-      },
-      {
-        "via": "citation",
-        "status": "breaks",
-        "status_date": "",
-        "src_sr": "741.013.1",
-        "src_abbr": "VSKV-ASTRA",
-        "src_site": "SR 741.013.1 Art. 37 Abs. 1/b",
-        "src_path": "1/b",
-        "src_eid": "art_37",
-        "dst_sr": "741.013",
-        "dst_abbr": "SKV",
-        "target": "SR 741.013 Art. 44 Abs. 1/d",
-        "future_date": "2027-01-01",
-        "same_act": false,
-        "caught_by_lint": false,
-        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
-      },
-      {
-        "via": "citation",
-        "status": "breaks",
-        "status_date": "",
-        "src_sr": "741.013.1",
-        "src_abbr": "VSKV-ASTRA",
-        "src_site": "SR 741.013.1 Art. 37 Abs. 1",
-        "src_path": "1",
-        "src_eid": "art_37",
-        "dst_sr": "741.013",
-        "dst_abbr": "SKV",
-        "target": "SR 741.013 Art. 47",
-        "future_date": "2027-01-01",
-        "same_act": false,
-        "caught_by_lint": true,
-        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
       },
       {
         "via": "citation",
@@ -6864,6 +7223,74 @@
         "same_act": false,
         "caught_by_lint": true,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2024/595/de#art_4"
+      },
+      {
+        "via": "citation",
+        "status": "breaks",
+        "status_date": "",
+        "src_sr": "832.112.31",
+        "src_abbr": "KLV",
+        "src_site": "SR 832.112.31 Art. 7 Abs. 1",
+        "src_path": "1",
+        "src_eid": "art_7",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 33 Abs. b",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_7"
+      },
+      {
+        "via": "citation",
+        "status": "breaks",
+        "status_date": "",
+        "src_sr": "832.102",
+        "src_abbr": "KVV",
+        "src_site": "SR 832.102 Art. 71a Abs. 1/c",
+        "src_path": "1/c",
+        "src_eid": "art_71_a",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 33 Abs. d",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_71_a"
+      },
+      {
+        "via": "citation",
+        "status": "breaks",
+        "status_date": "",
+        "src_sr": "832.102",
+        "src_abbr": "KVV",
+        "src_site": "SR 832.102 Art. 37f Abs. 1",
+        "src_path": "1",
+        "src_eid": "art_37_f",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 33 Abs. e",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_37_f"
+      },
+      {
+        "via": "citation",
+        "status": "breaks",
+        "status_date": "",
+        "src_sr": "832.112.31",
+        "src_abbr": "KLV",
+        "src_site": "SR 832.112.31 Art. 4 Abs. a",
+        "src_path": "a",
+        "src_eid": "art_4",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 62 Abs. 1/b",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": true,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_4"
       },
       {
         "via": "citation",
@@ -7993,40 +8420,6 @@
       },
       {
         "via": "citation",
-        "status": "caller_amended_text_unpublished",
-        "status_date": "2027-01-01",
-        "src_sr": "641.711",
-        "src_abbr": "",
-        "src_site": "SR 641.711 Art. 112 Abs. a",
-        "src_path": "a",
-        "src_eid": "art_112",
-        "dst_sr": "641.71",
-        "dst_abbr": "",
-        "target": "SR 641.71 Art. 34a",
-        "future_date": "2027-01-01",
-        "same_act": false,
-        "caught_by_lint": true,
-        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
-      },
-      {
-        "via": "citation",
-        "status": "caller_amended_text_unpublished",
-        "status_date": "2027-01-01",
-        "src_sr": "641.711",
-        "src_abbr": "",
-        "src_site": "SR 641.711 Art. 112 Abs. b",
-        "src_path": "b",
-        "src_eid": "art_112",
-        "dst_sr": "641.71",
-        "dst_abbr": "",
-        "target": "SR 641.71 Art. 34a",
-        "future_date": "2027-01-01",
-        "same_act": false,
-        "caught_by_lint": true,
-        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112"
-      },
-      {
-        "via": "citation",
         "status": "transitional_savings",
         "status_date": "",
         "src_sr": "730.01",
@@ -8043,9 +8436,60 @@
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/763/de#art_54_d"
       },
       {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "741.013.1",
+        "src_abbr": "VSKV-ASTRA",
+        "src_site": "SR 741.013.1 Art. 37 Abs. 1/a",
+        "src_path": "1/a",
+        "src_eid": "art_37",
+        "dst_sr": "741.013",
+        "dst_abbr": "SKV",
+        "target": "SR 741.013 Art. 44 Abs. 1",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "741.013.1",
+        "src_abbr": "VSKV-ASTRA",
+        "src_site": "SR 741.013.1 Art. 37 Abs. 1/b",
+        "src_path": "1/b",
+        "src_eid": "art_37",
+        "dst_sr": "741.013",
+        "dst_abbr": "SKV",
+        "target": "SR 741.013 Art. 44 Abs. 1",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "741.013.1",
+        "src_abbr": "VSKV-ASTRA",
+        "src_site": "SR 741.013.1 Art. 37 Abs. 1/b",
+        "src_path": "1/b",
+        "src_eid": "art_37",
+        "dst_sr": "741.013",
+        "dst_abbr": "SKV",
+        "target": "SR 741.013 Art. 44 Abs. 1/d",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
+      },
+      {
         "via": "ingress",
-        "status": "stale_basis",
-        "status_date": "",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
         "src_sr": "741.013.1",
         "src_abbr": "VSKV-ASTRA",
         "src_site": "SR 741.013.1 Ingress",
@@ -8055,8 +8499,8 @@
         "target": "SR 741.013 Art. 44 Abs. 2",
         "future_date": "2027-01-01",
         "same_act": false,
-        "other_live_bases": 9,
-        "other_live_bases_at_repeal": 9,
+        "other_live_bases": 10,
+        "other_live_bases_at_repeal": 10,
         "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de"
       },
@@ -8076,6 +8520,23 @@
         "same_act": true,
         "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/296/de#art_47"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "741.013.1",
+        "src_abbr": "VSKV-ASTRA",
+        "src_site": "SR 741.013.1 Art. 37 Abs. 1",
+        "src_path": "1",
+        "src_eid": "art_37",
+        "dst_sr": "741.013",
+        "dst_abbr": "SKV",
+        "target": "SR 741.013 Art. 47",
+        "future_date": "2027-01-01",
+        "same_act": false,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
       },
       {
         "via": "citation",
@@ -8132,6 +8593,23 @@
         "via": "citation",
         "status": "caller_updated",
         "status_date": "2027-01-01",
+        "src_sr": "741.013.1",
+        "src_abbr": "VSKV-ASTRA",
+        "src_site": "SR 741.013.1 Art. 37 Abs. 2",
+        "src_path": "2",
+        "src_eid": "art_37",
+        "dst_sr": "741.013.1",
+        "dst_abbr": "VSKV-ASTRA",
+        "target": "SR 741.013.1 Art. 37 Abs. 1",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/2008/352/de#art_37"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
         "src_sr": "824.0",
         "src_abbr": "ZDG",
         "src_site": "SR 824.0 Art. 46 Abs. 3/c",
@@ -8161,6 +8639,74 @@
         "same_act": false,
         "caught_by_lint": false,
         "fedlex": "https://www.fedlex.admin.ch/eli/cc/1996/2685_2685_2685/de#art_89"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "832.102",
+        "src_abbr": "KVV",
+        "src_site": "SR 832.102 Art. 28 Abs. 9",
+        "src_path": "9",
+        "src_eid": "art_28",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 28 Abs. 1bis",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_28"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "832.102",
+        "src_abbr": "KVV",
+        "src_site": "SR 832.102 Art. 54 Abs. 1/a/1",
+        "src_path": "1/a/1",
+        "src_eid": "art_54",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 62 Abs. 1/a",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_54"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "832.102",
+        "src_abbr": "KVV",
+        "src_site": "SR 832.102 Art. 54 Abs. 1/b",
+        "src_path": "1/b",
+        "src_eid": "art_54",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 62 Abs. 1/a",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_54"
+      },
+      {
+        "via": "citation",
+        "status": "caller_updated",
+        "status_date": "2027-01-01",
+        "src_sr": "832.102",
+        "src_abbr": "KVV",
+        "src_site": "SR 832.102 Art. 54 Abs. 1/c",
+        "src_path": "1/c",
+        "src_eid": "art_54",
+        "dst_sr": "832.102",
+        "dst_abbr": "KVV",
+        "target": "SR 832.102 Art. 62 Abs. 1/a",
+        "future_date": "2027-01-01",
+        "same_act": true,
+        "caught_by_lint": false,
+        "fedlex": "https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_54"
       },
       {
         "via": "citation",
@@ -8334,13 +8880,13 @@
       }
     ]
   },
-  "elapsed_sec": 74.44,
+  "elapsed_sec": 83.17,
   "introduced_by_review": {
     "confirmed": 36,
     "known": 0,
     "not_an_error": 1,
-    "false_positive": 1,
-    "editorial": 4,
+    "false_positive": 5,
+    "editorial": 6,
     "lead": 0
   }
 }

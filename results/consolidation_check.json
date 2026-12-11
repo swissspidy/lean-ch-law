@@ -85,20 +85,7 @@
     "it": 4
    },
    "global_replacement": [],
-   "findings": [
-    {
-     "kind": "notApplied",
-     "lang": "fr",
-     "art": "5",
-     "path": "p",
-     "expected": "4ca01d672b",
-     "actual": "79773d85fb",
-     "oc": "eli/oc/2026/547",
-     "ref": "Art. 5 Adaptation à l'AVS",
-     "text": "Les montants-limites fixés aux art. 2, 7, 8et 46 LPP sont adaptés comme suit: Anciens montants Francs Nouveaux montants Francs 22680 23040 26460 26880 90720 92160 3780 3840",
-     "got": "Les montants-limites fixés aux art. 2, 7, 8et 46 LPP sont adaptés comme suit: Anciens montants Francs Nouveaux montants Francs 22680 2026 26460 26880 90720 92160 3780 3840"
-    }
-   ]
+   "findings": []
   },
   {
    "sr": "173.32",

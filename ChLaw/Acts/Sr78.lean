@@ -3150,7 +3150,7 @@ def a_784_106_6 : Art :=
   { id := "SR 784.106 Art. 6", sr := "784.106", num := "6", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
 
 def a_784_106_7 : Art :=
-  { id := "SR 784.106 Art. 7", sr := "784.106", num := "7", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce)] }
+  { id := "SR 784.106 Art. 7", sr := "784.106", num := "7", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce)] }
 
 def a_784_106_8 : Art :=
   { id := "SR 784.106 Art. 8", sr := "784.106", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }

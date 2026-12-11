@@ -9633,6 +9633,53 @@ def a_916_443_112_22 : Art :=
 
 def idx_sr_916_443_112 : ActIndex := { sr := "916.443.112", articles := ["1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "21", "21a", "22", "3", "3a", "3b", "4", "5", "6", "7", "8", "9"] }
 
+def a_916_443_116_1 : Art :=
+  { id := "SR 916.443.116 Art. 1", sr := "916.443.116", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
+
+def a_916_443_116_2 : Art :=
+  { id := "SR 916.443.116 Art. 2", sr := "916.443.116", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_916_443_116_3 : Art :=
+  { id := "SR 916.443.116 Art. 3", sr := "916.443.116", num := "3", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
+
+def a_916_443_116_4 : Art :=
+  { id := "SR 916.443.116 Art. 4", sr := "916.443.116", num := "4", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+
+def a_916_443_116_5 : Art :=
+  { id := "SR 916.443.116 Art. 5", sr := "916.443.116", num := "5", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
+
+def a_916_443_116_6 : Art :=
+  { id := "SR 916.443.116 Art. 6", sr := "916.443.116", num := "6", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
+
+def a_916_443_116_7 : Art :=
+  { id := "SR 916.443.116 Art. 7", sr := "916.443.116", num := "7", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/c/1", .inForce), ("4/c/2", .inForce)] }
+
+def a_916_443_116_8 : Art :=
+  { id := "SR 916.443.116 Art. 8", sr := "916.443.116", num := "8", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+
+def a_916_443_116_9 : Art :=
+  { id := "SR 916.443.116 Art. 9", sr := "916.443.116", num := "9", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
+
+def a_916_443_116_10 : Art :=
+  { id := "SR 916.443.116 Art. 10", sr := "916.443.116", num := "10", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+
+def a_916_443_116_11 : Art :=
+  { id := "SR 916.443.116 Art. 11", sr := "916.443.116", num := "11", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce)] }
+
+def a_916_443_116_12 : Art :=
+  { id := "SR 916.443.116 Art. 12", sr := "916.443.116", num := "12", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce)] }
+
+def a_916_443_116_13 : Art :=
+  { id := "SR 916.443.116 Art. 13", sr := "916.443.116", num := "13", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
+
+def a_916_443_116_14 : Art :=
+  { id := "SR 916.443.116 Art. 14", sr := "916.443.116", num := "14", lang := .de, status := .inForce, parsedSubs := false, subs := [] }
+
+def a_916_443_116_15 : Art :=
+  { id := "SR 916.443.116 Art. 15", sr := "916.443.116", num := "15", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] }
+
+def idx_sr_916_443_116 : ActIndex := { sr := "916.443.116", articles := ["1", "10", "11", "12", "13", "14", "15", "2", "3", "4", "5", "6", "7", "8", "9"] }
+
 def a_916_443_14_1 : Art :=
   { id := "SR 916.443.14 Art. 1", sr := "916.443.14", num := "1", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce)] }
 
