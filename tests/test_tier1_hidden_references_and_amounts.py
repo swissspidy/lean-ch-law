@@ -297,3 +297,27 @@ def test_italian_note_is_dropped_only_at_the_citation_german_gives_a_repealed_sr
     faults2 = [dict(faults[0])]
     detect_faults.check_repealed_act_citations(docs2, faults2)
     assert not [f for f in faults2 if f["kind"] == "refToRepealedAct"], faults2
+
+
+def test_note_naming_another_act_of_the_same_date_is_not_stale(tmp_path: Path):
+    """The successor is an ordinance adopted the same day as the law cited: the law is still repealed."""
+    note = ("<authorialNote><p>[RO 1995 1469]. Voir actuellement l’O du 20 juin 2014 (RS 817.02).</p>"
+            "</authorialNote>")
+    docs = _parse(tmp_path, {"fr": [f"Dans le cadre de la loi du 20 juin 2014 sur les denrées alimentaires{note}."]})
+    assert len(_repealed_act_faults(docs)) == 1
+
+
+def test_shifted_paragraph_labels_are_not_compared_paragraph_by_paragraph(tmp_path: Path):
+    """IT numbers the same three paragraphs 2, 3, 4: paths 2 and 3 hold different paragraphs."""
+    texts = {
+        "de": ["Die Frist beträgt zwei Jahre.", "Sie beträgt zehn Jahre.", "Sie beträgt zwanzig Jahre."],
+        "fr": ["Le délai est de deux ans.", "Il est de dix ans.", "Il est de vingt ans."],
+    }
+    docs = _parse(tmp_path, texts)
+    body = "".join(make_para_xml("art_9", str(i), t) for i, t in enumerate(
+        ["Il termine è di due anni.", "È di dieci anni.", "È di venti anni."], start=2))
+    xml = make_akn_xml(sr=SR, lang="it", articles_xml=make_article_xml("art_9", "<b>Art. 9</b>", body_xml=body))
+    p = tmp_path / f"{SR}_it.xml"
+    p.write_text(xml, encoding="utf-8")
+    docs["it"][SR] = parse_akn.parse_xml_file(p, SR, "it", {}, {})
+    assert _num_faults(docs) == []

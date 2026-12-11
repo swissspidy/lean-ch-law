@@ -1838,6 +1838,33 @@ def _names_successor(note: str) -> bool:
     return bool(m and _SUCCESSOR_TARGET_RE.search(note, m.end()))
 
 
+# the kind of act, so that a successor of another kind adopted on the same day is not taken for the act cited
+_ACT_KIND_RE = [
+    ("law", re.compile(r"\b(?:Bundesgesetz\w*|Gesetz\w*|BG|loi|LF|L|legge)\b")),
+    ("ordinance", re.compile(r"\b(?:\w*[Vv]erordnung\w*|V|ordonnance|O|ordinanza)\b")),
+    ("decree", re.compile(r"\b(?:Bundesbeschluss\w*|BB|arrêté|AF|decreto|DF)\b")),
+]
+
+
+def _act_kind(text: str) -> str | None:
+    hits = [(m.start(), k) for k, rx in _ACT_KIND_RE if (m := rx.search(text))]
+    return min(hits)[1] if hits else None
+
+
+def _successor_is_cited_act(mention: str, note: str, cited: set[tuple[int, int, int]]) -> bool:
+    """The footnote's successor is the very act cited (a stale note): it names a successor of the same date and,
+    where both can be told, of the same kind (TSG Art. 3a FR: 'loi du 20 juin 2014' with 'Voir actuellement la L
+    du 20 juin 2014')."""
+    m = _SUCCESSOR_NOTE_RE.search(note)
+    if not m:
+        return False
+    succ = note[m.end():]
+    if not cited & _act_dates(succ):
+        return False
+    k_cited, k_succ = _act_kind(mention), _act_kind(succ)
+    return k_cited is None or k_succ is None or k_cited == k_succ
+
+
 _AMEND_OR_REPEAL_VERB_RE = re.compile(
     r"\b(?:wird|werden)\s+(?:wie\s+folgt\s+)?(?:aufgehoben|geändert|ersetzt)|"
     r"\b(?:est|sont)\s+(?:abrogée?s?|modifiée?s?|remplacée?s?)|\bmodifiée?s?\s+comme\s+suit|"
@@ -1934,7 +1961,7 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     # the footnote's successor is the very act cited: the text is current, only the note is stale
                     # (TSG Art. 3a FR cites the Foodstuffs Act of 20 June 2014, with the 1992 act's repeal note)
                     close = n["note"].find("]")
-                    if cited and close >= 0 and cited & _act_dates(n["note"][close + 1:]):
+                    if cited and close >= 0 and _successor_is_cited_act(pre[m.start():], n["note"], cited):
                         continue
                     key = (sr, a.get("part", ""), a["num"])
                     if lang != "de" and cited and cited & sr_repealed_dates.get(key, set()):
@@ -2264,7 +2291,9 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     faults.append(_num_fault(unit, verdict, None, art_texts))
                     art_hit = True
                     break
-            if not art_hit and open_units:
+            # paragraph by paragraph only where the labels line up: a shifted numbering (IT 2,3,4 for DE/FR 1,2,3)
+            # would compare different paragraphs
+            if not art_hit and open_units and not has_sub_label_shift:
                 common_paths = sorted(set(art_q["de"]) & set(art_q["fr"]) & set(art_q["it"]), key=_natural_path_key)
                 for sp in common_paths:
                     p_txts = {
