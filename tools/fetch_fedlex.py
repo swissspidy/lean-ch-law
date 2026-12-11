@@ -266,9 +266,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT ?dateApp ?dateEnd ?xmlUrl WHERE {{
   ?cons jolux:isMemberOf <{uri}> .
   ?cons jolux:dateApplicability ?dateApp .
-  FILTER(?dateApp <= "{ref_date}"^^xsd:date)
   OPTIONAL {{ ?cons jolux:dateEndApplicability ?dateEnd }}
-  FILTER(!BOUND(?dateEnd) || ?dateEnd >= "{ref_date}"^^xsd:date)
   ?cons jolux:isRealizedBy ?expr .
   ?expr jolux:language <{lang_code_to_uri[lang_code]}> .
   ?expr jolux:isEmbodiedBy ?manif .
@@ -276,19 +274,17 @@ SELECT DISTINCT ?dateApp ?dateEnd ?xmlUrl WHERE {{
   ?manif jolux:isExemplifiedBy ?xmlUrl .
 }}
 """
-            # Under load the endpoint can answer this query with no rows and no error, too (seen
-            # for SR 672.946.3 and SR 196.127.85), so an empty answer is asked again a few times
-            # before the gap is accepted.
-            rows = []
             try:
-                for attempt in range(3):
-                    rows = sparql(q_one, timeout=60)
-                    if rows:
-                        break
-                    time.sleep(2 * (attempt + 1))
+                rows = sparql(q_one, timeout=60)
             except Exception as e:  # keep the catalog build going; the gap stays visible in stats
                 print(f"       ! {act['sr']} {lang_code}: {e}", flush=True)
                 continue
+            # The applicability window is checked here, not in SPARQL: with the date FILTERs in this
+            # query the endpoint returns no rows for some acts whose consolidation is applicable
+            # (SR 672.946.3, 196.127.85, 823.111.3, 832.112.51, 916.443.116 on 2026-12-11), although
+            # the same comparison is true when selected on its own.
+            rows = [r for r in rows if r["dateApp"][:10] <= ref_date
+                    and (not r.get("dateEnd") or r["dateEnd"][:10] >= ref_date)]
             if not rows:
                 print(f"       - {act['sr']} {lang_code}: no current XML", flush=True)
             best = None
