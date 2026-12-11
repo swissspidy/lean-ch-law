@@ -23,11 +23,12 @@ REVIEW_FILES = [ROOT / p for p in cq.REVIEW_FILES]
 
 @pytest.fixture
 def tiny_corpus(tmp_path, monkeypatch):
-    """One act, SR 999.1, in German (live and upcoming) and French (live)."""
+    """One act, SR 999.1, in German (live and upcoming), French and Italian (live); no catalog."""
     art1 = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=(
         make_para_xml("art_1", "1", "Die Frist beträgt <i>zehn</i> Tage<authorialNote><p>Fassung gemäss Ziff. I "
                                     "der V vom 1. Jan. 2020 (AS 2020 1).</p></authorialNote> ab Zustellung.")
-        + make_para_xml("art_1", "2", "Die Gebühr beträgt 40 Franken.")))
+        + make_para_xml("art_1", "2", "Die Gebühr beträgt 40 Franken.")
+        + make_para_xml("art_1", "3", "Die Busse beträgt höchstens 123 040 Franken oder 5 Tagessätze.")))
     art2 = make_article_xml("art_2", "<b>Art. 2</b>", body_xml=make_para_xml("art_2", "1", "Aufgehoben."))
     art1_fr = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml(
         "art_1", "1", "Le délai est de dix jours à compter de la notification de l’autorité."))
@@ -36,15 +37,20 @@ def tiny_corpus(tmp_path, monkeypatch):
     files = {("xml", "de"): make_akn_xml(articles_xml=art1 + art2, preamble_xml="<p>gestützt auf Artikel 9 X,</p>",
                                          sr="999.1"),
              ("xml", "fr"): make_akn_xml(articles_xml=art1_fr, lang="fr", sr="999.1"),
+             ("xml", "it"): make_akn_xml(articles_xml=make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml(
+                 "art_1", "1", "Il termine è di dieci giorni.")), lang="it", sr="999.1"),
              ("xml_future", "de"): make_akn_xml(articles_xml=art1_up, sr="999.1")}
     for (d, lang), xml in files.items():
         p = tmp_path / d / lang / "999.1.xml"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(xml, encoding="utf-8")
     monkeypatch.setattr(cq, "VERSIONS", (("live", tmp_path / "xml"), ("upcoming", tmp_path / "xml_future")))
+    monkeypatch.setattr(cq, "DATA", tmp_path)
     cq.load_act.cache_clear()
+    cq.catalog_acts.cache_clear()
     yield tmp_path
     cq.load_act.cache_clear()
+    cq.catalog_acts.cache_clear()
 
 
 @pytest.mark.corpus_free
@@ -139,7 +145,8 @@ def test_committed_quote_report_is_clean():
 
 @pytest.mark.corpus_free
 def test_every_confirmed_substantive_finding_quotes_fedlex():
-    """A substantive finding is shown with Fedlex text: quotes of its own, or those of the verified case listing it."""
+    """A substantive finding is shown with Fedlex text: quotes of its own, or the checked quotes of the verified case
+    listing it (a case shown only as a summary does not count)."""
     cases = json.loads((ROOT / cq.FEATURED_FILE).read_text(encoding="utf-8"))
     in_case = cq.case_findings(cases)
     for path in REVIEW_FILES:
@@ -168,6 +175,80 @@ def test_marked_text_must_stay_absent(tiny_corpus):
              {"source": "s", "id": "c", "lang": "de", "srs": ["999.1"], "text": "Art. 1 → Art. 2", "status": "summary"},
              {"source": "s", "id": "d", "lang": "de", "srs": ["999.1"], "text": "Die Frist beträgt elf Tage"}]
     assert [r["ok"] for r in cq.check(items)] == [True, False, True, False]
+
+
+@pytest.mark.corpus_free
+def test_numbers_are_not_cut_out_of_larger_numbers(tiny_corpus):
+    assert cq.find("höchstens 123 040 Franken", "de", "999.1", "art_1")
+    assert cq.find("23 040 Franken", "de", "999.1") is None  # inside 123 040
+    assert cq.find("040 Franken", "de", "999.1") is None  # the tail of a grouped number
+    assert cq.find("höchstens 123", "de", "999.1") is None  # its head
+    assert cq.find("0 Franken", "de", "999.1") is None  # inside 40
+    assert cq.find("oder 5 Tagessätze", "de", "999.1", "art_1")
+    assert cq.find("Die Busse beträgt … 040 Franken", "de", "999.1") is None  # also after an elision
+
+
+@pytest.mark.corpus_free
+def test_a_quote_may_name_a_paragraph(tiny_corpus):
+    assert cq.find("Die Gebühr beträgt 40 Franken.", "de", "999.1", "art_1/para_2") == {"version": "live",
+                                                                                         "eid": "art_1/para_2"}
+    assert cq.find("Die Gebühr beträgt 40 Franken.", "de", "999.1", "art_1/para_1") is None
+    assert cq.find("Die Gebühr beträgt 40 Franken.", "de", "999.1")["eid"] == "art_1"  # the article, not para
+
+
+@pytest.mark.corpus_free
+def test_unreadable_source_fails_instead_of_proving_absence(tiny_corpus):
+    """A missing act cannot show that a marked text is absent, nor that a quote is not in it."""
+    items = [{"source": "s", "id": "a", "lang": "de", "srs": ["999.2"], "text": "irgendwas", "status": "superseded"},
+             {"source": "s", "id": "b", "lang": "de", "srs": ["999.2"], "text": "irgendwas"},
+             {"source": "s", "id": "c", "lang": "de", "srs": ["999.1"], "text": "Die Frist beträgt elf Tage",
+              "status": "superseded"}]
+    res = cq.check(items)
+    assert [r["ok"] for r in res] == [False, False, True]
+    assert res[0]["unavailable"] == ["999.2 live"] and res[2]["unavailable"] == []
+
+
+@pytest.mark.corpus_free
+def test_xml_from_a_url_the_catalog_no_longer_lists_is_ignored(tiny_corpus):
+    (tiny_corpus / "catalog.json").write_text(json.dumps({"active_by_sr": {"999.1": {
+        "xml": {"de": "https://fedlex/live-de"}, "future_xml": {"de": "https://fedlex/future-de-new"}}}}))
+    (tiny_corpus / "xml/de/999.1.xml.url").write_text("https://fedlex/live-de")
+    (tiny_corpus / "xml_future/de/999.1.xml.url").write_text("https://fedlex/future-de-old")
+    cq.catalog_acts.cache_clear()
+    assert cq.find("Die Frist beträgt zehn Tage", "de", "999.1")  # live file matches its marker
+    assert cq.find("Die Frist beträgt zwanzig Tage.", "de", "999.1") is None  # stale scheduled text
+    # ... and as the catalog still lists a scheduled text, its absence is reported, not taken as proof
+    [r] = cq.check([{"source": "s", "id": "a", "lang": "de", "srs": ["999.1"], "text": "gibt es nicht",
+                     "status": "superseded"}])
+    assert not r["ok"] and r["unavailable"] == ["999.1 upcoming"]
+
+
+@pytest.mark.corpus_free
+def test_summary_case_is_no_evidence():
+    quoted = {"id": "A", "where": "live", "de": "x", "findings": ["SR 1 Art. 1"]}
+    summary = {"id": "B", "where": "upcoming", "de": "Art. 1 → Art. 2", "findings": ["SR 2 Art. 1"],
+               "quote_status": {"de": {"status": "summary", "note": "n"}}}
+    assert cq.case_findings([quoted, summary]) == {("live", "SR 1 Art. 1")}
+
+
+@pytest.mark.corpus_free
+def test_harvest_without_apply_prints_proposals_and_writes_nothing(tiny_corpus, monkeypatch, capsys):
+    reviews = [{"scope": "live", "kind": "k", "site": "SR 999.1 Art. 1", "verdict": "confirmed",
+                "significance": "minor", "note": "DE says 'Die Gebühr beträgt 40 Franken' and 'zehn Wochen'."}]
+    path = tiny_corpus / "r.json"
+    path.write_text(json.dumps(reviews, ensure_ascii=False, indent=1), encoding="utf-8")
+    before = path.read_text(encoding="utf-8")
+    monkeypatch.setattr(cq, "ROOT", tiny_corpus)
+    monkeypatch.setattr(cq, "REVIEW_FILES", ("r.json",))
+    assert cq.harvest(apply=False) == 0
+    out = capsys.readouterr().out
+    assert ('proposed [r.json] SR 999.1 Art. 1 (k): {"lang": "de", "sr": "999.1", "eid": "art_1", '
+            '"text": "Die Gebühr beträgt 40 Franken"}') in out
+    assert "not located [r.json] SR 999.1 Art. 1 (k): 'zehn Wochen'" in out
+    assert path.read_text(encoding="utf-8") == before
+    assert cq.harvest(apply=True) == 0
+    assert json.loads(path.read_text(encoding="utf-8"))[0]["quotes"] == [
+        {"lang": "de", "sr": "999.1", "eid": "art_1", "text": "Die Gebühr beträgt 40 Franken"}]
 
 
 def test_all_quotes_are_verbatim_fedlex_text():
