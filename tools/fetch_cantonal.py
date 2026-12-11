@@ -70,7 +70,7 @@ def cached_version_id(path: Path) -> int | None:
     try:
         tol = json.loads(path.read_text(encoding="utf-8"))["text_of_law"]
         return (tol.get("selected_version") or {}).get("structured_document_id")
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
 
 
@@ -93,10 +93,17 @@ def now_iso() -> str:
 
 def check_response(raw: dict, systematic_number: str) -> int | None:
     """The version id of a show_as_json response, after checking that it is the requested act."""
-    tol = raw["text_of_law"]
+    tol = raw.get("text_of_law") if isinstance(raw, dict) else None
+    if not isinstance(tol, dict):
+        raise ValueError("response has no text_of_law object")
     if tol.get("systematic_number") != systematic_number:
         raise ValueError(f"response is for {tol.get('systematic_number')!r}, not {systematic_number!r}")
-    return (tol.get("selected_version") or {}).get("structured_document_id")
+    version = tol.get("selected_version")
+    if version is None:
+        return None
+    if not isinstance(version, dict):
+        raise ValueError("selected_version is not an object")
+    return version.get("structured_document_id")
 
 
 def merge_fetch_meta(old: dict, results: list[dict]) -> dict:
@@ -106,6 +113,13 @@ def merge_fetch_meta(old: dict, results: list[dict]) -> dict:
     for r in results:
         cantons[r["canton"]] = r
     return {"cantons": [cantons[c] for c in sorted(cantons)]}
+
+
+def mark_started(old: dict, cantons: list[str], started_at: str) -> dict:
+    """Records for a run in progress: until a canton's fetch finishes, its data is a mix of old and new
+    files, so an interrupted run must not leave an earlier complete=true behind."""
+    started = [{"canton": c, "started_at": started_at, "complete": False} for c in cantons]
+    return merge_fetch_meta(old, started)
 
 
 def write_atomic(path: Path, data: bytes) -> None:
@@ -168,6 +182,19 @@ def main() -> int:
         print(f"Not a LexWork canton: {', '.join(unknown)}", file=sys.stderr)
         return 2
     out_root = Path(args.data_dir) / "cantonal" / "raw"
+    out_root.mkdir(parents=True, exist_ok=True)
+    meta_path = out_root / "_fetch.json"
+
+    def read_meta() -> dict:
+        try:
+            return json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def write_meta(meta: dict) -> None:
+        write_atomic(meta_path, json.dumps(meta, ensure_ascii=False, indent=1).encode("utf-8"))
+
+    write_meta(mark_started(read_meta(), cantons, now_iso()))
     results = []
     with cf.ThreadPoolExecutor(len(cantons)) as ex:
         futs = {ex.submit(fetch_canton, c, out_root, args.delay, args.limit): c for c in cantons}
@@ -179,13 +206,7 @@ def main() -> int:
                 s = {"canton": c, "error": str(e)[:300], "finished_at": now_iso(), "complete": False}
             results.append(s)
             print(json.dumps(s, ensure_ascii=False), flush=True)
-    meta_path = out_root / "_fetch.json"
-    try:
-        old = json.loads(meta_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        old = {}
-    meta = merge_fetch_meta(old, results)
-    write_atomic(meta_path, json.dumps(meta, ensure_ascii=False, indent=1).encode("utf-8"))
+    write_meta(merge_fetch_meta(read_meta(), results))
     return 1 if any("error" in s or s.get("failed") for s in results) else 0
 
 

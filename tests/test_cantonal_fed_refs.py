@@ -347,3 +347,34 @@ def test_fetch_records_merge_per_canton(tmp_path):
     recs = cf.fetch_records(tmp_path / "_fetch.json", ["AG", "BS", "ZG"])
     assert recs == {"AG": {"fetched_at": "t1", "complete": True}, "BS": {"fetched_at": "t2", "complete": False},
                     "ZG": {"fetched_at": "", "complete": False}}
+
+
+# --- second review round ---------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("clause, group, targets", [
+    ("gemäss Art. 3 Abs.2 lit.a TestG", "3 Abs.2 lit.a", [("3", "2/a", False)]),
+    ("nach Art. 7 Abs.1", "7 Abs.1", [("7", "1", False)]),
+])
+def test_abbreviated_subunit_without_space(clause, group, targets):
+    assert [g.group(1) for g in cf.attributed_groups(clause)] == [group]
+    assert cf.item_targets(group) == targets
+
+
+def test_abbreviation_followed_by_its_own_title_names_one_act():
+    assert [g.group(1) for g in cf.attributed_groups("gemäss Art. 4 TestG (Testgesetz)")] == ["4"]
+    # an abbreviation with its expansion, then another act: still two acts
+    assert cf.names_two_acts(" SchKG (Schuldbetreibungsgesetz) sind die Banken nach dem Bankengesetz")
+
+
+@pytest.mark.parametrize("raw", [{}, {"text_of_law": None}, {"text_of_law": []}, [],
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": []}}])
+def test_malformed_response_is_a_value_error(raw):
+    with pytest.raises(ValueError):
+        fc.check_response(raw, "100.1")
+
+
+def test_started_fetch_marks_cantons_incomplete():
+    old = {"cantons": [{"canton": "AG", "finished_at": "t1", "complete": True},
+                       {"canton": "BS", "finished_at": "t1", "complete": True}]}
+    meta = fc.mark_started(old, ["BS"], "t2")
+    assert [(c["canton"], c["complete"]) for c in meta["cantons"]] == [("AG", True), ("BS", False)]

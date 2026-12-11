@@ -6,8 +6,8 @@
  "totals": {
   "acts": 9917,
   "sr_footnotes": 9640,
-  "article_refs": 6117,
-  "ok": 5890,
+  "article_refs": 6119,
+  "ok": 5892,
   "predecessor": 319,
   "acts_without_text": 621,
   "outside_main": 52,
@@ -298,8 +298,8 @@
   "ZG": {
    "acts": 690,
    "sr_footnotes": 869,
-   "article_refs": 574,
-   "ok": 543,
+   "article_refs": 576,
+   "ok": 545,
    "acts_without_text": 60,
    "inactive_act": 22,
    "unknown_sr": 6,

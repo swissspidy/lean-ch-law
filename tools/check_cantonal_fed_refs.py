@@ -63,7 +63,8 @@ LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
 # 'Art. 52f bis' is Art. 52fbis, but 'Art. 8 bis 12' is the range Art. 8–12
 # 'Artikel 30 d' is Art. 30d: a lone letter after a space (not 'f.', not the start of a word)
 NUM = rf"\d+(?:[a-z]|\s[a-z](?![\w.]))?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
-SUBUNIT = r"(?:Abs\.|Absatz|Absätze|Ziff\.|Ziffern?|lit\.|Bst\.|Buchstaben?)(?![\w])"
+# abbreviations end in a dot and may run into the number ("Abs.2", "lit.a"); spelled-out labels are whole words
+SUBUNIT = r"(?:Abs\.|Ziff\.|lit\.|Bst\.|(?:Absatz|Absätze|Ziffern?|Buchstaben?)(?![\w]))"
 SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w]))*"
 ITEM = rf"{NUM}{SUB}(?:\s*(?:–|-|bis\s+(?:Art\.\s*)?(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
 CONN = r"\s*(?:,|und|sowie|bzw\.|oder)\s*(?:Art\.\s*)?"
@@ -121,12 +122,21 @@ ACT_WORD_RE = re.compile(r"(?:Bundes)?[Gg]esetz(?:es|buch)?\b|Verordnung\b|Regle
                          r"\w+(?:gesetz|verordnung)(?:es)?\b")
 
 
+OWN_EXPANSION_RE = re.compile(r"\s*\([^()]*\)")
+
+
 def names_two_acts(tail: str) -> bool:
     """'Art. 9 und 24 SchKG sind alle Bankinstitute, die dem Bundesgesetz über die Banken[1]': the group's own
     act is named by an abbreviation right after it, and the footnoted act only later. 'Art. 24 BankG[1]'
     and 'Art. 3 des Bundesgesetzes über Tests (Testgesetz, TestG)[1]' name one act."""
     m = ABBR_LEAD_RE.match(tail)
-    return bool(m and ACT_WORD_RE.search(tail[m.end():]))
+    if not m:
+        return False
+    rest = tail[m.end():]
+    expansion = OWN_EXPANSION_RE.match(rest)  # 'Art. 4 TestG (Testgesetz)[1]': the abbreviation's own title
+    if expansion:
+        rest = rest[expansion.end():]
+    return bool(ACT_WORD_RE.search(rest))
 
 
 def closes_parenthetical(tail: str) -> bool:
