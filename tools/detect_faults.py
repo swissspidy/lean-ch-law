@@ -1896,7 +1896,7 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
             "quote": " || ".join(f"[{l.upper()}]: {langs[l][0][:200]}" for l in ("de", "fr", "it") if l in langs),
             "detail": (
                 f"Cites the act '{mention[:120]}', which Fedlex's footnote marks as repealed "
-                f"('{note[:120]}'); languages: {', '.join(l.upper() for l in ('de', 'fr', 'it') if l in langs)}.{succ}"
+                f"('{note[:120]}'); footnote in that form in: {', '.join(l.upper() for l in ('de', 'fr', 'it') if l in langs)}.{succ}"
             ),
             "evidence": {"type": "mechanical", "rule": "repealed_act_footnote", "langs": sorted(langs), "successor": h["successor"]},
         })

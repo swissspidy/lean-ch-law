@@ -183,7 +183,13 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
                 nt = norm_ws("".join(e.itertext()))
                 if REPEALED_ACT_NOTE_RE.match(nt):
                     pre = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts)))
-                    out.append({"pre": pre[-300:], "note": nt[:400]})
+                    # The bracketed AS list can run to hundreds of characters; keep its start and all of
+                    # what follows it ("Siehe heute: …"), which says whether Fedlex names a successor.
+                    close = nt.find("]")
+                    head, tail = (nt[: close + 1], nt[close + 1 :]) if close >= 0 else (nt, "")
+                    if len(head) > 120:
+                        head = head[:100] + " … ]"
+                    out.append({"pre": pre[-300:], "note": (head + tail)[:500]})
                 if e.tail:
                     parts.append(e.tail)
                 return

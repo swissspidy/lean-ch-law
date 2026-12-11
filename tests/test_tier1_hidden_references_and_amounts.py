@@ -100,6 +100,21 @@ def test_act_cited_by_date_with_repealed_footnote_is_reported(tmp_path: Path):
     assert "Verordnung vom 19. Dezember 2001" in f["detail"] and "names a successor" in f["detail"]
 
 
+def test_successor_after_a_long_list_of_amendments_is_kept(tmp_path: Path):
+    """BPR Art. 83: the bracketed list of the old OG's amendments runs to hundreds of characters; the 'Siehe
+    heute' after it must survive, or the finding is wrongly said to name no successor."""
+    long_list = "; ".join(f"{1950 + i} {100 + i}" for i in range(60))
+    note = (f"<authorialNote><p>[BS 3 531; AS {long_list}]. Siehe heute: das Bundesgerichtsgesetz vom "
+            f"17. Juni 2005 (SR 173.110).</p></authorialNote>")
+    docs = _parse(tmp_path, {
+        "de": [f"Vorbehalten bleibt das Bundesrechtspflegegesetz vom 16. Dezember 1943{note}."],
+    })
+    stored = docs["de"][SR]["articles"][0]["repealed_act_notes"][0]["note"]
+    assert "Siehe heute" in stored and len(stored) <= 500
+    hits = _repealed_act_faults(docs)
+    assert len(hits) == 1 and hits[0]["evidence"]["successor"] is True, hits
+
+
 def test_deliberate_old_law_citation_is_not_reported(tmp_path: Path):
     docs = _parse(tmp_path, {
         "de": [f"Bewilligungen nach der bisherigen Verordnung vom 19. Dezember 2001{_repealed_note('AS')} bleiben gültig."],
