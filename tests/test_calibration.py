@@ -175,6 +175,18 @@ def test_runs_of_an_earlier_set_are_kept(tmp_path, monkeypatch):
     assert not list(tmp_path.glob("runs.json*.tmp"))
 
 
+def test_ledger_write_keeps_the_file_mode(tmp_path):
+    ledger = tmp_path / "runs.json"
+    ledger.write_text("[]")
+    ledger.chmod(0o644)
+    cal._write_atomic(ledger, "[1]\n")
+    assert ledger.read_text() == "[1]\n"
+    assert ledger.stat().st_mode & 0o777 == 0o644
+    fresh = tmp_path / "new.json"
+    cal._write_atomic(fresh, "[]\n")
+    assert fresh.stat().st_mode & 0o777 == cal._file_mode(tmp_path / "absent")  # 0666 less the umask
+
+
 @pytest.mark.skipif(not (cal.PARSED / "de").exists(), reason="needs the parsed corpus (data/parsed)")
 def test_planted_findings_are_false_in_fedlex():
     """Re-derive each planted claim's refutation from the parsed corpus, so a Fedlex change cannot make it true."""

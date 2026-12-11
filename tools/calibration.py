@@ -27,6 +27,7 @@ import json
 import os
 import random
 import re
+import stat
 import sys
 import tempfile
 from pathlib import Path
@@ -225,6 +226,16 @@ def prompt(batch: int) -> str:
     return PROMPT.format(root=ROOT, items=json.dumps(items, ensure_ascii=False, indent=1))
 
 
+def _file_mode(path: Path) -> int:
+    """The mode `path` has, or the one a plain new file would get (0666 less the umask)."""
+    try:
+        return stat.S_IMODE(os.stat(path).st_mode)
+    except FileNotFoundError:
+        umask = os.umask(0)
+        os.umask(umask)
+        return 0o666 & ~umask
+
+
 def _write_atomic(path: Path, text: str) -> None:
     """Write through a staging file of this run's own and an atomic replace: an interrupted write leaves the old
     ledger whole."""
@@ -232,6 +243,7 @@ def _write_atomic(path: Path, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(text)
+        os.chmod(tmp, _file_mode(path))  # mkstemp makes it owner-only; keep the ledger's own mode
         os.replace(tmp, path)
     except BaseException:
         if os.path.exists(tmp):
