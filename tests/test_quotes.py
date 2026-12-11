@@ -28,7 +28,8 @@ def tiny_corpus(tmp_path, monkeypatch):
         make_para_xml("art_1", "1", "Die Frist beträgt <i>zehn</i> Tage<authorialNote><p>Fassung gemäss Ziff. I "
                                     "der V vom 1. Jan. 2020 (AS 2020 1).</p></authorialNote> ab Zustellung.")
         + make_para_xml("art_1", "2", "Die Gebühr beträgt 40 Franken.")
-        + make_para_xml("art_1", "3", "Die Busse beträgt höchstens 123 040 Franken oder 5 Tagessätze.")))
+        + make_para_xml("art_1", "3", "Die Busse beträgt höchstens 123 040 Franken oder 5 Tagessätze.")
+        + make_para_xml("art_1", "4", "100 Franken werden zurückerstattet.")))
     art2 = make_article_xml("art_2", "<b>Art. 2</b>", body_xml=make_para_xml("art_2", "1", "Aufgehoben."))
     art1_fr = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml(
         "art_1", "1", "Le délai est de dix jours à compter de la notification de l’autorité."))
@@ -186,6 +187,10 @@ def test_numbers_are_not_cut_out_of_larger_numbers(tiny_corpus):
     assert cq.find("0 Franken", "de", "999.1") is None  # inside 40
     assert cq.find("oder 5 Tagessätze", "de", "999.1", "art_1")
     assert cq.find("Die Busse beträgt … 040 Franken", "de", "999.1") is None  # also after an elision
+    # a paragraph number is its own block: "4" + "100 Franken" is not the number 4 100
+    assert cq.find("100 Franken werden zurückerstattet.", "de", "999.1", "art_1/para_4")
+    assert cq.find("100 Franken werden", "de", "999.1")["eid"] == "art_1"
+    assert cq.find("4 100 Franken", "de", "999.1")  # across the block boundary, as before
 
 
 @pytest.mark.corpus_free

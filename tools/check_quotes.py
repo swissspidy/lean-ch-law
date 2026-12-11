@@ -78,6 +78,21 @@ def norm(s: str) -> str:
     return _SPACE_RE.sub(" ", s).strip()
 
 
+# In passage text a block boundary (between a paragraph number and its text, between table cells, ...) is kept as
+# BLOCK instead of a space, so that "1" + "100 Franken" is not read as the number 1 100. Matching treats it as a space.
+BLOCK = "\x00"
+_SPACE_CLASS = _SPACE_RE.pattern[1:-2]  # the characters inside [...] of _SPACE_RE
+_BLOCK_RUN_RE = re.compile(f"[{_SPACE_CLASS}\\x00]*\\x00[{_SPACE_CLASS}\\x00]*")
+
+
+def norm_blocks(s: str) -> str:
+    """norm(), keeping one BLOCK for any run of white space that contains a block boundary."""
+    s = unicodedata.normalize("NFC", s).translate(_TRANS)
+    s = _BLOCK_RUN_RE.sub(BLOCK, s.strip(" \x00\t\n\r"))
+    parts = s.split(BLOCK)
+    return BLOCK.join(_SPACE_RE.sub(" ", x).strip() for x in parts).strip(BLOCK)
+
+
 def pieces(quote: str) -> list[str]:
     """The verbatim pieces of a quotation: editor's remarks dropped, split at elisions and ' | ' joins."""
     q = _REMARK_RE.sub(" ", quote)
@@ -96,26 +111,26 @@ def _text(e: ET.Element, out: list[str], notes: list[str]) -> None:
         return
     block = e.tag.removeprefix(AKN) in BLOCK_TAGS
     if block:
-        out.append(" ")
+        out.append(BLOCK)
     if e.text:
         out.append(e.text)
     for c in e:
         _text(c, out, notes)
     if block:
-        out.append(" ")
+        out.append(BLOCK)
     if e.tail:
         out.append(e.tail)
 
 
 def passages(e: ET.Element) -> list[str]:
-    """The normalised main text of an element followed by each of its footnotes."""
+    """The normalised main text of an element followed by each of its footnotes (block boundaries as BLOCK)."""
     out: list[str] = []
     notes: list[str] = []
     for c in e:  # the element's own tail belongs to its parent
         _text(c, out, notes)
     if e.text:
         out.insert(0, e.text)
-    return [norm("".join(out))] + [norm(n) for n in notes]
+    return [norm_blocks("".join(out))] + [norm_blocks(n) for n in notes]
 
 
 def sr_file(sr: str) -> str:
@@ -172,7 +187,8 @@ _GROUP_SEP = " '"  # thousands separators after normalisation: 23 040, 23'040
 
 
 def _cuts_number(p: str, i: int, piece: str) -> bool:
-    """Whether `piece` at p[i:] starts or ends inside a larger number (23 040 in 123 040, 4 in 40, 23 in 23 040)."""
+    """Whether `piece` at p[i:] starts or ends inside a larger number (23 040 in 123 040, 4 in 40, 23 in 23 040).
+    A block boundary (BLOCK) is no thousands separator: "1" BLOCK "100 Franken" holds the number 100."""
     j = i + len(piece)
     if piece[0].isdigit() and i > 0:
         if p[i - 1].isdigit():
@@ -188,19 +204,21 @@ def _cuts_number(p: str, i: int, piece: str) -> bool:
     return False
 
 
-def _find_piece(p: str, piece: str, pos: int) -> int:
-    i = p.find(piece, pos)
+def _find_piece(p: str, flat: str, piece: str, pos: int) -> int:
+    """First match of `piece` in `flat` (the passage with BLOCK as space) from `pos` that cuts no number of `p`."""
+    i = flat.find(piece, pos)
     while i >= 0 and _cuts_number(p, i, piece):
-        i = p.find(piece, i + 1)
+        i = flat.find(piece, i + 1)
     return i
 
 
 def in_passages(ps: list[str], texts: list[str]) -> bool:
     """All pieces occur in order within one passage, none of them cut out of a larger number."""
     for p in texts:
+        flat = p.replace(BLOCK, " ")
         pos = 0
         for piece in ps:
-            i = _find_piece(p, piece, pos)
+            i = _find_piece(p, flat, piece, pos)
             if i < 0:
                 break
             pos = i + len(piece)
