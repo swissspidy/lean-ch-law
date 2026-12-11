@@ -9,7 +9,7 @@
   "of_each": 12,
   "passed": true,
   "quotes": 71,
-  "quotes_verbatim": 67,
+  "quotes_verbatim": 68,
   "findings_without_verbatim_quote": [
    "K13",
    "K17"
