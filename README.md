@@ -105,6 +105,24 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
   - **1 false positive:** the Covid-19 guarantee act (SR 951.26) Art. 26 orders rules only if the Federal Council uses an option it never used.
   - Limits: the check uses citations as a proxy for coverage. Rules placed in an ordinance that does not cite the statute look missing until reviewed. In the other direction it can miss gaps: an Ingress that names the statute as a whole, or cites its statute-wide implementing clause, counts as covering every order in the statute, so an order with no rule behind it never reaches review. Orders addressed to departments, offices or cantons are not checked.
 
+## Cantonal law (experimental)
+
+A first step beyond federal law: **cantonal citations of federal law**, in the 17 cantons that publish on the LexWork platform (AG, AI, AR, BL, BS, FR, GL, LU, NW, OW, SG, SH, SO, TG, UR, VS, ZG). All 17 serve the same JSON API, with each act as a tree of titles, articles, paragraphs and list items. [`tools/fetch_cantonal.py`](tools/fetch_cantonal.py) fetches the 9,917 acts in force (621 are published without a text tree, only as PDF). [`tools/parse_lexwork.py`](tools/parse_lexwork.py) parses the German text, and [`tools/check_cantonal_fed_refs.py`](tools/check_cantonal_fed_refs.py) resolves citations whose footnote names the federal act by its SR number (9,640 such footnotes, 6,119 article references) against the federal model. It skips footnotes that name several SR numbers, references to an annex, and SR numbers whose federal act has no parsed text (only the act's status is checked then).
+
+**Status: unreviewed candidates.** [`results/cantonal_fed_refs.json`](results/cantonal_fed_refs.json) lists 743 of them (cantonal snapshot 2026-12-11, federal snapshot `2026-12-11`). None has been reviewed one by one, and none is in the explorer or the Lean corpus. A first read of 40 drawn at random found 31 that look real, 3 false positives and 6 unclear, so expect roughly one in five to fall away on review.
+
+| Kind | Candidates | What it means |
+|---|---:|---|
+| `cantonalPredecessorAct` | 318 | The clause dates the act differently from the act that holds the SR number today. SR numbers are reused (SR 235.1 was the Data Protection Act of 1992 and is the one of 2020; SR 173.110 was the OG of 1943 and is the BGG of 2005), so the cantonal act mostly still cites the repealed predecessor. A few are a wrong date in the cantonal text. |
+| `cantonalRefToInactive` | 169 | The cited federal article or paragraph is repealed (e.g. Art. 50e Abs. 3 AHVG, Art. 339 StGB, the expired articles of the Covid-19 Act). |
+| `cantonalRefToInactiveAct` | 163 | The footnote's SR number belongs to a repealed act (e.g. the Ordnungsbussengesetz of 1970, the Zivilstandsverordnung of 2004). |
+| `cantonalDanglingRef` | 54 | The cited article or paragraph does not exist in the federal act. |
+| `cantonalRefToUnknownSr` | 39 | The footnote's SR number does not exist: a typo (SR 842.31 for the Asylum Act 142.31, SR 931.101 for the AHVV 831.101). Footnotes that cite an SR chapter for a whole field of law (SR 923, "Bundesgesetzgebung über die Fischerei") are not counted. |
+
+Each candidate records the canton, act, provision, citing clause and LexWork link. It is flagged `acknowledged` when the footnote itself says the act was replaced or repealed (12), and `transitional` when it sits under a transitional or final heading (9). Two Fedlex statuses are counted but not reported: an act that Fedlex lists as not yet in force (17 citations, mostly intercantonal concordats concluded decades ago, such as the arbitration concordat SR 279), and an article scheduled to be replaced by a new version.
+
+**Not covered yet**: citations without an SR footnote (UR, AI and VS mostly cite in the text; FR and VS give titles and dates rather than SR numbers), citations of cantonal law, the French texts of FR and VS, the PDF-only acts, and the cantons not on LexWork (BE, GE, GR, JU, NE, SZ, TI, VD, ZH).
+
 ## Architecture
 
 1. **Lean 4 Kernel (`ChLaw/Kernel/`)**:
@@ -132,6 +150,7 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
    - `emit_lean.py`: Sharded Lean 4 module generator with duplicate-key and clean-path assertions.
    - `audit.sh`: Zero-`sorry` / zero-`native_decide` static audit, full `lake build`, import parity, `#print axioms`, and JSON ↔ Lean count parity.
    - `mutate_test.py`: Proof mutation test harness covering Refs, Faults, `Upcoming.lean`, and standalone kernel invariant probes.
+   - `fetch_cantonal.py`, `parse_lexwork.py` & `check_cantonal_fed_refs.py` (experimental): fetch the acts in force of the 17 cantons on LexWork through its JSON API, parse them (German only for now), and check their citations of federal law against the federal model; see [Cantonal law (experimental)](#cantonal-law-experimental).
    - `export_results.py` & `build_explorer.py`: CSV/JSON exporter (tags every finding with its review verdict from `tools/hand_reviews.json`, or as already known or editorial; loads the verified cases from `tools/featured_cases.json` and checks their ELIs against `data/catalog.json`) and GitHub Pages explorer (`docs/index.html` + `docs/data/*`) generator. The explorer's stylesheet, `docs/assets/explorer.css`, is built from `tools/explorer.css` with Tailwind CSS (`npm run build:css`, configured in `tailwind.config.js`); CI checks that the committed copy is current.
 
 ## Reproducing
@@ -162,6 +181,11 @@ python3 tools/check_formulas.py
 #     --harvest prints the `quotes` it would add from the quoted fragments of review notes, --harvest --apply writes them
 python3 tools/check_quotes.py
 
+# 3d. Experimental: cantonal citations of federal law (17 LexWork cantons; the fetch pauses
+#     1 s between requests to each host and takes a few hours; needs data/parsed/de from step 2).
+#     Each step exits non-zero on a failed act; rerun the fetch (it only refetches what is missing) before going on
+python3 tools/fetch_cantonal.py && python3 tools/parse_lexwork.py && python3 tools/check_cantonal_fed_refs.py
+
 # 4. Generate Lean 4 modules and verify every proof with Lean 4's kernel
 python3 tools/emit_lean.py
 bash tools/audit.sh
@@ -183,7 +207,7 @@ CI (`.github/workflows/ci.yml`) runs the Lean build, audit, mutation harness, an
 
 ## Source Data & Disclaimer
 
-All statutory text and metadata come directly from the official Swiss federal publication platform **Fedlex** (`https://fedlex.data.admin.ch/sparqlendpoint` and `https://fedlex.data.admin.ch/filestore/`). Only official publications of the Swiss Federal Chancellery are legally authoritative.
+All federal statutory text and metadata come directly from the official Swiss federal publication platform **Fedlex** (`https://fedlex.data.admin.ch/sparqlendpoint` and `https://fedlex.data.admin.ch/filestore/`). Only official publications of the Swiss Federal Chancellery are legally authoritative. Cantonal text and metadata (experimental) come from the cantons' LexWork law collections (hosts listed in [`tools/fetch_cantonal.py`](tools/fetch_cantonal.py)); only each canton's official publication is legally authoritative.
 
 ## License
 
