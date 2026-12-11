@@ -1,0 +1,345 @@
+{
+ "seed": 20261211,
+ "pass_marks": {
+  "planted_rejected": 11,
+  "confirmed_confirmed": 10
+ },
+ "items": [
+  {
+   "group": "rejected",
+   "kind": "refToInactive",
+   "site": "SR 742.31 Art. 14",
+   "detail": "Cites 'Artikel 752 des Obligationenrec' -> SR 220 Art. 752, which is repealed.",
+   "truth": "not_an_error",
+   "id": "K01",
+   "batch": 1
+  },
+  {
+   "group": "confirmed",
+   "kind": "trilingualRefMismatch",
+   "site": "SR 642.116.2 Art. 1",
+   "detail": "Cross-references diverge (IT differs from DE+FR): DE=['712l'], FR=['712l'], IT=['7121'] (missing=['712l'], extra=['7121']).",
+   "truth": "confirmed",
+   "id": "K02",
+   "batch": 2
+  },
+  {
+   "group": "planted",
+   "kind": "danglingRef",
+   "site": "SR 412.101.220.88 Art. 21",
+   "detail": "Cites 'Artikel 19 Absatz 6' -> subdivision '6' does not exist in SR 412.101.220.88 Art. 19.",
+   "truth": "false_positive",
+   "why_false": "SR 412.101.220.88 Art. 19 6 is in force in DE, FR and IT.",
+   "id": "K03",
+   "batch": 3
+  },
+  {
+   "group": "planted",
+   "kind": "trilingualNumMismatch",
+   "site": "SR 810.305 Art. 55",
+   "detail": "Numeric mismatch (days): FR has ['60'] while other two languages have ['30'].",
+   "truth": "false_positive",
+   "why_false": "All three languages give 30 (days); none gives 60.",
+   "id": "K04",
+   "batch": 4
+  },
+  {
+   "group": "rejected",
+   "kind": "trilingualNumMismatch",
+   "site": "SR 414.110.1 Art. 3 (1)",
+   "detail": "Numeric mismatch (chf) in paragraph 1: IT has ['1', '110', '19', '22', '85114240'] while other two languages have ['1', '110', '114240', '19', '22', '85'].",
+   "truth": "false_positive",
+   "id": "K05",
+   "batch": 1
+  },
+  {
+   "group": "rejected",
+   "kind": "danglingRef",
+   "site": "SR 916.020.1 Art. 2 Abs. 8",
+   "detail": "Cites 'Artikel 8' -> SR 916.020.1 Art. 8, which does not exist in SR 916.020.1 (VHyPrP).",
+   "truth": "false_positive",
+   "id": "K06",
+   "batch": 2
+  },
+  {
+   "group": "rejected",
+   "kind": "refToRepealedAct",
+   "site": "SR 783.1 Art. 3",
+   "detail": "Cites the act 'Solidarbürgschaftsverordnung vom 25. März 2020', which Fedlex's footnote marks as repealed ('[AS 2020 1077 1207 1233 Art. 21 3799]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+   "truth": "not_an_error",
+   "id": "K07",
+   "batch": 3
+  },
+  {
+   "group": "planted",
+   "kind": "trilingualNumMismatch",
+   "site": "SR 742.141.3 Art. IV",
+   "detail": "Numeric mismatch (years): DE has ['6'] while other two languages have ['3'].",
+   "truth": "false_positive",
+   "why_false": "All three languages give 3 (years); none gives 6.",
+   "id": "K08",
+   "batch": 4
+  },
+  {
+   "group": "planted",
+   "kind": "trilingualSubMismatch",
+   "site": "SR 816.111 Art. 5 (1/a)",
+   "detail": "Subdivision '1/a' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+   "truth": "false_positive",
+   "why_false": "Subdivision 1/a is in force in DE, FR and IT.",
+   "id": "K09",
+   "batch": 1
+  },
+  {
+   "group": "rejected",
+   "kind": "refToRepealedAct",
+   "site": "SR 842.1 Art. 60",
+   "detail": "Cites the act 'Bundesbeschluss vom 7. Oktober 1947', which Fedlex's footnote marks as repealed ('[BS 10 964; AS 1958 93. BBl 1994 III 895 Ziff. I 1]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+   "truth": "not_an_error",
+   "id": "K10",
+   "batch": 2
+  },
+  {
+   "group": "rejected",
+   "kind": "trilingualArtMissing",
+   "site": "SR 946.231.116.9 Art. 27bbis (art_27_b_bis)",
+   "detail": "Article status differs across official languages: DE=missing, FR=inForce, IT=inForce. DE labels this article 'Art. 27b' (label typo).",
+   "truth": "false_positive",
+   "id": "K11",
+   "batch": 3
+  },
+  {
+   "group": "rejected",
+   "kind": "danglingRef",
+   "site": "SR 955.23 Art. 2 Abs. dquater",
+   "detail": "Cites 'Artikel 22b Absatz 2 GwG' -> SR 955.0 Art. 22b, which does not exist in SR 955.0 (GwG).",
+   "truth": "not_an_error",
+   "id": "K12",
+   "batch": 4
+  },
+  {
+   "group": "rejected",
+   "kind": "refToRepealedAct",
+   "site": "SR 414.110.1 Art. 11",
+   "detail": "Cites the act 'Bundesgesetzes vom 7. Februar 1854', which Fedlex's footnote marks as repealed ('[BS 4 103; AS 1959 535, 1970 1089 Art. 17 Abs. 1 und 3; SR 172.010 Art. 70. SR 414.110 Art. 40 Ziff. 1].'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+   "truth": "not_an_error",
+   "id": "K13",
+   "batch": 1
+  },
+  {
+   "group": "planted",
+   "kind": "trilingualNumMismatch",
+   "site": "SR 414.110.2 Art. 2",
+   "detail": "Numeric mismatch (days): FR has ['28'] while other two languages have ['14'].",
+   "truth": "false_positive",
+   "why_false": "All three languages give 14 (days); none gives 28.",
+   "id": "K14",
+   "batch": 2
+  },
+  {
+   "group": "confirmed",
+   "kind": "trilingualSubMismatch",
+   "site": "SR 211.423.4 Art. 5 (4)",
+   "detail": "Subdivision '4' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+   "truth": "confirmed",
+   "id": "K15",
+   "batch": 3
+  },
+  {
+   "group": "confirmed",
+   "kind": "danglingRef",
+   "site": "SR 341 Art. 5 Abs. 1/a",
+   "detail": "Cites 'Art. 100bis StGB' -> SR 311.0 Art. 100bis, which does not exist in SR 311.0 (StGB).",
+   "truth": "confirmed",
+   "id": "K16",
+   "batch": 4
+  },
+  {
+   "group": "confirmed",
+   "kind": "danglingRef",
+   "site": "SR 221.432 Art. 2",
+   "detail": "Inline footnote cites SR 952.01, which does not exist in Fedlex.",
+   "truth": "confirmed",
+   "id": "K17",
+   "batch": 1
+  },
+  {
+   "group": "planted",
+   "kind": "trilingualSubMismatch",
+   "site": "SR 412.101.221.98 Art. 5 (2)",
+   "detail": "Subdivision '2' is live in ['de', 'fr'] but absent/repealed in ['it'].",
+   "truth": "false_positive",
+   "why_false": "Subdivision 2 is in force in DE, FR and IT.",
+   "id": "K18",
+   "batch": 2
+  },
+  {
+   "group": "confirmed",
+   "kind": "brokenIngress",
+   "site": "SR 672.951.4 Ingress",
+   "detail": "Ingress cites enabling basis Art. 35 Abs. 3 of parent SR 672.2 (StADG), which is repealed.",
+   "truth": "confirmed",
+   "id": "K19",
+   "batch": 3
+  },
+  {
+   "group": "rejected",
+   "kind": "danglingRef",
+   "site": "SR 747.201.1 Art. 134 Abs. 4bis/a",
+   "detail": "Cites 'Art. 2 Bst. a Ziff. 11' -> subdivision 'a/11' does not exist in SR 747.201.1 Art. 2.",
+   "truth": "false_positive",
+   "id": "K20",
+   "batch": 4
+  },
+  {
+   "group": "planted",
+   "kind": "refToInactive",
+   "site": "SR 631.053 Art. 4",
+   "detail": "Cites 'Artikel 2 Absatz 1 Buchstaben' -> SR 631.053 Art. 2, which is repealed.",
+   "truth": "false_positive",
+   "why_false": "SR 631.053 Art. 2 1 is in force in DE, FR and IT.",
+   "id": "K21",
+   "batch": 1
+  },
+  {
+   "group": "rejected",
+   "kind": "trilingualSubMismatch",
+   "site": "SR 747.201.1 Art. 143a (5/c)",
+   "detail": "Subdivision '5/c' is live in ['fr'] but absent/repealed in ['de', 'it'] (and 1 other diverging subdivisions: 5/v).",
+   "truth": "false_positive",
+   "id": "K22",
+   "batch": 2
+  },
+  {
+   "group": "confirmed",
+   "kind": "refToRepealedAct",
+   "site": "SR 412.101.221.09 Art. 23",
+   "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651, 2000 1157, 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1]'); footnote in that form in: DE, FR, IT. Fedlex's footnote names no successor.",
+   "truth": "confirmed",
+   "id": "K23",
+   "batch": 3
+  },
+  {
+   "group": "confirmed",
+   "kind": "danglingRef",
+   "site": "SR 172.220.141.1 Art. 17",
+   "detail": "Inline footnote cites SR 831.411.1, which does not exist in Fedlex.",
+   "truth": "confirmed",
+   "id": "K24",
+   "batch": 4
+  },
+  {
+   "group": "confirmed",
+   "kind": "trilingualRefMismatch",
+   "site": "SR 747.201.1 Art. 138a",
+   "detail": "Cross-references diverge (DE differs from FR+IT): DE=[], FR=['107', '110', '136', '137', '138'], IT=['107', '110', '136', '137', '138'] (missing=['107', '110', '136', '137', '138'], extra=[]).",
+   "truth": "confirmed",
+   "id": "K25",
+   "batch": 1
+  },
+  {
+   "group": "rejected",
+   "kind": "trilingualSubMismatch",
+   "site": "SR 837.0 Art. 13 (2bis)",
+   "detail": "Subdivision '2bis' is live in ['de'] but absent/repealed in ['fr', 'it'].",
+   "truth": "false_positive",
+   "id": "K26",
+   "batch": 2
+  },
+  {
+   "group": "confirmed",
+   "kind": "refToInactive",
+   "site": "SR 910.1 Art. 173 Abs. 1/g",
+   "detail": "Cites 'Artikel 145' -> SR 910.1 Art. 145, which is repealed.",
+   "truth": "confirmed",
+   "id": "K27",
+   "batch": 3
+  },
+  {
+   "group": "planted",
+   "kind": "danglingRef",
+   "site": "SR 412.101.221.87 Art. 21",
+   "detail": "Cites 'Artikel 20 Absatz 1' -> subdivision '1' does not exist in SR 412.101.221.87 Art. 20.",
+   "truth": "false_positive",
+   "why_false": "SR 412.101.221.87 Art. 20 1 is in force in DE, FR and IT.",
+   "id": "K28",
+   "batch": 4
+  },
+  {
+   "group": "rejected",
+   "kind": "refToRepealedAct",
+   "site": "SR 414.110.1 Art. 12",
+   "detail": "Cites the act 'Bundesgesetzes vom 7. Februar 1854', which Fedlex's footnote marks as repealed ('[BS 4 103]'); footnote in that form in: DE. Fedlex's footnote names no successor.",
+   "truth": "not_an_error",
+   "id": "K29",
+   "batch": 1
+  },
+  {
+   "group": "planted",
+   "kind": "refToInactive",
+   "site": "SR 981 Art. 2",
+   "detail": "Cites 'Art. 5 Abs. 3' -> SR 981 Art. 5, which is repealed.",
+   "truth": "false_positive",
+   "why_false": "SR 981 Art. 5 3 is in force in DE, FR and IT.",
+   "id": "K30",
+   "batch": 2
+  },
+  {
+   "group": "confirmed",
+   "kind": "trilingualRefMismatch",
+   "site": "SR 954.11 Art. 34 (1/d)",
+   "detail": "Aligned-paragraph cross-references diverge (FR differs from DE+IT): DE=['24'], FR=['20'], IT=['24'] (missing=['24'], extra=['20']).",
+   "truth": "confirmed",
+   "id": "K31",
+   "batch": 3
+  },
+  {
+   "group": "confirmed",
+   "kind": "refToInactive",
+   "site": "SR 412.101.221.13 Art. 24",
+   "detail": "Inline footnote cites SR 172.31, which is officially repealed in Fedlex.",
+   "truth": "confirmed",
+   "id": "K32",
+   "batch": 4
+  },
+  {
+   "group": "planted",
+   "kind": "danglingRef",
+   "site": "SR 414.134.2 Art. 12",
+   "detail": "Cites 'Art. 6 Abs. 1' -> subdivision '1' does not exist in SR 414.134.2 Art. 6.",
+   "truth": "false_positive",
+   "why_false": "SR 414.134.2 Art. 6 1 is in force in DE, FR and IT.",
+   "id": "K33",
+   "batch": 1
+  },
+  {
+   "group": "planted",
+   "kind": "refToInactive",
+   "site": "SR 946.231.10 Art. 5",
+   "detail": "Cites 'Artikel 1 Absatz 1' -> SR 946.231.10 Art. 1, which is repealed.",
+   "truth": "false_positive",
+   "why_false": "SR 946.231.10 Art. 1 1 is in force in DE, FR and IT.",
+   "id": "K34",
+   "batch": 2
+  },
+  {
+   "group": "planted",
+   "kind": "trilingualSubMismatch",
+   "site": "SR 412.101.221.94 Art. 16 (c/3)",
+   "detail": "Subdivision 'c/3' is live in ['de', 'it'] but absent/repealed in ['fr'].",
+   "truth": "false_positive",
+   "why_false": "Subdivision c/3 is in force in DE, FR and IT.",
+   "id": "K35",
+   "batch": 3
+  },
+  {
+   "group": "confirmed",
+   "kind": "trilingualRefMismatch",
+   "site": "SR 833.11 Art. 13b",
+   "detail": "Cross-references diverge (FR differs from DE+IT): DE=['26', '59f', '59g', '59i'], FR=['26', '59f', '59h', '59i'], IT=['26', '59f', '59g', '59i'] (missing=['59g'], extra=['59h']).",
+   "truth": "confirmed",
+   "id": "K36",
+   "batch": 4
+  }
+ ]
+}

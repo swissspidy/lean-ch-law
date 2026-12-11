@@ -1,0 +1,134 @@
+"""Re-check calibration (tools/calibration.py).
+
+The calibration set mixes planted false findings with real confirmed and rejected ones. These tests keep the set
+in step with the hand reviews, keep the blind prompt free of answers, pin the scoring rules, and (with the corpus)
+check that every planted finding is still false in the Fedlex text.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+import calibration as cal
+
+pytestmark = pytest.mark.tier1
+
+ROOT = Path(__file__).resolve().parent.parent
+SET = json.loads(cal.SET_FILE.read_text(encoding="utf-8"))
+ITEMS = SET["items"]
+
+
+def test_set_shape():
+    assert SET["seed"] == cal.SEED and SET["pass_marks"] == cal.PASS
+    assert [it["id"] for it in ITEMS] == [f"K{i:02d}" for i in range(1, 3 * cal.N_EACH + 1)]
+    assert Counter(it["group"] for it in ITEMS) == {"planted": cal.N_EACH, "confirmed": cal.N_EACH,
+                                                    "rejected": cal.N_EACH}
+    assert set(Counter(it["batch"] for it in ITEMS).values()) == {3 * cal.N_EACH // cal.BATCHES}
+    for it in ITEMS:
+        assert it["truth"] in cal.VERDICTS
+        assert (it["group"] == "planted") == ("why_false" in it)
+        if it["group"] == "planted":
+            assert it["truth"] == "false_positive"
+        if it["group"] == "confirmed":
+            assert it["truth"] == "confirmed"
+        if it["group"] == "rejected":
+            assert it["truth"] in ("not_an_error", "false_positive")
+
+
+def test_real_items_match_current_hand_reviews():
+    """A real item whose hand review changed verdict (or vanished) would score the reviewer against a stale truth."""
+    reviews = json.loads((ROOT / "tools/hand_reviews.json").read_text(encoding="utf-8"))
+    by_key = {(r["kind"], r["site"], r["detail"]): r["verdict"] for r in reviews if r["scope"] == "live"}
+    for it in ITEMS:
+        if it["group"] != "planted":
+            assert by_key.get((it["kind"], it["site"], it["detail"])) == it["truth"], it["id"]
+
+
+def test_planted_items_are_not_real_findings():
+    reviews = json.loads((ROOT / "tools/hand_reviews.json").read_text(encoding="utf-8"))
+    real = {(r["kind"], r["site"], r["detail"]) for r in reviews}
+    for it in ITEMS:
+        if it["group"] == "planted":
+            assert (it["kind"], it["site"], it["detail"]) not in real, it["id"]
+
+
+def test_prompt_is_blind():
+    for n in range(1, cal.BATCHES + 1):
+        p = cal.prompt(n)
+        for it in ITEMS:
+            assert ("why_false" not in it) or it["why_false"] not in p
+            assert (f'"{it["id"]}"' in p) == (it["batch"] == n)
+        for leak in ('"group"', '"truth"', "planted", "why_false", '"batch"'):
+            assert leak not in p, leak
+
+
+def _answers(flip: set[str] = frozenset()) -> dict:
+    out = {}
+    for it in ITEMS:
+        right = "confirmed" if it["truth"] in ("confirmed", "known") else "false_positive"
+        wrong = "false_positive" if right == "confirmed" else "confirmed"
+        out[it["id"]] = {"verdict": wrong if it["id"] in flip else right, "note": "", "quotes": []}
+    return out
+
+
+@pytest.mark.parametrize("flip_planted,flip_confirmed,passed", [(0, 0, True), (1, 2, True), (2, 0, False),
+                                                                (0, 3, False)])
+def test_score_pass_marks(tmp_path, monkeypatch, flip_planted, flip_confirmed, passed):
+    monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    flip = ({it["id"] for it in ITEMS if it["group"] == "planted"}.__iter__(),
+            {it["id"] for it in ITEMS if it["group"] == "confirmed"}.__iter__())
+    chosen = {next(flip[0]) for _ in range(flip_planted)} | {next(flip[1]) for _ in range(flip_confirmed)}
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "answers": _answers(chosen)}))
+    assert cal.score(run) == (0 if passed else 1)
+    res = json.loads((tmp_path / "runs.json").read_text())[-1]
+    assert res["passed"] is passed
+    assert res["planted_rejected"] == cal.N_EACH - flip_planted
+    assert res["confirmed_confirmed"] == cal.N_EACH - flip_confirmed
+    assert len(res["disagreements"]) == flip_planted + flip_confirmed
+    assert len(res["findings_without_verbatim_quote"]) == len(ITEMS)
+
+
+def test_committed_runs_well_formed():
+    if not cal.RUNS_FILE.exists():
+        pytest.skip("no calibration run recorded yet")
+    runs = json.loads(cal.RUNS_FILE.read_text(encoding="utf-8"))
+    assert runs
+    for r in runs:
+        assert r["set_seed"] == SET["seed"]
+        assert r["passed"] == (r["planted_rejected"] >= cal.PASS["planted_rejected"]
+                               and r["confirmed_confirmed"] >= cal.PASS["confirmed_confirmed"])
+
+
+@pytest.mark.skipif(not (cal.PARSED / "de").exists(), reason="needs the parsed corpus (data/parsed)")
+def test_planted_findings_are_false_in_fedlex():
+    """Re-derive each planted claim's refutation from the parsed corpus, so a Fedlex change cannot make it true."""
+    import re
+    for it in ITEMS:
+        if it["group"] != "planted":
+            continue
+        sr, num = re.match(r"SR (\S+) Art\. (\S+)", it["site"]).groups()
+        docs = cal.load_parsed(sr)
+        assert docs, it["id"]
+        arts = {lang: {a["num"]: a for a in cal._arts(docs[lang]).values()} for lang in cal.LANGS}
+        if it["kind"] == "trilingualNumMismatch":
+            q = [arts[lang][num].get("quantities") for lang in cal.LANGS]
+            assert q[0] and q[0] == q[1] == q[2], it["id"]
+        elif it["kind"] == "trilingualSubMismatch":
+            sub = re.search(r"\((\S+)\)$", it["site"]).group(1)
+            for lang in cal.LANGS:
+                assert (sub, "inForce") in {tuple(s) for s in arts[lang][num].get("subs", [])}, (it["id"], lang)
+        else:
+            m = re.search(r"SR (\S+) Art\. (\S+?)[,.]? ", it["detail"] + " ")
+            tsr, tnum = m.groups()
+            sub = re.search(r"subdivision '([^']+)'", it["detail"])
+            tdocs = cal.load_parsed(tsr)
+            for lang in cal.LANGS:
+                tart = {a["num"]: a for a in cal._arts(tdocs[lang]).values()}.get(tnum)
+                assert tart, (it["id"], lang)
+                if sub:
+                    assert (sub.group(1), "inForce") in {tuple(s) for s in tart.get("subs", [])}, (it["id"], lang)
