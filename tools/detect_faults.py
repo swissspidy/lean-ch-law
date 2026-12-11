@@ -2215,7 +2215,8 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         "langB": verdict["l_odd"],
                         "numsA": verdict["s_maj"],
                         "numsB": verdict["s_min"],
-                        # the paragraph keeps two divergent paragraphs of one article apart in the upcoming linter
+                        # the unit and paragraph keep two divergences of one article apart in the upcoming linter
+                        "unit": unit,
                         **({"path": sp} if sp else {}),
                     },
                 }

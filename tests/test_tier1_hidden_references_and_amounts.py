@@ -195,6 +195,18 @@ def test_text_after_is_read_at_the_footnote_itself(tmp_path: Path):
     assert len(hits) == 1, hits
 
 
+def test_text_after_runs_on_into_the_next_block_of_the_same_paragraph(tmp_path: Path):
+    """A repeal clause split across two blocks of one paragraph is still a repeal clause; the next paragraph's
+    verb does not suppress a citation."""
+    docs = _parse(tmp_path, {
+        "de": [f"Die Verordnung vom 19. Dezember 2001{_repealed_note('AS')}</p><p>wird aufgehoben.",
+               f"Es gilt die Verordnung vom 3. Mai 2002{_repealed_note('AS')}",
+               "Die Verordnung vom 5. Mai 1999 wird aufgehoben."],
+    })
+    hits = _repealed_act_faults(docs)
+    assert len(hits) == 1 and "3. Mai 2002" in hits[0]["detail"], hits
+
+
 def test_successor_note_variants_are_recognised():
     """Fedlex's successor pointers as they occur, typos and lost spaces included; a bare AS list names none."""
     named = [

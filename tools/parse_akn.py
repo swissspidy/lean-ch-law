@@ -174,8 +174,24 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
     2001", "note": "[AS 2002 377, …]. Siehe heute: …", "post": "über die … durchgeführt werden."}. The parser drops these footnotes from the text, and a
     citation by date or title gives no SR number, so without them such citations are never checked."""
     out: list[dict] = []
+    parent = {c: e for e in art_el.iter() for c in e}
+
+    def para_of(e: ET.Element) -> ET.Element | None:
+        """The block's statutory paragraph (the article if none); None for a block inside a footnote."""
+        while e is not art_el and e.tag.split("}")[-1] != "paragraph":
+            e = parent.get(e, art_el)
+            if e.tag.split("}")[-1] == "authorialNote":
+                return None
+        return e
+
+    # blocks in document order with their statutory paragraph; a footnote's "post" may run on into the next
+    # block of the same paragraph ("…2001[note]</p><p>wird aufgehoben.</p>"), never into the next paragraph
+    blocks: list[tuple[ET.Element, list[str], list[tuple[dict, int]]]] = []
     for blk in art_el.iter():
         if blk.tag.split("}")[-1] not in ("p", "listIntroduction", "listWrapUp"):
+            continue
+        blk_para = para_of(blk)
+        if blk_para is None:
             continue
         parts: list[str] = []
         found: list[tuple[dict, int]] = []
@@ -214,9 +230,21 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
                 parts.append(e.tail)
 
         walk(blk, top=True)
-        # the rest of the sentence after this very footnote: a repeal or amendment clause puts its verb there
+        blocks.append((blk_para, parts, found))
+
+    def clean(t: str) -> str:
+        return norm_ws(_MARKER_STRIP_RE.sub("", t).replace(FOOTNOTE_BOUNDARY, ""))
+
+    # the rest of the sentence after this very footnote: a repeal or amendment clause puts its verb there
+    for i, (para, parts, found) in enumerate(blocks):
         for rec, at in found:
-            rec["post"] = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts[at:])).replace(FOOTNOTE_BOUNDARY, ""))[:200]
+            post = clean("".join(parts[at:]))
+            j = i + 1
+            # an unfinished sentence goes on in the next block of the same statutory paragraph
+            while len(post) < 200 and not post.endswith((".", ";", ",", ":")) and j < len(blocks) and blocks[j][0] is para:
+                post = norm_ws(post + " " + clean("".join(blocks[j][1])))
+                j += 1
+            rec["post"] = post[:200]
     return out
 
 

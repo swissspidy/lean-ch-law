@@ -59,6 +59,7 @@ def fault_key(f: dict) -> tuple:
         ev.get("cited_sr", ""),
         "" if per_article else ev.get("langA", ""),
         "" if per_article else ev.get("langB", ""),
+        ev.get("unit", ""),
     )
 
 
@@ -255,6 +256,16 @@ def lang_future_date(meta: dict, lang: str) -> str:
     if m:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
     return meta.get("future_date", "") or ""
+
+
+def resolved_date(f: dict, meta: dict) -> str:
+    """When a current finding is gone. A repealed-act citation read in several languages is gone only once every
+    one of them has its new text, so it takes the latest of their dates, not the catalog's earliest."""
+    if f["kind"] == "refToRepealedAct":
+        dates = [d for d in (lang_future_date(meta, lg) for lg in f.get("evidence", {}).get("langs") or ["de"]) if d]
+        if dates:
+            return max(dates)
+    return meta.get("future_date", "")
 
 
 def finding_dates(is_ref_like: bool, dst_meta: dict, src_meta: dict) -> tuple[str, str]:
@@ -1186,7 +1197,7 @@ def main():
                 "site": f["site"],
                 "art_eid": f.get("art_eid", ""),
                 "detail": f["detail"],
-                "future_date": catalog["active_by_sr"].get(f["sr"], {}).get("future_date", ""),
+                "future_date": resolved_date(f, catalog["active_by_sr"].get(f["sr"], {})),
                 "fedlex": canonical_fedlex_url(
                     catalog["active_by_sr"].get(f["sr"], {}), f.get("art_eid", "")
                 ),
