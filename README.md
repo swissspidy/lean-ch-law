@@ -170,7 +170,7 @@ bash tools/audit.sh
 python3 tools/mutate_test.py
 python3 tools/export_results.py
 python3 tools/build_explorer.py
-python3 tools/article_sample.py summarize   # random-sample estimate from the committed reviews
+python3 tools/article_sample.py summarize   # random-sample estimate from the committed reviews (only on the sample's snapshot)
 npm ci && npm run build:css   # only needed after changing classes or tools/explorer.css
 
 # 6. End-to-end test suite (tiers 1–4; corpus-dependent tests are skipped on a fresh
