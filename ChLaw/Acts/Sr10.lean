@@ -343,7 +343,7 @@ def a_101_98 : Art :=
   { id := "SR 101 Art. 98", sr := "101", num := "98", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce)] }
 
 def a_101_99 : Art :=
-  { id := "SR 101 Art. 99", sr := "101", num := "99", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)] }
+  { id := "SR 101 Art. 99", sr := "101", num := "99", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1bis", .inForce), ("2", .inForce), ("2bis", .inForce), ("3", .inForce), ("4", .inForce)] }
 
 def a_101_100 : Art :=
   { id := "SR 101 Art. 100", sr := "101", num := "100", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)] }

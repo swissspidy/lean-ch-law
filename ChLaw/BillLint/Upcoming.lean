@@ -136,24 +136,6 @@ theorem upcoming_172_222_1_exact_findings :
       (.refToInactive, "SR 172.220.1 Art. 32m (2/b) -> repealed SR 172.222.1 Art. 23 (2)")
     ] := by decide
 
-/-- Real scheduled consolidation of SR 741.013 (SKV, effective 2027-01-01; 1 cross-act [0 unmodified], 0 intra-act). -/
-def upcoming_741_013_arts : List Art := [
-  { id := "SR 741.013 Art. 47", sr := "741.013", num := "47", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce)] },
-  { id := "SR 741.013.1 Art. 37", sr := "741.013.1", num := "37", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce)] }
-]
-def upcoming_741_013_refs : List (String × String × String × String × String × String) := [
-  ("741.013.1", "37", "1", "741.013", "47", "1")
-]
-def upcoming_741_013_ops : List BillOp := [
-  .repealArt "741.013" "47"
-]
-theorem upcoming_741_013_baseline_clean : lintBill [] upcoming_741_013_arts upcoming_741_013_refs = [] := by decide
-theorem upcoming_741_013_catches_breakage : (lintBill upcoming_741_013_ops upcoming_741_013_arts upcoming_741_013_refs).length = 1 := by decide
-theorem upcoming_741_013_exact_findings :
-    lintBill upcoming_741_013_ops upcoming_741_013_arts upcoming_741_013_refs = [
-      (.refToInactive, "SR 741.013.1 Art. 37 (1) -> repealed SR 741.013 Art. 47 (1)")
-    ] := by decide
-
 /-- Real scheduled consolidation of SR 824.0 (ZDG, effective 2027-01-01; 2 cross-act [0 unmodified], 0 intra-act). -/
 def upcoming_824_0_arts : List Art := [
   { id := "SR 824.0 Art. 47", sr := "824.0", num := "47", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("2", .inForce)] },
@@ -173,6 +155,24 @@ theorem upcoming_824_0_exact_findings :
     lintBill upcoming_824_0_ops upcoming_824_0_arts upcoming_824_0_refs = [
       (.refToInactive, "SR 824.01 Art. 98 (1) -> repealed SR 824.0 Art. 47 ()"),
       (.refToInactive, "SR 824.095 Art. 4 (f/3) -> repealed SR 824.0 Art. 47 ()")
+    ] := by decide
+
+/-- Real scheduled consolidation of SR 832.102 (KVV, effective 2027-01-01; 1 cross-act [0 unmodified], 0 intra-act). -/
+def upcoming_832_102_arts : List Art := [
+  { id := "SR 832.102 Art. 62", sr := "832.102", num := "62", lang := .de, status := .inForce, parsedSubs := true, subs := [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .repealed)] },
+  { id := "SR 832.112.31 Art. 4", sr := "832.112.31", num := "4", lang := .de, status := .inForce, parsedSubs := true, subs := [("a", .inForce), ("b", .inForce), ("b/1", .inForce), ("b/2", .inForce), ("b/3", .inForce), ("b/4", .inForce), ("b/5", .inForce), ("c", .inForce), ("c/1", .inForce), ("c/2", .inForce), ("c/3", .inForce), ("c/4", .inForce), ("c/5", .inForce), ("c/6", .inForce), ("d", .inForce), ("d/1", .inForce), ("d/2", .inForce), ("d/3", .inForce), ("d/4", .inForce), ("d/5", .inForce), ("e", .inForce)] }
+]
+def upcoming_832_102_refs : List (String × String × String × String × String × String) := [
+  ("832.112.31", "4", "a", "832.102", "62", "1/b")
+]
+def upcoming_832_102_ops : List BillOp := [
+  .removeSub "832.102" "62" "1/b"
+]
+theorem upcoming_832_102_baseline_clean : lintBill [] upcoming_832_102_arts upcoming_832_102_refs = [] := by decide
+theorem upcoming_832_102_catches_breakage : (lintBill upcoming_832_102_ops upcoming_832_102_arts upcoming_832_102_refs).length = 1 := by decide
+theorem upcoming_832_102_exact_findings :
+    lintBill upcoming_832_102_ops upcoming_832_102_arts upcoming_832_102_refs = [
+      (.danglingRef, "SR 832.112.31 Art. 4 (a) -> missing SR 832.102 Art. 62 (1/b)")
     ] := by decide
 
 /-- Real scheduled consolidation of SR 910.13 (DZV, effective 2027-01-01; 0 cross-act [0 unmodified], 1 intra-act). -/

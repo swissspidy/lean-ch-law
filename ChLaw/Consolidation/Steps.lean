@@ -935,7 +935,7 @@ def sr_831_441_1_20270101 : Step where
     ⟨"12", "p/k", .de, "a9a9239016", some "a9a9239016"⟩,
     ⟨"12", "p/l", .de, "085271407e", some "085271407e"⟩,
     ⟨"3a", "1", .fr, "d6e94a9b1c", some "d6e94a9b1c"⟩,
-    ⟨"5", "p", .fr, "4ca01d672b", some "79773d85fb"⟩,
+    ⟨"5", "p", .fr, "4ca01d672b", some "4ca01d672b"⟩,
     ⟨"12", "p/intro", .fr, "7c82b8f063", some "7c82b8f063"⟩,
     ⟨"12", "p/k", .fr, "440f382ac0", some "440f382ac0"⟩,
     ⟨"12", "p/l", .fr, "55df848059", some "55df848059"⟩,
@@ -959,7 +959,7 @@ def sr_831_441_1_20270101 : Step where
     ⟨"3a", "1", .it⟩,
     ⟨"5", "p", .it⟩
   ]
-theorem sr_831_441_1_20270101_findings : stepFaults sr_831_441_1_20270101 = [(.notApplied, "5", "p", .fr)] := by decide
+theorem sr_831_441_1_20270101_findings : stepFaults sr_831_441_1_20270101 = [] := by decide
 /-- All coverage of this step comes from parsed instructions. -/
 theorem sr_831_441_1_20270101_instr : sr_831_441_1_20270101.assumed = [] := rfl
 

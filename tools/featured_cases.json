@@ -85,13 +85,13 @@
     "abbr": "BVV 2 / OPP 2 / OPP 2",
     "act": "Occupational Pensions Ordinance 2 (BVV 2)",
     "site": "SR 831.441.1 Art. 5 [Upcoming 2027-01-01]",
-    "title": "Upcoming French BVV 2 consolidation (1 Jan 2027) gives the new LPP entry threshold as '2026'",
-    "summary": "Art. 5 BVV 2 adjusts the thresholds of the occupational pensions act (BVG/LPP) to the AHV pension. The 2027 amendment (AS/RO/RU 2026 547) raises the entry threshold from CHF 22 680 to CHF 23 040 in all three languages. In the French consolidated text that Fedlex has published for 1 January 2027, the new amount in the table reads '2026' instead of '23 040'. German and Italian are correct, and so is the published RO 2026 547.",
+    "title": "French BVV 2 consolidation for 1 Jan 2027 first gave the new LPP entry threshold as '2026'",
+    "summary": "Art. 5 BVV 2 adjusts the thresholds of the occupational pensions act (BVG/LPP) to the AHV pension. The 2027 amendment (AS/RO/RU 2026 547) raises the entry threshold from CHF 22 680 to CHF 23 040 in all three languages. In the French consolidated text that Fedlex first published for 1 January 2027, the new amount in the table read '2026' instead of '23 040'. German and Italian were correct, and so is the published RO 2026 547. Fedlex has since republished the French text with 23 040.",
     "de": "Bisherige Beträge Franken | Neue Beträge Franken — 22 680 | 23 040; 26 460 | 26 880; 90 720 | 92 160; 3780 | 3840",
     "fr": "Anciens montants Francs | Nouveaux montants Francs — 22 680 | 2026; 26 460 | 26 880; 90 720 | 92 160; 3780 | 3840",
     "it": "Importi precedenti in fr. | Nuovi importi in fr. — 22 680 | 23 040; 26 460 | 26 880; 90 720 | 92 160; 3 780 | 3 840",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/1984/543_543_543/fr#art_5",
-    "fedlex_status": "Present in the scheduled French consolidation (re-checked 2026-12-10); RO 2026 547 itself reads 23 040. On Fedlex, choose the version valid from 1 January 2027.",
+    "fedlex_status": "Fixed: Fedlex republished the French consolidation valid from 1 January 2027 (XML revision 2, seen 2026-12-11), which now reads 23 040.",
     "findings": []
   },
   {

@@ -205,7 +205,8 @@ def _load(name):
 
 @pytest.mark.parametrize("sr,nxt,expected", [
     ("142.204", "2026-06-12", {("unexplainedChange", "de", "34", "1/e"), ("unexplainedChange", "de", "34", "1/intro")}),
-    ("831.441.1", "2027-01-01", {("notApplied", "fr", "5", "p")}),
+    # CH-48 (French entry threshold '2026') was found here until Fedlex republished the French text
+    ("831.441.1", "2027-01-01", set()),
     ("173.32", "2027-01-01", {("unexplainedChange", "it", "23", "2/b")}),
 ])
 def test_verified_cases_are_the_only_findings_of_their_step(sr, nxt, expected):
@@ -221,7 +222,7 @@ def test_water_protection_french_regression_is_flagged():
     assert {"41cter", "41cquater", "58"} <= {x["art"] for x in f}
 
 
-def test_formula_check_finds_only_the_french_2027_entry_threshold():
+def test_formula_check_finds_no_violation():
     d = _load("formula_check.json")
     # the only gaps: BVV 2 Art. 5 of 2021 and 2022 also states the previous period's amounts, whose base
     # (the 2019 minimum pension) comes from an ordinance with no XML on Fedlex
@@ -229,8 +230,8 @@ def test_formula_check_finds_only_the_french_2027_entry_threshold():
                                           r"no base amount", g) for g in d["gaps"])
     # the versions in force from 2021 on are checked, not only those from the second period on
     assert "2021-01-01" in (ROOT / "ChLaw" / "Formulas" / "Amounts.lean").read_text()
-    assert [(v["site"], v["lang"], v["date"]) for v in d["violations"]] == [
-        ("SR 831.441.1 (BVV 2) Art. 5: entry threshold", "fr", "2027-01-01")]
+    # the French 2027 entry threshold (CH-48) failed until Fedlex republished the French BVV 2 text
+    assert d["violations"] == []
 
 
 def test_lean_statements_match_reports():

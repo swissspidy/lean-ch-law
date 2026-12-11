@@ -1,16 +1,16 @@
 {
-  "acts_de": 2128,
-  "acts_trilingual": 2128,
-  "articles_de": 74408,
-  "subdivisions_de": 277356,
-  "total_faults": 698,
+  "acts_de": 2129,
+  "acts_trilingual": 2129,
+  "articles_de": 74423,
+  "subdivisions_de": 277400,
+  "total_faults": 690,
   "by_basis": {
     "extracted": 134,
     "mechanical": 49,
-    "proved": 515
+    "proved": 507
   },
   "by_family": {
-    "numbering": 103,
+    "numbering": 95,
     "outdated": 85,
     "parity": 188,
     "reference": 304,
@@ -22,7 +22,7 @@
     "designationGap": 2,
     "duplicateDesignation": 5,
     "expired": 24,
-    "labelMarkupDefect": 96,
+    "labelMarkupDefect": 88,
     "punctuation": 18,
     "refToInactive": 194,
     "staleName": 23,
@@ -36,8 +36,8 @@
     "trilingualSubMismatch": 44
   },
   "graph_stats": {
-    "valid_refs": 52026,
-    "unique_art_edges": 38681,
+    "valid_refs": 52035,
+    "unique_art_edges": 38689,
     "cycle_scc_count": 375,
     "largest_cycle_size": 15,
     "largest_cycle_sample": [
@@ -160,13 +160,13 @@
       }
     ]
   },
-  "elapsed_sec": 74.58,
+  "elapsed_sec": 85.08,
   "by_review": {
     "confirmed": 365,
     "known": 64,
     "not_an_error": 82,
     "false_positive": 35,
-    "editorial": 152,
+    "editorial": 144,
     "lead": 0
   },
   "review_by_kind": {
@@ -268,18 +268,18 @@
     "editorial": 40
   },
   "confirmed_rechecked": 162,
-  "ref_date": "2026-12-08",
+  "ref_date": "2026-12-11",
   "active_federal_total": 2130,
   "cantonal_constitutions_excluded": 26,
   "featured_verified_count": 35,
   "mutation_test": {
-    "total_runs": 109,
-    "controls_passed": 19,
-    "controls_total": 19,
+    "total_runs": 107,
+    "controls_passed": 18,
+    "controls_total": 18,
     "neutrals_passed": 8,
     "neutrals_total": 8,
-    "mutants_rejected": 82,
-    "mutants_total": 82,
+    "mutants_rejected": 81,
+    "mutants_total": 81,
     "kill_rate_pct": 100.0
   }
 }
