@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Check cantonal citations of federal law against the federal model.
+
+Most LexWork cantons name a cited federal act in a footnote that gives its SR number:
+
+  'gestützt auf die Art. 35–38 und 55a des Bundesgesetzes über die Krankenversicherung (KVG)
+   vom 18. März 1994[1]'   with footnote [1] 'SR 832.10'
+
+For every footnote that gives exactly one SR number, this reads the citing clause before the marker
+and reports:
+
+  cantonalRefToInactiveAct  the SR number belongs to an act that is repealed (or not in force)
+  cantonalRefToUnknownSr    the SR number is not a Fedlex SR number at all (a typo in the footnote)
+  cantonalPredecessorAct    the clause dates the act ('vom 16. Dezember 1943') differently from the act
+                            that holds the SR number today: SR numbers are reused (SR 173.110 was the
+                            OG of 1943 and is now the BGG of 2005), so the cited act is most likely a
+                            repealed predecessor (or the footnote is wrong)
+  cantonalDanglingRef       a cited article or paragraph does not exist in the federal act
+  cantonalRefToInactive     a cited article or paragraph is repealed in the federal act
+
+Article numbers are attributed to the footnoted act only when nothing between them and the marker
+names another instrument: in 'Art. 40 KKG sowie den Art. 4–7 der VKKG[1]', only Art. 4–7 belong to
+footnote [1]. The output (results/cantonal_fed_refs.json) lists candidates for review, not verdicts.
+
+Inputs: data/cantonal/parsed/ (tools/parse_lexwork.py), data/catalog.json and data/parsed/de/
+(tools/fetch_fedlex.py --mode all --langs de; tools/parse_akn.py --langs de).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from detect_faults import sub_status  # noqa: E402
+
+FN_RE = re.compile(r"⟦fn:([^⟧]+)⟧")
+SR_NUM = r"0?\.?\d{1,3}(?:\.\d+)*"
+# a footnote that is one SR number and nothing else of substance ('SR 832.10', 'SR 832.10.')
+SR_FOOTNOTE_RE = re.compile(rf"^SR\s*({SR_NUM})\s*\.?\s*$")
+
+LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+# 'Art. 52f bis' is Art. 52fbis, but 'Art. 8 bis 12' is the range Art. 8–12
+NUM = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?(?![\w])"
+SUBUNIT = r"(?:Abs\.|Absatz|Absätze|Ziff\.|Ziffer|lit\.|Bst\.|Buchstabe)"
+SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w]))*"
+ITEM = rf"{NUM}{SUB}(?:\s*(?:–|-|bis\s+(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
+CONN = r"\s*(?:,|und|sowie|bzw\.|oder)\s*(?:Art\.\s*)?"
+GROUP_RE = re.compile(rf"\b(?:Art(?:ikel[ns]?|\.)|Artt\.)\s*({ITEM}(?:{CONN}{ITEM})*)")
+ITEM_RE = re.compile(rf"({NUM})({SUB})(?:\s*(?:–|-|bis\s+(?=\d))\s*({NUM})({SUB}))?(\s*ff?\.)?")
+SUB_PART_RE = re.compile(rf"{SUBUNIT}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])")
+# text that may sit between two article groups of one instrument ('Art. 5 und den Art. 7')
+CONNECTOR_GAP_RE = re.compile(r"^[\s,]*(?:(?:und|sowie|bzw\.|oder|den|die|der|dem|in|im)\s*,?\s*)*$")
+# between the last article group and the marker: something that names or introduces another instrument
+OTHER_INSTRUMENT_RE = re.compile(
+    r"\bArt(?:ikel|\.)|§|;|\bsowie\b|\bin Verbindung mit\b|\bi\.\s*V\.\s*m\.|\bbzw\.|\boder\b|"
+    r"\bund\s+(?:der|des|dem|den|die|das)\b|\b(?:Kantonsverfassung|KV)\b|⟦fn:")
+# the cited unit lies outside the main body, whose numbering the federal model resolves
+OUTSIDE_MAIN_RE = re.compile(r"Schlusstitel|SchlT|Übergangsbestimmung|Schlussbestimmung|Anhang|Anh\.|Ziff\.\s*\d+\s*Anh")
+MONTHS = {m: i for i, m in enumerate(
+    ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+     "November", "Dezember"], 1)}
+DATE_RE = re.compile(r"\bvom\s+(\d{1,2})\.\s*(" + "|".join(MONTHS) + r")\s+(\d{4})\b")
+DATE_DOTTED_RE = re.compile(r"\bvom\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
+# a date that is not the act's own date ('in der Fassung vom', 'Änderung vom', 'Stand vom')
+NOT_ACT_DATE_RE = re.compile(r"(?:Fassung|Änderung|Stand|geändert|Teilrevision|Revision)\S*\s*(?:\w+\s+){0,2}$")
+# ... or dates an amending act ('Bundesgesetz vom 18. Dezember 1987 über die Revision der Titel …')
+AMENDING_ACT_RE = re.compile(r"^\s*(?:über\s+(?:die|eine)\s+)?(?:\w+\s+){0,2}(?:Revision|Änderung|Teilrevision)\b")
+
+
+def norm_num(n: str) -> str:
+    return re.sub(r"\s+", "", n).lower()
+
+
+def act_dates(text: str) -> list[tuple[int, tuple[int, int, int]]]:
+    """(position, (y, m, d)) for each 'vom <date>' that dates an act, not an amendment or version."""
+    out = []
+    for m in DATE_RE.finditer(text):
+        if AMENDING_ACT_RE.match(text[m.end():m.end() + 60]):
+            continue
+        if not NOT_ACT_DATE_RE.search(text[max(0, m.start() - 40):m.start()]):
+            out.append((m.start(), (int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))))
+    for m in DATE_DOTTED_RE.finditer(text):
+        if not NOT_ACT_DATE_RE.search(text[max(0, m.start() - 40):m.start()]):
+            out.append((m.start(), (int(m.group(3)), int(m.group(2)), int(m.group(1)))))
+    return sorted(out)
+
+
+def title_date(title: str) -> tuple[int, int, int] | None:
+    d = act_dates(title)
+    return d[0][1] if d else None
+
+
+def attributed_groups(clause: str) -> list[re.Match]:
+    """The article groups in `clause` (the text before a footnote marker) that belong to the footnoted act:
+    the last group, if no other instrument is named between it and the marker, plus the groups before it
+    that are joined to it by connectors only."""
+    groups = list(GROUP_RE.finditer(clause))
+    if not groups:
+        return []
+    last = groups[-1]
+    tail = clause[last.end():]
+    if len(tail) > 250 or OTHER_INSTRUMENT_RE.search(tail):
+        return []
+    picked = [last]
+    for g in reversed(groups[:-1]):
+        if CONNECTOR_GAP_RE.match(clause[g.end():picked[-1].start()]):
+            picked.append(g)
+        else:
+            break
+    return list(reversed(picked))
+
+
+def item_targets(group_text: str) -> list[tuple[str, str, bool]]:
+    """(article number, subdivision path, is_range_endpoint) for each article an article group names.
+    'Art. 83 Abs. 1 Bst. b' -> ('83', '1/b'); 'Art. 35–38' -> ('35', ''), ('38', '') as range endpoints;
+    a subdivision under a 'Ziff.' is not resolved (path cut before it)."""
+    out = []
+    prev_had_sub = False
+    for m in ITEM_RE.finditer(group_text):
+        # 'Art. 65 Abs. 1 und 1bis' (a second paragraph) and 'Art. 134 Abs. 3, 287 ZGB' (a second article)
+        # look alike: a bare number after one with subdivisions is ambiguous and is not checked
+        between = group_text[:m.start()]
+        restarted = bool(re.search(r"Art\.\s*$", between))
+        if prev_had_sub and not m.group(2) and not restarted:
+            continue
+        prev_had_sub = bool(m.group(2) or m.group(4))
+        def path(sub: str) -> str:
+            parts = []
+            for p in SUB_PART_RE.finditer(sub):
+                if p.group(0).startswith("Ziff"):
+                    break
+                parts.append(norm_num(p.group(1)))
+            return "/".join(parts)
+        is_range = bool(m.group(3))
+        out.append((norm_num(m.group(1)), "" if is_range else path(m.group(2)), is_range))
+        if is_range:
+            out.append((norm_num(m.group(3)), "", True))
+    return out
+
+
+class FederalModel:
+    def __init__(self, data_dir: Path):
+        cat = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
+        self.ref_date = cat.get("ref_date", "")
+        self.active = cat["active_by_sr"]
+        self.status: dict[str, str] = {}
+        for sr in cat["repealed_only_srs"]:
+            self.status[sr] = "repealed"
+        for sr in cat["not_yet_in_force_srs"]:
+            self.status[sr] = "notYetInForce"
+        for sr in cat["other_known_srs"]:
+            self.status[sr] = "otherStatus"
+        for sr in self.active:
+            self.status[sr] = "inForce"
+        self.parsed_dir = data_dir / "parsed" / "de"
+        self._docs: dict[str, dict | None] = {}
+
+    def doc(self, sr: str) -> dict | None:
+        if sr not in self._docs:
+            p = self.parsed_dir / f"{sr}.json"
+            d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+            if d is not None:
+                lk: dict[str, dict] = {}
+                for a in d["articles"]:
+                    if a.get("part", ""):
+                        continue
+                    for n in a["expanded_nums"]:
+                        k = n.lower()
+                        if k not in lk or a["status"] == "inForce":
+                            lk[k] = a
+                d["_lookup"] = lk
+            self._docs[sr] = d
+        return self._docs[sr]
+
+    def title(self, sr: str) -> str:
+        return ((self.active.get(sr) or {}).get("titles") or {}).get("de", "")
+
+
+def finding_id(*parts: str) -> str:
+    return "CT-" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:10]
+
+
+def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
+    findings: list[dict] = []
+    fns = act["footnotes"]
+
+    def report(kind: str, unit: dict, sr: str, target: str, clause: str, detail: str, **extra):
+        site = f"{act['canton']} {act['sn']} {unit['site']}"
+        findings.append({
+            "id": finding_id(act["canton"], act["sn"], unit["site"], kind, sr, target),
+            "kind": kind, "canton": act["canton"], "sn": act["sn"], "act_title": act["title"],
+            "site": site, "unit": unit["site"], "transitional": unit["transitional"],
+            "target_sr": sr, "target": target, "target_title": fed.title(sr), "detail": detail,
+            "clause": clause[-300:], "link": act["link"], "version_id": act["version_id"], **extra,
+        })
+
+    for unit in act["units"]:
+        text = unit["text"]
+        prev_end = 0
+        for m in FN_RE.finditer(text):
+            clause, prev_end = text[prev_end:m.start()], m.end()
+            fn_text = fns.get(m.group(1), "")
+            sm = SR_FOOTNOTE_RE.match(fn_text)
+            if not sm:
+                if fn_text.startswith("SR"):
+                    stats["sr_footnote_not_single"] += 1
+                continue
+            sr = sm.group(1)
+            stats["sr_footnotes"] += 1
+            st = fed.status.get(sr)
+            if st is None:
+                stats["unknown_sr"] += 1
+                report("cantonalRefToUnknownSr", unit, sr, f"SR {sr}", clause, f"SR {sr} is not a Fedlex SR number")
+                continue
+            if st != "inForce":
+                stats["inactive_act"] += 1
+                report("cantonalRefToInactiveAct", unit, sr, f"SR {sr}", clause, f"SR {sr} is {st}", act_status=st)
+                continue
+            # the act's date in the clause, nearest the marker, against the date in the federal title
+            # a date counts only if nothing between it and the marker introduces another instrument
+            dates = [d for d in act_dates(clause[-300:]) if not OTHER_INSTRUMENT_RE.search(clause[-300:][d[0]:])]
+            fed_date = title_date(fed.title(sr))
+            if dates and fed_date and dates[-1][1] != fed_date:
+                cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
+                have = "%02d.%02d.%04d" % fed_date[::-1]
+                stats["predecessor"] += 1
+                report("cantonalPredecessorAct", unit, sr, f"SR {sr}", clause,
+                       f"clause cites an act of {cited}; SR {sr} is now the act of {have}", cited_date=cited)
+                continue
+            groups = attributed_groups(clause)
+            if not groups:
+                continue
+            if OUTSIDE_MAIN_RE.search(clause[groups[0].start():]):
+                stats["outside_main"] += 1
+                continue
+            doc = fed.doc(sr)
+            if doc is None:
+                stats["no_federal_text"] += 1
+                continue
+            for g in groups:
+                for num, path, in_range in item_targets(g.group(1)):
+                    stats["article_refs"] += 1
+                    art = doc["_lookup"].get(num)
+                    target = f"Art. {num}" + (f" ({path})" if path else "")
+                    if art is None:
+                        # the 1874 constitution also had SR 101: a pre-2000 cantonal act may cite it
+                        if sr == "101" and act.get("date_of_decision", "") < "2000":
+                            stats["old_constitution"] += 1
+                            continue
+                        stats["dangling"] += 1
+                        report("cantonalDanglingRef", unit, sr, target, clause,
+                               f"SR {sr} has no Art. {num}", range_endpoint=in_range)
+                        continue
+                    exists, live, _ = sub_status(art, path) if path and art.get("parsed_subs") else (True, art["status"] == "inForce", None)
+                    if not exists:
+                        stats["dangling"] += 1
+                        report("cantonalDanglingRef", unit, sr, target, clause,
+                               f"SR {sr} Art. {num} has no subdivision {path}")
+                    elif not live:
+                        stats["inactive"] += 1
+                        report("cantonalRefToInactive", unit, sr, target, clause,
+                               f"SR {sr} {art['raw_num']} is {art['status']}" + (f" (subdivision {path})" if path else ""))
+                    else:
+                        stats["ok"] += 1
+    return findings
+
+
+def main() -> int:
+    repo_root = Path(__file__).resolve().parent.parent
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--data-dir", default=str(repo_root / "data"), help="holds cantonal/parsed/")
+    ap.add_argument("--federal-data-dir", default=str(repo_root / "data"), help="holds catalog.json and parsed/de/")
+    ap.add_argument("--out", default=str(repo_root / "results" / "cantonal_fed_refs.json"))
+    args = ap.parse_args()
+    data_dir = Path(args.data_dir)
+    fed = FederalModel(Path(args.federal_data_dir))
+    parsed_root = data_dir / "cantonal" / "parsed"
+    findings: list[dict] = []
+    per_canton: dict[str, Counter] = {}
+    for cdir in sorted(p for p in parsed_root.iterdir() if p.is_dir()):
+        stats = per_canton.setdefault(cdir.name, Counter())
+        for f in sorted(cdir.glob("*.json")):
+            act = json.loads(f.read_text(encoding="utf-8"))
+            stats["acts"] += 1
+            if not act["has_text"]:
+                stats["acts_without_text"] += 1
+                continue
+            findings.extend(check_act(act, fed, stats))
+    findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"]))
+    kinds = Counter(x["kind"] for x in findings)
+    fetch_meta = parsed_root.parent / "raw" / "_fetch.json"
+    out = {
+        "note": "Candidates from an automated check, not reviewed.",
+        "federal_ref_date": fed.ref_date,
+        "cantonal_fetched_at": json.loads(fetch_meta.read_text())["fetched_at"] if fetch_meta.exists() else "",
+        "totals": dict(sum(per_canton.values(), Counter())),
+        "by_kind": dict(sorted(kinds.items())),
+        "by_canton": {c: dict(s) | {"findings": sum(1 for x in findings if x["canton"] == c)} for c, s in per_canton.items()},
+        "findings": findings,
+    }
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("totals", "by_kind")}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

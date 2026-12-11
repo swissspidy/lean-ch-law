@@ -14,3 +14,4 @@ data/.fetch.lock
 node_modules/
 data/consol/
 results/consolidation_future.json
+data/cantonal/

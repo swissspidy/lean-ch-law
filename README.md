@@ -119,6 +119,7 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
    - `emit_lean.py`: Sharded Lean 4 module generator with duplicate-key and clean-path assertions.
    - `audit.sh`: Zero-`sorry` / zero-`native_decide` static audit, full `lake build`, import parity, `#print axioms`, and JSON ↔ Lean count parity.
    - `mutate_test.py`: Proof mutation test harness covering Refs, Faults, `Upcoming.lean`, and standalone kernel invariant probes.
+   - `fetch_cantonal.py`, `parse_lexwork.py` & `check_cantonal_fed_refs.py` (experimental): fetch the acts in force of the 17 cantons on LexWork through its JSON API, parse them (German only for now), and check their citations of federal law against the federal model; see [Cantonal law (experimental)](#cantonal-law-experimental).
    - `export_results.py` & `build_explorer.py`: CSV/JSON exporter (tags every finding with its review verdict from `tools/hand_reviews.json`, or as already known or editorial; loads the verified cases from `tools/featured_cases.json` and checks their ELIs against `data/catalog.json`) and GitHub Pages explorer (`docs/index.html` + `docs/data/*`) generator. The explorer's stylesheet, `docs/assets/explorer.css`, is built from `tools/explorer.css` with Tailwind CSS (`npm run build:css`, configured in `tailwind.config.js`); CI checks that the committed copy is current.
 
 ## Reproducing
@@ -144,6 +145,12 @@ python3 tools/unused_delegations.py
 #      step; leads only, written to that JSON file and never to the committed Lean or JSON)
 python3 tools/check_consolidations.py
 python3 tools/check_formulas.py
+
+# 3c. Experimental: cantonal citations of federal law (17 LexWork cantons; the fetch pauses
+#     1 s between requests to each host and takes a few hours; needs data/parsed/de from step 2)
+python3 tools/fetch_cantonal.py
+python3 tools/parse_lexwork.py
+python3 tools/check_cantonal_fed_refs.py
 
 # 4. Generate Lean 4 modules and verify every proof with Lean 4's kernel
 python3 tools/emit_lean.py
