@@ -205,6 +205,9 @@ def test_decimal_amounts_are_whole_numbers(tiny_corpus):
     assert cq.find("höchstens 1.75 Franken.", "de", "999.1", "art_1")
     assert cq.find("höchstens 1", "de", "999.1") is None and cq.find("75 Franken.", "de", "999.1") is None
     assert cq.find("2,5 Prozent, höchstens", "de", "999.1", "art_1")  # a comma after a number is punctuation
+    # nor may a quote keep the decimal mark and drop the other half of the number
+    for cut in ("Der Satz beträgt 2,", ",5 Prozent", "höchstens 1.", ".75 Franken."):
+        assert cq.find(cut, "de", "999.1") is None, cut
 
 
 @pytest.mark.corpus_free
@@ -290,6 +293,23 @@ def test_harvest_apply_does_not_overwrite_a_file_edited_meanwhile(tiny_corpus, m
     assert cq.harvest(apply=True) == 1
     assert path.read_text(encoding="utf-8") == edited
     assert "NOT WRITTEN: r.json changed while harvesting" in capsys.readouterr().err
+    assert not list(tiny_corpus.glob("r.json*.tmp"))  # its staging file is removed
+
+
+@pytest.mark.corpus_free
+def test_harvest_apply_stages_in_a_file_of_its_own(tiny_corpus, monkeypatch):
+    """Each run writes its own staging file, so two runs never publish each other's half-written output."""
+    reviews = [{"scope": "live", "kind": "k", "site": "SR 999.1 Art. 1", "verdict": "confirmed",
+                "significance": "minor", "note": "DE says 'Die Gebühr beträgt 40 Franken'."}]
+    path = tiny_corpus / "r.json"
+    path.write_text(json.dumps(reviews, ensure_ascii=False, indent=1), encoding="utf-8")
+    (tiny_corpus / "r.json.tmp").write_text("another run's half-written output", encoding="utf-8")
+    monkeypatch.setattr(cq, "ROOT", tiny_corpus)
+    monkeypatch.setattr(cq, "REVIEW_FILES", ("r.json",))
+    assert cq.harvest(apply=True) == 0
+    assert json.loads(path.read_text(encoding="utf-8"))[0]["quotes"]
+    assert (tiny_corpus / "r.json.tmp").read_text(encoding="utf-8") == "another run's half-written output"
+    assert [f.name for f in tiny_corpus.glob("r.json*.tmp")] == ["r.json.tmp"]
 
 
 def test_all_quotes_are_verbatim_fedlex_text():
