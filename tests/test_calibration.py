@@ -79,6 +79,7 @@ def _answers(flip: set[str] = frozenset()) -> dict:
                                                                 (0, 3, False)])
 def test_score_pass_marks(tmp_path, monkeypatch, flip_planted, flip_confirmed, passed):
     monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    monkeypatch.setattr(cal.cq, "corpus_available", lambda: True)
     flip = ({it["id"] for it in ITEMS if it["group"] == "planted"}.__iter__(),
             {it["id"] for it in ITEMS if it["group"] == "confirmed"}.__iter__())
     chosen = {next(flip[0]) for _ in range(flip_planted)} | {next(flip[1]) for _ in range(flip_confirmed)}
@@ -93,6 +94,44 @@ def test_score_pass_marks(tmp_path, monkeypatch, flip_planted, flip_confirmed, p
     assert len(res["findings_without_verbatim_quote"]) == len(ITEMS)
 
 
+def test_missing_answers_are_disagreements(tmp_path, monkeypatch):
+    """A skipped planted or rejected item must not pass as a rejection."""
+    monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    monkeypatch.setattr(cal.cq, "corpus_available", lambda: True)
+    answers = _answers(set())
+    skipped = [next(it["id"] for it in ITEMS if it["group"] == g) for g in ("planted", "rejected")]
+    for i in skipped:
+        del answers[i]
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "answers": answers}))
+    cal.score(run)
+    res = json.loads((tmp_path / "runs.json").read_text())[-1]
+    assert res["missing"] == sorted(skipped, key=[it["id"] for it in ITEMS].index)
+    assert {d["id"] for d in res["disagreements"]} == set(skipped)
+    assert res["planted_rejected"] == cal.N_EACH - 1 and res["rejected_rejected"] == cal.N_EACH - 1
+
+
+def test_rescore_without_corpus_keeps_recorded_quote_check(tmp_path, monkeypatch):
+    monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    answers = _answers(set())
+    for a in answers.values():
+        a["quotes"] = [{"lang": "de", "sr": "1", "eid": "art_1", "text": "x"}]
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "answers": answers}))
+    recorded = {"date": "2026-01-01", "reviewer": "test", "quotes": len(ITEMS), "quotes_verbatim": 30,
+                "findings_without_verbatim_quote": ["K01"]}
+    (tmp_path / "runs.json").write_text(json.dumps([recorded]))
+    monkeypatch.setattr(cal.cq, "corpus_available", lambda: False)
+    cal.score(run)
+    runs = json.loads((tmp_path / "runs.json").read_text())
+    assert len(runs) == 1
+    assert runs[0]["quotes_verbatim"] == 30 and runs[0]["findings_without_verbatim_quote"] == ["K01"]
+    (tmp_path / "runs.json").unlink()
+    cal.score(run)
+    res = json.loads((tmp_path / "runs.json").read_text())[-1]
+    assert res["quotes_verbatim"] is None and res["findings_without_verbatim_quote"] is None
+
+
 def test_committed_runs_well_formed():
     if not cal.RUNS_FILE.exists():
         pytest.skip("no calibration run recorded yet")
@@ -100,6 +139,7 @@ def test_committed_runs_well_formed():
     assert runs
     for r in runs:
         assert r["set_seed"] == SET["seed"]
+        assert r["missing"] == []
         assert r["passed"] == (r["planted_rejected"] >= cal.PASS["planted_rejected"]
                                and r["confirmed_confirmed"] >= cal.PASS["confirmed_confirmed"])
 

@@ -164,6 +164,8 @@ python3 tools/check_formulas.py
 python3 tools/check_quotes.py
 
 # 3d. Calibrate the blind re-check: build the set, print each batch's prompt, score a run
+#     (RUN.json: {"date": "YYYY-MM-DD", "reviewer": "...", "answers": {...}}, the batches' JSON answers merged;
+#     an unanswered item counts against its group and is listed as missing; quotes are checked only with data/xml)
 python3 tools/calibration.py --build && python3 tools/calibration.py --prompt 1
 python3 tools/calibration.py --score RUN.json
 

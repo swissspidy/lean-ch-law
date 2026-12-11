@@ -208,21 +208,33 @@ def prompt(batch: int) -> str:
 
 
 def score(run_path: Path) -> int:
+    """Score a run file: {"date": ..., "reviewer": ..., "answers": {<id>: <answer>, ...}} (the batches' answers merged).
+
+    An item with no answer counts against its group and is listed under `missing` and as a disagreement. Quotes are
+    checked only when the Fedlex XML is on disk; without it the quote counts are left as recorded before (or null),
+    never rewritten as failures.
+    """
     data = json.loads(SET_FILE.read_text(encoding="utf-8"))
     run = json.loads(run_path.read_text(encoding="utf-8"))
     answers = run["answers"]
+    check = cq.corpus_available()
     rows = []
     for it in data["items"]:
         a = answers.get(it["id"])
         verdict = a["verdict"] if a else "missing"
         quotes = a.get("quotes", []) if a else []
         ok_quotes = sum(bool(q.get("text") and q.get("lang") in LANGS and q.get("sr")
-                             and cq.find(q["text"], q["lang"], q["sr"], q.get("eid", ""))) for q in quotes)
+                             and cq.find(q["text"], q["lang"], q["sr"], q.get("eid", ""))) for q in quotes) \
+            if check else None
         rows.append({"id": it["id"], "group": it["group"], "truth": it["truth"], "verdict": verdict,
                      "quotes": len(quotes), "quotes_verbatim": ok_quotes})
 
     def count(group, pred):
         return sum(pred(r) for r in rows if r["group"] == group)
+
+    def agrees(r):
+        return r["verdict"] != "missing" and \
+            (r["verdict"] in ("confirmed", "known")) == (r["truth"] in ("confirmed", "known"))
 
     planted_rej = count("planted", lambda r: r["verdict"] in ("not_an_error", "false_positive"))
     conf_conf = count("confirmed", lambda r: r["verdict"] in ("confirmed", "known"))
@@ -232,13 +244,20 @@ def score(run_path: Path) -> int:
         "planted_rejected": planted_rej, "confirmed_confirmed": conf_conf, "rejected_rejected": rej_rej,
         "of_each": N_EACH,
         "passed": planted_rej >= PASS["planted_rejected"] and conf_conf >= PASS["confirmed_confirmed"],
-        "quotes": sum(r["quotes"] for r in rows), "quotes_verbatim": sum(r["quotes_verbatim"] for r in rows),
-        "findings_without_verbatim_quote": [r["id"] for r in rows if not r["quotes_verbatim"]],
-        "disagreements": [{k: r[k] for k in ("id", "group", "truth", "verdict")} for r in rows
-                          if (r["verdict"] in ("confirmed", "known")) != (r["truth"] in ("confirmed", "known"))],
+        "missing": [r["id"] for r in rows if r["verdict"] == "missing"],
+        "quotes": sum(r["quotes"] for r in rows),
+        "quotes_verbatim": sum(r["quotes_verbatim"] for r in rows) if check else None,
+        "findings_without_verbatim_quote": [r["id"] for r in rows if not r["quotes_verbatim"]] if check else None,
+        "disagreements": [{k: r[k] for k in ("id", "group", "truth", "verdict")} for r in rows if not agrees(r)],
     }
     runs = json.loads(RUNS_FILE.read_text(encoding="utf-8")) if RUNS_FILE.exists() else []
-    runs = [x for x in runs if not (x["date"] == result["date"] and x["reviewer"] == result["reviewer"])]
+    same = [x for x in runs if x["date"] == result["date"] and x["reviewer"] == result["reviewer"]]
+    if not check:
+        print("Fedlex XML not on disk (data/xml): quotes not checked", file=sys.stderr)
+        if same and same[-1].get("quotes_verbatim") is not None and same[-1].get("quotes") == result["quotes"]:
+            for k in ("quotes_verbatim", "findings_without_verbatim_quote"):
+                result[k] = same[-1][k]
+    runs = [x for x in runs if x not in same]
     runs.append(result)
     RUNS_FILE.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=1))

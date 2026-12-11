@@ -8,6 +8,7 @@
   "rejected_rejected": 9,
   "of_each": 12,
   "passed": true,
+  "missing": [],
   "quotes": 71,
   "quotes_verbatim": 68,
   "findings_without_verbatim_quote": [
