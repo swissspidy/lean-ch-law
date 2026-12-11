@@ -875,6 +875,15 @@ def test_consolidation_mutants_write_only_the_file_checked(monkeypatch, tmp_path
     refused = tmp_path / "root" / "data" / "consol" / "sparql" / "new.json"  # a refused write leaves no file
     refused.parent.mkdir(parents=True)
     assert mc.write_report(refused, {"results": []}) is not None and not refused.exists()
+    # a directory redirected into data/ after the name was checked: refused, and nothing is created there
+    sparql = tmp_path / "root" / "data" / "consol" / "sparql"
+    (tmp_path / "moved").symlink_to(sparql, target_is_directory=True)
+    monkeypatch.setattr(mc, "unsafe_out", lambda o: None)
+    assert mc.write_report(tmp_path / "moved" / "late.json", {"results": []}) is not None
+    assert not (sparql / "late.json").exists()
+    monkeypatch.undo()
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    monkeypatch.setattr(cc, "CACHE", tmp_path / "root" / "data" / "consol")
     victim = tmp_path / "victim.json"
     victim.write_text("keep")
     out.unlink()

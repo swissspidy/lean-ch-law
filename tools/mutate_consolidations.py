@@ -200,45 +200,53 @@ def unsafe_out(out: Path) -> str | None:
     return None
 
 
-def write_report(out: Path, report: dict) -> str | None:
-    """Write the report to `out`, bound to the file checked: it is opened first (never through a final
-    symlink), then checked again by name, and written only if the name still leads to that very file.
-    Returns why it was not written, or None."""
-    flags = os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0)
-    try:
+def _checker_dirs() -> set[tuple[int, int]]:
+    """(device, inode) of every directory under data/, links followed: the directories the check reads."""
+    ids = set()
+    for d, _, _ in os.walk(cc.ROOT / "data", followlinks=True):
         try:
-            fd, created = os.open(out, flags | os.O_CREAT | os.O_EXCL, 0o644), True
-        except FileExistsError:
-            fd, created = os.open(out, flags), False
+            st = os.stat(d)
+        except OSError:
+            continue
+        ids.add((st.st_dev, st.st_ino))
+    return ids
+
+
+def write_report(out: Path, report: dict) -> str | None:
+    """Write the report to `out`, bound to what was checked, and creating nothing where the check reads:
+    the directory is opened first and refused if it is one of data/'s (wherever links put it); the file is
+    then opened inside that very directory (never through a symlink) and refused if it has a second name
+    or is one of the check's outputs. A refusal leaves no file behind, as none can be created in data/.
+    Returns why it was not written, or None."""
+    if why := unsafe_out(out):
+        return why
+    try:
+        dfd = os.open(out.parent if str(out.parent) else ".", os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
     except OSError as e:
-        return f"cannot open: {e.strerror}"
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        st = os.fstat(fd)
-        why = None
-        if not stat.S_ISREG(st.st_mode) or st.st_nlink > 1:
-            why = "not a plain file of its own"
-        else:
-            why = unsafe_out(out)
-            if why is None:
+        return f"cannot open its directory: {e.strerror}"
+    try:
+        d = os.fstat(dfd)
+        if (d.st_dev, d.st_ino) in _checker_dirs():
+            return "under data/ (through a symlink)"
+        try:
+            fd = os.open(out.name, os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o644, dir_fd=dfd)
+        except OSError as e:
+            return f"cannot open: {e.strerror}"
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            st = os.fstat(fd)
+            if not stat.S_ISREG(st.st_mode) or st.st_nlink > 1:
+                return "not a plain file of its own"
+            for own in (cc.OUT_JSON, cc.OUT_LEAN, cc.STEPS_CFG):
                 try:
-                    same = os.path.samestat(st, os.stat(out))
+                    if os.path.samestat(st, os.stat(own)):
+                        return "the check's report, Steps.lean or the step list"
                 except OSError:
-                    same = False
-                if not same:
-                    why = "the name was redirected while the report was written"
-        if why is None:
+                    pass
             f.truncate(0)
             f.write(json.dumps(report, ensure_ascii=False, indent=1))
-            return None
-    if created:
-        # the empty file it made must not stay behind (a cache slot the check would read): removed, if the
-        # name still leads to it
-        try:
-            if os.path.samestat(st, os.lstat(out)):
-                os.unlink(out)
-        except OSError:
-            pass
-    return why
+    finally:
+        os.close(dfd)
+    return None
 
 
 def main():
