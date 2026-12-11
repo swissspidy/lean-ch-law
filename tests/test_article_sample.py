@@ -53,6 +53,7 @@ def test_reviews_are_well_formed():
             assert d["significance"] in A.SIGNIFICANCE, (r["i"], d)
             assert d["langs"] and set(d["langs"]) <= set(A.LANGS), (r["i"], d)
             assert d["note"].strip(), (r["i"], d)
+            assert isinstance(d.get("detected_by", []), list), (r["i"], d)
 
 
 def _sample(n: int) -> dict:
@@ -64,11 +65,11 @@ def test_summarize_counts_rates_and_recall():
     sample = _sample(10)
     d = lambda sig: {"category": "parity", "significance": sig, "langs": ["it"], "note": "x"}
     reviews = [{"i": i, "sr": "1", "part": "", "num": str(i), "defects": [], "note": ""} for i in range(10)]
-    reviews[1]["defects"] = [d("substantive")]
+    reviews[1]["defects"] = [{**d("substantive"), "detected_by": ["trilingualNumMismatch"]}]
     reviews[2]["defects"] = [d("editorial")]
     reviews[3]["defects"] = [d("minor"), d("editorial")]
     faults = [
-        {"sr": "1", "part": "", "art_num": "1", "kind": "numericMismatch", "review": "confirmed"},
+        {"sr": "1", "part": "", "art_num": "1", "kind": "trilingualNumMismatch", "review": "confirmed"},
         {"sr": "1", "part": "", "art_num": "3", "kind": "refToInactive", "review": "false_positive"},
         {"sr": "1", "part": "", "art_num": "5", "kind": "refToInactive", "review": "known"},
     ]
@@ -77,10 +78,13 @@ def test_summarize_counts_rates_and_recall():
     assert out["any_defect"]["count"] == 3 and out["non_editorial"]["count"] == 2
     assert out["substantive"]["count"] == 1
     assert out["any_defect"]["articles_in_frame"][0] <= 300 <= out["any_defect"]["articles_in_frame"][1]
-    # only article 1 is both defective and found; the false positive at 3 does not count
+    # only the defect at article 1 is matched to a finding; the false positive at 3 does not count
     assert out["detector_recall"]["defective_articles"] == 3
     assert out["detector_recall"]["with_detector_finding"] == 1
-    assert out["review_missed_detector_finding"] == ["SR 1 Art. 5"]
+    assert out["detector_recall_non_editorial"]["defective_articles"] == 2
+    assert out["detector_recall_non_editorial"]["with_detector_finding"] == 1
+    sites = {(f["site"], f["matched"]) for f in out["findings_at_sampled_articles"]}
+    assert sites == {("SR 1 Art. 1", True), ("SR 1 Art. 5", False)}
     assert len(out["defects"]) == 4
 
 

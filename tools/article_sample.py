@@ -170,8 +170,14 @@ def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
 
 
 def summarize(sample: dict, reviews: list[dict], faults: list[dict]) -> dict:
+    """Prevalence of defects among the reviewed articles, and how many of them the detectors report.
+
+    A defect counts as found by the detectors when its review names the finding kinds that report it
+    (`detected_by`, filled in after the blind review by comparing with results/faults.json). Findings that held up
+    at a sampled article but match no recorded defect are listed with the reason given in `unmatched_findings`.
+    """
     by_key = {(r["sr"], r.get("part", ""), r["num"]): r for r in reviews}
-    # findings that hold up (confirmed, or already known to Fedlex) at each sampled article
+    # findings that hold up (confirmed, known to Fedlex, or editorial) at each sampled article
     found: dict[tuple[str, str, str], list[dict]] = {}
     for f in faults:
         if f.get("review") in ("confirmed", "known", "editorial"):
@@ -184,12 +190,16 @@ def summarize(sample: dict, reviews: list[dict], faults: list[dict]) -> dict:
             continue
         defects = r.get("defects", [])
         sig = {d["significance"] for d in defects}
+        detected = {kind for d in defects for kind in d.get("detected_by", [])}
         rows.append({
             "site": _site(*k), "defect": bool(defects),
             "substantive": "substantive" in sig,
             "non_editorial": bool(sig - {"editorial"}),
-            "detector": bool(found.get(k)),
-            "detector_kinds": sorted({f["kind"] for f in found.get(k, [])}),
+            "detected": bool(detected),
+            "non_editorial_detected": any(d.get("detected_by") for d in defects if d["significance"] != "editorial"),
+            "findings": [{"kind": f["kind"], "review": f["review"], "matched": f["kind"] in detected,
+                          "note": r.get("unmatched_findings", {}).get(f["kind"], "")}
+                         for f in found.get(k, [])],
         })
     n = len(rows)
 
@@ -199,20 +209,20 @@ def summarize(sample: dict, reviews: list[dict], faults: list[dict]) -> dict:
         return {"count": k, "share": round(k / n, 4) if n else None, "ci95": [round(lo, 4), round(hi, 4)],
                 "articles_in_frame": [round(lo * sample["frame_size"]), round(hi * sample["frame_size"])]}
 
-    defective = [r for r in rows if r["defect"]]
-    caught = [r for r in defective if r["detector"]]
-    missed_by_review = [r["site"] for r in rows if r["detector"] and not r["defect"]]
+    def recall(key: str, hit: str) -> dict:
+        pool = [r for r in rows if r[key]]
+        k = sum(1 for r in pool if r[hit])
+        return {"defective_articles": len(pool), "with_detector_finding": k,
+                "share": round(k / len(pool), 4) if pool else None,
+                "ci95": [round(x, 4) for x in wilson(k, len(pool))]}
+
     return {
         "seed": sample["seed"], "snapshot": sample["snapshot"], "frame_size": sample["frame_size"],
         "sample_size": sample["size"], "reviewed": n,
         "any_defect": rate("defect"), "non_editorial": rate("non_editorial"), "substantive": rate("substantive"),
-        "detector_recall": {
-            "defective_articles": len(defective), "with_detector_finding": len(caught),
-            "share": round(len(caught) / len(defective), 4) if defective else None,
-            "ci95": [round(x, 4) for x in wilson(len(caught), len(defective))],
-        },
-        # a sampled article with a finding that held up but no defect in the sample review: the review missed it
-        "review_missed_detector_finding": missed_by_review,
+        "detector_recall": recall("defect", "detected"),
+        "detector_recall_non_editorial": recall("non_editorial", "non_editorial_detected"),
+        "findings_at_sampled_articles": [{"site": r["site"], **f} for r in rows for f in r["findings"]],
         "defects": [
             {"site": _site(r["sr"], r.get("part", ""), r["num"]), **d}
             for r in reviews for d in r.get("defects", [])
