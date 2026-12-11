@@ -125,3 +125,35 @@ def test_rechecks_cover_every_first_defect():
     assert rc["first_defective"] == defective
     assert {r["i"] for r in rc["reviews"]} == set(defective) | set(rc["first_clean"])
     assert not set(rc["first_clean"]) & set(defective)
+
+
+def test_snapshot_mismatch(tmp_path, monkeypatch):
+    summary = tmp_path / "summary.json"
+    monkeypatch.setattr(A, "SUMMARY", summary)
+    sample = {"snapshot": "2026-12-11"}
+    assert "unknown" in A.snapshot_mismatch(sample)
+    summary.write_text(json.dumps({"ref_date": "2026-12-11"}), encoding="utf-8")
+    assert A.snapshot_mismatch(sample) is None
+    summary.write_text(json.dumps({"ref_date": "2027-03-01"}), encoding="utf-8")
+    msg = A.snapshot_mismatch(sample)
+    assert "2026-12-11" in msg and "2027-03-01" in msg
+
+
+def test_summarize_refuses_another_snapshot(tmp_path, monkeypatch, capsys):
+    summary = tmp_path / "summary.json"
+    summary.write_text(json.dumps({"ref_date": "2027-03-01"}), encoding="utf-8")
+    out = tmp_path / "article_sample.json"
+    monkeypatch.setattr(A, "SUMMARY", summary)
+    monkeypatch.setattr(A, "OUT", out)
+    monkeypatch.setattr("sys.argv", ["article_sample.py", "summarize"])
+    assert A.main() == 2
+    assert not out.exists()
+    assert "2027-03-01" in capsys.readouterr().err
+
+
+def test_committed_estimate_matches_snapshot():
+    if not A.SUMMARY.exists():
+        pytest.skip("no export")
+    assert A.snapshot_mismatch(SAMPLE) is None
+    est = json.loads(A.OUT.read_text(encoding="utf-8"))
+    assert est["snapshot"] == SAMPLE["snapshot"] == A.current_snapshot()

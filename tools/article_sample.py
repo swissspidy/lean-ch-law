@@ -34,6 +34,7 @@ SAMPLE = ROOT / "tools" / "article_sample.json"
 REVIEWS = ROOT / "tools" / "article_sample_reviews.json"
 RECHECKS = ROOT / "tools" / "article_sample_rechecks.json"
 OUT = ROOT / "results" / "article_sample.json"
+SUMMARY = ROOT / "results" / "summary.json"
 
 LANGS = ("de", "fr", "it")
 SEED = 20261211
@@ -72,12 +73,31 @@ def frame() -> list[dict]:
     return out
 
 
+def current_snapshot() -> str:
+    """The Fedlex snapshot the local corpus and detector export were built from."""
+    if not SUMMARY.exists():
+        return ""
+    return json.loads(SUMMARY.read_text(encoding="utf-8")).get("ref_date", "")
+
+
+def snapshot_mismatch(sample: dict) -> str | None:
+    """Why the local corpus and export cannot be used with this sample, or None if they can.
+
+    The reviews describe the text of the sample's snapshot; a refreshed corpus can carry other text under the same
+    article numbers, and a refreshed export other findings, so neither may be read against them.
+    """
+    have = current_snapshot()
+    if have == sample.get("snapshot"):
+        return None
+    return (f"the sample was drawn from the Fedlex snapshot {sample.get('snapshot') or '(none)'}, but the local "
+            f"corpus and results/ are from {have or '(unknown: results/summary.json is missing)'}")
+
+
 def draw(seed: int, size: int) -> dict:
     fr = frame()
     rng = random.Random(seed)
     picked = sorted(rng.sample(range(len(fr)), size))
-    snapshot = json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8")).get("ref_date", "")
-    return {"seed": seed, "size": size, "frame_size": len(fr), "snapshot": snapshot,
+    return {"seed": seed, "size": size, "frame_size": len(fr), "snapshot": current_snapshot(),
             "articles": [{"i": i, **fr[k]} for i, k in enumerate(picked)]}
 
 
@@ -295,13 +315,20 @@ def main() -> int:
         SAMPLE.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"drew {out['size']} of {out['frame_size']} articles (seed {out['seed']})")
         return 0
+    sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    mismatch = snapshot_mismatch(sample)
+    if mismatch and args.cmd in ("show", "cite"):
+        print(f"warning: {mismatch}; the text shown is not the text under review", file=sys.stderr)
     if args.cmd == "cite":
         cite(args.sr, args.num, args.lang)
         return 0
-    sample = json.loads(SAMPLE.read_text(encoding="utf-8"))
     if args.cmd == "show":
         show(sample, args.start, args.to if args.to is not None else args.start)
         return 0
+    if mismatch:
+        print(f"error: {mismatch}. Rebuild from that snapshot (README, Reproducing) before summarizing; the reviews "
+              "and the detector matches in them describe its text and findings only.", file=sys.stderr)
+        return 2
     reviews = json.loads(REVIEWS.read_text(encoding="utf-8")) if REVIEWS.exists() else []
     faults = json.loads((ROOT / "results" / "faults.json").read_text(encoding="utf-8"))
     faults = faults if isinstance(faults, list) else faults.get("faults", [])
