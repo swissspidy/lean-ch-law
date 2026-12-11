@@ -3,17 +3,17 @@
   "acts_trilingual": 2129,
   "articles_de": 74423,
   "subdivisions_de": 277400,
-  "total_faults": 960,
+  "total_faults": 961,
   "by_basis": {
-    "extracted": 141,
-    "mechanical": 312,
+    "extracted": 143,
+    "mechanical": 311,
     "proved": 507
   },
   "by_family": {
     "numbering": 95,
     "outdated": 85,
-    "parity": 195,
-    "reference": 567,
+    "parity": 197,
+    "reference": 566,
     "wording": 18
   },
   "by_kind": {
@@ -25,13 +25,13 @@
     "labelMarkupDefect": 88,
     "punctuation": 18,
     "refToInactive": 194,
-    "refToRepealedAct": 263,
+    "refToRepealedAct": 262,
     "staleName": 23,
     "trilingualArtMissing": 10,
     "trilingualBoundFlip": 1,
     "trilingualConjunctionFlip": 1,
     "trilingualNegFlip": 2,
-    "trilingualNumMismatch": 18,
+    "trilingualNumMismatch": 20,
     "trilingualPenalMismatch": 2,
     "trilingualRefMismatch": 117,
     "trilingualSubMismatch": 44
@@ -161,10 +161,10 @@
       }
     ]
   },
-  "elapsed_sec": 58.8,
+  "elapsed_sec": 59.17,
   "by_review": {
-    "confirmed": 390,
-    "known": 277,
+    "confirmed": 393,
+    "known": 275,
     "not_an_error": 110,
     "false_positive": 39,
     "editorial": 144,
@@ -193,8 +193,8 @@
       "substantive": 2
     },
     "refToRepealedAct": {
-      "confirmed": 22,
-      "known": 2,
+      "confirmed": 23,
+      "known": 5,
       "not_an_error": 28,
       "false_positive": 0,
       "substantive": 0
@@ -214,11 +214,11 @@
       "substantive": 1
     },
     "trilingualNumMismatch": {
-      "confirmed": 7,
+      "confirmed": 9,
       "known": 0,
       "not_an_error": 7,
       "false_positive": 4,
-      "substantive": 7
+      "substantive": 9
     },
     "trilingualArtMissing": {
       "confirmed": 3,
@@ -271,11 +271,11 @@
     }
   },
   "confirmed_by_significance": {
-    "substantive": 54,
-    "minor": 296,
+    "substantive": 56,
+    "minor": 297,
     "editorial": 40
   },
-  "confirmed_rechecked": 165,
+  "confirmed_rechecked": 167,
   "ref_date": "2026-12-11",
   "active_federal_total": 2130,
   "cantonal_constitutions_excluded": 26,

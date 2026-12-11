@@ -7926,7 +7926,8 @@
       ],
       "numsB": [
         "months:6"
-      ]
+      ],
+      "path": "1"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -8955,7 +8956,8 @@
       ],
       "numsB": [
         "years:10"
-      ]
+      ],
+      "path": "2"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -9516,7 +9518,8 @@
       ],
       "numsB": [
         "years:3"
-      ]
+      ],
+      "path": "1"
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -10050,7 +10053,8 @@
       "numsB": [
         "days:3",
         "days:4"
-      ]
+      ],
+      "path": "1"
     },
     "review": "false_positive",
     "significance": "none",
@@ -10311,7 +10315,8 @@
       ],
       "numsB": [
         "days:4"
-      ]
+      ],
+      "path": "1"
     },
     "review": "false_positive",
     "significance": "none",
@@ -10636,6 +10641,36 @@
     "kind": "trilingualNumMismatch",
     "family": "parity",
     "basis": "extracted",
+    "sr": "412.101.221.80",
+    "dst_sr": "412.101.221.80",
+    "abbr": "",
+    "site": "SR 412.101.221.80 Art. 10 (h)",
+    "art_eid": "art_10",
+    "art_num": "10",
+    "part": "",
+    "quote": "[DE]: einschlägiger Abschluss einer universitären Hochschule mit mindestens 3 Jahren beruflicher Praxis im Lehrgebiet. || [FR]: les personnes titulaires d’un diplôme correspondant d’une haute école universitaire et justifiant d’au moins 3 ans d’expérience professionne || [IT]: titolo accademico in ambito pertinente e almeno due anni di esperienza professionale nel campo d’insegnamento.",
+    "detail": "Numeric mismatch (years) in paragraph h: IT has ['2'] while other two languages have ['3'].",
+    "evidence": {
+      "type": "langNumMismatch",
+      "langA": "de",
+      "langB": "it",
+      "numsA": [
+        "years:3"
+      ],
+      "numsB": [
+        "years:2"
+      ],
+      "path": "h"
+    },
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "Floor-layer training ordinance Art. 10 Bst. h: a relevant university degree qualifies a trainer with at least 3 years' practice in DE ('mindestens 3 Jahren') and FR ('au moins 3 ans') but 2 in IT ('almeno due anni'); Bst. g says three years in all three. Letters align; no correction note. Re-checked blind on live Fedlex 2026-12-11.",
+    "rechecked": true
+  },
+  {
+    "kind": "trilingualNumMismatch",
+    "family": "parity",
+    "basis": "extracted",
     "sr": "412.101.221.82",
     "dst_sr": "412.101.221.82",
     "abbr": "",
@@ -10654,7 +10689,8 @@
       ],
       "numsB": [
         "days:3"
-      ]
+      ],
+      "path": "1"
     },
     "review": "false_positive",
     "significance": "none",
@@ -10712,6 +10748,36 @@
     "review": "confirmed",
     "significance": "minor",
     "review_note": "FR art. 20 para 3 let. b reserves 'art. 20, al. 1' (its own certificate article) where DE/IT reserve Art. 19 Abs. 1 (special case, no experience grade)."
+  },
+  {
+    "kind": "trilingualNumMismatch",
+    "family": "parity",
+    "basis": "extracted",
+    "sr": "412.101.221.90",
+    "dst_sr": "412.101.221.90",
+    "abbr": "",
+    "site": "SR 412.101.221.90 Art. 12 (a)",
+    "art_eid": "art_12",
+    "art_num": "12",
+    "part": "",
+    "quote": "[DE]: Mikromechanikerin oder Mikromechaniker EFZ, Mikrozeichnerin oder Mikrozeichner EFZ oder Qualitätsfachfrau oder Qualitätsfachmann in Mikrotec || [FR]: les micromécaniciens CFC, les dessinateurs en construction microtechnique CFC ou les qualiticiens en microtechnique CFC justifiant d’au moin || [IT]: attestato federale di capacità di micromeccanico AFC, disegnatore in microtecnica AFC oppure operatore della qualità in microtecnica AFC e a",
+    "detail": "Numeric mismatch (years) in paragraph a: IT has ['3'] while other two languages have ['2'].",
+    "evidence": {
+      "type": "langNumMismatch",
+      "langA": "de",
+      "langB": "it",
+      "numsA": [
+        "years:2"
+      ],
+      "numsB": [
+        "years:3"
+      ],
+      "path": "a"
+    },
+    "review": "confirmed",
+    "significance": "substantive",
+    "review_note": "Microtechnology training ordinance Art. 12 Bst. a: micromechanics and related EFZ holders qualify as trainers with 2 years' practice in DE ('mindestens zwei Jahren') and FR ('au moins 2 ans') but 3 in IT ('almeno tre anni'); Bst. b-d match. Values swapped between letters, so only the paragraph comparison sees it. Re-checked blind on live Fedlex 2026-12-11.",
+    "rechecked": true
   },
   {
     "kind": "trilingualRefMismatch",
@@ -10970,7 +11036,8 @@
         "chf:19",
         "chf:22",
         "chf:85114240"
-      ]
+      ],
+      "path": "1"
     },
     "review": "false_positive",
     "significance": "none",
@@ -19242,7 +19309,7 @@
     "art_num": "3",
     "part": "",
     "quote": "[DE]: Kommissionenverordnung vom 3. Juni 1996 || [FR]: ordonnance du 3 juin 1996 sur les commissions || [IT]: ordinanza del 3 giugno 1996",
-    "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651; 2000 1157; 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1]. Siehe heute: die Art. 8a ff. RVOV (SR 172.010.1)'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
+    "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651; 2000 1157; 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1]. Siehe heute: die Art. 8a ff. RVOV (SR 172.010.1)'); footnote in that form in: DE, FR, IT. Fedlex's footnotes name a successor for only some of these citations.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -19251,9 +19318,11 @@
         "fr",
         "it"
       ],
-      "successor": true
+      "successor": false
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "Commission ordinance Art. 3 still applies the Kommissionenverordnung of 3 June 1996 (repealed 2009) to terms of office; the DE footnote points to RVOV Art. 8a ff. (SR 172.010.1), the FR/IT footnotes only mark it repealed."
   },
   {
     "kind": "refToRepealedAct",
@@ -19728,7 +19797,7 @@
     "art_eid": "art_285",
     "art_num": "285",
     "part": "",
-    "quote": "[DE]: Gütertransportgesetz vom 19. Dezember 2008 || [FR]: loi du 20 décembre 1957 sur les chemins de fer, la loi du 20 mars 2009 sur le transport de voyageurs et la loi du 19 décembre 2008 sur le transport ferroviaire de marchandises || [IT]: legge del 20 marzo 2009 sul trasporto di viaggiatori, della legge del 19 dicembre 2008",
+    "quote": "[DE]: Gütertransportgesetz vom 19. Dezember 2008 || [FR]: loi du 19 décembre 2008 sur le transport ferroviaire de marchandises || [IT]: legge del 19 dicembre 2008",
     "detail": "Cites the act 'Gütertransportgesetz vom 19. Dezember 2008', which Fedlex's footnote marks as repealed ('[AS 2009 5597 6019, 2012 5619 Ziff. I 5, 2013 1603. AS 2016 1845 Anhang Ziff. I 1]. Siehe heute: das BG vom 25 Sept. 201'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -19753,7 +19822,7 @@
     "art_eid": "art_286",
     "art_num": "286",
     "part": "",
-    "quote": "[DE]: Gütertransportgesetz vom 19. Dezember 2008 || [FR]: loi du 20 décembre 1957 sur les chemins de fer, la loi du 20 mars 2009 sur le transport de voyageurs et la loi du 19 décembre 2008 sur le transport ferroviaire de marchandises || [IT]: legge del 20 marzo 2009 sul trasporto di viaggiatori, della legge del 19 dicembre 2008",
+    "quote": "[DE]: Gütertransportgesetz vom 19. Dezember 2008 || [FR]: loi du 19 décembre 2008 sur le transport ferroviaire de marchandises || [IT]: legge del 19 dicembre 2008",
     "detail": "Cites the act 'Gütertransportgesetz vom 19. Dezember 2008', which Fedlex's footnote marks as repealed ('[AS 2009 5597 6019, 2012 5619 Ziff. I 5, 2013 1603. AS 2016 1845 Anhang Ziff. I 1]. Siehe heute: das BG vom 25 Sept. 201'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -20739,7 +20808,7 @@
     "art_eid": "art_3",
     "art_num": "3",
     "part": "",
-    "quote": "[DE]: Lebensmittelgesetz vom 9. Oktober 1992 || [FR]: loi du 29 avril 1998 sur l’agriculture, à la loi du 1er juillet 1966 sur les épizooties, à la loi du 16 décembre 2005 sur la protection des animaux ou à la loi du 9 octobre 1992 sur les denrées alimen || [IT]: legge del 29 aprile 1998 sull’agricoltura, alla legge del 1° luglio 1966 sulle epizoozie, alla legge del 16 dicembre 2005 sulla protezione degli animali o alla legge del 9 ottobre 1992",
+    "quote": "[DE]: Lebensmittelgesetz vom 9. Oktober 1992 || [FR]: loi du 9 octobre 1992 sur les denrées alimentaires || [IT]: legge del 9 ottobre 1992",
     "detail": "Cites the act 'Lebensmittelgesetz vom 9. Oktober 1992', which Fedlex's footnote marks as repealed ('[AS 1995 1469, 1996 1725 Anhang Ziff. 3, 1998 3033 Anhang Ziff. 5, 2001 2790 Anhang Ziff. 5, 2002 77 … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -20848,29 +20917,6 @@
         "de",
         "fr",
         "it"
-      ],
-      "successor": true
-    },
-    "review": "known"
-  },
-  {
-    "kind": "refToRepealedAct",
-    "family": "reference",
-    "basis": "mechanical",
-    "sr": "455.1",
-    "dst_sr": "455.1",
-    "abbr": "TSchV",
-    "site": "SR 455.1 Art. 195",
-    "art_eid": "art_195",
-    "art_num": "195",
-    "part": "",
-    "quote": "[FR]: ordonnance du 22 août 1986 du DFI concernant l’obtention du certificat de capacité de gardien d’animaux",
-    "detail": "Cites the act 'ordonnance du 22 août 1986 du DFI concernant l’obtention du certificat de capacité de gardien d’animaux', which Fedlex's footnote marks as repealed ('[RO 1986 1511. RO 2008 4303 art. 70]. Voir actuellement l’O du DFI du 5 sept. 2008 sur les formations à la détention d’a'); footnote in that form in: FR. Fedlex's footnote names a successor.",
-    "evidence": {
-      "type": "mechanical",
-      "rule": "repealed_act_footnote",
-      "langs": [
-        "fr"
       ],
       "successor": true
     },
@@ -21675,8 +21721,8 @@
     "art_eid": "art_24_a",
     "art_num": "24a",
     "part": "",
-    "quote": "[FR]: ordonnance du 7 décembre 1992 sur l’Inspection fédérale des installations à courant fort et selon l’ordonnance du 1er juillet 1987 || [IT]: ordinanza del 7 dicembre 1992 sull’Ispettorato federale degli impianti a corrente forte e dell’ordinanza del 1° luglio 1987",
-    "detail": "Cites the act 'ordonnance du 7 décembre 1992 sur l’Inspection fédérale des installations à courant fort et selon l’ordonnance du 1er ju', which Fedlex's footnote marks as repealed ('[RO 1987 1052; 1992 573 art. 25 al. 3; 1993 1375 art. 7 2599; 1996 146 ch. I 3 470 art. 55 al. 3. RO … ]. Voir actuellem'); footnote in that form in: FR, IT. Fedlex's footnote names a successor.",
+    "quote": "[FR]: ordonnance du 1er juillet 1987 || [IT]: ordinanza del 1° luglio 1987",
+    "detail": "Cites the act 'ordonnance du 1er juillet 1987', which Fedlex's footnote marks as repealed ('[RO 1987 1052; 1992 573 art. 25 al. 3; 1993 1375 art. 7 2599; 1996 146 ch. I 3 470 art. 55 al. 3. RO … ]. Voir actuellem'); footnote in that form in: FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -22531,7 +22577,7 @@
     "art_eid": "art_27",
     "art_num": "27",
     "part": "",
-    "quote": "[DE]: Verordnung vom 29. März 2000 || [FR]: loi du 18 mars 2005 sur les douanes et de l’ordonnance du 29 mars 2000 relative à la loi fédérale régissant la taxe sur la valeur ajoutée || [IT]: legge del 18 marzo 2005 sulle dogane e dell’ordinanza del 29 marzo 2000",
+    "quote": "[DE]: Verordnung vom 29. März 2000 || [FR]: ordonnance du 29 mars 2000 relative à la loi fédérale régissant la taxe sur la valeur ajoutée || [IT]: ordinanza del 29 marzo 2000",
     "detail": "Cites the act 'Verordnung vom 29. März 2000', which Fedlex's footnote marks as repealed ('[AS 2000 1347; 2001 3294 Ziff. II 4; 2004 5387; 2006 2353,4705 Ziff. II 45; 2007 1469 Anhang 4 Ziff. … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -22681,7 +22727,7 @@
     "art_eid": "art_16",
     "art_num": "16",
     "part": "",
-    "quote": "[DE]: Verordnung vom 20. November 1991 || [FR]: ordonnance du 27 février 1991 sur les accidents majeurs et de l’ordonnance du 20 novembre 1991 sur la garantie de l’approvisionnement en eau potable en temps de crise || [IT]: ordinanza del 27 febbraio 1991 sulla protezione contro gli incidenti rilevanti e dell’ordinanza del 20 novembre 1991",
+    "quote": "[DE]: Verordnung vom 20. November 1991 || [FR]: ordonnance du 20 novembre 1991 sur la garantie de l’approvisionnement en eau potable en temps de crise || [IT]: ordinanza del 20 novembre 1991",
     "detail": "Cites the act 'Verordnung vom 20. November 1991', which Fedlex's footnote marks as repealed ('[AS 1991 2517; 2017 3179 Ziff. I 2. AS 2020 3671 Art. 15]. Siehe heute: die V vom 19. Aug. 2020 (SR 531.32).'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -22734,7 +22780,7 @@
     "art_num": "135",
     "part": "",
     "quote": "[DE]: Verordnung vom 17. Oktober 2007 || [FR]: ordonnance du 17 octobre 2007 sur la Centrale nationale d’alarme (OCENAL) || [IT]: ordinanza del 17 ottobre 2007",
-    "detail": "Cites the act 'Verordnung vom 17. Oktober 2007', which Fedlex's footnote marks as repealed ('[AS 2007 4953; 2010 5395 Anhang 2 Ziff. II 2, 2018 1093 Anhang 2 Ziff. II 2 4953 Anhang 5 Ziff. II 2 … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
+    "detail": "Cites the act 'Verordnung vom 17. Oktober 2007', which Fedlex's footnote marks as repealed ('[AS 2007 4953; 2010 5395 Anhang 2 Ziff. II 2, 2018 1093 Anhang 2 Ziff. II 2 4953 Anhang 5 Ziff. II 2 … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnotes name a successor for only some of these citations.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -22743,9 +22789,11 @@
         "fr",
         "it"
       ],
-      "successor": true
+      "successor": false
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "StSV Art. 135 cites Art. 4a of the VNAZ of 17 Oct 2007, since replaced by the Civil Protection Ordinance of 11 Nov 2020 (SR 520.12); the DE footnote names it, the FR/IT footnotes only mark the act repealed."
   },
   {
     "kind": "refToRepealedAct",
@@ -23279,7 +23327,7 @@
     "art_num": "97",
     "part": "",
     "quote": "[DE]: Bundesgesetzes vom 19. März 1976 || [FR]: loi du 21 mars 1969 sur les toxiques",
-    "detail": "Cites the act 'Bundesgesetzes vom 19. März 1976', which Fedlex's footnote marks as repealed ('[AS 1977 2370; 1995 2766; 2006 2197 Anhang Ziff. 97. AS 2010 2573 Art. 20 Abs. 1]. Siehe heute: das BG vom 12. Juni 2009'); footnote in that form in: DE, FR. Fedlex's footnote names a successor.",
+    "detail": "Cites the act 'Bundesgesetzes vom 19. März 1976', which Fedlex's footnote marks as repealed ('[AS 1977 2370; 1995 2766; 2006 2197 Anhang Ziff. 97. AS 2010 2573 Art. 20 Abs. 1]. Siehe heute: das BG vom 12. Juni 2009'); footnote in that form in: DE, FR. Fedlex's footnotes name a successor for only some of these citations.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -23287,9 +23335,11 @@
         "de",
         "fr"
       ],
-      "successor": true
+      "successor": false
     },
-    "review": "known"
+    "review": "known",
+    "significance": "minor",
+    "review_note": "UVG Art. 97 cites two repealed acts (the 1976 act on the safety of technical equipment and the 1969 Poisons Act); Fedlex names the successor of each in at least one language (PrSG SR 930.11; ChemG SR 813.1 in FR)."
   },
   {
     "kind": "refToRepealedAct",
@@ -23472,8 +23522,8 @@
     "art_eid": "art_30",
     "art_num": "30",
     "part": "",
-    "quote": "[DE]: Bundesgesetz vom 19. Juni 1959 über die Invalidenversicherung, dem Bundesgesetz über die Kranken- und Unfallversicherung",
-    "detail": "Cites the act 'Bundesgesetz vom 19. Juni 1959 über die Invalidenversicherung, dem Bundesgesetz über die Kranken- und Unfallversicherung', which Fedlex's footnote marks as repealed ('[BS 8 281; AS 1959 858; 1964 965; 1968 64; 1971 1465 II Art. 6 Ziff. 2, 1977 2249 Ziff. I 611, 1978  … ]. Siehe heute da'); footnote in that form in: DE. Fedlex's footnote names a successor.",
+    "quote": "[DE]: Bundesgesetz vom 20. September 1949",
+    "detail": "Cites the act 'Bundesgesetz vom 20. September 1949', which Fedlex's footnote marks as repealed ('[AS 1949 1671; 1956 759; 1959 303; 1964 253; 1968 563; 1972 897 Art. 15 Ziff., 1982 1676 Anhang Ziff … ]. Siehe heute da'); footnote in that form in: DE. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -24158,7 +24208,7 @@
     "art_eid": "art_3",
     "art_num": "3",
     "part": "",
-    "quote": "[DE]: Verordnung vom 16. Dezember 2016 || [FR]: ordonnance du 27 juin 1995 sur les épizooties (OFE), l’ordonnance du 16 décembre 2016 sur les denrées alimentaires et les objets usuels (ODAlOUs) et l’ordonnance du 16 décembre 2016 sur l’exécution de || [IT]: ordinanza del 27 giugno 1995 sulle epizoozie (OFE) e l’ordinanza del 16 dicembre 2016 sulle derrate alimentari e gli oggetti d’uso (ODerr) e l’ordinanza del 16 dicembre 2016",
+    "quote": "[DE]: Verordnung vom 16. Dezember 2016 || [FR]: ordonnance du 16 décembre 2016 sur l’exécution de la législation sur les denrées alimentaires || [IT]: ordinanza del 16 dicembre 2016",
     "detail": "Cites the act 'Verordnung vom 16. Dezember 2016', which Fedlex's footnote marks as repealed ('[AS 2017 359; 2018 1251. AS 2020 2465 Art. 116]. Siehe heute: die V vom 27. Mai 2020 (SR 817.042).'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -24183,7 +24233,7 @@
     "art_eid": "art_3",
     "art_num": "3",
     "part": "",
-    "quote": "[DE]: Verordnung vom 16. Dezember 2016 || [FR]: ordonnance du 27 juin 1995 sur les épizooties, l’ordonnance du 16 décembre 2016 sur les denrées alimentaires et les objets usuels et l’ordonnance du 16 décembre 2016 sur l’exécution de la législation  || [IT]: ordinanza del 27 giugno 1995 sulle epizoozie, l’ordinanza del 16 dicembre 2016 sulle derrate alimentari e gli oggetti d’uso e l’ordinanza del 16 dicembre 2016",
+    "quote": "[DE]: Verordnung vom 16. Dezember 2016 || [FR]: ordonnance du 16 décembre 2016 sur l’exécution de la législation sur les denrées alimentaires || [IT]: ordinanza del 16 dicembre 2016",
     "detail": "Cites the act 'Verordnung vom 16. Dezember 2016', which Fedlex's footnote marks as repealed ('[AS 2017 359; 2018 1251. AS 2020 2465 Art. 116]. Siehe heute: die V vom 27. Mai 2020 (SR 817.042).'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
     "evidence": {
       "type": "mechanical",
@@ -24304,16 +24354,18 @@
     "art_num": "60",
     "part": "",
     "quote": "[DE]: Bundesgesetz vom 23. März 1962",
-    "detail": "Cites the act 'Bundesgesetz vom 23. März 1962', which Fedlex's footnote marks as repealed ('[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I, 961, 1991 362 Ziff. II 52, 857 Anhang Ziff. 27; 1992 28 … ]'); footnote in that form in: DE. Fedlex's footnote names a successor.",
+    "detail": "Cites the act 'Bundesgesetz vom 23. März 1962', which Fedlex's footnote marks as repealed ('[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I, 961, 1991 362 Ziff. II 52, 857 Anhang Ziff. 27; 1992 28 … ]'); footnote in that form in: DE. Fedlex's footnotes name a successor for only some of these citations.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
       "langs": [
         "de"
       ],
-      "successor": true
+      "successor": false
     },
-    "review": "known"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "WaV Art. 60 still bars combining forestry investment credits with credits under the federal act of 23 March 1962 on agricultural investment credits, repealed and replaced by the LwG (SR 910.1); no footnote in any language names the successor. Intent is clear."
   },
   {
     "kind": "refToRepealedAct",

@@ -5780,5 +5780,61 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "note": "ELG Art. 10 Abs. 1 Bst. b Ziff. 2 as consolidated for 1 Jan 2027: the rent maximum added for a fourth person in region 2 is CHF 2220 in DE/FR but 2200 in IT (region 1 2340 and region 3 1800 match). RU 2026 434 does not amend Ziff. 2, and the IT footnotes name no other source for the new amounts, so where the IT figure comes from was not traced. Live text (CHF 2160) matches in all three languages."
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 412.101.221.80 Art. 10 (h)",
+  "detail": "Numeric mismatch (years) in paragraph h: IT has ['2'] while other two languages have ['3'].",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "note": "Floor-layer training ordinance Art. 10 Bst. h: a relevant university degree qualifies a trainer with at least 3 years' practice in DE ('mindestens 3 Jahren') and FR ('au moins 3 ans') but 2 in IT ('almeno due anni'); Bst. g says three years in all three. Letters align; no correction note. Re-checked blind on live Fedlex 2026-12-11.",
+  "rechecked": true
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 412.101.221.90 Art. 12 (a)",
+  "detail": "Numeric mismatch (years) in paragraph a: IT has ['3'] while other two languages have ['2'].",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "note": "Microtechnology training ordinance Art. 12 Bst. a: micromechanics and related EFZ holders qualify as trainers with 2 years' practice in DE ('mindestens zwei Jahren') and FR ('au moins 2 ans') but 3 in IT ('almeno tre anni'); Bst. b-d match. Values swapped between letters, so only the paragraph comparison sees it. Re-checked blind on live Fedlex 2026-12-11.",
+  "rechecked": true
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 172.327.9 Art. 3",
+  "detail": "Cites the act 'Kommissionenverordnung vom 3. Juni 1996', which Fedlex's footnote marks as repealed ('[AS 1996 1651; 2000 1157; 2008 5949 Ziff. II. AS 2009 6137 Ziff. II 1]. Siehe heute: die Art. 8a ff. RVOV (SR 172.010.1)'); footnote in that form in: DE, FR, IT. Fedlex's footnotes name a successor for only some of these citations.",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "Commission ordinance Art. 3 still applies the Kommissionenverordnung of 3 June 1996 (repealed 2009) to terms of office; the DE footnote points to RVOV Art. 8a ff. (SR 172.010.1), the FR/IT footnotes only mark it repealed."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 814.501 Art. 135",
+  "detail": "Cites the act 'Verordnung vom 17. Oktober 2007', which Fedlex's footnote marks as repealed ('[AS 2007 4953; 2010 5395 Anhang 2 Ziff. II 2, 2018 1093 Anhang 2 Ziff. II 2 4953 Anhang 5 Ziff. II 2 … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnotes name a successor for only some of these citations.",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "StSV Art. 135 cites Art. 4a of the VNAZ of 17 Oct 2007, since replaced by the Civil Protection Ordinance of 11 Nov 2020 (SR 520.12); the DE footnote names it, the FR/IT footnotes only mark the act repealed."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 832.20 Art. 97",
+  "detail": "Cites the act 'Bundesgesetzes vom 19. März 1976', which Fedlex's footnote marks as repealed ('[AS 1977 2370; 1995 2766; 2006 2197 Anhang Ziff. 97. AS 2010 2573 Art. 20 Abs. 1]. Siehe heute: das BG vom 12. Juni 2009'); footnote in that form in: DE, FR. Fedlex's footnotes name a successor for only some of these citations.",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "UVG Art. 97 cites two repealed acts (the 1976 act on the safety of technical equipment and the 1969 Poisons Act); Fedlex names the successor of each in at least one language (PrSG SR 930.11; ChemG SR 813.1 in FR)."
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 921.01 Art. 60",
+  "detail": "Cites the act 'Bundesgesetz vom 23. März 1962', which Fedlex's footnote marks as repealed ('[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I, 961, 1991 362 Ziff. II 52, 857 Anhang Ziff. 27; 1992 28 … ]'); footnote in that form in: DE. Fedlex's footnotes name a successor for only some of these citations.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "WaV Art. 60 still bars combining forestry investment credits with credits under the federal act of 23 March 1962 on agricultural investment credits, repealed and replaced by the LwG (SR 910.1); no footnote in any language names the successor. Intent is clear."
  }
 ]

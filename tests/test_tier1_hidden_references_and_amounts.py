@@ -146,3 +146,65 @@ def test_french_and_italian_article_of_a_dated_act_is_not_attributed_to_the_citi
         art = docs[lang][SR]["articles"][0]
         own = [c for c in art["citations"] if c.get("dst_sr") == SR and c.get("dst_art") == "6"]
         assert own == [], (lang, own)
+
+
+def test_values_swapped_between_paragraphs_are_reported(tmp_path: Path):
+    """DE/FR: Abs. 1 two years, Abs. 2 ten years; IT swaps them. The pooled values are equal in all three
+    languages, so only the paragraph comparison sees it; the finding carries its paragraph in the evidence."""
+    paras = {
+        "de": ["Die Frist beträgt zwei Jahre.", "Die Frist beträgt zehn Jahre."],
+        "fr": ["Le délai est de deux ans.", "Le délai est de dix ans."],
+        "it": ["Il termine è di dieci anni.", "Il termine è di due anni."],
+    }
+    hits = _num_faults(_parse(tmp_path, paras))
+    assert [f["site"] for f in hits] == [f"SR {SR} Art. 9 (1)", f"SR {SR} Art. 9 (2)"], hits
+    assert [f["evidence"]["path"] for f in hits] == ["1", "2"]
+
+
+def test_successor_counts_only_when_every_citation_has_one(tmp_path: Path):
+    """Two repealed acts cited in one article, only one footnote naming the successor: the merged finding is not
+    accepted as known."""
+    plain = "<authorialNote><p>[AS 1999 100, 2003 200]</p></authorialNote>"
+    docs = _parse(tmp_path, {
+        "de": [f"Es gilt die Verordnung vom 19. Dezember 2001{_repealed_note('AS')}.",
+               f"Vorbehalten bleibt das Gesetz vom 3. März 1999{plain}."],
+    })
+    hits = _repealed_act_faults(docs)
+    assert len(hits) == 1 and hits[0]["evidence"]["successor"] is False, hits
+    assert "only some" in hits[0]["detail"]
+
+
+def test_repeal_note_does_not_bind_across_another_footnote(tmp_path: Path):
+    """'Die Verordnung vom 19. Dezember 2001 [SR note] und das Reglement [repeal note]': the repealed act is the
+    Reglement, not the dated Verordnung, whose own footnote ends its citation."""
+    sr_note = "<authorialNote><p>SR 120.4</p></authorialNote>"
+    docs = _parse(tmp_path, {
+        "de": [f"Es gelten die Verordnung vom 19. Dezember 2001{sr_note} und das Reglement{_repealed_note('AS')}."],
+    })
+    assert _repealed_act_faults(docs) == []
+
+
+def test_text_after_is_read_at_the_footnote_itself(tmp_path: Path):
+    """The same dated citation in two paragraphs: the first is a repeal clause, the second cites the repealed
+    act as applicable law. The repeal verb of the first must not suppress the second."""
+    docs = _parse(tmp_path, {
+        "de": ["Die Verordnung vom 19. Dezember 2001 wird aufgehoben.",
+               f"Die Verordnung vom 19. Dezember 2001{_repealed_note('AS')} ist anzuwenden."],
+    })
+    hits = _repealed_act_faults(docs)
+    assert len(hits) == 1, hits
+
+
+def test_successor_note_variants_are_recognised():
+    """Fedlex's successor pointers as they occur, typos and lost spaces included; a bare AS list names none."""
+    named = [
+        "[AS 2002 377]. Siehe heute: die V vom 4. März 2011 (SR 120.4).",
+        "[RO 2007 1715]. Voir maintenat l’O du 23 août 2017 (RS 631.061).",
+        "[RO 2003 4711].Voiractuellementl’Odu18mars2022(RS512.271).",
+        "[RO 1983 678]. Actuellement de l’O du 18 déc. 1991 (RS 741.272).",
+        "[RO 2005 5433]. V. actuellement l’O du 19 nov. 2014 (RS 172.041.11).",
+        "[RU 2000 1555]. Vedo ora l’O del 9 giu. 2017 (RS 431.841).",
+        "[RU 2005 5493].Ora l’O del 16 dic. 2016 (RS 817.190).",
+    ]
+    assert all(detect_faults._SUCCESSOR_NOTE_RE.search(n) for n in named)
+    assert not detect_faults._SUCCESSOR_NOTE_RE.search("[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I]")

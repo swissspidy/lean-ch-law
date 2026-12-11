@@ -1788,16 +1788,16 @@ _MONTHS = (
 _DATED_ACT_RE = {
     "de": re.compile(
         r"\b(?:\w*(?:[Vv]erordnung|[Gg]esetz(?:es)?|[Bb]eschluss(?:es)?|[Rr]eglement(?:s)?|[Ee]rlass(?:es)?|[Dd]ekret(?:s)?|[Ww]eisungen|[Rr]ichtlinien)|V|BG|BB|BRB|VO)"
-        rf"\s+vom\s+\d{{1,2}}\.?\s*{_MONTHS}\s+\d{{4}}[^.;:]{{0,220}}$"
+        rf"\s+vom\s+\d{{1,2}}\.?\s*{_MONTHS}\s+\d{{4}}[^.;:\u2016]{{0,220}}$"
     ),
     "fr": re.compile(
         r"\b(?:ordonnance|loi|arrêté|règlement|décret|directives|O|LF|AF|ACF)"
-        rf"\s+du\s+(?:1er|\d{{1,2}})\s+{_MONTHS}\s+\d{{4}}[^.;:]{{0,220}}$",
+        rf"\s+du\s+(?:1er|\d{{1,2}})\s+{_MONTHS}\s+\d{{4}}[^.;:\u2016]{{0,220}}$",
         re.IGNORECASE,
     ),
     "it": re.compile(
         r"\b(?:ordinanza|legge|decreto|regolamento|direttive|O|LF|DF|DCF)"
-        rf"\s+del(?:l['’]\s*)?\s*\d{{1,2}}°?\s+{_MONTHS}\s+\d{{4}}[^.;:]{{0,220}}$",
+        rf"\s+del(?:l['’]\s*)?\s*\d{{1,2}}°?\s+{_MONTHS}\s+\d{{4}}[^.;:\u2016]{{0,220}}$",
         re.IGNORECASE,
     ),
 }
@@ -1809,9 +1809,12 @@ _OLD_LAW_CTX_RE = re.compile(
     r"abrogat\w*|previgente|precedente|nel\s+tenore|nella\s+versione|transitori\w*|prima\s+dell['’]entrata\s+in\s+vigore)",
     re.IGNORECASE,
 )
+# Fedlex words the pointer to the successor in many ways, typos and lost spaces included ("Voir maintenat",
+# "Voiractuellement", "Vedo ora", "].Ora l'O del …")
 _SUCCESSOR_NOTE_RE = re.compile(
-    r"\b(?:Siehe\s+(?:heute|jetzt|nunmehr)|Heute\s*:|Voir\s+(?:actuellement|aujourd['’]hui|désormais)|Actuellement\s*:|"
-    r"Vedi\s+(?:ora|oggi|adesso)|Ora\s*:|Oggi\s*:)",
+    r"\b(?:Siehe\s*(?:heute|jetzt|nunmehr)|Heute\s*:|(?:Voir|V\.)\s*(?:actuellement|aujourd['’]hui|désormais|maintenan?t)|"
+    r"Actuellement\s*:|Ved[io]\s*(?:ora|oggi|adesso)|Ora\s*:|Oggi\s*:)|"
+    r"\]\.?\s*(?:Heute|Jetzt|Actuellement|Désormais|Ora|Oggi)\b",
     re.IGNORECASE,
 )
 
@@ -1836,16 +1839,19 @@ def _text_after(a: dict, pre: str, width: int = 200) -> str:
         i = txt.find(tail)
         if i >= 0:
             rest = txt[i + len(tail): i + len(tail) + width]
-            return re.split(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)[.;](?:\s|$)", rest, maxsplit=1)[0]
+            return _SENT_END_RE.split(rest, maxsplit=1)[0]
     return ""
+
+
+_SENT_END_RE = re.compile(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)[.;](?:\s|$)")
 
 
 def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
     """Live provisions that cite an act by type and date (no SR number) which Fedlex's own footnote marks as
     repealed ('[AS 2002 377, …]'). The citation detectors only see citations they can resolve to an SR number,
-    so these were never checked. One finding per article; languages are merged. When the footnote names a
-    successor ('Siehe heute: …') the detail says so, since Fedlex then already points the reader to the current
-    law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
+    so these were never checked. One finding per article; languages are merged. When every such footnote in the
+    article names a successor ('Siehe heute: …') the evidence says so, since Fedlex then already points the reader
+    to the current law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
     hits: dict[tuple[str, str, str], dict] = {}
     for lang in ("de", "fr", "it"):
         for sr, doc in docs_by_lang.get(lang, {}).items():
@@ -1868,20 +1874,27 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                         continue
                     # the rest of the sentence after the footnote: repeal and amendment clauses put the verb there
                     # ("L'ordonnance du 4 mars 1996 … est abrogée", "Die Verordnung vom … wird wie folgt geändert")
-                    post = _text_after(a, pre)
+                    post = n.get("post")
+                    post = _SENT_END_RE.split(post, maxsplit=1)[0] if post is not None else _text_after(a, pre)
                     if _OLD_LAW_CTX_RE.search(post) or _AMEND_OR_REPEAL_VERB_RE.search(post):
                         continue
                     key = (sr, a.get("part", ""), a["num"])
-                    h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": False})
+                    h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": True, "some_successor": False})
                     h["langs"].setdefault(lang, (pre[m.start():].strip(), n["note"]))
+                    # the article is merged into one finding, so it counts as pointing to the current law only if
+                    # every repealed-act citation in it, in every language, has a footnote naming the successor
                     if _SUCCESSOR_NOTE_RE.search(n["note"]):
-                        h["successor"] = True
+                        h["some_successor"] = True
+                    else:
+                        h["successor"] = False
     for (sr, part, num), h in sorted(hits.items()):
         langs = h["langs"]
         first = next(l for l in ("de", "fr", "it") if l in langs)
         mention, note = langs[first]
         doc_de = docs_by_lang.get("de", {}).get(sr, h["doc"])
-        succ = " Fedlex's footnote names a successor." if h["successor"] else " Fedlex's footnote names no successor."
+        succ = (" Fedlex's footnote names a successor." if h["successor"]
+                else " Fedlex's footnotes name a successor for only some of these citations." if h["some_successor"]
+                else " Fedlex's footnote names no successor.")
         faults.append({
             "kind": "refToRepealedAct",
             "family": "reference",
@@ -2157,6 +2170,8 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                         "langB": verdict["l_odd"],
                         "numsA": verdict["s_maj"],
                         "numsB": verdict["s_min"],
+                        # the paragraph keeps two divergent paragraphs of one article apart in the upcoming linter
+                        **({"path": sp} if sp else {}),
                     },
                 }
 
@@ -2167,6 +2182,9 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                 vals = {l: _unit_values(art_q[l].values(), unit) for l in ("de", "fr", "it")}
                 verdict = _num_parity_verdict(unit, vals, art_texts)
                 if verdict == "open":
+                    open_units.append(unit)
+                elif verdict is None and vals["de"] and vals["de"] == vals["fr"] == vals["it"]:
+                    # equal pooled values can still sit in different paragraphs (IT swaps Abs. 1 and Abs. 2)
                     open_units.append(unit)
                 elif isinstance(verdict, dict):
                     faults.append(_num_fault(unit, verdict, None, art_texts))

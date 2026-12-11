@@ -150,6 +150,8 @@
     display: grid;
     gap: 2rem;
   }
+  /* a grid item does not shrink below its content: let wide tables scroll inside their wrapper, not the page */
+  .page > * { min-inline-size: 0; }
 
   /* Masthead: date line, title, deck, links; closed by a double rule like a gazette. */
   .masthead {

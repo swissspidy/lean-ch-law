@@ -160,6 +160,8 @@ def extract_text_and_inline_srs(elem: ET.Element, keep_inline_sr_marker: bool = 
     return norm_ws("".join(parts)), inline_srs, notes
 
 
+# Marks where a footnote of another kind stood in the text before a repealed-act footnote
+FOOTNOTE_BOUNDARY = "\u2016"
 # Fedlex footnote for a cited act that has been repealed: the act's AS/RO/RU references in brackets
 # ('[AS 2002 377, 2005 4571 … AS 2011 1031 Art. 31 Abs. 1]'), sometimes followed by the successor
 # ('Siehe heute: die V vom 4. März 2011 (SR 120.4).')
@@ -169,19 +171,23 @@ REPEALED_ACT_NOTE_RE = re.compile(r"^\[\s*(?:AS|RO|RU|BS|CS|RS)\s+\d{1,4}\s+\d+"
 def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
     """Footnotes in an article's text (not its number or heading) that mark a cited act as repealed, each with the
     text of its paragraph up to the footnote: {"pre": "... im Sinne von Artikel 6 der Verordnung vom 19. Dezember
-    2001", "note": "[AS 2002 377, …]. Siehe heute: …"}. The parser drops these footnotes from the text, and a
+    2001", "note": "[AS 2002 377, …]. Siehe heute: …", "post": "über die … durchgeführt werden."}. The parser drops these footnotes from the text, and a
     citation by date or title gives no SR number, so without them such citations are never checked."""
     out: list[dict] = []
     for blk in art_el.iter():
         if blk.tag.split("}")[-1] not in ("p", "listIntroduction", "listWrapUp"):
             continue
         parts: list[str] = []
+        found: list[tuple[dict, int]] = []
 
         def walk(e: ET.Element, top: bool = False) -> None:
             tag = e.tag.split("}")[-1]
             if tag == "authorialNote":
                 nt = norm_ws("".join(e.itertext()))
-                if REPEALED_ACT_NOTE_RE.match(nt):
+                if not REPEALED_ACT_NOTE_RE.match(nt):
+                    # another act's footnote ends that citation: a later act must not be read as part of its title
+                    parts.append(f" {FOOTNOTE_BOUNDARY} ")
+                else:
                     pre = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts)))
                     # The bracketed AS list can run to hundreds of characters; keep its start and all of
                     # what follows it ("Siehe heute: …"), which says whether Fedlex names a successor.
@@ -189,7 +195,9 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
                     head, tail = (nt[: close + 1], nt[close + 1 :]) if close >= 0 else (nt, "")
                     if len(head) > 120:
                         head = head[:100] + " … ]"
-                    out.append({"pre": pre[-300:], "note": (head + tail)[:500]})
+                    rec = {"pre": pre[-300:], "note": (head + tail)[:500]}
+                    out.append(rec)
+                    found.append((rec, len(parts)))
                 if e.tail:
                     parts.append(e.tail)
                 return
@@ -206,6 +214,9 @@ def extract_repealed_act_notes(art_el: ET.Element) -> list[dict]:
                 parts.append(e.tail)
 
         walk(blk, top=True)
+        # the rest of the sentence after this very footnote: a repeal or amendment clause puts its verb there
+        for rec, at in found:
+            rec["post"] = norm_ws(_MARKER_STRIP_RE.sub("", "".join(parts[at:])).replace(FOOTNOTE_BOUNDARY, ""))[:200]
     return out
 
 
