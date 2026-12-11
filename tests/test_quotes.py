@@ -303,11 +303,13 @@ def test_harvest_apply_stages_in_a_file_of_its_own(tiny_corpus, monkeypatch):
                 "significance": "minor", "note": "DE says 'Die Gebühr beträgt 40 Franken'."}]
     path = tiny_corpus / "r.json"
     path.write_text(json.dumps(reviews, ensure_ascii=False, indent=1), encoding="utf-8")
+    path.chmod(0o644)
     (tiny_corpus / "r.json.tmp").write_text("another run's half-written output", encoding="utf-8")
     monkeypatch.setattr(cq, "ROOT", tiny_corpus)
     monkeypatch.setattr(cq, "REVIEW_FILES", ("r.json",))
     assert cq.harvest(apply=True) == 0
     assert json.loads(path.read_text(encoding="utf-8"))[0]["quotes"]
+    assert path.stat().st_mode & 0o777 == 0o644  # the review file keeps its mode, not the staging file's 0600
     assert (tiny_corpus / "r.json.tmp").read_text(encoding="utf-8") == "another run's half-written output"
     assert [f.name for f in tiny_corpus.glob("r.json*.tmp")] == ["r.json.tmp"]
 

@@ -39,6 +39,7 @@ import functools
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 import unicodedata
@@ -503,6 +504,7 @@ def harvest(apply: bool) -> int:
                     conflicts.append(path)
                     os.unlink(tmp)
                     continue
+                os.chmod(tmp, stat.S_IMODE(os.stat(target).st_mode))  # mkstemp is owner-only: keep the file's mode
                 os.replace(tmp, target)
             except BaseException:
                 if os.path.exists(tmp):
