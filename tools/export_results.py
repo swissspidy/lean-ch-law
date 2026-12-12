@@ -75,6 +75,7 @@ def case_links(cases: list[dict]) -> dict[str, str]:
 
 def write_json_atomic(path: Path, data) -> None:
     """Replace a JSON file in one step, so an interrupted run never leaves a truncated report behind."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     umask = os.umask(0)
     os.umask(umask)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as fh:
@@ -87,7 +88,11 @@ def write_json_atomic(path: Path, data) -> None:
             fh.close()
             tmp.unlink(missing_ok=True)
             raise
-    tmp.replace(path)
+    try:
+        tmp.replace(path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def main():
@@ -134,18 +139,19 @@ def main():
     summary["confirmed_rechecked"] = sum(f["review"] == "confirmed" and f.get("rechecked", False) for f in raw)
     if future:
         upcoming_cases = case_links([c for c in FEATURED if c.get("where") == "upcoming"])
-        for f in future.get("introduced_faults", []):
+        intro = future.get("introduced_faults", [])
+        for f in intro:
             auto = "editorial" if f["kind"] in EDITORIAL_KINDS else "lead"
             case_id = upcoming_cases.get(f["site"])
             apply_review(f, auto, hand.get(("upcoming",) + fault_key(f)), case_id)
         future["introduced_by_review"] = {
-            t: sum(f["review"] == t for f in future["introduced_faults"]) for t in REVIEW_TIERS
+            t: sum(f["review"] == t for f in intro) for t in REVIEW_TIERS
         }
         write_json_atomic(fut_path, future)
 
     # Export clean faults.json & faults.csv
-    (ROOT / "results/faults.json").write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
-    (ROOT / "results/featured.json").write_text(json.dumps(FEATURED, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json_atomic(ROOT / "results/faults.json", raw)
+    write_json_atomic(ROOT / "results/featured.json", FEATURED)
 
     with (ROOT / "results/faults.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(
@@ -167,7 +173,7 @@ def main():
     full_summary["cantonal_constitutions_excluded"] = catalog["stats"]["active_cantonal_constitutions"]
     full_summary["featured_verified_count"] = len(FEATURED)
     full_summary["mutation_test"] = {k: v for k, v in mut.items() if k != "runs"} if mut else {}
-    (ROOT / "results/summary.json").write_text(json.dumps(full_summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json_atomic(ROOT / "results/summary.json", full_summary)
     print(f"Exported {len(raw)} faults (proved={summary['by_basis'].get('proved',0)}, extracted={summary['by_basis'].get('extracted',0)}, mechanical={summary['by_basis'].get('mechanical',0)}), {len(FEATURED)} verified showcase findings (all ELIs validated against catalog.json).")
 
 

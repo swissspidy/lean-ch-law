@@ -49,12 +49,16 @@
     :root {
       --background: var(--paper-light); --foreground: var(--ink-light); --card: var(--sheet-light);
       --border: var(--rule-light); --strong-border: var(--strong-rule-light);
-      --muted-foreground: var(--muted-light); --primary: var(--red-light);
+      --muted-foreground: var(--muted-light); --placeholder: #7a7361;
+      --primary: var(--red-light); --primary-foreground: #ffffff;
+      --success: #2f6b3a; --warning: #8a5a00; --scrollbar-thumb: #a39a85;
     }
     :root[data-theme="dark"] {
       --background: var(--paper-dark); --foreground: var(--ink-dark); --card: var(--sheet-dark);
       --border: var(--rule-dark); --strong-border: var(--strong-rule-dark);
-      --muted-foreground: var(--muted-dark); --primary: var(--red-dark);
+      --muted-foreground: var(--muted-dark); --placeholder: #8a826f;
+      --primary: var(--red-dark); --primary-foreground: #16140f;
+      --success: #8cc79a; --warning: #e0b25c; --scrollbar-thumb: #5c5444;
     }
   }
   :root[data-theme="light"] { color-scheme: light; }
@@ -92,6 +96,7 @@
     background-color: var(--background);
     color: var(--foreground);
     font: inherit;
+    font-family: var(--font-sans);
     text-overflow: ellipsis;
     cursor: pointer;
   }
@@ -263,6 +268,7 @@
   .reader-notes ol {
     margin: 0.75rem 0 0;
     padding-inline-start: 1.5rem;
+    list-style: decimal;
     display: grid;
     gap: 0.625rem;
     max-inline-size: 78ch;
@@ -279,6 +285,7 @@
     display: flex;
     gap: 0.25rem;
     overflow-x: auto;
+    overflow-y: hidden;
     border-block-end: 1px solid var(--strong-border);
     scrollbar-width: none;
   }
@@ -298,12 +305,13 @@
     cursor: pointer;
   }
   .tab-btn:hover { color: var(--foreground); }
+  .tab-btn:focus-visible { outline-offset: -2px; }
   .tab-btn[aria-selected="true"] {
     color: var(--foreground);
     &::after {
       content: "";
       position: absolute;
-      inset: auto 0 -1px;
+      inset: auto 0 0;
       border-block-end: 3px solid var(--primary);
     }
   }
@@ -411,5 +419,6 @@
 }
 
 /* Small explanatory text inside the panels is set in the serif: give it a readable size.
-   Unlayered, after the utilities, so it wins over `text-xs`. Tables keep the compact sans. */
-.tab-panel .text-xs:not(table, table *) { font-size: 0.8125rem; line-height: 1.55; }
+   Unlayered (with zero specificity via :where), after the utilities, so it wins over `text-xs`
+   while staying easy to override. Tables keep the compact sans. */
+:where(.tab-panel .text-xs:not(table, table *)) { font-size: 0.8125rem; line-height: 1.55; }

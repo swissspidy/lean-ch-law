@@ -5,6 +5,7 @@ directly from live results/*.json exports, optionally writing an extra copy via 
 import argparse
 import html as html_lib
 import json
+import re
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -66,7 +67,7 @@ def inline_stylesheet(html: str, css: str) -> str:
     """Return a single-file copy of the explorer: the linked stylesheet embedded in a <style> element."""
     if STYLESHEET_LINK not in html:
         raise ValueError("explorer HTML does not link assets/explorer.css")
-    css = css.replace("</style", "<\\/style")  # cannot close the element early
+    css = re.sub(r"</style", r"<\\/style", css, flags=re.IGNORECASE)  # cannot close the element early
     return html.replace(STYLESHEET_LINK, f"<style>\n{css}\n</style>", 1)
 
 
@@ -178,12 +179,12 @@ def main(args: argparse.Namespace) -> None:
         cat_counts["upcoming" if item.get("where") == "upcoming" else item.get("category", "language")] += 1
 
     by_kind_str = " · ".join(
-        f'<code class="font-mono">{k} {v:,}</code>'
+        f'<code class="font-mono">{html_lib.escape(str(k))} {v:,}</code>'
         for k, v in sorted(summary["by_kind"].items(), key=lambda x: -x[1])
     )
 
     top_art_html = "".join(
-        f'<div class="font-mono">{a[0]} ({a[1]:,})</div>'
+        f'<div class="font-mono">{html_lib.escape(str(a[0]))} ({a[1]:,})</div>'
         for a in top_cited_arts[:2]
     ) or '<div class="font-mono">—</div>'
 
@@ -235,18 +236,21 @@ def main(args: argparse.Namespace) -> None:
     n_rechecked = summary.get("confirmed_rechecked", 0)
     sample_rounds = json.loads((ROOT / "tools/sample_audits.json").read_text(encoding="utf-8"))
     sample_html = " ".join(
-        f"In a blind re-check of {r['sample']} confirmed findings drawn at random from the {r['pool']} that had a single review "
-        f"({r['date']}), {r['held_up']} held up; " + (f"{len(r['changed'])} were corrected." if r["changed"] else "none had to be corrected.")
+        f"In a blind re-check of {int(r['sample'])} confirmed findings drawn at random from the {int(r['pool'])} that had a single review "
+        f"({html_lib.escape(str(r['date']))}), {int(r['held_up'])} held up; " + (f"{len(r['changed'])} were corrected." if r["changed"] else "none had to be corrected.")
         for r in sample_rounds
     )
-    n_known_auto = sum(f.get("review") == "known" and not f.get("review_note") for f in faults)
-    # automatic 'known': a footnote naming the successor of every repealed act cited, or a scheduled fix
+    resolved_keys = {(r["kind"], r["site"], r.get("detail", "")) for r in future.get("resolved_faults", [])}
+    auto_known = [f for f in faults if f.get("review") == "known" and not f.get("review_note")]
+    n_known_auto = len(auto_known)
+    # automatic 'known': a footnote naming the successor of every repealed act cited, a scheduled fix, or both
     n_known_succ = sum(
-        f.get("review") == "known" and not f.get("review_note") and f["kind"] == "refToRepealedAct"
-        and (f.get("evidence") or {}).get("successor") is True
-        for f in faults
+        f["kind"] == "refToRepealedAct" and (f.get("evidence") or {}).get("successor") is True
+        for f in auto_known
     )
-    n_known_sched = n_known_auto - n_known_succ
+    n_known_sched = sum((f["kind"], f["site"], f.get("detail", "")) in resolved_keys for f in auto_known)
+    n_known_both = n_known_succ + n_known_sched - n_known_auto
+    known_both_note = f", {n_known_both:,} being both" if n_known_both > 0 else ""
     mech_reviewed = sum(f.get("basis") == "mechanical" and bool(f.get("review_note")) for f in faults)
     precision = round(100 * n_conf / max(1, n_conf + n_fp + n_nae))
     fut_intro = future.get("introduced_faults", [])
@@ -257,10 +261,10 @@ def main(args: argparse.Namespace) -> None:
     n_unverified = sum(item.get("where") == "unverified" for item in featured)
     n_consolidation = sum(item.get("where") == "consolidation" for item in featured)
     n_upcoming = sum(item.get("where") == "upcoming" for item in featured)
-    ref_date = summary.get("ref_date", catalog.get("ref_date", ""))
+    ref_date = html_lib.escape(str(summary.get("ref_date", catalog.get("ref_date", ""))))
 
     review_rows = "".join(
-        f'<tr><td class="py-1.5 pr-3 font-mono">{k}</td>'
+        f'<tr><td class="py-1.5 pr-3 font-mono">{html_lib.escape(str(k))}</td>'
         f'<td class="py-1.5 pr-3 text-right tabular-nums">{c["confirmed"]:,}</td>'
         f'<td class="py-1.5 pr-3 text-right tabular-nums">{c["substantive"]:,}</td>'
         f'<td class="py-1.5 pr-3 text-right tabular-nums">{c["known"]:,}</td>'
@@ -348,7 +352,7 @@ def main(args: argparse.Namespace) -> None:
       <ol>
         <li><strong>Verified cases</strong> were checked one by one against the Fedlex XML in all three languages and, where it could be traced, the original publication in the Official Compilation (AS/RO/RU). Cases that are only a translation idiom, already footnoted by Fedlex or purely cosmetic are not listed there.</li>
         <li><strong>Only the Official Compilation is legally binding.</strong> The consolidated texts on Fedlex (the SR) are an editorial service of the Federal Chancellery. Each case says whether the error was enacted or only exists in the consolidated version.</li>
-        <li><strong>Every other finding was also reviewed one by one</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically: {n_known_sched:,} because a scheduled consolidation fixes them, {n_known_succ:,} because they cite a repealed act whose Fedlex footnote already names the act now in force (the citing text itself is not corrected). Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
+        <li><strong>Every other finding was also reviewed one by one</strong>, except editorial items and the {n_known_auto:,} that are classified as already known automatically: {n_known_sched:,} because a scheduled consolidation fixes them, {n_known_succ:,} because they cite a repealed act whose Fedlex footnote already names the act now in force{known_both_note} (the citing text itself is not corrected). Each reviewed finding carries a verdict and a one-line note: <em>confirmed</em> ({n_conf:,}), <em>already known</em> to Fedlex ({n_known - n_known_auto:,} found on review), <em>not an error</em> ({n_nae:,}, e.g. a deliberate reference to old law or a translation idiom) or <em>false positive</em> ({n_fp:,}, mostly XML markup that misled the parser). Significance is <em>substantive</em> when a reader could be misled about rights, duties, penalties, amounts or deadlines, <em>minor</em> when the intent is still obvious. These reviews are careful but not legal advice; the Verified cases went further (original publications traced).</li>
         <li><strong>Who reviewed:</strong> the code and the reviews were done with an AI coding assistant (Claude), not by a lawyer, and an AI review can be wrong. Confirmed findings therefore come in two levels. {n_rechecked:,} were checked a second time by an independent review against live Fedlex: every substantive finding in current law, every finding of a verified case, and random samples of the rest. Upcoming findings outside the verified cases had a single review. The other {n_conf - n_rechecked:,} had a single review. {sample_html} Findings are listed with the re-checked ones first.</li>
         <li><strong>What Lean 4 adds:</strong> the kernel checks every resolved citation and every finding marked ✓ against the extracted model, e.g. that a cited paragraph really is absent from the parsed XML. It does not check the parsing or the legal reading, and findings without a ✓ (the text comparisons between the languages and the pattern matches, such as acts cited by date whose footnote marks them as repealed) are not kernel-checked. See <a href="#tab-proofs">Method</a>.</li>
       </ol>
@@ -356,19 +360,19 @@ def main(args: argparse.Namespace) -> None:
 
     <!-- Navigation Tabs -->
     <nav class="tablist" role="tablist" aria-label="Explorer sections">
-      <button data-tab="featured" id="tabbtn-featured" role="tab" aria-selected="true" tabindex="0" type="button" class="tab-btn">
+      <button data-tab="featured" id="tabbtn-featured" role="tab" aria-controls="tab-featured" aria-selected="true" tabindex="0" type="button" class="tab-btn">
         Verified cases ({len(featured)})
       </button>
-      <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
+      <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-controls="tab-allfaults" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         All findings ({n_conf:,} confirmed)
       </button>
-      <button data-tab="linter" id="tabbtn-linter" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
+      <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Upcoming changes
       </button>
-      <button data-tab="proofs" id="tabbtn-proofs" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
+      <button data-tab="proofs" id="tabbtn-proofs" role="tab" aria-controls="tab-proofs" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Method &amp; proofs
       </button>
-      <button data-tab="analytics" id="tabbtn-analytics" role="tab" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
+      <button data-tab="analytics" id="tabbtn-analytics" role="tab" aria-controls="tab-analytics" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Corpus
       </button>
     </nav>
@@ -395,14 +399,14 @@ def main(args: argparse.Namespace) -> None:
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
         <p>Everything the detectors flagged in the current law. Each finding that is neither editorial nor classified as already known automatically was reviewed one by one, with an AI assistant, in German, French and Italian against the Fedlex XML, its footnotes, the cited act and the scheduled consolidations, and carries a one-line review note.
         <strong class="text-[var(--foreground)]">Confirmed</strong> ({n_conf:,}: {by_sig.get("substantive", 0):,} substantive, {by_sig.get("minor", 0):,} minor, {by_sig.get("editorial", 0):,} typo-level; {n_rechecked:,} of them independently re-checked and listed first) are real defects in the texts published on Fedlex, some in the binding AS/RO/RU text and some only in the consolidated SR text; most are minor, such as a citation of a provision that was renumbered while the intent stays obvious.
-        <strong class="text-[var(--foreground)]">Already known</strong> ({n_known:,}) are flagged by Fedlex in a footnote or fixed by a scheduled consolidation; {n_known_auto:,} of them were classified automatically and have no review note: {n_known_sched:,} because a scheduled consolidation fixes them, {n_known_succ:,} because Fedlex's footnote names the successor of the repealed act cited (the citing text still names the old act).
+        <strong class="text-[var(--foreground)]">Already known</strong> ({n_known:,}) are flagged by Fedlex in a footnote or fixed by a scheduled consolidation; {n_known_auto:,} of them were classified automatically and have no review note: {n_known_sched:,} because a scheduled consolidation fixes them, {n_known_succ:,} because Fedlex's footnote names the successor of the repealed act cited{known_both_note} (the citing text still names the old act).
         <strong class="text-[var(--foreground)]">Not an error</strong> ({n_nae:,}) and <strong class="text-[var(--foreground)]">false positive</strong> ({n_fp:,}) were rejected on review.
         <strong class="text-[var(--foreground)]">Editorial</strong> ({by_review.get("editorial", 0):,}) are markup and wording issues that were not reviewed one by one: paragraph labels that differ only in the XML, unbalanced brackets, old agency names, transitional deadlines that have passed.{f" {n_lead:,} findings still await review." if n_lead else ""}</p>
         <p>A ✓ marks findings whose structural claim (for example: the target is missing, repealed or numbered twice in the extracted model) is re-checked by the Lean 4 kernel; text comparisons between the languages are not. The check is against the extracted model: a finding caused by the parser misreading the XML still passes it, which is why the findings were also reviewed by hand.</p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 space-y-3">
         <div class="space-y-2 text-xs">
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-2">
             <select id="all-review-select" aria-label="Verdict" class="ui-select">
               <option value="confirmed" selected>Confirmed ({n_conf:,})</option>
               <option value="known">Already known to Fedlex ({n_known:,})</option>
@@ -446,9 +450,9 @@ def main(args: argparse.Namespace) -> None:
         <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
           <span id="all-count-label">Showing —</span>
           <div class="flex items-center gap-2">
-            <button id="all-prev" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">← Prev</button>
+            <button id="all-prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">← Prev</button>
             <span id="all-page-label" class="font-mono whitespace-nowrap">1 / 1</span>
-            <button id="all-next" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">Next →</button>
+            <button id="all-next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">Next →</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -755,6 +759,10 @@ def main(args: argparse.Namespace) -> None:
     function esc(s) {{
       return String(s ?? "").replace(/[&<>"']/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
     }}
+    function safeHref(u) {{
+      const s = String(u ?? "");
+      return /^https?:\\/\\//i.test(s) ? esc(s) : "";
+    }}
 
     // Theme toggle
     const THEME_KEY = "lean-ch-law-theme";
@@ -813,7 +821,8 @@ def main(args: argparse.Namespace) -> None:
       }});
     }});
     function routeFromHash() {{
-      const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+      let h;
+      try {{ h = decodeURIComponent(location.hash.replace(/^#/, "")); }} catch (e) {{ return; }}
       if (!h) return;
       if (h.startsWith("tab-")) {{
         activateTab(h.slice(4));
@@ -841,7 +850,7 @@ def main(args: argparse.Namespace) -> None:
     function renderFindings() {{
       const q = searchQuery.trim().toLowerCase();
       const filtered = FEATURED.filter(f => {{
-        const cat = f.where === "upcoming" ? "upcoming" : f.category;
+        const cat = f.where === "upcoming" ? "upcoming" : (f.category || "language");
         const famOk = activeFam === "all" || cat === activeFam;
         if (!famOk) return false;
         if (!q) return true;
@@ -890,6 +899,7 @@ def main(args: argparse.Namespace) -> None:
             ${{esc(f.de)}}
           </div>`;
 
+        const fedlexHref = safeHref(f.fedlex);
         return `
           <article id="${{esc(f.id)}}" class="case-sheet">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -900,8 +910,8 @@ def main(args: argparse.Namespace) -> None:
                 ${{provPill}}
                 ${{kindPill}}
               </div>
-              <a href="${{esc(f.fedlex)}}" target="_blank" rel="noopener"
-                 class="text-xs font-medium text-[var(--primary)] hover:underline">Official Fedlex ↗</a>
+              ${{fedlexHref ? `<a href="${{fedlexHref}}" target="_blank" rel="noopener"
+                 class="text-xs font-medium text-[var(--primary)] hover:underline">Official Fedlex ↗</a>` : ""}}
             </div>
             <h3 class="case-title">${{esc(f.title)}}</h3>
             <p class="case-summary">${{esc(f.summary)}}</p>
@@ -968,8 +978,14 @@ def main(args: argparse.Namespace) -> None:
       const kind = allKindSel.value;
       const basis = document.getElementById("all-basis-select").value;
       const review = document.getElementById("all-review-select").value;
-      const sig = document.getElementById("all-sig-select").value;
-      const chk = document.getElementById("all-check-select").value;
+      const sigSel = document.getElementById("all-sig-select");
+      const chkSel = document.getElementById("all-check-select");
+      const confFiltersActive = review === "confirmed" || review === "all";
+      sigSel.disabled = !confFiltersActive;
+      chkSel.disabled = !confFiltersActive;
+      if (!confFiltersActive) {{ sigSel.value = "all"; chkSel.value = "all"; }}
+      const sig = sigSel.value;
+      const chk = chkSel.value;
       const q = document.getElementById("all-search-input").value.trim().toLowerCase();
       const matched = ALL_FAULTS.filter(f => {{
         if (review !== "all" && f.r !== review) return false;
@@ -992,8 +1008,9 @@ def main(args: argparse.Namespace) -> None:
       document.getElementById("all-next").disabled = allPage >= totalPages;
 
       document.getElementById("all-faults-body").innerHTML = slice.map(f => {{
-        const siteHtml = f.u
-          ? `<a href="${{esc(f.u)}}" target="_blank" rel="noopener" class="font-mono hover:underline text-[var(--primary)]">${{esc(f.s)}}</a>`
+        const href = safeHref(f.u);
+        const siteHtml = href
+          ? `<a href="${{href}}" target="_blank" rel="noopener" class="font-mono hover:underline text-[var(--primary)]">${{esc(f.s)}}</a>`
           : `<span class="font-mono">${{esc(f.s)}}</span>`;
         return `<tr>
           <td class="py-2 pr-3 align-top">${{verdictBadge(f.r, f.g, f.c)}}</td>
@@ -1039,17 +1056,21 @@ def main(args: argparse.Namespace) -> None:
       const items = (FUTURE.acts || []).filter(a =>
         !q || [a.sr, a.abbr, a.title_de, a.future_date].join(" ").toLowerCase().includes(q)
       );
-      document.getElementById("future-acts-body").innerHTML = items.map(a => `
+      document.getElementById("future-acts-body").innerHTML = items.map(a => {{
+        const href = safeHref(a.fedlex);
+        const label = esc(a.abbr || (a.title_de || "").slice(0, 48));
+        return `
         <tr>
           <td class="py-2 pr-3 font-mono whitespace-nowrap">SR ${{esc(a.sr)}}</td>
           <td class="py-2 pr-3">
-            ${{a.fedlex ? `<a href="${{esc(a.fedlex)}}" target="_blank" rel="noopener" class="font-medium hover:underline text-[var(--primary)]">${{esc(a.abbr || a.title_de.slice(0,48))}}</a>` : esc(a.abbr || a.title_de.slice(0,48))}}
+            ${{href ? `<a href="${{href}}" target="_blank" rel="noopener" class="font-medium hover:underline text-[var(--primary)]">${{label}}</a>` : label}}
           </td>
           <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(a.future_date)}}</td>
           <td class="py-2 pr-3 font-mono tabular-nums">+${{a.added_arts}}</td>
           <td class="py-2 pr-3 font-mono tabular-nums">-${{a.repealed_arts}}</td>
           <td class="py-2 font-mono tabular-nums">${{a.modified_arts}}</td>
-        </tr>`).join("");
+        </tr>`;
+      }}).join("") || `<tr><td colspan="6" class="py-4 text-center text-[var(--muted-foreground)]">No consolidations match.</td></tr>`;
     }}
     document.getElementById("fut-act-search").addEventListener("input", renderFutureActs);
 
@@ -1094,11 +1115,15 @@ def main(args: argparse.Namespace) -> None:
           note += ` · ${{e.other_live_bases_at_repeal}} other live basis(es) on the repeal date`;
         }}
         const when = e.status_date ? ` (${{esc(e.status_date)}})` : "";
+        const href = safeHref(e.fedlex);
+        const srcHtml = href
+          ? `<a href="${{href}}" target="_blank" rel="noopener" class="hover:underline text-[var(--primary)]">${{esc(e.src_site)}}</a>`
+          : `<span>${{esc(e.src_site)}}</span>`;
         return `
         <tr>
           <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(e.future_date || "—")}}</td>
           <td class="py-2 pr-3 font-mono whitespace-nowrap">${{esc(e.target)}}${{e.dst_abbr ? ` <span class="text-[var(--muted-foreground)]">${{esc(e.dst_abbr)}}</span>` : ""}}</td>
-          <td class="py-2 pr-3 font-mono whitespace-nowrap"><a href="${{esc(e.fedlex)}}" target="_blank" rel="noopener" class="hover:underline text-[var(--primary)]">${{esc(e.src_site)}}</a>${{e.src_abbr ? ` <span class="text-[var(--muted-foreground)]">${{esc(e.src_abbr)}}</span>` : ""}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap">${{srcHtml}}${{e.src_abbr ? ` <span class="text-[var(--muted-foreground)]">${{esc(e.src_abbr)}}</span>` : ""}}</td>
           <td class="py-2 pr-3">${{esc(e.via)}}</td>
           <td class="py-2 ${{cls}}">${{esc(txt)}}${{when}}${{note}}</td>
         </tr>`;
@@ -1141,7 +1166,7 @@ def main(args: argparse.Namespace) -> None:
             <span class="font-mono tabular-nums shrink-0">${{r.count.toLocaleString()}}</span>
           </div>
           <div class="w-full h-2 rounded-[var(--radius-sm)] bg-[var(--background)] overflow-hidden border border-[var(--border)]">
-            <div class="h-full rounded-[var(--radius-sm)]" style="width:${{Math.max(2, (r.count / max) * 100).toFixed(1)}}%; background:${{colorVar}}"></div>
+            <div class="h-full rounded-[var(--radius-sm)]" style="width:${{(r.count === 0 ? 0 : Math.max(2, (r.count / max) * 100)).toFixed(1)}}%; background:${{colorVar}}"></div>
           </div>
         </div>`).join("");
     }}
@@ -1184,7 +1209,7 @@ def main(args: argparse.Namespace) -> None:
         args.artifact_out.write_text(standalone, encoding="utf-8")
         extra = f" + {args.artifact_out}"
 
-    print(f"Built docs/index.html ({len(html):,} bytes) + docs/data/*{extra}.")
+    print(f"Built docs/index.html ({len(html.encode('utf-8')):,} bytes) + docs/data/*{extra}.")
 
 
 if __name__ == "__main__":

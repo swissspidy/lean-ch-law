@@ -25,7 +25,8 @@ CHLAW_DIR = REPO_ROOT / "ChLaw"
 TOOLS_DIR = REPO_ROOT / "tools"
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
 
-LEAN_BIN = Path(os.environ.get("LEAN_BIN") or shutil.which("lean") or "lean")
+_lean_env = os.environ.get("LEAN_BIN") or "lean"
+LEAN_BIN = Path(shutil.which(_lean_env) or _lean_env)
 LEAN_LIB_PATH = REPO_ROOT / ".lake" / "build" / "lib" / "lean"
 
 AKN_NS = "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
@@ -109,6 +110,7 @@ def run_lean_stdin(lean_code: str, timeout: int = 45) -> tuple[int, str, str]:
     Never invokes `lake build` and never mutates workspace files.
     """
     assert LEAN_BIN.exists(), f"Lean 4 binary not found at {LEAN_BIN}"
+    assert LEAN_LIB_PATH.is_dir(), f"Lean build output missing at {LEAN_LIB_PATH}; run `lake build`"
     env = dict(os.environ)
     existing = env.get("LEAN_PATH", "")
     env["LEAN_PATH"] = (
@@ -145,6 +147,12 @@ def assert_lean_rejects(lean_code: str, msg: str = "") -> None:
         f"{detail}Expected Lean 4 kernel to reject probe (rc!=0), but it succeeded.\n"
         f"stdout:\n{out}\nstderr:\n{err}"
     )
+    combined = (out + "\n" + err).lower()
+    for infra_err in ("unknown module prefix", "object file", "failed to read", "no such file"):
+        assert infra_err not in combined, (
+            f"{detail}Lean probe failed due to environment/import error ({infra_err!r}), not kernel rejection.\n"
+            f"stdout:\n{out}\nstderr:\n{err}"
+        )
 
 
 def extract_js_const(html: str, const_name: str) -> Any:
