@@ -93,16 +93,23 @@ def scaled_pct(s: str) -> int | None:
     return int(v) if v == v.to_integral_value() else None
 
 
-def consolidation(eli: str, date: str, lang: str) -> dict | None:
+def scaled_tenth(s: str) -> int | None:
+    """An index value as an integer number of tenths (232.7 -> 2327); None if not exact."""
+    v = Decimal(s.replace(",", ".")) * 10
+    return int(v) if v == v.to_integral_value() else None
+
+
+def consolidation(eli: str, date: str, lang: str, missing_ok: bool = False) -> dict | None:
     v = cc.versions(eli)
     if date not in v or lang not in v[date]:
         return None
     try:
-        p = cc.http_get(v[date][lang], cc.CACHE / "cc" / cc.slug(eli[len(cc.FEDLEX):]) / f"{date}-{lang}.xml")
+        p = cc.http_get(v[date][lang], cc.CACHE / "cc" / cc.slug(eli.removeprefix(cc.FEDLEX)) / f"{date}-{lang}.xml",
+                        missing_ok=missing_ok)
     except cc.FetchError as e:
         # a missing period or version would silently shift the base amounts: stop instead
         raise SystemExit(f"cannot read {eli} ({date}, {lang}): {e}; no report written") from e
-    return cc.parse_consolidation(p)
+    return cc.parse_consolidation(p) if p is not None else None
 
 
 def leaf(arts: dict | None, art: str, path: str) -> str:
@@ -117,7 +124,7 @@ def holds(i: dict) -> bool:
     a = i["args"]
     if i["rule"] == "linear":
         v, n, dn, b = a
-        return v * dn == n * b
+        return dn != 0 and v * dn == n * b
     if i["rule"] == "eq":
         return a[0] == a[1]
     if i["rule"] == "mean":
@@ -125,7 +132,7 @@ def holds(i: dict) -> bool:
         return 2 * idx <= p + w + 1 and p + w <= 2 * idx + 1
     if i["rule"] == "pct":
         pc, new, old = a
-        return old <= new and 2 * pc * old <= 2 * (new - old) * 100000 + old and \
+        return old > 0 and old <= new and 2 * pc * old <= 2 * (new - old) * 100000 + old and \
             2 * (new - old) * 100000 <= 2 * pc * old + old
     raise ValueError(i["rule"])
 
@@ -137,8 +144,10 @@ def main():
     periods = []
     other_ordinances = []   # ordinances under SR 831.108 that do not fix the minimum pension
     for d, eli in ords:
-        texts = {lang: leaf(consolidation(eli, d, lang), "3", "1") for lang in cc.LANGS}
-        if not any(texts.values()) and not any(consolidation(eli, d, lang) for lang in cc.LANGS):
+        pre = d < FIRST_PERIOD
+        docs_by_lang = {lang: consolidation(eli, d, lang, missing_ok=pre) for lang in cc.LANGS}
+        texts = {lang: leaf(docs_by_lang[lang], "3", "1") for lang in cc.LANGS}
+        if not any(texts.values()) and not any(docs_by_lang.values()):
             if d >= FIRST_PERIOD:
                 # an ordinance in the checked range that cannot be read could be a period: stop
                 raise SystemExit(f"{eli} ({d}): no XML in any language; cannot tell whether it sets a period")
@@ -171,10 +180,13 @@ def main():
             c6 = nums(leaf(o, "6", "p"), True)
             if len(c6) >= 2 and None not in (whole(c6[0]), whole(c6[1])):
                 f["ivMin"], f["ivMinVol"] = whole(c6[0]), whole(c6[1])
-            idx = nums(leaf(o, "4", "p/intro"), False, 100)
-            pa, wa = nums(leaf(o, "4", "p/a"), False, 100), nums(leaf(o, "4", "p/b"), False, 100)
-            if idx and pa and wa:
-                f["index"], f["price"], f["wage"] = (round(idx[0] * 10), round(pa[0] * 10), round(wa[0] * 10))
+            idx_raw = [x for x in NUM_RE.findall(leaf(o, "4", "p/intro")) if Decimal(x.replace(",", ".")) >= 100]
+            pa_raw = [x for x in NUM_RE.findall(leaf(o, "4", "p/a")) if Decimal(x.replace(",", ".")) >= 100]
+            wa_raw = [x for x in NUM_RE.findall(leaf(o, "4", "p/b")) if Decimal(x.replace(",", ".")) >= 100]
+            if idx_raw and pa_raw and wa_raw:
+                t_idx, t_pa, t_wa = scaled_tenth(idx_raw[0]), scaled_tenth(pa_raw[0]), scaled_tenth(wa_raw[0])
+                if None not in (t_idx, t_pa, t_wa):
+                    f["index"], f["price"], f["wage"] = t_idx, t_pa, t_wa
             pct = re.search(r"(\d+)\s*[–-]\s*(\d+)\s*=\s*(\d+[.,]\d+)\s*%", leaf(o, "3", "2"))
             if pct:
                 # the two pensions are compared with Art. 3 Abs. 1 whether or not the percentage can be checked
@@ -221,6 +233,8 @@ def main():
         eli = cat[sr]["eli"].rstrip("/")
         v = cc.versions(eli)
         ds = sorted(v)
+        if not ds:
+            return eli, []
         # the version in force at FIRST_PERIOD, and every later one (scheduled ones included)
         start = max((d for d in ds if d <= FIRST_PERIOD), default=ds[0])
         return eli, [d for d in ds if d >= start]
@@ -263,11 +277,11 @@ def main():
                         continue
                     v = whole(v)
                     if isinstance(what, tuple):
+                        tag = f"{site}: {names[what]}{' (previous)' if prev else ''}"
                         b = base(d, lang, prev)
                         if b is None:
-                            gaps.append(f"{site} [{lang}, {d}]: no base amount")
+                            gaps.append(f"{tag} [{lang}, {d}]: no base amount")
                             continue
-                        tag = f"{site}: {names[what]}{' (previous)' if prev else ''}"
                         add("linear", tag, lang, d, [v, what[0], what[1], b], txt)
                     else:
                         f = ord_fact(d, lang, what)
@@ -284,12 +298,13 @@ def main():
     print(f"{len(insts)} instances, {len(fails)} violations, {len(gaps)} gaps", file=sys.stderr)
     lean = emit_lean(insts, fails)  # rendered before either file is replaced
     report = json.dumps({
-        "periods": [{"start": p["start"], "eli": p["eli"][len(cc.FEDLEX):],
+        "periods": [{"start": p["start"], "eli": p["eli"].removeprefix(cc.FEDLEX),
                      "min_pension": {l: facts.get((p["start"], l), {}).get("minPension") for l in cc.LANGS}}
                     for p in periods],
         "instances": len(insts), "violations": fails, "gaps": gaps, "other_ordinances": other_ordinances,
     }, ensure_ascii=False, indent=1) + "\n"
     OUT_LEAN.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     cc.write_atomic(OUT_LEAN, lean.encode())
     cc.write_atomic(OUT_JSON, report.encode())
 

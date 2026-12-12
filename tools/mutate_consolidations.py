@@ -73,6 +73,8 @@ def bump_number(t: str) -> str | None:
 
 def spread(items: list, k: int) -> list:
     """Up to k items, evenly spread over the list (first and last included)."""
+    if k <= 0:
+        return []
     if len(items) <= k:
         return items
     return [items[round(i * (len(items) - 1) / (k - 1))] for i in range(k)] if k > 1 else items[:1]
@@ -85,19 +87,22 @@ def mutants(step: dict, before: dict, after: dict, lang: str, per_kind: int):
     reverts, unrepeals = [], []
     for c in d["checks"]:
         art, path = c["art"], c["path"]
-        if art not in after or not path:
-            continue
         b_art = before.get(art, {"leaves": {}})["leaves"]
-        a_leaves = after[art]["leaves"]
         if c["expected"] == "repealed":
-            old = {p: t for p, t in subtree(b_art, path).items()
-                   if t and not cc.REPEAL_RE.match(t.strip()) and not cc.OMITTED_RE.match(t)}
+            src = b_art if not path else subtree(b_art, path)
+            old = {p: t for p, t in src.items()
+                   if p != "heading" and t and not cc.REPEAL_RE.match(t.strip()) and not cc.OMITTED_RE.match(t)}
             if old:
                 unrepeals.append((art, path, old))
-        elif path in a_leaves:
+        elif art in after and path and path in after[art]["leaves"]:
+            a_leaves = after[art]["leaves"]
             old = b_art.get(path)
-            if old is not None and len(set(cc.leaf_fingerprints(a_leaves[path], old))) == 1:
-                continue  # the old text reads as the new one to the check (the same but for case): no fault
+            if old is not None and (
+                len(set(cc.leaf_fingerprints(a_leaves[path], old))) == 1
+                or cc.editorially_equal(old, a_leaves[path])
+                or cc.editorially_equal(a_leaves[path], old)
+            ):
+                continue  # the old text reads as the new one to the check (editorial/case only): no fault
             reverts.append((art, path, old))
     for art, path, old in spread(reverts, per_kind):
         new = copy.deepcopy(after)
@@ -108,19 +113,33 @@ def mutants(step: dict, before: dict, after: dict, lang: str, per_kind: int):
         out.append(("revert", art, path, new, "notApplied", after[art]["leaves"][path], old or ""))
     for art, path, old in spread(unrepeals, per_kind):
         new = copy.deepcopy(after)
+        if art not in new:
+            new[art] = {"eid": before.get(art, {}).get("eid", f"art_{art}"), "leaves": {}}
         leaves = new[art]["leaves"]
-        for p in list(subtree(leaves, path)):
-            del leaves[p]
+        for p in (list(leaves) if not path else list(subtree(leaves, path))):
+            if p != "heading":
+                del leaves[p]
         leaves.update(old)
         out.append(("unrepeal", art, path, new, "notApplied", "", " ".join(old.values())))
     if not d["global"]:
         covered = [tuple(t) for t in d["targets"] + d["assumed"]]
         changed = {(c["art"], c["path"]) for c in d["changes"]}
+        # Exclude units that check_step's cross-language mirroring would mark as assumed if mutated
+        other_changed = {k: {(c["art"], c["path"]) for c in od["changes"]}
+                         for k, od in step["langs"].items() if k != lang}
+        if d.get("crosslang"):
+            mirrored = set().union(*other_changed.values()) if other_changed else set()
+        else:
+            unexplained = [
+                {u for u in v if not any(cc.covers(tuple(t), *u) for t in step["langs"][k]["targets"])}
+                for k, v in other_changed.items() if not step["langs"][k]["global"]
+            ]
+            mirrored = set.intersection(*unexplained) if len(unexplained) == 2 else set()
         strays = []
         for art in after:
             b_art = before.get(art, {"leaves": {}})["leaves"]
             for path, text in after[art]["leaves"].items():
-                if path == "heading" or path.startswith("u") or (art, path) in changed:
+                if path == "heading" or path.startswith("u") or (art, path) in changed or (art, path) in mirrored:
                     continue
                 if b_art.get(path) != text or any(cc.covers(t, art, path) for t in covered):
                     continue
@@ -167,7 +186,8 @@ def run_step(sr: str, cc_eli: str, prev: str, nxt: str, vers: dict, imps: list[d
                 # caught: the expected finding at the mutated unit, or (for a unit shown through its parts)
                 # at a part of it
                 caught = any(f["kind"] == want and f["lang"] == lang and f["art"] == art and
-                             (f["path"] == path or f["path"].startswith(path + "/") or path.startswith(f["path"] + "/"))
+                             (not f["path"] or not path or f["path"] == path
+                              or f["path"].startswith(path + "/") or path.startswith(f["path"] + "/"))
                              for f in finds)
                 results.append({"sr": sr, "next": nxt, "lang": lang, "kind": kind, "art": art, "path": path,
                                 "caught": caught, "was": cc.excerpt(old_text), "now": cc.excerpt(new_text),
@@ -175,6 +195,23 @@ def run_step(sr: str, cc_eli: str, prev: str, nxt: str, vers: dict, imps: list[d
         return True, results
     finally:
         cc.parse_consolidation = base_parse
+
+
+def _walk_no_cycles(root: Path):
+    """os.walk(..., followlinks=True) with (st_dev, st_ino) cycle pruning."""
+    seen: set[tuple[int, int]] = set()
+    for d, dirs, files in os.walk(root, followlinks=True):
+        try:
+            st = os.stat(d)
+        except OSError:
+            dirs[:] = []
+            continue
+        key = (st.st_dev, st.st_ino)
+        if key in seen:
+            dirs[:] = []
+            continue
+        seen.add(key)
+        yield d, files, key
 
 
 def unsafe_out(out: Path) -> str | None:
@@ -190,7 +227,7 @@ def unsafe_out(out: Path) -> str | None:
     if out.absolute().is_relative_to(data.absolute()):
         return "under data/"
     roots, linked = {data.resolve()}, set()
-    for d, _, files in os.walk(data, followlinks=True):  # every directory the check may read, as it resolves
+    for d, files, _ in _walk_no_cycles(data):  # every directory the check may read, as it resolves
         roots.add(Path(d).resolve())
         linked |= {(Path(d) / f).resolve() for f in files if (Path(d) / f).is_symlink()}
     if dest in linked or any(dest.is_relative_to(r) for r in roots):
@@ -202,14 +239,7 @@ def unsafe_out(out: Path) -> str | None:
 
 def _checker_dirs() -> set[tuple[int, int]]:
     """(device, inode) of every directory under data/, links followed: the directories the check reads."""
-    ids = set()
-    for d, _, _ in os.walk(cc.ROOT / "data", followlinks=True):
-        try:
-            st = os.stat(d)
-        except OSError:
-            continue
-        ids.add((st.st_dev, st.st_ino))
-    return ids
+    return {key for _, _, key in _walk_no_cycles(cc.ROOT / "data")}
 
 
 def write_report(out: Path, report: dict) -> str | None:
@@ -256,8 +286,13 @@ def main():
     ap.add_argument("--per-kind", type=int, default=3, help="mutants of each kind per step and language (default 3)")
     ap.add_argument("--out", help="write every mutant's result to this JSON file")
     args = ap.parse_args()
-    if args.out and (why := unsafe_out(Path(args.out))):
-        ap.error(f"--out must be a separate .json file: {why}")
+    if args.out:
+        out_path = Path(args.out)
+        if why := unsafe_out(out_path):
+            ap.error(f"--out must be a separate .json file: {why}")
+        parent = out_path.parent if str(out_path.parent) else Path(".")
+        if not parent.is_dir():
+            ap.error(f"--out directory does not exist: {parent}")
     if not (cc.CACHE / "cc").is_dir():
         sys.exit("no cached corpus under data/consol: run tools/check_consolidations.py first")
     _install_memos()
