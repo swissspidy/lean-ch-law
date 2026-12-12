@@ -624,8 +624,9 @@ def cmd_collect(args) -> None:
     as long as their text is still the prepared one; a fresh submission starts both anew. Every chunk
     run gets a coverage entry, "ok" or why it was not processed, so a missing finding can be told from
     a failure. A chunk whose prepared text changed after submission counts as not processed. A chunk
-    run sent again keeps its earlier rows until it is answered anew, and batches an earlier collect of
-    the same manifest imported are not read again."""
+    run sent again keeps its earlier rows until it is answered anew. A batch an earlier collect of the
+    same manifest imported is not read again while raw.jsonl still holds its results for the current
+    text. A manifest with no accepted batch is closed without touching raw.jsonl or the report."""
     import anthropic
 
     meta = _load_json(BATCHES, None)
@@ -634,20 +635,38 @@ def cmd_collect(args) -> None:
     if not meta.get("complete"):
         print(f"warning: {_rel(BATCHES)} is an unfinished submission; collecting the accepted batches",
               file=sys.stderr)
+    if not meta["batches"]:
+        # Nothing was accepted (the first create failed): there is no answer to import, and this
+        # submission must not replace an earlier collection. Close it so that submit can start anew.
+        meta["collected"] = True
+        _save_json(BATCHES, meta)
+        print(f"no batch in {_rel(BATCHES)} was accepted; nothing to collect, {_rel(RAW)} is left as it is")
+        return
+    chunks = {c["id"]: c for c in read_chunks()}
+    current = {cov_key(c["id"], run, c["sha"]) for c in chunks.values() for run in range(1, meta["runs"] + 1)}
+    kept_rows, kept_cov = read_raw()
+
+    def key_of(cid: str) -> str:
+        w = meta["index"][cid]
+        return cov_key(w["chunk"], w["run"], w["sha"])
+
+    def retained(b: dict) -> bool:
+        """Imported by an earlier collect of this manifest, with raw.jsonl still holding its results for
+        every chunk run of the current text (a later prepare may have filtered some out)."""
+        return bool(b.get("collected")) and all(key_of(c) in kept_cov for c in b["custom_ids"]
+                                                if key_of(c) in current)
+
+    # Retained batches are neither waited for nor read again, so an expired one cannot block the rest.
     batches = client_batches(anthropic)
-    # Batches an earlier collect of this manifest imported (before submit resumed it) are in raw.jsonl
-    # already: they are neither waited for nor read again, so an expired one cannot block the rest.
-    new = [b for b in meta["batches"] if not b.get("collected")]
+    new = [b for b in meta["batches"] if not retained(b)]
     for b in new:
         while (st := batches.retrieve(b["id"])).processing_status != "ended":
             print(f"batch {b['id']}: {st.processing_status}, {st.request_counts.processing} processing")
             time.sleep(args.poll)
-    chunks = {c["id"]: c for c in read_chunks()}
-    current = {cov_key(c["id"], run, c["sha"]) for c in chunks.values() for run in range(1, meta["runs"] + 1)}
     fresh = not meta.get("retry") and len(new) == len(meta["batches"])
-    rows, coverage = ([], {}) if fresh else read_raw()
+    rows, coverage = ([], {}) if fresh else (kept_rows, kept_cov)
     coverage = {k: v for k, v in coverage.items() if k in current}
-    imported = {cid for b in meta["batches"] if b.get("collected") for cid in b["custom_ids"]}
+    imported = {cid for b in meta["batches"] if b not in new for cid in b["custom_ids"]}
     collected = {cov_key(w["chunk"], w["run"], w["sha"]) for cid, w in meta["index"].items()
                  if cid not in imported}
     rows = [r for r in rows if cov_key(r.get("chunk"), r.get("run"), r.get("sha")) in current]

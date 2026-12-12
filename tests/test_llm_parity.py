@@ -450,6 +450,37 @@ def test_collect_does_not_read_batches_it_imported_before(api):
     assert set(lp.read_raw()[1].values()) == {"ok"}
 
 
+def test_a_submission_with_no_accepted_batch_does_not_replace_the_collection(api):
+    lp.cmd_submit(_args(batch_size=10))
+    api.batches.outputs = {cid: {"findings": [_finding(i + 1)]} for i, cid in enumerate(api.batches.created[0])}
+    lp.cmd_collect(_args())
+    raw, merged = lp.RAW.read_text(), len(api.merged)
+    api.batches.fail_on = 1  # the next create (the new submission's first) fails
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args(batch_size=10))
+    lp.cmd_collect(_args())
+    assert lp.RAW.read_text() == raw and len(api.merged) == merged  # nothing imported, nothing replaced
+    lp.cmd_submit(_args(batch_size=10))  # closed: the same text resumes it and sends everything
+    assert len(api.batches.created[-1]) == 3
+
+
+def test_an_imported_batch_whose_results_were_filtered_out_is_read_again(api):
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())  # batch 1 (chunk 1) accepted
+    original = lp.CHUNKS.read_text()
+    api.batches.outputs = {lp.custom_id(f"1.1#{i}", 1): {"findings": [_finding(i)]} for i in (1, 2, 3)}
+    _reprepare_chunk_1()
+    lp.cmd_collect(_args())  # chunk 1's answer is about old text: skipped, but the batch was read
+    assert api.merged[-1] == []
+    lp.CHUNKS.write_text(original)  # the original text is prepared again
+    lp.cmd_submit(_args())  # resumes: sends chunks 2 and 3 only
+    assert [cid for b in api.batches.created[1:] for cid in b] == [lp.custom_id(f"1.1#{i}", 1) for i in (2, 3)]
+    lp.cmd_collect(_args())
+    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_2", "art_3"]  # batch 1 read again
+    assert set(lp.read_raw()[1].values()) == {"ok"}
+
+
 def test_prepare_waits_for_the_fetcher(monkeypatch, tmp_path):
     import fetch_fedlex
     monkeypatch.setattr(lp, "DATA", tmp_path)
