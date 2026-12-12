@@ -450,11 +450,12 @@ def _save_json(path: Path, data) -> None:
 
 
 def _raw_lines() -> tuple[list[dict], dict]:
-    """(rows, header) of raw.jsonl; the header is its first line, {"coverage": ..., "scope": ...}."""
+    """(rows, header) of raw.jsonl; the header is its first line: {"coverage": ..., "scope": ..., "batches":
+    the ids of the batches whose results it holds}."""
     if not RAW.exists():
         return [], {}
     rows = [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if rows and "coverage" in rows[0] and set(rows[0]) <= {"coverage", "scope"}:
+    if rows and "coverage" in rows[0] and set(rows[0]) <= {"coverage", "scope", "batches"}:
         return rows[1:], rows[0]
     return rows, {}
 
@@ -471,10 +472,15 @@ def raw_scope() -> dict | None:
     return _raw_lines()[1].get("scope")
 
 
-def write_raw(rows: list[dict], coverage: dict, scope: dict | None = None) -> None:
+def write_raw(rows: list[dict], coverage: dict, scope: dict | None = None,
+              batch_ids: list[str] | None = None) -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     tmp = RAW.with_name(RAW.name + ".tmp")  # replace raw.jsonl only once the new one is complete
-    header = {"coverage": coverage} if scope is None else {"coverage": coverage, "scope": scope}
+    header = {"coverage": coverage}
+    if scope is not None:
+        header["scope"] = scope
+    if batch_ids is not None:
+        header["batches"] = batch_ids
     with tmp.open("w", encoding="utf-8") as fh:
         fh.write(json.dumps(header, ensure_ascii=False) + "\n")
         for r in rows:
@@ -624,9 +630,9 @@ def cmd_collect(args) -> None:
     as long as their text is still the prepared one; a fresh submission starts both anew. Every chunk
     run gets a coverage entry, "ok" or why it was not processed, so a missing finding can be told from
     a failure. A chunk whose prepared text changed after submission counts as not processed. A chunk
-    run sent again keeps its earlier rows until it is answered anew. A batch an earlier collect of the
-    same manifest imported is not read again while raw.jsonl still holds its results for the current
-    text. A manifest with no accepted batch is closed without touching raw.jsonl or the report."""
+    run sent again keeps its earlier rows until an answer with usable findings (or no invalid one)
+    replaces them. A batch whose results raw.jsonl holds (its header names the batches) is not read
+    again while those results cover the current text. A manifest with no accepted batch is closed without touching raw.jsonl or the report."""
     import anthropic
 
     meta = _load_json(BATCHES, None)
@@ -644,16 +650,18 @@ def cmd_collect(args) -> None:
         return
     chunks = {c["id"]: c for c in read_chunks()}
     current = {cov_key(c["id"], run, c["sha"]) for c in chunks.values() for run in range(1, meta["runs"] + 1)}
-    kept_rows, kept_cov = read_raw()
+    kept_rows, header = _raw_lines()
+    kept_cov, kept_batches = header.get("coverage", {}), set(header.get("batches", []))
 
     def key_of(cid: str) -> str:
         w = meta["index"][cid]
         return cov_key(w["chunk"], w["run"], w["sha"])
 
     def retained(b: dict) -> bool:
-        """Imported by an earlier collect of this manifest, with raw.jsonl still holding its results for
-        every chunk run of the current text (a later prepare may have filtered some out)."""
-        return bool(b.get("collected")) and all(key_of(c) in kept_cov for c in b["custom_ids"]
+        """Imported by an earlier collect (raw.jsonl names it: written with the results, so this holds
+        even if that collect stopped before updating the manifest), with raw.jsonl still holding its
+        results for every chunk run of the current text (a later prepare may have filtered some out)."""
+        return b["id"] in kept_batches and all(key_of(c) in kept_cov for c in b["custom_ids"]
                                                 if key_of(c) in current)
 
     # Retained batches are neither waited for nor read again, so an expired one cannot block the rest.
@@ -700,8 +708,7 @@ def cmd_collect(args) -> None:
                 coverage[key] = "unparsable output"
                 continue
             coverage[key] = "ok"
-            answered.add(key)
-            bad = 0
+            bad = good = 0
             for f in found:
                 f = clean_finding(f, chunks[where["chunk"]]["text"])
                 if f is None:
@@ -709,6 +716,9 @@ def cmd_collect(args) -> None:
                     continue
                 rows.append({**f, "sr": where["sr"], "chunk": where["chunk"], "run": where["run"],
                              "sha": where["sha"], "model": meta["model"]})
+                good += 1
+            if good or not bad:
+                answered.add(key)  # replaces the earlier rows; an answer with nothing usable does not
             if bad:
                 # An answer that names units outside its chunk (or values outside the schema) is not a
                 # reliable comparison, even if it also had usable findings: keep those, but count the run
@@ -721,7 +731,7 @@ def cmd_collect(args) -> None:
     stale = len(collected - current)
     if stale:
         print(f"  {stale} chunk run(s) skipped: their prepared text changed after submission", file=sys.stderr)
-    write_raw(rows, coverage, read_scope())
+    write_raw(rows, coverage, read_scope(), [b["id"] for b in meta["batches"]])
     if dropped:
         print(f"  {dropped} finding(s) dropped: a unit not in their chunk or a value outside the schema",
               file=sys.stderr)
@@ -730,8 +740,6 @@ def cmd_collect(args) -> None:
     merge(rows)
     # Only now, with raw.jsonl and the report written, may submit start a new submission.
     meta["collected"] = True
-    for b in meta["batches"]:
-        b["collected"] = True
     _save_json(BATCHES, meta)
 
 

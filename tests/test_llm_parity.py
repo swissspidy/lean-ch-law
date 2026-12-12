@@ -481,6 +481,40 @@ def test_an_imported_batch_whose_results_were_filtered_out_is_read_again(api):
     assert set(lp.read_raw()[1].values()) == {"ok"}
 
 
+def test_collect_after_an_interrupted_collect_does_not_fetch_again(api, monkeypatch):
+    lp.cmd_submit(_args(batch_size=10))
+    api.batches.outputs = {cid: {"findings": [_finding(i + 1)]} for i, cid in enumerate(api.batches.created[0])}
+    merge = lp.merge
+
+    def failing_merge(rows):
+        raise OSError("disk full")
+    monkeypatch.setattr(lp, "merge", failing_merge)
+    with pytest.raises(OSError):
+        lp.cmd_collect(_args())  # raw.jsonl written, the manifest not marked collected
+    monkeypatch.setattr(lp, "merge", merge)
+
+    def gone(bid):
+        raise RuntimeError("batch results expired")
+    api.batches.results = api.batches.retrieve = gone
+    lp.cmd_collect(_args())  # raw.jsonl names the batch: nothing to fetch
+    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_2", "art_3"]
+    assert json.loads(lp.BATCHES.read_text())["collected"] is True
+
+
+def test_a_retry_answer_with_nothing_usable_keeps_the_earlier_rows(api):
+    lp.cmd_submit(_args(batch_size=10))
+    cids = api.batches.created[0]
+    api.batches.outputs = {cids[0]: {"findings": [_finding(1), _finding(2)]}, cids[1]: {"findings": []},
+                           cids[2]: {"findings": []}}
+    lp.cmd_collect(_args())
+    lp.cmd_submit(_args(retry_failed=True, batch_size=10))
+    api.batches.outputs = {lp.custom_id("1.1#1", 1): {"findings": [_finding(2)]}}  # only an invalid one
+    lp.cmd_collect(_args())
+    assert [r["unit"] for r in api.merged[-1]] == ["art_1"]
+    sha = {c["id"]: c["sha"] for c in lp.read_chunks()}
+    assert lp.read_raw()[1][f"1.1#1|1|{sha['1.1#1']}"] == "1 invalid finding(s) dropped"
+
+
 def test_prepare_waits_for_the_fetcher(monkeypatch, tmp_path):
     import fetch_fedlex
     monkeypatch.setattr(lp, "DATA", tmp_path)
