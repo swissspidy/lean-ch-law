@@ -8,6 +8,8 @@ results/summary_raw.json
 results/valid_refs.json
 tools/__pycache__/
 *.tmp
+*.bak
+*.part
 __pycache__/
 .pytest_cache/
 data/.fetch.lock

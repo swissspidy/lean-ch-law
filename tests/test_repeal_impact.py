@@ -1002,3 +1002,28 @@ def test_savings_scan_reads_only_accepted_future_inputs(tmp_path):
         "900.71": {"xml": {"de": "https://x/900.71-2027.xml"}},  # now the live text
     }}
     assert lu._collect_transitional_preserved(xml_dir, cat) == {("900.70", "5"): {"900.70"}}
+
+
+def test_repeal_impact_extended_latin_and_non_numeric_sr_sort(tmp_path):
+    """_LATIN matches tredecies/nonies, and emit_repeal_impact_lean sorts non-numeric SR segments without TypeError."""
+    import re
+    import emit_lean as el
+    assert re.fullmatch(ri._ART_TOK, "126ztredecies")
+    assert re.fullmatch(ri._ART_TOK, "4nonies")
+    out = tmp_path / "RepealImpact.lean"
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    try:
+        ri.emit_repeal_impact_lean(
+            out,
+            {
+                "_targets": {"100.a": [("1", "")], "100.2": [("1", "")]},
+                "_candidates": {"100.a": [("SR 200 Art. 1", "1", "")], "100.2": [("SR 200 Art. 2", "1", "")]},
+            },
+        )
+        el.publish_outputs()
+    finally:
+        el._PENDING_WRITES.clear()
+        el._PENDING_DELETES.clear()
+    text = out.read_text(encoding="utf-8")
+    assert text.index("SR 100.2:") < text.index("SR 100.a:")

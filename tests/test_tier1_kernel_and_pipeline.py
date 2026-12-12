@@ -714,3 +714,43 @@ def test_f15_mutate_test_script_exits_nonzero_on_failure(repo_root: Path):
     assert "brokenIngress" in src, (
         "tools/mutate_test.py should include mutation probes covering kernel-proved brokenIngress"
     )
+
+
+def test_fetch_fedlex_curl_quote_and_emit_lean_publish_hardening(tmp_path: Path, monkeypatch):
+    import emit_lean as el
+    import fetch_fedlex as ff
+
+    assert ff._curl_quote('a\\b"c') == 'a\\\\b\\"c'
+
+    # Non-UTF-8 existing file is overwritten cleanly instead of raising UnicodeDecodeError.
+    el._PENDING_WRITES.clear()
+    el._PENDING_DELETES.clear()
+    bad = tmp_path / "Bad.lean"
+    bad.write_bytes(b"\xff\xfenot utf8")
+    el.write_if_changed(bad, "def ok : Nat := 1\n")
+    el.publish_outputs()
+    assert bad.read_text(encoding="utf-8") == "def ok : Nat := 1\n"
+
+    # Mixed relative and absolute paths do not crash os.path.commonpath in _output_root_lock.
+    monkeypatch.chdir(tmp_path)
+    el.write_if_changed(Path("Rel.lean"), "def r : Nat := 1\n")
+    el.write_if_changed(tmp_path / "Abs.lean", "def a : Nat := 2\n")
+    el.publish_outputs()
+    assert (tmp_path / "Rel.lean").exists() and (tmp_path / "Abs.lean").exists()
+
+    # Failed publish clears _PENDING_WRITES and _PENDING_DELETES so later runs do not replay them.
+    el.write_if_changed(tmp_path / "Fail.lean", "def f : Nat := 3\n")
+    monkeypatch.setattr(el, "_publish_locked", lambda run: (_ for _ in ()).throw(OSError("boom")))
+    with pytest.raises(OSError, match="boom"):
+        el.publish_outputs()
+    assert not el._PENDING_WRITES and not el._PENDING_DELETES
+
+
+def test_mutate_test_char_list_regex_handles_closing_bracket(repo_root: Path):
+    import re
+    src = (repo_root / "tools" / "mutate_test.py").read_text(encoding="utf-8")
+    m = re.search(r'"mut-parens",\s*r"""(.*?)"""', src, re.S)
+    assert m, "mut-parens pattern not found"
+    sample = """quote := "a](" , ev := .parens art1 ['a', ']', '(']"""
+    out, n = re.subn(m.group(1), r"""quote := "()"\1.parens \2 ['(', ')']""", sample, count=1)
+    assert n == 1 and out.endswith(".parens art1 ['(', ')']")

@@ -38,13 +38,19 @@ status classification.
 from __future__ import annotations
 
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import detect_faults as df
 from emit_lean import lean_str, write_if_changed
 
-_LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+_LATIN = (
+    r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+    r"septdecies|quindecies|terdecies|tredecies|sexdecies|duodecies|undecies|"
+    r"quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)"
+)
 # Article token as the parser accepts it: "3", "3a", "3bis", and spaced "3 ter" / "3a bis". The
 # Latin suffix is tried before a single letter and the token must end there, so "5bis" is never
 # read as "5b".
@@ -334,7 +340,9 @@ def compute_repeal_impact(
             if a.get("part", ""):
                 continue
             for n in [a["num"], *a.get("expanded_nums", [])]:
-                lk.setdefault(_norm(n), a)
+                k = _norm(n)
+                if k not in lk or a.get("status") == "inForce":
+                    lk[k] = a
         base_arts[sr] = lk
 
     def resolve_sub(dst_sr: str, art_num: str, sub: str) -> str:
@@ -356,7 +364,9 @@ def compute_repeal_impact(
             if a.get("part", ""):
                 continue
             for n in [a["num"], *a.get("expanded_nums", [])]:
-                lk.setdefault(_norm(n), a)
+                k = _norm(n)
+                if k not in lk or a.get("status") == "inForce":
+                    lk[k] = a
         fut_arts[sr] = lk
 
     def live_in_future_target(dst_sr: str, art_num: str, sub: str) -> bool:
@@ -750,7 +760,7 @@ def emit_repeal_impact_lean(path: Path, impact: dict) -> int:
         "",
     ]
     n = 0
-    for sr in sorted(targets, key=lambda s: [int(x) if x.isdigit() else x for x in re.split(r"[.]", s)]):
+    for sr in sorted(targets, key=lambda s: [(0, int(x)) if x.isdigit() else (1, x) for x in s.split(".")]):
         cands = candidates.get(sr, [])
         if not cands:
             continue
