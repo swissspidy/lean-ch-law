@@ -712,6 +712,10 @@ def test_main_default_is_lexwork_only(tmp_path, monkeypatch):
             # a requested canton with no parsed acts is listed as incomplete: the run cannot claim full coverage
             assert res["by_canton"]["AR"] == {"fetched_at": "", "complete": False, "findings": 0}
             assert res["cantonal_fetch_complete"] is False
+        if sel == "all":
+            # 'all' covers both sets: a canton of either one without parsed acts is listed as incomplete
+            assert {"AR", "VD"} <= set(res["by_canton"]) and res["by_canton"]["VD"]["complete"] is False
+            assert res["cantonal_fetch_complete"] is False
     monkeypatch.setattr("sys.argv", base + ["--cantons", "all"])
     with pytest.raises(SystemExit):
         cf.main()
@@ -746,7 +750,10 @@ def test_check_payload_rejects_vd_maintenance_page():
     """A VD maintenance page served with HTTP 200 is HTML but not an act: it must not be cached (review)."""
     with pytest.raises(ValueError):
         fco.check_payload(b"<html><body>Maintenance en cours</body></html>", ".html", "vd_blv")
+    with pytest.raises(ValueError):  # the letters alone are not Akoma Ntoso markup
+        fco.check_payload(b"<html><body>Maintenance akn</body></html>", ".html", "vd_blv")
     fco.check_payload(b'<div class="akn-article">Art. 1</div>', ".html", "vd_blv")
+    fco.check_payload(b'<span class="x akn-num">1</span>', ".html", "vd_blv")
     fco.check_payload(b"<html><body>NE act</body></html>", ".html", "word_htm")
 
 

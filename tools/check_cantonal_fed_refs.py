@@ -713,7 +713,7 @@ def main() -> int:
     ap.add_argument("--out", help="default: results/cantonal_fed_refs.json for 'lexwork', "
                                   "results/cantonal_other_fed_refs.json for 'other'")
     args = ap.parse_args()
-    sets = {"lexwork": set(LEXWORK_HOSTS), "other": set(OTHER_CANTONS), "all": set()}
+    sets = {"lexwork": set(LEXWORK_HOSTS), "other": set(OTHER_CANTONS), "all": set(LEXWORK_HOSTS) | set(OTHER_CANTONS)}
     key = args.cantons.strip().lower()
     only = sets[key] if key in sets else {c.strip().upper() for c in args.cantons.split(",") if c.strip()}
     if key not in sets:

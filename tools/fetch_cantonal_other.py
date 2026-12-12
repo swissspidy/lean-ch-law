@@ -224,6 +224,9 @@ def write_json(path: Path, obj) -> None:
     write_atomic(path, json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8"))
 
 
+VD_AKN_CLASS_RE = re.compile(rb'class="[^"]*\bakn-')
+
+
 def check_payload(data: bytes, ext: str, platform: str = "") -> None:
     """Store only what looks like the expected kind of file (an error page is not an act)."""
     if ext == ".pdf" and not data.startswith(b"%PDF"):
@@ -231,7 +234,7 @@ def check_payload(data: bytes, ext: str, platform: str = "") -> None:
     if ext == ".html" and b"<" not in data[:2000]:
         raise ValueError("response is not HTML")
     # VD serves Akoma Ntoso markup: a maintenance page with HTTP 200 must not be cached under the act's version
-    if platform == "vd_blv" and b"akn" not in data:
+    if platform == "vd_blv" and not VD_AKN_CLASS_RE.search(data):
         raise ValueError("response is not a VD act (no Akoma Ntoso markup)")
 
 
