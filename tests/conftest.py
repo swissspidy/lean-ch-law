@@ -49,7 +49,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
 
 _CORPUS_FIXTURES = {"faults_raw", "parsed_act_loader"}
-_CORPUS_MARKERS = ("faults_raw", "summary_raw", "valid_refs", "data/parsed", "data\" / \"parsed",
+_CORPUS_MARKERS = ("faults_raw", "summary_raw", "valid_refs.json", "data/parsed", "data\" / \"parsed",
                    "\"parsed", "parsed_future", "xml_future", "data/xml")
 
 

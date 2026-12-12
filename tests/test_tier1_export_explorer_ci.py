@@ -702,3 +702,45 @@ def test_f17_artifact_out_copy_embeds_the_stylesheet(explorer_html, repo_root: P
     assert f"<style>\n{css}\n</style>" in standalone
     with pytest.raises(ValueError):
         build_explorer.inline_stylesheet("<html></html>", css)
+    # </STYLE in any case must not break out of the inline <style> tag
+    escaped = build_explorer.inline_stylesheet(
+        f"<html><head>{build_explorer.STYLESHEET_LINK}</head></html>",
+        "body::before{content:'</STYLE><script>1</script>'}",
+    )
+    assert "</STYLE" not in escaped and "<\\/style" in escaped
+
+
+def test_f17_explorer_accessibility_and_known_overlap(explorer_html, faults_public, repo_root: Path):
+    """F17: tab buttons declare aria-controls, pagination buttons have type=button, safeHref guards links,
+    and automatic 'known' counts report the overlap between scheduled fixes and successor footnotes."""
+    for tab in ("featured", "allfaults", "linter", "proofs", "analytics"):
+        assert f'id="tabbtn-{tab}"' in explorer_html
+        assert f'aria-controls="tab-{tab}"' in explorer_html
+    assert 'id="all-prev" type="button"' in explorer_html
+    assert 'id="all-next" type="button"' in explorer_html
+    assert "function safeHref(u)" in explorer_html
+    future = json.loads((repo_root / "results" / "future_amendments.json").read_text(encoding="utf-8"))
+    resolved = {(r["kind"], r["site"], r.get("detail", "")) for r in future.get("resolved_faults", [])}
+    auto_known = [f for f in faults_public if f.get("review") == "known" and not f.get("review_note")]
+    n_succ = sum(f["kind"] == "refToRepealedAct" and (f.get("evidence") or {}).get("successor") is True for f in auto_known)
+    n_sched = sum((f["kind"], f["site"], f.get("detail", "")) in resolved for f in auto_known)
+    n_both = n_succ + n_sched - len(auto_known)
+    assert f"{n_sched:,} because a scheduled consolidation fixes them, {n_succ:,} because" in explorer_html
+    if n_both > 0:
+        assert f", {n_both:,} being both" in explorer_html
+
+
+def test_f16_write_json_atomic_creates_parent_and_cleans_on_error(tmp_path: Path, monkeypatch):
+    import export_results
+
+    target = tmp_path / "nested" / "out.json"
+    export_results.write_json_atomic(target, {"ok": True})
+    assert json.loads(target.read_text(encoding="utf-8")) == {"ok": True}
+
+    def boom(self, dst):
+        raise OSError("simulated replace failure")
+
+    monkeypatch.setattr(Path, "replace", boom)
+    with pytest.raises(OSError, match="simulated replace failure"):
+        export_results.write_json_atomic(target, {"ok": False})
+    assert list((tmp_path / "nested").glob("*.tmp")) == []
