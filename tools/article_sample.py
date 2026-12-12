@@ -137,7 +137,7 @@ def _text_with_notes(e: ET.Element) -> str:
             parts.append(x.text)
         for c in x:
             walk(c)
-        if x.tail:
+        if x.tail and x is not e:
             parts.append(x.tail)
 
     walk(e)
@@ -168,7 +168,7 @@ def show(sample: dict, start: int, end: int) -> None:
 
 def cite(sr: str, num: str, lang: str) -> None:
     """A cited article as the reviewer needs it: the act's status in the catalog and the article's text."""
-    cat = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
+    cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     meta = cat["active_by_sr"].get(sr)
     if meta:
         status = f"in force (catalog), titles: {meta.get('titles', {}).get(lang, '')}"
@@ -186,7 +186,7 @@ def cite(sr: str, num: str, lang: str) -> None:
     doc = json.loads(path.read_text(encoding="utf-8"))
     norm = num.lower().replace(" ", "")
     hits = [a for a in doc["articles"] if a["num"].lower().replace(" ", "") == norm
-            or norm in [x.lower() for x in a.get("expanded_nums", [])]]
+            or norm in [x.lower().replace(" ", "") for x in a.get("expanded_nums", [])]]
     if not hits:
         nums = [a["num"] for a in doc["articles"]]
         print(f"Art. {num} NOT FOUND. Articles: {', '.join(nums[:400])}")
@@ -244,7 +244,7 @@ def summarize(sample: dict, reviews: list[dict], faults: list[dict], rechecks: d
         level = _level(defects)
         held = None
         if level and a["i"] in second:
-            level = min(level, _level(second[a["i"]]["defects"]))
+            level = min(level, _level(second[a["i"]].get("defects", [])))
             held = bool(level)
         detected = {kind for d in defects for kind in d.get("detected_by", [])} if level else set()
         rows.append({
@@ -288,23 +288,24 @@ def summarize(sample: dict, reviews: list[dict], faults: list[dict], rechecks: d
         "findings_at_sampled_articles": [{"site": r["site"], **f} for r in rows for f in r["findings"]],
     }
     if second:
-        first_level = {r["i"]: _level(by_key[(r["sr"], r.get("part", ""), r["num"])]["defects"])
+        first_level = {r["i"]: _level(by_key[(r["sr"], r.get("part", ""), r["num"])].get("defects", []))
                        for r in sample["articles"] if (r["sr"], r["part"], r["num"]) in by_key}
         pos = [i for i in second if first_level.get(i)]
         neg = [i for i in second if first_level.get(i) == 0]
-        miss = [i for i in neg if _level(second[i]["defects"]) >= 1]
-        miss_ne = [i for i in neg if _level(second[i]["defects"]) >= 2]
+        miss = [i for i in neg if _level(second[i].get("defects", [])) >= 1]
+        miss_ne = [i for i in neg if _level(second[i].get("defects", [])) >= 2]
         clean_first = sum(1 for v in first_level.values() if v == 0)
         out["recheck"] = {
             "first_defective_rechecked": len(pos),
-            "held": sum(1 for i in pos if _level(second[i]["defects"])),
+            "held": sum(1 for i in pos if _level(second[i].get("defects", []))),
             "first_clean_rechecked": len(neg),
             "second_found_defect": sorted(miss), "second_found_non_editorial": sorted(miss_ne),
         }
         # defects a single review misses, extrapolated to the articles the first review found clean
         def adjusted(key: str, missed: list[int]) -> dict:
             k = out[key]["count"] + (len(missed) / len(neg) * clean_first if neg else 0)
-            return {"count": round(k, 1), "share": round(k / n, 4), "articles_in_frame": round(k / n * frame_size)}
+            return {"count": round(k, 1), "share": round(k / n, 4) if n else None,
+                    "articles_in_frame": round(k / n * frame_size) if n else None}
         out["adjusted"] = {"any_defect": adjusted("any_defect", miss),
                            "non_editorial": adjusted("non_editorial", miss_ne)}
     out["defects"] = [{"site": r["site"], **d} for r in rows for d in r["defects"]]

@@ -41,10 +41,12 @@ Writes results/spent_acts.json.
 from __future__ import annotations
 
 import argparse
+import calendar
 import datetime
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -62,7 +64,7 @@ VERDICTS = {"spent", "ongoing", "outdated", "open", "false_positive"}
 # The subject of the act: the title after "… vom <date>".
 SUBJECT_RE = re.compile(r"\bvom\s+[\d./]+\s*[A-ZÄÖÜ]?[a-zäöü]*\s+\d{4}\s*(.*)$")
 GRANT_RE = re.compile(
-    r"\b(?:Bundes)?beitr(?:ag|äge|ages)\s+an\b|\bZusicherung\b|\bUnterstützung\s+de[sr]\b"
+    r"\b(?:Bundes)?[Bb]eitr(?:ag|äge|ages)\s+an\b|\bZusicherung\b|\bUnterstützung\s+de[sr]\b"
     r"|\bSubvention|\bBewilligung\s+eines\s+(?:Bundes)?[Bb]eitrages|\bDarlehen\b|\bKredit(?:es)?\s+(?:für|an)\b"
 )
 WORKS_RE = re.compile(
@@ -109,7 +111,7 @@ def inbound_citations(docs: dict[str, dict], xml_dir: Path) -> dict[str, set[str
 TAG_RE = re.compile(r"<[^>]+>")
 SR_REF_RE = re.compile(r"\bSR\s+(\d+(?:\.\d+)*)\b")
 # Akoma Ntoso elements, with or without a namespace prefix (<body>, <akn:body>)
-BODY_START_RE = re.compile(r"<(?:\w+:)?body\b")
+BODY_RE = re.compile(r"<((?:\w+:)?)body\b.*?</\1body>", re.S)
 NOTE_RE = re.compile(r"<((?:\w+:)?)authorialNote\b.*?</\1authorialNote>", re.S)
 
 
@@ -118,8 +120,8 @@ def _xml_body(doc: dict, xml_dir: Path) -> str:
     if not xml.exists():
         return ""
     raw = xml.read_text(encoding="utf-8")
-    m = BODY_START_RE.search(raw)
-    return raw[m.start():] if m else ""
+    m = BODY_RE.search(raw)
+    return m.group(0) if m else ""
 
 
 def body_srs(doc: dict, xml_dir: Path) -> set[str]:
@@ -164,10 +166,21 @@ def hints(doc: dict, users: set[str], xml_dir: Path) -> dict:
             "chf_amounts": chf, "ongoing_wording": ongoing}
 
 
+def _sr_sort_key(sr: str) -> list[tuple[int, int | str]]:
+    return [(0, int(p)) if p.isdigit() else (1, p) for p in sr.split(".")]
+
+
+def cutoff_date(ref_date: str, years: int) -> str:
+    ref_d = datetime.date.fromisoformat(ref_date)
+    y = ref_d.year - years
+    day = min(ref_d.day, calendar.monthrange(y, ref_d.month)[1])
+    return ref_d.replace(year=y, day=day).isoformat()
+
+
 def compute(docs: dict[str, dict], cutoff: str, xml_dir: Path) -> list[dict]:
     users = inbound_citations(docs, xml_dir)
     out: list[dict] = []
-    for sr in sorted(docs, key=lambda s: [int(p) if p.isdigit() else p for p in s.split(".")]):
+    for sr in sorted(docs, key=_sr_sort_key):
         doc = docs[sr]
         version = doc.get("consolidation_date", "")
         if not version or version >= cutoff:
@@ -219,6 +232,15 @@ def merge_reviews(cands: list[dict], reviews: list[dict]) -> None:
             c["review_note"] = r["note"]
 
 
+def _file_mode(path: Path) -> int:
+    try:
+        return stat.S_IMODE(os.stat(path).st_mode)
+    except FileNotFoundError:
+        umask = os.umask(0)
+        os.umask(umask)
+        return 0o666 & ~umask
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--data-dir", default=str(ROOT / "data"))
@@ -236,8 +258,7 @@ def main() -> None:
         raise SystemExit("no parsed acts in data/parsed/de: run fetch_fedlex.py and parse_akn.py first")
     # The cutoff counts from the snapshot's reference date, so a rerun on the same snapshot is stable.
     ref = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))["ref_date"]
-    ref_d = datetime.date.fromisoformat(ref)
-    cutoff = ref_d.replace(year=ref_d.year - args.cutoff_years).isoformat()
+    cutoff = cutoff_date(ref, args.cutoff_years)
     cands = compute(docs, cutoff, data_dir / "xml" / "de")
     rp = Path(args.reviews)
     if args.no_reviews:
@@ -250,17 +271,19 @@ def main() -> None:
     report = {
         "scope": {"acts": len(docs), "ref_date": ref, "version_before": cutoff,
                   "acts_unchanged_since_cutoff": sum(1 for d in docs.values()
-                                                     if d.get("consolidation_date", "9") < cutoff)},
+                                                     if (d.get("consolidation_date") or "9") < cutoff)},
         "by_kind": dict(Counter(c["kind"] for c in cands)),
         "by_review": dict(Counter(c["review"] for c in cands)),
         "candidates": cands,
     }
     out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     # a temporary file of its own per run, so two runs never write the same staged file
     fd, tmp = tempfile.mkstemp(dir=out.parent, prefix=out.name + ".", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        os.chmod(tmp, _file_mode(out))
         os.replace(tmp, out)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)

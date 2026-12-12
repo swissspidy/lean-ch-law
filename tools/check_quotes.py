@@ -43,7 +43,8 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from parse_akn import xml_matches_catalog
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from parse_akn import xml_matches_catalog  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -94,15 +95,27 @@ def norm_blocks(s: str) -> str:
 
 
 def pieces(quote: str) -> list[str]:
-    """The verbatim pieces of a quotation: editor's remarks dropped, split at elisions and ' | ' joins."""
+    """The verbatim pieces of a quotation: editor's remarks dropped, split at elisions and ' | ' joins.
+    Returns [] if nothing alphanumeric remains after stripping remarks (so '[BS 999 FAKE].' cannot match '.')."""
     q = _REMARK_RE.sub(" ", quote)
-    return [p for p in (norm(x) for x in _ELISION_RE.split(" " + q + " ")) if p]
+    ps = [p for p in (norm(x) for x in _ELISION_RE.split(" " + q + " ")) if p]
+    if not any(re.search(r"\w", p) for p in ps):
+        return []
+    return ps
+
+
+def _literal_pieces(quote: str) -> list[str]:
+    """Pieces keeping literal square brackets (for real Fedlex bracketed footnotes like '[BS 4 103]')."""
+    ps = [p for p in (norm(x) for x in _ELISION_RE.split(" " + quote + " ")) if p]
+    return ps if any(re.search(r"\w", p) for p in ps) else []
 
 
 def _text(e: ET.Element, out: list[str], notes: list[str]) -> None:
     """Text of `e` with footnotes cut out (collected in `notes`) and a space between blocks."""
     if e.tag == NOTE_TAG:
         sub: list[str] = []
+        if e.text:
+            sub.append(e.text)
         for c in e:
             _text(c, sub, notes)
         notes.append("".join(sub))
@@ -157,7 +170,7 @@ def expected(sr: str, lang: str, version: str) -> bool:
 @functools.lru_cache(maxsize=256)
 def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
     """eId -> passages for every element with an eId, plus '' for the whole act; None if there is no such XML, or
-    if the file was downloaded from a URL the catalog no longer lists for that version (as the parser does)."""
+    if the file is unreadable or was downloaded from a URL the catalog no longer lists for that version."""
     base = dict(VERSIONS)[version]
     path = base / lang / sr_file(sr)
     if not path.exists():
@@ -165,15 +178,18 @@ def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
     acts = catalog_acts()
     if acts is not None and not xml_matches_catalog(path, acts.get(sr, {}), lang, CATALOG_ROLE[version][0]):
         return None
-    root = ET.parse(path).getroot()
+    try:
+        root = ET.parse(path).getroot()
+    except (ET.ParseError, OSError):
+        return None
     body = root.find(f".//{AKN}act")
     if body is None:
         body = root
     elements: dict[str, list[str]] = {}
     for el in body.iter():
         eid = el.get("eId")
-        if eid and eid not in elements:  # nested eIds (art_9/para_1) too, so a quote may name a paragraph
-            elements[eid] = passages(el)
+        if eid:  # nested eIds (art_9/para_1) too; append so duplicate eIds (e.g. SR 232.14 FR art_86_k) aren't dropped
+            elements.setdefault(eid, []).extend(passages(el))
     for tag in ("preamble",):
         el = body.find(f".//{AKN}{tag}")
         if el is not None and tag not in elements:
@@ -241,23 +257,33 @@ def in_passages(ps: list[str], texts: list[str]) -> bool:
 
 
 def find(quote: str, lang: str, sr: str, eid: str = "", versions=("live", "upcoming")) -> dict | None:
-    """Where the quote occurs: {'version', 'eid'} (eid '' = searched the whole act), or None."""
+    """Where the quote occurs: {'version', 'eid'} (eid '' = searched the whole act), or None.
+    Tries matching literal square brackets first (for Fedlex footnotes like '[BS 4 103]'), then
+    falls back to stripping bracketed editor's remarks (e.g. '[sic: 35 in FR]')."""
+    candidates: list[list[str]] = []
+    if "[" in quote:
+        lit = _literal_pieces(quote)
+        if lit:
+            candidates.append(lit)
     ps = pieces(quote)
-    if not ps:
+    if ps and ps not in candidates:
+        candidates.append(ps)
+    if not candidates:
         return None
     for v in versions:
         act = load_act(sr, lang, v)
         if act is None:
             continue
-        if eid:
-            if eid in act and in_passages(ps, act[eid]):
-                return {"version": v, "eid": eid}
-            continue
-        for k, texts in act.items():
-            if k and k.startswith(("art_", "preamble")) and in_passages(ps, texts):
-                return {"version": v, "eid": k}
-        if in_passages(ps, act[""]):
-            return {"version": v, "eid": ""}
+        for c_ps in candidates:
+            if eid:
+                if eid in act and in_passages(c_ps, act[eid]):
+                    return {"version": v, "eid": eid}
+                continue
+            for k, texts in act.items():
+                if k and k.startswith(("art_", "preamble")) and in_passages(c_ps, texts):
+                    return {"version": v, "eid": k}
+            if in_passages(c_ps, act[""]):
+                return {"version": v, "eid": ""}
     return None
 
 
@@ -267,7 +293,9 @@ def corpus_available() -> bool:
 
 # --- the quotations to check -------------------------------------------------------------------------------------
 
-_SR_RE = re.compile(r"(?:SR\s+|/\s*)(\d{1,3}(?:\.\d+)*)")
+# Require whitespace before '/' so subdivision paths ('Abs. 2/b/2') and ELI paths ('eli/oc/2011/364')
+# are not read as SR numbers; require no trailing digit so 4-digit years are not truncated to 3 digits.
+_SR_RE = re.compile(r"(?:\bSR\s+|(?<=\s)/\s*)(\d{1,3}(?:\.\d+)*)(?!\d)")
 
 
 def site_srs(site: str) -> list[str]:
@@ -423,8 +451,12 @@ def note_fragments(note: str) -> list[str]:
     return [next(g for g in m.groups() if g) for m in _NOTE_QUOTE_RE.finditer(note)]
 
 
-_LATIN = "bis|ter|quater|quinquies|sexies|septies|octies|novies|decies"
-_ART_RE = re.compile(rf"\bArt\.\s*(\d+)([a-z]?)({_LATIN})?(?![a-z])")
+_LATIN = (
+    "quinquiesdecies|quaterdecies|septiesdecies|octiesdecies|noviesdecies|"
+    "sexiesdecies|tredecies|terdecies|duodecies|undecies|"
+    "quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter"
+)
+_ART_RE = re.compile(rf"\bArt\.\s*(\d+)([a-z]?)(?:\s*({_LATIN}))?(?![0-9a-z])")
 _EID_RE = re.compile(r"\((art_[0-9a-z_]+)\)")
 
 

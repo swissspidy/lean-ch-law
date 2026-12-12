@@ -32,7 +32,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-import check_quotes as cq
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_quotes as cq  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SET_FILE = ROOT / "tools" / "calibration_set.json"
@@ -116,19 +117,22 @@ def planted(rng: random.Random, srs: list[str]) -> list[dict]:
             q = {lang: arts[lang][eid].get("quantities") or {} for lang in LANGS}
             if len(made["trilingualNumMismatch"]) < 3 and q["de"] and q["de"] == q["fr"] == q["it"]:
                 path, vals = sorted(q["de"].items())[0]
-                unit, _, val = vals[0].partition(":")
-                if val.isdigit() and int(val) > 2 and unit in ("days", "months", "years", "chf", "weeks"):
-                    lang = rng.choice(LANGS)
-                    others = [x for x in LANGS if x != lang]
-                    fake = str(int(val) * 2)
-                    made["trilingualNumMismatch"].append({
-                        "kind": "trilingualNumMismatch", "site": f"SR {sr} {art_label(de['num'])}",
-                        "detail": (f"Numeric mismatch ({unit}): {lang.upper()} has ['{fake}'] while other two "
-                                   f"languages have ['{val}']."),
-                        "sr": sr, "eid": eid, "why_false": f"All three languages give {val} ({unit}); none gives "
-                                                           f"{fake}.", "others": others})
-                    used_srs.add(sr)
-                    break
+                if vals:
+                    unit, _, val = vals[0].partition(":")
+                    all_vals = {x for vs in q["de"].values() for x in vs}
+                    fake = str(int(val) * 2) if val.isdigit() else ""
+                    if (val.isdigit() and int(val) > 2 and unit in ("days", "months", "years", "chf", "weeks")
+                            and f"{unit}:{fake}" not in all_vals):
+                        lang = rng.choice(LANGS)
+                        others = [x for x in LANGS if x != lang]
+                        made["trilingualNumMismatch"].append({
+                            "kind": "trilingualNumMismatch", "site": f"SR {sr} {art_label(de['num'])}",
+                            "detail": (f"Numeric mismatch ({unit}): {lang.upper()} has ['{fake}'] while other two "
+                                       f"languages have ['{val}']."),
+                            "sr": sr, "eid": eid, "why_false": f"All three languages give {val} ({unit}); none gives "
+                                                               f"{fake}.", "others": others})
+                        used_srs.add(sr)
+                        break
             # a subdivision present in all three languages
             if len(made["trilingualSubMismatch"]) < 3:
                 both = sorted(subs["de"] & subs["fr"] & subs["it"])
@@ -215,11 +219,17 @@ def set_hash(data: dict) -> str:
 
 def quotes_fingerprint(answers: dict) -> str:
     """Fingerprint of the quote inputs, so a check recorded earlier is reused only for the very same quotes."""
-    return _digest(sorted([i, q.get("lang"), q.get("sr"), q.get("eid", ""), q.get("text")]
-                          for i, a in answers.items() for q in (a or {}).get("quotes", [])))
+    return _digest(sorted(
+        [str(i), str(q.get("lang") or ""), str(q.get("sr") or ""), str(q.get("eid") or ""), str(q.get("text") or "")]
+        for i, a in answers.items()
+        for q in ((a or {}).get("quotes") or [])
+        if isinstance(q, dict)
+    ))
 
 
 def prompt(batch: int) -> str:
+    if not 1 <= batch <= BATCHES:
+        raise ValueError(f"batch must be between 1 and {BATCHES}, got {batch}")
     data = json.loads(SET_FILE.read_text(encoding="utf-8"))
     items = [{"id": it["id"], "kind": it["kind"], "site": it["site"], "detail": it["detail"]}
              for it in data["items"] if it["batch"] == batch]
@@ -266,14 +276,24 @@ def score(run_path: Path) -> int:
               "the answers were given for another set, re-run the batches", file=sys.stderr)
         return 2
     answers = run["answers"]
+    bad_verdicts = []
+    for it in data["items"]:
+        a = answers.get(it["id"])
+        if a is not None:
+            v = a.get("verdict") if isinstance(a, dict) else None
+            if v not in VERDICTS:
+                bad_verdicts.append((it["id"], v))
+    if bad_verdicts:
+        print(f"{run_path}: invalid verdict(s) (expected one of {VERDICTS}): {bad_verdicts}", file=sys.stderr)
+        return 2
     qfp = quotes_fingerprint(answers)
     check = cq.corpus_available()
     rows = []
     for it in data["items"]:
         a = answers.get(it["id"])
         verdict = a["verdict"] if a else "missing"
-        quotes = a.get("quotes", []) if a else []
-        ok_quotes = sum(bool(q.get("text") and q.get("lang") in LANGS and q.get("sr")
+        quotes = (a.get("quotes") or []) if a else []
+        ok_quotes = sum(bool(isinstance(q, dict) and q.get("text") and q.get("lang") in LANGS and q.get("sr")
                              and cq.find(q["text"], q["lang"], q["sr"], q.get("eid", ""))) for q in quotes) \
             if check else None
         rows.append({"id": it["id"], "group": it["group"], "truth": it["truth"], "verdict": verdict,
@@ -308,7 +328,7 @@ def score(run_path: Path) -> int:
         print("Fedlex XML not on disk (data/xml): quotes not checked", file=sys.stderr)
         if same and same[-1].get("quotes_verbatim") is not None and same[-1].get("quotes_fingerprint") == qfp:
             for k in ("quotes_verbatim", "findings_without_verbatim_quote"):
-                result[k] = same[-1][k]
+                result[k] = same[-1].get(k)
     runs = [x for x in runs if x not in same]
     runs.append(result)
     _write_atomic(RUNS_FILE, json.dumps(runs, ensure_ascii=False, indent=1) + "\n")
@@ -324,8 +344,12 @@ def main() -> int:
     args = ap.parse_args()
     if args.build:
         build()
-    elif args.prompt:
-        print(prompt(args.prompt))
+    elif args.prompt is not None:
+        try:
+            print(prompt(args.prompt))
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
         print(f"set_hash: {set_hash(json.loads(SET_FILE.read_text(encoding='utf-8')))}", file=sys.stderr)
     elif args.score:
         return score(args.score)

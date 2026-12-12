@@ -202,6 +202,43 @@ def test_summarize_refuses_another_snapshot(tmp_path, monkeypatch, capsys):
     assert "2027-03-01" in capsys.readouterr().err
 
 
+def test_summarize_empty_reviews_with_rechecks_and_omitted_defects():
+    sample = _sample(2)
+    second = [{"i": 0, "sr": "1", "part": "", "num": "0"}]  # omitted 'defects'
+    out = A.summarize(sample, [], [], {"reviews": second})
+    assert out["reviewed"] == 0
+    assert out["adjusted"]["any_defect"]["share"] is None
+    assert out["adjusted"]["any_defect"]["articles_in_frame"] is None
+    # omitted 'defects' in both first and second review also succeeds
+    out2 = A.summarize(sample, [{"i": 0, "sr": "1", "part": "", "num": "0"}], [], {"reviews": second})
+    assert out2["reviewed"] == 1 and out2["any_defect"]["count"] == 0
+
+
+def test_text_with_notes_omits_root_tail():
+    import xml.etree.ElementTree as ET
+    parent = ET.fromstring("<root><p>inside <i>x</i> after</p>TRAILING</root>")
+    p = parent.find("p")
+    assert A._text_with_notes(p) == "inside x after"
+
+
+def test_cite_uses_catalog_constant_and_normalizes_expanded_nums(tmp_path, monkeypatch, capsys):
+    cat = tmp_path / "catalog.json"
+    cat.write_text(json.dumps({"active_by_sr": {"999": {"titles": {"de": "Testgesetz"}}},
+                               "repealed_only_srs": []}), encoding="utf-8")
+    parsed = tmp_path / "parsed/de"
+    parsed.mkdir(parents=True)
+    (parsed / "999.json").write_text(json.dumps({
+        "sr": "999", "title": "Testgesetz", "consolidation_date": "2026-01-01",
+        "articles": [{"num": "1–2", "expanded_nums": ["1", "2 bis"], "status": "inForce",
+                      "part": "", "heading": "", "full_text": "Hallo.", "subs": [], "notes": []}],
+    }), encoding="utf-8")
+    monkeypatch.setattr(A, "CATALOG", cat)
+    monkeypatch.setattr(A, "PARSED", tmp_path / "parsed")
+    A.cite("999", "2bis", "de")
+    out = capsys.readouterr().out
+    assert "Testgesetz" in out and "Hallo." in out
+
+
 def test_committed_estimate_matches_snapshot():
     if not A.SUMMARY.exists():
         pytest.skip("no export")
