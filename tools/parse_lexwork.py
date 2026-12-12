@@ -33,6 +33,12 @@ NUMBER_SPAN_RE = re.compile(r"<span class=[\"']number[\"']>\s*([^<]*?)\s*</span>
 INGRESS_RE = re.compile(r"<div class=[\"']ingress_foundation[\"']>(.*?)</div>", re.S)
 # headings under which provisions are transitional, final or commencement clauses
 TRANSITIONAL_RE = re.compile(r"Übergang|Schluss-?\s*und|Schlussbestimmung|Inkrafttreten|Aufhebung bisherigen", re.I)
+# an article under such a heading whose own heading names a standing rule ('§ 39 Rechtsschutz', '§ 40
+# Strafbestimmung' under '5. Schluss- und Übergangsbestimmungen') is not itself transitional
+# final provisions, where standing rules sit beside transitional ones: under a heading of transitional
+# provisions only ('Übergangsbestimmungen'), '§ 12 Hängige Strafverfahren' stays transitional
+FINAL_PROVISIONS_RE = re.compile(r"Schluss|Inkrafttreten|Aufhebung bisherigen", re.I)
+LIVE_ARTICLE_RE = re.compile(r"Rechtsschutz|Rechtsmittel|Beschwerde|Straf|Vollzug|Ausführungsbestimmung|Gebühr|Datenschutz", re.I)
 
 ARTICLE_NUMBER_RE = re.compile(r"<div class=[\"']article_number[\"']>.*?</div>", re.S)
 CHANGE_MARK_RE = re.compile(r"\s*\*\s*$")
@@ -90,19 +96,26 @@ def parse_act(raw: dict, canton: str) -> dict | None:
     if m:
         units.append({"site": "Ingress", "text": plain(m.group(1)), "transitional": False})
 
-    def walk(node: dict, art: str, trans: bool, para: str):
+    def walk(node: dict, art: str, trans: bool, para: str, final: bool = False):
         kind = node.get("type")
         h = _de(node.get("html_content"))
         if kind == "title":
             heading = _de(node.get("text"))
             trans = trans or bool(TRANSITIONAL_RE.search(heading))
+            if TRANSITIONAL_RE.search(heading):
+                # 'Schluss- und Übergangsbestimmungen' may hold standing rules; an inner 'Übergangsbestimmungen'
+                # is transitional only, so the exception for standing rules no longer applies below it
+                final = bool(FINAL_PROVISIONS_RE.search(heading))
             if MARKER_RE.search(h):
                 units.append({"site": art or "Titel", "text": plain(h), "transitional": trans})
         elif kind == "article":
             # LexWork marks amended provisions with '*' ('§ 1a *'), which is not part of the number
             art = CHANGE_MARK_RE.sub("", plain(_de(node.get("number")))) or art
             heading = _de(node.get("text"))
-            trans = trans or bool(TRANSITIONAL_RE.search(heading))
+            if TRANSITIONAL_RE.search(heading):
+                trans = True
+            elif trans and final and LIVE_ARTICLE_RE.search(heading):
+                trans = False
             para = ""
             if MARKER_RE.search(h):
                 # the heading only: the article's own number ('Art. 6a') is not a citation
@@ -119,7 +132,7 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             else:
                 units.append({"site": art, "text": plain(h), "transitional": trans})
         for ch in node.get("children") or []:
-            walk(ch, art, trans, para)
+            walk(ch, art, trans, para, final)
 
     walk(doc["content"], "", False, "")
     for u in units:

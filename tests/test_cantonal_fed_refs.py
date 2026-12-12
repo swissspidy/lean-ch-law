@@ -373,7 +373,9 @@ def test_parenthetical_clause_naming_another_act_is_not_a_title():
 
 
 @pytest.mark.parametrize("raw", [{}, {"text_of_law": None}, {"text_of_law": []}, [],
-                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": []}}])
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": []}},
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": None}},
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": {}}}])
 def test_malformed_response_is_a_value_error(raw):
     with pytest.raises(ValueError):
         fc.check_response(raw, "100.1")
@@ -399,3 +401,250 @@ def test_unparsable_raw_act_is_dropped_for_refetch(tmp_path, monkeypatch):
     assert not (raw / "bad.json").exists() and (raw / "_index.json").exists()
     recs = cf.fetch_records(meta, ["AG", "BS"])
     assert recs["AG"]["complete"] is False and recs["BS"]["complete"] is True
+
+
+# --- review-driven fixes (false positives found by reviewing the candidates) ------------------------
+
+def _act(text: str, fns: dict[str, str], lang: str = "de", site: str = "§ 1") -> dict:
+    return {"canton": "XX", "sn": "1", "title": "T", "link": "", "version_id": None, "lang": lang,
+            "date_of_decision": "2010-01-01", "footnotes": fns,
+            "units": [{"site": site, "text": text, "transitional": False}]}
+
+
+def _run(text, fns, fed, lang="de", site="§ 1"):
+    stats = Counter()
+    return _kinds(cf.check_act(_act(text, fns, lang, site), fed, stats)), stats
+
+
+def test_range_with_one_repealed_endpoint_is_not_reported(fed):
+    """'Art. 1–2 TestG' still names Art. 1 (in force); 'Art. 2 ff.' too. A lone repealed article is reported."""
+    assert _run("nach Art. 1–2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+    kinds, stats = _run("nach Art. 1 - Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)
+    assert kinds == [] and stats["article_refs"] == 2 and stats["range_partly_live"] == 1  # checked, not dropped
+    assert _run("nach Art. 2 ff. TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+    assert _run("nach Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == [("cantonalRefToInactive", "Art. 2")]
+
+
+@pytest.mark.parametrize("text", [
+    # the date of a treaty named in the ordinance's title
+    "in Ausführung der Verordnung zum Abkommen vom 2. Oktober 1996⟦fn:1⟧",
+    "in Ausführung des Bundesgesetzes vom 1. Januar 2000 zum Abkommen vom 2. Oktober 1996⟦fn:1⟧",
+    # a cantonal instrument's date
+    "gemäss kantonaler Vollziehungsverordnung vom 21. November 1984 zum TestG⟦fn:1⟧",
+    "gestützt auf § 1 des Einführungsgesetzes zum Bundesgesetz über Tests vom 26. November 2007⟦fn:1⟧",
+    "nach dem Bericht der Kommission vom 9. Mai 2006, auf der Grundlage des Testgesetzes⟦fn:1⟧",
+    # the cantonal act's own header date, then its enacting formula
+    "vom 2. Oktober 2013 Der Regierungsrat, gestützt auf das Testgesetz⟦fn:1⟧",
+    # dated by its entry into force (see the fixture: date_entry 2000-07-01)
+    "nach dem Bundesgesetz über Tests vom 1. Juli 2000⟦fn:1⟧",
+])
+def test_dates_of_other_instruments_are_not_the_acts_date(tmp_path, text):
+    cat = {"ref_date": "2026-12-11", "active_by_sr": {"999.1": {
+        "titles": {"de": "Bundesgesetz vom 1. Januar 2000 über Tests (TestG)"}, "date_entry": "2000-07-01"}},
+        "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    (tmp_path / "catalog.json").write_text(json.dumps(cat))
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    fed = cf.FederalModel(tmp_path)
+    assert _run(text, {"1": "SR 999.1"}, fed)[0] == []
+    # control: a real predecessor date is still reported
+    assert _run("nach dem Bundesgesetz über Tests vom 3. März 1990⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
+        [("cantonalPredecessorAct", "SR 999.1")]
+
+
+@pytest.mark.parametrize("text,lang", [
+    ("vu l'ordonnance du 1er janvier 2000 concernant la convention de double imposition du 2 octobre 1996⟦fn:1⟧", "fr"),
+    ("vu la loi fédérale du 1er janvier 2000, modifiée par la loi du 20 juin 1952⟦fn:1⟧", "fr"),
+    ("vu la loi fédérale portant révision de la LT, du 22 mars 1991⟦fn:1⟧", "fr"),
+    ("selon la loi d'introduction du Code civil, du 30 novembre 1910, la LT⟦fn:1⟧", "fr"),
+    ("instituée par le décret du Grand Conseil du 19 décembre 1845, non soumise à la loi⟦fn:1⟧", "fr"),
+    ("Regolamento di applicazione della legge (del 18 dicembre 1985) richiamata la legge federale⟦fn:1⟧", "it"),
+])
+def test_romance_dates_of_other_instruments(fed, text, lang):
+    assert _run(text, {"1": "SR 999.1"}, fed, lang)[0] == []
+
+
+@pytest.mark.parametrize("text,lang", [
+    # the articles belong to the act before the earlier marker
+    ("die Strafprozessordnung⟦fn:0⟧, insbesondere Artikel 2, die Jugendstrafprozessordnung⟦fn:1⟧", "de"),
+    # the group's act is named in the genitive, the footnoted act follows after a comma
+    ("Streitigkeiten (Art. 2 des Obligationenrechts, Bundesgesetz über Tests vom 1. Januar 2000⟦fn:1⟧", "de"),
+    # a second abbreviation names the footnoted act
+    ("Les articles 2 LACI et 90a OT⟦fn:1⟧", "fr"),
+    ("dans le champ d'application des articles 2, alinéa 2, LAT et 39, alinéa 2, OT⟦fn:1⟧", "fr"),
+    ("Sous réserve de l'article 2, alinéa 2, LP, l'autorité applique le Code de procédure civile⟦fn:1⟧", "fr"),
+    # the cantonal act's own articles, then a verb, then the federal act
+    ("Les articles 2 à 3 ne s'appliquent pas aux contrats régis par la loi fédérale⟦fn:1⟧", "fr"),
+    ("Artikel 2 bis Artikel 3 sind auf die Geltungsdauer des Bundesgesetzes über Tests⟦fn:1⟧", "de"),
+    # the footnote sits on the base act in an implementing act's title
+    ("en vertu des articles 2 et 3 de l'ordonnance 1 relative à la LT⟦fn:1⟧", "fr"),
+    # an enumerated list: item 10 has its own act, the marker belongs to item 11
+    ("10. * OR Art. 2: Bewilligungen 11. * PartG⟦fn:1⟧", "de"),
+    # the clause cites a repeal, or a historical version
+    ("vu l'abrogation du 20 juin 1980 des articles 2 et 3 de la LT⟦fn:1⟧", "fr"),
+    ("gestützt auf Art. 2 TestG in der Fassung vom 16. März 1967⟦fn:1⟧", "de"),
+])
+def test_articles_attributed_to_another_act_are_not_checked(fed, text, lang):
+    fns = {"0": "SR 999.1", "1": "SR 999.1"}
+    assert _run(text, fns, fed, lang)[0] == []
+
+
+@pytest.mark.parametrize("text,lang", [
+    ("nach Art. 2 des Bundesgesetzes über Tests⟦fn:1⟧", "de"),
+    ("nach Art. 2 eidgenössische Testverordnung⟦fn:1⟧", "de"),
+    ("nach Art. 3 Abs. 2 und 3 Test-Verordnung (TestV)⟦fn:1⟧", "de"),
+    ("conformément à l'article 3, alinéas 2 et 3 OPC – AVS/AI⟦fn:1⟧", "fr"),
+    ("l'autorisation étant réservée (art. 3, al. 2 in fine, LT)⟦fn:1⟧", "fr"),
+    ("au sens des article 3, alinéa 2, et 5, alinéa 1, lettre d, de la loi fédérale sur les tests⟦fn:1⟧", "fr"),
+])
+def test_genuine_references_are_still_checked(fed, text, lang):
+    kinds = _run(text, {"1": "SR 999.1"}, fed, lang)[0]
+    assert kinds and kinds[0][0] == "cantonalRefToInactive" and kinds[0][1] in ("Art. 2", "Art. 3 (2)")
+
+
+@pytest.mark.parametrize("note,lang", [
+    ("Heute: Grundbuchverordnung vom 23. September 2011", "de"),
+    ("Actuellement loi fédérale du 16.12.2005 sur les étrangers", "fr"),
+    ("Anciennement ordonnance du 21.08.1962", "fr"),
+    ("Attualmente legge del 2005", "it"),
+])
+def test_footnotes_that_record_the_change_are_acknowledged(fed, note, lang):
+    findings = cf.check_act(_act("nach dem Gesetz⟦fn:1⟧", {"1": f"SR 999.2 {note}"}, lang), fed, Counter())
+    assert findings and findings[0]["acknowledged"] is True
+
+
+def test_expand_num_ranges():
+    assert cf.expand_num_ranges(["274-274g"]) == ["274", "274a", "274b", "274c", "274d", "274e", "274f", "274g"]
+    assert cf.expand_num_ranges(["8a-8f"]) == ["8a", "8b", "8c", "8d", "8e", "8f"]
+    assert cf.expand_num_ranges(["40-43", "12a"]) == ["40", "41", "42", "43", "12a"]
+
+
+def test_live_article_under_transitional_title_is_not_transitional():
+    raw = _raw_act("", [], {}, titles=[
+        {"type": "title", "number": {"de": "5."}, "text": {"de": "Schluss- und Übergangsbestimmungen"},
+         "html_content": {"de": "<div>5.</div>"}, "children": [
+             _article("§ 39", "Rechtsschutz", [_para("1", "Entscheide sind anfechtbar.")]),
+             _article("§ 43", "Inkrafttreten", [_para("1", "Dieses Gesetz tritt in Kraft.")])]}])
+    act = pl.parse_act(raw, "XX")
+    assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == \
+        {"§ 39 Abs. 1": False, "§ 43 Abs. 1": True}
+
+
+def test_f_is_the_next_article_only(fed):
+    """'Art. 2 f.' is Art. 2 and 3 (Art. 3 in force: not reported); 'Art. 1 f.' with Art. 2 repealed names
+    Art. 1 (in force) too. The span of 'f.' never reaches past the next article (review)."""
+    assert _run("nach Art. 2 f. TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+    assert cf.ranges_in("Art. 2 f.") == [("2", cf.NEXT)] and cf.ranges_in("Art. 2 ff.") == [("2", None)]
+    order = [("1", "repealed"), ("2", "repealed"), ("3", "inForce")]
+    doc = {"_order": order}
+    assert not cf.span_has_live_other(doc, "1", [("1", cf.NEXT)])
+    assert cf.span_has_live_other(doc, "1", [("1", None)])
+
+
+def test_range_exemption_applies_per_occurrence(fed):
+    """'Art. 2 und Art. 1–2' and 'Art. 2 und Art. 2 ff.': the range is exempt, the standalone Art. 2 is
+    still reported (review)."""
+    for text in ("nach Art. 2 und Art. 1–2 TestG⟦fn:1⟧", "nach Art. 2 und Art. 2 ff. TestG⟦fn:1⟧"):
+        kinds, stats = _run(text, {"1": "SR 999.1"}, fed)
+        assert kinds == [("cantonalRefToInactive", "Art. 2")] and stats["range_partly_live"] == 1
+
+
+@pytest.mark.parametrize("text,lang,exempt", [
+    ("selon l'art. 2 ss de la LT⟦fn:1⟧", "fr", True),        # plural: Art. 2 and the ones after it
+    ("ai sensi dell'art. 2 segg. della LT⟦fn:1⟧", "it", True),
+    ("ai sensi dell'art. 2 seg. della LT⟦fn:1⟧", "it", True),  # singular: Art. 2 and 3 (3 in force)
+    ("selon l'art. 2 s. de la LT⟦fn:1⟧", "fr", True),
+    ("selon l'art. 2 de la LT⟦fn:1⟧", "fr", False),
+])
+def test_romance_suffix_spans(fed, text, lang, exempt):
+    """'ss' and 'segg.' play the part of 'ff.'; 'seg.' that of 'f.' (review)."""
+    kinds, stats = _run(text, {"1": "SR 999.1"}, fed, lang)
+    assert (kinds == []) == exempt and stats["range_partly_live"] == int(exempt)
+    assert cf.suffix_span(" ss") is None and cf.suffix_span(" segg.") is None
+    assert cf.suffix_span(" seg.") == cf.NEXT and cf.suffix_span(" f.") == cf.NEXT
+
+
+def test_entry_into_force_date_still_checks_articles(tmp_path):
+    """A citation dated by the act's entry into force passes the date check and its articles are still
+    checked (review)."""
+    cat = {"ref_date": "2026-12-11", "active_by_sr": {"999.1": {
+        "titles": {"de": "Bundesgesetz vom 1. Januar 2000 über Tests (TestG)"}, "date_entry": "2000-07-01"}},
+        "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    (tmp_path / "catalog.json").write_text(json.dumps(cat))
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    arts = [{"part": "", "num": "1", "expanded_nums": ["1"], "raw_num": "Art. 1", "status": "inForce", "parsed_subs": True, "subs": []},
+            {"part": "", "num": "2", "expanded_nums": ["2"], "raw_num": "Art. 2", "status": "repealed", "parsed_subs": True, "subs": []}]
+    (tmp_path / "parsed" / "de" / "999.1.json").write_text(json.dumps({"sr": "999.1", "articles": arts}))
+    fed = cf.FederalModel(tmp_path)
+    assert _run("nach Art. 2 des Bundesgesetzes über Tests vom 1. Juli 2000⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+
+
+def test_editorial_note_does_not_own_the_next_citation(fed):
+    """'… gilt[0], insbesondere Art. 2 des Testgesetzes[1]': [0] names no act, so the articles belong to [1];
+    after an SR footnote they belong to that one (review)."""
+    text = "Die Regelung gilt⟦fn:0⟧, insbesondere Art. 2 des Testgesetzes⟦fn:1⟧"
+    assert _run(text, {"0": "Fassung gemäss Beschluss vom 1. Mai 2010", "1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+    assert _run(text, {"0": "SR 999.2", "1": "SR 999.1"}, fed)[0] == [("cantonalRefToInactiveAct", "SR 999.2")]
+
+
+def test_repeal_of_another_act_does_not_hide_the_citation(fed):
+    """'Nach Aufhebung der kantonalen Verordnung gilt Art. 2 TestG': the repeal is of another act (review)."""
+    assert _run("Nach Aufhebung der kantonalen Verordnung gilt Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+    assert _run("nach Aufhebung der Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+
+
+def test_article_under_transitional_only_title_stays_transitional():
+    """Under 'Übergangsbestimmungen' alone, '§ 12 Hängige Strafverfahren' is transitional (review)."""
+    raw = _raw_act("", [], {}, titles=[
+        {"type": "title", "number": {"de": "6."}, "text": {"de": "Übergangsbestimmungen"},
+         "html_content": {"de": "<div>6.</div>"}, "children": [
+             _article("§ 12", "Hängige Strafverfahren", [_para("1", "Es gilt das bisherige Recht.")])]}])
+    act = pl.parse_act(raw, "XX")
+    assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == {"§ 12 Abs. 1": True}
+
+
+# --- fourth review round ---------------------------------------------------------------------------------
+
+def test_paragraph_range_is_not_an_article_range(fed):
+    """'art. 3, al. 1 à 2' names paragraphs 1 and 2 of Art. 3, not Art. 2; 'art. 2 à 3' stays an article
+    range (review)."""
+    assert _run("selon l'art. 3, al. 1 à 2 de la LT⟦fn:1⟧", {"1": "SR 999.1"}, fed, "fr")[0] == []
+    assert _run("selon l'art. 3, al. 1 – 2 de la LT⟦fn:1⟧", {"1": "SR 999.1"}, fed, "fr")[0] == []
+    # a range whose endpoint carries its own subdivision runs from article to article
+    g = cf.attributed_groups("selon l'art. 3 al. 1 – 5 al. 2 de la LT", cf.FR)
+    assert [t[0] for t in cf.item_targets(g[0].group(1), cf.FR)] == ["3", "5"]
+    g = cf.attributed_groups("selon l'art. 2 à 3 de la LT", cf.FR)
+    assert [t[0] for t in cf.item_targets(g[0].group(1), cf.FR)] == ["2", "3"]
+
+
+def test_multi_act_footnote_does_not_own_the_next_citation(fed):
+    """A previous footnote naming several acts cannot own 'insbesondere Art. 2 des Testgesetzes' (review)."""
+    text = "Die Regelung gilt⟦fn:0⟧, insbesondere Art. 2 des Testgesetzes⟦fn:1⟧"
+    assert _run(text, {"0": "SR 999.2; SR 999.3", "1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+
+
+def test_malformed_receipt_does_not_hide_the_other(tmp_path):
+    raw, other = tmp_path / "raw" / "_fetch.json", tmp_path / "raw_other" / "_fetch.json"
+    raw.parent.mkdir()
+    other.parent.mkdir()
+    other.write_text(json.dumps({"cantons": [{"canton": "VD", "finished_at": "t", "complete": True}]}))
+    for bad in ("[]", '{"cantons": [1, {"complete": true}]}', '{"cantons": null}', '{"cantons": 1}', '{"cantons": "AG"}'):
+        raw.write_text(bad)
+        assert cf.fetch_records([raw, other], ["AG", "VD"]) == {
+            "AG": {"fetched_at": "", "complete": False}, "VD": {"fetched_at": "t", "complete": True}}
+
+
+def test_nested_transitional_title_resets_the_standing_rule_exception():
+    """'Schluss- und Übergangsbestimmungen' > 'Übergangsbestimmungen' > '§ 12 Hängige Strafverfahren': the inner
+    title is transitional only, so § 12 stays transitional (review)."""
+    inner = {"type": "title", "number": {"de": "6.1"}, "text": {"de": "Übergangsbestimmungen"},
+             "html_content": {"de": "<div>6.1</div>"}, "children": [
+                 _article("§ 12", "Hängige Strafverfahren", [_para("1", "Es gilt das bisherige Recht.")])]}
+    raw = _raw_act("", [], {}, titles=[
+        {"type": "title", "number": {"de": "6."}, "text": {"de": "Schluss- und Übergangsbestimmungen"},
+         "html_content": {"de": "<div>6.</div>"}, "children": [inner]}])
+    act = pl.parse_act(raw, "XX")
+    assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == {"§ 12 Abs. 1": True}

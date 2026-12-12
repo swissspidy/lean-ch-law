@@ -91,8 +91,10 @@ def now_iso() -> str:
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def check_response(raw: dict, systematic_number: str) -> int | None:
-    """The version id of a show_as_json response, after checking that it is the requested act."""
+def check_response(raw: dict, systematic_number: str) -> int:
+    """The version id of a show_as_json response, after checking that it is the requested act. A response
+    without a selected version has no text to check: it is an error (the act fails, the cached files stay)
+    rather than a successful fetch that would leave the act out of a run reported complete."""
     tol = raw.get("text_of_law") if isinstance(raw, dict) else None
     if not isinstance(tol, dict):
         raise ValueError("response has no text_of_law object")
@@ -100,10 +102,12 @@ def check_response(raw: dict, systematic_number: str) -> int | None:
         raise ValueError(f"response is for {tol.get('systematic_number')!r}, not {systematic_number!r}")
     version = tol.get("selected_version")
     if version is None:
-        return None
+        raise ValueError("response has no selected version")
     if not isinstance(version, dict):
         raise ValueError("selected_version is not an object")
-    return version.get("structured_document_id")
+    if version.get("structured_document_id") is None:
+        raise ValueError("selected version has no structured_document_id")
+    return version["structured_document_id"]
 
 
 def merge_fetch_meta(old: dict, results: list[dict]) -> dict:
