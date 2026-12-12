@@ -3,42 +3,42 @@
   "acts_trilingual": 2129,
   "articles_de": 74423,
   "subdivisions_de": 277400,
-  "total_faults": 945,
+  "total_faults": 959,
   "by_basis": {
-    "extracted": 140,
-    "mechanical": 298,
-    "proved": 507
+    "extracted": 142,
+    "mechanical": 305,
+    "proved": 512
   },
   "by_family": {
     "numbering": 95,
-    "outdated": 85,
-    "parity": 194,
-    "reference": 553,
+    "outdated": 92,
+    "parity": 196,
+    "reference": 558,
     "wording": 18
   },
   "by_kind": {
     "brokenIngress": 38,
-    "danglingRef": 110,
+    "danglingRef": 113,
     "designationGap": 2,
     "duplicateDesignation": 5,
-    "expired": 24,
+    "expired": 31,
     "labelMarkupDefect": 88,
     "punctuation": 18,
-    "refToInactive": 194,
+    "refToInactive": 196,
     "refToRepealedAct": 249,
     "staleName": 23,
     "trilingualArtMissing": 10,
     "trilingualBoundFlip": 1,
     "trilingualConjunctionFlip": 1,
     "trilingualNegFlip": 2,
-    "trilingualNumMismatch": 17,
+    "trilingualNumMismatch": 19,
     "trilingualPenalMismatch": 2,
     "trilingualRefMismatch": 117,
     "trilingualSubMismatch": 44
   },
   "graph_stats": {
-    "valid_refs": 52035,
-    "unique_art_edges": 38689,
+    "valid_refs": 52321,
+    "unique_art_edges": 38908,
     "cycle_scc_count": 375,
     "largest_cycle_size": 15,
     "largest_cycle_sample": [
@@ -128,6 +128,10 @@
         "count": 2
       },
       {
+        "target": "SR 831.40 Art. 33 (repealed)",
+        "count": 2
+      },
+      {
         "target": "SR 172.010 Art. 61a (repealed)",
         "count": 2
       },
@@ -154,25 +158,21 @@
       {
         "target": "SR 341.1 Art. 1 (2/i) (missing)",
         "count": 2
-      },
-      {
-        "target": "SR 311.0 Art. 100bis (missing)",
-        "count": 2
       }
     ]
   },
-  "elapsed_sec": 60.48,
+  "elapsed_sec": 166.35,
   "by_review": {
-    "confirmed": 381,
-    "known": 275,
-    "not_an_error": 109,
-    "false_positive": 36,
-    "editorial": 144,
+    "confirmed": 383,
+    "known": 278,
+    "not_an_error": 110,
+    "false_positive": 37,
+    "editorial": 151,
     "lead": 0
   },
   "review_by_kind": {
     "refToInactive": {
-      "confirmed": 139,
+      "confirmed": 140,
       "known": 18,
       "not_an_error": 24,
       "false_positive": 4,
@@ -186,8 +186,8 @@
       "substantive": 15
     },
     "danglingRef": {
-      "confirmed": 71,
-      "known": 19,
+      "confirmed": 72,
+      "known": 21,
       "not_an_error": 9,
       "false_positive": 8,
       "substantive": 2
@@ -216,8 +216,8 @@
     "trilingualNumMismatch": {
       "confirmed": 9,
       "known": 0,
-      "not_an_error": 7,
-      "false_positive": 1,
+      "not_an_error": 8,
+      "false_positive": 2,
       "substantive": 9
     },
     "trilingualArtMissing": {
@@ -272,7 +272,7 @@
   },
   "confirmed_by_significance": {
     "substantive": 56,
-    "minor": 285,
+    "minor": 287,
     "editorial": 40
   },
   "confirmed_rechecked": 167,

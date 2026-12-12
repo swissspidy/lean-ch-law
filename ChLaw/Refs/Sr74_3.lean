@@ -7,6 +7,14 @@ import ChLaw.Acts.Sr74
 namespace ChLaw.Refs.Sr74_3
 
 def refs_0 : List Ref := [
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_60, path := "3", idx := some 2 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_60, path := "4", idx := some 3 } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_62, path := "b", idx := some 1 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_61, path := "", idx := none } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_63, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_47, path := "1/c", idx := some 3 } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_63, path := "3", idx := some 5 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_50, path := "1/b", idx := some 2 } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_64, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_48, path := "2/c", idx := some 7 } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_64, path := "b", idx := some 1 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_48, path := "5", idx := some 13 } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_66, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr74.a_748_0_91, path := "1/i", idx := some 11 } },
+  { src := { art := ChLaw.Acts.Sr74.a_748_222_1_66, path := "a", idx := some 0 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_4, path := "", idx := none } },
   { src := { art := ChLaw.Acts.Sr74.a_748_222_1_66, path := "b", idx := some 1 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_60, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr74.a_748_222_1_66, path := "c", idx := some 2 }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_65, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr74.a_748_222_1_69, path := "", idx := none }, dst := { art := ChLaw.Acts.Sr74.a_748_222_1_37, path := "1/b", idx := some 2 } },

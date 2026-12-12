@@ -500,3 +500,111 @@ def test_t2_lint_upcoming_latent_fixes(tmp_path: Path):
         ("900.1", "10bis"): {"900.1"},
         ("900.2", "10"): {"900.2"},
     }
+
+
+def test_t2_group_b_parser_and_detector_fixes(tmp_path: Path):
+    import detect_faults as df
+    import parse_akn as pa
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    # B1: percent-sign quantities followed by space/punctuation are extracted.
+    assert "pct:50" in pa.extract_quantities("Der Satz beträgt 50 % des Betrags.")
+    assert "pct:6.5" in pa.extract_quantities("Le taux est de 6,5 %.")
+
+    # B4: same-base N-Nb ranges expand; multi-base ranges do not fabricate intermediate letters.
+    assert pa._expand_art_piece("274-274c") == ["274", "274a", "274b", "274c"]
+    assert pa._expand_art_piece("9-10c") == ["9-10c"]
+
+    # B6/B7: extended Latin ordinals (quinquies..noviesdecies) in norm_art_num, CIT_PATTERNS, SELF_SUB_PATTERNS.
+    assert pa.norm_art_num("Art. 126 tredecies", "art_126_tredecies")[0] == "126tredecies"
+    m_sub = pa.SELF_SUB_PATTERNS["de"].search("Absatz 3septies Buchstabe bquater")
+    assert m_sub and m_sub.group(1) == "3septies" and m_sub.group(2) == "bquater"
+
+    # B2: Altersrente / capitalized Alter (age) do not suppress a live citation; 'altem Recht' still does.
+    def _cites(text: str) -> list[tuple[str, str]]:
+        body = make_para_xml("art_1", "1", text)
+        xp = tmp_path / "t.xml"
+        xp.write_text(make_akn_xml(articles_xml=make_article_xml("art_1", "<b>Art. 1</b>", body_xml=body),
+                                   sr="900.1"), encoding="utf-8")
+        doc = pa.parse_xml_file(xp, "900.1", "de", {}, {})
+        return [(c["dst_sr"], c["dst_art"]) for a in doc["articles"] for c in a["citations"]]
+
+    assert ("900.1", "5") in _cites("Die Altersrente richtet sich nach Artikel 5.")
+    assert ("900.1", "5") in _cites("Das Alter richtet sich nach Artikel 5.")
+    assert ("900.1", "5") not in _cites("Nach altem Recht galt Artikel 5.")
+
+    # B3: _sr_gap_valid catches 'Art. 5' (trailing period followed by space).
+    assert pa._sr_gap_valid(" sowie Art. 5 ") is False
+
+    # B9: expired deadline cutoff tracks catalog ref_date year (completed calendar years only).
+    doc = {
+        "sr": "900.2", "abbr": "TG", "title": "Testgesetz", "preamble_text": "", "preamble_srs": [],
+        "articles": [{
+            "eid": "art_1", "num": "1", "expanded_nums": ["1"], "part": "", "status": "inForce", "heading": "Pflichten",
+            "full_text": "Die Meldung erfolgt bis zum 31. Dezember 2025. Die Prüfung erfolgt bis zum 31. Januar 2026.",
+            "para_texts": {"1": "Die Meldung erfolgt bis zum 31. Dezember 2025.",
+                           "2": "Die Prüfung erfolgt bis zum 31. Januar 2026."},
+            "subs": [["1", "inForce"], ["2", "inForce"]], "notes": [], "citations": [],
+        }],
+    }
+    faults: list[dict] = []
+    df.check_wording_and_outdated({"900.2": doc}, {"900.2": df.build_art_lookup(doc)},
+                                  {"ref_date": "2026-12-11", "active_by_sr": {}, "repealed_only_srs": []}, faults)
+    exp_years = [f["evidence"]["rule"] for f in faults if f["kind"] == "expired"]
+    assert exp_years == ["expired_deadline:2025"]
+
+
+def test_t2_nonies_subdivision_roundtrip(tmp_path: Path):
+    import detect_faults as df
+    import parse_akn as pa
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    # Subdivision normalization/validation matches the full suffix set captured by SUB_*_PAT / SELF_SUB_PATTERNS.
+    assert pa.VALID_SUB_NUM_RE.fullmatch("3nonies")
+    assert pa.VALID_SUB_NUM_RE.fullmatch("3novies")
+    assert pa.norm_sub_num("3 nonies", "") == ["3nonies"]
+    assert pa.norm_sub_num("a.nonies", "") == ["anonies"]
+    assert pa.norm_sub_num("2. anonies", "") == ["2anonies"]
+    assert pa.norm_sub_num("3nonies und 3decies", "") == ["3nonies", "3decies"]
+
+    art1 = make_article_xml(
+        "art_1",
+        "<b>Art. 1</b>",
+        body_xml=make_para_xml(
+            "art_1",
+            "1",
+            "Es gilt Artikel 5 Absatz 3nonies. Ferner gilt Artikel 5 Absatz 3novies. "
+            "Schliesslich gilt Artikel 5 Absatz 3decies.",
+        ),
+    )
+    art5 = make_article_xml(
+        "art_5",
+        "<b>Art. 5</b>",
+        body_xml=(
+            make_para_xml("art_5", "1", "Absatz 3nonies bleibt vorbehalten. Absatz 3novies bleibt ebenfalls vorbehalten.")
+            + make_para_xml("art_5", "3nonies", "Besondere Regelung.", para_eid="art_5/para_3_nonies")
+            + make_para_xml("art_5", "3novies", "Kontrollregelung.", para_eid="art_5/para_3_novies")
+            + make_para_xml("art_5", "4", "<sup>nonies</sup> Weitere Regelung.", para_eid="art_5/para_4_nonies")
+        ),
+    )
+    xp = tmp_path / "nonies.xml"
+    xp.write_text(make_akn_xml(articles_xml=art1 + art5, sr="900.3"), encoding="utf-8")
+    doc = pa.parse_xml_file(xp, "900.3", "de", {}, {})
+
+    art5_doc = next(a for a in doc["articles"] if a["num"] == "5")
+    assert art5_doc["parsed_subs"] is True
+    sub_paths = {p for p, st in art5_doc["subs"] if st == "inForce"}
+    assert {"1", "3nonies", "3novies", "4nonies"} <= sub_paths
+
+    catalog = {"active_by_sr": {"900.3": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    refs, _ = df.check_references({"900.3": doc}, {"900.3": df.build_art_lookup(doc)}, catalog, faults)
+
+    ref_targets = {(r["src_art"], r["dst_art"], r["dst_path"]) for r in refs}
+    assert ("1", "5", "3nonies") in ref_targets
+    assert ("1", "5", "3novies") in ref_targets
+    assert ("5", "5", "3nonies") in ref_targets
+    assert ("5", "5", "3novies") in ref_targets
+
+    missing = [(f["evidence"]["type"], f["evidence"]["path"]) for f in faults if f["kind"] == "danglingRef"]
+    assert missing == [("missingSub", "3decies")]

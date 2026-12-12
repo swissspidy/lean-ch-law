@@ -342,7 +342,7 @@
   "scope": "live",
   "kind": "refToInactive",
   "site": "SR 172.220.142.2 Art. 64",
-  "detail": "Cites 'Artikel 62 Absatz 10' -> SR 172.220.142.2 Art. 62und63, which is repealed.",
+  "detail": "Cites 'Artikel 63 Absatz 2' -> SR 172.220.142.2 Art. 62und63, which is repealed.",
   "verdict": "confirmed",
   "significance": "substantive",
   "note": "VR-ETH 2 Art. 64 (DE/FR/IT) sets the pension amount 'under Art. 63 para. 2' and financing 'under Art. 62 para. 10'; Art. 62 and 63 were repealed effective 1 July 2022 (AS 2022 394).",
@@ -3594,9 +3594,9 @@
  },
  {
   "scope": "live",
-  "kind": "danglingRef",
+  "kind": "refToInactive",
   "site": "SR 221.213.15 Art. 3 Abs. 3/e",
-  "detail": "Cites 'Artikel 274–274g' -> SR 220 Art. 274, which does not exist in SR 220 (OR).",
+  "detail": "Cites 'Artikel 274–274g' -> SR 220 Art. 274-274g, which is repealed (stale range endpoint).",
   "verdict": "confirmed",
   "significance": "minor",
   "note": "BG über Rahmenmietverträge Art. 3(3)(e) in DE/FR/IT forbids deviation from OR Art. 274-274g (authorities and procedure), which were repealed on 1 Jan 2011 by the ZPO; no footnote."
@@ -7304,5 +7304,155 @@
   "verdict": "not_an_error",
   "significance": "none",
   "note": "Bundesbeschluss on the Swiss Red Cross (SR 513.51) Art. 4: the clause instructing the Federal Council to publish the decree under the 1874 referendum act (repealed by the BPR, SR 161.1 Art. 89) is a spent publication clause; the same article also replaces the 1903 decree."
+ },
+ {
+  "scope": "live",
+  "kind": "danglingRef",
+  "site": "SR 341 Art. 5 Abs. 1/b/3",
+  "detail": "Cites 'Artikel 397a des Zivilgesetzbuch' -> SR 210 Art. 397a, which does not exist in SR 210 (ZGB).",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "LSMG Art. 5(1)(b)(3) in DE/FR/IT still cites Art. 397a ZGB (old deprivation of liberty for welfare purposes), which was removed by the 2013 adult-protection revision (AS 2011 725; now Art. 426 ZGB). The Fedlex footnote cites only SR 210 without naming the successor.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "341",
+    "eid": "art_5",
+    "text": "junge Erwachsene bis zum 22. Altersjahr in Anwendung von Artikel 397a des Zivilgesetzbuches"
+   },
+   {
+    "lang": "fr",
+    "sr": "341",
+    "eid": "art_5",
+    "text": "des jeunes adultes jusqu’à l’âge de 22 ans, en application de l’art. 397a du code civil"
+   },
+   {
+    "lang": "it",
+    "sr": "341",
+    "eid": "art_5",
+    "text": "giovani adulti fino a 22 anni, in applicazione dell’articolo 397a del Codice civile"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "danglingRef",
+  "site": "SR 414.110 Art. 17 Abs. 8",
+  "detail": "Cites 'Artikel 21 Absatz 1 Buchstabe a AHVG' -> subdivision '1/a' does not exist in SR 831.10 Art. 21.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "ETH-Gesetz Art. 17(8) in DE/FR/IT lets female professors remain employed until 'the age limit for men under Art. 21 para. 1 let. a AHVG'. AHV 21 (AS 2023 92, in force 1 Jan 2024) rewrote AHVG Art. 21(1) into a unified reference age of 65 with no letters a/b; no Fedlex footnote flags the stale subdivision.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "414.110",
+    "eid": "art_17",
+    "text": "bis zum Erreichen der Altersgrenze für Männer gemäss Artikel 21 Absatz 1 Buchstabe a AHVG"
+   },
+   {
+    "lang": "fr",
+    "sr": "414.110",
+    "eid": "art_17",
+    "text": "jusqu’à l’âge limite fixé pour les hommes à l’art. 21, al. 1, let. a, LAVS"
+   },
+   {
+    "lang": "it",
+    "sr": "414.110",
+    "eid": "art_17",
+    "text": "fino al raggiungimento del limite d’età stabilito per gli uomini dall’articolo 21 capoverso 1 lettera a LAVS"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "danglingRef",
+  "site": "SR 451 Art. 2 Abs. 1",
+  "detail": "Cites 'Artikel 24sexies Absatz 2 der Bundesverfassun' -> SR 101 Art. 24sexies, which does not exist in SR 101 (BV). Fedlex already flags this in a footnote.",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "NHG Art. 2(1) in DE/FR/IT cites Art. 24sexies(2) of the 1874 Federal Constitution (the article was amended after 1999 in other paragraphs); Fedlex footnotes the citation in all three languages ('Heute: Art. 78 Abs. 2 der BV vom 18. April 1999 (SR 101).').",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "451",
+    "eid": "art_2",
+    "text": "Heute: Art. 78 Abs. 2 der BV vom 18. April 1999 (SR 101)."
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "danglingRef",
+  "site": "SR 921.01 Art. 9 Abs. 3/b",
+  "detail": "Cites 'Artikel 24sexies Absatz 5 der Bundesverfassun' -> SR 101 Art. 24sexies, which does not exist in SR 101 (BV).",
+  "verdict": "known",
+  "significance": "minor",
+  "note": "WaV Art. 9(3)(b) in DE/FR/IT cites Art. 24sexies(5) of the 1874 Federal Constitution (the article was amended in 2013 in other paragraphs); Fedlex footnotes the citation in all three languages naming Art. 78 Abs. 5 BV of 18 April 1999 as the current equivalent.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "921.01",
+    "eid": "art_9",
+    "text": "Der genannten Bestimmung entspricht heute Art. 78 Abs. 5 der BV vom 18. April 1999"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 173.413.2 Art. 6",
+  "detail": "Numeric mismatch (pct): FR has ['70'] while other two languages have ['50'].",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "note": "Same rule expressed as complement: DE and IT say the fee is reduced *to* 30–50% ('auf 30–50 Prozent reduziert' / 'ridotta … al 30–50 per cento'), while FR says reduced *by* 50–70% ('réduite de 50 à 70 %', amended by RO 2013 675).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "173.413.2",
+    "eid": "art_6",
+    "text": "auf 30–50 Prozent reduziert"
+   },
+   {
+    "lang": "fr",
+    "sr": "173.413.2",
+    "eid": "art_6",
+    "text": "réduite de 50 à 70 %"
+   },
+   {
+    "lang": "it",
+    "sr": "173.413.2",
+    "eid": "art_6",
+    "text": "ridotta, di norma, al 30–50 per cento"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "trilingualNumMismatch",
+  "site": "SR 832.208 Art. 1",
+  "detail": "Numeric mismatch (pct): DE has ['10', '2', '26', '42', '58', '74', '90'] while other two languages have ['10', '26', '42', '58', '6.5', '74', '90'].",
+  "verdict": "false_positive",
+  "significance": "none",
+  "note": "DE XML encodes 6½% as 6<sup>1</sup>/2 Prozent, which strips to '61/2 Prozent' so the regex reads the denominator '2'; FR ('6,5 %') and IT ('6,5 per cento') state the same 6.5% rate.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "832.208",
+    "eid": "art_1",
+    "text": "61/2 Prozent der Nettoprämien"
+   },
+   {
+    "lang": "fr",
+    "sr": "832.208",
+    "eid": "art_1",
+    "text": "6,5 % des primes nettes"
+   },
+   {
+    "lang": "it",
+    "sr": "832.208",
+    "eid": "art_1",
+    "text": "6,5 per cento dei premi netti"
+   }
+  ]
  }
 ]
