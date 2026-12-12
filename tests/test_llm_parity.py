@@ -537,7 +537,7 @@ def test_interrupted_prepare_keeps_the_previous_chunks(monkeypatch, tmp_path):
     monkeypatch.setattr(lp, "DATA", tmp_path)
     monkeypatch.setattr(lp, "CHUNKS", tmp_path / "chunks.jsonl")
     monkeypatch.setattr(lp, "WORK", tmp_path)
-    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: object())
+    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: types.SimpleNamespace(close=lambda: None))
     lp.CHUNKS.write_text("old\n")
     act = {"titles": {"de": "T"}, "xml": {}}
     monkeypatch.setattr(lp, "load_catalog", lambda: {"1.1": act, "1.2": act})
@@ -564,7 +564,7 @@ def test_prepare_records_skipped_acts_with_the_chunks(monkeypatch, tmp_path, cap
     monkeypatch.setattr(lp, "DATA", tmp_path)
     monkeypatch.setattr(lp, "CHUNKS", tmp_path / "chunks.jsonl")
     monkeypatch.setattr(lp, "WORK", tmp_path)
-    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: object())
+    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: types.SimpleNamespace(close=lambda: None))
     act = {"titles": {"de": "T"}, "xml": {}}
     monkeypatch.setattr(lp, "load_catalog", lambda: {"1.1": act, "1.2": act})
     doc = _doc(_art("art_1", "Art. 1", [("1", "a"), ("2", "b")]))
@@ -688,8 +688,107 @@ def test_merge_reports_the_scope_it_was_collected_from(api, monkeypatch, capsys)
     # but says so, and reports the skipped acts of that collection, not of the new prepare.
     _reprepare_chunk_1()
     lines = lp.CHUNKS.read_text().splitlines()
-    lines[0] = json.dumps({"scope": {"selected": 2, "skipped": {"9.9": "new skip"}}})
+    lines.insert(0, json.dumps({"scope": {"selected": 2, "skipped": {"9.9": "new skip"}}}))
     lp.CHUNKS.write_text("\n".join(lines) + "\n")
     lp.cmd_merge(None)
     err = capsys.readouterr().err
     assert "earlier prepare" in err and "9.9" not in err
+
+
+def test_multi_suffix_eids_and_latin_ordinals():
+    assert lp._num_id("art", "Art. 30aquinquies") == "art_30_a_quinquies"
+    assert lp._num_id("art", "Art. 40a bis") == "art_40_a_bis"
+    assert lp._num_id("art", "Art. 126ztredecies") == "art_126_z_tredecies"
+    assert lp._num_id("art", "Art. 51undecies") == "art_51_undecies"
+    assert lp._num_id("art", "Art. 12nonies") == "art_12_nonies"
+    assert lp._num_id("art", "Art. 69 und 70") == "art_69"
+    assert lp.site_of("730.03", "art_30_a_quinquies/para_1") == "SR 730.03 Art. 30aquinquies Abs. 1"
+    assert lp.article_key("730.03", "art_30_a_quinquies/para_1") == ("730.03", "art_30_a_quinquies")
+    assert lp.unit_para("art_6/para_1_a_bis") == "1abis"
+
+
+def test_duplicate_eid_recovers_split_heading_suffix_and_first_occurrence():
+    # SR 951.311 pattern: Art. 126z and Art. 126z<sup>tredecies</sup> both carry eId="art_126_z"
+    root = _doc(
+        '<article eId="art_126_z"><num><b>Art. 126</b><i>z</i></num>'
+        '<heading>Anlagebeschränkungen</heading><paragraph eId="art_126_z/para"><content><p>First</p></content></paragraph></article>'
+        '<article eId="art_126_z"><num><b>Art. 126</b><i>z</i></num>'
+        '<heading><sup>tredecies</sup>Wesentliche Mängel</heading><paragraph eId="art_126_z/para"><content><p>Second</p></content></paragraph></article>'
+    )
+    units = lp.units_of(root)
+    assert units["art_126_z"] == ("Art. 126z", "First")
+    assert units["art_126_z_tredecies"] == ("Art. 126ztredecies", "Second")
+
+    # SR 351.1 FR pattern: ordinal split across multiple inline tags (<sup>novie</sup><b><sup>s</sup></b>)
+    root2 = _doc(
+        '<article eId="art_80_d"><num>Art. 80d</num><heading>Clôture</heading><paragraph eId="art_80_d/para"><content><p>A</p></content></paragraph></article>'
+        '<article eId="art_80_d"><num>Art. 80d</num><heading><sup>novie</sup><b><sup>s</sup></b>Confidentialité</heading><paragraph eId="art_80_d/para"><content><p>B</p></content></paragraph></article>'
+    )
+    u2 = lp.units_of(root2)
+    assert u2["art_80_d"][1] == "A" and u2["art_80_d_novies"][1] == "B"
+
+    # SR 642.211 IT pattern: first occurrence of art_31 is actually Art. 28, second is Art. 31
+    root3 = _doc(
+        '<article eId="art_31"><num>Art. 28</num><paragraph eId="art_31/para"><content><p>Twenty-eight</p></content></paragraph></article>'
+        '<article eId="art_31"><num>Art. 31</num><paragraph eId="art_31/para"><content><p>Thirty-one</p></content></paragraph></article>'
+    )
+    u3 = lp.units_of(root3)
+    assert u3["art_28"][1] == "Twenty-eight" and u3["art_31"][1] == "Thirty-one"
+
+    # Identical printed numbers still never overwrite each other (_dup2 fallback)
+    root4 = _doc(
+        '<article eId="art_1"><num>Art. 1</num><paragraph eId="art_1/para"><content><p>One</p></content></paragraph></article>'
+        '<article eId="art_1"><num>Art. 1</num><paragraph eId="art_1/para"><content><p>Two</p></content></paragraph></article>'
+    )
+    u4 = lp.units_of(root4)
+    assert u4["art_1"][1] == "One" and u4["art_1_dup2"][1] == "Two"
+
+
+def test_element_text_separates_table_headers():
+    root = _doc('<article eId="art_1"><num>Art. 1</num><table><tr><th>ColA</th><th>ColB</th></tr></table></article>')
+    assert "ColA ColB" in lp.units_of(root)["art_1"][1]
+
+
+def test_parse_message_findings_and_clean_finding_reject_malformed_shapes():
+    for bad in ("[]", "null", '"hi"', '{"findings": null}', '{"findings": 123}'):
+        with pytest.raises(ValueError):
+            lp.parse_message_findings(bad)
+    assert lp.clean_finding({"unit": ["art_1"], "confidence": "high", "odd_language": "DE"}) is None
+    assert lp.clean_finding({"unit": "art_1", "confidence": "high", "odd_language": "DE"}) is None
+    assert lp.clean_finding({
+        "unit": "art_1", "kind": "not_a_kind", "odd_language": "DE", "confidence": "high",
+        "quote_de": "a", "quote_fr": "b", "quote_it": "c", "explanation": "d",
+    }) is None
+
+
+def test_retry_failed_resumes_and_refuses_shrinking_runs(api):
+    lp.cmd_submit(_args(runs=2, batch_size=10))
+    cids = api.batches.created[0]
+    api.batches.outputs = {cid: {"findings": []} for cid in cids}
+    api.batches.outputs[cids[0]] = {"findings": [_finding(2)]}  # invalid -> retryable
+    api.batches.outputs[cids[1]] = {"findings": [_finding(1)]}  # invalid -> retryable
+    lp.cmd_collect(_args())
+    # Shrinking --runs on --retry-failed must be refused so run 2 is not wiped
+    with pytest.raises(SystemExit, match="would discard existing run 2"):
+        lp.cmd_submit(_args(runs=1, retry_failed=True))
+    # Interrupted --retry-failed resumes with --retry-failed, and refuses without it
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args(runs=2, retry_failed=True, batch_size=1))
+    with pytest.raises(SystemExit, match="resume it with --retry-failed"):
+        lp.cmd_submit(_args(runs=2, retry_failed=False, batch_size=1))
+    lp.cmd_submit(_args(runs=2, retry_failed=True, batch_size=10))
+
+
+def test_heading_also_detector_only_matches_article_level_fault(tmp_path):
+    faults = tmp_path / "faults.json"
+    faults.write_text(json.dumps([
+        {"kind": "trilingualNumMismatch", "sr": "1.1", "art_eid": "art_5", "site": "SR 1.1 Art. 5 (2)"},
+        {"kind": "trilingualRefMismatch", "sr": "1.1", "art_eid": "art_6", "site": "SR 1.1 Art. 6"},
+    ]))
+    out = tmp_path / "out.json"
+    rows = [_row("art_5/heading", "medium", 1), _row("art_6/heading", "medium", 1)]
+    merged = {c["unit"]: c for c in lp.merge(rows, faults, tmp_path / "none.json", out)}
+    assert merged["art_5/heading"]["also_detector"] is False
+    assert merged["art_5/heading"]["detector_same_article"] is True
+    assert merged["art_6/heading"]["also_detector"] is True
