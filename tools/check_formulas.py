@@ -151,6 +151,8 @@ def main():
             if d >= FIRST_PERIOD:
                 # an ordinance in the checked range that cannot be read could be a period: stop
                 raise SystemExit(f"{eli} ({d}): no XML in any language; cannot tell whether it sets a period")
+            # Keep an unresolved placeholder so an older readable ordinance cannot become the predecessor.
+            periods.append({"start": d, "eli": eli, "missing": True})
             continue   # before the checked range (older ordinances have no XML on Fedlex)
         if not any(PENSION_WORDS[lang] in (texts[lang] or "") for lang in cc.LANGS):
             other_ordinances.append(f"{eli[len(cc.FEDLEX):]} ({d})")
@@ -159,6 +161,7 @@ def main():
         periods.append({"start": d, "eli": eli})
     periods = [p for i, p in enumerate(periods) if p["start"] >= FIRST_PERIOD or
                (i + 1 < len(periods) and periods[i + 1]["start"] >= FIRST_PERIOD)]
+    periods = [p for p in periods if not p.get("missing")]
     insts: list[dict] = []   # rule instances
     gaps: list[str] = []     # figures the extractor could not read (reported, not proved)
 
@@ -169,7 +172,7 @@ def main():
     facts: dict[tuple[str, str], dict] = {}
     for p in periods:
         for lang in cc.LANGS:
-            o = consolidation(p["eli"], p["start"], lang)
+            o = consolidation(p["eli"], p["start"], lang, missing_ok=p["start"] < FIRST_PERIOD)
             f = {}
             mp = nums(leaf(o, "3", "1"), True, 500)
             if mp and whole(mp[0]) is not None:
@@ -234,7 +237,7 @@ def main():
         v = cc.versions(eli)
         ds = sorted(v)
         if not ds:
-            return eli, []
+            raise SystemExit(f"SR {sr} ({eli}): no consolidation versions returned; no report written")
         # the version in force at FIRST_PERIOD, and every later one (scheduled ones included)
         start = max((d for d in ds if d <= FIRST_PERIOD), default=ds[0])
         return eli, [d for d in ds if d >= start]

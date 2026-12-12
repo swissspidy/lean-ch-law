@@ -114,11 +114,17 @@ def _rev_key(url: str) -> tuple[int, str]:
 
 
 def http_get(url: str, dest: Path, missing_ok: bool = False) -> Path:
-    """Fetch `url` into the cache. A file Fedlex lists but does not serve (404/410) returns None when
-    `missing_ok` (a permanent gap the caller reports); every other failure raises `FetchError`, so that a
-    transient error fails the step instead of passing for missing data."""
-    if dest.exists() and dest.stat().st_size > 0:
-        return dest
+    """Fetch `url` into the cache, reusing `dest` only when its `.url` sidecar matches `url`. A file Fedlex
+    lists but does not serve (404/410) returns None when `missing_ok` (a permanent gap the caller reports);
+    every other failure raises `FetchError`, so that a transient error fails the step instead of passing for
+    missing data."""
+    url_file = dest.with_name(dest.name + ".url")
+    if dest.exists() and dest.stat().st_size > 0 and url_file.exists():
+        try:
+            if url_file.read_text(encoding="utf-8").strip() == url:
+                return dest
+        except OSError:
+            pass
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -134,23 +140,26 @@ def http_get(url: str, dest: Path, missing_ok: bool = False) -> Path:
     if not data:
         raise FetchError(f"{url}: empty response")
     write_atomic(dest, data)
+    write_atomic(url_file, (url + "\n").encode("utf-8"))
     return dest
 
 
 def write_atomic(dest: Path, data: bytes) -> None:
-    """Write `dest` so that a concurrent reader sees either no file or the complete one."""
+    """Write `dest` so that a concurrent reader sees either no file or the complete one.
+    Preserves the mode of an existing same-owner/group file without mutating the process-wide umask;
+    new files keep mkstemp's owner-only permissions."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
-        mode = stat.S_IMODE(os.stat(dest).st_mode)
+        st = os.stat(dest)
+        mode = stat.S_IMODE(st.st_mode) if st.st_uid == os.geteuid() and st.st_gid == os.getegid() else None
     except FileNotFoundError:
-        umask = os.umask(0)
-        os.umask(umask)
-        mode = 0o666 & ~umask
+        mode = None
     fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
-        os.chmod(tmp, mode)
+        if mode is not None:
+            os.chmod(tmp, mode)
         os.replace(tmp, dest)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
@@ -1197,6 +1206,14 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         continue
                     if t["whole"]:
                         targets.append((art, ""))
+                    def _resolve_p_alias(p: str) -> str:
+                        if (p.startswith("p/") and p not in cons_leaves
+                                and not any(k.startswith(p + "/") for k in cons_leaves)):
+                            bare = p[2:]
+                            if bare in cons_leaves or any(k.startswith(bare + "/") for k in cons_leaves):
+                                return bare
+                        return p
+
                     if mod.get("repeal") and t["whole"] and not t["leaves"] and art not in uncertain:
                         # "Art. 18 und 19 Aufgehoben": the article must be gone or stand as repealed
                         got = None if cons_art is None else running_text(cons_art["leaves"])
@@ -1207,11 +1224,12 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                              "got": excerpt(got or "")})
                     elif mod.get("repeal") and not t["whole"] and not t["leaves"] and t["paths"] and art not in uncertain:
                         # "Art. 4 Abs. 3 Aufgehoben" with no <quotedStructure>: check each named unit as repealed
-                        t = {**t, "leaves": {p: "Aufgehoben" for p in t["paths"]}}
+                        t = {**t, "leaves": {_resolve_p_alias(p): "Aufgehoben" for p in t["paths"]}}
                     for p in t["paths"]:
                         targets.append((art, p))
-                        if p.startswith("p/") and p not in cons_leaves and p[2:] in cons_leaves:
-                            targets.append((art, p[2:]))
+                        rp = _resolve_p_alias(p)
+                        if rp != p:
+                            targets.append((art, rp))
                     for path, txt in t["leaves"].items():
                         if path == "heading" or path.startswith("u") or art in uncertain:
                             targets.append((art, path))
@@ -1235,8 +1253,8 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         if REPEAL_RE.match(txt):
                             # a repealed unit is repealed with all it holds: its introduction ("3/intro") and
                             # items ("3/a") must stand as repealed too, or be gone
-                            cpath = path
-                            got = repealed_subtree_text(cons_leaves, path)
+                            cpath = _resolve_p_alias(path)
+                            got = repealed_subtree_text(cons_leaves, cpath)
                         expected, actual = leaf_fingerprints(txt, got)
                         if expected != actual and cpath not in cons_leaves and not REPEAL_RE.match(txt):
                             # the amending act's markup misplaces the unit (an Abs. tagged as an item of the

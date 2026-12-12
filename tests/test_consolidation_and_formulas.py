@@ -1000,3 +1000,92 @@ def test_mutate_consolidations_spread_zero_and_symlink_cycle(monkeypatch, tmp_pa
     assert mc.unsafe_out(tmp_path / "ok.json") is None
     assert len(mc._checker_dirs()) == 2
 
+
+def test_http_get_invalidates_cache_when_url_changes(monkeypatch, tmp_path):
+    class _Resp:
+        def __init__(self, body: bytes):
+            self._body = body
+        def read(self):
+            return self._body
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    calls = []
+    def fake_urlopen(req, timeout=120):
+        calls.append(req.full_url)
+        return _Resp(f"body:{req.full_url}".encode())
+
+    monkeypatch.setattr(cc.urllib.request, "urlopen", fake_urlopen)
+    dest = tmp_path / "doc.xml"
+    # Pre-existing cached file without .url sidecar is refetched.
+    dest.write_bytes(b"stale")
+    assert cc.http_get("https://example.invalid/x-xml-2.xml", dest) == dest
+    assert dest.read_bytes() == b"body:https://example.invalid/x-xml-2.xml"
+    assert (tmp_path / "doc.xml.url").read_text().strip() == "https://example.invalid/x-xml-2.xml"
+    # Same URL hits cache without refetching.
+    assert cc.http_get("https://example.invalid/x-xml-2.xml", dest) == dest
+    assert len(calls) == 1
+    # Newer revision URL invalidates the cache.
+    assert cc.http_get("https://example.invalid/x-xml-10.xml", dest) == dest
+    assert dest.read_bytes() == b"body:https://example.invalid/x-xml-10.xml"
+    assert len(calls) == 2
+
+
+def test_write_atomic_preserves_existing_mode_without_umask(monkeypatch, tmp_path):
+    monkeypatch.setattr(cc.os, "umask", lambda *a: (_ for _ in ()).throw(AssertionError("umask must not be called")))
+    fresh = tmp_path / "fresh.bin"
+    cc.write_atomic(fresh, b"a")
+    assert fresh.stat().st_mode & 0o777 == 0o600
+    existing = tmp_path / "existing.bin"
+    existing.write_bytes(b"old")
+    existing.chmod(0o644)
+    cc.write_atomic(existing, b"new")
+    assert existing.read_bytes() == b"new"
+    assert existing.stat().st_mode & 0o777 == 0o644
+
+
+def test_bare_repeal_resolves_p_alias(monkeypatch, tmp_path):
+    mods = {"fr": '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 4 Let. a</ref> Abrogée</mod></p>'}
+    before = {"fr": {"4": {"a": "Texte maintenu.", "b": "Autre."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, before)
+    checks = {(c["art"], c["path"]): (c["expected"], c["actual"]) for c in step["langs"]["fr"]["checks"]}
+    assert checks[("4", "a")][0] == "repealed" and checks[("4", "a")][1] != "repealed"
+
+
+@pytest.mark.corpus_free
+def test_formula_missing_pre_period_blocks_older_predecessor_and_empty_versions_aborts(monkeypatch, tmp_path):
+    cat = {"active_by_sr": {sr: {"eli": f"{cc.FEDLEX}eli/cc/{sr}"}
+                            for sr in ("831.40", "831.441.1", "831.10", "831.20")}}
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "catalog.json").write_text(json.dumps(cat))
+    monkeypatch.setattr(cf, "ROOT", tmp_path)
+    monkeypatch.setattr(cf, "OUT_JSON", tmp_path / "formula.json")
+    monkeypatch.setattr(cf, "OUT_LEAN", tmp_path / "Amounts.lean")
+    monkeypatch.setattr(cf, "ordinances", lambda: [
+        ("2017-01-01", f"{cc.FEDLEX}eli/cc/2016/1"),
+        ("2019-01-01", f"{cc.FEDLEX}eli/cc/2018/1"),
+        ("2021-01-01", f"{cc.FEDLEX}eli/cc/2020/1"),
+    ])
+    def fake_consol(eli, d, lang, missing_ok=False):
+        if d == "2019-01-01":
+            return None  # 404 in every language
+        if eli.endswith(("2016/1", "2020/1")):
+            amt = "1175" if d == "2017-01-01" else "1195"
+            word = cf.PENSION_WORDS[lang]
+            return {"3": {"leaves": {"1": f"{word} {amt} Franken."}}}
+        return {}
+    monkeypatch.setattr(cf, "consolidation", fake_consol)
+    monkeypatch.setattr(cc, "versions", lambda eli: {"2021-01-01": {"de": "u", "fr": "u", "it": "u"}})
+    cf.main()
+    rep = json.loads((tmp_path / "formula.json").read_text())
+    assert [p["start"] for p in rep["periods"]] == ["2021-01-01"]
+    # Empty versions for a configured act must abort before replacing outputs.
+    (tmp_path / "formula.json").write_text("KEEP")
+    monkeypatch.setattr(cc, "versions", lambda eli: {} if eli.endswith("831.40") else {"2021-01-01": {"de": "u"}})
+    with pytest.raises(SystemExit, match="no consolidation versions"):
+        cf.main()
+    assert (tmp_path / "formula.json").read_text() == "KEEP"
+
+
