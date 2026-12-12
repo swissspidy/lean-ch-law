@@ -42,7 +42,9 @@ def _lean_env() -> dict[str, str]:
     return env
 
 
-def run_lean(path: Path) -> tuple[bool, float, str]:
+def run_lean(path: Path) -> tuple[bool | None, float, str]:
+    """Run Lean on `path`. Returns (True, dt, msg) if accepted, (False, dt, msg) if rejected,
+    or (None, dt, msg) if execution timed out without a compiler verdict."""
     t0 = time.time()
     try:
         proc = subprocess.run(
@@ -53,9 +55,14 @@ def run_lean(path: Path) -> tuple[bool, float, str]:
             timeout=120,
         )
     except subprocess.TimeoutExpired:
-        return (False, time.time() - t0, "timeout after 120s")
+        return (None, time.time() - t0, "timeout after 120s")
     dt = time.time() - t0
     return (proc.returncode == 0, dt, (proc.stderr or proc.stdout)[:240])
+
+
+def job_passed(ok: bool | None, expected: str) -> bool:
+    """A missing verdict (None, e.g. timeout) fails both 'pass' and 'reject' expectations."""
+    return ok is True if expected == "pass" else ok is False
 
 
 def main():
@@ -688,7 +695,7 @@ def main():
             for fut in as_completed(fut_map):
                 idx, mod, cls, exp = fut_map[fut]
                 ok, dt, err = fut.result()
-                passed = ok if exp == "pass" else (not ok)
+                passed = job_passed(ok, exp)
                 rec = {
                     "module": mod, "class": cls, "expected": exp, "passed": passed, "sec": round(dt, 2),
                 }

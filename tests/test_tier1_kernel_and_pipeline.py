@@ -754,3 +754,20 @@ def test_mutate_test_char_list_regex_handles_closing_bracket(repo_root: Path):
     sample = """quote := "a](" , ev := .parens art1 ['a', ']', '(']"""
     out, n = re.subn(m.group(1), r"""quote := "()"\1.parens \2 ['(', ')']""", sample, count=1)
     assert n == 1 and out.endswith(".parens art1 ['(', ')']")
+
+
+@pytest.mark.corpus_free
+def test_mutate_test_timeout_fails_both_expectations(monkeypatch, tmp_path: Path):
+    import subprocess
+    import mutate_test as mt
+
+    def _timeout(*a, **kw):
+        raise subprocess.TimeoutExpired(cmd="lean", timeout=120)
+
+    monkeypatch.setattr(mt.subprocess, "run", _timeout)
+    ok, dt, err = mt.run_lean(tmp_path / "m.lean")
+    assert ok is None and dt >= 0 and "timeout" in err
+    assert mt.job_passed(None, "pass") is False
+    assert mt.job_passed(None, "reject") is False
+    assert mt.job_passed(True, "pass") is True and mt.job_passed(False, "pass") is False
+    assert mt.job_passed(False, "reject") is True and mt.job_passed(True, "reject") is False
