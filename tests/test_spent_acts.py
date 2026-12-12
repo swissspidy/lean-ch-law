@@ -7,6 +7,7 @@ reviewed results in results/spent_acts.json and tools/spent_acts_reviews.json.
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -83,6 +84,31 @@ def test_unnumbered_body_from_xml_with_or_without_prefix(tmp_path, p):
     assert c["chf_amounts"] == ["350000"] and c["spent_notes"] == 1
 
 
+@pytest.mark.parametrize("text,amounts", [("15.50 Franken", ["15.5"]), ("2,50 Franken", ["2.5"]),
+                                          ("15 000 Franken", ["15000"]), ("2 Millionen Franken", ["2000000"])])
+def test_unnumbered_amounts_keep_decimals_and_groups(tmp_path, text, amounts):
+    act = _act("1", GRANT, [], pre=f"Die Bundesversammlung, beschliesst: 1. Der Bund zahlt {text}.")
+    (c,) = sa.compute({"1": act}, CUTOFF, tmp_path)
+    assert c["chf_amounts"] == amounts
+
+
+def test_citation_in_body_of_unnumbered_act_counts(tmp_path):
+    decree = _act("4", "Bundesratsbeschluss vom 29. April 1960 über Ausnahmen vom Postregal", [_art("1", "x")])
+    citing = _act("5", "Bundesbeschluss vom 1. Mai 1980 über die Unterstützung des Vereins Y", [],
+                  pre="Die Bundesversammlung, beschliesst:")
+    (tmp_path / "5.xml").write_text("<akomaNtoso><body><p>Gemäss Beschluss<authorialNote><p>SR 4</p>"
+                                    "</authorialNote> wird …</p></body></akomaNtoso>", encoding="utf-8")
+    assert "4" not in _kinds([decree, citing], tmp_path)
+
+
+def test_review_of_older_version_is_stale(tmp_path):
+    (c,) = sa.compute({"1": _act("1", GRANT, [_art("1", "x")])}, CUTOFF, tmp_path)
+    with pytest.raises(SystemExit, match="act version changed"):
+        sa.merge_reviews([c], [{"site": "SR 1", "version_date": "1903-12-15", "verdict": "spent", "note": "n"}])
+    sa.merge_reviews([c], [{"site": "SR 1", "version_date": c["version_date"], "verdict": "spent", "note": "n"}])
+    assert c["review"] == "spent"
+
+
 def test_footnote_of_repealed_article_is_no_citation(tmp_path):
     decree = _act("4", "Bundesratsbeschluss vom 29. April 1960 über Ausnahmen vom Postregal", [_art("1", "x")])
     citing = _act("5", "Verordnung vom 1. Mai 1980 über Y", [_art("1", "x"), _art("2", "", status="repealed")])
@@ -95,8 +121,13 @@ def test_committed_report_matches_reviews():
     reviews = json.loads((ROOT / "tools/spent_acts_reviews.json").read_text(encoding="utf-8"))
     assert {r["site"] for r in reviews} == {c["site"] for c in report["candidates"]}, \
         "every candidate is reviewed, no review is stale"
+    by = {c["site"]: c for c in report["candidates"]}
     for r in reviews:
         assert r["verdict"] in sa.VERDICTS and r["note"]
-    by = {c["site"]: c for c in report["candidates"]}
+        c = by[r["site"]]
+        # the published report carries the current review, for the version that was read
+        assert (c["review"], c["review_note"], c["version_date"]) == (r["verdict"], r["note"], r["version_date"]), \
+            f"{r['site']}: results/spent_acts.json is stale; rerun tools/spent_acts.py"
+    assert report["by_review"] == dict(Counter(r["verdict"] for r in reviews))
     assert by["SR 818.21"]["review"] == "spent"
     assert by["SR 721.322"]["review"] == "ongoing"

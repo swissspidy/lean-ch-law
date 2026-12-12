@@ -28,7 +28,8 @@ live text names, money amounts, and wording that suggests a lasting obligation (
 
 These are not errors in the sense of the rest of this project: an act that is spent is still valid
 law, and whether to repeal it is a policy choice. Every candidate is read by hand; verdicts live in
-tools/spent_acts_reviews.json (spent, ongoing, outdated, open, false_positive).
+tools/spent_acts_reviews.json (spent, ongoing, outdated, open, false_positive), each with the
+version_date of the text that was read; a review of an older version is refused as stale.
 
 Limits: citations are counted only where the parser resolved them to an SR number; an act cited
 only by its title in another act's text counts as uncited. The act's version date shows when its
@@ -42,9 +43,15 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
+import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from parse_akn import extract_quantities  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -80,14 +87,15 @@ def subject(title: str) -> str:
     return m.group(1) if m else title
 
 
-def inbound_citations(docs: dict[str, dict]) -> dict[str, set[str]]:
+def inbound_citations(docs: dict[str, dict], xml_dir: Path) -> dict[str, set[str]]:
     """SR -> the other live acts that cite it in their Ingress or text."""
     users: dict[str, set[str]] = defaultdict(set)
     for sr, doc in docs.items():
         cited = set(doc.get("preamble_srs", []))
         if not doc.get("articles"):
-            # an act without numbered articles has its decisions in no article: count its whole text
-            cited |= set(doc.get("all_inline_srs", []))
+            # The parser records only the Ingress citations of an act without numbered articles;
+            # its decisions and their footnotes are read from the XML body.
+            cited |= body_srs(doc, xml_dir)
         for art in doc.get("articles", []):
             if art.get("status") != "inForce":
                 continue
@@ -99,11 +107,24 @@ def inbound_citations(docs: dict[str, dict]) -> dict[str, set[str]]:
 
 
 TAG_RE = re.compile(r"<[^>]+>")
+SR_REF_RE = re.compile(r"\bSR\s+(\d+(?:\.\d+)*)\b")
 # Akoma Ntoso elements, with or without a namespace prefix (<body>, <akn:body>)
 BODY_START_RE = re.compile(r"<(?:\w+:)?body\b")
 NOTE_RE = re.compile(r"<((?:\w+:)?)authorialNote\b.*?</\1authorialNote>", re.S)
-# "350 000 Franken", "15'000 Fr."
-CHF_TEXT_RE = re.compile(r"\b(\d{1,3}(?:[ '’\u00a0]\d{3})+|\d+)\s*(?:Franken|Fr\.)")
+
+
+def _xml_body(doc: dict, xml_dir: Path) -> str:
+    xml = xml_dir / f"{doc['sr']}.xml"
+    if not xml.exists():
+        return ""
+    raw = xml.read_text(encoding="utf-8")
+    m = BODY_START_RE.search(raw)
+    return raw[m.start():] if m else ""
+
+
+def body_srs(doc: dict, xml_dir: Path) -> set[str]:
+    """SR numbers cited in the XML body (decisions and footnotes) of an act without numbered articles."""
+    return set(SR_REF_RE.findall(" ".join(TAG_RE.sub(" ", _xml_body(doc, xml_dir)).split())))
 
 
 def unnumbered_body(doc: dict, xml_dir: Path) -> tuple[str, list[str]]:
@@ -112,12 +133,9 @@ def unnumbered_body(doc: dict, xml_dir: Path) -> tuple[str, list[str]]:
     footnotes (<authorialNote>) are returned apart, since they often say a point is spent."""
     pre = doc.get("preamble_text", "")
     tail = pre.split("beschliesst:", 1)[1].strip() if "beschliesst:" in pre else ""
-    xml = xml_dir / f"{doc['sr']}.xml"
-    if not xml.exists():
+    raw = _xml_body(doc, xml_dir)
+    if not raw:
         return tail, []
-    raw = xml.read_text(encoding="utf-8")
-    m = BODY_START_RE.search(raw)
-    raw = raw[m.start():] if m else ""
     notes = [" ".join(TAG_RE.sub(" ", n.group(0)).split()) for n in NOTE_RE.finditer(raw)]
     if not tail:
         body = NOTE_RE.sub(" ", raw)
@@ -137,7 +155,8 @@ def hints(doc: dict, users: set[str], xml_dir: Path) -> dict:
     chf = sorted({q.split(":", 1)[1] for a in live for qs in a.get("quantities", {}).values()
                   for q in qs if q.startswith("chf:")}, key=lambda v: float(v))
     if not doc.get("articles"):  # no parsed quantities: read the amounts from the recovered text
-        chf = sorted({re.sub(r"\D", "", a) for a in CHF_TEXT_RE.findall(text)}, key=int)
+        chf = sorted({q.split(":", 1)[1] for q in extract_quantities(text) if q.startswith("chf:")},
+                     key=lambda v: float(v))
     ongoing = sorted({m.group(0) for m in ONGOING_RE.finditer(text)})
     return {"cited_by": sorted(users), "articles": len(live) if doc.get("articles") else "unnumbered",
             "inactive_articles": len(gone),
@@ -146,7 +165,7 @@ def hints(doc: dict, users: set[str], xml_dir: Path) -> dict:
 
 
 def compute(docs: dict[str, dict], cutoff: str, xml_dir: Path) -> list[dict]:
-    users = inbound_citations(docs)
+    users = inbound_citations(docs, xml_dir)
     out: list[dict] = []
     for sr in sorted(docs, key=lambda s: [int(p) if p.isdigit() else p for p in s.split(".")]):
         doc = docs[sr]
@@ -184,10 +203,15 @@ def merge_reviews(cands: list[dict], reviews: list[dict]) -> None:
         if r["site"] in by_site:
             raise SystemExit(f"duplicate review for {r['site']}")
         by_site[r["site"]] = r
-    sites = {c["site"] for c in cands}
-    stale = [s for s in by_site if s not in sites]
+    versions = {c["site"]: c["version_date"] for c in cands}
+    stale = [s for s in by_site if s not in versions]
     if stale:
         raise SystemExit(f"stale reviews (no longer produced): {stale[:5]}")
+    # A verdict holds for the text that was read: a new consolidation of the act needs a new review.
+    changed = [f"{s} (reviewed {r.get('version_date')}, now {versions[s]})"
+               for s, r in by_site.items() if r.get("version_date") != versions[s]]
+    if changed:
+        raise SystemExit(f"stale reviews (act version changed): {changed[:5]}")
     for c in cands:
         r = by_site.get(c["site"])
         c["review"] = r["verdict"] if r else "lead"
@@ -232,9 +256,15 @@ def main() -> None:
         "candidates": cands,
     }
     out = Path(args.out)
-    tmp = out.with_suffix(out.suffix + ".tmp")
-    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    tmp.replace(out)
+    # a temporary file of its own per run, so two runs never write the same staged file
+    fd, tmp = tempfile.mkstemp(dir=out.parent, prefix=out.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        os.replace(tmp, out)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     print(f"spent_acts: {len(cands)} candidates {report['by_kind']} reviews {report['by_review']}")
 
 
