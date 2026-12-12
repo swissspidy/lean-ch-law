@@ -78,42 +78,6 @@
   ]
  },
  {
-  "id": "CT-f3f01cce9f",
-  "kind": "cantonalDanglingRef",
-  "site": "AG 221.200 § 8 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Same attribution error as CT-3991eded34: 'Art. 356–358' refer to the Obligationenrecht, while the SR 221.215.311 footnote marks the AVEG of 28 September 1956 cited as a whole.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "AG",
-    "sn": "221.200",
-    "unit": "§ 8 Abs. 1",
-    "text": "Art. 356–358 des Obligationenrechts"
-   }
-  ]
- },
- {
-  "id": "CT-3991eded34",
-  "kind": "cantonalDanglingRef",
-  "site": "AG 221.200 § 8 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Attribution error. In § 8 Abs. 1 lit. b EG ZPO, 'Art. 356–358' belong to the Obligationenrecht ('Art. 356–358 des Obligationenrechts'); the SR 221.215.311 footnote attaches to the separately named AVEG of 28 September 1956, cited as a whole. OR Art. 356–358 (GAV, Normalarbeitsvertrag) exist.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "AG",
-    "sn": "221.200",
-    "unit": "§ 8 Abs. 1",
-    "text": "kollektiven Arbeitsrecht (Art. 356–358 des Obligationenrechts, Bundesgesetz über die Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen vom 28. September 1956"
-   }
-  ]
- },
- {
   "id": "CT-b4a74d7ea2",
   "kind": "cantonalPredecessorAct",
   "site": "AG 251.200 § 50 Abs. 1",
@@ -4004,24 +3968,6 @@
   ]
  },
  {
-  "id": "CT-022d7b2c5e",
-  "kind": "cantonalPredecessorAct",
-  "site": "LU 262 § 122 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LU 262 § 122 Abs. 1 cites the 'Internationaler Pakt über bürgerliche und politische Rechte vom 18. September 1992'. 18.9.1992 is the date the ICCPR entered into force for Switzerland; the Covenant itself is dated 16.12.1966. Both denote the same in-force treaty (SR 0.103.2). The detector mistook an entry-into-force date for a different act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "LU",
-    "sn": "262",
-    "unit": "§ 122 Abs. 1",
-    "text": "Artikel 14 Ziffer 1 des Internationalen Pakts über bürgerliche und politische Rechte vom 18. September 1992 (IPBPR)"
-   }
-  ]
- },
- {
   "id": "CT-d0ffb64db2",
   "kind": "cantonalPredecessorAct",
   "site": "LU 262 § 127 Abs. 3",
@@ -5430,24 +5376,6 @@
     "sn": "214.2",
     "unit": "Art. 38 Abs. 1",
     "text": "Nachführungen nach Art. 25 Abs. 1 VAV"
-   }
-  ]
- },
- {
-  "id": "CT-86542274c3",
-  "kind": "cantonalRefToInactive",
-  "site": "NW 214.2 Art. 41 Abs. 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "Art. 41 bases fees on 'Art. 44–47 GeoIV'. Art. 47 GeoIV was repealed with effect from 1.3.2021 (V of 3.4.2020), while Art. 44–46 remain in force. The range is partly stale, but the fee principles are still found in Art. 44–46 GeoIV.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NW",
-    "sn": "214.2",
-    "unit": "Art. 41 Abs. 1",
-    "text": "Art. 44–47 GeoIV"
    }
   ]
  },
@@ -7107,24 +7035,6 @@
     "sr": "831.10",
     "eid": "art_153_c",
     "text": "Nur folgende Behörden, Organisationen und Personen sind berechtigt, die AHV-Nummer systematisch zu verwenden"
-   }
-  ]
- },
- {
-  "id": "CT-08f3b58025",
-  "kind": "cantonalRefToInactive",
-  "site": "OW 131.5 Art. 17 Abs. 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "Art. 17 Abs. 1 sets cantonal fees according to 'Art. 44 bis 47 GeoIV'. In the current GeoIV (SR 510.620) Art. 47 is repealed while Art. 44–46 remain in force (Art. 44 now provides that use of geodata is largely free of charge). Only the upper end of the range is dead; the federal fee principles are still found in Art. 44–46.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "OW",
-    "sn": "131.5",
-    "unit": "Art. 17 Abs. 1",
-    "text": "Art. 44 bis 47 GeoIV"
    }
   ]
  },
@@ -9380,24 +9290,6 @@
   ]
  },
  {
-  "id": "CT-6709ffdedf",
-  "kind": "cantonalDanglingRef",
-  "site": "SG 711.52 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress of the 1973 GL–SG agreement cites Art. 57bis SVG explicitly 'in der Fassung vom 16. März 1967', i.e. the legal basis as it stood at conclusion. The current SVG has no Art. 57bis, but the citation is deliberately historical and sits in the ingress.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SG",
-    "sn": "711.52",
-    "unit": "Ingress",
-    "text": "(in der Fassung vom 16. März 1967)"
-   }
-  ]
- },
- {
   "id": "CT-c34e15d10c",
   "kind": "cantonalRefToInactive",
   "site": "SG 712.71 Ingress",
@@ -10054,24 +9946,6 @@
   ]
  },
  {
-  "id": "CT-61b9aa43c6",
-  "kind": "cantonalRefToInactive",
-  "site": "SH 165.111 § 5 Abs. 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 5 Abs. 1 says complaints follow Art. 77–82 BPR (SR 161.1). BPR Art. 81 and 82 have been repealed; appeals to the Federal Supreme Court now run under Art. 80 BPR together with the BGG. The range is partly stale, but the governing procedure (Art. 77–80 BPR) is evident.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SH",
-    "sn": "165.111",
-    "unit": "§ 5 Abs. 1",
-    "text": "Das Beschwerdeverfahren richtet sich nach Art. 77–82 des Bundesgesetzes über die politischen Rechte vom 17. Dezember 1976"
-   }
-  ]
- },
- {
   "id": "CT-8b1d1ae4d6",
   "kind": "cantonalPredecessorAct",
   "site": "SH 170.501 Ingress",
@@ -10090,24 +9964,6 @@
   ]
  },
  {
-  "id": "CT-4316c67c5c",
-  "kind": "cantonalRefToInactive",
-  "site": "SH 173.151 § 9 Abs. 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 9 Abs. 1 subjects the employment relationship to Art. 319–343 OR. Art. 343 OR (procedural rules) was repealed when the ZPO came into force on 1 Jan 2011, so the individual employment contract title now ends at Art. 342. The range is trivially stale; the meaning is unaffected.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SH",
-    "sn": "173.151",
-    "unit": "§ 9 Abs. 1",
-    "text": "nach den Bestimmungen von Art. 319–343 des Schweizerischen Obligationenrechts"
-   }
-  ]
- },
- {
   "id": "CT-627d192e1b",
   "kind": "cantonalRefToInactive",
   "site": "SH 210.100 Art. 143 Abs. 5",
@@ -10122,30 +9978,6 @@
     "sn": "210.100",
     "unit": "Art. 143 Abs. 5",
     "text": "Zuständig zur vorsorglichen Untersagung einer Eintragung ins Handelsregister nach Art. 162 der Handelsregisterverordnung"
-   }
-  ]
- },
- {
-  "id": "CT-14416e0a6d",
-  "kind": "cantonalDanglingRef",
-  "site": "SH 210.100 Art. 18 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Attribution error: Art. 18 Abs. 1 is a list, and item 10 reads 'OR Art. 515' (OR, SR 220, which exists and is in force). The PartG footnote marker belongs to item 11 ('PartG … Art. 9 Abs. 2'). The detector paired the preceding 'Art. 515' with the PartG footnote (SR 211.231).",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SH",
-    "sn": "210.100",
-    "unit": "Art. 18 Abs. 1",
-    "text": "OR Art. 515: Bewilligung von Lotterie- und Ausspielgeschäften"
-   },
-   {
-    "source": "federal",
-    "sr": "220",
-    "eid": "art_515",
-    "text": "Aus Lotterie- oder Ausspielgeschäften entsteht nur dann eine Forderung"
    }
   ]
  },
@@ -11621,24 +11453,6 @@
   ]
  },
  {
-  "id": "CT-e4845d8c94",
-  "kind": "cantonalPredecessorAct",
-  "site": "SO 521.1 § 4 Abs. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 4 Abs. 3 cites the 'Verordnung über die Mobilmachung zu bestimmten Assistenz- und Aktivdiensten (VMob) vom 1. Januar 2018' (SR 519.2). The VMob is dated 22 November 2017 and entered into force on 1 January 2018, so the cantonal text gives the commencement date instead of the adoption date. It is the same, currently valid act, not a predecessor.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SO",
-    "sn": "521.1",
-    "unit": "§ 4 Abs. 3",
-    "text": "gemäss Verordnung über die Mobilmachung zu bestimmten Assistenz- und Aktivdiensten (VMob) vom 1. Januar 2018"
-   }
-  ]
- },
- {
   "id": "CT-e3e142a6a4",
   "kind": "cantonalPredecessorAct",
   "site": "SO 523.11 Ingress",
@@ -12463,24 +12277,6 @@
   ]
  },
  {
-  "id": "CT-1438b055f7",
-  "kind": "cantonalDanglingRef",
-  "site": "SO 831.1 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "Ingress (version in force since 1 Sept 2026) cites Art. 274 OR. Art. 274–274g OR (authorities and procedure in tenancy matters) were repealed with effect from 1 Jan 2011 by Annex 1 ZPO; the parsed SR 220 has no entry for the placeholder. The conciliation authorities are now governed by Art. 200 ZPO. Stale ingress basis.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SO",
-    "sn": "831.1",
-    "unit": "Ingress",
-    "text": "Artikel 274 des Bundesgesetzes vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht, OR)"
-   }
-  ]
- },
- {
   "id": "CT-2df4f3cca5",
   "kind": "cantonalPredecessorAct",
   "site": "SO 831.1 Ingress",
@@ -12501,6 +12297,24 @@
     "sr": "312.5",
     "eid": "art_9",
     "text": "Die Kantone sorgen dafür, dass fachlich selbstständige öffentliche oder private Beratungsstellen zur Verfügung stehen."
+   }
+  ]
+ },
+ {
+  "id": "CT-b0e8aaee4b",
+  "kind": "cantonalRefToInactive",
+  "site": "SO 831.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress (version in force since 1 Sept 2026) cites Art. 274 OR. Art. 274–274g OR (authorities and procedure in tenancy matters) were repealed with effect from 1 Jan 2011 by Annex 1 ZPO. The conciliation authorities are now governed by Art. 200 ZPO. Stale ingress basis. [Carried over from CT-1438b055f7: kind cantonalDanglingRef -> cantonalRefToInactive, now that the repealed block 'Art. 274-274g' resolves to its articles.]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "831.1",
+    "unit": "Ingress",
+    "text": "Artikel 274 des Bundesgesetzes vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht, OR)"
    }
   ]
  },
@@ -12897,24 +12711,6 @@
   ]
  },
  {
-  "id": "CT-9c9c351afd",
-  "kind": "cantonalRefToInactive",
-  "site": "SO 940.20 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress cites Art. 12 f. of the Covid-19-Gesetz. Both were time-limited (Art. 13 to 30 June 2022, Art. 12 to 31 Dec 2022) and have lapsed. The cantonal act deals only with administering and recovering past hardship aid, and it expires on 31 Dec 2026 (§ 13). Citing the expired federal basis under which the aid was granted is legitimate.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SO",
-    "sn": "940.20",
-    "unit": "Ingress",
-    "text": "gestützt auf Artikel 12 f. des Bundesgesetzes über die gesetzlichen Grundlagen für Verordnungen des Bundesrates zur Bewältigung der Covid-19-Epidemie (Covid-19-Gesetz) vom 25. September 2020"
-   }
-  ]
- },
- {
   "id": "CT-ff50fe0e8c",
   "kind": "cantonalPredecessorAct",
   "site": "SO 941.21 Ingress",
@@ -13085,30 +12881,6 @@
     "sr": "725.111",
     "eid": "art_6",
     "text": "Nebenanlagen sind"
-   }
-  ]
- },
- {
-  "id": "CT-f47b8f1f79",
-  "kind": "cantonalDanglingRef",
-  "site": "TG 552.3 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress cites 'Art. 57 bis' SVG expressly 'in der Fassung vom 16. März 1967', the 1976 legal basis of the agreement. Art. 57bis was renumbered Art. 57a and is still in force (motorway police sections). The deliberate historical version reference is legitimate. The detector looked for Art. 57bis in the current SVG.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "TG",
-    "sn": "552.3",
-    "unit": "Ingress",
-    "text": "gestützt auf Art. 57 bis des Bundesgesetzes vom 19. Dezember 1958 über den Strassenverkehr (in der Fassung vom 16. März 1967)"
-   },
-   {
-    "source": "federal",
-    "sr": "741.01",
-    "eid": "art_57_a",
-    "text": "Autobahnpolizei"
    }
   ]
  },
@@ -13404,24 +13176,6 @@
     "sr": "141.0",
     "eid": "art_43",
     "text": "so entscheidet, auf Antrag oder von Amtes wegen, die Behörde des Kantons"
-   }
-  ]
- },
- {
-  "id": "CT-2df344ff53",
-  "kind": "cantonalRefToInactive",
-  "site": "ZG 153.741 Ziff. 6b Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ziff. 6b Bst. a cites 'Art. 7, Art. 30 ff. und Art. 80' VPB. Art. 30 VPB was repealed on 1 July 2020, but 'Art. 30 ff.' designates the section on cantonal permits, whose Art. 31–33 (renewal, amendment, waiver) are in force, as are Art. 7 and 80. The range reference still resolves; the detector treated 'ff.' as a single article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZG",
-    "sn": "153.741",
-    "unit": "Ziff. 6b Abs. 1",
-    "text": "gemäss Art. 7, Art. 30 ff. und Art. 80 der Verordnung des Bundes über die Personenbeförderung vom 4. November 2009 (VPB)"
    }
   ]
  },
@@ -14669,24 +14423,6 @@
     "sr": "818.101.32",
     "eid": "art_11",
     "text": "Das Gesuch um eine Bewilligung für den Betrieb eines Laboratoriums ist dem Schweizerischen Heilmittelinstitut einzureichen."
-   }
-  ]
- },
- {
-  "id": "CT-2bade819c2",
-  "kind": "cantonalRefToInactive",
-  "site": "ZG 831.521 § 2 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The NAV Privathaushalt (2025) declares 'Art. 319 - Art. 343 OR' applicable, i.e. the whole title on the individual employment contract. Only the range endpoint Art. 343 (procedure, repealed 1.1.2011 by the ZPO) is repealed; Art. 319–342 exist and the range is the conventional designation of that title. The detector flagged a range endpoint; no defect of substance.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZG",
-    "sn": "831.521",
-    "unit": "§ 2 Abs. 2",
-    "text": "die Bestimmungen von Art. 319 - Art. 343 OR"
    }
   ]
  },

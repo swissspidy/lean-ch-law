@@ -52,7 +52,12 @@ SR_NUM = r"0?\.?\d{1,3}(?:\.\d+)*"
 # a footnote that starts with an SR number: 'SR 832.10', 'SR 741.21, Art. 107 Abs. 3',
 # 'SR 817.0. Ersetzt durch das Bundesgesetz …', 'SR 822.221 und SR 741.013, Art. 20–22'
 SR_FOOTNOTE_RE = re.compile(rf"^SR\s*({SR_NUM})(?![\d])\s*(.*)$")
-ACK_RE = re.compile(r"\b(?:ersetzt|aufgehoben|abgelöst|nicht mehr in Kraft|seit\s+(?:dem\s+)?\d)", re.I)
+ACK_RE = re.compile(r"\b(?:ersetzt|aufgehoben|abgelöst|nicht mehr in Kraft|seit\s+(?:dem\s+)?\d|heute|jetzt|neu:)", re.I)
+# the clause cites a repeal ('vu l'abrogation du 20 juin 1980 des articles 37 à 40') or an earlier version
+# ('Art. 57bis SVG in der Fassung vom 16. März 1967'): the old text is meant
+CITES_REPEAL_RE = re.compile(r"\b(?:abrogation|Aufhebung|abrogazione)\b", re.I)
+HISTORICAL_VERSION_RE = re.compile(r"\b(?:in\s+der\s+(?:Fassung|Version)\s+(?:vom|gemäss)|dans\s+sa\s+(?:teneur|version)\s+du|"
+                                   r"nel(?:la)?\s+(?:tenore|versione)\s+del)\b", re.I)
 
 
 def parse_sr_footnote(text: str):
@@ -74,10 +79,10 @@ NUM = rf"\d+(?:[a-z]|\s[a-z](?![\w.]))?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
 # abbreviations end in a dot and may run into the number ("Abs.2", "lit.a"); spelled-out labels are whole words
 SUBUNIT = r"(?:Abs\.|Ziff\.|lit\.|Bst\.|(?:Absatz|Absätze|Ziffern?|Buchstaben?)(?![\w]))"
 SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w]))*"
-ITEM = rf"{NUM}{SUB}(?:\s*(?:–|-|bis\s+(?:Art\.\s*)?(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
+ITEM = rf"{NUM}{SUB}(?:\s*(?:(?:–|-)\s*(?:Art\.\s*)?(?=\d)|bis\s+(?:Art\.\s*)?(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
 CONN = r"\s*(?:,|und|sowie|bzw\.|oder)\s*(?:Art\.\s*)?"
 GROUP_RE = re.compile(rf"\b(?:Art(?:ikel[ns]?|\.)|Artt\.)\s*({ITEM}(?:{CONN}{ITEM})*)")
-ITEM_RE = re.compile(rf"({NUM})({SUB})(?:\s*(?:–|-|bis\s+(?:Art\.\s*)?(?=\d))\s*({NUM})({SUB}))?(\s*ff?\.)?")
+ITEM_RE = re.compile(rf"({NUM})({SUB})(?:\s*(?:(?:–|-)\s*(?:Art\.\s*)?(?=\d)|bis\s+(?:Art\.\s*)?(?=\d))\s*({NUM})({SUB}))?(\s*ff?\.)?")
 SUB_PART_RE = re.compile(rf"{SUBUNIT}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w])")
 # text that may sit between two article groups of one instrument ('Art. 5 und den Art. 7')
 CONNECTOR_GAP_RE = re.compile(r"^[\s,]*(?:(?:und|sowie|bzw\.|oder|den|die|der|dem|in|im)\s*,?\s*)*$")
@@ -109,6 +114,17 @@ TITLE_EXPANSION_RE = re.compile(r"\s*\(\s*((?:[A-ZÄÖÜ][\w-]*\s+und\s+)?[A-ZÄ
                                 r"(?:\s+(?:über|vom|zur|zum|betreffend)\b[^()]*|,\s*[A-ZÄÖÜ][\w-]*)?\s*\)")
 
 
+# after a date, the enacting formula of the cantonal act itself: the date was the act's own header date
+ENACTING_RE = re.compile(
+    r"\b(?:Der|Die|Das)\s+(?:Regierungsrat|Kantonsrat|Grosse\s+Rat|Landrat|Landsgemeinde|Grosse\s+Gemeinderat|Direktion|Departement)\b|"
+    r"\b(?:Le|La|L['’])\s*(?:Parlement|Gouvernement|Conseil\s+d['’](?:É|E)tat|Grand\s+Conseil|Département|Direction)\b|"
+    r"\bLE\s+(?:GRAND\s+CONSEIL|CONSEIL\s+D['’]ÉTAT)\b|\bIL\s+(?:GRAN\s+CONSIGLIO|CONSIGLIO\s+DI\s+STATO)\b|"
+    r"\b(?:Il|Lo)\s+(?:Gran\s+Consiglio|Consiglio\s+di\s+Stato)\b|\b(?:gestützt\s+auf|in\s+Ausführung|vu|richiamat[aoie])\b")
+# an enumerated list item ('10. * OR Art. 515: … 11. * PartG'): a new entry with its own act
+LIST_ITEM_RE = re.compile(r"\b\d{1,2}\.\s*\*\s")
+NOT_ABBR = {"SR", "RS", "AS", "RO", "BBl", "FF", "CHF", "Fr", "AHV", "IV"}
+
+
 @dataclass(frozen=True)
 class Grammar:
     """The citation grammar of one language. The checker reads a cantonal act with the grammar of its
@@ -132,16 +148,44 @@ class Grammar:
     note_article_re: re.Pattern  # a footnote note that names articles ('SR 741.21, Art. 107 Abs. 3')
     # a repeated subdivision label lists siblings ('al. 1, let. a, let. b': path 1/a, not 1/a/b)
     stop_on_repeated_label: bool = False
+    # what may follow an article group that belongs to the footnoted act: a genitive or preposition
+    # ('Art. 5 des Bundesgesetzes'), an abbreviation or a parenthesis ('Art. 5 BankG', 'Art. 5 (…)')
+    link_re: re.Pattern = re.compile(r"(?!)")
+    # 'insbesondere' right after a marker: the articles that follow belong to the act before the marker
+    particularly_re: re.Pattern = re.compile(r"(?!)")
+    # the footnote sits on a base act named in the title of an implementing act: 'Verordnung 1 zum ArG',
+    # 'ordonnance 1 relative à la LTr'; the articles and the date belong to the implementing act
+    implementing_tail_re: re.Pattern = re.compile(r"(?!)")
+    # a date that belongs to a cantonal instrument, a committee report or the act itself, not to the
+    # federal act ('Vollziehungsverordnung vom', 'décret du', 'loi d’introduction … du')
+    cantonal_date_re: re.Pattern = re.compile(r"(?!)")
+    # a date of an instrument named inside the act's title ('Verordnung vom … zum … Abkommen vom …',
+    # 'loi du … modifiée par la loi du …'): not the act's own date
+    nested_date_re: re.Pattern = re.compile(r"(?!)")
+    # the clause describes an amending act ('portant révision de la LAI, du', 'Änderung des … vom')
+    amending_clause_re: re.Pattern = re.compile(r"(?!)")
 
 
 DE = Grammar(GROUP_RE, ITEM_RE, SUB_PART_RE, re.compile(r"Art\.\s*$"), "Ziff", CONNECTOR_GAP_RE,
              OTHER_INSTRUMENT_RE, OUTSIDE_MAIN_RE, ACK_RE, DATE_RE, MONTHS, DATE_DOTTED_RE, NOT_ACT_DATE_RE,
-             AMENDING_ACT_RE, ACT_WORD_RE, TITLE_EXPANSION_RE, re.compile(r"^Art"))
+             AMENDING_ACT_RE, ACT_WORD_RE, TITLE_EXPANSION_RE, re.compile(r"^Art"),
+             link_re=re.compile(r"^\s*,?\s*(?:(?:des|der|dem|den|zum|zur|im|vom|gemäss|nach|über|und|bzw\.|oder|sowie|"
+                                r"in|i\.\s*V\.\s*m\.|f{1,2}\.)\b|[A-ZÄÖÜ(]|$)"),
+             particularly_re=re.compile(r"^[\s,;:()]*(?:insbesondere|namentlich|vor\s+allem)\s*$"),
+             implementing_tail_re=re.compile(r"\b(?:zum|zur)\s+[A-ZÄÖÜ][\w-]*[A-ZÄÖÜ][\w-]*\s*$"),
+             cantonal_date_re=re.compile(r"(?:kantonal\w*\s+(?:Vollziehungs|Vollzugs)?[Vv]erordnung|Einführungsgesetz\w*|Anweisung|Kommission|"
+                                         r"Bericht|Dekret|Grossratsbeschluss|Kantonsratsbeschluss|Regierungsratsbeschluss)"
+                                         r"\b[^.;⟦]{0,90}$"),
+             nested_date_re=re.compile(r"\b(?:zum|zur|betreffend)\b[^.;]*?(?:[Aa]bkommen\w*|Übereinkommen\w*|Konvention\w*|"
+                                       r"Vertrag\w*)\s*$|\b(?:geändert|abgeändert)\s+(?:durch|mit)\b[^.;]*$"),
+             amending_clause_re=re.compile(r"\b(?:Änderung|Revision|Teilrevision)\s+(?:des|der)\b[^.;⟦]*$"))
 
 
 def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, gap_words: str, other: str,
                      outside: str, ack: str, date_word: str, months: list[str], not_date: str, amending: str,
-                     act_words: str) -> Grammar:
+                     act_words: str, link: str = r"(?!)", particularly: str = r"(?!)", implementing: str = r"(?!)",
+                     cantonal_date: str = r"(?!)", nested_date: str = r"(?!)",
+                     amending_clause: str = r"(?!)") -> Grammar:
     """French and Italian: 'art. 12 al. 2 let. a', 'l'article 3, alinéa 1, lettre a', 'art. 12 cpv. 2 lett. a'.
     Subdivisions may be set off by commas; 'ss' / 'segg.' play the part of 'ff.'."""
     subunit = rf"(?:{sub})"
@@ -177,6 +221,12 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
         title_expansion_re=re.compile(r"(?!)"),
         note_article_re=re.compile(rf"^(?:{art})"),
         stop_on_repeated_label=True,
+        link_re=re.compile(rf"^\s*,?\s*(?:(?:{link})|[{upper}(]|$)"),
+        particularly_re=re.compile(rf"^[\s,;:()]*(?:{particularly})\s*$", re.I),
+        implementing_tail_re=re.compile(rf"\b(?:{implementing})\s+(?:l['’]|la\s+|le\s+|il\s+)?[{upper}][\w-]*[{upper}][\w-]*\s*$"),
+        cantonal_date_re=re.compile(rf"(?:{cantonal_date})\b[^.;⟦]{{0,90}}$", re.I),
+        nested_date_re=re.compile(nested_date),
+        amending_clause_re=re.compile(amending_clause, re.I),
     )
 
 
@@ -187,16 +237,24 @@ FR = _romance_grammar(
     gap_words=r"et|ainsi\s+que|ou|l['’]|les|la|le|aux|à|de|des|du",
     # 'des articles 104c, 107, par un tribunal …, conformément au Code de procédure civile': a phrase that
     # introduces the footnoted act anew
-    other=r"\bainsi\s+qu|\bou\b|\bconformément\b|\ben\s+vertu\b|\bselon\b|\bau\s+sens\s+d|\ben\s+relation\s+avec\b|\bpar\s+renvoi\b|\bprésente?\b|\bci-dessus\b|"
+    other=r"\bet\s+(?:son|sa|ses)\b|\bainsi\s+qu|\bou\b|\bconformément\b|\ben\s+vertu\b|\bselon\b|\bau\s+sens\s+d|\ben\s+relation\s+avec\b|\bpar\s+renvoi\b|\bprésente?\b|\bci-dessus\b|"
           r"\bet\s+(?:(?:à|selon|de|dans)\s+)?(?:la|le|les|l['’]|du|des|aux?)\b|\bConstitution\s+cantonale\b|\bCst\.?\s*-?\s*[A-Z]{2}\b",
     outside=r"titre\s+final|tit\.\s*fin|dispositions?\s+(?:transitoires?|finales?)|annexe|\bch\.\s*\d+\s*annexe",
-    ack=r"\b(?:remplacée?s?|abrogée?s?|n['’]est\s+plus\s+en\s+vigueur|depuis\s+le\s+\d)",
+    ack=r"\b(?:remplacée?s?|abrogée?s?|n['’]est\s+plus\s+en\s+vigueur|depuis\s+le\s+\d|actuellement|anciennement|aujourd['’]hui)",
     date_word="du",
     months=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
             "novembre", "décembre"],
     not_date=r"teneur|modification|état|modifiée?|révision|version",
     amending=r"modifiant|révisant|révision|modification",
     act_words=r"loi|ordonnance|code|règlement|arrêté|concordat|accord|convention|constitution|LF",
+    link=r"(?:de|du|des|d['’]|la|le|les|l['’]|et|ou|ainsi|en|selon|ss?)\b|(?:d['’]|l['’])",
+    particularly=r"notamment|en\s+particulier|particulièrement",
+    implementing=r"relative?s?\s+à|relatifs?\s+aux?|d['’]application\s+de|d['’]exécution\s+de|concernant",
+    cantonal_date=r"loi\s+d['’](?:introduction|application)|règlement\s+d['’]application|décret|commission|rapport|"
+                  r"arrêté\s+du\s+Grand\s+Conseil|arrêté\s+du\s+Conseil\s+d['’]État",
+    nested_date=r"\b(?:concernant|relative?\s+à|relatif\s+à)\b[^.;]*?\b(?:convention|accord|traité)\b[^.;]*$|"
+                r"\bmodifiée?s?\s+par\b[^.;]*$",
+    amending_clause=r"\b(?:modifiant|amendant|portant\s+(?:révision|modification))\b[^.;⟦]*$",
 )
 IT = _romance_grammar(
     art=r"[Aa]rt(?:icol[oi]|t?\.)",
@@ -206,13 +264,20 @@ IT = _romance_grammar(
     other=r"\bnonché\b|\bo\b|\bconformemente\b|\bin\s+virtù\b|\bsecondo\b|\bai\s+sensi\b|\bin\s+relazione\s+con\b|\bpresente\b|"
           r"\be\s+(?:(?:secondo|nella|nel)\s+)?(?:la|il|i|gli|l['’]|del|della|dei|degli)\b|\bCostituzione\s+cantonale\b|\bCost\.?\s*-?\s*[A-Z]{2}\b",
     outside=r"titolo\s+finale|tit\.\s*fin|disposizion[ei]\s+(?:transitori[ae]|final[ei])|allegato",
-    ack=r"\b(?:sostituit[oaie]|abrogat[oaie]|non\s+è\s+più\s+in\s+vigore|dal\s+\d)",
+    ack=r"\b(?:sostituit[oaie]|abrogat[oaie]|non\s+è\s+più\s+in\s+vigore|dal\s+\d|attualmente|ora|oggi|già)",
     date_word="del",
     months=["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre",
             "ottobre", "novembre", "dicembre"],
     not_date=r"tenore|modifica|stato|modificat[oa]|revisione|versione",
     amending=r"che\s+modifica|revisione|modifica",
     act_words=r"legge|ordinanza|codice|regolamento|decreto|concordato|accordo|convenzione|costituzione|LF",
+    link=r"(?:della|del|dei|degli|dello|di|e|o|nonché|la|il|l['’]|segg?)\b|(?:dell['’]|l['’])",
+    particularly=r"segnatamente|in\s+particolare|in\s+specie",
+    implementing=r"concernente|relativ[ao]\s+all?[ao]?|d['’]applicazione\s+della|di\s+applicazione\s+della",
+    cantonal_date=r"regolamento\s+di\s+applicazione|legge\s+di\s+applicazione|decreto|commissione|rapporto|messaggio",
+    nested_date=r"\b(?:concernente|relativ[ao])\b[^.;]*?\b(?:convenzione|accordo|trattato)\b[^.;]*$|"
+                r"\bmodificat[ao]\s+da(?:lla)?\b[^.;]*$",
+    amending_clause=r"\b(?:che\s+modifica|recante\s+modifica|modificante)\b[^.;⟦]*$",
 )
 GRAMMARS = {"de": DE, "fr": FR, "it": IT}
 
@@ -241,18 +306,38 @@ def title_date(title: str) -> tuple[int, int, int] | None:
 
 
 
+def is_abbr(token: str) -> bool:
+    """'BankG', 'SchKG', 'DüV', 'LACI' are abbreviations; 'Dünger-Verordnung' (two capitals, but a run of
+    lower-case letters) and 'SR' / 'AS' (collection references) are not."""
+    return token not in NOT_ABBR and not re.search(r"[a-zäöüéèàß]{4,}", token)
+
+
 def names_two_acts(tail: str, g: Grammar = DE) -> bool:
     """'Art. 9 und 24 SchKG sind alle Bankinstitute, die dem Bundesgesetz über die Banken[1]': the group's own
     act is named by an abbreviation right after it, and the footnoted act only later. 'Art. 24 BankG[1]'
     and 'Art. 3 des Bundesgesetzes über Tests (Testgesetz, TestG)[1]' name one act."""
-    m = ABBR_LEAD_RE.match(tail)
-    if not m:
+    # 'Art. 356–358 des Obligationenrechts, Bundesgesetz über …[1]': the group's act is named in the
+    # genitive, and a second act follows after a comma
+    gen = re.match(r"^\s*(?:des|der|du|de\s+la|de\s+l['’]|della|del|dello)\s+(?:Schweizerischen\s+|schweizerischen\s+)?(\w+)", tail)
+    if gen and re.search(r"(?:recht|buch|gesetz|ordnung)e?s$|^(?:Code|code|loi|Constitution|codice|legge)$", gen.group(1)):
+        if g.act_word_re.search(tail[gen.end():].split(",", 1)[1] if "," in tail[gen.end():] else ""):
+            return True
+    m = ABBR_LEAD_RE.match(re.sub(r"^\s*,\s*", " ", tail))
+    if not m or not is_abbr(m.group(0).strip()):
         return False
-    rest = tail[m.end():]
+    first = m.group(0).strip()
+    rest = re.sub(r"^\s*,\s*", " ", tail)[m.end():]
     expansion = g.title_expansion_re.match(rest)  # 'Art. 4 TestG (Testgesetz)[1]': the abbreviation's own title
     if expansion and g.act_word_re.fullmatch(expansion.group(1).split()[-1]):
         rest = rest[expansion.end():]
-    return bool(g.act_word_re.search(rest))
+    if g.act_word_re.search(rest):
+        return True
+    # 'Art. 66c LACI et 90a OACI[1]': a second abbreviation names the footnoted act
+    # ('OPC – AVS/AI' is one compound abbreviation: the second must be set apart by a word such as 'et')
+    for a in re.finditer(r"\b[A-ZÄÖÜ][\w-]*[A-ZÄÖÜ][\w-]*\b", rest):
+        if is_abbr(a.group(0)) and a.group(0) != first and re.search(r"\b[a-zäöüéèà]{2,}\b", rest[:a.start()]):
+            return True
+    return False
 
 
 def closes_parenthetical(tail: str) -> bool:
@@ -280,6 +365,16 @@ def attributed_groups(clause: str, g: Grammar = DE) -> list[re.Match]:
     last = groups[-1]
     tail = clause[last.end():]
     if len(tail) > 250 or g.other_instrument_re.search(tail) or closes_parenthetical(tail) or names_two_acts(tail, g):
+        return []
+    # 'Les articles 76 à 83 ne s'appliquent pas aux contrats régis par la loi fédérale …[1]': a verb follows
+    # the group before any act is named, so the articles are the cantonal act's own
+    lead = re.sub(r"^[\s,]*(?:\d+(?:e|er|ème)\s*(?:al\.|alinéa)\s*,?\s*)*", " ", tail)  # 'art. 93, 2e al., CP'
+    lead = re.sub(r"^[\s.\d]*(?:(?:Abs|Ziff|lit|Bst|al|let|ch|cpv|lett)\.\s*\w+\s*)*", " ", lead)
+    lead = re.sub(r"^\s*(?:(?:und|et|e|bis)\s+[a-z\d]{1,3}\b|in\s+fine\b,?)", " ", lead)  # 'Buchstabe d und e', 'al. 4 in fine'
+    lead = re.sub(r"^\s*(?:und|et|e|bis)\s+[a-z\d]{1,3}\b", " ", lead) if lead.strip().startswith(("und ", "et ")) else lead
+    lead = re.sub(r"^\s*(?:eidg\.|eidgenössisch\w*|schweizerisch\w*|bundesrätlich\w*|fédéral\w*|suisse|federal\w*|svizzer\w*)\s",
+                  " ", lead)
+    if not g.link_re.match(lead) or LIST_ITEM_RE.search(tail) or g.implementing_tail_re.search(clause):
         return []
     picked = [last]
     for grp in reversed(groups[:-1]):
@@ -320,6 +415,55 @@ def item_targets(group_text: str, g: Grammar = DE) -> list[tuple[str, str, bool]
     return out
 
 
+def ranges_in(group_text: str, g: Grammar = DE) -> list[tuple[str, str | None]]:
+    """(first, last) for each range an article group names ('Art. 319–343' -> ('319', '343')) and
+    (first, None) for 'Art. 30 ff.' / 'Art. 30 f.' (the article and the ones after it)."""
+    out = []
+    for m in g.item_re.finditer(group_text):
+        if m.group(3):
+            out.append((norm_num(m.group(1)), norm_num(m.group(3))))
+        elif m.group(5):
+            out.append((norm_num(m.group(1)), None))
+    return out
+
+
+def span_has_live_other(doc: dict, num: str, spans: list[tuple[str, str | None]]) -> bool:
+    """Whether `num` is an endpoint of a range (or the start of an 'ff.') in which another article is in
+    force: 'Art. 319–343 OR' still names the employment-contract title although Art. 343 is repealed, and
+    'Art. 30 ff. VPB' the section whose Art. 31–33 are in force. Such an endpoint is not reported."""
+    order = doc.get("_order", [])
+    pos = {n: i for i, (n, _) in reversed(list(enumerate(order)))}
+    for lo, hi in spans:
+        if num not in (lo, hi) or lo not in pos:
+            continue
+        i = pos[lo]
+        j = pos.get(hi, -1) if hi is not None else i + 3
+        if j < i:
+            continue
+        if any(st == "inForce" and n != num for n, st in order[i:j + 1]):
+            return True
+    return False
+
+
+def expand_num_ranges(nums: list[str]) -> list[str]:
+    """A repealed block kept as one article ('274-274g' in the OR, '40-45') stands for each of its articles:
+    274, 274a … 274g; 40 … 45. Other numbers are kept as they are."""
+    out = []
+    for n in nums:
+        m = re.fullmatch(r"(\d+)([a-z]?)[-–](\d+)([a-z]?)", n.strip().lower())
+        if not m:
+            out.append(n)
+            continue
+        a, la, b, lb = int(m.group(1)), m.group(2), int(m.group(3)), m.group(4)
+        if a == b and lb and (not la or la < lb):
+            out += ([str(a)] if not la else []) + [f"{a}{chr(c)}" for c in range(ord(la or "a"), ord(lb) + 1)]
+        elif a < b <= a + 60 and not la and not lb:
+            out += [str(k) for k in range(a, b + 1)]
+        else:
+            out.append(n)
+    return out
+
+
 class FederalModel:
     def __init__(self, data_dir: Path):
         cat = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
@@ -349,13 +493,20 @@ class FederalModel:
                 for a in d["articles"]:
                     if a.get("part", ""):
                         continue
-                    for n in a["expanded_nums"]:
+                    for n in expand_num_ranges(a["expanded_nums"]):
                         k = n.lower()
                         if k not in lk or a["status"] == "inForce":
                             lk[k] = a
                 d["_lookup"] = lk
+                # main-body articles in document order, for ranges ('Art. 319–343') and 'Art. 30 ff.'
+                d["_order"] = [(n.lower(), a["status"]) for a in d["articles"] if not a.get("part", "")
+                               for n in expand_num_ranges(a["expanded_nums"])]
             self._docs[sr] = d
         return self._docs[sr]
+
+    def entry_date(self, sr: str) -> tuple[int, int, int] | None:
+        d = (self.active.get(sr) or {}).get("date_entry", "")
+        return tuple(int(x) for x in d.split("-")) if re.fullmatch(r"\d{4}-\d\d-\d\d", d) else None
 
     def title(self, sr: str) -> str:
         return ((self.active.get(sr) or {}).get("titles") or {}).get("de", "")
@@ -386,9 +537,14 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             stats["no_federal_text"] += 1
             return
         for gt in group_texts:
+            spans = ranges_in(gt, g)
             for num, path, in_range in item_targets(gt, g):
                 stats["article_refs"] += 1
                 art = doc["_lookup"].get(num)
+                if spans and not path and (art is None or art["status"] != "inForce") \
+                        and span_has_live_other(doc, num, spans):
+                    stats["range_partly_live"] += 1
+                    continue
                 target = f"Art. {num}" + (f" ({path})" if path else "")
                 if art is None and re.fullmatch(r"\d+f", num) and num[:-1] in doc["_lookup"]:
                     # 'Art. 517f.' is mostly 'Art. 517 f.' (and the following one), not an Art. 517f
@@ -428,6 +584,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
         text = unit["text"]
         prev_end = 0
         for m in FN_RE.finditer(text):
+            prev_marker = prev_end > 0
             clause, prev_end = text[prev_end:m.start()], m.end()
             fn = parse_sr_footnote(fns.get(m.group(1), ""))
             if fn is None:
@@ -460,8 +617,23 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             # the act's date in the clause, nearest the marker, against the date in the federal title;
             # a date counts only if nothing between it and the marker introduces another instrument
             tail = clause[-300:]
-            dates = [d for d in act_dates(tail, g) if not g.other_instrument_re.search(tail[d[0]:])]
+            dates = []
+            if g.amending_clause_re.search(tail) or g.implementing_tail_re.search(tail):
+                stats["date_of_other_instrument"] += 1  # 'portant révision de la LAI, du …', '… zum BewG'
+            else:
+                for d in act_dates(tail, g):
+                    before, after = tail[:d[0]], tail[d[0]:]
+                    if g.other_instrument_re.search(after) or ENACTING_RE.search(after[12:]):
+                        continue  # another instrument, or the cantonal act's own header date
+                    if g.cantonal_date_re.search(before):
+                        continue  # 'kantonale Vollziehungsverordnung vom', 'décret du', 'loi d'introduction … du'
+                    if g.nested_date_re.search(before) and not sr.startswith("0."):
+                        continue  # 'Verordnung vom … zum … Abkommen vom …', '… modifiée par la loi du …'
+                    dates.append(d)
             fed_date = title_date(fed.title(sr))
+            if dates and fed_date and dates[-1][1] != fed_date and dates[-1][1] == getattr(fed, "entry_date", lambda _: None)(sr):
+                stats["entry_into_force_date"] += 1  # 'VMob vom 1. Januar 2018': dated by its entry into force
+                continue
             if dates and fed_date and dates[-1][1] != fed_date:
                 cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
                 have = "%02d.%02d.%04d" % fed_date[::-1]
@@ -476,6 +648,13 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                 continue
             if not group_texts:
                 groups = attributed_groups(clause, g)
+                if groups and prev_marker and g.particularly_re.match(clause[:groups[0].start()]):
+                    stats["belongs_to_previous_footnote"] += 1  # 'StPO[1], insbesondere Artikel 69, die JStPO[2]'
+                    continue
+                if groups and (CITES_REPEAL_RE.search(clause[max(0, groups[0].start() - 80):groups[0].start()])
+                               or HISTORICAL_VERSION_RE.search(clause[groups[0].start():])):
+                    stats["historical_version"] += 1
+                    continue
                 if groups and g.outside_main_re.search(clause[groups[0].start():]):
                     stats["outside_main"] += 1
                     continue

@@ -33,6 +33,9 @@ NUMBER_SPAN_RE = re.compile(r"<span class=[\"']number[\"']>\s*([^<]*?)\s*</span>
 INGRESS_RE = re.compile(r"<div class=[\"']ingress_foundation[\"']>(.*?)</div>", re.S)
 # headings under which provisions are transitional, final or commencement clauses
 TRANSITIONAL_RE = re.compile(r"Übergang|Schluss-?\s*und|Schlussbestimmung|Inkrafttreten|Aufhebung bisherigen", re.I)
+# an article under such a heading whose own heading names a standing rule ('§ 39 Rechtsschutz', '§ 40
+# Strafbestimmung' under '5. Schluss- und Übergangsbestimmungen') is not itself transitional
+LIVE_ARTICLE_RE = re.compile(r"Rechtsschutz|Rechtsmittel|Beschwerde|Straf|Vollzug|Ausführungsbestimmung|Gebühr|Datenschutz", re.I)
 
 ARTICLE_NUMBER_RE = re.compile(r"<div class=[\"']article_number[\"']>.*?</div>", re.S)
 CHANGE_MARK_RE = re.compile(r"\s*\*\s*$")
@@ -102,7 +105,10 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             # LexWork marks amended provisions with '*' ('§ 1a *'), which is not part of the number
             art = CHANGE_MARK_RE.sub("", plain(_de(node.get("number")))) or art
             heading = _de(node.get("text"))
-            trans = trans or bool(TRANSITIONAL_RE.search(heading))
+            if TRANSITIONAL_RE.search(heading):
+                trans = True
+            elif trans and LIVE_ARTICLE_RE.search(heading):
+                trans = False
             para = ""
             if MARKER_RE.search(h):
                 # the heading only: the article's own number ('Art. 6a') is not a citation
