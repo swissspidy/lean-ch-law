@@ -594,6 +594,9 @@ def cmd_submit(args) -> None:
 
     chunks = read_chunks()
     by_id = {c["id"]: c for c in chunks}
+    scope_sha = hashlib.sha256(
+        json.dumps(sorted((c["id"], c["sha"]) for c in chunks)).encode("utf-8")
+    ).hexdigest()[:16]
     meta = _load_json(BATCHES, None)
     params = {"model": args.model, "effort": args.effort, "runs": args.runs}
     resumable = False
@@ -604,6 +607,8 @@ def cmd_submit(args) -> None:
         if not meta.get("retry"):
             # A full submission plans every chunk: one prepared since (a new act) is a change too.
             changed += sorted(set(by_id) - {w["chunk"] for w in meta["index"].values()})
+        elif meta.get("scope_sha") and meta["scope_sha"] != scope_sha and not changed:
+            changed.append("prepared scope")
         same_retry = bool(args.retry_failed) == bool(meta.get("retry"))
         if same and not changed and same_retry and not (args.retry_failed and meta.get("collected")):
             resumable = True
@@ -634,7 +639,7 @@ def cmd_submit(args) -> None:
                 sys.exit(f"--retry-failed with --runs {args.runs} would discard existing run {max_prev_run} "
                          f"results in {_rel(RAW)}; pass --runs {max_prev_run} or higher")
         meta = {**params, "complete": False, "collected": False, "retry": bool(args.retry_failed),
-                "batches": [], "index": {}}
+                "scope_sha": scope_sha, "batches": [], "index": {}}
         for run in range(1, args.runs + 1):
             for c in chunks:
                 if args.retry_failed and coverage.get(cov_key(c["id"], run, c["sha"])) == "ok":

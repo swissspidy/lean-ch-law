@@ -790,9 +790,11 @@ def test_collected_partial_retry_rebuilds_from_raw(api):
     }
     lp.cmd_collect(_args())
     # Start a retry of [1, 2]; batch 1 succeeds in submission, batch 2 fails.
-    api.batches.fail_on = 1
+    before = len(api.batches.created)
+    api.batches.fail_on = before + 1
     with pytest.raises(RuntimeError):
         lp.cmd_submit(_args(retry_failed=True, batch_size=1))
+    assert len(api.batches.created) == before + 1
     # Collect the accepted retry batch, where the retried run fails again (invalid finding).
     sent_cid = api.batches.created[-1][0]
     api.batches.outputs = {sent_cid: {"findings": [_finding(3)]}}
