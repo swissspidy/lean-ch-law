@@ -889,3 +889,7 @@ def test_checker_without_parsed_root_lists_every_canton_missing(tmp_path, monkey
     assert cf.main() == 0
     res = json.loads(out.read_text())
     assert sorted(res["by_canton"]) == sorted(cf.OTHER_CANTONS) and res["cantonal_fetch_complete"] is False
+    (tmp_path / "data" / "cantonal").mkdir(parents=True)
+    (tmp_path / "data" / "cantonal" / "parsed").write_text("not a directory")
+    with pytest.raises(NotADirectoryError):
+        cf.main()

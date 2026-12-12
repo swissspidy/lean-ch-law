@@ -740,7 +740,10 @@ def main() -> int:
     parsed_root = data_dir / "cantonal" / "parsed"
     findings: list[dict] = []
     per_canton: dict[str, Counter] = {}
-    cdirs = parsed_root.iterdir() if parsed_root.is_dir() else []  # no parse yet: every canton is missing
+    try:
+        cdirs = list(parsed_root.iterdir())
+    except FileNotFoundError:  # no parse yet: every canton is missing (any other error, e.g. a file, is raised)
+        cdirs = []
     for cdir in sorted(p for p in cdirs if p.is_dir() and (not only or p.name in only)):
         stats = per_canton.setdefault(cdir.name, Counter())
         for f in sorted(cdir.glob("*.json")):
