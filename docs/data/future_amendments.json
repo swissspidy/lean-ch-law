@@ -151,6 +151,7 @@
   ],
   "introduced_faults": [
     {
+      "id": "d6ac54bf48f2",
       "kind": "designationGap",
       "family": "numbering",
       "basis": "extracted",
@@ -170,6 +171,7 @@
       "review_note": "RTVV Art. 67b Abs. 2 (from 1.1.2027) has a combined placeholder 'a. und b. …' (DE/FR/IT) for the repealed tiers 1-2; the parser read only 'a'."
     },
     {
+      "id": "a61f2983b0d6",
       "kind": "duplicateDesignation",
       "family": "numbering",
       "basis": "extracted",
@@ -189,6 +191,7 @@
       "review_note": "DE future text of IdTVD-V Art. 61 Abs. 1 shows 'a. und b. …' repealed (AS 2026 638) yet still lists 'b. Support für das Hoduflu'; FR/IT correctly show a.-b. repealed."
     },
     {
+      "id": "6de6bb9ba306",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -208,6 +211,7 @@
       "review_note": "BPG Art. 32l Abs. 2 as rewritten by BG of 20.6.2025 (AS 2026 96) cites Art. 23 Abs. 2 Publica-Gesetz, which Annex Ziff. 3 of the same BG repeals (Art. 19-23) from 1.1.2027."
     },
     {
+      "id": "298714654fd7",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -227,6 +231,7 @@
       "review_note": "BPG Art. 32m Abs. 2 Bst. b (DE/FR/IT) still defines closed pensioner groups by Art. 23 Abs. 2 Publica-Gesetz, repealed from 1.1.2027 by Annex Ziff. 3 of BG of 20.6.2025 (AS 2026 96)."
     },
     {
+      "id": "655765098da8",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
@@ -246,6 +251,7 @@
       "review_note": "BPV Art. 10c Abs. 3 (DE/FR/IT) cites Art. 25 Abs. 2 Bst. c (place of work); V of 18.11.2026 (AS 2026 690) moved that list to Art. 25 Abs. 3, Abs. 2 has no letters."
     },
     {
+      "id": "ead7a3eba54e",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "extracted",
@@ -265,6 +271,7 @@
       "review_note": "New BPV Art. 63e Abs. 3 (AS 2026 101, DE/FR/IT) cites 'Abs. 1bis Bst. d', copied from old Art. 88f; the 'hohe Belastung' criterion is now Art. 63e Abs. 2 Bst. d."
     },
     {
+      "id": "05d865406410",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "extracted",
@@ -284,6 +291,7 @@
       "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
     },
     {
+      "id": "587fb3586cee",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "extracted",
@@ -303,6 +311,7 @@
       "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
     },
     {
+      "id": "8dd3ca304e5e",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "extracted",
@@ -322,6 +331,7 @@
       "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
     },
     {
+      "id": "030351a1c509",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "extracted",
@@ -341,6 +351,7 @@
       "review_note": "The cited PVO-ETH article is inserted with effect from 1 Jan 2027 by the ETH Board's amendment AS/RO/RU 2026 735 (Fedlex lists art_41c–41f and art_42a–42k among its impacts); the 2027 PVO-ETH consolidation is not yet published, so the check compared against the 2023 text."
     },
     {
+      "id": "744620bc6f82",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -360,6 +371,7 @@
       "review_note": "VUFB Art. 6 Abs. 1 Bst. e (DE/FR/IT) funds the support fund from fines under BPV Art. 99 Abs. 3 Bst. b; BPV Art. 99-100 are repealed from 1.1.2027 (AS 2026 690), no VUFB amendment scheduled."
     },
     {
+      "id": "78ef47bdcc2a",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -381,6 +393,7 @@
       "case": "CH-32"
     },
     {
+      "id": "7cb5ea9bfdf4",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -400,6 +413,7 @@
       "review_note": "CO2-V Art. 112 (DE/FR/IT) defines geothermal subsidy eligibility under Art. 34a CO2-Gesetz, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393); no CO2-V amendment in snapshot."
     },
     {
+      "id": "6da5da38aea0",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -419,6 +433,7 @@
       "review_note": "SVAV Art. 78 Abs. 2 treats a refund request under Art. 18 Abs. 1bis MinöStG as declaration; that provision is repealed from 1.1.2027 (AS 2026 393), leaving the rule dead."
     },
     {
+      "id": "5ebc168b8355",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
@@ -440,6 +455,7 @@
       "case": "CH-32"
     },
     {
+      "id": "1f7204fb4efe",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
@@ -459,6 +475,7 @@
       "review_note": "StromVV Art. 4 Abs. 3 Bst. e Ziff. 1bis (DE/FR/IT) cites minimum tariff in EnV Art. 12 Abs. 1bis; from 1.1.2027 it is EnV Art. 12a (AS 2026 298) and Art. 12 has no Abs. 1bis."
     },
     {
+      "id": "c18d2ad98ea6",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -480,6 +497,7 @@
       "case": "CH-32"
     },
     {
+      "id": "bf282b6c84fb",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -501,6 +519,7 @@
       "case": "CH-32"
     },
     {
+      "id": "a05f3dfe8b08",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -520,6 +539,7 @@
       "review_note": "ZDV Art. 98 Abs. 1 (amended elsewhere by AS 2026 614) still excludes federal institutions from Art. 47 ZDG (financial aid), which Entlastungspaket 2027 repeals from 1.1.2027."
     },
     {
+      "id": "b69113e1fa35",
       "kind": "refToInactive",
       "family": "reference",
       "basis": "proved",
@@ -539,6 +559,7 @@
       "review_note": "SR 824.095 Art. 4 Bst. f Ziff. 3, inserted by V of 19.6.2026 in force 1.1.2027 (AS 2026 392), covers 'Finanzhilfen nach Art. 47 ZDG', repealed the same day (AS 2026 393)."
     },
     {
+      "id": "3c7338effa1f",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
@@ -558,6 +579,7 @@
       "review_note": "KLV Art. 4 let. a (2027, DE/FR/IT) still bases the chiropractors' analyses on Art. 62 al. 1 let. b KVV, but from 1 Jan 2027 (AS/RO/RU 2026 725) KVV Art. 62 has no let. b in al. 1; the rule is now in Art. 62 al. 2 let. a."
     },
     {
+      "id": "b7898e314c9a",
       "kind": "danglingRef",
       "family": "reference",
       "basis": "proved",
@@ -577,6 +599,7 @@
       "review_note": "DZV Art. 57 Abs. 3 (DE/FR/IT) cites Abs. 1 Bst. d (other areas, 8 years); the 2027 version of Abs. 1 has only Bst. a-c, the 8-year category now being Bst. c."
     },
     {
+      "id": "a003d4877a30",
       "kind": "labelMarkupDefect",
       "family": "numbering",
       "basis": "extracted",
@@ -597,6 +620,7 @@
       "review": "editorial"
     },
     {
+      "id": "b61140635c41",
       "kind": "trilingualRefMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -616,6 +640,7 @@
       "review_note": "IAMV Art. 12 Abs. 1 future DE keeps the old text citing Art. 34 of the 2017 ordinance despite a footnote 'Fassung gemäss AS 2026 677'; FR/IT cite Art. 21 and the Art. 8 Abs. 1 condition of the 2026 ordinance."
     },
     {
+      "id": "6162f36cc87c",
       "kind": "trilingualRefMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -635,6 +660,7 @@
       "review_note": "BPV Art. 63d: FR says 'l’autorité compétente' without 'au sens de l’art. 2' found in DE/IT; same authority, stylistic omission."
     },
     {
+      "id": "25194a3ec99e",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -654,6 +680,7 @@
       "review_note": "V Mil Pers Art. 45: IT future consolidation shows 'Abrogato' footnote (RU 2026 449) but keeps the heading and full text; DE/FR show the article as repealed."
     },
     {
+      "id": "850f38214a41",
       "kind": "trilingualRefMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -675,6 +702,7 @@
       "case": "CH-29"
     },
     {
+      "id": "8826dde97e9b",
       "kind": "labelMarkupDefect",
       "family": "numbering",
       "basis": "extracted",
@@ -695,6 +723,7 @@
       "review": "editorial"
     },
     {
+      "id": "9bdf5e98ad7f",
       "kind": "labelMarkupDefect",
       "family": "numbering",
       "basis": "extracted",
@@ -715,6 +744,7 @@
       "review": "editorial"
     },
     {
+      "id": "e9af5ae113d4",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -734,6 +764,7 @@
       "review_note": "LSMV Art. 31: IT future consolidation shows 'Abrogato' footnote (RU 2026 469) but keeps heading and text on staggered construction subsidies; DE/FR show it repealed."
     },
     {
+      "id": "ccd498565c0f",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -753,6 +784,7 @@
       "review_note": "SR 414.205.7 future FR labels Art. 12bquater as 'Art. 12b' and puts misspelled 'quarter' in the heading ('quarterÉvaluation régulière'); text present."
     },
     {
+      "id": "ddff2ebf25a8",
       "kind": "trilingualSubMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -775,6 +807,7 @@
       "review_note": "HKSV Art. 8 Abs. 1 future IT lists only 4 items, dropping let. c (CO2 emissions and radioactive waste on the electricity label, added by RU 2024 702) present in DE/FR and today’s IT."
     },
     {
+      "id": "258650a32389",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -794,6 +827,7 @@
       "review_note": "HKSV future IT lacks Art. 9c (transitional rule for 2024 amendment, delivery year 2025) and mislabels 9b with 9c’s footnote; present in DE/FR and today’s IT."
     },
     {
+      "id": "31ffdfcb35de",
       "kind": "labelMarkupDefect",
       "family": "numbering",
       "basis": "extracted",
@@ -815,6 +849,7 @@
       "review": "editorial"
     },
     {
+      "id": "8627035a75e0",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -834,6 +869,7 @@
       "review_note": "GSchV 2028 FR consolidation omits Art. 41cquater (ecological design and maintenance of waters, AS 2025 450), present in DE/IT and in today’s FR."
     },
     {
+      "id": "848be8d90c2c",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -853,6 +889,7 @@
       "review_note": "GSchV 2028 FR consolidation omits Art. 41cter (preserving natural watercourse, AS 2025 450) and tags Art. 41d with the 41cter id; DE/IT and today’s FR have it."
     },
     {
+      "id": "75dba01de3ff",
       "kind": "trilingualSubMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -890,6 +927,7 @@
       "case": "CH-31"
     },
     {
+      "id": "62d0d55e0748",
       "kind": "trilingualRefMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -909,6 +947,7 @@
       "review_note": "VFB-SB Art. 8 Abs. 2 (from 2027) DE cites Art. 3 Abs. 1 of the PPh register ordinance (exam bodies); FR/IT cite Art. 4 Abs. 1 (training bodies), which fits."
     },
     {
+      "id": "9b1df778d5dd",
       "kind": "trilingualSubMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -936,6 +975,7 @@
       "review_note": "ZDV future IT XML merges Art. 31a into Art. 31 (heading 'Art. 31a' as a paragraph inside Art. 31); text of Art. 31a Abs. 1-5 is present."
     },
     {
+      "id": "90e6444ccd83",
       "kind": "trilingualArtMissing",
       "family": "parity",
       "basis": "extracted",
@@ -955,6 +995,7 @@
       "review_note": "Same root cause as U033: ZDV future IT has no separate Art. 31a element; its text sits inside Art. 31, so Art. 31a appears missing."
     },
     {
+      "id": "1bfb44435132",
       "kind": "trilingualRefMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -976,6 +1017,7 @@
       "case": "CH-30"
     },
     {
+      "id": "2bac268390a0",
       "kind": "trilingualNumMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -995,6 +1037,7 @@
       "review_note": "ELG Art. 10 Abs. 1 Bst. b Ziff. 2 as consolidated for 1 Jan 2027: the rent maximum added for a fourth person in region 2 is CHF 2220 in DE/FR but 2200 in IT (region 1 2340 and region 3 1800 match). RU 2026 434 does not amend Ziff. 2, and the IT footnotes name no other source for the new amounts, so where the IT figure comes from was not traced. Live text (CHF 2160) matches in all three languages."
     },
     {
+      "id": "a72963d5544c",
       "kind": "labelMarkupDefect",
       "family": "numbering",
       "basis": "extracted",
@@ -1017,6 +1060,7 @@
       "review": "editorial"
     },
     {
+      "id": "85dd13cc825b",
       "kind": "trilingualSubMismatch",
       "family": "parity",
       "basis": "extracted",
@@ -1040,6 +1084,7 @@
       "review_note": "Duplicate of U001: future DE IdTVD-V Art. 61 Abs. 1 Bst. b 'Support für das Hoduflu' remains though 'a. und b.' are repealed (AS 2026 638); FR/IT omit it."
     },
     {
+      "id": "166d81135de8",
       "kind": "brokenIngress",
       "family": "outdated",
       "basis": "mechanical",
@@ -1059,6 +1104,7 @@
       "review_note": "IAMV Ingress cites BPG Art. 27 Abs. 5 und 6; Abs. 6 (retrieval procedure) is repealed from 1.1.2027 by BG of 20.6.2025 (AS 2026 96)."
     },
     {
+      "id": "89c0d733c120",
       "kind": "punctuation",
       "family": "wording",
       "basis": "extracted",
@@ -1076,6 +1122,7 @@
       "review": "editorial"
     },
     {
+      "id": "041c48f6071e",
       "kind": "brokenIngress",
       "family": "outdated",
       "basis": "mechanical",
@@ -1095,6 +1142,7 @@
       "review_note": "PDV-ETH Ingress cites BPG Art. 27 Abs. 5 und 6; Abs. 6 is repealed from 1.1.2027 by BG of 20.6.2025 (AS 2026 96)."
     },
     {
+      "id": "dcee1e601e1b",
       "kind": "brokenIngress",
       "family": "outdated",
       "basis": "mechanical",
@@ -1114,6 +1162,7 @@
       "review_note": "Inkraftsetzungsverordnung BPG für die Post rests on BPG Art. 39 Abs. 3 (continued Beamtengesetz rules), repealed from 1.1.2027 (AS 2026 96); its Art. 2 keeps BtG articles alive."
     },
     {
+      "id": "5fd197f7f22c",
       "kind": "brokenIngress",
       "family": "outdated",
       "basis": "mechanical",

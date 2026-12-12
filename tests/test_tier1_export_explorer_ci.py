@@ -180,6 +180,46 @@ def test_f16_faults_csv_has_dst_sr_art_eid_fedlex_url_and_row_parity(faults_csv_
     )
 
 
+def _export_results_module(repo_root: Path):
+    sys.path.insert(0, str(repo_root / "tools"))
+    try:
+        import export_results
+    finally:
+        sys.path.pop(0)
+    return export_results
+
+
+def test_f16_finding_ids_are_stable_unique_and_match_csv(repo_root, faults_csv_rows, faults_public):
+    """F16: every finding has a unique id, first in faults.csv, recomputable from the finding itself and in the
+    same row order as faults.json, so others can cite a finding by id instead of by line."""
+    er = _export_results_module(repo_root)
+    header, rows = faults_csv_rows
+    assert header[0] == "id", f"results/faults.csv must start with the id column; header={header}"
+    ids = [f["id"] for f in faults_public]
+    assert len(set(ids)) == len(ids), "finding ids in results/faults.json must be unique"
+    assert [r["id"] for r in rows] == ids, "results/faults.csv ids must match results/faults.json row for row"
+    for f in faults_public:
+        assert f["id"] == er.finding_id(f), f"{f['site']}: id {f['id']} is not finding_id() of the finding"
+
+
+def test_f16_finding_id_ignores_review_and_position(repo_root):
+    """F16: a finding's id changes with what the detector found, never with its review or report position."""
+    er = _export_results_module(repo_root)
+    base = {"family": "reference", "kind": "refToInactive", "sr": "120.52", "site": "SR 120.52 Art. 6 Abs. 1",
+            "detail": "Cites 'Artikel 13 BWIS'"}
+    reviewed = dict(base, review="confirmed", significance="minor", review_note="note", rechecked=True, quote="q")
+    assert er.finding_id(base) == er.finding_id(reviewed)
+    assert er.finding_id(base) != er.finding_id(dict(base, detail="Cites 'Artikel 14 BWIS'"))
+    other = dict(base, site="SR 120.52 Art. 7")
+    a, b = [dict(base), dict(other)], [dict(other), dict(base)]
+    er.assign_ids(a)
+    er.assign_ids(b)
+    assert {f["site"]: f["id"] for f in a} == {f["site"]: f["id"] for f in b}
+    assert all(next(iter(f)) == "id" for f in a)
+    with pytest.raises(AssertionError, match="collides"):
+        er.assign_ids([dict(base), dict(base)])
+
+
 def test_f16_featured_includes_new_semantic_smoking_guns(featured_data):
     """F16: Featured showcase includes newly verified smoking guns (MStG 162, SSG 151a, AromenV 4)."""
     assert len(featured_data) > 0, "results/featured.json must not be empty"

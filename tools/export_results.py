@@ -2,6 +2,7 @@
 """Export clean CSV/JSON results and curated second-pass verified Swiss federal law findings."""
 
 import csv
+import hashlib
 import json
 import os
 import tempfile
@@ -34,6 +35,27 @@ REVIEW_TIERS = HAND_VERDICTS + ("editorial", "lead")
 
 def fault_key(f: dict) -> tuple[str, str, str]:
     return (f["kind"], f["site"], f.get("detail", ""))
+
+
+def finding_id(f: dict) -> str:
+    """A stable id for a finding, for others to cite it by: a short hash of what the detector found (family, kind,
+    citing SR, site and detail), never of its review or its position in the report. It stays the same when findings
+    are added, removed or reordered and when a verdict or note changes; it changes only when the detector reports
+    the finding differently."""
+    key = "\x1f".join((f.get("family", ""), f["kind"], f.get("sr", ""), f["site"], f.get("detail", "")))
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
+
+
+def assign_ids(findings: list[dict]) -> None:
+    """Set f['id'] on every finding, first among its keys, and fail on a collision rather than publish two findings
+    under one id."""
+    seen: dict[str, str] = {}
+    for i, f in enumerate(findings):
+        fid = finding_id(f)
+        assert fid not in seen, f"finding id {fid} collides: {seen[fid]!r} and {f['site']!r}"
+        seen[fid] = f["site"]
+        f.pop("id", None)
+        findings[i] = {"id": fid, **f}
 
 
 def review_tier(f: dict, resolved_keys: set[tuple[str, str, str]]) -> str:
@@ -121,6 +143,7 @@ def main():
         auto = review_tier(f, resolved_keys)
         case_id = live_cases.get(f["site"])
         apply_review(f, auto, hand.get(("live",) + fault_key(f)), case_id)
+    assign_ids(raw)
     summary["by_review"] = {t: sum(f["review"] == t for f in raw) for t in REVIEW_TIERS}
     by_kind: dict[str, dict[str, int]] = {}
     for f in raw:
@@ -141,6 +164,7 @@ def main():
             auto = "editorial" if f["kind"] in EDITORIAL_KINDS else "lead"
             case_id = upcoming_cases.get(f["site"])
             apply_review(f, auto, hand.get(("upcoming",) + fault_key(f)), case_id)
+        assign_ids(intro)
         future["introduced_by_review"] = {
             t: sum(f["review"] == t for f in intro) for t in REVIEW_TIERS
         }
@@ -153,7 +177,7 @@ def main():
     with (ROOT / "results/faults.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(
             fh,
-            fieldnames=["review", "significance", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote", "rechecked"],
+            fieldnames=["id", "review", "significance", "review_note", "family", "kind", "basis", "sr", "dst_sr", "abbr", "art_eid", "site", "fedlex_url", "detail", "quote", "rechecked"],
         )
         w.writeheader()
         for f in raw:
