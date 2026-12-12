@@ -102,7 +102,10 @@ def parse_act(raw: dict, canton: str) -> dict | None:
         if kind == "title":
             heading = _de(node.get("text"))
             trans = trans or bool(TRANSITIONAL_RE.search(heading))
-            final = final or bool(TRANSITIONAL_RE.search(heading) and FINAL_PROVISIONS_RE.search(heading))
+            if TRANSITIONAL_RE.search(heading):
+                # 'Schluss- und Übergangsbestimmungen' may hold standing rules; an inner 'Übergangsbestimmungen'
+                # is transitional only, so the exception for standing rules no longer applies below it
+                final = bool(FINAL_PROVISIONS_RE.search(heading))
             if MARKER_RE.search(h):
                 units.append({"site": art or "Titel", "text": plain(h), "transitional": trans})
         elif kind == "article":

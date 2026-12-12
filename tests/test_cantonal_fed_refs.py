@@ -552,6 +552,8 @@ def test_range_exemption_applies_per_occurrence(fed):
     ("selon l'art. 2 ss de la LT⟦fn:1⟧", "fr", True),        # plural: Art. 2 and the ones after it
     ("ai sensi dell'art. 2 segg. della LT⟦fn:1⟧", "it", True),
     ("ai sensi dell'art. 2 seg. della LT⟦fn:1⟧", "it", True),  # singular: Art. 2 and 3 (3 in force)
+    ("selon l'art. 2 s. de la LT⟦fn:1⟧", "fr", True),
+    ("selon l'art. 2 de la LT⟦fn:1⟧", "fr", False),
 ])
 def test_romance_suffix_spans(fed, text, lang, exempt):
     """'ss' and 'segg.' play the part of 'ff.'; 'seg.' that of 'f.' (review)."""
@@ -599,5 +601,47 @@ def test_article_under_transitional_only_title_stays_transitional():
         {"type": "title", "number": {"de": "6."}, "text": {"de": "Übergangsbestimmungen"},
          "html_content": {"de": "<div>6.</div>"}, "children": [
              _article("§ 12", "Hängige Strafverfahren", [_para("1", "Es gilt das bisherige Recht.")])]}])
+    act = pl.parse_act(raw, "XX")
+    assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == {"§ 12 Abs. 1": True}
+
+
+# --- fourth review round ---------------------------------------------------------------------------------
+
+def test_paragraph_range_is_not_an_article_range(fed):
+    """'art. 3, al. 1 à 2' names paragraphs 1 and 2 of Art. 3, not Art. 2; 'art. 2 à 3' stays an article
+    range (review)."""
+    assert _run("selon l'art. 3, al. 1 à 2 de la LT⟦fn:1⟧", {"1": "SR 999.1"}, fed, "fr")[0] == []
+    assert _run("selon l'art. 3, al. 1 – 2 de la LT⟦fn:1⟧", {"1": "SR 999.1"}, fed, "fr")[0] == []
+    g = cf.attributed_groups("selon l'art. 2 à 3 de la LT", cf.FR)
+    assert [t[0] for t in cf.item_targets(g[0].group(1), cf.FR)] == ["2", "3"]
+
+
+def test_multi_act_footnote_does_not_own_the_next_citation(fed):
+    """A previous footnote naming several acts cannot own 'insbesondere Art. 2 des Testgesetzes' (review)."""
+    text = "Die Regelung gilt⟦fn:0⟧, insbesondere Art. 2 des Testgesetzes⟦fn:1⟧"
+    assert _run(text, {"0": "SR 999.2; SR 999.3", "1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+
+
+def test_malformed_receipt_does_not_hide_the_other(tmp_path):
+    raw, other = tmp_path / "raw" / "_fetch.json", tmp_path / "raw_other" / "_fetch.json"
+    raw.parent.mkdir()
+    other.parent.mkdir()
+    other.write_text(json.dumps({"cantons": [{"canton": "VD", "finished_at": "t", "complete": True}]}))
+    for bad in ("[]", '{"cantons": [1, {"complete": true}]}', '{"cantons": null}'):
+        raw.write_text(bad)
+        assert cf.fetch_records([raw, other], ["AG", "VD"]) == {
+            "AG": {"fetched_at": "", "complete": False}, "VD": {"fetched_at": "t", "complete": True}}
+
+
+def test_nested_transitional_title_resets_the_standing_rule_exception():
+    """'Schluss- und Übergangsbestimmungen' > 'Übergangsbestimmungen' > '§ 12 Hängige Strafverfahren': the inner
+    title is transitional only, so § 12 stays transitional (review)."""
+    inner = {"type": "title", "number": {"de": "6.1"}, "text": {"de": "Übergangsbestimmungen"},
+             "html_content": {"de": "<div>6.1</div>"}, "children": [
+                 _article("§ 12", "Hängige Strafverfahren", [_para("1", "Es gilt das bisherige Recht.")])]}
+    raw = _raw_act("", [], {}, titles=[
+        {"type": "title", "number": {"de": "6."}, "text": {"de": "Schluss- und Übergangsbestimmungen"},
+         "html_content": {"de": "<div>6.</div>"}, "children": [inner]}])
     act = pl.parse_act(raw, "XX")
     assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == {"§ 12 Abs. 1": True}

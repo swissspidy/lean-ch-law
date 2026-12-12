@@ -818,3 +818,72 @@ def test_bad_sidecar_fails_only_its_act(tmp_path, monkeypatch, capsys):
     assert pco.main() == 1
     assert (tmp_path / "cantonal" / "parsed" / "NE" / "2.json").exists()
     assert "1.meta.json" in capsys.readouterr().err
+
+
+# --- fourth review round ---------------------------------------------------------------------------------
+
+def test_throttle_releases_the_host_lock_when_waiting_fails(monkeypatch):
+    th = fco.Throttle(1.0)
+    th.done("h", th.wait("h"))
+    monkeypatch.setattr(fco.time, "sleep", lambda s: (_ for _ in ()).throw(OverflowError("sleep length")))
+    with pytest.raises(OverflowError):
+        th.wait("h")
+    assert th._host_locks["h"].acquire(blocking=False)  # another worker can still take the host
+
+
+def test_fetch_main_rejects_a_non_finite_delay(tmp_path, monkeypatch):
+    for bad in ("inf", "nan", "-1"):
+        monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", "TI", "--delay", bad])
+        with pytest.raises(SystemExit):
+            fco.main()
+    assert not (tmp_path / "cantonal").exists()
+
+
+def test_non_object_sidecar_is_a_cache_miss(tmp_path):
+    (tmp_path / "a.meta.json").write_text("[1]")
+    (tmp_path / "b.meta.json").write_text('{"version": 1}')
+    assert fco.read_meta(tmp_path / "a.meta.json") is None
+    assert fco.read_meta(tmp_path / "b.meta.json") == {"version": 1}
+
+
+def test_vd_version_without_html_id_fails():
+    http = _FakeHttp({"CONSOLIDE": [{"versionType": "ACTUELLE", "htmlId": None}]})
+    with pytest.raises(ValueError):
+        fco.fetch_vd_act(http, {"vd_id": "1", "sn": "1.1", "title": "T"})
+
+
+def test_interrupted_body_write_is_not_a_cache_hit(tmp_path, monkeypatch):
+    """The sidecar goes before the body is replaced: a write stopped in between leaves no sidecar, so the
+    next run fetches the act again instead of taking the new body for the old version (review)."""
+    out = tmp_path / "BE"
+    out.mkdir()
+    index = {"texts_of_law": [{"systematic_number": "1.1", "title": "T", "structured_document_id": 7}]}
+    http = _FakeHttp({"lightweight_index": index, "show_as_json":
+                      {"text_of_law": {"systematic_number": "1.1", "selected_version": {"structured_document_id": 6}}}})
+    fco.fetch_lexwork_canton(http, "BE", out, None, {"listed": 0, "cached": 0, "fetched": 0, "failed": []})
+    assert (out / "1.1.meta.json").exists()
+
+    real = fco.write_atomic
+
+    def stop(path, data):  # the run is stopped while it replaces the act's body
+        if path.name == "1.1.json":
+            raise KeyboardInterrupt
+        real(path, data)
+    monkeypatch.setattr(fco, "write_atomic", stop)
+    with pytest.raises(KeyboardInterrupt):
+        fco.fetch_lexwork_canton(http, "BE", out, None, {"listed": 0, "cached": 0, "fetched": 0, "failed": []})
+    assert not (out / "1.1.meta.json").exists()
+
+
+def test_checker_without_parsed_root_lists_every_canton_missing(tmp_path, monkeypatch):
+    fed_dir = tmp_path / "fed"
+    (fed_dir / "parsed" / "de").mkdir(parents=True)
+    (fed_dir / "catalog.json").write_text(json.dumps({
+        "ref_date": "2026-01-01", "active_by_sr": {}, "repealed_only_srs": [],
+        "not_yet_in_force_srs": [], "other_known_srs": []}))
+    out = tmp_path / "out.json"
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path / "data"), "--federal-data-dir", str(fed_dir),
+                                     "--out", str(out), "--cantons", "other"])
+    assert cf.main() == 0
+    res = json.loads(out.read_text())
+    assert sorted(res["by_canton"]) == sorted(cf.OTHER_CANTONS) and res["cantonal_fetch_complete"] is False

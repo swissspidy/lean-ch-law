@@ -13690,5 +13690,29 @@
     "text": "Ersatzabgaben im Sinne von Art. 8 des Bundesgesetzes über den Wald vom 4. Oktober 1991 (WaG)"
    }
   ]
+ },
+ {
+  "id": "CT-1124b0e801",
+  "kind": "cantonalRefToInactive",
+  "site": "JU 325.1 Art. 11 al. 4",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 11 al. 4 declares 'l'article 36, alinéas 3 à 5, du Code pénal suisse' applicable to an unpaid communal fine. Art. 36 CP now has only al. 1 and 2 (substitute custodial sentence, decided by the court for a fine imposed by an administrative authority); al. 3 to 5 are repealed. The same paragraph already cites the live art. 36 al. 2 CP, so the 'pour le surplus' sentence refers to nothing and can be dropped. Found once the checker read 'alinéas 3 à 5' as a range of paragraphs instead of an article range.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "325.1",
+    "unit": "Art. 11 al. 4",
+    "text": "Pour le surplus, l'article 36, alinéas 3 à 5, du Code pénal suisse"
+   },
+   {
+    "source": "federal",
+    "sr": "311.0",
+    "eid": "art_36",
+    "text": "Wurde die Geldstrafe durch eine Verwaltungsbehörde verhängt, so entscheidet das Gericht über die Ersatzfreiheitsstrafe."
+   }
+  ]
  }
 ]

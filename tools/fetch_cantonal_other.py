@@ -34,6 +34,7 @@ import argparse
 import concurrent.futures as cf
 import html as htmlmod
 import json
+import math
 import re
 import sys
 import threading
@@ -77,10 +78,14 @@ class Throttle:
         with self._lock:
             lk = self._host_locks.setdefault(host, threading.Lock())
         lk.acquire()
-        gap = max(self.delay, HOST_DELAY.get(host, 0.0))
-        pause = self._last.get(host, 0.0) + gap - time.monotonic()
-        if pause > 0:
-            time.sleep(pause)
+        try:
+            gap = max(self.delay, HOST_DELAY.get(host, 0.0))
+            pause = self._last.get(host, 0.0) + gap - time.monotonic()
+            if pause > 0:
+                time.sleep(pause)
+        except BaseException:
+            lk.release()  # the caller gets no lock to release: the other workers must not wait for ever
+            raise
         return lk
 
     def done(self, host: str, lk: threading.Lock) -> None:
@@ -215,9 +220,10 @@ def public_link(canton: str, platform: str, act: dict, lang: str) -> str:
 
 def read_meta(path: Path) -> dict | None:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        meta = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    return meta if isinstance(meta, dict) else None
 
 
 def write_json(path: Path, obj) -> None:
@@ -265,6 +271,7 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
             # the version actually downloaded, not the index's: a response with another one is fetched again
             # next time; one without a selected version is a failure and the cached files stay
             got = check_response(json.loads(data), sn)
+            meta_path.unlink(missing_ok=True)  # until the new sidecar is written, the body is not a cache hit
             write_atomic(raw_path, data)
             write_json(meta_path, {"platform": "lexwork", "canton": canton, "sn": sn, "title": a.get("title", ""),
                                    "lang": "de", "url": url, "raw": raw_path.name,
@@ -286,6 +293,8 @@ def fetch_vd_act(http: Http, act: dict) -> tuple[str, bytes | None, dict]:
     if not cur:
         raise ValueError("no version in force")
     v = cur[0]
+    if not v.get("htmlId"):
+        raise ValueError("current version has no htmlId")
     extra = {"date_of_decision": v.get("dateAdoption") or "", "version_dates": v.get("versionDateMiseEnVigueur") or "",
              "title": v.get("titre") or act["title"]}
     return v["htmlId"], None, extra
@@ -343,6 +352,7 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
                     continue
                 data = http.get(url)
                 check_payload(data, ext, platform)
+                meta_path.unlink(missing_ok=True)  # until the new sidecar is written, the body is not a cache hit
                 write_atomic(raw_path, data)
                 meta = {"platform": platform, "canton": canton, "sn": a["sn"], "title": a["title"], "abbr": a.get("abbr", ""),
                         "lang": lang, "url": url, "link": public_link(canton, platform, a, lang), "raw": raw_path.name,
@@ -375,6 +385,8 @@ def main() -> int:
     ap.add_argument("--refresh", action="store_true",
                     help="download again acts whose platform gives no version key (PDF and HTML copies)")
     args = ap.parse_args()
+    if not math.isfinite(args.delay) or args.delay < 0:
+        ap.error("--delay must be a finite number of seconds, at least 0")
 
     cantons = list(dict.fromkeys(c.strip().upper() for c in args.cantons.split(",") if c.strip()))  # one worker each
     if not cantons:

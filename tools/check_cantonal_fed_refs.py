@@ -195,9 +195,12 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
     subunit = rf"(?:{sub})"
     # no lone letter after a space: 'art. 3 e 36' is articles 3 and 36
     num = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?(?![\w])"
-    sub_re = rf"(?:\s*,?\s*{subunit}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w]))*"
+    sub_val = rf"(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])"
+    # 'al. 1 à 2' is a range of paragraphs, not of articles: a range right after a subdivision value stays in it
+    sub_re = rf"(?:\s*,?\s*{subunit}\s*{sub_val}(?:\s*(?:–|-|{range_word}\s+)\s*{sub_val})?)*"
     rng = rf"(?:–|-|{range_word}\s+(?:l'|l’)?(?:{art})?\s*(?=\d))"
-    item = rf"{num}{sub_re}(?:\s*{rng}\s*{num}{sub_re})?(?:\s*(?:ss|segg?)\.?(?![\w]))?"
+    suffix = r"(?:ss\.?|segg?\.?|s\.)(?![\w])"  # 'ss', 'segg.' (plural); 's.', 'seg.' (the next article)
+    item = rf"{num}{sub_re}(?:\s*{rng}\s*{num}{sub_re})?(?:\s*{suffix})?"
     # an ordinal after a comma is a paragraph, not an article: 'art. 93, 2e al.', 'article 83, 1er alinéa'
     # ('art. 24e al. 5' is Art. 24e)
     conn_re = (rf"\s*(?:,|{conn})\s*(?:(?:l'|l’|les\s+|gli\s+|agli\s+)?(?:{art})\s*)?"
@@ -206,7 +209,7 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
     upper = "A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒ"
     return Grammar(
         group_re=re.compile(rf"(?<![\w])(?:{art})\s*({item}(?:{conn_re}{item})*)"),
-        item_re=re.compile(rf"({num})({sub_re})(?:\s*{rng}\s*({num})({sub_re}))?(\s*(?:ss|segg?)\.?(?![\w]))?"),
+        item_re=re.compile(rf"({num})({sub_re})(?:\s*{rng}\s*({num})({sub_re}))?(\s*{suffix})?"),
         sub_part_re=re.compile(rf"{subunit}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])"),
         restart_re=re.compile(rf"(?:{art})\s*$"),
         cut_label=cut,
@@ -610,7 +613,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             prev_marker = prev_names_act
             clause, prev_end = text[prev_end:m.start()], m.end()
             fn = parse_sr_footnote(fns.get(m.group(1), ""))
-            prev_names_act = fn is not None
+            prev_names_act = fn is not None and fn != "multi"
             if fn is None:
                 continue
             if fn == "multi":
@@ -695,9 +698,12 @@ def fetch_records(meta_path: Path | list[Path], cantons) -> dict[str, dict]:
     recs = {}
     for path in [meta_path] if isinstance(meta_path, Path) else meta_path:
         try:
-            recs |= {r["canton"]: r for r in json.loads(path.read_text(encoding="utf-8")).get("cantons", [])}
+            meta = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            pass
+            continue
+        rows = meta.get("cantons") if isinstance(meta, dict) else None
+        # a malformed receipt is skipped (its cantons stay incomplete) without hiding the other one
+        recs |= {r["canton"]: r for r in rows or [] if isinstance(r, dict) and isinstance(r.get("canton"), str)}
     return {c: {"fetched_at": recs.get(c, {}).get("finished_at", ""),
                 "complete": bool(recs.get(c, {}).get("complete"))} for c in cantons}
 
@@ -731,7 +737,8 @@ def main() -> int:
     parsed_root = data_dir / "cantonal" / "parsed"
     findings: list[dict] = []
     per_canton: dict[str, Counter] = {}
-    for cdir in sorted(p for p in parsed_root.iterdir() if p.is_dir() and (not only or p.name in only)):
+    cdirs = parsed_root.iterdir() if parsed_root.is_dir() else []  # no parse yet: every canton is missing
+    for cdir in sorted(p for p in cdirs if p.is_dir() and (not only or p.name in only)):
         stats = per_canton.setdefault(cdir.name, Counter())
         for f in sorted(cdir.glob("*.json")):
             act = json.loads(f.read_text(encoding="utf-8"))
