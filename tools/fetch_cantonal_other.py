@@ -259,8 +259,8 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"
         try:
             data = http.get(url, "application/json")
-            # the version actually downloaded, not the index's: a response without a selected version (None)
-            # or with another one is fetched again next time, when the index still lists its version
+            # the version actually downloaded, not the index's: a response with another one is fetched again
+            # next time; one without a selected version is a failure and the cached files stay
             got = check_response(json.loads(data), sn)
             write_atomic(raw_path, data)
             write_json(meta_path, {"platform": "lexwork", "canton": canton, "sn": sn, "title": a.get("title", ""),

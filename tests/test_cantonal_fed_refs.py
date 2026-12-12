@@ -373,7 +373,9 @@ def test_parenthetical_clause_naming_another_act_is_not_a_title():
 
 
 @pytest.mark.parametrize("raw", [{}, {"text_of_law": None}, {"text_of_law": []}, [],
-                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": []}}])
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": []}},
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": None}},
+                                 {"text_of_law": {"systematic_number": "100.1", "selected_version": {}}}])
 def test_malformed_response_is_a_value_error(raw):
     with pytest.raises(ValueError):
         fc.check_response(raw, "100.1")

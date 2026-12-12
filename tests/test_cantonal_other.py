@@ -763,18 +763,26 @@ def test_empty_listing_keeps_the_cache(tmp_path):
 
 
 def test_lexwork_records_the_downloaded_version(tmp_path):
-    """The sidecar records the version in the response, not the index's: a response without a selected
-    version is fetched again next time (review)."""
+    """The sidecar records the version in the response, not the index's: a response with another version is
+    fetched again next time. A response without a selected version fails the act and keeps the cached
+    files (review)."""
     out = tmp_path / "BE"
     out.mkdir()
     index = {"texts_of_law": [{"systematic_number": "1.1", "title": "T", "structured_document_id": 7}]}
-    resp = {"text_of_law": {"systematic_number": "1.1", "selected_version": None}}
+    resp = {"text_of_law": {"systematic_number": "1.1", "selected_version": {"structured_document_id": 6}}}
     http = _FakeHttp({"lightweight_index": index, "show_as_json": resp})
     stats = {"listed": 0, "cached": 0, "fetched": 0, "failed": []}
     fco.fetch_lexwork_canton(http, "BE", out, None, stats)
-    assert json.loads((out / "1.1.meta.json").read_text())["version"] is None
+    assert json.loads((out / "1.1.meta.json").read_text())["version"] == 6
     fco.fetch_lexwork_canton(http, "BE", out, None, stats)
-    assert stats["fetched"] == 2 and stats["cached"] == 0
+    assert stats["fetched"] == 2 and stats["cached"] == 0 and stats["failed"] == []
+    kept = (out / "1.1.json").read_bytes()
+    http.routes["show_as_json"] = {"text_of_law": {"systematic_number": "1.1", "selected_version": None}}
+    stats = {"listed": 0, "cached": 0, "fetched": 0, "failed": []}
+    fco.fetch_lexwork_canton(http, "BE", out, None, stats)
+    assert stats["fetched"] == 0 and [sn for sn, _ in stats["failed"]] == ["1.1"]
+    assert (out / "1.1.json").read_bytes() == kept
+    assert json.loads((out / "1.1.meta.json").read_text())["version"] == 6
 
 
 def test_fetch_main_rejects_empty_selection_and_dedupes(tmp_path, monkeypatch):
