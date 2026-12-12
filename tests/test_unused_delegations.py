@@ -264,6 +264,11 @@ def test_bare_to_lettered_article_range_and_die_ausfuehrung():
                            _art("30", "Der Bundesrat erlässt die Bestimmungen über die Ausführung dieses Gesetzes.")])
     pre2 = "Der Schweizerische Bundesrat, gestützt auf Artikel 30 des Veloweggesetzes (VWG), verordnet:"
     assert _sites([law2, _ord("11.1", pre2)]) == []
+    # A trailing subject restriction must NOT grant statute-wide coverage.
+    law3 = _statute("12", [_art("19", ORDER),
+                           _art("30", "Der Bundesrat erlässt die Bestimmungen über die Ausführung "
+                                      "dieses Gesetzes im Bereich der Gebühren.")])
+    assert _sites([law3, _ord("12.1", pre2)]) == [("delegationUncited", "SR 12 Art. 19")]
 
 
 def test_constitution_body_citation_does_not_satisfy_delegation():

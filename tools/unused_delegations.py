@@ -58,8 +58,13 @@ GENERAL_RE = re.compile(
 )
 # "Ausführungsbestimmungen zu Artikel 5" / "… über die Gebühren" implement one subject, not the statute.
 # "… zu diesem Gesetz" / "… über den Vollzug dieses Gesetzes" still name the whole statute.
-SCOPED_RE = re.compile(r"(?:bestimmungen|vorschriften)\s+(?:zu|zum|zur|über|betreffend|für)\b"
-                       r"(?!\s+(?:(?:den|die|das)\s+(?:Vollzug|Ausführung|Durchführung)\s+)?(?:diesem|dieses)\s+Gesetz)")
+SCOPED_RE = re.compile(
+    r"(?:bestimmungen|vorschriften)\s+(?:zu|zum|zur|über|betreffend|für)\b"
+    r"(?!\s+(?:(?:den|die|das)\s+(?:Vollzug|Ausführung|Durchführung)\s+)?(?:diesem|dieses)\s+Gesetz(?:es)?\b)"
+    r"|\b(?:diesem|dieses)\s+Gesetz(?:es)?\s+"
+    r"(?:im\s+Bereich|auf\s+dem\s+Gebiet|in\s+Bezug\s+auf|hinsichtlich|betreffend|bezüglich|für|zu\s+Artikel|nach\s+Artikel)\b",
+    re.IGNORECASE,
+)
 
 
 def general_clauses(doc: dict) -> set[str]:
