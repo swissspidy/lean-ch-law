@@ -740,8 +740,8 @@ def main() -> int:
                 stats["acts_without_text"] += 1
                 continue
             findings.extend(check_act(act, fed, stats))
-    # a requested canton with no parsed acts is reported, and incomplete, rather than left out
-    missing = sorted(set(only) - set(per_canton))
+    # a requested canton with no parsed acts (no directory, or an empty one) is reported, and incomplete, rather than left out
+    missing = sorted(c for c in only if not per_canton.get(c, {}).get("acts"))
     for c in missing:
         per_canton[c] = Counter()
     findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"]))

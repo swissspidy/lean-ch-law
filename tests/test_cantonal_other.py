@@ -675,6 +675,17 @@ def test_main_canton_filter(tmp_path, monkeypatch):
     assert cf.main() == 0
     res = json.loads(out.read_text())
     assert res["by_canton"]["BE"]["complete"] is False and res["cantonal_fetch_complete"] is False
+    # an empty parsed directory (a failed parse) with a complete fetch receipt is still incomplete
+    (tmp_path / "data" / "cantonal" / "parsed" / "BE").mkdir()
+    raw_other = tmp_path / "data" / "cantonal" / "raw_other"
+    raw_other.mkdir()
+    (raw_other / "_fetch.json").write_text(json.dumps({"cantons": [
+        {"canton": "NE", "finished_at": "2026-01-01", "complete": True},
+        {"canton": "BE", "finished_at": "2026-01-01", "complete": True}]}))
+    assert cf.main() == 0
+    res = json.loads(out.read_text())
+    assert res["by_canton"]["NE"]["complete"] is True
+    assert res["by_canton"]["BE"]["complete"] is False and res["cantonal_fetch_complete"] is False
 
 
 def test_main_default_is_lexwork_only(tmp_path, monkeypatch):
