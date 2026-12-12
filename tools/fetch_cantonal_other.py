@@ -224,12 +224,15 @@ def write_json(path: Path, obj) -> None:
     write_atomic(path, json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8"))
 
 
-def check_payload(data: bytes, ext: str) -> None:
+def check_payload(data: bytes, ext: str, platform: str = "") -> None:
     """Store only what looks like the expected kind of file (an error page is not an act)."""
     if ext == ".pdf" and not data.startswith(b"%PDF"):
         raise ValueError("response is not a PDF")
     if ext == ".html" and b"<" not in data[:2000]:
         raise ValueError("response is not HTML")
+    # VD serves Akoma Ntoso markup: a maintenance page with HTTP 200 must not be cached under the act's version
+    if platform == "vd_blv" and b"akn" not in data:
+        raise ValueError("response is not a VD act (no Akoma Ntoso markup)")
 
 
 def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, stats: dict) -> list[str]:
@@ -237,6 +240,8 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
     host = CANTONS[canton]["host"]
     index = http.json(f"https://{host}/api/de/texts_of_law/lightweight_index")
     acts = index_acts(index)
+    if not acts:
+        raise ValueError(f"{canton}: the LexWork index lists no acts")
     write_json(out / "_index.json", {"platform": "lexwork", "host": host, "acts": acts})
     if limit is not None:
         acts = acts[:limit]
@@ -254,11 +259,13 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"
         try:
             data = http.get(url, "application/json")
-            check_response(json.loads(data), sn)
+            # the version actually downloaded, not the index's: a response without a selected version (None)
+            # or with another one is fetched again next time, when the index still lists its version
+            got = check_response(json.loads(data), sn)
             write_atomic(raw_path, data)
             write_json(meta_path, {"platform": "lexwork", "canton": canton, "sn": sn, "title": a.get("title", ""),
                                    "lang": "de", "url": url, "raw": raw_path.name,
-                                   "version": a.get("structured_document_id"), "fetched_at": now_iso()})
+                                   "version": got, "fetched_at": now_iso()})
             stats["fetched"] += 1
         except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
             stats["failed"].append([sn, str(e)[:200]])
@@ -305,6 +312,8 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
             acts = ti_parse_list(http.get(f"{TI_BASE}/elenco-atti").decode("utf-8", "replace"))
         else:
             raise ValueError(platform)
+        if not acts:  # a maintenance page served with HTTP 200: keep the last good index and cache
+            raise ValueError(f"{canton}: the {platform} listing has no acts")
         write_json(out / "_index.json", {"platform": platform, "acts": acts})
         if limit is not None:
             acts = acts[:limit]
@@ -330,7 +339,7 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
                     stats["cached"] += 1
                     continue
                 data = http.get(url)
-                check_payload(data, ext)
+                check_payload(data, ext, platform)
                 write_atomic(raw_path, data)
                 meta = {"platform": platform, "canton": canton, "sn": a["sn"], "title": a["title"], "abbr": a.get("abbr", ""),
                         "lang": lang, "url": url, "link": public_link(canton, platform, a, lang), "raw": raw_path.name,

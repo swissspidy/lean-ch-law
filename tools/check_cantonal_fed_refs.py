@@ -716,10 +716,16 @@ def main() -> int:
                 stats["acts_without_text"] += 1
                 continue
             findings.extend(check_act(act, fed, stats))
+    # a requested canton with no parsed acts is reported, and incomplete, rather than left out
+    missing = sorted(set(only) - set(per_canton))
+    for c in missing:
+        per_canton[c] = Counter()
     findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"]))
     kinds = Counter(x["kind"] for x in findings)
     fetch = fetch_records([parsed_root.parent / "raw" / "_fetch.json", parsed_root.parent / "raw_other" / "_fetch.json"],
                           per_canton)
+    for c in missing:
+        fetch[c]["complete"] = False
     out = {
         "note": "Candidates from an automated check, not reviewed.",
         "federal_ref_date": fed.ref_date,
@@ -729,7 +735,7 @@ def main() -> int:
         "totals": dict(sum(per_canton.values(), Counter())),
         "by_kind": dict(sorted(kinds.items())),
         "by_canton": {c: dict(s) | fetch[c] | {"findings": sum(1 for x in findings if x["canton"] == c)}
-                      for c, s in per_canton.items()},
+                      for c, s in sorted(per_canton.items())},
         "findings": findings,
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

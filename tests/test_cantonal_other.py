@@ -667,6 +667,11 @@ def test_main_canton_filter(tmp_path, monkeypatch):
     assert cf.main() == 0
     res = json.loads(out.read_text())
     assert list(res["by_canton"]) == ["NE"] and res["by_kind"] == {"cantonalRefToInactiveAct": 1}
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path / "data"), "--federal-data-dir", str(fed_dir),
+                                     "--out", str(out), "--cantons", "ne,be"])
+    assert cf.main() == 0
+    res = json.loads(out.read_text())
+    assert res["by_canton"]["BE"]["complete"] is False and res["cantonal_fetch_complete"] is False
 
 
 def test_main_default_is_lexwork_only(tmp_path, monkeypatch):
@@ -687,7 +692,67 @@ def test_main_default_is_lexwork_only(tmp_path, monkeypatch):
         out = tmp_path / f"{sel}.json"
         monkeypatch.setattr("sys.argv", base + ["--out", str(out)] + (["--cantons", sel] if sel else []))
         assert cf.main() == 0
-        assert list(json.loads(out.read_text())["by_canton"]) == want
+        res = json.loads(out.read_text())
+        assert [c for c, s in res["by_canton"].items() if s.get("acts")] == want
+        if sel is None:
+            # a requested canton with no parsed acts is listed as incomplete: the run cannot claim full coverage
+            assert res["by_canton"]["AR"] == {"fetched_at": "", "complete": False, "findings": 0}
+            assert res["cantonal_fetch_complete"] is False
     monkeypatch.setattr("sys.argv", base + ["--cantons", "all"])
     with pytest.raises(SystemExit):
         cf.main()
+
+
+class _FakeHttp:
+    """Answers by URL substring; records the requests."""
+    def __init__(self, routes: dict):
+        self.routes, self.calls = routes, []
+
+    def _find(self, url):
+        self.calls.append(url)
+        for k, v in self.routes.items():
+            if k in url:
+                return v
+        raise AssertionError(f"unexpected request {url}")
+
+    def get(self, url, accept=None):
+        v = self._find(url)
+        return v if isinstance(v, bytes) else json.dumps(v).encode()
+
+    def json(self, url):
+        return self._find(url)
+
+
+def test_check_payload_rejects_vd_maintenance_page():
+    """A VD maintenance page served with HTTP 200 is HTML but not an act: it must not be cached (review)."""
+    with pytest.raises(ValueError):
+        fco.check_payload(b"<html><body>Maintenance en cours</body></html>", ".html", "vd_blv")
+    fco.check_payload(b'<div class="akn-article">Art. 1</div>', ".html", "vd_blv")
+    fco.check_payload(b"<html><body>NE act</body></html>", ".html", "word_htm")
+
+
+def test_empty_listing_keeps_the_cache(tmp_path):
+    """A listing with no acts (a maintenance page) fails the canton instead of pruning its cached acts."""
+    out = tmp_path / "TI"
+    out.mkdir()
+    (out / "1.1.html").write_text("<p>cached act</p>")
+    (out / "1.1.meta.json").write_text("{}")
+    http = _FakeHttp({"elenco-atti": b"<html>Manutenzione</html>"})
+    with pytest.raises(ValueError):
+        fco.fetch_canton(http, "TI", tmp_path, None, False)
+    assert (out / "1.1.html").exists() and not (out / "_index.json").exists()
+
+
+def test_lexwork_records_the_downloaded_version(tmp_path):
+    """The sidecar records the version in the response, not the index's: a response without a selected
+    version is fetched again next time (review)."""
+    out = tmp_path / "BE"
+    out.mkdir()
+    index = {"texts_of_law": [{"systematic_number": "1.1", "title": "T", "structured_document_id": 7}]}
+    resp = {"text_of_law": {"systematic_number": "1.1", "selected_version": None}}
+    http = _FakeHttp({"lightweight_index": index, "show_as_json": resp})
+    stats = {"listed": 0, "cached": 0, "fetched": 0, "failed": []}
+    fco.fetch_lexwork_canton(http, "BE", out, None, stats)
+    assert json.loads((out / "1.1.meta.json").read_text())["version"] is None
+    fco.fetch_lexwork_canton(http, "BE", out, None, stats)
+    assert stats["fetched"] == 2 and stats["cached"] == 0

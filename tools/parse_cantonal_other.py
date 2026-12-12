@@ -990,6 +990,7 @@ def main() -> int:
             except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.TimeoutExpired) as e:
                 errors += 1
                 print(f"[{cdir.name}] {raw_path.name}: {e}", file=sys.stderr)
+                keep.add(name)  # keep the last good parse: a failed reparse must not silently drop the act
                 continue
             total += 1
             no_text += not act["has_text"]
