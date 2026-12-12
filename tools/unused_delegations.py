@@ -62,7 +62,7 @@ SCOPED_RE = re.compile(
     r"(?:bestimmungen|vorschriften)\s+(?:zu|zum|zur|über|betreffend|für)\b"
     r"(?!\s+(?:(?:den|die|das)\s+(?:Vollzug|Ausführung|Durchführung)\s+)?(?:diesem|dieses)\s+Gesetz(?:es)?\b)"
     r"|\b(?:diesem|dieses)\s+Gesetz(?:es)?\s+"
-    r"(?:im\s+Bereich|auf\s+dem\s+Gebiet|in\s+Bezug\s+auf|hinsichtlich|betreffend|bezüglich|für|zu\s+Artikel|nach\s+Artikel)\b",
+    r"(?:im\s+Bereich|auf\s+dem\s+Gebiet|in\s+Bezug\s+auf|hinsichtlich|betreffend|bezüglich|für|zu\s+Artikel)\b",
     re.IGNORECASE,
 )
 

@@ -269,6 +269,10 @@ def test_bare_to_lettered_article_range_and_die_ausfuehrung():
                            _art("30", "Der Bundesrat erlässt die Bestimmungen über die Ausführung "
                                       "dieses Gesetzes im Bereich der Gebühren.")])
     assert _sites([law3, _ord("12.1", pre2)]) == [("delegationUncited", "SR 12 Art. 19")]
+    # An external authority citation ("nach Artikel 182 Absatz 2 der Bundesverfassung") is not a subject restriction.
+    law4 = _statute("13", [_art("19", ORDER),
+                           _art("30", "Der Bundesrat vollzieht dieses Gesetz nach Artikel 182 Absatz 2 der Bundesverfassung.")])
+    assert _sites([law4, _ord("13.1", pre2)]) == []
 
 
 def test_constitution_body_citation_does_not_satisfy_delegation():
