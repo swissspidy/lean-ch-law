@@ -151,7 +151,10 @@ def write_atomic(dest: Path, data: bytes) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
         st = os.stat(dest)
-        mode = stat.S_IMODE(st.st_mode) if st.st_uid == os.geteuid() and st.st_gid == os.getegid() else None
+        if hasattr(os, "geteuid") and hasattr(os, "getegid") and st.st_uid == os.geteuid() and st.st_gid == os.getegid():
+            mode = stat.S_IMODE(st.st_mode)
+        else:
+            mode = None
     except FileNotFoundError:
         mode = None
     fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
@@ -1206,11 +1209,14 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         continue
                     if t["whole"]:
                         targets.append((art, ""))
+                    prev_leaves = before.get(art, {}).get("leaves", {})
+
                     def _resolve_p_alias(p: str) -> str:
                         if (p.startswith("p/") and p not in cons_leaves
                                 and not any(k.startswith(p + "/") for k in cons_leaves)):
                             bare = p[2:]
-                            if bare in cons_leaves or any(k.startswith(bare + "/") for k in cons_leaves):
+                            if (bare in cons_leaves or any(k.startswith(bare + "/") for k in cons_leaves)
+                                    or bare in prev_leaves or any(k.startswith(bare + "/") for k in prev_leaves)):
                                 return bare
                         return p
 

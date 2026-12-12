@@ -213,6 +213,8 @@ def main():
             if "pensions" in f:
                 prev = [q for q in periods if q["start"] < p["start"]]
                 prev_min = facts.get((prev[-1]["start"], lang), {}).get("minPension") if prev else None
+                if prev_min is None:
+                    gaps.append(f"{site} Art. 3 Abs. 2 (previous minimum pension) [{lang}]: no previous minimum pension")
                 for label, args in pension_equalities(f, prev_min):
                     add("eq", f"{site} Art. 3 Abs. 2 ({label})", lang, p["start"], args, leaf(o, "3", "2"))
             if "minPension" not in f:

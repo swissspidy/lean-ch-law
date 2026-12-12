@@ -1052,6 +1052,10 @@ def test_bare_repeal_resolves_p_alias(monkeypatch, tmp_path):
     step = _check_step(monkeypatch, tmp_path, mods, before, before)
     checks = {(c["art"], c["path"]): (c["expected"], c["actual"]) for c in step["langs"]["fr"]["checks"]}
     assert checks[("4", "a")][0] == "repealed" and checks[("4", "a")][1] != "repealed"
+    # Successful deletion of bare leaf `a` must be covered (no unexplainedChange).
+    after_deleted = {"fr": {"4": {"b": "Autre."}}}
+    step_del = _check_step(monkeypatch, tmp_path, mods, before, after_deleted)
+    assert cc.step_findings(step_del) == []
 
 
 @pytest.mark.corpus_free
@@ -1074,13 +1078,17 @@ def test_formula_missing_pre_period_blocks_older_predecessor_and_empty_versions_
         if eli.endswith(("2016/1", "2020/1")):
             amt = "1175" if d == "2017-01-01" else "1195"
             word = cf.PENSION_WORDS[lang]
-            return {"3": {"leaves": {"1": f"{word} {amt} Franken."}}}
+            leaves = {"1": f"{word} {amt} Franken."}
+            if d == "2021-01-01":
+                leaves["2"] = "1195 – 1185 = 0,844 %"
+            return {"3": {"leaves": leaves}}
         return {}
     monkeypatch.setattr(cf, "consolidation", fake_consol)
     monkeypatch.setattr(cc, "versions", lambda eli: {"2021-01-01": {"de": "u", "fr": "u", "it": "u"}})
     cf.main()
     rep = json.loads((tmp_path / "formula.json").read_text())
     assert [p["start"] for p in rep["periods"]] == ["2021-01-01"]
+    assert any("previous minimum pension" in g for g in rep["gaps"])
     # Empty versions for a configured act must abort before replacing outputs.
     (tmp_path / "formula.json").write_text("KEEP")
     monkeypatch.setattr(cc, "versions", lambda eli: {} if eli.endswith("831.40") else {"2021-01-01": {"de": "u"}})
