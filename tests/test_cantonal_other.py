@@ -83,7 +83,9 @@ VD_HTML = """<html><head><meta http-equiv="Content-Type" content="text/html; cha
 def test_parse_vd():
     act = pco.parse_vd(VD_HTML.encode("utf-8"), _meta("VD", "999.1", "vd_blv", "fr"))
     assert act["title"] == "Loi sur les tests" and act["abbr"] == "LTest"
-    assert act["footnotes"]["c-1"] == "SR 832.10"
+    # the SR number first, then the note's own text (which may record a replacement or a repeal)
+    assert act["footnotes"]["c-1"] == "SR 832.10 Voir loi fédérale du 18.03.1994 sur l'assurance-maladie (RS 832.10)"
+    assert cf.parse_sr_footnote(act["footnotes"]["c-1"])[0] == "832.10"
     assert act["footnotes_raw"]["c-1"].startswith("Voir loi fédérale")
     assert act["footnotes"]["c-2"].startswith("Voir loi du 05.07.2005")  # a cantonal act: kept as text
     sites = {u["site"]: u for u in act["units"]}
@@ -271,6 +273,195 @@ def test_parse_pdf_paren_end_notes(monkeypatch):
     assert sites["Art. 1"] == "La présente loi s'applique aux tests ."
     # the margin numbering '2.' is dropped; note 2 marks the article label, '1' is the paragraph
     assert sites["Art. 2 al. 1"].startswith("⟦fn:2⟧ Le Gouvernement édicte .")
+
+
+def _parse_pdf(monkeypatch, pages, canton="BE", lang="de"):
+    monkeypatch.setattr(pco, "pdf_words", lambda _p: [_page(p) for p in pages])
+    act = pco.parse_one(Path("x.pdf"), _meta(canton, "9.9", "lexfind_pdf", lang))
+    return act, {u["site"]: u["text"] for u in act["units"]}
+
+
+def test_pdf_paren_notes_bare_figures_are_paragraph_numbers(monkeypatch):
+    """Notes numbered '1)' (BE, GR, JU): a marker is '1)', so a bare small figure is a paragraph number, even
+    right after an 'Art. N' label or at the start of a line that follows a marker 1 (reviews CT-000ede97d0,
+    CT-438c71efd8, CT-079615677a, CT-397164dad8)."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests"]),
+          _line(130, ["Art.", "1", "Zweck"]),
+          _line(144, [("1", SMALL), "Es", "gilt", "das", "Bundesgesetz", ("1)", SMALL), "."]),
+          _line(158, [("2", SMALL), "Der", "Kanton", "regelt", "die", "Gebühren", "."]),
+          _line(180, ["Art.", "2", ("1", SMALL), "Der", "Regierungsrat", "vollzieht", "."])] \
+        + _filler(200, 12) + [_line(600, [("1)", SMALL), ("SR", NOTE), ("999.1", NOTE)]),
+                              _line(612, [("2)", SMALL), ("SR", NOTE), ("999.2", NOTE)])]
+    act, sites = _parse_pdf(monkeypatch, [p0])
+    assert sites["Art. 1 Abs. 1"] == "Es gilt das Bundesgesetz⟦fn:1⟧ ."
+    assert sites["Art. 1 Abs. 2"] == "Der Kanton regelt die Gebühren ."  # not marker 2 (SR 999.2)
+    assert sites["Art. 2 Abs. 1"].startswith("Der Regierungsrat vollzieht . Der Kanton")
+
+
+def test_pdf_bare_figures_in_text_type_are_not_markers(monkeypatch):
+    """ZH/SZ: a marker is set smaller than the words around it. A day in a date, an amount or a section
+    number in a table or list set in small type is text (CT-6a3bf937f9, CT-b4f9d9355d, CT-ea11754258), and
+    a paragraph number that opens a line is one even when its number would be the next note (CT-a400027cc5)."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests", ("1", SMALL, "a")]),
+          _line(130, ["§", "1.", ("1", SMALL), "Es", "gilt", "die", "Bundesverfassung", ("2", SMALL, "a"), "."]),
+          _line(144, [("3", SMALL), "Der", "Kanton", "regelt", "die", "Gebühren", "."]),
+          _line(170, ["§", "2.", "Liste", ":", ("vom", NOTE), ("10.", NOTE, "a"), ("Dezember", NOTE), ("1907", NOTE),
+                      ("und", NOTE), ("8", NOTE), ("700", NOTE), ("000", NOTE), ("CHF", NOTE)])] + _filler(200, 12)
+    p1 = [_line(100, [("1", SMALL), ("OS", NOTE), ("50,", NOTE), ("1.", NOTE)]),
+          _line(112, [("2", SMALL), ("SR", NOTE), ("101", NOTE)]),
+          _line(124, [("3", SMALL), ("SR", NOTE), ("741.03", NOTE)])] \
+        + [_line(136 + 12 * k, [(str(k), SMALL), ("SR", NOTE), (f"{k}.1", NOTE)]) for k in range(4, 11)]
+    act, sites = _parse_pdf(monkeypatch, [p0, p1], canton="SZ")
+    assert act["footnotes"]["3"] == "SR 741.03"
+    assert sites["§ 1 Abs. 1"] == "Es gilt die Bundesverfassung⟦fn:2⟧ ."
+    assert sites["§ 1 Abs. 3"] == "Der Kanton regelt die Gebühren ."
+    assert "vom 10. Dezember 1907 und 8 700 000 CHF" in sites["§ 2"]
+    assert "⟦fn:" not in sites["§ 2"]
+
+
+def test_pdf_label_marker_and_paragraph_number(monkeypatch):
+    """'§ 1 3 Zweck' (SZ) and '§ 7. 12 1 Die …' (ZH): a figure set against the label is a marker, one set
+    apart from it the paragraph number."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests"]),
+          _line(130, ["§", "1", ("1", SMALL, "a"), "Zweck"]),
+          _line(144, ["§", "2.", ("2", SMALL, "a"), ("1", SMALL), "Die", "Gemeinden", "erfassen", "."])] + _filler(170, 12)
+    p1 = [_line(100, [("1", SMALL), ("Fassung", NOTE), ("vom", NOTE), ("1.1.2020", NOTE)]),
+          _line(112, [("2", SMALL), ("Eingefügt", NOTE)])]
+    act, sites = _parse_pdf(monkeypatch, [p0, p1], canton="ZH")
+    assert sites["§ 1"] == "⟦fn:1⟧ Zweck"
+    assert sites["§ 2 Abs. 1"].startswith("⟦fn:2⟧ Die Gemeinden erfassen . Der Kanton")
+
+
+def test_pdf_notes_restart_on_each_page(monkeypatch):
+    """Notes with the same number on different pages (GR concordats number them '1' on each page): each
+    marker resolves to the note on its own page, and the ids are unique (CT-78b690e260, CT-503c5dcba8)."""
+    def page(n_art, sr):
+        return [_line(80, ["Kapitel", sr]), _line(100, ["Art.", str(n_art), "Titel"]),
+                _line(114, [("1", SMALL), "Es", "gilt", "das", "Bundesgesetz", ("1", SMALL, "a"), "."])] \
+            + _filler(140, 12) + [_line(600, [("1", SMALL), ("SR", NOTE), (sr, NOTE)])]
+    act, sites = _parse_pdf(monkeypatch, [page(1, "220"), page(2, "822.11")], canton="GR")
+    assert sorted(act["footnotes"].values()) == ["SR 220", "SR 822.11"]
+    assert len(act["footnotes"]) == 2
+    f1 = pco.FN.format
+    k1 = next(k for k, v in act["footnotes"].items() if v == "SR 220")
+    k2 = next(k for k, v in act["footnotes"].items() if v == "SR 822.11")
+    assert sites["Art. 1 Abs. 1"].startswith("Es gilt das Bundesgesetz" + f1(k1))
+    assert sites["Art. 2 Abs. 1"].startswith("Es gilt das Bundesgesetz" + f1(k2))
+    # a paragraph number '1' at the start of a line is not taken for note 1, and the note line at the
+    # foot (in note type) is not a paragraph
+    assert not any("SR 220" in t for t in sites.values())
+
+
+def test_pdf_paren_notes_restart_resolve_on_same_page(monkeypatch):
+    """BE/GR '1)' notes restarting per page, and a marker whose note is on the next page."""
+    p0 = [_line(80, ["Gesetz", "über", "Tests"]), _line(100, ["Art.", "1", "Zweck"]),
+          _line(114, [("1", SMALL), "Das", "OR", ("1)", SMALL), "gilt", "."])] + _filler(140, 12) \
+        + [_line(600, [("1)", SMALL), ("SR", NOTE), ("220", NOTE)])]
+    p1 = [_line(100, ["Art.", "2", "Vollzug"]),
+          _line(114, [("1", SMALL), "Das", "ArG", ("1)", SMALL), "und", "das", "ZGB", ("2)", SMALL), "gelten", "."])] \
+        + _filler(140, 12) + [_line(600, [("1)", SMALL), ("SR", NOTE), ("822.11", NOTE)])]
+    p2 = _filler(100, 12) + [_line(600, [("2)", SMALL), ("SR", NOTE), ("210", NOTE)])]
+    act, sites = _parse_pdf(monkeypatch, [p0, p1, p2])
+    fn = {k: v for k, v in act["footnotes"].items()}
+    t = sites["Art. 2 Abs. 1"]
+    ids = [m for m in __import__("re").findall(r"⟦fn:([^⟧]+)⟧", t)]
+    assert [fn[i] for i in ids] == ["SR 822.11", "SR 210"]
+    assert fn[__import__("re").search(r"⟦fn:([^⟧]+)⟧", sites["Art. 1 Abs. 1"]).group(1)] == "SR 220"
+
+
+def test_pdf_article_labels(monkeypatch):
+    """An article label starts a line and is not a citation: not 'Artikel 5 Absatz 3 der …' in a recital
+    (BE 766.11, CT-5b18514562), not 'Art. 11 Abs. 2 des …' as the first label of an act (GR 815.710), not
+    'Art. 12 Absatz 1 EpG.' wrapped to the start of a line (BE 815.122), not 'Art. 28 VAV' in an act of §§
+    (ZH 704.12); an annex starts a numbering of its own (JU 414.75, ZH 720.1)."""
+    p0 = [_line(100, ["Verordnung", "über", "Tests"]),
+          _line(114, ["gestützt", "auf"]),
+          _line(128, ["Artikel", "5", "Absatz", "3", "der", "Verordnung", "des", "Bundes", ","]),
+          _line(142, ["Art.", "11", "Abs.", "2", "des", "Gewässerschutzgesetzes", ","]),
+          _line(156, ["beschliesst", ":"]),
+          _line(180, ["Art.", "1", "Zweck"]),
+          _line(194, [("1", SMALL), "Zuständig", "ist", "die", "Behörde", "im", "Sinne", "von"]),
+          _line(208, ["Art.", "12", "Absatz", "1", "EpG", "."]),
+          _line(230, ["Art.", "2", "Vollzug"]),
+          _line(244, [("1", SMALL), "Es", "gilt", "."])] + _filler(270, 12)
+    p1 = [_line(100, ["Anhang"]),
+          _line(114, ["Vereinbarung", "über", "die", "Schulen"]),
+          _line(128, ["vu", "l'article", "premier", "de", "la", "loi", "fédérale", ","]),
+          _line(150, ["Art.", "1", "Gegenstand"]),
+          _line(164, [("1", SMALL), "Die", "Vereinbarung", "gilt", "."])] + _filler(190, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0, p1])
+    assert "Artikel 5 Absatz 3 der Verordnung" in sites["Ingress"]
+    assert "Art. 11 Abs. 2 des Gewässerschutzgesetzes" in sites["Ingress"]
+    assert sites["Art. 1 Abs. 1"] == "Zuständig ist die Behörde im Sinne von Art. 12 Absatz 1 EpG ."
+    assert sites["Art. 2 Abs. 1"].startswith("Es gilt .")
+    assert not any(s.startswith("Art. 5") or s.startswith("Art. 11") or s.startswith("Art. 12") for s in sites)
+    assert sites["Anhang"].startswith("Vereinbarung über die Schulen vu l'article premier")
+    assert sites["Anhang Art. 1 Abs. 1"].startswith("Die Vereinbarung gilt . Der Kanton")
+    zh = [_line(100, ["§", "1.", ("1", SMALL), "Ort", "und", "Dauer", "der", "Auflage", "gemäss"]),
+          _line(114, ["Art.", "28", "VAV", "werden", "bekannt", "gemacht", "."]),
+          _line(140, ["§", "2.", "Die", "Gemeinden", "vollziehen", "."])] + _filler(170, 12)
+    act, sites = _parse_pdf(monkeypatch, [zh], canton="ZH")
+    assert sites["§ 1 Abs. 1"] == "Ort und Dauer der Auflage gemäss Art. 28 VAV werden bekannt gemacht ."
+    assert sites["§ 2"].startswith("Die Gemeinden vollziehen . Der Kanton")
+
+
+def test_pdf_exponents_and_latin_labels(monkeypatch):
+    """'400 m²', '20 W/m²': a raised 2 after a unit is an exponent, even when a note 2 exists; 'Art. 12ter'
+    is Art. 12ter, not Art. 12t (its 'er' is not the French ordinal)."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests", ("1", SMALL, "a")]),
+          _line(130, ["Art.", "1", "Fläche"]),
+          _line(144, [("1", SMALL), "höchstens", "400", "m", ("2", SMALL, "a"), "und", "20", "W/m", ("2", SMALL, "a"),
+                      "nach", "dem", "Bundesgesetz", ("2", SMALL, "a"), "."]),
+          _line(170, ["Art.", "2ter", "Register"]),
+          _line(184, ["Das", "Register", "gilt", "."])] + _filler(200, 12)
+    p1 = [_line(100, [("1", SMALL), ("OS", NOTE), ("1.", NOTE)]), _line(112, [("2", SMALL), ("SR", NOTE), ("999.1", NOTE)])]
+    act, sites = _parse_pdf(monkeypatch, [p0, p1], canton="ZH")
+    assert sites["Art. 1 Abs. 1"] == "höchstens 400 m² und 20 W/m² nach dem Bundesgesetz⟦fn:2⟧ ."
+    assert sites["Art. 2ter"].startswith("Register Das Register gilt .")
+
+
+def test_pdf_duplicate_note_numbers_get_unique_ids(monkeypatch):
+    """Two notes with the same number in one act (JU): both are kept, under distinct ids."""
+    p0 = [_line(100, ["Loi", "sur", "les", "tests", ("1)", SMALL)]),
+          _line(130, ["Article", "premier", "La", "loi", "fédérale", ("2)", SMALL), "s'applique", "."])] + _filler(160, 12)
+    p1 = _filler(100, 6) + [_line(400, [("1)", SMALL), ("RSJU", NOTE), ("1.1", NOTE)]),
+                            _line(412, [("2)", SMALL), ("RS", NOTE), ("832.10", NOTE)]),
+                            _line(424, [("2)", SMALL), ("RS", NOTE), ("101", NOTE)])]
+    act, sites = _parse_pdf(monkeypatch, [p0, p1], canton="JU", lang="fr")
+    assert sorted(act["footnotes"].values()) == ["RSJU 1.1", "SR 101", "SR 832.10"]
+    assert len(set(act["footnotes"])) == 3
+
+
+def test_pdf_margin_heading_left_of_column(monkeypatch):
+    """JU: a margin heading ('8. Zone d’utilité publique') left of the text column, in small type whose
+    apostrophes make some boxes taller, is dropped, so the article label starts the line (CT-397164dad8)."""
+    text = "Le Gouvernement règle les détails dans une ordonnance sur la zone .".split()
+    lines = [_line(100, ["Loi", "sur", "les", "tests"], x=115)] + [_line(120 + 14 * i, text, x=115) for i in range(12)]
+    lines.append(_line(330, [("8.", NOTE), ("Zone", NOTE), ("d’utilité", BODY)], x=10)
+                 + _line(341, [("publique", NOTE)], x=10))  # one block of two lines
+    lines.append(_line(330, ["Art.", "3", ("1", SMALL), "La", "zone", "d'utilité", "publique", "est", "destinée", "."], x=115))
+    act, sites = _parse_pdf(monkeypatch, [lines], canton="JU", lang="fr")
+    assert sites["Art. 3 al. 1"] == "La zone d'utilité publique est destinée ."
+
+
+def test_vd_lists_and_full_notes():
+    """VD: a list follows its paragraph as a sibling <table class="akn-list"> and joins it (814.31.1 Art. 1
+    defines 'loi fédérale', CT-4f66728bdb); a note keeps its text after the SR number (CT-228398f628)."""
+    html = """<html><body><div class="akn-article-container" position="Titre I, Art. 1"><table class="akn-article">
+<tr><td class="akn-num">Art. 1</td><td class="akn-heading-container"><div class="akn-heading">Terminologie</div></td></tr></table></div>
+<div class="collapse show"><div class="akn-alinea" position="Titre I, Art. 1, Al. 1"><sup class="akn-sup-num">1</sup><p>Dans le présent règlement: </p></div>
+<table class="akn-list" position="Titre I, Art. 1, Al. 1, list"><tbody><tr class="akn-point" position="Titre I, Art. 1, Al. 1, Tiret 1">
+<td class="akn-num">-</td><td class="akn-pointContent"><p>la loi fédérale sur la protection des eaux, du 8 octobre 1971 <sup><a class="clickable akn-commentaire" identify="c-1">[A]</a></sup>, par «loi fédérale»;</p></td></tr></tbody></table></div>
+<div class="akn-alinea" position="Titre I, Art. 2, Al. 1"><sup class="akn-sup-num">1</sup><p>Voir:</p></div>
+<div class="akn-commentaires"><div id="c-1"><p>Actuellement loi fédérale du 24.01.1991 sur la protection des eaux (RS 814.20)</p></div></div>
+</body></html>"""
+    act = pco.parse_vd(html.encode(), _meta("VD", "814.31.1", "vd_blv", "fr"))
+    sites = {u["site"]: u["text"] for u in act["units"]}
+    assert sites["Art. 1 al. 1"] == ("Dans le présent règlement: - la loi fédérale sur la protection des eaux, "
+                                     "du 8 octobre 1971⟦fn:c-1⟧, par «loi fédérale»;")
+    assert act["footnotes"]["c-1"] == "SR 814.20 Actuellement loi fédérale du 24.01.1991 sur la protection des eaux (RS 814.20)"
+    sr, note = cf.parse_sr_footnote(act["footnotes"]["c-1"])
+    assert sr == "814.20" and note.startswith("Actuellement loi fédérale")
 
 
 def test_drop_running_lines():

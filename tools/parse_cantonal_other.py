@@ -13,15 +13,19 @@ language parsed), `platform` and, where footnotes were rewritten, `footnotes_raw
                words carry their position and height, so footnote markers are the small figures set
                against a word, paragraph numbers the small figures at the start of a line, footnotes the
                small-type lines at the foot of a page (BE, GR) or at the end of the act (ZH, SZ, JU), and
-               margin notes (ZH) the small-type blocks beside the text column. LexWork's PDFs end in tables
-               of amendments, which are not read.
+               margin notes (ZH, JU) the small-type blocks beside the text column. A marker looks like the
+               notes' numbers ('1)' in BE, GR, JU, where a bare small figure is a paragraph number) and is set
+               smaller than the words around it (a date or an amount in small type is text); it resolves to
+               the note with its number on its own page or the nearest page after it. An annex ('Anhang 2')
+               numbers its articles afresh. LexWork's PDFs end in tables of amendments, which are not read.
   lexwork      LexWork JSON (BE and GR, when their API is reachable): tools/parse_lexwork.py's parse_act.
 
 Federal citations are mapped to the footnote convention of tools/check_cantonal_fed_refs.py ('SR 832.10'):
 
   - a footnote 'RS 832.10' (French, Italian) becomes 'SR 832.10';
-  - a VD comment that names exactly one RS number becomes 'SR <n>', one that names several 'SR <a>; SR <b>'
-    (which the checker counts as a multi-act footnote); the comment text stays in `footnotes_raw`;
+  - a VD comment that names exactly one RS number becomes 'SR <n> <comment>', one that names several
+    'SR <a>; SR <b> <comment>' (which the checker counts as a multi-act footnote); the comment text also
+    stays in `footnotes_raw`;
   - an inline '(SR 832.10)' or '(RS 832.10)' in the text becomes a marker '⟦fn:sr-<k>⟧' after the words it
     follows, with footnote 'SR 832.10';
   - a link to Fedlex (fedlex.admin.ch/eli/cc/…) becomes a marker with footnote 'SR <n>' when --catalog
@@ -60,9 +64,9 @@ CHAPTER_HEADING_RE = re.compile(
     r"[IVXLC]+\.?\s|[A-Z]\.\s|\d+(?:\.\d+)*\.?\s+[A-ZÄÖÜÉÈ])")
 # an article label at the start of a paragraph or line
 ART_LABEL_RE = re.compile(
-    rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+\s?[a-z]?(?:\s?{LATIN})?)(?:er|e)?(?![\w])\.?)|"
+    rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+(?:\s?{LATIN}|\s?[a-z](?:\s?{LATIN})?)?)(?:er|e)?(?![\w])\.?)|"
     rf"(?P<prem>Article\s+premier|Articolo\s+unico|Article\s+unique|Einziger\s+Artikel)|"
-    rf"(?:§\s*(?P<p>\d+\s?[a-z]?(?:\s?{LATIN})?)(?![\w])\.?))")
+    rf"(?:§\s*(?P<p>\d+(?:\s?{LATIN}|\s?[a-z](?:\s?{LATIN})?)?)(?![\w])\.?))")
 PARA_NUM_RE = re.compile(rf"^\d{{1,3}}[a-z]?(?:\s?{LATIN})?$")
 SR_IN_TEXT_RE = re.compile(r"\((?:SR|RS)\s*(\d{1,3}(?:\.\d+)+|\d{3})\)")
 RS_NUM_RE = re.compile(r"\b(?:RS|SR)\s*(\d{1,3}(?:\.\d+)+|\d{3})\b")
@@ -229,7 +233,9 @@ def parse_vd(raw: bytes, meta: dict) -> dict:
                     comments[c.attrs["id"]] = clean(c.text())
     for cid, txt in comments.items():
         sr = sr_footnote_from_comment(txt)
-        act["footnotes"][cid] = sr if sr else txt
+        # 'SR 142.20 Actuellement loi fédérale du 16.12.2005 sur les étrangers (RS 142.20)': the SR number
+        # first (what the checker reads), then the note, which may record a replacement or repeal
+        act["footnotes"][cid] = f"{sr} {txt}" if sr else txt
         if sr:
             act.setdefault("footnotes_raw", {})[cid] = txt
     for n in root.iter():
@@ -266,6 +272,20 @@ def parse_vd(raw: bytes, meta: dict) -> dict:
                 t = clean("".join(buf))
                 if "⟦fn:" in t:
                     units.append({"site": art_of(pos), "text": t, "transitional": trans_for(pos)})
+                continue
+            if "akn-list" in cls.split() and pos:
+                # a list ('Dans le présent règlement: - … par «loi fédérale»;') follows the paragraph that
+                # introduces it, as a sibling: it joins that paragraph
+                buf = []
+                vd_text(ch, buf)
+                t = clean("".join(buf))
+                art = art_of(pos)
+                if t and units and art and (units[-1]["site"] == art or units[-1]["site"].startswith(art + " ")):
+                    units[-1]["text"] = clean(units[-1]["text"] + " " + t)
+                elif t:
+                    m = re.search(r",\s*Al\.\s*([^,]+)", pos)
+                    units.append({"site": site_of(art, norm_art(m.group(1)) if m else "", "fr") if art else "Ingress",
+                                  "text": t, "transitional": trans_for(pos)})
                 continue
             if "akn-alinea" in cls and pos:
                 buf = []
@@ -505,6 +525,12 @@ PAGE_RE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">(.*?)</page>', r
 FN_NUM_RE = re.compile(r"^(\d{1,3})\)?[,.]?$")
 CHANGE_TABLE_RE = re.compile(r"^(?:Änderungstabelle|Tableau des modifications|Tabella delle modifiche|"
                              r"Element Änderung|[EÉ]l[ée]ment Modification)")
+# an annex heading ('Anhang 2', 'Annexe', 'Allegato 1'): an annexed agreement numbers its articles afresh
+ANNEX_RE = re.compile(r"^(?:Anhang|Anhänge|Annexe|Annexes|Allegato|Allegati)(?:\s+(?:\d+[a-z]?|[IVX]+))?(?![\w])\.?")
+# what follows an article number that is cited, not a label: 'Art. 11 Abs. 2 des …', 'Art. 5 LAMal'
+CITATION_TAIL_RE = re.compile(
+    r"^(?:des|der|dem|den|und|bis|ff?\.|Abs\.|Absatz|Absätze|Bst\.|Buchstabe|lit\.|Ziff\.|Ziffer|Satz|al\.|alinéa|"
+    r"let\.|lettre|ch\.|chiffre|cpv\.|capoverso|lett\.|lettera|n\.|de|du|des|della|del|LS|SR|RS)(?![\w])")
 LABEL_ONLY_RE = re.compile(rf"^(?:Art(?:\.|icle|icolo)?\s*\d+\s?[a-z]?(?:\s?{LATIN})?(?:er)?|§\s*\d+[a-z]?|Article premier)\.?$")
 
 
@@ -515,11 +541,12 @@ def pdf_words(pdf: Path) -> list[dict]:
         raise ValueError(f"pdftotext failed ({out.returncode})")
     pages = []
     for pm in PAGE_RE.finditer(out.stdout.decode("utf-8", "replace")):
-        blocks = []
+        blocks, seen = [], set()
         for bm in BLOCK_RE.finditer(pm.group(3)):
             ws = [(float(a), float(b), float(c), float(d), htmlmod.unescape(t).replace("\ufeff", "").replace("\u200b", "")) for a, b, c, d, t in WORD_RE.findall(bm.group(5))]
             ws = [w for w in ws if w[4]]
-            if ws:
+            if ws and tuple(ws) not in seen:  # poppler sometimes gives a block twice
+                seen.add(tuple(ws))
                 blocks.append(ws)
         pages.append({"w": float(pm.group(1)), "h": float(pm.group(2)), "blocks": blocks})
     return pages
@@ -552,10 +579,12 @@ def page_lines(pg: dict, bh: float) -> list[list[tuple]]:
     words = []
     for b in blocks:
         x0, x1 = min(w[0] for w in b), max(w[2] for w in b)
-        small = sum(len(w[4]) for w in b if (w[3] - w[1]) <= 0.88 * bh) >= 0.8 * sum(len(w[4]) for w in b)
-        # a margin note: small type beside the column (ZH), left of it or in the outer third
+        # (an apostrophe or an accent makes a word's box taller: 'd’utilité' in a JU margin note)
+        small = sum(len(w[4]) for w in b if (w[3] - w[1]) <= 0.88 * bh) >= 0.6 * sum(len(w[4]) for w in b)
+        # a margin note: small type beside the column (ZH), left of it (JU: '8. Zone d’utilité publique')
+        # or in the outer third
         if small and (x1 <= left + 1 or (x0 >= left + 0.62 * (right - left) and x1 - x0 < 0.36 * (right - left))):
-            if not FN_NUM_RE.match(b[0][4]):
+            if not FN_NUM_RE.match(b[0][4]) or b[0][4].endswith("."):
                 continue
         words.extend(b)
     # margin-note words that poppler put into a text block: small type beyond the column of full-size words
@@ -588,11 +617,14 @@ def drop_running_lines(pages_lines: list[list[list[tuple]]]) -> list[list[list[t
         for l in {id(x): x for x in lines[:1] + lines[-1:]}.values():
             edge[key(l)] += 1
     limit = max(2, 0.25 * len(pages_lines))
+    def note_line(l):  # '1) SR 210', '1 SR 311.0': a footnote, which may recur on many pages, is no running foot
+        return len(l) > 1 and FN_NUM_RE.match(l[0][4]) is not None and \
+            (l[0][3] - l[0][1]) <= 0.85 * max(w[3] - w[1] for w in l[1:])
     out = []
     for lines in pages_lines:
         drop = set()
         for i in (0, 1, len(lines) - 2, len(lines) - 1):
-            if 0 <= i < len(lines):
+            if 0 <= i < len(lines) and not note_line(lines[i]):
                 k = key(lines[i])
                 if (edge[k] >= limit and len(lines[i]) <= 8) or re.fullmatch(r"[#\s.–-]*", k):
                     drop.add(i)
@@ -615,8 +647,9 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     # a small serial number before an article label ('2. Art. 5' in JU) numbers margin headings: drop it
     all_lines = [[l[1:] if len(l) > 1 and is_small(l[0], bh) and re.fullmatch(r"\d+\.", l[0][4])
                   and l[1][4] in ("Art.", "Article") else l for l in lines] for lines in all_lines]
-    # 1. footnotes. LexWork PDFs (BE, GR) put them at the foot of each page, numbered '1)', '2)';
-    #    ZH and SZ put them at the end of the act, numbered 1 … N. Either way the number is set small.
+    # 1. footnotes. LexWork PDFs (BE, GR) put them at the foot of each page, numbered '1)', '2)' (some GR
+    #    concordats '1', '2'); ZH and SZ put them at the end of the act, numbered 1 … N, JU 1) … N). Either
+    #    way the number is set small.
     def start_num(l, paren: bool) -> int | None:
         w = l[0]
         m = FN_NUM_RE.match(w[4])
@@ -628,21 +661,40 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             return None
         return int(m.group(1))
 
+    def note_type(l) -> bool:
+        """A line in the type of footnotes: smaller than the body text (number aside)."""
+        ws = l[1:] if start_num(l, False) is not None else l
+        return bool(ws) and all((w[3] - w[1]) <= 0.92 * bh for w in ws)
+
     def foot_notes():
-        """Notes at the foot of each page, numbered '1)' (LexWork PDFs: BE, GR; JU)."""
+        """Notes at the foot of each page, numbered '1)' (LexWork PDFs: BE, GR; JU) or '1' (GR concordats)."""
         body, notes = [], {}
         for pi, lines in enumerate(all_lines):
+            H = pages[pi]["h"]
             k = next((i for i, l in enumerate(lines) if start_num(l, True) is not None
-                      and l[0][1] > 0.4 * pages[pi]["h"]), None)
+                      and l[0][1] > 0.4 * H), None)
+            if k is None:
+                # unbracketed numbers: only the lines in note type at the foot of the page, the first of
+                # them numbered ('1ˢ Im Interesse …' at the foot is a note, '1ˢ Der Kanton …' a paragraph)
+                i = len(lines)
+                while i > 0 and note_type(lines[i - 1]):
+                    i -= 1
+                while i < len(lines) and start_num(lines[i], False) is None:
+                    i += 1
+                # and only if a marker with that number stands in the text above (else the act keeps its
+                # notes at the end, and these are the tail of them or a table)
+                above = {int(w[4]) for l in lines[:i] for w in l[1:] if re.fullmatch(r"\d{1,3}", w[4]) and is_small(w, bh)}
+                if i < len(lines) and lines[i][0][1] > 0.4 * H and start_num(lines[i], False) in above:
+                    k = i
             cur: list[str] | None = None
             for i, l in enumerate(lines):
                 if k is None or i < k:
                     body.append((pi, l))
                     continue
-                n = start_num(l, True)
+                n = start_num(l, False)
                 if n is not None:
                     cur = [" ".join(w[4] for w in l[1:])]
-                    notes.setdefault(pi, {})[n] = cur
+                    notes.setdefault(pi, []).append((n, l[0][4].endswith(")"), cur))
                 elif l[0][4].startswith("*"):
                     cur = None  # '* Änderungstabellen am Schluss des Erlasses'
                 elif cur is not None:
@@ -683,6 +735,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
                 continue
             e, n = run(i)
             score = len(seen[i] & set(range(1, n + 1)))
+            if not score and not note_type(l):
+                continue  # '1 Die Vereinbarung gilt …': a paragraph that no marker before it points to
             cand = (score, n, i, e)
             if best is None or cand[:2] > best[:2] or (cand[:2] == best[:2] and i > best[2]):
                 best = cand
@@ -695,7 +749,7 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             n = start_num(l, False)
             if n is not None:
                 cur = [" ".join(w[4] for w in l[1:])]
-                notes.setdefault(pi, {})[n] = cur
+                notes.setdefault(pi, []).append((n, l[0][4].endswith(")"), cur))
             elif cur is not None:
                 cur.append(" ".join(w[4] for w in l))
         return body, notes
@@ -704,70 +758,117 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     eb, enotes = end_notes()
     count = lambda d: sum(len(v) for v in d.values())  # noqa: E731
     # foot notes, unless the act collects its notes at the end (JU numbers those '1)' too): then the
-    # 'foot notes' found are only the tail of the end notes, on the same pages
-    end_style = not count(fnotes) or (count(enotes) > count(fnotes) and set(fnotes) <= set(enotes))
+    # 'foot notes' found are only the tail of the end notes, on the same pages, or a note in an annex
+    # (unbracketed foot notes are weaker evidence than '1)': they give way to more end notes anywhere)
+    bare_feet = not any(p for v in fnotes.values() for _, p, _ in v)
+    end_style = not count(fnotes) or (count(enotes) > count(fnotes) and (set(fnotes) <= set(enotes) or bare_feet))
     body, page_notes = (eb, enotes) if end_style else (fb, fnotes)
-    # footnote ids: the number when the act numbers its notes once (ZH, SZ, GR), else page:number (BE)
-    flat = [(pi, n, clean(" ".join(v))) for pi, d in page_notes.items() for n, v in d.items()]
+    # markers look like the notes' numbers: '1)' where the notes are numbered '1)' (BE, GR, JU), where a
+    # bare small figure is a paragraph number; a bare figure where they are numbered '1' (ZH, SZ)
+    flags = [p for v in page_notes.values() for _, p, _ in v]
+    paren_style = bool(flags) and sum(flags) * 2 > len(flags)
+    # footnote ids: the number when the act numbers its notes once (ZH, SZ, most of GR), else page:number
+    # (BE, and acts whose notes restart: a note on each page, an annex with its own series)
+    flat = [(pi, n, clean(" ".join(v))) for pi, lst in sorted(page_notes.items()) for n, _, v in lst]
     unique = len({n for _, n, _ in flat}) == len(flat)
-    act["footnotes"] = {(str(n) if unique else f"{pi}:{n}"): dehyphen(t) for pi, n, t in flat}
+    note_ids: dict[int, list[tuple[int, str]]] = {}  # page -> [(number, id)]
+    for pi, n, t in flat:
+        k = str(n) if unique else f"{pi}:{n}"
+        if k in act["footnotes"]:
+            k += f"-{sum(1 for x in act['footnotes'] if x == k or x.startswith(k + '-')) + 1}"
+        act["footnotes"][k] = dehyphen(t)
+        note_ids.setdefault(pi, []).append((n, k))
+    note_pages = sorted(note_ids)
 
-    def fid(pi: int, n: int) -> str:
+    def fid(pi: int, n: int) -> str | None:
+        """The note a marker on page pi answers: the note with that number on the same page or the nearest
+        page after it (a note may run over; end notes come after the text), else the nearest before."""
         if unique:
-            return str(n)
-        for q in range(pi, min(pi + 3, len(pages))):  # a note may run over to the next page
-            if n in page_notes.get(q, {}):
-                return f"{q}:{n}"
-        return f"{pi}:{n}"
+            return str(n) if str(n) in act["footnotes"] else None
+        after = [q for q in note_pages if q >= pi]
+        before = [q for q in note_pages if q < pi][::-1]
+        for q in after + before:
+            for m, k in note_ids[q]:
+                if m == n:
+                    return k
+        return None
 
     # 2. body: article labels, paragraph numbers, markers
     units = act["units"]
     art, para, trans = "", "", False
     last_art_int = -1
-    last_marker = 0
+    label_sym = ""  # the symbol of the act's article labels: 'Art.' or '§' (ZH)
+    annex = ""      # 'Anhang 2' once an annex starts: its articles are numbered afresh
     cur_unit: dict | None = None
+    prev_page = -1
+    last_marker = 0
     for pi, l in body:
         if CHANGE_TABLE_RE.match(" ".join(w[4] for w in l[:3])):
             break  # LexWork PDFs end with tables of amendments, not text
+        first_on_page = pi != prev_page
+        prev_page = pi
         toks: list[str] = []
         new_para = None
+        # the height of the line's text: a marker is set smaller than the words around it (a figure in a
+        # table or a list of dates set in small type is not a marker: 'vom 10. Dezember 1907', '8 700 000')
+        hs = sorted(w[3] - w[1] for w in l if not re.fullmatch(r"[\d)(.,]+", w[4]))
+        ref_h = hs[len(hs) // 2] if hs else bh
         for j, w in enumerate(l):
             t = w[4]
-            small_num = is_small(w, bh) and FN_NUM_RE.match(t)
-            if small_num and new_para is None and (
-                    not toks or LABEL_ONLY_RE.match(" ".join(x for x in toks if not x.startswith("⟦fn:")))):
-                # '§ 1 3 Zweck': note 3 when the notes run 1, 2, 3 (SZ); '1 Der Kanton …' and
-                # 'Art. 5 1 Jede Person …': paragraph 1 (ZH)
-                n = int(small_num.group(1))
-                next_note = unique and n == last_marker + 1 and str(n) in act["footnotes"] and n > 1
-                if PARA_NUM_RE.match(t) and not next_note:
+            m = FN_NUM_RE.match(t) if is_small(w, bh) else None
+            multi = re.fullmatch(r"(?:\d{1,3}\)){2,}", t) if paren_style and is_small(w, bh) else None
+            if not m and not multi:
+                toks.append(t)
+                continue
+            prev = l[j - 1] if j else None
+            gap = w[0] - prev[2] if prev is not None else 99.0
+            if t in ("2", "3") and toks and re.search(r"(?:^|[^A-Za-zäöüé])(?:[kcdm]?m|W/m|CO)$", toks[-1]) and gap < 2.5:
+                toks[-1] += "²" if t == "2" else "³"  # '400 m²', '20 W/m²', 'CO₂': an exponent, not a marker
+                continue
+            label_only = bool(toks) and LABEL_ONLY_RE.match(" ".join(x for x in toks if not x.startswith("⟦fn:")))
+            if m and new_para is None and PARA_NUM_RE.match(t) and (not toks or label_only):
+                # '1 Der Kanton …' and 'Art. 5 1 Jede Person …': paragraph 1; but '§ 1 3 Zweck' (SZ) and
+                # '§ 7. 12 1 Die …' (ZH): note 3, note 12, set against the label
+                n = int(m.group(1))
+                against = gap < 2.5 or (n > 1 and (gap < 4.0 or n == last_marker + 1))
+                if paren_style or not toks or not against or fid(pi, n) is None:
                     new_para = t
                     continue
-                if next_note:
-                    toks.append(FN.format(fid(pi, n)))
-                    last_marker = n
-                    continue
-            if small_num and toks and not (unique and small_num.group(1) not in act["footnotes"]):
-                # (a small figure that answers no note is text: a table set in small type, an annex)
-                prev = l[j - 1]
-                if w[0] - prev[2] < 2.5 or w[3] < prev[3] - 1:  # set against the word before it, or raised
-                    toks.append(FN.format(fid(pi, int(small_num.group(1)))))
-                    last_marker = max(last_marker, int(small_num.group(1)))
+            shape_ok = (")" in t) if paren_style else True
+            raised_or_set = prev is not None and (gap < 2.5 or w[3] < prev[3] - 1)
+            if toks and shape_ok and raised_or_set and (w[3] - w[1]) <= 0.8 * ref_h:
+                nums = [int(x) for x in re.findall(r"\d+", t)] if multi else [int(m.group(1))]
+                ids = [fid(pi, n) for n in nums]
+                if all(ids):  # (a small figure that answers no note is text)
+                    toks.extend(FN.format(k) for k in ids)
+                    last_marker = max(last_marker, *nums)
                     continue
             toks.append(t)
         line = re.sub(r" (⟦fn:)", r"\1", " ".join(toks))
-        lm = ART_LABEL_RE.match(line)
-        if lm:
+        plain = re.sub(r"⟦fn:[^⟧]*⟧", "", line).strip()
+        am = ANNEX_RE.match(plain)
+        if am and len(plain.split()) <= 8 and not re.search(r"[.,;:]$", plain) and (
+                first_on_page or cur_unit is None or len(plain.split()) <= 3):
+            annex = am.group(0).strip()
+            art, para, trans = annex, "", False
+            last_art_int, label_sym = -1, ""
+            cur_unit = None
+            line = ANNEX_RE.sub("", line, count=1).strip()
+        lm = None if am else ART_LABEL_RE.match(line)
+        if lm and not re.match(r"^\s*Artikel", line):  # 'Artikel 5 Absatz 3 …' in a recital: no label
             num = "1" if lm.group("prem") else norm_art(lm.group("n") or lm.group("p") or "")
             n_int = int(re.match(r"\d+", num).group()) if re.match(r"\d+", num) else 0
             rest = line[lm.end():].strip()
-            # a label, not a citation at the start of a line: the numbers rise, and what follows is a
-            # heading, a paragraph or nothing ('Art. 5 Zweck', 'Art. 5 1 Der …'), not '… des Gesetzes'
-            ok = (last_art_int < 0 and n_int <= 3) or (last_art_int <= n_int <= last_art_int + 30)
-            if ok and not re.match(r"^(?:des|der|dem|den|und|bis|ff?\.|Abs\.|al\.|cpv\.|de|du|della|del|LS|SR|RS)\b", rest):
-                sym = "§" if lm.group("p") else "Art."
-                art, para = f"{sym} {num}", ""
+            sym = "§" if lm.group("p") else "Art."
+            # a label, not a citation at the start of a line: the numbers rise, the act keeps to one kind
+            # of label ('Art. 28 VAV' in a ZH act of §§), and what follows is a heading, a paragraph or
+            # nothing ('Art. 5 Zweck', 'Art. 5 1 Der …'), not '… des Gesetzes' or 'Absatz 3 der …'
+            ok = n_int <= 3 if last_art_int < 0 else last_art_int <= n_int <= last_art_int + 30
+            if ok and (not label_sym or sym == label_sym) and not CITATION_TAIL_RE.match(rest):
+                art = f"{annex} {sym} {num}".strip()
+                para = ""
                 last_art_int = n_int
+                label_sym = sym
                 line = rest
                 cur_unit = None
         if new_para is not None and art:

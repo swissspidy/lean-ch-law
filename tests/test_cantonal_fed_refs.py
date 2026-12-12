@@ -491,6 +491,7 @@ def test_articles_attributed_to_another_act_are_not_checked(fed, text, lang):
     ("nach Art. 3 Abs. 2 und 3 Test-Verordnung (TestV)⟦fn:1⟧", "de"),
     ("conformément à l'article 3, alinéas 2 et 3 OPC – AVS/AI⟦fn:1⟧", "fr"),
     ("l'autorisation étant réservée (art. 3, al. 2 in fine, LT)⟦fn:1⟧", "fr"),
+    ("au sens des article 3, alinéa 2, et 5, alinéa 1, lettre d, de la loi fédérale sur les tests⟦fn:1⟧", "fr"),
 ])
 def test_genuine_references_are_still_checked(fed, text, lang):
     kinds = _run(text, {"1": "SR 999.1"}, fed, lang)[0]

@@ -368,10 +368,14 @@ def attributed_groups(clause: str, g: Grammar = DE) -> list[re.Match]:
         return []
     # 'Les articles 76 à 83 ne s'appliquent pas aux contrats régis par la loi fédérale …[1]': a verb follows
     # the group before any act is named, so the articles are the cantonal act's own
-    lead = re.sub(r"^[\s,]*(?:\d+(?:e|er|ème)\s*(?:al\.|alinéa)\s*,?\s*)*", " ", tail)  # 'art. 93, 2e al., CP'
-    lead = re.sub(r"^[\s.\d]*(?:(?:Abs|Ziff|lit|Bst|al|let|ch|cpv|lett)\.\s*\w+\s*)*", " ", lead)
-    lead = re.sub(r"^\s*(?:(?:und|et|e|bis)\s+[a-z\d]{1,3}\b|in\s+fine\b,?)", " ", lead)  # 'Buchstabe d und e', 'al. 4 in fine'
-    lead = re.sub(r"^\s*(?:und|et|e|bis)\s+[a-z\d]{1,3}\b", " ", lead) if lead.strip().startswith(("und ", "et ")) else lead
+    lead, prev = tail, None
+    while lead != prev:  # 'art. 93, al. 1, let. c, et 107, alinéa 1, lettre d, de la loi': strip until nothing changes
+        prev = lead
+        lead = re.sub(r"^[\s,]*(?:\d+(?:e|er|ème)\s*(?:al\.|alinéa)\s*,?\s*)*", " ", lead)  # 'art. 93, 2e al., CP'
+        lead = re.sub(r"^[\s.\d,]*(?:(?:Abs|Ziff|lit|Bst|al|let|ch|cpv|lett)\.\s*\w+[\s,]*)*", " ", lead)
+        lead = re.sub(r"^[\s,]*(?:(?:Absatz|Absätze|Ziffer|Buchstabe|alinéa|lettre|chiffre|capoverso|lettera)\s+\w+[\s,]*)*",
+                      " ", lead)
+        lead = re.sub(r"^\s*(?:(?:und|et|e|bis)\s+[a-z\d]{1,3}\b|in\s+fine\b,?)", " ", lead)  # 'Buchstabe d und e', 'al. 4 in fine'
     lead = re.sub(r"^\s*(?:eidg\.|eidgenössisch\w*|schweizerisch\w*|bundesrätlich\w*|fédéral\w*|suisse|federal\w*|svizzer\w*)\s",
                   " ", lead)
     if not g.link_re.match(lead) or LIST_ITEM_RE.search(tail) or g.implementing_tail_re.search(clause):

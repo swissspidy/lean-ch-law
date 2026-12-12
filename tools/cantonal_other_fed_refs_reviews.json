@@ -151,24 +151,6 @@
   ]
  },
  {
-  "id": "CT-daf389edc0",
-  "kind": "cantonalDanglingRef",
-  "site": "BE 162.13 Art. 12 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Wrong attribution. The text reads 'Strafprozessordnung (StPO) [fn SR 312.0], insbesondere Artikel 69 Absatz 3, die ... Jugendstrafprozessordnung (JStPO) [fn SR 312.1]'. 'Artikel 69 Absatz 3' belongs to the StPO, where Art. 69 Abs. 3 (non-public proceedings) exists; the detector attached it to the following JStPO footnote.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "162.13",
-    "unit": "Art. 12 Abs. 2",
-    "text": "Strafprozessordnung, StPO) , insbesondere Artikel 69 Absatz 3, die Schweizerische Jugendstrafprozessordnung"
-   }
-  ]
- },
- {
   "id": "CT-c40d142273",
   "kind": "cantonalRefToInactiveAct",
   "site": "BE 169.112 Art. 42a Abs. 4",
@@ -201,24 +183,6 @@
     "sn": "211.1",
     "unit": "Art. 173 Abs. 1",
     "text": "Das Bundesgesetz vom 25. Juni 1891 betreffend die zivilrechtlichen Verhältnisse der Niedergelassenen und Aufenthalter"
-   }
-  ]
- },
- {
-  "id": "CT-000ede97d0",
-  "kind": "cantonalDanglingRef",
-  "site": "BE 211.1 Art. 6 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the PDF shows the paragraph numbers 2, 3 and 4 of Art. 6 on their own lines, and the parser read them as footnote markers. Footnote 2 (SR 173.110) actually sits on page 4 next to a later article and has nothing to do with 'Art. 246 Abs. 2 OR'. Art. 246 Abs. 2 OR (SR 220) exists.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "211.1",
-    "unit": "Art. 6 Abs. 1",
-    "text": "i Art. 246 Abs. 2 OR: Begehren um Vollziehung von im Interesse der Gemeinde liegenden Auflagen gegenüber einem Beschenkten."
    }
   ]
  },
@@ -313,19 +277,19 @@
   ]
  },
  {
-  "id": "CT-fed2030659",
+  "id": "CT-297a2fd0c1",
   "kind": "cantonalPredecessorAct",
-  "site": "BE 215.321.6 Art. 41 Abs. 2",
+  "site": "BE 215.321.6 Art. 10 Abs. 2",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Verordnung über den elektronischen Geschäftsverkehr (Stand 01.11.2020) Art. 10 Abs. 2 reserves fees under the 'Verordnung des Bundesrates vom 3. Dezember 1954 über die Gebühren für das Handelsregister' (SR 221.411.1). It was replaced on 1.1.2021 by the GebV-HReg of 6.3.2020 (same SR). The parser put this unit under 'Art. 41 Abs. 2'; the text is in Art. 10. Stale label; successor obvious.",
+  "note": "Verordnung über den elektronischen Geschäftsverkehr (Stand 01.11.2020) Art. 10 Abs. 2 reserves fees under the 'Verordnung des Bundesrates vom 3. Dezember 1954 über die Gebühren für das Handelsregister' (SR 221.411.1). It was replaced on 1.1.2021 by the GebV-HReg of 6.3.2020 (same SR). The parser put this unit under 'Art. 41 Abs. 2'; the text is in Art. 10. Stale label; successor obvious. [Carried over from CT-fed2030659: unit label 'Art. 41 Abs. 2' -> 'Art. 10 Abs. 2' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "BE",
     "sn": "215.321.6",
-    "unit": "Art. 41 Abs. 2",
+    "unit": "Art. 10 Abs. 2",
     "text": "Für die Leistungen gemäss der Verordnung des Bundesrates vom 3. Dezember 1954 über die Gebühren für das Handelsregister"
    }
   ]
@@ -417,24 +381,6 @@
     "sn": "215.341.4",
     "unit": "Ingress",
     "text": "gestützt auf Artikel 3, 8, 14, 17 und 28 der Verordnung des Bundesrates vom 2. September 2009"
-   }
-  ]
- },
- {
-  "id": "CT-75d3a4d72a",
-  "kind": "cantonalRefToInactive",
-  "site": "BE 271.1 Art. 46b Abs. 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "EG ZSJ (Stand 01.09.2026) Art. 46b Abs. 1 refers to the conditions for deleting biometric data 'nach den Artikeln 17 bis 21' of the ordinance of 6.12.2013 (SR 361.3). Art. 19-21 of that ordinance were repealed from 23.1.2023 by the Strafregisterverordnung (AS 2022 698), and the deletion periods are now governed by Art. 354 StGB as amended by the StReG. Art. 17-18 still exist, so the range is only partly stale. The cantonal reporting duty remains clear (cf. Art. 22 of the ordinance).",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "271.1",
-    "unit": "Art. 46b Abs. 1",
-    "text": "nach den Artikeln 17 bis 21 der Verordnung des Bundesrates vom 6. Dezember 2013 über die Bearbeitung biometrischer erkennungsdienstlicher Daten"
    }
   ]
  },
@@ -547,24 +493,6 @@
   ]
  },
  {
-  "id": "CT-eafc78cb02",
-  "kind": "cantonalPredecessorAct",
-  "site": "BE 435.112.1 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Date misread. The French ingress correctly cites 'l'ordonnance du 9 avril 2025 du SEFRI' (SR 412.101.241, in force since 1.1.2026). The detector took the act's own header date ('vom 26.05.2026') as the date of the federal act, apparently because it did not parse 'du 9 avril 2025'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "435.112.1",
-    "unit": "Ingress",
-    "text": "vu l’article 2, alinéa 2 de l’ordonnance du 9 avril 2025 du SEFRI"
-   }
-  ]
- },
- {
   "id": "CT-de68f1ac87",
   "kind": "cantonalRefToInactiveAct",
   "site": "BE 439.18-1 Art. 1 Abs. 4",
@@ -583,19 +511,19 @@
   ]
  },
  {
-  "id": "CT-47fff264d3",
+  "id": "CT-1098ff459d",
   "kind": "cantonalRefToInactive",
-  "site": "BE 439.18-1 Art. 12t Abs. 5",
+  "site": "BE 439.18-1 Art. 12ter Abs. 5",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Same agreement, Art. 12t Abs. 5 (operative): the register uses the AHV number 'gemäss Artikel 50e Absatz 3' AHVG systematically. Art. 50d-50g AHVG were repealed from 1.1.2022; systematic use of the AHV number by authorities is now governed by Art. 153b ff. AHVG (notably Art. 153c). Stale label.",
+  "note": "Same agreement, Art. 12t Abs. 5 (operative): the register uses the AHV number 'gemäss Artikel 50e Absatz 3' AHVG systematically. Art. 50d-50g AHVG were repealed from 1.1.2022; systematic use of the AHV number by authorities is now governed by Art. 153b ff. AHVG (notably Art. 153c). Stale label. [Carried over from CT-47fff264d3: unit label 'Art. 12t Abs. 5' -> 'Art. 12ter Abs. 5' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "BE",
     "sn": "439.18-1",
-    "unit": "Art. 12t Abs. 5",
+    "unit": "Art. 12ter Abs. 5",
     "text": "die Versichertennummer gemäss Artikel 50e Absatz 3 des Bundesgesetzes vom 20. Dezember 1946 über die Alters- und Hinterlassenenversicherung (AHVG)"
    }
   ]
@@ -662,24 +590,6 @@
   ]
  },
  {
-  "id": "CT-2e28d9fe3a",
-  "kind": "cantonalDanglingRef",
-  "site": "BE 551.1 Art. 107 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Wrong attribution. In PolG Art. 107 Abs. 1 lit. a, 'Artikel 106 Absatz 1 Buchstabe d und e' refers to the cantonal Polizeigesetz's own Art. 106. The BÜPF footnote (SR 780.1) belongs to lit. b and comes later in the text.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "551.1",
-    "unit": "Art. 107 Abs. 1",
-    "text": "a eine Person gemäss Artikel 106 Absatz 1 Buchstabe d und e ausschreiben"
-   }
-  ]
- },
- {
   "id": "CT-c4151c7d59",
   "kind": "cantonalPredecessorAct",
   "site": "BE 559.15-1 Art. 3 Abs. 2",
@@ -712,24 +622,6 @@
     "sn": "661.312.59",
     "unit": "Art. 15 Abs. 3",
     "text": "Rückstellungen, die in der kaufmännischen Bilanz nach Artikel 669 Absatz 1 des Schweizerischen Obligationenrechtes (OR)"
-   }
-  ]
- },
- {
-  "id": "CT-cb86e12092",
-  "kind": "cantonalPredecessorAct",
-  "site": "BE 669.791 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Date misread. The ingress correctly cites the federal ordinance of 15 June 1998 (SR 672.933.61, still in force). '2. Oktober 1996' is the date of the Swiss-US double taxation treaty named in that ordinance's title, not of the ordinance.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "669.791",
-    "unit": "Ingress",
-    "text": "in Ausführung der eidgenössischen Verordnung vom 15. Juni 1998 zum schweizerisch-amerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996"
    }
   ]
  },
@@ -777,24 +669,6 @@
   ]
  },
  {
-  "id": "CT-5b18514562",
-  "kind": "cantonalPredecessorAct",
-  "site": "BE 766.11 Art. 5",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "This is ingress text that the parser labelled 'Art. 5' (split at 'Artikel 5 Absatz 3'). The KRLV ingress cites Art. 5 Abs. 3 of the Rohrleitungssicherheitsverordnung of 4.4.2007 (RLSV, SR 746.12). It was replaced on 1.7.2021 by the RLSV of 4.6.2021 (RLSV 2021, same SR). It is a stale ingress basis only; the act's operative rules are unaffected.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "766.11",
-    "unit": "Art. 5",
-    "text": "Absatz 3 der Verordnung des Bundes vom 4. April 2007 über Sicherheitsvorschriften für Rohrleitungsanlagen (RLSV)"
-   }
-  ]
- },
- {
   "id": "CT-f51544909c",
   "kind": "cantonalPredecessorAct",
   "site": "BE 766.11 Ingress",
@@ -809,6 +683,24 @@
     "sn": "766.11",
     "unit": "Ingress",
     "text": "auf Artikel 28 der eidgenössischen Rohrleitungsverordnung vom 2. Februar 2000 (RLV)"
+   }
+  ]
+ },
+ {
+  "id": "CT-b40f8e2117",
+  "kind": "cantonalPredecessorAct",
+  "site": "BE 766.11 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "This is ingress text that the parser labelled 'Art. 5' (split at 'Artikel 5 Absatz 3'). The KRLV ingress cites Art. 5 Abs. 3 of the Rohrleitungssicherheitsverordnung of 4.4.2007 (RLSV, SR 746.12). It was replaced on 1.7.2021 by the RLSV of 4.6.2021 (RLSV 2021, same SR). It is a stale ingress basis only; the act's operative rules are unaffected. [Carried over from CT-5b18514562: unit label 'Art. 5' -> 'Ingress' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BE",
+    "sn": "766.11",
+    "unit": "Ingress",
+    "text": "Absatz 3 der Verordnung des Bundes vom 4. April 2007 über Sicherheitsvorschriften für Rohrleitungsanlagen (RLSV)"
    }
   ]
  },
@@ -831,55 +723,37 @@
   ]
  },
  {
-  "id": "CT-77a1bd4777",
-  "kind": "cantonalDanglingRef",
-  "site": "BE 812.11 Art. 51 Abs. 5",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The detector's target is wrong: the '6' after Abs. 5 is the paragraph number of Abs. 6, misread as footnote 6 (SR 811.11). The real citation is still outdated. SpVG (Stand 01.09.2026) Art. 51 Abs. 5 (and Abs. 3) refers to 'Artikel 663bbis' OR (SR 220), which was repealed from 1.1.2023 by the company-law reform. Compensation reporting is now in Art. 734a-734f OR.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "812.11",
-    "unit": "Art. 51 Abs. 5",
-    "text": "richtet sich der Umfang der Angaben zu Vergütungen und Krediten sinngemäss nach Artikel 663b bis Absatz 4 OR."
-   }
-  ]
- },
- {
-  "id": "CT-91b839d925",
+  "id": "CT-17af050744",
   "kind": "cantonalRefToInactiveAct",
-  "site": "BE 815.122 Art. 12 Abs. 1",
+  "site": "BE 815.122 Art. 11b Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "EV EpG (Stand 01.01.2026) Art. 11b (mislabelled 'Art. 12 Abs. 1' by the parser) assigns competences for orders under 'Artikel 25 Absatz 1 und 2' of the Covid-19-Verordnung 3 (SR 818.101.24), which has been repealed. The canton repealed the neighbouring Art. 11a from 1.1.2026 but kept Art. 11b. It is now a dead-letter competence rule with no federal successor; harmless but outdated.",
+  "note": "EV EpG (Stand 01.01.2026) Art. 11b (mislabelled 'Art. 12 Abs. 1' by the parser) assigns competences for orders under 'Artikel 25 Absatz 1 und 2' of the Covid-19-Verordnung 3 (SR 818.101.24), which has been repealed. The canton repealed the neighbouring Art. 11a from 1.1.2026 but kept Art. 11b. It is now a dead-letter competence rule with no federal successor; harmless but outdated. [Carried over from CT-91b839d925: unit label 'Art. 12 Abs. 1' -> 'Art. 11b Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "BE",
     "sn": "815.122",
-    "unit": "Art. 12 Abs. 1",
+    "unit": "Art. 11b Abs. 1",
     "text": "nach Artikel 25 Absatz 1 und 2 der eidgenössischen Verordnung 3 vom 19. Juni 2020 über Massnahmen zur Bekämpfung des Coronavirus (Covid-19) (Covid-19-Verordnung 3)"
    }
   ]
  },
  {
-  "id": "CT-cd40a03564",
+  "id": "CT-e47d79f440",
   "kind": "cantonalRefToInactiveAct",
-  "site": "BE 815.122 Art. 12 Abs. 1",
+  "site": "BE 815.122 Art. 11c Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "EV EpG (Stand 01.01.2026) Art. 11c (mislabelled by the parser) makes the GSI responsible for executing the Covid-19-Verordnung Zertifikate of 4.6.2021 (SR 818.102.2), which has been repealed. It was kept when Art. 11a was repealed on 1.1.2026; it is a dead-letter competence rule with no federal successor.",
+  "note": "EV EpG (Stand 01.01.2026) Art. 11c (mislabelled by the parser) makes the GSI responsible for executing the Covid-19-Verordnung Zertifikate of 4.6.2021 (SR 818.102.2), which has been repealed. It was kept when Art. 11a was repealed on 1.1.2026; it is a dead-letter competence rule with no federal successor. [Carried over from CT-cd40a03564: unit label 'Art. 12 Abs. 1' -> 'Art. 11c Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "BE",
     "sn": "815.122",
-    "unit": "Art. 12 Abs. 1",
+    "unit": "Art. 11c Abs. 1",
     "text": "für den Vollzug der eidgenössischen Verordnung vom 4. Juni 2021 über Zertifikate zum Nachweis einer Covid-19-Impfung"
    }
   ]
@@ -917,24 +791,6 @@
     "sn": "821.2",
     "unit": "Art. 21 Abs. 1",
     "text": "gemäss Artikel 8 des eidgenössischen Gewässerschutzgesetzes"
-   }
-  ]
- },
- {
-  "id": "CT-343e078f1c",
-  "kind": "cantonalDanglingRef",
-  "site": "BE 832.71 Art. 10 Abs. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the '4' after Abs. 3 is the paragraph number of Abs. 4 (PDF line 130), misread as footnote 4 (SR 831.101), which actually belongs to a later article. The citation is 'Artikel 14 Buchstabe a FamZG' (SR 836.2), which exists (recognised occupational family compensation funds).",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BE",
-    "sn": "832.71",
-    "unit": "Art. 10 Abs. 3",
-    "text": "Familienausgleichskassen im Sinne von Artikel 14 Buchstabe a FamZG, denen die Anerkennung entzogen worden ist."
    }
   ]
  },
@@ -1275,60 +1131,6 @@
   ]
  },
  {
-  "id": "CT-480574de3b",
-  "kind": "cantonalDanglingRef",
-  "site": "GR 173.520 Art. 5b Abs. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Wrong attribution, same pattern as CT-daf389edc0. 'insbesondere Artikel 69 Absatz 3' follows 'Strafprozessordnung [fn SR 312.0]' and refers to Art. 69 Abs. 3 StPO, which exists. The detector attached it to the following JStPO footnote (SR 312.1). The duplicated footnote id 4 in this unit also reflects paragraph numbers misread as markers.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "GR",
-    "sn": "173.520",
-    "unit": "Art. 5b Abs. 3",
-    "text": "sofern dem nicht die Strafprozessordnung , insbesondere Artikel 69 Absatz 3, die Jugendstrafprozessordnung"
-   }
-  ]
- },
- {
-  "id": "CT-263b56bad6",
-  "kind": "cantonalPredecessorAct",
-  "site": "GR 217.600 Art. 20 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Date misread. Art. 20 Abs. 2 refers to the cantonal 'Vollziehungsverordnung vom 21. November 1984 zum BewG'. The date belongs to that cantonal ordinance (repealed by this act's Art. 21), not to the BewG, whose footnote SR 211.412.41 correctly gives the BewG of 16.12.1983. The clause intentionally keeps municipal restrictions made under the old cantonal ordinance.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "GR",
-    "sn": "217.600",
-    "unit": "Art. 20 Abs. 2",
-    "text": "Einschränkungen der Gemeinden gemäss kantonaler Vollziehungsverordnung vom 21. November 1984 zum BewG"
-   }
-  ]
- },
- {
-  "id": "CT-995ca1b354",
-  "kind": "cantonalDanglingRef",
-  "site": "GR 432.000 Art. 28 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "'Artikel 18a bis Artikel 18c' are articles of the cantonal AGSG itself (inserted 1 July 2024, see PDF change table); the federal Pflegeausbildungsgesetz (SR 811.22) is cited only for its period of validity. The detector attached the cantonal article range to the federal act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "GR",
-    "sn": "432.000",
-    "unit": "Art. 28 Abs. 1",
-    "text": "Artikel 18a bis Artikel 18c sind auf die Geltungsdauer des Bundesgesetzes über die Förderung der Ausbildung im Bereich der Pflege"
-   }
-  ]
- },
- {
   "id": "CT-c47e134b01",
   "kind": "cantonalRefToInactiveAct",
   "site": "GR 496.100 Art. 34a Abs. 2",
@@ -1363,16 +1165,6 @@
     "text": "Das Verfahren richtet sich nach dem Ordnungsbussengesetz des Bundes"
    }
   ]
- },
- {
-  "id": "CT-438c71efd8",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "GR 500.510 Art. 1 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the paragraph number '2' (start of Abs. 2) after 'Chiropraktoren.' was read as footnote marker 2; Art. 1 does not cite the VKlin. Footnote 2) SR 812.214.2 in the PDF belongs to Art. 10 Abs. 2 (see CT-d78a497398).",
-  "quotes": []
  },
  {
   "id": "CT-d78a497398",
@@ -1496,23 +1288,6 @@
   ]
  },
  {
-  "id": "CT-78b690e260",
-  "kind": "cantonalDanglingRef",
-  "site": "GR 613.180 Art. 6 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the PDF has several footnotes numbered 1 on different pages; the one attached to 'Artikel 24c BWIS' reads 'SR 120', but the parse merged it with another footnote 1 reading 'SR 311.0'. Art. 24c BWIS (SR 120, Ausreisebeschränkung) exists and is in force.",
-  "quotes": [
-   {
-    "source": "federal",
-    "sr": "120",
-    "eid": "art_24_c",
-    "text": "Einer Person kann die Ausreise aus der Schweiz in ein bestimmtes Land für eine bestimmte Zeitdauer untersagt werden"
-   }
-  ]
- },
- {
   "id": "CT-cc2d790afc",
   "kind": "cantonalRefToInactiveAct",
   "site": "GR 618.100 Art. 5a Abs. 3",
@@ -1545,24 +1320,6 @@
     "sn": "630.200",
     "unit": "Ingress",
     "text": "gestützt auf Art. 54 des Bundesgesetzes vom 8. Oktober 1982 über die wirtschaftliche Landesversorgung"
-   }
-  ]
- },
- {
-  "id": "CT-2263ce74fb",
-  "kind": "cantonalPredecessorAct",
-  "site": "GR 720.015 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The date 2 October 1996 belongs to the Swiss-US double-taxation convention, not to the ordinance: SR 672.933.61 is the 'Verordnung vom 15. Juni 1998 zum schweizerisch-amerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996'. The detector read the treaty's date as the ordinance's date.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "GR",
-    "sn": "720.015",
-    "unit": "Ingress",
-    "text": "sowie die bundesrätliche Verordnung zum schweizerischamerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996"
    }
   ]
  },
@@ -1621,26 +1378,6 @@
   ]
  },
  {
-  "id": "CT-503c5dcba8",
-  "kind": "cantonalPredecessorAct",
-  "site": "GR 803.710 Art. 3 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the PDF prints footnote 1) 'SR 220' and 2) 'SR 822.11' on the page with Art. 3; the parser merged them with the later footnotes 1) 'SR 822.41' and 2) 'SR 241'. The cantonal text correctly cites the OR of 30 March 1911 (SR 220) and the Arbeitsgesetz of 13 March 1964 (SR 822.11), both in force.",
-  "quotes": []
- },
- {
-  "id": "CT-045a071e5e",
-  "kind": "cantonalPredecessorAct",
-  "site": "GR 803.710 Art. 3 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the PDF prints footnote 1) 'SR 220' and 2) 'SR 822.11' on the page with Art. 3; the parser merged them with the later footnotes 1) 'SR 822.41' and 2) 'SR 241'. The cantonal text correctly cites the OR of 30 March 1911 (SR 220) and the Arbeitsgesetz of 13 March 1964 (SR 822.11), both in force.",
-  "quotes": []
- },
- {
   "id": "CT-22a8037390",
   "kind": "cantonalPredecessorAct",
   "site": "GR 815.700 Ingress",
@@ -1659,19 +1396,19 @@
   ]
  },
  {
-  "id": "CT-18c0264326",
+  "id": "CT-e434d8e66e",
   "kind": "cantonalPredecessorAct",
-  "site": "GR 815.710 Art. 11",
+  "site": "GR 815.710 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The citation sits in the agreement's ingress (the parser placed it in unit 'Art. 11'). The intercantonal agreement of 1985 cites Art. 11 Abs. 2 of the Gewässerschutzgesetz of 8 October 1971 as its basis. That act was replaced under the same SR 814.20 by the GSchG of 24 January 1991 (in force 1 November 1992). Stale legal-basis label in a still-listed agreement.",
+  "note": "The citation sits in the agreement's ingress (the parser placed it in unit 'Art. 11'). The intercantonal agreement of 1985 cites Art. 11 Abs. 2 of the Gewässerschutzgesetz of 8 October 1971 as its basis. That act was replaced under the same SR 814.20 by the GSchG of 24 January 1991 (in force 1 November 1992). Stale legal-basis label in a still-listed agreement. [Carried over from CT-18c0264326: unit label 'Art. 11' -> 'Ingress' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "GR",
     "sn": "815.710",
-    "unit": "Art. 11",
+    "unit": "Ingress",
     "text": "Abs. 2 des eidgenössischen Gewässerschutzgesetzes vom 8. Oktober 1971 (GSchG)"
    }
   ]
@@ -1711,16 +1448,6 @@
     "text": "Das Verfahren richtet sich nach dem Ordnungsbussengesetz des Bundes"
    }
   ]
- },
- {
-  "id": "CT-60f3ff6d2b",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "GR 877.110 Art. 8 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the paragraph numbers 3 and 4 of Art. 8 were read as footnote markers 3) and 4), whose real anchors are in Art. 10a (verified in PDF). Art. 8 does not cite the Ordnungsbussengesetz; the real citation in Art. 10a Abs. 3 is CT-8b609f271e.",
-  "quotes": []
  },
  {
   "id": "CT-45863173e0",
@@ -1813,16 +1540,6 @@
   ]
  },
  {
-  "id": "CT-079615677a",
-  "kind": "cantonalPredecessorAct",
-  "site": "JU 102.810.01 Art. 4 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the '3' after '31 janvier 2026.' is the number of paragraph 3 (verified in PDF), not a footnote marker. Footnote 3 (RS 832.112.31) belongs to Art. 6. The detector also read the 31 January 2026 deadline as the date of the federal act.",
-  "quotes": []
- },
- {
   "id": "CT-fb9e127008",
   "kind": "cantonalRefToInactive",
   "site": "JU 102.910.1 Art. 2 al. 1",
@@ -1907,19 +1624,19 @@
   ]
  },
  {
-  "id": "CT-a338388cb5",
+  "id": "CT-9f72e3756b",
   "kind": "cantonalPredecessorAct",
-  "site": "JU 170.91 Art. 5",
+  "site": "JU 170.91 Annexe Art. 5",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "The arrêté approves the e-government framework convention for 2007-2011 (title), a time-limited agreement that has expired. Its reference to the DSG of 19 June 1992 was correct for its term. It is a spent, time-limited instrument, not a live rule needing update; the DSG 2020 (SR 235.1) replaced the 1992 act on 1 September 2023.",
+  "note": "The arrêté approves the e-government framework convention for 2007-2011 (title), a time-limited agreement that has expired. Its reference to the DSG of 19 June 1992 was correct for its term. It is a spent, time-limited instrument, not a live rule needing update; the DSG 2020 (SR 235.1) replaced the 1992 act on 1 September 2023. [Carried over from CT-a338388cb5: unit label 'Art. 5' -> 'Annexe Art. 5' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "170.91",
-    "unit": "Art. 5",
+    "unit": "Annexe Art. 5",
     "text": "les prescriptions de la loi fédérale du 19 juin 1992 sur la protection des données"
    }
   ]
@@ -1943,19 +1660,19 @@
   ]
  },
  {
-  "id": "CT-ea383484f3",
+  "id": "CT-bc4be27f50",
   "kind": "cantonalPredecessorAct",
-  "site": "JU 174.01 Art. 65 al. 2",
+  "site": "JU 174.01 Annexe 4",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Annex 4 of the AIMP lists CITES as 'du 3 mars 1974'; the convention (SR 0.453) is dated 3 March 1973 (verified in the PDF). It is a date typo for an act that was never replaced.",
+  "note": "Annex 4 of the AIMP lists CITES as 'du 3 mars 1974'; the convention (SR 0.453) is dated 3 March 1973 (verified in the PDF). It is a date typo for an act that was never replaced. [Carried over from CT-ea383484f3: unit label 'Art. 65 al. 2' -> 'Annexe 4' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "174.01",
-    "unit": "Art. 65 al. 2",
+    "unit": "Annexe 4",
     "text": "Convention sur le commerce international des espèces de faune et de flore sauvages menacées d'extinction du 3 mars 1974"
    }
   ]
@@ -1997,24 +1714,6 @@
   ]
  },
  {
-  "id": "CT-a8aa59e7f8",
-  "kind": "cantonalDanglingRef",
-  "site": "JU 281.1 Art. 22 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Attribution error: footnote 22 (RS 272) belongs to 'Code de procédure civile', not to 'article 20a, alinéa 2, LP'. Art. 20a al. 2 LP (SR 281.1) exists and is in force.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "281.1",
-    "unit": "Art. 22 al. 1",
-    "text": "Sous réserve de l'article 20a, alinéa 2, LP, l'autorité saisie de la plainte applique le Code de procédure civile"
-   }
-  ]
- },
- {
   "id": "CT-856555441c",
   "kind": "cantonalPredecessorAct",
   "site": "JU 312.5 Ingress",
@@ -2051,37 +1750,19 @@
   ]
  },
  {
-  "id": "CT-8a95917ef0",
-  "kind": "cantonalPredecessorAct",
-  "site": "JU 342.1 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The Code pénal is cited without a date; the detector took the cantonal law's own date ('du 2 octobre 2013') as the date of the federal act. The CP (SR 311.0) is in force.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "342.1",
-    "unit": "Ingress",
-    "text": "vu le Code pénal suisse (CP)"
-   }
-  ]
- },
- {
-  "id": "CT-effa53743e",
+  "id": "CT-a6f72ac132",
   "kind": "cantonalRefToInactiveAct",
-  "site": "JU 410.101 Art. 3 al. 4",
+  "site": "JU 410.101 Annexe Art. 1 al. 4",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The intercantonal diploma agreement (text approved by JU) says it serves as the basis for Confederation-canton agreements under Art. 16 al. 2 of the LHES. The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Stale reference; the matter is now governed by the LEHE.",
+  "note": "The intercantonal diploma agreement (text approved by JU) says it serves as the basis for Confederation-canton agreements under Art. 16 al. 2 of the LHES. The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Stale reference; the matter is now governed by the LEHE. [Carried over from CT-effa53743e: unit label 'Art. 3 al. 4' -> 'Annexe Art. 1 al. 4' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "410.101",
-    "unit": "Art. 3 al. 4",
+    "unit": "Annexe Art. 1 al. 4",
     "text": "telles que stipulées à l'article 16, alinéa 2, de la loi fédérale sur les hautes écoles spécialisées"
    }
   ]
@@ -2177,19 +1858,19 @@
   ]
  },
  {
-  "id": "CT-62e9f62182",
+  "id": "CT-35451e71da",
   "kind": "cantonalPredecessorAct",
-  "site": "JU 412.94 Art. 9 al. 1",
+  "site": "JU 412.94 Annexe Art. 9 al. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The bilingual Laufen/Porrentruy convention (§ 9) says the maturity exams follow the Federal Council ordinance of 15 February 1995 (MAR); footnote 5 is RS 413.11 (verified in PDF; parsed text is garbled by the two-column layout). The MAR of 15 February 1995 was repealed by the MAV of 28 June 2023 (SR 413.11, in force 1 August 2024); Art. 36 MAV lets recognitions under the old law continue for 8 (or 14) years. The citation is outdated but has transitional cover, and the intended rule is clear.",
+  "note": "The bilingual Laufen/Porrentruy convention (§ 9) says the maturity exams follow the Federal Council ordinance of 15 February 1995 (MAR); footnote 5 is RS 413.11 (verified in PDF; parsed text is garbled by the two-column layout). The MAR of 15 February 1995 was repealed by the MAV of 28 June 2023 (SR 413.11, in force 1 August 2024); Art. 36 MAV lets recognitions under the old law continue for 8 (or 14) years. The citation is outdated but has transitional cover, and the intended rule is clear. [Carried over from CT-62e9f62182: unit label 'Art. 9 al. 1' -> 'Annexe Art. 9 al. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "412.94",
-    "unit": "Art. 9 al. 1",
+    "unit": "Annexe Art. 9 al. 1",
     "text": "conformément à l'ordonnance Porrentruy gemäss der Verordnung du Conseil fédéral du 15 février 1995"
    }
   ]
@@ -2339,86 +2020,86 @@
   ]
  },
  {
-  "id": "CT-49d7ba7b1c",
+  "id": "CT-b86841a10c",
   "kind": "cantonalRefToInactiveAct",
-  "site": "JU 414.71 Art. 5",
+  "site": "JU 414.71 Annexe",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The annexed HES-SO convention of 26 May 2011 cites Art. 1a LHES in its preamble (the parser put it in unit 'Art. 5'). The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Stale legal-basis label; HES-SO is now accredited under the LEHE.",
+  "note": "The annexed HES-SO convention of 26 May 2011 cites Art. 1a LHES in its preamble (the parser put it in unit 'Art. 5'). The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Stale legal-basis label; HES-SO is now accredited under the LEHE. [Carried over from CT-49d7ba7b1c: unit label 'Art. 5' -> 'Annexe' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "414.71",
-    "unit": "Art. 5",
+    "unit": "Annexe",
     "text": "vu l'article 1a de la loi fédérale du 6 octobre 1995 sur les hautes écoles spécialisées (LHES)"
    }
   ]
  },
  {
-  "id": "CT-2da75c9ee5",
+  "id": "CT-b8ed88e6a8",
   "kind": "cantonalPredecessorAct",
-  "site": "JU 414.72 Art. 18",
+  "site": "JU 414.72 Annexe Art. 18",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 18 of the annexed intercantonal agreement on universities of applied sciences sends disputes between cantons to the Federal Supreme Court under Art. 83 al. 1 let. b of the OJ of 16 December 1943. The OJ was repealed on 1 January 2007; SR 173.110 is now the LTF of 17 June 2005, and such disputes go by action under Art. 120 al. 1 let. b LTF. Stale label; the intended remedy exists.",
+  "note": "Art. 18 of the annexed intercantonal agreement on universities of applied sciences sends disputes between cantons to the Federal Supreme Court under Art. 83 al. 1 let. b of the OJ of 16 December 1943. The OJ was repealed on 1 January 2007; SR 173.110 is now the LTF of 17 June 2005, and such disputes go by action under Art. 120 al. 1 let. b LTF. Stale label; the intended remedy exists. [Carried over from CT-2da75c9ee5: unit label 'Art. 18' -> 'Annexe Art. 18' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "414.72",
-    "unit": "Art. 18",
+    "unit": "Annexe Art. 18",
     "text": "en application de l'article 83, alinéa 1, lettre b, de la loi fédérale d'organisation judiciaire du 16 décembre 1943"
    }
   ]
  },
  {
-  "id": "CT-1b2817c82d",
+  "id": "CT-347b01abae",
   "kind": "cantonalRefToInactiveAct",
-  "site": "JU 414.72 Art. 4 al. 1",
+  "site": "JU 414.72 Annexe Art. 4 al. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 4 al. 1 of the annexed agreement makes contributions depend on study programmes recognised 'en vertu de la loi fédérale sur les hautes écoles spécialisées'. The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Recognition under the LHES has been replaced by accreditation under the LEHE. The intended criterion is clear, but the label is stale.",
+  "note": "Art. 4 al. 1 of the annexed agreement makes contributions depend on study programmes recognised 'en vertu de la loi fédérale sur les hautes écoles spécialisées'. The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Recognition under the LHES has been replaced by accreditation under the LEHE. The intended criterion is clear, but the label is stale. [Carried over from CT-1b2817c82d: unit label 'Art. 4 al. 1' -> 'Annexe Art. 4 al. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "414.72",
-    "unit": "Art. 4 al. 1",
+    "unit": "Annexe Art. 4 al. 1",
     "text": "Ces filières sont reconnues soit en vertu de la loi fédérale sur les hautes écoles spécialisées"
    }
   ]
  },
  {
-  "id": "CT-61fd569018",
-  "kind": "cantonalPredecessorAct",
-  "site": "JU 414.75 Art. 12 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the PDF has separate footnote series for the arrêté and the annexed convention. Footnote 4 at the CoParl convention was merged with the arrêté's footnote 4 (RS 101). The cited 'convention du 5 mars 2010 sur la participation des Parlements' is intercantonal (RSJU 111.190), not the federal constitution, and the date is the convention's own.",
-  "quotes": []
- },
- {
-  "id": "CT-58e08fe3cc",
+  "id": "CT-987d200520",
   "kind": "cantonalRefToInactiveAct",
-  "site": "JU 414.75 Art. 4",
+  "site": "JU 414.75 Annexe",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The preamble of the annexed HE-Arc convention of 24 May 2012 cites Art. 1 LHES (the parser put it in unit 'Art. 4'). The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Stale legal-basis label.",
+  "note": "The preamble of the annexed HE-Arc convention of 24 May 2012 cites Art. 1 LHES (the parser put it in unit 'Art. 4'). The LHES of 6 October 1995 (SR 414.71) was repealed on 1 January 2015 and replaced by the LEHE of 30 September 2011 (SR 414.20). Stale legal-basis label. [Carried over from CT-58e08fe3cc: unit label 'Art. 4' -> 'Annexe' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "414.75",
-    "unit": "Art. 4",
+    "unit": "Annexe",
     "text": "vu l'article premier de la loi fédérale du 6 octobre 1995 sur les hautes écoles spécialisés (LHES)"
    }
   ]
+ },
+ {
+  "id": "CT-a76a243eb1",
+  "kind": "cantonalPredecessorAct",
+  "site": "JU 414.75 Annexe Art. 12 al. 2",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Parse error: the PDF has separate footnote series for the arrêté and the annexed convention. Footnote 4 at the CoParl convention was merged with the arrêté's footnote 4 (RS 101). The cited 'convention du 5 mars 2010 sur la participation des Parlements' is intercantonal (RSJU 111.190), not the federal constitution, and the date is the convention's own. [Carried over from CT-61fd569018: unit label 'Art. 12 al. 2' -> 'Annexe Art. 12 al. 2' (parser fix).]",
+  "quotes": []
  },
  {
   "id": "CT-a1dd3338e8",
@@ -2643,24 +2324,6 @@
   ]
  },
  {
-  "id": "CT-c9cba54e07",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "JU 556.1 Art. 7 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: Art. 7 al. 2 contains no federal reference. The PDF reads 'sous réserve de recours à la Cour administrative.' followed by paragraph number '3' of al. 3; the parser read that '3' as footnote marker 3 (RS 211.112.1), which in the PDF belongs to Art. 15.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "556.1",
-    "unit": "Art. 7 al. 2",
-    "text": "Les contestations seront tranchées par l'Office des eaux et de la protection de la nature, sous réserve de recours à la Cour administrative."
-   }
-  ]
- },
- {
   "id": "CT-b084e773e1",
   "kind": "cantonalRefToInactive",
   "site": "JU 641.11 Art. 78 al. 2",
@@ -2681,96 +2344,6 @@
     "sr": "220",
     "eid": "art_725_c",
     "text": "dürfen Grundstücke und Beteiligungen, deren wirklicher Wert über die Anschaffungs- oder Herstellungskosten gestiegen ist"
-   }
-  ]
- },
- {
-  "id": "CT-ef5f9977d2",
-  "kind": "cantonalDanglingRef",
-  "site": "JU 648.11 Art. 3 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: in the PDF, '(art. 104, al. 1, LIFD).' is followed by the paragraph number '3' of al. 3, which the parser read as footnote 3 (RS 642.118.2, the source-tax ordinance cited in Art. 7). The citation is to Art. 104 LIFD (SR 642.11), which exists.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "648.11",
-    "unit": "Art. 3 al. 2",
-    "text": "veille à son application uniforme (art. 104, al. 1, LIFD)."
-   }
-  ]
- },
- {
-  "id": "CT-2078767283",
-  "kind": "cantonalPredecessorAct",
-  "site": "JU 649.751.2 Art. 1 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the PDF has footnote 2 (RS 642.11) attached to 'loi fédérale sur l'impôt fédéral direct' in Art. 2, not to the cantonal 'arrêté du 26 avril 2023'. The parser read the paragraph number '2' after Art. 1 al. 1 as footnote marker 2. No federal act is cited by date here.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "649.751.2",
-    "unit": "Art. 1 al. 1",
-    "text": "dans le cadre de l’arrêté du 26 avril 2023 portant approbation de l’actualisation du plan financier 2023-2026"
-   }
-  ]
- },
- {
-  "id": "CT-0231a02f04",
-  "kind": "cantonalPredecessorAct",
-  "site": "JU 649.791 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress cites the federal ordinance of 15 June 1998 on the Swiss-US double taxation convention of 2 October 1996; SR 672.933.61 is exactly that ordinance and is in force. The detector took the convention's date (2 October 1996) as the date of the cited act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "649.791",
-    "unit": "Ingress",
-    "text": "vu l’ordonnance fédérale du 15 juin 1998 concernant la convention de double imposition américano-suisse du 2 octobre 1996"
-   }
-  ]
- },
- {
-  "id": "CT-397164dad8",
-  "kind": "cantonalDanglingRef",
-  "site": "JU 701.1 Art. 52 al. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: 'Art. 53' here is the cantonal LCAT article heading (zone d'utilité publique) merged into Art. 52 al. 3, and the following '1' is the paragraph number, read as footnote 1 (RS 700, from the ingress). The text does not cite LAT Art. 53.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "701.1",
-    "unit": "Art. 52 al. 3",
-    "text": "La zone d’utilité publique est destinée aux installations et ouvrages servant à l’exécution d’une tâche publique"
-   }
-  ]
- },
- {
-  "id": "CT-613057217e",
-  "kind": "cantonalDanglingRef",
-  "site": "JU 701.1 Art. 91 al. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: 'Art. 92' is the cantonal LCAT article on revocation of a building permit merged into Art. 91 al. 3; the paragraph number '1' was read as footnote 1 (RS 700). No reference to LAT Art. 92.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "701.1",
-    "unit": "Art. 91 al. 3",
-    "text": "Un permis de construire peut être révoqué par l'autorité qui l'a accordé si un intérêt public prépondérant le justifie."
    }
   ]
  },
@@ -2915,24 +2488,6 @@
     "sn": "732.1",
     "unit": "Ingress",
     "text": "vu l'article 6, alinéa 1, de l'arrêté fédéral du 6 octobre 1978"
-   }
-  ]
- },
- {
-  "id": "CT-0ef29f27cd",
-  "kind": "cantonalRefToInactive",
-  "site": "JU 742.21 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The 2010 public transport law's ingress cites 'articles 49 à 54' of the Railways Act (SR 742.101). Art. 49–52 LCdF are in force (now on infrastructure financing), but Art. 53 and 54 are repealed; compensation for regional passenger transport is now governed by the Passenger Transport Act (LTV, SR 745.1, Art. 28 ff.). Partially stale range in the ingress.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "742.21",
-    "unit": "Ingress",
-    "text": "vu articles 49 à 54 de la loi fédérale du 20 décembre 1957 sur les chemins de fer (LCdF)"
    }
   ]
  },
@@ -3549,19 +3104,19 @@
   ]
  },
  {
-  "id": "CT-945c7c5058",
+  "id": "CT-bfd609e1fd",
   "kind": "cantonalDanglingRef",
-  "site": "JU 852.92 Art. 3 al. 3",
+  "site": "JU 852.92 Annexe Art. 1 al. 3",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The annexed intercantonal convention on institutions excludes 'les maisons d'éducation au travail selon l'article 100 bis du Code pénal suisse'. Art. 100bis CP belongs to the pre-2007 CP; since 1 January 2007 institutions for young adults are governed by Art. 61 CP. The text is that of an intercantonal agreement (likely superseded by the CIIS), so the canton cannot correct it unilaterally.",
+  "note": "The annexed intercantonal convention on institutions excludes 'les maisons d'éducation au travail selon l'article 100 bis du Code pénal suisse'. Art. 100bis CP belongs to the pre-2007 CP; since 1 January 2007 institutions for young adults are governed by Art. 61 CP. The text is that of an intercantonal agreement (likely superseded by the CIIS), so the canton cannot correct it unilaterally. [Carried over from CT-945c7c5058: unit label 'Art. 3 al. 3' -> 'Annexe Art. 1 al. 3' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "852.92",
-    "unit": "Art. 3 al. 3",
+    "unit": "Annexe Art. 1 al. 3",
     "text": "Les maisons d'éducation au travail selon l'article 100 bis du Code pénal suisse"
    },
    {
@@ -3675,6 +3230,60 @@
   ]
  },
  {
+  "id": "CT-3748be5f30",
+  "kind": "cantonalRefToInactive",
+  "site": "JU 901.811 Annexe 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Annex 1 (parsed into Art. 14 al. 2) refers to Art. 12 al. 1quinquies COVID-19 Act (repealed). Spent, time-limited COVID-19 hardship programme: the ordinance (validity tied to the federal hardship ordinance) implemented the federal COVID-19 measure it cites (Loi COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-04f90c91ed: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "901.811",
+    "unit": "Art. 14 al. 2",
+    "text": "Sa durée de validité est liée à celle de l'ordonnance fédérale sur les cas de rigueur COVID-19"
+   }
+  ]
+ },
+ {
+  "id": "CT-5b5a290314",
+  "kind": "cantonalRefToInactive",
+  "site": "JU 901.811 Annexe 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Annex 1 (parsed into Art. 14 al. 2) refers to companies under Art. 8a al. 1 of the COVID-19 hardship ordinance (Art. 8a–8f repealed). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OMCR 20). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-f6dafdedd0: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "901.811",
+    "unit": "Art. 14 al. 2",
+    "text": "Sa durée de validité est liée à celle de l'ordonnance fédérale sur les cas de rigueur COVID-19"
+   }
+  ]
+ },
+ {
+  "id": "CT-a598850598",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "JU 901.811 Annexe 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Annex 1 (parsed into Art. 14 al. 2) mentions loans under the COVID-19 joint guarantee ordinance of 25 March 2020 (SR 951.261, repealed; replaced by the LCaS-COVID-19). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OCaS-COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-d4c8d62371: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "901.811",
+    "unit": "Art. 14 al. 2",
+    "text": "Sa durée de validité est liée à celle de l'ordonnance fédérale sur les cas de rigueur COVID-19"
+   }
+  ]
+ },
+ {
   "id": "CT-59d32068b0",
   "kind": "cantonalRefToInactive",
   "site": "JU 901.811 Art. 11 al. 2",
@@ -3707,60 +3316,6 @@
     "sn": "901.811",
     "unit": "Art. 12 al. 2",
     "text": "conformément aux articles 14 et suivants de l’ordonnance fédérale sur les cas de rigueur COVID-19"
-   }
-  ]
- },
- {
-  "id": "CT-04f90c91ed",
-  "kind": "cantonalRefToInactive",
-  "site": "JU 901.811 Art. 14 al. 2",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Annex 1 (parsed into Art. 14 al. 2) refers to Art. 12 al. 1quinquies COVID-19 Act (repealed). Spent, time-limited COVID-19 hardship programme: the ordinance (validity tied to the federal hardship ordinance) implemented the federal COVID-19 measure it cites (Loi COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "901.811",
-    "unit": "Art. 14 al. 2",
-    "text": "Sa durée de validité est liée à celle de l'ordonnance fédérale sur les cas de rigueur COVID-19"
-   }
-  ]
- },
- {
-  "id": "CT-f6dafdedd0",
-  "kind": "cantonalRefToInactive",
-  "site": "JU 901.811 Art. 14 al. 2",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Annex 1 (parsed into Art. 14 al. 2) refers to companies under Art. 8a al. 1 of the COVID-19 hardship ordinance (Art. 8a–8f repealed). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OMCR 20). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "901.811",
-    "unit": "Art. 14 al. 2",
-    "text": "Sa durée de validité est liée à celle de l'ordonnance fédérale sur les cas de rigueur COVID-19"
-   }
-  ]
- },
- {
-  "id": "CT-d4c8d62371",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "JU 901.811 Art. 14 al. 2",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Annex 1 (parsed into Art. 14 al. 2) mentions loans under the COVID-19 joint guarantee ordinance of 25 March 2020 (SR 951.261, repealed; replaced by the LCaS-COVID-19). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OCaS-COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "901.811",
-    "unit": "Art. 14 al. 2",
-    "text": "Sa durée de validité est liée à celle de l'ordonnance fédérale sur les cas de rigueur COVID-19"
    }
   ]
  },
@@ -3801,19 +3356,19 @@
   ]
  },
  {
-  "id": "CT-aeba09be40",
+  "id": "CT-1bea5491a2",
   "kind": "cantonalRefToInactiveAct",
-  "site": "JU 902.111 Art. 1 al. 1",
+  "site": "JU 902.111 Art. 1 al. 2",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "The 2003 directives apply the federal law on investment aid in mountain regions (LIM, SR 901.1, note 2 in al. 2 per the PDF) and the cantonal LIM introductory law. The LIM was repealed on 1 January 2008 and replaced by the federal law on regional policy of 6 October 2006 (SR 901.0). The whole act concerns a regime that no longer exists, so its scope is in doubt; it appears obsolete.",
+  "note": "The 2003 directives apply the federal law on investment aid in mountain regions (LIM, SR 901.1, note 2 in al. 2 per the PDF) and the cantonal LIM introductory law. The LIM was repealed on 1 January 2008 and replaced by the federal law on regional policy of 6 October 2006 (SR 901.0). The whole act concerns a regime that no longer exists, so its scope is in doubt; it appears obsolete. [Carried over from CT-aeba09be40: unit label 'Art. 1 al. 1' -> 'Art. 1 al. 2' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "902.111",
-    "unit": "Art. 1 al. 1",
+    "unit": "Art. 1 al. 2",
     "text": "Elles s'inscrivent dans le cadre des dispositions légales fédérales"
    }
   ]
@@ -3945,19 +3500,19 @@
   ]
  },
  {
-  "id": "CT-500413ecc8",
+  "id": "CT-c5b9f22768",
   "kind": "cantonalPredecessorAct",
-  "site": "JU 915.119 Art. 3",
+  "site": "JU 915.119 Annexe",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The annexed intercantonal convention of 7 February 1997 rests on Art. 65 of the federal vocational training act of 19 April 1978 and Art. 118 of the agriculture act of 3 October 1951. Both are repealed (replaced by the LFPr of 13 December 2002, SR 412.10, and the LAgr of 29 April 1998, SR 910.1). It is the text of an intercantonal agreement adopted under the old law, and the convention itself may be superseded.",
+  "note": "The annexed intercantonal convention of 7 February 1997 rests on Art. 65 of the federal vocational training act of 19 April 1978 and Art. 118 of the agriculture act of 3 October 1951. Both are repealed (replaced by the LFPr of 13 December 2002, SR 412.10, and the LAgr of 29 April 1998, SR 910.1). It is the text of an intercantonal agreement adopted under the old law, and the convention itself may be superseded. [Carried over from CT-500413ecc8: unit label 'Art. 3' -> 'Annexe' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "915.119",
-    "unit": "Art. 3",
+    "unit": "Annexe",
     "text": "En vertu de l'article 65 de la loi fédérale du 19 avril 1978 sur la formation professionnelle"
    }
   ]
@@ -4073,42 +3628,6 @@
     "sn": "916.51",
     "unit": "Ingress",
     "text": "vu l'ordonnance fédérale du 23 juin 2004 concernant l'élimination des sous-produits animaux (OESPA)"
-   }
-  ]
- },
- {
-  "id": "CT-ca558d7b99",
-  "kind": "cantonalRefToInactive",
-  "site": "JU 916.570 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Same ingress as CT-5a6acc3a11: the clause refers to 'l'abrogation du 20 juin 1980' of Art. 37-40 and 43 LFE. The repeal of Art. 37 is the very fact cited; not a stale reference.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "916.570",
-    "unit": "Ingress",
-    "text": "vu l'abrogation du 20 juin 1980 des articles 37 à 40 et 43"
-   }
-  ]
- },
- {
-  "id": "CT-5a6acc3a11",
-  "kind": "cantonalRefToInactive",
-  "site": "JU 916.570 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress expressly cites 'l'abrogation du 20 juin 1980 des articles 37 à 40 et 43' of the LFE (footnote RO 1980 1776). The text records the repeal itself as the reason for the arrangement, so citing the repealed articles is intentional. Detector should not treat a clause introduced by 'abrogation' as a live reference.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "916.570",
-    "unit": "Ingress",
-    "text": "vu l'abrogation du 20 juin 1980 des articles 37 à 40 et 43 de la loi fédérale du 1 er juillet 1966 sur les épizooties"
    }
   ]
  },
@@ -4505,42 +4024,6 @@
     "sn": "132.02",
     "unit": "Ingress",
     "text": "vu la loi fédérale sur le séjour et l'établissement des étrangers (LSEE), du 26 mars 1931"
-   }
-  ]
- },
- {
-  "id": "CT-e3e4a8d760",
-  "kind": "cantonalPredecessorAct",
-  "site": "NE 132.02 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The clause describes the federal law of 18 March 1994 on coercive measures as 'modifiant' the LSEE of 1931 and the asylum law of 5 Oct 1979. That is an accurate historical description of what the 1994 amending act changed, not a live reference to the 1979 asylum law (replaced by the LAsi of 26 June 1998, SR 142.31). The footnote on 'Las' simply identifies the amended act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "132.02",
-    "unit": "Ingress",
-    "text": "modifiant la loi fédérale sur le séjour et l'établissement des étrangers (LSEE), du 26 mars 1931 et la loi fédérale sur l'asile (Las), du 5 octobre 1979"
-   }
-  ]
- },
- {
-  "id": "CT-b5a90b2cde",
-  "kind": "cantonalDanglingRef",
-  "site": "NE 141 Art. 138b",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Art. 138b refers to 'l’article 138a, alinéa 1, lettre d' of the cantonal Loi sur les droits politiques itself (Art. 138a is the cantonal penal provision on undeclared donations), and only then names the CPP as the procedural law for confiscation. The detector attributed Art. 138a to the CPP footnote (SR 312.0). Wrong attribution.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "141",
-    "unit": "Art. 138b",
-    "text": "des gains provenant de contrats visés par l’article 138a, alinéa 1, lettre d, est régie par le code de procédure pénale suisse (CPP)"
    }
   ]
  },
@@ -5247,19 +4730,19 @@
   ]
  },
  {
-  "id": "CT-23d72c3341",
+  "id": "CT-51cff41278",
   "kind": "cantonalRefToInactive",
-  "site": "NE 415.11 Art. 12t al. 5",
+  "site": "NE 415.11 Art. 12ter al. 5",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 12t al. 5 of the intercantonal diploma agreement uses the AHV number 'au sens de l'article 50e, alinéa 3' LAVS. Art. 50e LAVS was repealed (AHV-number amendment in force 1.1.2022); systematic use of the AHV number is now governed by Art. 153b-153i LAVS (authorised users Art. 153c). Stale label; intent clear.",
+  "note": "Art. 12t al. 5 of the intercantonal diploma agreement uses the AHV number 'au sens de l'article 50e, alinéa 3' LAVS. Art. 50e LAVS was repealed (AHV-number amendment in force 1.1.2022); systematic use of the AHV number is now governed by Art. 153b-153i LAVS (authorised users Art. 153c). Stale label; intent clear. [Carried over from CT-23d72c3341: unit label 'Art. 12t al. 5' -> 'Art. 12ter al. 5' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "NE",
     "sn": "415.11",
-    "unit": "Art. 12t al. 5",
+    "unit": "Art. 12ter al. 5",
     "text": "le numéro AVS au sens de l'article 50e, alinéa 3, de la loi fédérale du 20 décembre 1946 sur l'assurance-vieillesse et survivants"
    }
   ]
@@ -6145,30 +5628,6 @@
     "sn": "701.6",
     "unit": "footnote:ftn19",
     "text": "SR 901.1"
-   }
-  ]
- },
- {
-  "id": "CT-cdcd26eedb",
-  "kind": "cantonalDanglingRef",
-  "site": "NE 720.1 Art. 4d",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Art. 4d let. e reads 'articles 24d, alinéa 2, LAT et 39, alinéa 2, OAT', and the footnote SR 700.1 (OAT) follows only the OAT reference. The detector attached art. 24d to SR 700.1, but art. 24d belongs to the LAT (SR 700), where it exists with al. 2. Art. 39 al. 2 OAT also exists. This is an attribution error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "720.1",
-    "unit": "Art. 4d",
-    "text": "de première catégorie du RACN (notes 0 à 3) ou en note 4 reconnues dignes de protection, sises en zones agricoles et entrant dans le champ d'application des articles 24d, alinéa 2, LAT et 39, alinéa 2, OAT"
-   },
-   {
-    "source": "federal",
-    "sr": "700",
-    "eid": "art_24_d",
-    "text": "Die vollständige Zweckänderung von als schützenswert anerkannten Bauten und Anlagen kann zugelassen werden"
    }
   ]
  },
@@ -7251,24 +6710,6 @@
   ]
  },
  {
-  "id": "CT-f00e9360cc",
-  "kind": "cantonalPredecessorAct",
-  "site": "NE 813.111 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress cites the agreement of 21 June 2001 (Vaduz Convention) amending the EFTA Convention, footnoted SR 0.632.31. The amending agreement was incorporated into the consolidated EFTA Convention of 4 January 1960, which is still in force under SR 0.632.31. No act has been replaced; the date is that of the amending instrument, not of a predecessor.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "813.111",
-    "unit": "Ingress",
-    "text": "vu l'accord amendant la Convention instituant l'Association européenne de libre-échange, du 21 juin 2001"
-   }
-  ]
- },
- {
   "id": "CT-fac7ed9ca7",
   "kind": "cantonalPredecessorAct",
   "site": "NE 813.111 Ingress",
@@ -7315,24 +6756,6 @@
     "sn": "813.31",
     "unit": "Ingress",
     "text": "et plus particulièrement son article 44"
-   }
-  ]
- },
- {
-  "id": "CT-8da64db5ae",
-  "kind": "cantonalPredecessorAct",
-  "site": "NE 820.10 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress cites the federal act of 22 March 1991 amending the LAI, footnoted SR 831.20. That is an amending act whose content is merged into the LAI of 19 June 1959, still in force under SR 831.20; no predecessor act is involved. Historical mention of an amendment, not a stale citation.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "820.10",
-    "unit": "Ingress",
-    "text": "vu la loi fédérale portant révision de la LAI, du 22 mars 1991"
    }
   ]
  },
@@ -7454,23 +6877,6 @@
     "sn": "821.128",
     "unit": "footnote:ftn8",
     "text": "SR 830.11"
-   }
-  ]
- },
- {
-  "id": "CT-87ae773e2e",
-  "kind": "cantonalDanglingRef",
-  "site": "NE 823.201.1 Art. 8 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The text reads 'Les articles 66c LACI et 90a OACI', with the footnote (SR 837.02, OACI) attached only after '90a OACI'. Art. 66c belongs to the LACI (SR 837.0), where it exists and is in force; art. 90a OACI also exists. The detector attributed art. 66c to the OACI footnote.",
-  "quotes": [
-   {
-    "source": "federal",
-    "sr": "837.0",
-    "eid": "art_66_c",
-    "text": "Der Arbeitgeber bezahlt dem Arbeitnehmer die Ausbildungszuschüsse"
    }
   ]
  },
@@ -7683,24 +7089,6 @@
   ]
  },
  {
-  "id": "CT-eed9464905",
-  "kind": "cantonalPredecessorAct",
-  "site": "NE 941.2 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress: 'la loi fédérale sur le contrôle du commerce des métaux précieux ... (LCMP), du 20 juin 1933, et son ordonnance d'application (OCMP)'. The date 20 June 1933 belongs to the LCMP (SR 941.31), not to the OCMP. The OCMP is cited without date and its footnote SR 941.311 (ordinance of 8 May 1934) is correct. The detector attached the law's date to the ordinance.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "941.2",
-    "unit": "Ingress",
-    "text": "et son ordonnance d’application (OCMP)"
-   }
-  ]
- },
- {
   "id": "CT-a1c55aa013",
   "kind": "cantonalPredecessorAct",
   "site": "NE 944.151 Ingress",
@@ -7823,44 +7211,6 @@
   ]
  },
  {
-  "id": "CT-315270f4cd",
-  "kind": "cantonalPredecessorAct",
-  "site": "SZ 171.411 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress: 'Verordnung des Bundesrates vom 15. Juni 1998 zum schweizerisch-amerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996'. The footnote SR 672.933.61 is that ordinance of 15 June 1998, which is in force; 2 Oct 1996 is the date of the treaty. The detector picked the treaty's date.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "171.411",
-    "unit": "Ingress",
-    "text": "in Ausführung der Verordnung des Bundesrates vom 15. Juni 1998 zum schweizerisch-amerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996,"
-   }
-  ]
- },
- {
-  "id": "CT-b4f9d9355d",
-  "kind": "cantonalPredecessorAct",
-  "site": "SZ 172.200 § 259 Abs. 35",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: § 259 is the entry-into-force list of the Steuergesetz. Day numbers ('vom 12. Dezember 2012') were read as footnote markers, so 'fn:12' (SR 951.31) was attached to an amendment date. There is no citation of the KAG here.",
-  "quotes": []
- },
- {
-  "id": "CT-abb18b00ba",
-  "kind": "cantonalPredecessorAct",
-  "site": "SZ 172.211 § 67 Abs. 70",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: § 67 is the entry-into-force list of the tax ordinance. Day numbers such as 'vom 7. Dezember 2021' were read as footnote markers ('fn:7' = SR 642.123), and the detector paired that with an amendment date. There is no citation of a federal act here.",
-  "quotes": []
- },
- {
   "id": "CT-fc67b6f905",
   "kind": "cantonalRefToInactive",
   "site": "SZ 214.110 § 19 Abs. 2",
@@ -7928,45 +7278,20 @@
   ]
  },
  {
-  "id": "CT-4d59aaef17",
+  "id": "CT-8152b3e44c",
   "kind": "cantonalRefToInactive",
-  "site": "SZ 231.110 § 34 Abs. 1",
+  "site": "SZ 231.110 § 28a Abs. 1",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "§ 34 Justizgesetz gives the single judge of the Zwangsmassnahmengericht jurisdiction over a passport and document block 'nach Art. 49 Abs. 1 und 2' WPEV (SR 661.1). Art. 49 WPEV is repealed in the current federal text, so the measure the cantonal court is to order no longer has a federal basis.",
+  "note": "§ 34 Justizgesetz gives the single judge of the Zwangsmassnahmengericht jurisdiction over a passport and document block 'nach Art. 49 Abs. 1 und 2' WPEV (SR 661.1). Art. 49 WPEV is repealed in the current federal text, so the measure the cantonal court is to order no longer has a federal basis. [Carried over from CT-4d59aaef17: unit label '§ 34 Abs. 1' -> '§ 28a Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "SZ",
     "sn": "231.110",
-    "unit": "§ 34 Abs. 1",
+    "unit": "§ 28a Abs. 1",
     "text": "Einzelrichterlich beurteilt wird die Anordnung einer Pass- und Schriftensperre nach Art. 49 Abs. 1 und 2 der Verordnung über die Wehrpflichtersatzabgabe."
-   }
-  ]
- },
- {
-  "id": "CT-cbf5e741bc",
-  "kind": "cantonalPredecessorAct",
-  "site": "SZ 234.111 § 3 Abs. 2",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 3 Abs. 2 Bst. b refers to Art. 6 of the UIDG of 18 June 2010; footnote 3 reads 'SR 143.1' (Ausweisgesetz), PDF confirmed. The UIDG is SR 431.03 and in force. Wrong SR number in the footnote.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "234.111",
-    "unit": "§ 3 Abs. 2",
-    "text": "Einträge im UID-Register von juristischen Personen gemäss Art. 6 des Bundesgesetzes über die Unternehmens-Identifikationsnummer vom 18. Juni 2010 (UIDG)"
-   },
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "234.111",
-    "unit": "footnote:3",
-    "text": "SR 143.1."
    }
   ]
  },
@@ -7993,16 +7318,6 @@
     "text": "Vertraut der Finder das Tier einem Tierheim mit dem Willen an"
    }
   ]
- },
- {
-  "id": "CT-2f130b2313",
-  "kind": "cantonalPredecessorAct",
-  "site": "SZ 312.711 § 17 Abs. 18",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: § 17 is the entry-into-force/amendment history ('vom 31. Mai 2016 am 1. Juni 2016 ...'). Day numbers were read as footnote markers ('fn:3' = SR 916.140), and the detector paired an amendment date with the Weinverordnung. There is no citation here.",
-  "quotes": []
  },
  {
   "id": "CT-3417c4b382",
@@ -8097,24 +7412,6 @@
     "sr": "746.11",
     "eid": "art_32",
     "text": "Die Kantone regeln das Verfahren für den Bau und den Betrieb sowie die Kontrolle der unter ihrer Aufsicht stehenden Rohrleitungsanlagen."
-   }
-  ]
- },
- {
-  "id": "CT-ea11754258",
-  "kind": "cantonalPredecessorAct",
-  "site": "SZ 430.120.1 Art. 65 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the Art. 65 unit of the IVöB runs into Annex 1 (threshold tables). Table values such as '8 700 000 CHF' were read as footnote 8 (SR 822.41, BGSA), and 'Vereinbarung vom 15. März 2001' refers to the old IVöB, which Art. 65 keeps for non-acceding cantons. There is no citation of the BGSA here.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "430.120.1",
-    "unit": "Art. 65 Abs. 2",
-    "text": "Für Kantone, die dieser Vereinbarung nicht beigetreten sind, gilt weiterhin die Vereinbarung vom 15. März 2001."
    }
   ]
  },
@@ -8238,16 +7535,6 @@
     "text": "nach den Bestimmungen der Submissionsverordnung des Bundes"
    }
   ]
- },
- {
-  "id": "CT-7a42ee7890",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "SZ 511.311 Art. 52 Abs. 8",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the unit text is 'Abs. 3 in der Fassung vom 10. November 2020' (an amendment footnote line), and the paragraph number '3' was read as footnote marker 3 (SR 611.1). There is no citation in this unit; the wrong SR in footnote 3 is reported under CT-b0fa40aa53.",
-  "quotes": []
  },
  {
   "id": "CT-b0fa40aa53",
@@ -8377,16 +7664,6 @@
   ]
  },
  {
-  "id": "CT-a400027cc5",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "SZ 520.250.1 Art. 1 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: in Art. 1 the paragraph number '3' (start of Abs. 3) was read as footnote marker 3 (SR 741.03) after 'direkt anwendbar.'. The PDF shows footnote 3 belongs to 'Ordnungsbussengesetz (OBG)' in Art. 14. There is no federal citation in Art. 1 Abs. 2.",
-  "quotes": []
- },
- {
   "id": "CT-b6fceee91d",
   "kind": "cantonalRefToInactiveAct",
   "site": "SZ 520.250.1 Art. 14 Abs. 2",
@@ -8477,19 +7754,19 @@
   ]
  },
  {
-  "id": "CT-1f2dccd3ac",
+  "id": "CT-2e89330a14",
   "kind": "cantonalRefToInactive",
-  "site": "SZ 620.110.1 Art. 12t Abs. 5",
+  "site": "SZ 620.110.1 Art. 12ter Abs. 5",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 12t Abs. 5 of the intercantonal diploma agreement requires systematic use of the AHV number 'gemäss Artikel 50e Abs. 3' AHVG. Art. 50d-50g AHVG were repealed on 1 Jan 2022; systematic use of the AHV number by cantonal and other bodies is now governed by Art. 153b ff. AHVG (authorisation in Art. 153c).",
+  "note": "Art. 12t Abs. 5 of the intercantonal diploma agreement requires systematic use of the AHV number 'gemäss Artikel 50e Abs. 3' AHVG. Art. 50d-50g AHVG were repealed on 1 Jan 2022; systematic use of the AHV number by cantonal and other bodies is now governed by Art. 153b ff. AHVG (authorisation in Art. 153c). [Carried over from CT-1f2dccd3ac: unit label 'Art. 12t Abs. 5' -> 'Art. 12ter Abs. 5' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "SZ",
     "sn": "620.110.1",
-    "unit": "Art. 12t Abs. 5",
+    "unit": "Art. 12ter Abs. 5",
     "text": "Im Register wird ebenfalls die Versichertennummer gemäss Artikel 50e Abs. 3 des Bundesgesetzes vom 20. Dezember 1946"
    },
    {
@@ -8548,16 +7825,6 @@
     "text": "SR 814.016."
    }
   ]
- },
- {
-  "id": "CT-4c68951e21",
-  "kind": "cantonalRefToUnknownSr",
-  "site": "SZ 711.111 § 77 Abs. 11",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error: the § 77 unit holds an annex table of procedures. Section numbers inside it ('§§ 16 ff. StraG', '§ 5') were read as footnote markers, so footnote 16 (VREG, SR 814.016) was attached at random. There is no VREG citation here; the real one is reported under CT-d2d5b38c01.",
-  "quotes": []
  },
  {
   "id": "CT-19707396a7",
@@ -8670,24 +7937,6 @@
     "sn": "790.150",
     "unit": "Ingress",
     "text": "l’ordinanza sulle prescrizioni di sicurezza per gli impianti di trasporto in condotta del 4 aprile 2007"
-   }
-  ]
- },
- {
-  "id": "CT-8ac6abf6de",
-  "kind": "cantonalPredecessorAct",
-  "site": "TI 861.110 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The date 18.12.1985 is the date of the Ticino regulation itself (taken from its title), not of the federal act. The ingress cites the 'legge federale 4 ottobre 1974' (LCAP/WEG, SR 843), which is the act SR 843 still holds and which is in force. Detector picked up the cantonal act's own date.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "TI",
-    "sn": "861.110",
-    "unit": "Ingress",
-    "text": "richiamata la legge federale 4 ottobre 1974"
    }
   ]
  },
@@ -8992,49 +8241,6 @@
   ]
  },
  {
-  "id": "CT-502ed3498d",
-  "kind": "cantonalPredecessorAct",
-  "site": "VD 211.12 Art. 5 al. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The date 24.02.2009 belongs to the cantonal LVLAVI (the Vaud implementing law), not to the federal LAVI. The federal act is correctly cited as 'loi fédérale du 23 mars 2007 sur l'aide aux victimes d'infractions' (SR 312.5, in force). Detector attached the cantonal law's date to the federal act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "211.12",
-    "unit": "Art. 5 al. 3",
-    "text": "la loi d'application de la loi fédérale du 23 mars 2007 sur l'aide aux victimes d'infractions du 24 février 2009 (LVLAVI)"
-   }
-  ]
- },
- {
-  "id": "CT-4670f2c641",
-  "kind": "cantonalDanglingRef",
-  "site": "VD 211.22 Art. 16 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "'Les autorités désignées à l'article 6d, alinéa 1' is an internal reference to art. 6d al. 1 of the cantonal LAJE itself (communes or associations of communes authorise family day care). It does not refer to the federal OPE. The footnote only attaches to 'l'Ordonnance' (OPE, SR 211.222.338). Wrong attribution.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "211.22",
-    "unit": "Art. 16 al. 1",
-    "text": "Les autorités désignées à l'article 6d, alinéa 1, sont compétentes pour autoriser l'accueil familial de jour"
-   },
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "211.22",
-    "unit": "Art. 6d al. 1",
-    "text": "Les communes ou associations de communes sont compétentes pour autoriser et surveiller l'accueil familial de jour."
-   }
-  ]
- },
- {
   "id": "CT-cfe1538cf7",
   "kind": "cantonalDanglingRef",
   "site": "VD 211.43.1 Art. 3 al. 1",
@@ -9073,24 +8279,6 @@
     "sr": "211.432.1",
     "eid": "art_68",
     "text": "nötigenfalls einer amtlichen Bestätigung nach kantonaler Vorschrift"
-   }
-  ]
- },
- {
-  "id": "CT-853201a926",
-  "kind": "cantonalPredecessorAct",
-  "site": "VD 211.51 Art. 11 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The date 30 November 1910 belongs to the cantonal Introductory Act to the Civil Code (LVCC), not to the LFAIE. The LFAIE is cited only by its abbreviation, and the footnote names 'Loi fédérale du 16.12.1983 ... (RS 211.412.41)', which is correct and in force. Detector attached the cantonal date to the federal act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "211.51",
-    "unit": "Art. 11 al. 1",
-    "text": "l'article 31 de la loi d'introduction dans le Canton de Vaud du Code civil suisse, du 30 novembre 1910"
    }
   ]
  },
@@ -10097,30 +9285,6 @@
   ]
  },
  {
-  "id": "CT-7160596e0a",
-  "kind": "cantonalPredecessorAct",
-  "site": "VD 658.41.1 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress cites the ordinance of 15 June 1998 concerning the US-Swiss double taxation convention 'du 2 octobre 1996'; the detector took the convention's date as the act's date. SR 672.933.61 is that 1998 ordinance and its Art. 20 is in force.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "658.41.1",
-    "unit": "Ingress",
-    "text": "l'ordonnance du Conseil fédéral du 15 juin 1998 concernant la convention de double imposition américano-suisse du 2 octobre 1996"
-   },
-   {
-    "source": "federal",
-    "sr": "672.933.61",
-    "eid": "art_20",
-    "text": "Die ESTV kann der zuständigen amerikanischen Behörde"
-   }
-  ]
- },
- {
   "id": "CT-9304473fcf",
   "kind": "cantonalRefToInactiveAct",
   "site": "VD 710.05.1 Ingress",
@@ -10381,24 +9545,6 @@
     "sn": "730.40.5",
     "unit": "Ingress",
     "text": "vu l'ordonnance fédérale du 20 avril 1983 concernant les prescriptions de sécurité pour les installations de transport par conduites"
-   }
-  ]
- },
- {
-  "id": "CT-cf0d97273d",
-  "kind": "cantonalPredecessorAct",
-  "site": "VD 731.01.1 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress cites the federal water rights law 'du 22 décembre 1916, modifiée par la loi du 20 juin 1952'. The detector took the amendment date as the act's date. SR 721.80 is the law of 22 December 1916 and is in force.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "731.01.1",
-    "unit": "Ingress",
-    "text": "vu la loi fédérale sur l'utilisation des forces hydrauliques du 22 décembre 1916, modifiée par la loi du 20 juin 1952"
    }
   ]
  },
@@ -11339,54 +10485,6 @@
   ]
  },
  {
-  "id": "CT-7e5d559a7b",
-  "kind": "cantonalDanglingRef",
-  "site": "VD 822.11 Art. 45 al. 4",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The text explicitly cites arts. 79 and 80 of 'l'ordonnance 1 relative à la LTr' (OLT 1, SR 822.111). Both articles exist and are in force (cantonal enforcement duties; communications to SECO). The footnote marker sits on the abbreviation 'LTr' and reuses the ingress footnote for the LTr (SR 822.11), so the detector attributed the articles to the wrong act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "822.11",
-    "unit": "Art. 45 al. 4",
-    "text": "en vertu des articles 79 et 80 de l'ordonnance 1 relative à la LTr"
-   },
-   {
-    "source": "federal",
-    "sr": "822.111",
-    "eid": "art_79",
-    "text": "Soweit der Vollzug des Gesetzes und der Verordnungen nicht dem Bunde vorbehalten ist"
-   }
-  ]
- },
- {
-  "id": "CT-82a7d714be",
-  "kind": "cantonalDanglingRef",
-  "site": "VD 822.11 Art. 45 al. 4",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The text explicitly cites arts. 79 and 80 of 'l'ordonnance 1 relative à la LTr' (OLT 1, SR 822.111). Both articles exist and are in force (cantonal enforcement duties; communications to SECO). The footnote marker sits on the abbreviation 'LTr' and reuses the ingress footnote for the LTr (SR 822.11), so the detector attributed the articles to the wrong act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "822.11",
-    "unit": "Art. 45 al. 4",
-    "text": "en vertu des articles 79 et 80 de l'ordonnance 1 relative à la LTr"
-   },
-   {
-    "source": "federal",
-    "sr": "822.111",
-    "eid": "art_80",
-    "text": "Die Kantone haben dem SECO mitzuteilen"
-   }
-  ]
- },
- {
   "id": "CT-60191214fb",
   "kind": "cantonalRefToInactiveAct",
   "site": "VD 822.11 Art. 52 al. 1",
@@ -11729,16 +10827,6 @@
   ]
  },
  {
-  "id": "CT-1863c02b9c",
-  "kind": "cantonalPredecessorAct",
-  "site": "VD 836.11.1 Art. 3 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The dated act in the clause is the cantonal 'décret du 10 décembre 1957 instituant une aide aux familles d'agriculteurs …', not a federal act. The BLV note attached to it wrongly names the federal Règlement du 11.11.1952 (RS 836.11), and the detector compared the cantonal decree's date with that federal act. The arrêté is a 1963 financing measure for the 1962 allowance increase, and nothing in it cites the federal ordinance by date.",
-  "quotes": []
- },
- {
   "id": "CT-8f4547385d",
   "kind": "cantonalPredecessorAct",
   "site": "VD 836.15.1 Ingress",
@@ -12055,24 +11143,6 @@
   ]
  },
  {
-  "id": "CT-e9f6ce9368",
-  "kind": "cantonalRefToInactive",
-  "site": "VD 916.125 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The ingress cites 'la loi fédérale sur l'agriculture, du 3 octobre 1951 (articles 42 à 46)', the old viticulture articles of the repealed 1951 law. The BLV note points to the LAgr 1998, where viticulture is now Art. 60–64 LwG. The detector checked arts. 42–46 against the 1998 law, which is a mapping artefact; the real defect is the stale 1951 ingress basis.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VD",
-    "sn": "916.125",
-    "unit": "Ingress",
-    "text": "vu la loi fédérale sur l'agriculture, du 3 octobre 1951 (articles 42 à 46)"
-   }
-  ]
- },
- {
   "id": "CT-8894f039a0",
   "kind": "cantonalPredecessorAct",
   "site": "VD 916.125.1 Ingress",
@@ -12271,26 +11341,6 @@
   ]
  },
  {
-  "id": "CT-aef6b3bce8",
-  "kind": "cantonalDanglingRef",
-  "site": "VD 930.01 Art. 75 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Same sentence as CT-75f14f4af7. 'Les articles 76 à 83' are the cantonal law's own articles, which exist (Art. 76–83 LEAE), not articles of the LCC (SR 221.214.1). Detector attribution error.",
-  "quotes": []
- },
- {
-  "id": "CT-75f14f4af7",
-  "kind": "cantonalDanglingRef",
-  "site": "VD 930.01 Art. 75 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "'Les articles 76 à 83' are articles of the cantonal LEAE itself (Art. 76–83 regulate cantonal consumer-credit matters: contract copy, advertising, maximum interest, nullity). They are not articles of the federal LCC. The footnote belongs only to 'loi fédérale sur le crédit à la consommation', and the detector attached the cantonal article numbers to it.",
-  "quotes": []
- },
- {
   "id": "CT-786d50c876",
   "kind": "cantonalRefToInactiveAct",
   "site": "VD 935.95 Art. 23 al. 2",
@@ -12327,16 +11377,6 @@
     "text": "vu l'ordonnance fédérale du 7 décembre 2012 sur les déclarations de quantité dans la vente en vrac et sur les préemballages (ODqua)"
    }
   ]
- },
- {
-  "id": "CT-c38df7f43a",
-  "kind": "cantonalPredecessorAct",
-  "site": "VD 951.01 Art. 1 al. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The dated act in the sentence is the cantonal 'décret du Grand Conseil du Canton de Vaud du 19 décembre 1845' that created the BCV. The footnote attaches only to the undated 'Code des obligations' (note: 'Code des obligations du 30 mars 1911, RS 220'), and art. 763 CO is in force. The detector took the cantonal decree's date as the CO's date.",
-  "quotes": []
  },
  {
   "id": "CT-dc57c87979",
@@ -12383,16 +11423,6 @@
     "text": "gemäss Technischer Verordnung des VBS vom 10. Juni 1994 über die amtliche Vermessung"
    }
   ]
- },
- {
-  "id": "CT-6a3bf937f9",
-  "kind": "cantonalDanglingRef",
-  "site": "ZH 142.11 § 32 Abs. 712",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Parse error. In the annex table the PDF reads 'Art. 449 c des Schweizerischen Zivilgesetzbuches vom 10. Dezember 1907' with no note marker. The parser took the day '10' as note marker 10 ('SR 831.10.', which belongs elsewhere), which is why the parsed text reads 'vom Dezember 1907'. Art. 449c ZGB exists, and the AHVG is not cited here.",
-  "quotes": []
  },
  {
   "id": "CT-7a0c9beadc",
@@ -12485,73 +11515,73 @@
   ]
  },
  {
-  "id": "CT-842369fca1",
-  "kind": "cantonalRefToInactive",
-  "site": "ZH 230 § 44 Abs. 2",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 44 Abs. 2 Ziff. 16 EG ZGB still assigns a Direktion 'die Überwachung der Auslosung und Tilgung von Anleihenstiteln (Art. 882 ZGB)' (checked against the PDF). Art. 876–883 ZGB (Anleihenstitel/Gült) are repealed, since the 2012 revision of the law on mortgage instruments, and no successor exists. The competence is spent; dead letter.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "230",
-    "unit": "§ 44 Abs. 2",
-    "text": "für die Überwachung der Auslosung und Tilgung von Anleihenstiteln (Art. 882 ZGB"
-   }
-  ]
- },
- {
-  "id": "CT-fe52de3183",
+  "id": "CT-058cd21add",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 230 § 48 Abs. 82",
+  "site": "ZH 230 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 48 Abs. 1 EG ZGB cites 'Art. 343 Abs. 1bis Schweizerische Zivilprozessordnung vom 19. Dezember 2008' correctly, but note 26 reads 'SR 312.0' (checked against the PDF), the SR number of the StPO. The ZPO is SR 272. Wrong SR number in the note for an act in force (the unit label 'Abs. 82' is a parse artefact of the note marker '§ 48.82').",
+  "note": "§ 48 Abs. 1 EG ZGB cites 'Art. 343 Abs. 1bis Schweizerische Zivilprozessordnung vom 19. Dezember 2008' correctly, but note 26 reads 'SR 312.0' (checked against the PDF), the SR number of the StPO. The ZPO is SR 272. Wrong SR number in the note for an act in force (the unit label 'Abs. 82' is a parse artefact of the note marker '§ 48.82'). [Carried over from CT-fe52de3183: unit label '§ 48 Abs. 82' -> 'Ingress' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "230",
-    "unit": "§ 48 Abs. 82",
+    "unit": "Ingress",
     "text": "Art. 343 Abs. 1 bis Schweizerische Zivilprozessordnung vom 19. Dezember 2008"
    }
   ]
  },
  {
-  "id": "CT-597a0473fc",
+  "id": "CT-a78b5231c2",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 231.13 § 2 Abs. 1",
+  "site": "ZH 230 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 2 Abs. 1 of the AG/ZH agreement on the Bergdietikon civil-status service still deals with 'Gesuche von Brautleuten um Führung des Namens der Ehefrau (Art. 30 Abs. 2 ZGB)' (checked against the PDF). Art. 30 Abs. 2 ZGB was repealed by the 2013 revision of the law on names; spouses now declare their common name under Art. 160 ZGB without an application. The sentence is obsolete, but nothing else in the agreement depends on it.",
+  "note": "§ 44 Abs. 2 Ziff. 16 EG ZGB still assigns a Direktion 'die Überwachung der Auslosung und Tilgung von Anleihenstiteln (Art. 882 ZGB)' (checked against the PDF). Art. 876–883 ZGB (Anleihenstitel/Gült) are repealed, since the 2012 revision of the law on mortgage instruments, and no successor exists. The competence is spent; dead letter. [Carried over from CT-842369fca1: unit label '§ 44 Abs. 2' -> 'Ingress' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "230",
+    "unit": "Ingress",
+    "text": "für die Überwachung der Auslosung und Tilgung von Anleihenstiteln (Art. 882 ZGB"
+   }
+  ]
+ },
+ {
+  "id": "CT-397177ecc3",
+  "kind": "cantonalRefToInactive",
+  "site": "ZH 231.13 § 2 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "§ 2 Abs. 1 of the AG/ZH agreement on the Bergdietikon civil-status service still deals with 'Gesuche von Brautleuten um Führung des Namens der Ehefrau (Art. 30 Abs. 2 ZGB)' (checked against the PDF). Art. 30 Abs. 2 ZGB was repealed by the 2013 revision of the law on names; spouses now declare their common name under Art. 160 ZGB without an application. The sentence is obsolete, but nothing else in the agreement depends on it. [Carried over from CT-597a0473fc: unit label '§ 2 Abs. 1' -> '§ 2 Abs. 2' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "231.13",
-    "unit": "§ 2 Abs. 1",
+    "unit": "§ 2 Abs. 2",
     "text": "Gesuche von Brautleuten um Führung des Namens der Ehefrau (Art. 30 Abs. 2 ZGB"
    }
   ]
  },
  {
-  "id": "CT-5a3c60092b",
+  "id": "CT-e0cd6cc9d1",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 242 § 22 Abs. 13",
+  "site": "ZH 242 § 22",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 22 NotG reserves to the Obergericht 'Ordnungsstrafen gemäss Art. 14 Abs. 2 SchKG und Art. 957 Abs. 2 ZGB' (checked against the PDF). Art. 957 ZGB (disciplinary sanctions against land registry staff) is repealed (2012 revision). Discipline over land registry officials is now purely cantonal, and appeals are governed by Art. 956a–956b ZGB. The SchKG part remains valid; stale ZGB reference.",
+  "note": "§ 22 NotG reserves to the Obergericht 'Ordnungsstrafen gemäss Art. 14 Abs. 2 SchKG und Art. 957 Abs. 2 ZGB' (checked against the PDF). Art. 957 ZGB (disciplinary sanctions against land registry staff) is repealed (2012 revision). Discipline over land registry officials is now purely cantonal, and appeals are governed by Art. 956a–956b ZGB. The SchKG part remains valid; stale ZGB reference. [Carried over from CT-5a3c60092b: unit label '§ 22 Abs. 13' -> '§ 22' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "242",
-    "unit": "§ 22 Abs. 13",
+    "unit": "§ 22",
     "text": "Art. 957 Abs. 2 ZGB"
    }
   ]
@@ -12639,26 +11669,6 @@
   "quotes": []
  },
  {
-  "id": "CT-372bd08c60",
-  "kind": "cantonalPredecessorAct",
-  "site": "ZH 281 § 28 Abs. 14",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "In the annex, the date 26 November 2007 belongs to the cantonal 'Einführungsgesetz zum Bundesgesetz über Schuldbetreibung und Konkurs', which is this act itself. It is not the date of the SchKG of 11 April 1889, to which the note SR 281.1 attaches. Detector date-attribution error.",
-  "quotes": []
- },
- {
-  "id": "CT-e9c433f936",
-  "kind": "cantonalPredecessorAct",
-  "site": "ZH 281.2 § 19",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 19 is a transitional repeal clause, and the date 11 February 1952 belongs to the cantonal 'Anweisung des Obergerichtes … zum SchKG' that it repeals. It is not the date of the SchKG (SR 281.1). Detector date-attribution error.",
-  "quotes": []
- },
- {
   "id": "CT-e1cc3cc24a",
   "kind": "cantonalRefToInactive",
   "site": "ZH 321.6 Ingress",
@@ -12677,37 +11687,19 @@
   ]
  },
  {
-  "id": "CT-d60acc243a",
+  "id": "CT-006bdfd88a",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 331 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Ingress: the date 9 May 2006 belongs to the report of the cantonal Kommission für Justiz und öffentliche Sicherheit, not to the StGB. Footnote 6 (SR 311.0) is attached to 'Revision des Schweizerischen Strafgesetzbuches vom 13. Dezember 2002', which is the correct StGB revision. Detector picked up the wrong date.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "331",
-    "unit": "Ingress",
-    "text": "und der Kommission für Justiz und öffentliche Sicherheit vom 9. Mai 2006, auf der Grundlage der Revision des Schweizerischen Strafgesetzbuches"
-   }
-  ]
- },
- {
-  "id": "CT-253edddac7",
-  "kind": "cantonalPredecessorAct",
-  "site": "ZH 331.1 § 8 Abs. 31",
+  "site": "ZH 331.1 § 8 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 8 lit. g cites the 'Bundesgesetz vom 18. Dezember 2015 zum Internationalen Übereinkommen zum Schutz aller Personen vor dem Verschwindenlassen' correctly by title and date, but footnote 16 gives SR 0.103.3 (the Convention itself). The federal act is SR 150.2 (in force since 1 Jan 2017). Wrong SR number in footnote for an act in force.",
+  "note": "§ 8 lit. g cites the 'Bundesgesetz vom 18. Dezember 2015 zum Internationalen Übereinkommen zum Schutz aller Personen vor dem Verschwindenlassen' correctly by title and date, but footnote 16 gives SR 0.103.3 (the Convention itself). The federal act is SR 150.2 (in force since 1 Jan 2017). Wrong SR number in footnote for an act in force. [Carried over from CT-253edddac7: unit label '§ 8 Abs. 31' -> '§ 8 Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "331.1",
-    "unit": "§ 8 Abs. 31",
+    "unit": "§ 8 Abs. 1",
     "text": "Art. 4 Abs. 2 des Bundesgesetzes vom 18. Dezember 2015 zum Internationalen Übereinkommen zum Schutz aller Personen vor dem Verschwindenlassen"
    },
    {
@@ -12716,30 +11708,6 @@
     "sn": "331.1",
     "unit": "footnote:16",
     "text": "SR 0.103.3."
-   }
-  ]
- },
- {
-  "id": "CT-96ffb30381",
-  "kind": "cantonalRefToInactive",
-  "site": "ZH 410.4 Art. 12t Abs. 5",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "Art. 12t para. 5 of the intercantonal Diplomanerkennungsvereinbarung (as reproduced in LS 410.4) authorises systematic use of the AHV number 'gemäss Art. 50e Abs. 3' AHVG. Art. 50d–50g AHVG were repealed by the AHVG amendment of 18 Dec 2020 (in force 1 Jan 2022); systematic use is now governed by Art. 153b ff. AHVG (authorised users in Art. 153c). Stale reference in a concordat text; the intended federal rule is clear.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "410.4",
-    "unit": "Art. 12t Abs. 5",
-    "text": "Versichertennummer gemäss Art. 50 e Abs. 3 des Bundesgesetzes vom 20. Dezember 1946 über die Alters- und Hinterlassenenversicherung"
-   },
-   {
-    "source": "federal",
-    "sr": "831.10",
-    "eid": "art_153_c",
-    "text": "Nur folgende Behörden, Organisationen und Personen sind berechtigt, die AHV-Nummer systematisch zu verwenden"
    }
   ]
  },
@@ -12758,6 +11726,30 @@
     "sn": "410.4",
     "unit": "§ 2 Abs. 4",
     "text": "gemäss Art. 16 Abs. 2 des Fachhochschulgesetzes"
+   }
+  ]
+ },
+ {
+  "id": "CT-aaf881add6",
+  "kind": "cantonalRefToInactive",
+  "site": "ZH 410.4 § 2 Abs. 5",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 12t para. 5 of the intercantonal Diplomanerkennungsvereinbarung (as reproduced in LS 410.4) authorises systematic use of the AHV number 'gemäss Art. 50e Abs. 3' AHVG. Art. 50d–50g AHVG were repealed by the AHVG amendment of 18 Dec 2020 (in force 1 Jan 2022); systematic use is now governed by Art. 153b ff. AHVG (authorised users in Art. 153c). Stale reference in a concordat text; the intended federal rule is clear. [Carried over from CT-96ffb30381: unit label 'Art. 12t Abs. 5' -> '§ 2 Abs. 5' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "410.4",
+    "unit": "§ 2 Abs. 5",
+    "text": "Versichertennummer gemäss Art. 50 e Abs. 3 des Bundesgesetzes vom 20. Dezember 1946 über die Alters- und Hinterlassenenversicherung"
+   },
+   {
+    "source": "federal",
+    "sr": "831.10",
+    "eid": "art_153_c",
+    "text": "Nur folgende Behörden, Organisationen und Personen sind berechtigt, die AHV-Nummer systematisch zu verwenden"
    }
   ]
  },
@@ -12918,19 +11910,19 @@
   ]
  },
  {
-  "id": "CT-6c6dbe0a61",
+  "id": "CT-9bb292507d",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 415.432 § 31 Abs. 9",
+  "site": "ZH 415.432 § 31 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 31 lit. e no. 2 requires a Maturitätsausweis 'nach der Maturitäts-Anerkennungsverordnung vom 15. Februar 1995' (SR 413.11). The MAR/MAV 1995 was replaced by the MAV of 28 June 2023 (same SR, in force 1 Aug 2024). Certificates issued under the old MAV remain valid, so the rule still works for older holders, but the reference is outdated for new certificates.",
+  "note": "§ 31 lit. e no. 2 requires a Maturitätsausweis 'nach der Maturitäts-Anerkennungsverordnung vom 15. Februar 1995' (SR 413.11). The MAR/MAV 1995 was replaced by the MAV of 28 June 2023 (same SR, in force 1 Aug 2024). Certificates issued under the old MAV remain valid, so the rule still works for older holders, but the reference is outdated for new certificates. [Carried over from CT-6c6dbe0a61: unit label '§ 31 Abs. 9' -> '§ 31 Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "415.432",
-    "unit": "§ 31 Abs. 9",
+    "unit": "§ 31 Abs. 1",
     "text": "Maturitätsausweis nach der Maturitäts-Anerkennungsverordnung vom 15. Februar 1995"
    }
   ]
@@ -12954,19 +11946,19 @@
   ]
  },
  {
-  "id": "CT-0018a5c793",
+  "id": "CT-63343d7783",
   "kind": "cantonalDanglingRef",
-  "site": "ZH 522 § 23 Abs. 4",
+  "site": "ZH 522 § 23",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 23 para. 4 refers to claims 'im Sinne von Art. 67 Abs. 1 BZG'. The BZG of 4 Oct 2002 and ZSV of 5 Dec 2003 were replaced by the BZG of 20 Dec 2019 and ZSV of 11 Nov 2020 (same SR numbers, in force 1 Jan 2021) with a new numbering. New Art. 67 BZG lists protective installations; the corresponding rule (cantons designate the authority deciding on damage and recourse claims) is now Art. 87 para. 1 BZG.",
+  "note": "§ 23 para. 4 refers to claims 'im Sinne von Art. 67 Abs. 1 BZG'. The BZG of 4 Oct 2002 and ZSV of 5 Dec 2003 were replaced by the BZG of 20 Dec 2019 and ZSV of 11 Nov 2020 (same SR numbers, in force 1 Jan 2021) with a new numbering. New Art. 67 BZG lists protective installations; the corresponding rule (cantons designate the authority deciding on damage and recourse claims) is now Art. 87 para. 1 BZG. [Carried over from CT-0018a5c793: unit label '§ 23 Abs. 4' -> '§ 23' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "522",
-    "unit": "§ 23 Abs. 4",
+    "unit": "§ 23",
     "text": "Schadenersatzansprüche und Rückgriffsforderungen im Sinne von Art. 67 Abs. 1 BZG"
    },
    {
@@ -12974,24 +11966,6 @@
     "sr": "520.1",
     "eid": "art_87",
     "text": "Kantone bezeichnen die Behörden, die auf Stufe Kanton oder Gemeinde über Schadenersatzansprüche und Rückgriffsforderungen"
-   }
-  ]
- },
- {
-  "id": "CT-0880acb6d8",
-  "kind": "cantonalDanglingRef",
-  "site": "ZH 522.1 Art. 55",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 31 para. 3 (parsed under a wrong unit label) refers to repayment duties under 'Art. 55 Abs. 2 BZG sowie Art. 29 Abs. 3 und Art. 39 a ZSV'; the PDF confirms the wording. The BZG of 4 Oct 2002 and ZSV of 5 Dec 2003 were replaced by the BZG of 20 Dec 2019 and ZSV of 11 Nov 2020 (same SR numbers, in force 1 Jan 2021) with a new numbering. The ZSV 2020 has no Art. 39a, and Art. 29 now concerns catering. The KZSV still uses the 2002/2003 numbering throughout.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "522.1",
-    "unit": "Art. 55",
-    "text": "sowie Art. 29 Abs. 3 und Art. 39 a ZSV"
    }
   ]
  },
@@ -13010,6 +11984,24 @@
     "sn": "522.1",
     "unit": "§ 22 Abs. 1",
     "text": "Art. 17 Abs. 1 lit. a der Verordnung über den Zivilschutz vom 5. Dezember 2003 (ZSV)"
+   }
+  ]
+ },
+ {
+  "id": "CT-645e5cc1d0",
+  "kind": "cantonalDanglingRef",
+  "site": "ZH 522.1 § 31 Abs. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "§ 31 para. 3 (parsed under a wrong unit label) refers to repayment duties under 'Art. 55 Abs. 2 BZG sowie Art. 29 Abs. 3 und Art. 39 a ZSV'; the PDF confirms the wording. The BZG of 4 Oct 2002 and ZSV of 5 Dec 2003 were replaced by the BZG of 20 Dec 2019 and ZSV of 11 Nov 2020 (same SR numbers, in force 1 Jan 2021) with a new numbering. The ZSV 2020 has no Art. 39a, and Art. 29 now concerns catering. The KZSV still uses the 2002/2003 numbering throughout. [Carried over from CT-0880acb6d8: unit label 'Art. 55' -> '§ 31 Abs. 3' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "522.1",
+    "unit": "§ 31 Abs. 3",
+    "text": "sowie Art. 29 Abs. 3 und Art. 39 a ZSV"
    }
   ]
  },
@@ -13068,24 +12060,6 @@
   ]
  },
  {
-  "id": "CT-6ffe5ceaaf",
-  "kind": "cantonalDanglingRef",
-  "site": "ZH 551.171 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The agreement expressly cites Art. 57bis SVG 'in der Fassung vom 16. März 1967', i.e. deliberately the version then in force; per consistency rules this is not an error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "551.171",
-    "unit": "Ingress",
-    "text": "Art. 57 bis des BG vom 19. Dezember 1958 über den Strassenverkehr (in der Fassung vom 16. März 1967)"
-   }
-  ]
- },
- {
   "id": "CT-c47e2ab9aa",
   "kind": "cantonalRefToInactiveAct",
   "site": "ZH 551.172 Art. 4",
@@ -13104,24 +12078,6 @@
   ]
  },
  {
-  "id": "CT-2dee354b15",
-  "kind": "cantonalDanglingRef",
-  "site": "ZH 551.172 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The agreement expressly cites Art. 57bis SVG 'in der Fassung vom 16. März 1967', i.e. deliberately the version then in force; per consistency rules this is not an error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "551.172",
-    "unit": "Ingress",
-    "text": "Art. 57 bis des Bundesgesetzes vom 19. Dezember 1958 über den Strassenverkehr (in der Fassung vom 16. März 1967)"
-   }
-  ]
- },
- {
   "id": "CT-e341d1956c",
   "kind": "cantonalRefToInactiveAct",
   "site": "ZH 551.172 Ingress",
@@ -13136,24 +12092,6 @@
     "sn": "551.172",
     "unit": "Ingress",
     "text": "sowie Art. 4 Abs. 1 des Bundesgesetzes vom 24. Juni 1970 über Ordnungsbussen im Strassenverkehr"
-   }
-  ]
- },
- {
-  "id": "CT-63f2ab6b44",
-  "kind": "cantonalDanglingRef",
-  "site": "ZH 551.173 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The agreement expressly cites Art. 57bis SVG 'in der Fassung vom 16. März 1967', i.e. deliberately the version then in force; per consistency rules this is not an error.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "551.173",
-    "unit": "Ingress",
-    "text": "Art. 57 bis des BG vom 19. Dezember 1958 über den Strassenverkehr (in der Fassung vom 16. März 1967)"
    }
   ]
  },
@@ -13218,19 +12156,19 @@
   ]
  },
  {
-  "id": "CT-6505fbdf4a",
+  "id": "CT-2836196a2d",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 554.5 § 20 Abs. 9",
+  "site": "ZH 554.5 § 20 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 20 para. 1 cites 'Art. 30 Abs. 2 des Tierseuchengesetzes vom 1. Juli 1966' correctly (TSG, SR 916.40, still in force; Art. 30 still requires registration of dogs in a central database), but footnote 7 gives SR 455.1 (Tierschutzverordnung). Checked in the PDF: the footnote really reads 'SR 455.1'. Wrong SR number in footnote for an act in force; not a predecessor-act issue.",
+  "note": "§ 20 para. 1 cites 'Art. 30 Abs. 2 des Tierseuchengesetzes vom 1. Juli 1966' correctly (TSG, SR 916.40, still in force; Art. 30 still requires registration of dogs in a central database), but footnote 7 gives SR 455.1 (Tierschutzverordnung). Checked in the PDF: the footnote really reads 'SR 455.1'. Wrong SR number in footnote for an act in force; not a predecessor-act issue. [Carried over from CT-6505fbdf4a: unit label '§ 20 Abs. 9' -> '§ 20 Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "554.5",
-    "unit": "§ 20 Abs. 9",
+    "unit": "§ 20 Abs. 1",
     "text": "nach Art. 30 Abs. 2 des Tierseuchengesetzes vom 1. Juli 1966"
    },
    {
@@ -13345,37 +12283,19 @@
   ]
  },
  {
-  "id": "CT-4101675ac1",
+  "id": "CT-afa9fb1bc8",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 634.41 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress cites 'Art. 17 der Verordnung des Bundesrates vom 15. Juni 1998 zum schweizerisch-amerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996'. SR 672.933.61 is exactly that ordinance of 15 June 1998 (in force). The detector took the treaty's date (2 Oct 1996), which qualifies the DTA, as the date of the cited act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "634.41",
-    "unit": "Ingress",
-    "text": "Art. 17 der Verordnung des Bundesrates vom 15. Juni 1998 zum schweizerisch-amerikanischen Doppelbesteuerungsabkommen vom 2. Oktober 1996"
-   }
-  ]
- },
- {
-  "id": "CT-094e291e88",
-  "kind": "cantonalPredecessorAct",
-  "site": "ZH 700.1 § 329 Abs. 51",
+  "site": "ZH 700.1 § 329 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 329 para. 1 PBG correctly names the 'Bundesgesetz vom 7. Oktober 1983 über den Umweltschutz' (USG, SR 814.01, in force), but the endnote marker 17 attached to it points to 'SR 943.03' (Bundesgesetz über die elektronische Signatur; the same endnote 17 is used correctly for the ZertES elsewhere in the PBG). Checked in the PDF: the marker is in the source. Wrong footnote reference for an act in force.",
+  "note": "§ 329 para. 1 PBG correctly names the 'Bundesgesetz vom 7. Oktober 1983 über den Umweltschutz' (USG, SR 814.01, in force), but the endnote marker 17 attached to it points to 'SR 943.03' (Bundesgesetz über die elektronische Signatur; the same endnote 17 is used correctly for the ZertES elsewhere in the PBG). Checked in the PDF: the marker is in the source. Wrong footnote reference for an act in force. [Carried over from CT-094e291e88: unit label '§ 329 Abs. 51' -> '§ 329 Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "700.1",
-    "unit": "§ 329 Abs. 51",
+    "unit": "§ 329 Abs. 1",
     "text": "des Bundesgesetzes vom 7. Oktober 1983 über den Umweltschutz"
    },
    {
@@ -13406,24 +12326,6 @@
   ]
  },
  {
-  "id": "CT-0596dcef3e",
-  "kind": "cantonalDanglingRef",
-  "site": "ZH 704.12 Art. 28 Abs. 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 20 (parsed under a wrong unit label 'Art. 28 Abs. 1') requires a Mutationsplan and Mutationstabelle 'gemäss Art. 66 TVAV'. The Technische Verordnung des VBS vom 10. Juni 1994 über die amtliche Vermessung (TVAV) was replaced by the Verordnung des VBS vom 24. August 2023 über die amtliche Vermessung (VAV-VBS, same SR 211.432.21, in force 1 Jan 2024). The VAV-VBS has no Art. 66; Mutationsplan/Mutationsurkunden are now addressed in Art. 7 and 21 VAV-VBS. Stale reference.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "704.12",
-    "unit": "Art. 28 Abs. 1",
-    "text": "einen Mutationsplan und eine Mutationstabelle gemäss Art. 66 TVAV"
-   }
-  ]
- },
- {
   "id": "CT-ae7724d5db",
   "kind": "cantonalPredecessorAct",
   "site": "ZH 704.12 § 1 Abs. 2",
@@ -13438,6 +12340,24 @@
     "sn": "704.12",
     "unit": "§ 1 Abs. 2",
     "text": "Art. 2 der Technischen Verordnung des VBS vom 10. Juni 1994 über die amtliche Vermessung (TVAV)"
+   }
+  ]
+ },
+ {
+  "id": "CT-5b1d70f856",
+  "kind": "cantonalDanglingRef",
+  "site": "ZH 704.12 § 20 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "§ 20 (parsed under a wrong unit label 'Art. 28 Abs. 1') requires a Mutationsplan and Mutationstabelle 'gemäss Art. 66 TVAV'. The Technische Verordnung des VBS vom 10. Juni 1994 über die amtliche Vermessung (TVAV) was replaced by the Verordnung des VBS vom 24. August 2023 über die amtliche Vermessung (VAV-VBS, same SR 211.432.21, in force 1 Jan 2024). The VAV-VBS has no Art. 66; Mutationsplan/Mutationsurkunden are now addressed in Art. 7 and 21 VAV-VBS. Stale reference. [Carried over from CT-0596dcef3e: unit label 'Art. 28 Abs. 1' -> '§ 20 Abs. 1' (parser fix).]",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "704.12",
+    "unit": "§ 20 Abs. 1",
+    "text": "einen Mutationsplan und eine Mutationstabelle gemäss Art. 66 TVAV"
    }
   ]
  },
@@ -13460,19 +12380,19 @@
   ]
  },
  {
-  "id": "CT-7600fd07b0",
+  "id": "CT-abd6ac8f60",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 704.16 Art. 3",
+  "site": "ZH 704.16 § 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 1 lit. e GWDV (parsed unit 'Art. 3' due to a split) defines public bodies by reference to 'Art. 3 Bst. h des Bundesgesetzes vom 19. Juni 1992 über den Datenschutz' (Bundesorgane). The DSG 1992 was replaced by the DSG of 25 Sept 2020 (same SR 235.1, in force 1 Sept 2023); the definition of Bundesorgan is now Art. 5 lit. i DSG.",
+  "note": "§ 1 lit. e GWDV (parsed unit 'Art. 3' due to a split) defines public bodies by reference to 'Art. 3 Bst. h des Bundesgesetzes vom 19. Juni 1992 über den Datenschutz' (Bundesorgane). The DSG 1992 was replaced by the DSG of 25 Sept 2020 (same SR 235.1, in force 1 Sept 2023); the definition of Bundesorgan is now Art. 5 lit. i DSG. [Carried over from CT-7600fd07b0: unit label 'Art. 3' -> '§ 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "704.16",
-    "unit": "Art. 3",
+    "unit": "§ 1",
     "text": "Bst. h des Bundesgesetzes vom 19. Juni 1992 über den Datenschutz"
    }
   ]
@@ -13502,19 +12422,19 @@
   ]
  },
  {
-  "id": "CT-b8c27866c9",
+  "id": "CT-7863bfa51b",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 710.5 § 3 Abs. 2",
+  "site": "ZH 710.5 Anhang",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Annex no. 80.8 of the EV UVP (parsed into unit '§ 3 Abs. 2' with interleaved table columns; PDF checked) covers activities of class 3 or 4 'nach der Einschliessungsverordnung vom 25. August 1999' (footnote 13: SR 814.912). The ESV 1999 was replaced by the ESV of 9 May 2012 (same SR, in force 1 June 2012), which keeps the class 3/4 classification. Superseded act cited by old date.",
+  "note": "Annex no. 80.8 of the EV UVP (parsed into unit '§ 3 Abs. 2' with interleaved table columns; PDF checked) covers activities of class 3 or 4 'nach der Einschliessungsverordnung vom 25. August 1999' (footnote 13: SR 814.912). The ESV 1999 was replaced by the ESV of 9 May 2012 (same SR, in force 1 June 2012), which keeps the class 3/4 classification. Superseded act cited by old date. [Carried over from CT-b8c27866c9: unit label '§ 3 Abs. 2' -> 'Anhang' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "710.5",
-    "unit": "§ 3 Abs. 2",
+    "unit": "Anhang",
     "text": "Klasse 3 oder 4 nach der Einschliessungsverordnung"
    },
    {
@@ -13527,55 +12447,55 @@
   ]
  },
  {
-  "id": "CT-2313c13e8f",
+  "id": "CT-574c05d4f2",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 713.11 Art. 31 Abs. 6",
+  "site": "ZH 713.11 § 10 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 10 para. 1 (parsed under a wrong unit label 'Art. 31 Abs. 6') requires vehicles of 'Abgabekategorie 3 gemäss Anhang 1 der Verordnung vom 6. März 2000 über eine leistungsabhängige Schwerverkehrsabgabe (SVAV)'. The SVAV of 6 March 2000 was replaced by the Schwerverkehrsabgabeverordnung of 27 March 2024 (same SR 641.811, in force 1 May 2024); the vehicle tax categories are now set in Art. 8 SVAV 2024. Superseded act cited by old date.",
+  "note": "§ 10 para. 1 (parsed under a wrong unit label 'Art. 31 Abs. 6') requires vehicles of 'Abgabekategorie 3 gemäss Anhang 1 der Verordnung vom 6. März 2000 über eine leistungsabhängige Schwerverkehrsabgabe (SVAV)'. The SVAV of 6 March 2000 was replaced by the Schwerverkehrsabgabeverordnung of 27 March 2024 (same SR 641.811, in force 1 May 2024); the vehicle tax categories are now set in Art. 8 SVAV 2024. Superseded act cited by old date. [Carried over from CT-2313c13e8f: unit label 'Art. 31 Abs. 6' -> '§ 10 Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "713.11",
-    "unit": "Art. 31 Abs. 6",
+    "unit": "§ 10 Abs. 1",
     "text": "der Abgabekategorie 3 gemäss Anhang 1 der Verordnung vom 6. März 2000 über eine leistungsabhängige Schwerverkehrsabgabe (SVAV)"
    }
   ]
  },
  {
-  "id": "CT-d05a338d70",
+  "id": "CT-930fd11a64",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 715.1 § 4 Abs. 17",
+  "site": "ZH 715.1 § 4",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 4 lit. a no. 1 assigns market control 'im Geltungsbereich der Chemikalienverordnung vom 18. Mai 2005 (Art. 87, 88 und 89 ChemV)'. The ChemV 2005 itself was replaced by the ChemV of 5 June 2015 (same SR 813.11, in force 2015); in the current ChemV Art. 87–88 cover market control and Art. 89 is repealed. Outdated act date and partly dangling article list; intended rule clear.",
+  "note": "§ 4 lit. a no. 1 assigns market control 'im Geltungsbereich der Chemikalienverordnung vom 18. Mai 2005 (Art. 87, 88 und 89 ChemV)'. The ChemV 2005 itself was replaced by the ChemV of 5 June 2015 (same SR 813.11, in force 2015); in the current ChemV Art. 87–88 cover market control and Art. 89 is repealed. Outdated act date and partly dangling article list; intended rule clear. [Carried over from CT-d05a338d70: unit label '§ 4 Abs. 17' -> '§ 4' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "715.1",
-    "unit": "§ 4 Abs. 17",
+    "unit": "§ 4",
     "text": "Chemikalienverordnung vom 18. Mai 2005 (Art. 87, 88 und 89 ChemV)"
    }
   ]
  },
  {
-  "id": "CT-efb5083e03",
+  "id": "CT-688d6201dc",
   "kind": "cantonalDanglingRef",
-  "site": "ZH 715.1 § 6 Abs. 17",
+  "site": "ZH 715.1 § 6",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 6 (amended 2023) refers to 'Art. 59 Abs. 3, 61 und 63 PSMV' for worker protection; the act defines PSMV as the 'Pflanzenschutzmittelverordnung vom 12. Mai 2010'. The PSMV 2010 was replaced by the PSMV of 20 Aug 2025 (same SR 916.161, in force 1 Dec 2025), where Art. 59 (emergency authorisation) has no para. 3 and Art. 61/63 concern data protection of study reports. Old numbering now leads to unrelated provisions.",
+  "note": "§ 6 (amended 2023) refers to 'Art. 59 Abs. 3, 61 und 63 PSMV' for worker protection; the act defines PSMV as the 'Pflanzenschutzmittelverordnung vom 12. Mai 2010'. The PSMV 2010 was replaced by the PSMV of 20 Aug 2025 (same SR 916.161, in force 1 Dec 2025), where Art. 59 (emergency authorisation) has no para. 3 and Art. 61/63 concern data protection of study reports. Old numbering now leads to unrelated provisions. [Carried over from CT-efb5083e03: unit label '§ 6 Abs. 17' -> '§ 6' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "715.1",
-    "unit": "§ 6 Abs. 17",
+    "unit": "§ 6",
     "text": "Art. 59 Abs. 3, 61 und 63 PSMV"
    }
   ]
@@ -13599,19 +12519,19 @@
   ]
  },
  {
-  "id": "CT-a6b9aa0548",
+  "id": "CT-1472c03e70",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 720.1 Art. 65 Abs. 2",
+  "site": "ZH 720.1 Anhang 3",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Annex 3 of the IVöB 2019 lists 'Übereinkommen Nr. 105 vom 25. Juni 1957 über die Abschaffung der Zwangsarbeit' with '(SR 0.822.721.1)'. The PDF confirms that SR number in the source; it belongs to Convention No. 111, while No. 105 is SR 0.822.720.5 (in force). Title and date are correct; the SR numbers in the annex are shifted. Wrong SR number for a treaty in force.",
+  "note": "Annex 3 of the IVöB 2019 lists 'Übereinkommen Nr. 105 vom 25. Juni 1957 über die Abschaffung der Zwangsarbeit' with '(SR 0.822.721.1)'. The PDF confirms that SR number in the source; it belongs to Convention No. 111, while No. 105 is SR 0.822.720.5 (in force). Title and date are correct; the SR numbers in the annex are shifted. Wrong SR number for a treaty in force. [Carried over from CT-a6b9aa0548: unit label 'Art. 65 Abs. 2' -> 'Anhang 3' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "720.1",
-    "unit": "Art. 65 Abs. 2",
+    "unit": "Anhang 3",
     "text": "Übereinkommen Nr. 105 vom 25. Juni 1957 über die Abschaffung der Zwangsarbeit"
    },
    {
@@ -13624,19 +12544,19 @@
   ]
  },
  {
-  "id": "CT-816aeae1b1",
+  "id": "CT-4148d18a5d",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 720.1 Art. 65 Abs. 2",
+  "site": "ZH 720.1 Anhang 3",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Annex 3 of the IVöB 2019 (reproduced in LS 720.1; parsed into unit 'Art. 65 Abs. 2' and flagged transitional only because of the parse) lists 'Übereinkommen Nr. 111 vom 25. Juni 1958 über die Diskriminierung in Beschäftigung und Beruf' with '(SR 0.822.723.8)'. The PDF confirms the source gives that SR number, which is Convention No. 138 of 26 June 1973; No. 111 is SR 0.822.721.1 (in force). The title and date are correct; only the SR number in the concordat text is shifted by one entry. Wrong SR number for a treaty in force.",
+  "note": "Annex 3 of the IVöB 2019 (reproduced in LS 720.1; parsed into unit 'Art. 65 Abs. 2' and flagged transitional only because of the parse) lists 'Übereinkommen Nr. 111 vom 25. Juni 1958 über die Diskriminierung in Beschäftigung und Beruf' with '(SR 0.822.723.8)'. The PDF confirms the source gives that SR number, which is Convention No. 138 of 26 June 1973; No. 111 is SR 0.822.721.1 (in force). The title and date are correct; only the SR number in the concordat text is shifted by one entry. Wrong SR number for a treaty in force. [Carried over from CT-816aeae1b1: unit label 'Art. 65 Abs. 2' -> 'Anhang 3' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "720.1",
-    "unit": "Art. 65 Abs. 2",
+    "unit": "Anhang 3",
     "text": "Übereinkommen Nr. 111 vom 25. Juni 1958 über die Diskriminierung in Beschäftigung und Beruf"
    },
    {
@@ -13645,24 +12565,6 @@
     "sn": "720.1",
     "unit": "footnote:sr-6",
     "text": "SR 0.822.723.8"
-   }
-  ]
- },
- {
-  "id": "CT-cf5a3f2839",
-  "kind": "cantonalRefToInactive",
-  "site": "ZH 722.21 § 6 Abs. 2",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "§ 6 para. 2 requires opening 'das Schätzungsverfahren gemäss Art. 57 ff. des Bundesgesetzes über die Enteignung vom 20. Juni 1930'. Art. 57 EntG is repealed (EntG revision of 19 June 2020, in force 2021); the following articles (58 ff.) still regulate the Schätzungskommission and the procedure. Stale starting article; intended procedure is obvious.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "722.21",
-    "unit": "§ 6 Abs. 2",
-    "text": "das Schätzungsverfahren gemäss Art. 57 ff. des Bundesgesetzes über die Enteignung vom 20. Juni 1930"
    }
   ]
  },
@@ -13685,38 +12587,20 @@
   ]
  },
  {
-  "id": "CT-631515e8ec",
+  "id": "CT-fc3b091386",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 741.11 § 18 Abs. 14",
+  "site": "ZH 741.11 § 18 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 18 para. 1 determines exhaust categories 'nach der Verordnung vom 6. März 2000 über eine leistungsabhängige Schwerverkehrsabgabe'. The SVAV of 6 March 2000 was replaced by the Schwerverkehrsabgabeverordnung of 27 March 2024 (same SR 641.811, in force 1 May 2024); the vehicle tax categories are now set in Art. 8 SVAV 2024. Superseded act cited by old date.",
+  "note": "§ 18 para. 1 determines exhaust categories 'nach der Verordnung vom 6. März 2000 über eine leistungsabhängige Schwerverkehrsabgabe'. The SVAV of 6 March 2000 was replaced by the Schwerverkehrsabgabeverordnung of 27 March 2024 (same SR 641.811, in force 1 May 2024); the vehicle tax categories are now set in Art. 8 SVAV 2024. Superseded act cited by old date. [Carried over from CT-631515e8ec: unit label '§ 18 Abs. 14' -> '§ 18 Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "741.11",
-    "unit": "§ 18 Abs. 14",
+    "unit": "§ 18 Abs. 1",
     "text": "nach der Verordnung vom 6. März 2000 über eine leistungsabhängige Schwerverkehrsabgabe"
-   }
-  ]
- },
- {
-  "id": "CT-d05f1b79eb",
-  "kind": "cantonalRefToInactive",
-  "site": "ZH 744.11 § 1 Abs. 4",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 1 para. 1 assigns authorisations 'nach Art. 7 und Art. 30–35 VPB'. Only the first article of the range (Art. 30 VPB) is repealed; Art. 31–35 (renewal, notification etc.) and Art. 7 are in force, so the range still designates the relevant section. Range-endpoint artefact, not a defective citation.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "744.11",
-    "unit": "§ 1 Abs. 4",
-    "text": "entscheidet über Bewilligungen nach Art. 7 und Art. 30–35 VPB"
    }
   ]
  },
@@ -13775,19 +12659,19 @@
   ]
  },
  {
-  "id": "CT-dcf4b10930",
+  "id": "CT-8072217bc9",
   "kind": "cantonalRefToInactiveAct",
-  "site": "ZH 818.17 § 1 Abs. 3",
+  "site": "ZH 818.17 § 1 Abs. 4",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Time-limited Covid support law (applications by 31 Jan 2022; to be put out of force once decisions are final) referring to the federal ordinance of 18 June 2021 on financial aid for public childcare institutions (SR 818.102.3, now repealed). Spent Covid programme citing the federal measure it implemented.",
+  "note": "Time-limited Covid support law (applications by 31 Jan 2022; to be put out of force once decisions are final) referring to the federal ordinance of 18 June 2021 on financial aid for public childcare institutions (SR 818.102.3, now repealed). Spent Covid programme citing the federal measure it implemented. [Carried over from CT-dcf4b10930: unit label '§ 1 Abs. 3' -> '§ 1 Abs. 4' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "818.17",
-    "unit": "§ 1 Abs. 3",
+    "unit": "§ 1 Abs. 4",
     "text": "sinngemäss nach Art. 2 und 3 der Verordnung vom 18. Juni 2021 über Finanzhilfen an die Kantone"
    }
   ]
@@ -13831,24 +12715,6 @@
     "sr": "831.30",
     "eid": "art_11_a",
     "text": "Verzichtet eine Person freiwillig auf die Ausübung einer zumutbaren Erwerbstätigkeit"
-   }
-  ]
- },
- {
-  "id": "CT-fc3e95a81f",
-  "kind": "cantonalRefToInactive",
-  "site": "ZH 841.1 § 23 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 23 para. 1 requires accounts 'nach kaufmännischen Grundsätzen (Art. 957–964 OR)', i.e. the OR title on commercial accounting. Only the range endpoint Art. 964 is repealed; Art. 957–963b remain in force, so the range still designates the intended rules. Range-endpoint artefact.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "841.1",
-    "unit": "§ 23 Abs. 1",
-    "text": "eine Rechnung nach kaufmännischen Grundsätzen (Art. 957–964 OR"
    }
   ]
  },
@@ -14085,24 +12951,6 @@
     "sn": "921.1",
     "unit": "§ 3",
     "text": "Ersatzabgaben im Sinne von Art. 8 des Bundesgesetzes über den Wald vom 4. Oktober 1991 (WaG)"
-   }
-  ]
- },
- {
-  "id": "CT-44857966d4",
-  "kind": "cantonalRefToInactive",
-  "site": "ZH 951.1 § 25 Abs. 15",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 25 para. 1 makes organ members liable 'nach den Bestimmungen des Aktienrechts (Art. 752–760 OR)'. Only the range start Art. 752 (prospectus liability, moved to FIDLEG) is repealed; Art. 753–760 on directors' liability remain in force, so the range still designates the intended rules. Range-endpoint artefact.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "951.1",
-    "unit": "§ 25 Abs. 15",
-    "text": "nach den Bestimmungen des Aktienrechts (Art. 752–760 OR"
    }
   ]
  }
