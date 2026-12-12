@@ -221,6 +221,32 @@ def test_ci_snapshots_lean_tree_and_rebuilds_exports_before_pytest():
     regen = ci[ci.index("Fetch & regenerate full corpus"):ci.index("- name: Lean build + static audit")]
     assert "export_results.py" in regen and "build_explorer.py" in regen
     assert regen.index("build_explorer.py") < regen.index("LEAN_CH_LAW_REQUIRE_CORPUS=1")
+    assert "bash tools/audit.sh --check-exports" in ci
+    assert "find ChLaw.lean ChLaw -name '*.lean'" in ci
+
+
+def test_audit_step1_lexer_blocks_skip_kernel_tc_and_greek_binders():
+    text = (ROOT / "tools/audit.sh").read_text(encoding="utf-8")
+    start = text.index("BANNED_RE = re.compile(")
+    end = text.index("lean_files = [")
+    ns: dict = {"re": re}
+    exec(text[start:end], ns)
+    strip = ns["strip_lean_comments_and_strings"]
+    banned = ns["BANNED_RE"]
+    # λ, Π, Σ are not Lean identifier characters and must not swallow a following raw string r"\"
+    desync = 'local notation "Π" x => x\ndef x : String := Πr"\\"\ntheorem t : False := sorry\ndef y : String := "end"\n'
+    assert "sorry" in banned.findall(strip(desync))
+    # skipKernelTC + run_elab + addDecl must be caught by BANNED_RE
+    bypass = "set_option debug.skipKernelTC true in\nrun_elab do Lean.addDecl d\n"
+    hits = set(banned.findall(strip(bypass)))
+    assert {"skipKernelTC", "run_elab", "addDecl"} <= hits
+
+
+def test_check_drift_preserves_key_names_and_includes_root_chlaw():
+    import check_drift as cd
+    assert "ChLaw.lean" in cd.PATHS
+    assert cd._stable_html('{"elapsed_sec": 1.2}') != cd._stable_html('{"sec": 1.2}')
+    assert cd._stable_html('{"elapsed_sec": 1.2}') == cd._stable_html('{"elapsed_sec": 9.9}')
 
 
 def test_ingress_paragraph_ranges_are_expanded():
