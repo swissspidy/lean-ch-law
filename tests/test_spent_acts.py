@@ -71,6 +71,23 @@ def test_unnumbered_act_reads_decisions_after_beschliesst(tmp_path):
     act = _act("1", GRANT, [], pre="Die Bundesversammlung, beschliesst: 1. Der Bund zahlt jährlich 15 000 Franken.")
     (c,) = sa.compute({"1": act}, CUTOFF, tmp_path)
     assert c["articles"] == "unnumbered" and c["ongoing_wording"] == ["jährlich"]
+    assert c["chf_amounts"] == ["15000"]
+
+
+@pytest.mark.parametrize("p", ["", "akn:"])
+def test_unnumbered_body_from_xml_with_or_without_prefix(tmp_path, p):
+    (tmp_path / "1.xml").write_text(
+        f'<{p}akomaNtoso><{p}body><{p}p>1. Der Bund zahlt 350 000 Franken.<{p}authorialNote>'
+        f'<{p}p>Gegenstandslos geworden.</{p}p></{p}authorialNote></{p}p></{p}body></{p}akomaNtoso>', encoding="utf-8")
+    (c,) = sa.compute({"1": _act("1", GRANT, [], pre="Die Bundesversammlung, beschliesst:")}, CUTOFF, tmp_path)
+    assert c["chf_amounts"] == ["350000"] and c["spent_notes"] == 1
+
+
+def test_footnote_of_repealed_article_is_no_citation(tmp_path):
+    decree = _act("4", "Bundesratsbeschluss vom 29. April 1960 über Ausnahmen vom Postregal", [_art("1", "x")])
+    citing = _act("5", "Verordnung vom 1. Mai 1980 über Y", [_art("1", "x"), _art("2", "", status="repealed")])
+    citing["all_inline_srs"] = ["4"]  # the SR footnote of the repealed Art. 2
+    assert _kinds([decree, citing], tmp_path) == {"4": "uncitedDecree"}
 
 
 def test_committed_report_matches_reviews():

@@ -233,7 +233,9 @@
    "inactive_articles": 0,
    "spent_notes": 0,
    "latest_year_in_text": 1903,
-   "chf_amounts": [],
+   "chf_amounts": [
+    "15000"
+   ],
    "ongoing_wording": [
     "jährlich"
    ],

@@ -84,7 +84,10 @@ def inbound_citations(docs: dict[str, dict]) -> dict[str, set[str]]:
     """SR -> the other live acts that cite it in their Ingress or text."""
     users: dict[str, set[str]] = defaultdict(set)
     for sr, doc in docs.items():
-        cited = set(doc.get("all_inline_srs", [])) | set(doc.get("preamble_srs", []))
+        cited = set(doc.get("preamble_srs", []))
+        if not doc.get("articles"):
+            # an act without numbered articles has its decisions in no article: count its whole text
+            cited |= set(doc.get("all_inline_srs", []))
         for art in doc.get("articles", []):
             if art.get("status") != "inForce":
                 continue
@@ -96,6 +99,11 @@ def inbound_citations(docs: dict[str, dict]) -> dict[str, set[str]]:
 
 
 TAG_RE = re.compile(r"<[^>]+>")
+# Akoma Ntoso elements, with or without a namespace prefix (<body>, <akn:body>)
+BODY_START_RE = re.compile(r"<(?:\w+:)?body\b")
+NOTE_RE = re.compile(r"<((?:\w+:)?)authorialNote\b.*?</\1authorialNote>", re.S)
+# "350 000 Franken", "15'000 Fr."
+CHF_TEXT_RE = re.compile(r"\b(\d{1,3}(?:[ '’\u00a0]\d{3})+|\d+)\s*(?:Franken|Fr\.)")
 
 
 def unnumbered_body(doc: dict, xml_dir: Path) -> tuple[str, list[str]]:
@@ -108,10 +116,11 @@ def unnumbered_body(doc: dict, xml_dir: Path) -> tuple[str, list[str]]:
     if not xml.exists():
         return tail, []
     raw = xml.read_text(encoding="utf-8")
-    raw = raw[raw.find("<body"):] if "<body" in raw else ""
-    notes = [" ".join(TAG_RE.sub(" ", n).split()) for n in re.findall(r"<authorialNote\b.*?</authorialNote>", raw, re.S)]
+    m = BODY_START_RE.search(raw)
+    raw = raw[m.start():] if m else ""
+    notes = [" ".join(TAG_RE.sub(" ", n.group(0)).split()) for n in NOTE_RE.finditer(raw)]
     if not tail:
-        body = re.sub(r"<authorialNote\b.*?</authorialNote>", " ", raw, flags=re.S)
+        body = NOTE_RE.sub(" ", raw)
         tail = " ".join(TAG_RE.sub(" ", body).split())
     return tail, notes
 
@@ -127,6 +136,8 @@ def hints(doc: dict, users: set[str], xml_dir: Path) -> dict:
     years = [int(y) for y in YEAR_RE.findall(text)]
     chf = sorted({q.split(":", 1)[1] for a in live for qs in a.get("quantities", {}).values()
                   for q in qs if q.startswith("chf:")}, key=lambda v: float(v))
+    if not doc.get("articles"):  # no parsed quantities: read the amounts from the recovered text
+        chf = sorted({re.sub(r"\D", "", a) for a in CHF_TEXT_RE.findall(text)}, key=int)
     ongoing = sorted({m.group(0) for m in ONGOING_RE.finditer(text)})
     return {"cited_by": sorted(users), "articles": len(live) if doc.get("articles") else "unnumbered",
             "inactive_articles": len(gone),
