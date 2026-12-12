@@ -189,7 +189,7 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
                      outside: str, ack: str, date_word: str, months: list[str], not_date: str, amending: str,
                      act_words: str, link: str = r"(?!)", particularly: str = r"(?!)", implementing: str = r"(?!)",
                      cantonal_date: str = r"(?!)", nested_date: str = r"(?!)",
-                     amending_clause: str = r"(?!)") -> Grammar:
+                     amending_clause: str = r"(?!)", para: str = r"(?!)") -> Grammar:
     """French and Italian: 'art. 12 al. 2 let. a', 'l'article 3, alinéa 1, lettre a', 'art. 12 cpv. 2 lett. a'.
     Subdivisions may be set off by commas; 'ss' / 'segg.' play the part of 'ff.'."""
     subunit = rf"(?:{sub})"
@@ -197,9 +197,10 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
     num = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?(?![\w])"
     sub_val = rf"(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])"
     # 'al. 1 à 2' is a range of paragraphs, not of articles: a range right after a subdivision value stays in it
-    # ('art. 3 al. 1 – 5 al. 2' runs from Art. 3 to Art. 5: an endpoint followed by its own label is an article)
+    # ('art. 3 al. 1 – 5 al. 2' runs from Art. 3 to Art. 5: an endpoint followed by a paragraph label is an
+    # article; a deeper label stays inside the paragraph range: 'al. 1 à 2 ch. 1')
     sub_re = (rf"(?:\s*,?\s*{subunit}\s*{sub_val}"
-              rf"(?:\s*(?:–|-|{range_word}\s+)\s*{sub_val}(?!\s*,?\s*{subunit}))?)*")
+              rf"(?:\s*(?:–|-|{range_word}\s+)\s*{sub_val}(?!\s*,?\s*(?:{para})))?)*")
     rng = rf"(?:–|-|{range_word}\s+(?:l'|l’)?(?:{art})?\s*(?=\d))"
     suffix = r"(?:ss\.?|segg?\.?|s\.)(?![\w])"  # 'ss', 'segg.' (plural); 's.', 'seg.' (the next article)
     item = rf"{num}{sub_re}(?:\s*{rng}\s*{num}{sub_re})?(?:\s*{suffix})?"
@@ -242,6 +243,7 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
 FR = _romance_grammar(
     art=r"[Aa]rt(?:icles?|\.)",
     sub=r"al\.|ch\.|let\.|lit\.|(?:alinéas?|chiffres?|lettres?)(?![\w])",
+    para=r"al\.|alinéas?(?![\w])",
     cut="ch", range_word="à", conn=r"et|ainsi\s+qu['’]?|ou",
     gap_words=r"et|ainsi\s+que|ou|l['’]|les|la|le|aux|à|de|des|du",
     # 'des articles 104c, 107, par un tribunal …, conformément au Code de procédure civile': a phrase that
@@ -268,6 +270,7 @@ FR = _romance_grammar(
 IT = _romance_grammar(
     art=r"[Aa]rt(?:icol[oi]|t?\.)",
     sub=r"cpv\.|lett\.|n\.|cifra|(?:capoversi|capoverso|lettere|lettera|numer[oi])(?![\w])",
+    para=r"cpv\.|capovers[oi](?![\w])",
     cut="cifra", range_word="a", conn=r"e|nonché|o",
     gap_words=r"e|nonché|o|l['’]|gli|la|il|agli|ai|al|del|della|dei",
     other=r"\bnonché\b|\bo\b|\bconformemente\b|\bin\s+virtù\b|\bsecondo\b|\bai\s+sensi\b|\bin\s+relazione\s+con\b|\bpresente\b|"

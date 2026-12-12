@@ -615,6 +615,10 @@ def test_paragraph_range_is_not_an_article_range(fed):
     # a range whose endpoint carries its own subdivision runs from article to article
     g = cf.attributed_groups("selon l'art. 3 al. 1 – 5 al. 2 de la LT", cf.FR)
     assert [t[0] for t in cf.item_targets(g[0].group(1), cf.FR)] == ["3", "5"]
+    # a deeper label after a paragraph range stays inside it: Art. 3 only
+    assert _run("selon l'art. 3 al. 1 à 2 ch. 1 de la LT⟦fn:1⟧", {"1": "SR 999.1"}, fed, "fr")[0] == []
+    g = cf.attributed_groups("ai sensi dell'art. 3 cpv. 1 – 5 cpv. 2 della LT", cf.IT)
+    assert [t[0] for t in cf.item_targets(g[0].group(1), cf.IT)] == ["3", "5"]
     g = cf.attributed_groups("selon l'art. 2 à 3 de la LT", cf.FR)
     assert [t[0] for t in cf.item_targets(g[0].group(1), cf.FR)] == ["2", "3"]
 
