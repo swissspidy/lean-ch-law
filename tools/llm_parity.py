@@ -233,7 +233,7 @@ def units_of(root: ET.Element, split: set[str] | None = None) -> dict[str, tuple
     to split; `align` passes the articles that have several paragraphs in any language, so that every
     language uses the same units. Without it, an article is split where this version has several
     paragraphs. Where an article is split but this version has at most one paragraph, its whole text
-    is that paragraph's unit (the paragraph's own eId, or para_1 where it has none), so it is set
+    is that paragraph's unit (the paragraph's own eId, or para_1 where it is unnumbered or absent), so it is set
     beside the first paragraph of the other versions and the others show as missing in it.
     """
     if split is None:
@@ -262,7 +262,9 @@ def units_of(root: ET.Element, split: set[str] | None = None) -> dict[str, tuple
         if not t:
             continue
         if base in split:
-            pid = paras[0].get("eId").rpartition("/")[2] if paras else "para_1"
+            pid = paras[0].get("eId").rpartition("/")[2] if paras else ""
+            if not re.fullmatch(r"para_[0-9]+(?:_[a-z]+)?", pid):
+                pid = "para_1"  # no paragraph, or an unnumbered one (eId .../para)
             units[f"{base}/{pid}"] = (label, t)
         else:
             units[base] = (label, t)
@@ -298,6 +300,11 @@ def render_unit(u: dict) -> str:
     return "\n".join(lines)
 
 
+def text_sha(text: str) -> str:
+    """Fingerprint of a chunk's text: chunk ids (SR and part) are reused when prepare runs again."""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
 def chunk_units(sr: str, title: str, units: list[dict], max_chars: int) -> list[dict]:
     """Split an act's units into chunks of at most about `max_chars` characters (whole units only)."""
     chunks: list[list[str]] = []
@@ -315,7 +322,8 @@ def chunk_units(sr: str, title: str, units: list[dict], max_chars: int) -> list[
     out = []
     for i, body in enumerate(chunks, 1):
         text = f"# SR {sr}: {title} (part {i} of {len(chunks)})\n\n" + "\n\n".join(body)
-        out.append({"id": f"{sr}#{i}", "sr": sr, "part": i, "parts": len(chunks), "text": text})
+        out.append({"id": f"{sr}#{i}", "sr": sr, "part": i, "parts": len(chunks), "sha": text_sha(text),
+                    "text": text})
     return out
 
 
@@ -333,32 +341,29 @@ def xml_path(sr: str, lang: str) -> Path:
 def ensure_xml(sr: str, act: dict) -> dict[str, Path] | None:
     """The act's XML in all three languages, as the catalog lists it, or None.
 
-    Every file goes through fetch_fedlex.download_one, which accepts a cached file only if it is complete
-    and its URL marker names the catalog's URL; anything else (another consolidation, a pending or
-    missing marker) is fetched again. If that fails the act is skipped, so the languages are never
-    compared across different revisions."""
-    from fetch_fedlex import download_one
+    A file in data/xml is used only if fetch_fedlex accepts it as cached for the catalog's URL (complete,
+    URL marker matching). Otherwise the file is downloaded into this tool's own cache
+    (data/llm_parity/xml), so prepare never replaces anything in data/xml, manually supplied files
+    included, and needs no lock against fetch_fedlex.py. If the download fails the act is skipped, so the
+    languages are never compared across different revisions."""
+    from fetch_fedlex import cached_xml_ok, download_one, sr_to_filename
     paths = {}
     for lang in LANGS:
         url = act.get("xml", {}).get(lang)
         if not url:
             return None
         p = xml_path(sr, lang)
-        _, ok, msg = download_one(url, p)
-        if not ok:
-            print(f"  {sr} [{lang}]: download failed ({msg})", file=sys.stderr)
-            return None
+        if not cached_xml_ok(url, p):
+            p = WORK / "xml" / lang / sr_to_filename(sr)
+            _, ok, msg = download_one(url, p)
+            if not ok:
+                print(f"  {sr} [{lang}]: download failed ({msg})", file=sys.stderr)
+                return None
         paths[lang] = p
     return paths
 
 
 def cmd_prepare(args) -> None:
-    from fetch_fedlex import FETCH_LOCK, acquire_data_dir_lock
-    # prepare writes to the same XML cache as fetch_fedlex.py, so it takes the same lock: a fetch with
-    # another catalog could otherwise leave one revision's bytes beside the other's URL marker.
-    lock_fh = acquire_data_dir_lock(DATA)
-    if lock_fh is None:
-        sys.exit(f"fetch_fedlex.py (or another prepare) holds {_rel(DATA / FETCH_LOCK)}; try again when it ends")
     catalog = load_catalog()
     # --all: the audit's scope, domestic acts without the cantonal constitutions (SR 131.2xx).
     srs = sorted(sr for sr, a in catalog.items() if a.get("domestic") and not a.get("is_cantonal_constitution")) \
@@ -405,7 +410,10 @@ def custom_id(chunk_id: str, run: int) -> str:
 
 
 def read_chunks() -> list[dict]:
-    return [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    chunks = [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for c in chunks:
+        c.setdefault("sha", text_sha(c["text"]))
+    return chunks
 
 
 def _load_json(path: Path, default):
@@ -419,28 +427,40 @@ def _save_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
-def cov_key(chunk_id: str, run: int) -> str:
-    return f"{chunk_id}|{run}"
+def cov_key(chunk_id: str, run: int, sha: str) -> str:
+    """A chunk run of one prepared text: a re-prepared chunk with other text gets another key."""
+    return f"{chunk_id}|{run}|{sha}"
+
+
+# The API accepts at most 100,000 requests and 256 MB per batch; stay below the size with a margin.
+BATCH_MAX_BYTES = 200 * 1024 * 1024
 
 
 def cmd_submit(args) -> None:
     """Send the chunks (x runs) as Message Batches, recording each accepted batch before the next.
 
     The manifest (data/llm_parity/batches.json) stays "complete": false until every batch is accepted;
-    running submit again then resumes, sending only requests no accepted batch holds. A complete
-    manifest must be collected before a new submission. --retry-failed sends only the chunk runs that
-    data/llm_parity/coverage.json does not record as processed."""
+    running submit again then resumes, sending only requests no accepted batch holds, and refuses if
+    chunks.jsonl has changed since. A complete manifest must be collected before a new submission.
+    --retry-failed sends only the chunk runs of the current text that data/llm_parity/coverage.json
+    does not record as processed. A batch holds at most --batch-size requests and BATCH_MAX_BYTES."""
     import anthropic
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
     chunks = read_chunks()
+    by_id = {c["id"]: c for c in chunks}
     meta = _load_json(BATCHES, None)
     params = {"model": args.model, "effort": args.effort, "runs": args.runs}
     if meta and not meta.get("complete"):
         if {k: meta.get(k) for k in params} != params:
             sys.exit(f"{_rel(BATCHES)} is an unfinished submission with {[meta.get(k) for k in params]}; "
                      "resume it with the same --model, --effort and --runs")
+        changed = sorted({w["chunk"] for w in meta["index"].values()
+                          if by_id.get(w["chunk"], {}).get("sha") != w["sha"]})
+        if changed:
+            sys.exit(f"{_rel(CHUNKS)} has changed since this submission started ({len(changed)} chunks, e.g. "
+                     f"{changed[0]}); prepare it as before to resume, or collect the accepted batches first")
         print(f"resuming the submission in {_rel(BATCHES)}")
     elif meta and not meta.get("collected"):
         sys.exit(f"the batches in {_rel(BATCHES)} have not been collected; run collect first")
@@ -450,28 +470,38 @@ def cmd_submit(args) -> None:
                 "batches": [], "index": {}}
         for run in range(1, args.runs + 1):
             for c in chunks:
-                if args.retry_failed and coverage.get(cov_key(c["id"], run)) == "ok":
+                if args.retry_failed and coverage.get(cov_key(c["id"], run, c["sha"])) == "ok":
                     continue
-                meta["index"][custom_id(c["id"], run)] = {"chunk": c["id"], "sr": c["sr"], "run": run}
+                meta["index"][custom_id(c["id"], run)] = {"chunk": c["id"], "sr": c["sr"], "run": run,
+                                                          "sha": c["sha"]}
         _save_json(BATCHES, meta)
         if not meta["index"]:
             meta.update(complete=True, collected=True)
             _save_json(BATCHES, meta)
             print("nothing to submit: coverage.json records every chunk run as processed")
             return
-    texts = {c["id"]: c["text"] for c in chunks}
     batches = client_batches(anthropic)
     sent = {cid for b in meta["batches"] for cid in b["custom_ids"]}
     todo = [cid for cid in meta["index"] if cid not in sent]
-    for i in range(0, len(todo), args.batch_size):
-        part = todo[i:i + args.batch_size]
-        b = batches.create(requests=[
-            Request(custom_id=cid, params=MessageCreateParamsNonStreaming(
-                **request_params(texts[meta["index"][cid]["chunk"]], args.model, args.effort)))
-            for cid in part])
+
+    def send(part: list[str], reqs: list) -> None:
+        b = batches.create(requests=reqs)
         meta["batches"].append({"id": b.id, "custom_ids": part})
         _save_json(BATCHES, meta)  # checkpoint: collect finds this batch even if the next one fails
         print(f"batch {b.id}: {len(part)} requests")
+
+    part, reqs, size = [], [], 0
+    for cid in todo:
+        p = request_params(by_id[meta["index"][cid]["chunk"]]["text"], args.model, args.effort)
+        n = len(json.dumps({"custom_id": cid, "params": p}, ensure_ascii=False).encode("utf-8")) + 2
+        if part and (len(part) >= args.batch_size or size + n > args.batch_bytes):
+            send(part, reqs)
+            part, reqs, size = [], [], 0
+        part.append(cid)
+        reqs.append(Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**p)))
+        size += n
+    if part:
+        send(part, reqs)
     meta["complete"] = True
     _save_json(BATCHES, meta)
     print(f"{len(meta['index'])} requests in {len(meta['batches'])} batch(es) -> {_rel(BATCHES)}")
@@ -502,9 +532,10 @@ def clean_finding(f: dict, chunk_text: str | None = None) -> dict | None:
 def cmd_collect(args) -> None:
     """Wait for the batches, then update raw.jsonl and coverage.json for the chunk runs they held.
 
-    Rows of other chunk runs are kept (from earlier collects, e.g. before --retry-failed), unless this
-    was a fresh submission, which starts raw.jsonl and coverage.json anew. Every chunk run gets a
-    coverage entry, "ok" or why it was not processed, so a missing finding can be told from a failure."""
+    Rows and coverage of other chunk runs are kept (from earlier collects, e.g. before --retry-failed)
+    as long as their text is still the prepared one; a fresh submission starts both anew. Every chunk
+    run gets a coverage entry, "ok" or why it was not processed, so a missing finding can be told from
+    a failure. A chunk whose prepared text changed after submission counts as not processed."""
     import anthropic
 
     meta = _load_json(BATCHES, None)
@@ -518,14 +549,16 @@ def cmd_collect(args) -> None:
         while (st := batches.retrieve(b["id"])).processing_status != "ended":
             print(f"batch {b['id']}: {st.processing_status}, {st.request_counts.processing} processing")
             time.sleep(args.poll)
-    texts = {c["id"]: c["text"] for c in read_chunks()}
+    chunks = {c["id"]: c for c in read_chunks()}
+    current = {cov_key(c["id"], run, c["sha"]) for c in chunks.values() for run in range(1, meta["runs"] + 1)}
     fresh = not meta.get("retry")
     rows = [] if fresh or not RAW.exists() else \
         [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
-    coverage = {} if fresh else _load_json(COVERAGE, {})
-    collected = {cov_key(w["chunk"], w["run"]) for w in meta["index"].values()}
-    rows = [r for r in rows if cov_key(r.get("chunk"), r.get("run")) not in collected]
-    for k in collected:
+    coverage = {} if fresh else {k: v for k, v in _load_json(COVERAGE, {}).items() if k in current}
+    collected = {cov_key(w["chunk"], w["run"], w["sha"]) for w in meta["index"].values()}
+    rows = [r for r in rows if (k := cov_key(r.get("chunk"), r.get("run"), r.get("sha"))) in current
+            and k not in collected]
+    for k in collected & current:
         coverage[k] = "no result (not submitted or expired)"
     dropped = 0
     for b in meta["batches"]:
@@ -533,7 +566,9 @@ def cmd_collect(args) -> None:
             where = meta["index"].get(res.custom_id)
             if where is None:
                 continue
-            key = cov_key(where["chunk"], where["run"])
+            key = cov_key(where["chunk"], where["run"], where["sha"])
+            if key not in current:
+                continue  # the prepared text has changed since: this answer is about old text
             if res.result.type != "succeeded":
                 coverage[key] = res.result.type
                 continue
@@ -549,16 +584,23 @@ def cmd_collect(args) -> None:
                 continue
             coverage[key] = "ok"
             for f in found:
-                f = clean_finding(f, texts.get(where["chunk"]))
+                f = clean_finding(f, chunks[where["chunk"]]["text"])
                 if f is None:
                     dropped += 1
                     continue
                 rows.append({**f, "sr": where["sr"], "chunk": where["chunk"], "run": where["run"],
-                             "model": meta["model"]})
+                             "sha": where["sha"], "model": meta["model"]})
+    for k in current - coverage.keys():
+        coverage[k] = "not submitted"  # e.g. text prepared after this submission
+    stale = len(collected - current)
+    if stale:
+        print(f"  {stale} chunk run(s) skipped: their prepared text changed after submission", file=sys.stderr)
     WORK.mkdir(parents=True, exist_ok=True)
-    with RAW.open("w", encoding="utf-8") as fh:
+    tmp = RAW.with_name(RAW.name + ".tmp")  # replace raw.jsonl only once the new one is complete
+    with tmp.open("w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    tmp.replace(RAW)
     _save_json(COVERAGE, coverage)
     meta["collected"] = True
     _save_json(BATCHES, meta)
@@ -646,6 +688,7 @@ def merge(rows: list[dict], faults_path: Path = FAULTS, reviews_path: Path = REV
             cur["runs"].add(r.get("run"))
             if CONF_RANK[cand["confidence"]] < CONF_RANK[cur["llm"]["confidence"]]:
                 cur["llm"] = cand
+                cur["model"] = r.get("model")  # the model of the report shown
     if skipped:
         print(f"  {skipped} raw row(s) skipped: a confidence or language outside the schema", file=sys.stderr)
     detector: dict[tuple[str, str], set[str | None]] = {}
@@ -710,6 +753,8 @@ def main() -> None:
     s.add_argument("--batch-size", type=int, default=10000)
     s.add_argument("--retry-failed", action="store_true",
                    help="send only the chunk runs that coverage.json does not record as processed")
+    s.add_argument("--batch-bytes", type=int, default=BATCH_MAX_BYTES,
+                   help="most bytes of requests per batch (the API allows 256 MB)")
     s.set_defaults(fn=cmd_submit)
     c = sub.add_parser("collect", help="wait for the batches and merge their findings")
     c.add_argument("--poll", type=int, default=60, help="seconds between status checks")

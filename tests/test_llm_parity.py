@@ -80,19 +80,34 @@ def test_unsplit_articles_stay_whole_in_every_language():
     assert [u["unit"] for u in lp.align({"de": de, "fr": fr, "it": de})] == ["art_14"]
 
 
-def test_ensure_xml_always_checks_the_cache(monkeypatch, tmp_path):
-    # An existing file is not trusted by its path: download_one checks its URL marker every time.
+@pytest.mark.corpus_free  # mentions data/xml but uses only tmp_path
+def test_ensure_xml_never_writes_the_shared_cache(monkeypatch, tmp_path):
+    # data/xml is used only where fetch_fedlex accepts it as cached for the catalog URL; anything else is
+    # downloaded into data/llm_parity/xml, so a manual or stale file in data/xml is neither used nor
+    # replaced. A failed download skips the act.
     import fetch_fedlex
     calls = []
     monkeypatch.setattr(lp, "DATA", tmp_path)
-    for lang in lp.LANGS:
-        (tmp_path / "xml" / lang).mkdir(parents=True)
-        lp.xml_path("1.1", lang).write_text("<old/>")
+    monkeypatch.setattr(lp, "WORK", tmp_path / "llm_parity")
+    monkeypatch.setattr(fetch_fedlex, "cached_xml_ok", lambda url, dest: url == "u-de")
     monkeypatch.setattr(fetch_fedlex, "download_one",
-                        lambda url, dest: (calls.append(url), (dest.name, url != "u-it", "x"))[1])
+                        lambda url, dest: (calls.append((url, dest)), (dest.name, url != "u-it", "x"))[1])
     act = {"xml": {lang: f"u-{lang}" for lang in lp.LANGS}}
-    assert lp.ensure_xml("1.1", act) is None  # IT fails: the act is skipped, not read from the old file
-    assert calls == ["u-de", "u-fr", "u-it"]
+    assert lp.ensure_xml("1.1", act) is None  # IT fails: the act is skipped
+    assert [u for u, _ in calls] == ["u-fr", "u-it"]
+    assert all(d.is_relative_to(tmp_path / "llm_parity" / "xml") for _, d in calls)
+    monkeypatch.setattr(fetch_fedlex, "download_one", lambda url, dest: (dest.name, True, "x"))
+    paths = lp.ensure_xml("1.1", act)
+    assert paths["de"] == lp.xml_path("1.1", "de") and paths["fr"].is_relative_to(tmp_path / "llm_parity")
+
+
+def test_unnumbered_single_paragraph_joins_paragraph_one():
+    de = _doc(_art("art_6", "Art. 6", [("1", "Eins."), ("2", "Zwei.")]))
+    fr = _doc('<article eId="art_6"><num>Art. 6</num><paragraph eId="art_6/para">'
+              '<content><p>Un.</p></content></paragraph></article>')
+    units = {u["unit"]: u for u in lp.align({"de": de, "fr": fr, "it": fr})}
+    assert set(units) == {"art_6/para_1", "art_6/para_2"}
+    assert units["art_6/para_1"]["text"]["fr"] == "Un."
 
 
 def test_list_items_keep_their_letters_apart():
@@ -293,7 +308,8 @@ def api(monkeypatch, tmp_path):
 
 
 def _args(**kw):
-    base = {"model": lp.MODEL, "effort": "medium", "runs": 1, "batch_size": 1, "retry_failed": False, "poll": 0}
+    base = {"model": lp.MODEL, "effort": "medium", "runs": 1, "batch_size": 1, "retry_failed": False, "poll": 0,
+            "batch_bytes": lp.BATCH_MAX_BYTES}
     return types.SimpleNamespace(**{**base, **kw})
 
 
@@ -324,7 +340,9 @@ def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
     api.batches.outputs = {cids[0]: {"findings": [_finding(1), _finding(2)]}, cids[1]: {"findings": []}}
     lp.cmd_collect(_args())
     cov = json.loads(lp.COVERAGE.read_text())
-    assert cov == {"1.1#1|1": "ok", "1.1#2|1": "ok", "1.1#3|1": "errored"}
+    sha = {c["id"]: c["sha"] for c in lp.read_chunks()}
+    assert cov == {f"1.1#1|1|{sha['1.1#1']}": "ok", f"1.1#2|1|{sha['1.1#2']}": "ok",
+                   f"1.1#3|1|{sha['1.1#3']}": "errored"}
     assert [r["unit"] for r in api.merged[-1]] == ["art_1"]  # art_2 is not in chunk 1: dropped
     assert lp.report_coverage(cov) == 1
 
@@ -336,6 +354,59 @@ def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
     assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_3"]
     lp.cmd_submit(_args(retry_failed=True))  # nothing left to send
     assert len(api.batches.created) == 2
+    assert not lp.RAW.with_name("raw.jsonl.tmp").exists()
+
+
+def _reprepare_chunk_1():
+    chunks = lp.read_chunks()
+    chunks[0]["text"] = chunks[0]["text"].replace("[DE] x", "[DE] changed")
+    chunks[0]["sha"] = lp.text_sha(chunks[0]["text"])
+    lp.CHUNKS.write_text("".join(json.dumps(c) + "\n" for c in chunks))
+
+
+def test_changed_text_is_compared_again_and_old_findings_dropped(api):
+    lp.cmd_submit(_args(batch_size=10))
+    api.batches.outputs = {cid: {"findings": [_finding(i + 1)]} for i, cid in enumerate(api.batches.created[0])}
+    lp.cmd_collect(_args())
+    assert len(api.merged[-1]) == 3
+    _reprepare_chunk_1()
+    lp.cmd_submit(_args(retry_failed=True, batch_size=10))
+    assert api.batches.created[-1] == [lp.custom_id("1.1#1", 1)]  # the old "ok" was for other text
+    api.batches.outputs = {lp.custom_id("1.1#1", 1): {"findings": []}}
+    lp.cmd_collect(_args())
+    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_2", "art_3"]
+    assert set(json.loads(lp.COVERAGE.read_text()).values()) == {"ok"}
+
+
+def test_resume_refuses_changed_text(api):
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())
+    _reprepare_chunk_1()
+    with pytest.raises(SystemExit, match="changed"):
+        lp.cmd_submit(_args())
+
+
+def test_collect_skips_answers_about_text_changed_since_submit(api):
+    lp.cmd_submit(_args(batch_size=10))
+    api.batches.outputs = {cid: {"findings": [_finding(i + 1)]} for i, cid in enumerate(api.batches.created[0])}
+    _reprepare_chunk_1()
+    lp.cmd_collect(_args())
+    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_2", "art_3"]
+    assert lp.report_coverage(json.loads(lp.COVERAGE.read_text())) == 1  # chunk 1 has no answer
+
+
+def test_batches_are_split_by_size(api):
+    one = len(json.dumps({"custom_id": lp.custom_id("1.1#1", 1),
+                          "params": lp.request_params(lp.read_chunks()[0]["text"], lp.MODEL, "medium")}))
+    lp.cmd_submit(_args(batch_size=100, batch_bytes=int(one * 2.5)))
+    assert [len(b) for b in api.batches.created] == [2, 1]
+
+
+def test_merge_attributes_the_report_to_its_model(tmp_path):
+    rows = [{**_row("art_5", "low", 1), "model": "m1"}, {**_row("art_5", "high", 2), "model": "m2"}]
+    (c,) = lp.merge(rows, tmp_path / "none.json", tmp_path / "none.json", tmp_path / "out.json")
+    assert c["model"] == "m2" and c["llm"]["confidence"] == "high"
 
 
 # The same vocabulary as tools/hand_reviews.json.
