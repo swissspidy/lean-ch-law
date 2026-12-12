@@ -226,8 +226,8 @@ def test_formula_check_finds_no_violation():
     d = _load("formula_check.json")
     # the only gaps: BVV 2 Art. 5 of 2021 and 2022 also states the previous period's amounts, whose base
     # (the 2019 minimum pension) comes from an ordinance with no XML on Fedlex
-    assert d["gaps"] and all(re.fullmatch(r"SR 831\.441\.1 \(BVV 2\) Art\. 5 \[(de|fr|it), 202[12]-01-01\]: "
-                                          r"no base amount", g) for g in d["gaps"])
+    assert d["gaps"] and all(re.fullmatch(r"SR 831\.441\.1 \(BVV 2\) Art\. 5: [a-z ]+ \(previous\) "
+                                          r"\[(de|fr|it), 202[12]-01-01\]: no base amount", g) for g in d["gaps"])
     # the versions in force from 2021 on are checked, not only those from the second period on
     assert "2021-01-01" in (ROOT / "ChLaw" / "Formulas" / "Amounts.lean").read_text()
     # the French 2027 entry threshold (CH-48) failed until Fedlex republished the French BVV 2 text
@@ -902,3 +902,101 @@ def test_consolidation_mutants_need_a_compared_language(monkeypatch):
                              "changes": [], "targets": [], "assumed": [], "global": False}}}
     monkeypatch.setattr(cc, "check_step", lambda *a: step)
     assert mc.run_step("100.1", "cc", "2025-01-01", "2026-01-01", {}, [], 3) == (None, [])
+
+
+def test_rev_key_orders_revisions_numerically():
+    urls = [
+        "https://fedlex.data.admin.ch/x-xml-2.xml",
+        "https://fedlex.data.admin.ch/x-xml-10.xml",
+        "https://fedlex.data.admin.ch/x-xml.xml",
+        "https://fedlex.data.admin.ch/x-xml-1.xml",
+    ]
+    assert sorted(urls, key=cc._rev_key) == [
+        "https://fedlex.data.admin.ch/x-xml.xml",
+        "https://fedlex.data.admin.ch/x-xml-1.xml",
+        "https://fedlex.data.admin.ch/x-xml-2.xml",
+        "https://fedlex.data.admin.ch/x-xml-10.xml",
+    ]
+
+
+def test_norm_text_omitted_lang_only_and_latin_ordinals():
+    assert cc.norm_text("Art. 65 a") == "Art. 65a"
+    assert cc.norm_text("art. 2 et 3") == "art. 2 et 3"
+    assert cc.norm_text("Absatz 3 am 1. Januar") == "Absatz 3 am 1. Januar"
+    assert cc.norm_text("art. 2 e 43") == "art. 2 e 43"
+    assert cc.norm_text("art. 84 a 87") == "art. 84 a 87"
+    # OMITTED_RE requires an ellipsis (or whitespace only), not bare digits/words
+    assert cc.OMITTED_RE.match("7...") and cc.OMITTED_RE.match("…") and cc.OMITTED_RE.match("")
+    assert not cc.OMITTED_RE.match("100") and not cc.OMITTED_RE.match("abc")
+    # LANG_ONLY_RE Italian plural/singular forms
+    assert cc.LANG_ONLY_RE.match("Concernono soltanto il testo francese.")
+    assert cc.LANG_ONLY_RE.match("Riguardano solo il testo tedesco.")
+    # Extended Latin ordinals and letter-range expansion
+    assert cc.art_key("126z") < cc.art_key("126ztredecies") < cc.art_key("127")
+    assert cc.ART_REF_RE.match("Art. 126ztredecies").group(1) == "126ztredecies"
+    assert cc.ART_REF_RE.match("Art. 12a1") is None
+    assert cc.section_articles("(Art. 10a–10c)") == ["10a", "10b", "10c"]
+    assert cc.section_articles("(Art. 10–10b)") == ["10", "10a", "10b"]
+    # FR/IT qualifier words are not treated as whole-article headings
+    assert cc.ref_coverage("Art. 5 Al. 2")[1] is False
+    assert cc.ref_coverage("Art. 5 Cpv. 2")[1] is False
+
+
+def test_listed_item_requires_colon_and_ellipsis_respects_numbers():
+    assert not cc.listed_item_applied("Es gilt: 50 Franken.", "Es gilt nicht: 50 Franken.")
+    e, a = cc.leaf_fingerprints("... 5 Franken ...", "Die Gebühr beträgt 15 Franken.")
+    assert e != a
+    e, a = cc.leaf_fingerprints("...", "Vorhandener Text.")
+    assert e != a
+    # qs_has_no_text checks direct text under <quotedStructure> (without child eId)
+    root = ET.fromstring(_xml('<mod eId="m"><ref fedlex:role="modification-reference">Art. 1</ref>'
+                             '<quotedStructure><p>Neuer Text</p></quotedStructure></mod>'))
+    assert not cc.qs_has_no_text(root.find(f".//{{{AKN}}}mod"))
+
+
+def test_partial_repeal_without_qs_and_deferred_target(monkeypatch, tmp_path):
+    mods = {"de": '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 4 Abs. 2</ref> Aufgehoben</mod></p>'}
+    before = {"de": {"4": {"1": "Eins.", "2": "Zwei."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, before)
+    checks = {(c["art"], c["path"]): (c["expected"], c["actual"]) for c in step["langs"]["de"]["checks"]}
+    assert checks[("4", "2")][0] == "repealed" and checks[("4", "2")][1] != "repealed"
+    # Fully deferred target produces no spurious "no operation readable" skip
+    monkeypatch.setattr(cc, "staged_units", lambda *a, **kw: [("2027-01-01", "4", "2")])
+    mods2 = {"de": '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 4 Abs. 2</ref>'
+                   '<quotedStructure><paragraph eId="mod_u1/para_2"><num>2</num><content><p>Neu.</p>'
+                   '</content></paragraph></quotedStructure></mod></p>'}
+    step2 = _check_step(monkeypatch, tmp_path, mods2, before, before)
+    assert not any("no operation readable" in s for s in step2["skipped"])
+
+
+def test_fold_caps_only_in_french_and_omitted_leaf_not_covered(monkeypatch, tmp_path):
+    mods = {"de": _letter_mod("Art. 4 Abs. 2 Bst. a", {"a": "Neu.", "b": "…"}),
+            "fr": _letter_mod("Art. 4, al. 2, let. a", {"a": "Nouveau.", "b": "…"})}
+    before = {"de": {"4": {"1": "Änderung.", "2/a": "Alt.", "2/b": "Alt B."}},
+              "fr": {"4": {"1": "Etat.", "2/a": "Ancien.", "2/b": "Ancien B."}}}
+    after = {"de": {"4": {"1": "Anderung.", "2/a": "Neu.", "2/b": "Alt B."}},
+             "fr": {"4": {"1": "État.", "2/a": "Nouveau.", "2/b": "Ancien B."}}}
+    step = _check_step(monkeypatch, tmp_path, mods, before, after)
+    assert ("4", "1") in {(c["art"], c["path"]) for c in step["langs"]["de"]["changes"]}
+    assert ("4", "1") not in {(c["art"], c["path"]) for c in step["langs"]["fr"]["changes"]}
+    assert ("4", "2/b") not in step["langs"]["de"]["targets"]
+
+
+def test_formula_zero_guards_and_scaled_tenth():
+    assert cf.holds({"rule": "linear", "args": [999, 0, 0, 0]}) is False
+    assert cf.holds({"rule": "pct", "args": [999, 0, 0]}) is False
+    assert cf.scaled_tenth("232.7") == 2327 and cf.scaled_tenth("204,4") == 2044
+    assert cf.scaled_tenth("204.45") is None
+
+
+def test_mutate_consolidations_spread_zero_and_symlink_cycle(monkeypatch, tmp_path):
+    import mutate_consolidations as mc
+    assert mc.spread([1, 2, 3], 0) == [] and mc.spread([1, 2, 3], -2) == []
+    # Symlink cycle inside data/ must not hang unsafe_out or _checker_dirs
+    data = tmp_path / "root" / "data" / "sub"
+    data.mkdir(parents=True)
+    (data / "loop").symlink_to(tmp_path / "root" / "data", target_is_directory=True)
+    monkeypatch.setattr(cc, "ROOT", tmp_path / "root")
+    assert mc.unsafe_out(tmp_path / "ok.json") is None
+    assert len(mc._checker_dirs()) == 2
+

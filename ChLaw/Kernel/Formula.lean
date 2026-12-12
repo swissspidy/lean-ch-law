@@ -29,10 +29,10 @@ inductive Rule where
   deriving DecidableEq, Repr, Inhabited
 
 def Rule.holds : Rule → Bool
-  | .linear v n d b => v * d == n * b
+  | .linear v n d b => d != 0 && v * d == n * b
   | .eq s t => s == t
   | .mean i a b => decide (2 * i ≤ a + b + 1) && decide (a + b ≤ 2 * i + 1)
-  | .pct p n o => decide (o ≤ n) && decide (2 * p * o ≤ 2 * (n - o) * 100000 + o) &&
+  | .pct p n o => decide (0 < o) && decide (o ≤ n) && decide (2 * p * o ≤ 2 * (n - o) * 100000 + o) &&
       decide (2 * (n - o) * 100000 ≤ 2 * p * o + o)
 
 structure Instance where
@@ -45,7 +45,8 @@ structure Instance where
 def violations (xs : List Instance) : List (String × Lang × String) :=
   (xs.filter (fun i => !i.rule.holds)).map (fun i => (i.site, i.lang, i.date))
 
-theorem Rule.linear_holds_iff {v n d b : Nat} : (Rule.linear v n d b).holds = true ↔ v * d = n * b := by
+theorem Rule.linear_holds_iff {v n d b : Nat} :
+    (Rule.linear v n d b).holds = true ↔ d ≠ 0 ∧ v * d = n * b := by
   simp [Rule.holds]
 
 theorem Rule.mean_holds_iff {i a b : Nat} :
