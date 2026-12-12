@@ -36,6 +36,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -47,7 +48,6 @@ WORK = DATA / "llm_parity"
 CHUNKS = WORK / "chunks.jsonl"
 BATCHES = WORK / "batches.json"
 RAW = WORK / "raw.jsonl"
-COVERAGE = WORK / "coverage.json"
 RESULTS = ROOT / "results" / "llm_parity.json"
 REVIEWS = ROOT / "tools" / "llm_parity_reviews.json"
 FAULTS = ROOT / "results" / "faults.json"
@@ -379,6 +379,7 @@ def cmd_prepare(args) -> None:
         sys.exit("give --sr (repeatable) or --all")
     WORK.mkdir(parents=True, exist_ok=True)
     n_units = n_chunks = 0
+    skipped: dict[str, str] = {}
     # Write the new chunks beside the old file and replace it only when every act is done: an interrupted
     # prepare leaves the previous chunks.jsonl whole, never a prefix that looks like a complete scope.
     tmp = CHUNKS.with_name(CHUNKS.name + ".tmp")
@@ -386,19 +387,28 @@ def cmd_prepare(args) -> None:
         for sr in srs:
             act = catalog.get(sr)
             if act is None:
-                print(f"  {sr}: not an active act in data/catalog.json, skipped", file=sys.stderr)
+                skipped[sr] = "not an active act in data/catalog.json"
+                print(f"  {sr}: {skipped[sr]}, skipped", file=sys.stderr)
                 continue
             paths = ensure_xml(sr, act)
             if paths is None:
-                print(f"  {sr}: no XML in all three languages, skipped", file=sys.stderr)
+                skipped[sr] = "no XML in all three languages"
+                print(f"  {sr}: {skipped[sr]}, skipped", file=sys.stderr)
                 continue
             units = align({lang: ET.parse(p).getroot() for lang, p in paths.items()})
             for c in chunk_units(sr, act["titles"]["de"], units, args.chunk_chars):
                 fh.write(json.dumps(c, ensure_ascii=False) + "\n")
                 n_chunks += 1
             n_units += len(units)
-    tmp.replace(CHUNKS)
+    # The scope goes first, in the same file, so it is replaced together with the chunks it describes.
+    final = CHUNKS.with_name(CHUNKS.name + ".new")
+    with final.open("w", encoding="utf-8") as out, tmp.open(encoding="utf-8") as body:
+        out.write(json.dumps({"scope": {"selected": len(srs), "skipped": skipped}}, ensure_ascii=False) + "\n")
+        shutil.copyfileobj(body, out)
+    final.replace(CHUNKS)
+    tmp.unlink()
     print(f"{len(srs)} act(s), {n_units} units, {n_chunks} chunks -> {_rel(CHUNKS)}")
+    report_scope()
 
 
 # --- submit / collect ------------------------------------------------------------------------------
@@ -422,6 +432,7 @@ def custom_id(chunk_id: str, run: int) -> str:
 
 def read_chunks() -> list[dict]:
     chunks = [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    chunks = [c for c in chunks if "scope" not in c]
     for c in chunks:
         c.setdefault("sha", text_sha(c["text"]))
     return chunks
@@ -436,6 +447,48 @@ def _save_json(path: Path, data) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(path)
+
+
+def read_raw() -> tuple[list[dict], dict]:
+    """(rows, coverage) from raw.jsonl. Its first line holds the coverage of the findings below it, so the
+    two are replaced together and never describe different collections."""
+    if not RAW.exists():
+        return [], {}
+    rows = [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if rows and set(rows[0]) == {"coverage"}:
+        return rows[1:], rows[0]["coverage"]
+    return rows, {}
+
+
+def write_raw(rows: list[dict], coverage: dict) -> None:
+    WORK.mkdir(parents=True, exist_ok=True)
+    tmp = RAW.with_name(RAW.name + ".tmp")  # replace raw.jsonl only once the new one is complete
+    with tmp.open("w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"coverage": coverage}, ensure_ascii=False) + "\n")
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    tmp.replace(RAW)
+
+
+def read_scope() -> dict:
+    """The acts prepare was asked for and those it skipped (first line of chunks.jsonl), or {}."""
+    if not CHUNKS.exists():
+        return {}
+    with CHUNKS.open(encoding="utf-8") as fh:
+        first = json.loads(fh.readline() or "{}")
+    return first.get("scope", {})
+
+
+def report_scope() -> int:
+    """Print the acts prepare skipped (never sent, so absent from coverage); returns their number."""
+    scope = read_scope()
+    skipped = scope.get("skipped", {})
+    if skipped:
+        print(f"WARNING: {len(skipped)} of {scope.get('selected', '?')} selected act(s) were not prepared and "
+              f"have not been compared (see the first line of {_rel(CHUNKS)}):", file=sys.stderr)
+        for sr, why in sorted(skipped.items())[:20]:
+            print(f"  SR {sr}: {why}", file=sys.stderr)
+    return len(skipped)
 
 
 def cov_key(chunk_id: str, run: int, sha: str) -> str:
@@ -453,7 +506,7 @@ def cmd_submit(args) -> None:
     The manifest (data/llm_parity/batches.json) stays "complete": false until every batch is accepted;
     running submit again then resumes, sending only requests no accepted batch holds, and refuses if
     chunks.jsonl has changed since. A complete manifest must be collected before a new submission.
-    --retry-failed sends only the chunk runs of the current text that data/llm_parity/coverage.json
+    --retry-failed sends only the chunk runs of the current text that the coverage in data/llm_parity/raw.jsonl
     does not record as processed. A batch holds at most --batch-size requests and BATCH_MAX_BYTES."""
     import anthropic
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
@@ -482,7 +535,7 @@ def cmd_submit(args) -> None:
     elif meta and meta.get("complete") and not meta.get("collected"):
         sys.exit(f"the batches in {_rel(BATCHES)} have not been collected; run collect first")
     else:
-        coverage = _load_json(COVERAGE, {})
+        coverage = read_raw()[1]
         meta = {**params, "complete": False, "collected": False, "retry": bool(args.retry_failed),
                 "batches": [], "index": {}}
         for run in range(1, args.runs + 1):
@@ -495,7 +548,7 @@ def cmd_submit(args) -> None:
         if not meta["index"]:
             meta.update(complete=True, collected=True)
             _save_json(BATCHES, meta)
-            print("nothing to submit: coverage.json records every chunk run as processed")
+            print("nothing to submit: raw.jsonl records every chunk run as processed")
             return
     batches = client_batches(anthropic)
     sent = {cid for b in meta["batches"] for cid in b["custom_ids"]}
@@ -548,7 +601,7 @@ def clean_finding(f: dict, chunk_text: str | None = None) -> dict | None:
 
 
 def cmd_collect(args) -> None:
-    """Wait for the batches, then update raw.jsonl and coverage.json for the chunk runs they held.
+    """Wait for the batches, then update raw.jsonl (findings and coverage) for the chunk runs they held.
 
     Rows and coverage of other chunk runs are kept (from earlier collects, e.g. before --retry-failed)
     as long as their text is still the prepared one; a fresh submission starts both anew. Every chunk
@@ -570,9 +623,8 @@ def cmd_collect(args) -> None:
     chunks = {c["id"]: c for c in read_chunks()}
     current = {cov_key(c["id"], run, c["sha"]) for c in chunks.values() for run in range(1, meta["runs"] + 1)}
     fresh = not meta.get("retry")
-    rows = [] if fresh or not RAW.exists() else \
-        [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
-    coverage = {} if fresh else {k: v for k, v in _load_json(COVERAGE, {}).items() if k in current}
+    rows, coverage = ([], {}) if fresh else read_raw()
+    coverage = {k: v for k, v in coverage.items() if k in current}
     collected = {cov_key(w["chunk"], w["run"], w["sha"]) for w in meta["index"].values()}
     rows = [r for r in rows if (k := cov_key(r.get("chunk"), r.get("run"), r.get("sha"))) in current
             and k not in collected]
@@ -613,27 +665,23 @@ def cmd_collect(args) -> None:
     stale = len(collected - current)
     if stale:
         print(f"  {stale} chunk run(s) skipped: their prepared text changed after submission", file=sys.stderr)
-    WORK.mkdir(parents=True, exist_ok=True)
-    tmp = RAW.with_name(RAW.name + ".tmp")  # replace raw.jsonl only once the new one is complete
-    with tmp.open("w", encoding="utf-8") as fh:
-        for r in rows:
-            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    tmp.replace(RAW)
-    _save_json(COVERAGE, coverage)
-    meta["collected"] = True
-    _save_json(BATCHES, meta)
+    write_raw(rows, coverage)
     if dropped:
         print(f"  {dropped} finding(s) dropped: a unit not in their chunk or a value outside the schema",
               file=sys.stderr)
+    report_scope()
     report_coverage(coverage)
     merge(rows)
+    # Only now, with raw.jsonl and the report written, may submit start a new submission.
+    meta["collected"] = True
+    _save_json(BATCHES, meta)
 
 
 def report_coverage(coverage: dict) -> int:
     """Print how many chunk runs were not processed; returns that number."""
     bad = {k: v for k, v in coverage.items() if v != "ok"}
     if bad:
-        print(f"WARNING: {len(bad)} of {len(coverage)} chunk runs not processed (see {_rel(COVERAGE)}); "
+        print(f"WARNING: {len(bad)} of {len(coverage)} chunk runs not processed (see the first line of {_rel(RAW)}); "
               "their text has not been compared. Resubmit them with: submit --retry-failed", file=sys.stderr)
         for k, v in sorted(bad.items())[:20]:
             print(f"  {k}: {v}", file=sys.stderr)
@@ -733,7 +781,9 @@ def merge(rows: list[dict], faults_path: Path = FAULTS, reviews_path: Path = REV
                 c["site_review"] = {**entry, "reviewed_odd_language": rv.get("odd_language")}
         out.append(c)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp = out_path.with_name(out_path.name + ".tmp")  # an interruption leaves the previous report whole
+    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(out_path)
     by_conf = {k: sum(1 for c in out if c["llm"]["confidence"] == k) for k in CONF_RANK}
     print(f"{len(out)} candidates ({by_conf}), {sum(c['also_detector'] for c in out)} also found by a "
           f"detector, {sum('review' in c for c in out)} reviewed -> {_rel(out_path)}")
@@ -749,9 +799,10 @@ def _rel(p: Path) -> str:
 
 def cmd_merge(args) -> None:
     """Re-merge data/llm_parity/raw.jsonl (e.g. after adding reviews) without calling the API."""
-    rows = [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if COVERAGE.exists():
-        report_coverage(_load_json(COVERAGE, {}))
+    rows, coverage = read_raw()
+    report_scope()
+    if coverage:
+        report_coverage(coverage)
     merge(rows)
 
 
@@ -770,7 +821,7 @@ def main() -> None:
     s.add_argument("--runs", type=int, default=2, help="independent passes per chunk (findings are unioned)")
     s.add_argument("--batch-size", type=int, default=10000)
     s.add_argument("--retry-failed", action="store_true",
-                   help="send only the chunk runs that coverage.json does not record as processed")
+                   help="send only the chunk runs that raw.jsonl does not record as processed")
     s.add_argument("--batch-bytes", type=int, default=BATCH_MAX_BYTES,
                    help="most bytes of requests per batch (the API allows 256 MB)")
     s.set_defaults(fn=cmd_submit)

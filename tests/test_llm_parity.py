@@ -287,7 +287,7 @@ class _FakeBatches:
 def api(monkeypatch, tmp_path):
     """Work files in tmp_path, a fake anthropic package and a fake batches endpoint."""
     for name, val in {"WORK": tmp_path, "CHUNKS": tmp_path / "chunks.jsonl", "BATCHES": tmp_path / "batches.json",
-                      "RAW": tmp_path / "raw.jsonl", "COVERAGE": tmp_path / "coverage.json"}.items():
+                      "RAW": tmp_path / "raw.jsonl"}.items():
         monkeypatch.setattr(lp, name, val)
     fake = types.ModuleType("anthropic")
     mods = {"anthropic": fake, "anthropic.types": types.ModuleType("t"),
@@ -339,7 +339,7 @@ def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
     cids = api.batches.created[0]
     api.batches.outputs = {cids[0]: {"findings": [_finding(1), _finding(2)]}, cids[1]: {"findings": []}}
     lp.cmd_collect(_args())
-    cov = json.loads(lp.COVERAGE.read_text())
+    cov = lp.read_raw()[1]
     sha = {c["id"]: c["sha"] for c in lp.read_chunks()}
     assert cov == {f"1.1#1|1|{sha['1.1#1']}": "ok", f"1.1#2|1|{sha['1.1#2']}": "ok",
                    f"1.1#3|1|{sha['1.1#3']}": "errored"}
@@ -350,7 +350,7 @@ def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
     assert api.batches.created[-1] == [lp.custom_id("1.1#3", 1)]
     api.batches.outputs = {lp.custom_id("1.1#3", 1): {"findings": [_finding(3)]}}
     lp.cmd_collect(_args())
-    assert set(json.loads(lp.COVERAGE.read_text()).values()) == {"ok"}
+    assert set(lp.read_raw()[1].values()) == {"ok"}
     assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_3"]
     lp.cmd_submit(_args(retry_failed=True))  # nothing left to send
     assert len(api.batches.created) == 2
@@ -375,7 +375,7 @@ def test_changed_text_is_compared_again_and_old_findings_dropped(api):
     api.batches.outputs = {lp.custom_id("1.1#1", 1): {"findings": []}}
     lp.cmd_collect(_args())
     assert sorted(r["unit"] for r in api.merged[-1]) == ["art_2", "art_3"]
-    assert set(json.loads(lp.COVERAGE.read_text()).values()) == {"ok"}
+    assert set(lp.read_raw()[1].values()) == {"ok"}
 
 
 def test_resume_refuses_changed_text(api):
@@ -393,7 +393,7 @@ def test_collect_skips_answers_about_text_changed_since_submit(api):
     _reprepare_chunk_1()
     lp.cmd_collect(_args())
     assert sorted(r["unit"] for r in api.merged[-1]) == ["art_2", "art_3"]
-    assert lp.report_coverage(json.loads(lp.COVERAGE.read_text())) == 1  # chunk 1 has no answer
+    assert lp.report_coverage(lp.read_raw()[1]) == 1  # chunk 1 has no answer
 
 
 def test_collected_partial_submission_can_be_closed(api):
@@ -464,6 +464,46 @@ def test_interrupted_prepare_keeps_the_previous_chunks(monkeypatch, tmp_path):
     monkeypatch.setattr(lp, "ensure_xml", lambda sr, a: {lang: "x" for lang in lp.LANGS})
     lp.cmd_prepare(types.SimpleNamespace(all=False, sr=["1.1", "1.2"], chunk_chars=1000))
     assert [c["sr"] for c in lp.read_chunks()] == ["1.1", "1.2"]
+
+
+def test_prepare_records_skipped_acts_with_the_chunks(monkeypatch, tmp_path, capsys):
+    import fetch_fedlex
+    monkeypatch.setattr(lp, "DATA", tmp_path)
+    monkeypatch.setattr(lp, "CHUNKS", tmp_path / "chunks.jsonl")
+    monkeypatch.setattr(lp, "WORK", tmp_path)
+    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: object())
+    act = {"titles": {"de": "T"}, "xml": {}}
+    monkeypatch.setattr(lp, "load_catalog", lambda: {"1.1": act, "1.2": act})
+    doc = _doc(_art("art_1", "Art. 1", [("1", "a"), ("2", "b")]))
+    monkeypatch.setattr(lp, "ensure_xml", lambda sr, a: None if sr == "1.2" else {lang: "x" for lang in lp.LANGS})
+    monkeypatch.setattr(lp.ET, "parse", lambda p: types.SimpleNamespace(getroot=lambda: doc))
+    lp.cmd_prepare(types.SimpleNamespace(all=False, sr=["1.1", "1.2", "9.9"], chunk_chars=1000))
+    assert lp.read_scope() == {"selected": 3, "skipped": {"1.2": "no XML in all three languages",
+                                                          "9.9": "not an active act in data/catalog.json"}}
+    assert [c["sr"] for c in lp.read_chunks()] == ["1.1"]
+    assert lp.report_scope() == 2 and "2 of 3 selected act(s)" in capsys.readouterr().err
+
+
+def test_collect_writes_findings_and_coverage_together_and_marks_collected_last(api, monkeypatch):
+    lp.cmd_submit(_args(batch_size=10))
+    api.batches.outputs = {cid: {"findings": []} for cid in api.batches.created[0]}
+
+    def failing_merge(rows):
+        raise OSError("disk full")
+    monkeypatch.setattr(lp, "merge", failing_merge)
+    with pytest.raises(OSError):
+        lp.cmd_collect(_args())
+    rows, cov = lp.read_raw()
+    assert rows == [] and set(cov.values()) == {"ok"}  # one file: rows and their coverage
+    assert json.loads(lp.BATCHES.read_text())["collected"] is False  # the report was not written
+    with pytest.raises(SystemExit, match="run collect first"):
+        lp.cmd_submit(_args(retry_failed=True))
+
+
+def test_merge_replaces_the_report_atomically(tmp_path):
+    out = tmp_path / "out.json"
+    lp.merge([_row("art_5", "high", 1)], tmp_path / "none.json", tmp_path / "none.json", out)
+    assert len(json.loads(out.read_text())) == 1 and not (tmp_path / "out.json.tmp").exists()
 
 
 def test_batches_are_split_by_size(api):
