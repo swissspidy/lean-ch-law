@@ -1,0 +1,484 @@
+"""Cantonal law outside LexWork (tools/fetch_cantonal_other.py, tools/parse_cantonal_other.py) and the
+French and Italian citation grammar of tools/check_cantonal_fed_refs.py.
+
+Synthetic documents in the shape of each platform (VD BLV, Word HTML of NE/GE/TI, PDF word boxes as
+poppler gives them), so no network, corpus or pdftotext is needed.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+import check_cantonal_fed_refs as cf
+import fetch_cantonal_other as fco
+import parse_cantonal_other as pco
+
+pytestmark = [pytest.mark.tier1, pytest.mark.corpus_free]
+
+
+def _meta(canton: str, sn: str, platform: str, lang: str, **kw) -> dict:
+    return {"canton": canton, "sn": sn, "platform": platform, "lang": lang, "title": "", "url": "https://x", **kw}
+
+
+# --- shared helpers -----------------------------------------------------------------------------------
+
+def test_normalize_footnote():
+    assert pco.normalize_footnote("RS 832.10") == "SR 832.10"
+    assert pco.normalize_footnote("  RS 101, art. 5") == "SR 101, art. 5"
+    assert pco.normalize_footnote("SR 832.10") is None
+    assert pco.normalize_footnote("RSN 151.10") is None  # a cantonal number
+    assert pco.normalize_footnote("FO 2002 No 95") is None
+
+
+def test_sr_footnote_from_comment():
+    assert pco.sr_footnote_from_comment("Voir loi fédérale du 18.03.1994 sur l'assurance-maladie (RS 832.10)") == "SR 832.10"
+    assert pco.sr_footnote_from_comment("Voir (RS 818.101) et la section RS 818.1") == "SR 818.101; SR 818.1"
+    assert pco.sr_footnote_from_comment("Voir loi du 05.07.2005 sur l'emploi (BLV 822.11)") is None
+    # several numbers: the checker counts the footnote as naming more than one act
+    assert cf.parse_sr_footnote("SR 818.101; SR 818.1") == "multi"
+
+
+def test_inline_sr_to_footnotes():
+    act = {"units": [{"site": "Art. 1", "text": "la loi fédérale sur l'assurance-maladie (RS 832.10) et la LAVS (SR 831.10).",
+                      "transitional": False}], "footnotes": {}}
+    pco.inline_sr_to_footnotes(act)
+    assert act["units"][0]["text"] == "la loi fédérale sur l'assurance-maladie⟦fn:sr-1⟧ et la LAVS⟦fn:sr-2⟧."
+    assert act["footnotes"] == {"sr-1": "SR 832.10", "sr-2": "SR 831.10"}
+
+
+def test_site_of():
+    assert pco.site_of("Art. 5", "2", "fr") == "Art. 5 al. 2"
+    assert pco.site_of("Art. 5", "2", "it") == "Art. 5 cpv. 2"
+    assert pco.site_of("§ 5", "2", "de") == "§ 5 Abs. 2"
+    assert pco.site_of("Art. 5", "", "de") == "Art. 5"
+    assert pco.site_of("", "", "fr") == "Ingress"
+
+
+# --- VD (BLV, Akoma Ntoso classes) --------------------------------------------------------------------
+
+VD_HTML = """<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>
+<div class="akn-docTitle">Loi sur les tests</div><div class="akn-docAbreviation">(LTest)</div>
+<div class="akn-preamble akn-preamble-element"><p>LE GRAND CONSEIL DU CANTON DE VAUD</p></div>
+<div class="akn-preamble akn-preamble-element"><p>vu la loi fédérale du 18 mars 1994 sur l'assurance-maladie<sup><a class="clickable akn-commentaire" identify="c-1">[A]</a></sup></p></div>
+<div class="akn-chapter-container" position="Chapitre I"><table class="akn-chapter"><tr><td class="akn-num">Chapitre I</td>
+<td class="akn-heading-container"><div class="akn-heading">Dispositions générales</div></td></tr></table>
+<div class="akn-article-container" position="Chapitre I, Art. 1"><table class="akn-article"><tr><td class="akn-num">Art. 1</td>
+<td class="akn-heading-container"><div class="akn-heading">Objet</div></td></tr></table></div>
+<div class="akn-alinea" position="Chapitre I, Art. 1, Al. 1"><sup class="akn-sup-num">1</sup><p>Le Conseil d'Etat applique l'article 64a LAMal<sup><a class="clickable akn-commentaire" identify="c-1">[A]</a></sup>.</p></div>
+<div class="akn-alinea" position="Chapitre I, Art. 1, Al. 2"><sup class="akn-sup-num">2</sup><p>Il applique la loi du 5 juillet 2005 sur l'emploi<sup><a class="clickable akn-commentaire" identify="c-2">[B]</a></sup>.</p></div>
+</div>
+<div class="akn-chapter-container" position="Chapitre II"><table class="akn-chapter"><tr><td class="akn-num">Chapitre II</td>
+<td class="akn-heading-container"><div class="akn-heading">Dispositions transitoires et finales</div></td></tr></table>
+<div class="akn-alinea" position="Chapitre II, Art. 9"><p>La présente loi entre en vigueur le 1er janvier 2027.</p></div>
+</div>
+<div class="akn-commentaires"><div id="c-1"><p>Voir loi fédérale du 18.03.1994 sur l'assurance-maladie (RS 832.10)</p></div>
+<div id="c-2"><p>Voir loi du 05.07.2005 sur l'emploi (BLV 822.11)</p></div></div>
+</body></html>"""
+
+
+def test_parse_vd():
+    act = pco.parse_vd(VD_HTML.encode("utf-8"), _meta("VD", "999.1", "vd_blv", "fr"))
+    assert act["title"] == "Loi sur les tests" and act["abbr"] == "LTest"
+    assert act["footnotes"]["c-1"] == "SR 832.10"
+    assert act["footnotes_raw"]["c-1"].startswith("Voir loi fédérale")
+    assert act["footnotes"]["c-2"].startswith("Voir loi du 05.07.2005")  # a cantonal act: kept as text
+    sites = {u["site"]: u for u in act["units"]}
+    assert list(sites) == ["Ingress", "Art. 1 al. 1", "Art. 1 al. 2", "Art. 9"]
+    assert "l'assurance-maladie⟦fn:c-1⟧" in sites["Ingress"]["text"]
+    assert sites["Art. 1 al. 1"]["text"] == "Le Conseil d'Etat applique l'article 64a LAMal⟦fn:c-1⟧."
+    assert not sites["Art. 1 al. 1"]["transitional"] and sites["Art. 9"]["transitional"]
+    assert act["lang"] == "fr" and act["has_text"]
+
+
+# --- Word HTML: NE (footnotes _ftnN), TI (bold label, raised paragraph number), GE (class=article) --------
+
+NE_HTML = """<html><head><meta http-equiv=Content-Type content="text/html; charset=windows-1252"></head><body>
+<p class=xNom>Loi sur les tests<a href="#_ftn1" name="_ftnref1"><span class=MsoFootnoteReference>[1]</span></a></p>
+<p class=xNormal>Le Grand Conseil de la République et Canton de Neuchâtel,</p>
+<p class=xNormal>vu la loi fédérale sur l'assurance-maladie (LAMal), du 18 mars 1994<a href="#_ftn2" name="_ftnref2"><span class=MsoFootnoteReference>[2]</span></a>,</p>
+<p class=xNormal>décrète:</p>
+<p class=xNomChapitre>CHAPITRE PREMIER Dispositions générales</p>
+<p class=xNormal><b>Article premier</b> <sup>1</sup>La présente loi exécute l'article 64a, alinéa 1, LAMal<a href="#_ftn2" name="_ftnref3"><span class=MsoFootnoteReference>[2]</span></a>.</p>
+<p class=xNormal><sup>2</sup>Le Conseil d'Etat est compétent.</p>
+<p class=xNormal><b>Art. 2</b> L'ordonnance fédérale sur les tests (OTest), du 1<sup>er</sup> mai 2000<a href="#_ftn3" name="_ftnref4"><span class=MsoFootnoteReference>[3]</span></a>, s'applique.</p>
+<p class=xRetrait1a>a) aux personnes;</p>
+<div id=ftn1><p class=MsoNormal><a href="#_ftnref1" name="_ftn1">[1]</a> FO 2020 N° 1</p></div>
+<div id=ftn2><p class=MsoNormal><a href="#_ftnref2" name="_ftn2">[2]</a> RS 832.10</p></div>
+<div id=ftn3><p class=MsoNormal><a href="#_ftnref4" name="_ftn3">[3]</a> RS 999.11</p></div>
+</body></html>"""
+
+
+def test_parse_word_html_ne(tmp_path):
+    raw = tmp_path / "999.1.htm"
+    raw.write_bytes(NE_HTML.encode("cp1252"))
+    act = pco.parse_one(raw, _meta("NE", "999.1", "word_htm", "fr"))
+    assert act["footnotes"] == {"ftn1": "FO 2020 N° 1", "ftn2": "SR 832.10", "ftn3": "SR 999.11"}
+    assert act["footnotes_raw"] == {"ftn2": "RS 832.10", "ftn3": "RS 999.11"}
+    sites = {u["site"]: u["text"] for u in act["units"]}
+    assert list(sites) == ["Ingress", "Art. 1 al. 1", "Art. 1 al. 2", "Art. 2"]
+    assert "du 18 mars 1994⟦fn:ftn2⟧," in sites["Ingress"]
+    assert sites["Art. 1 al. 1"] == "La présente loi exécute l'article 64a, alinéa 1, LAMal⟦fn:ftn2⟧."
+    assert sites["Art. 2"].endswith("s'applique. a) aux personnes;")  # the list item joins its paragraph
+
+
+TI_HTML = """<html><head><meta charset="utf-8"></head><body>
+<p><span style="font-weight:bold">Legge di prova</span></p>
+<p><span>richiamata la legge federale sull’assicurazione malattie del 18 marzo 1994 (LAMal);</span></p>
+<p><span style="font-weight:bold">Art. 1</span><span style="display:inline-block"></span><span style="font-size:8pt; vertical-align:2pt">1</span><span>La presente legge si applica alle persone soggette alla LAMal.</span></p>
+<p><span style="font-size:8pt; vertical-align:2pt">2</span><span>Il Consiglio di Stato emana le disposizioni.</span><a href="#_ftn1"><span style="vertical-align:super">[1]</span></a></p>
+<p><span style="font-weight:bold">Art. 2</span><span>Le autorità applicano l’art. 3 cpv. 2 LAMal.</span></p>
+<div id="_ftn1"><p><a href="#_ftnref1">[1]</a> Cpv. modificato dalla L 1.1.2020; in vigore dal 1.1.2021 - BU 2020, 1.</p></div>
+</body></html>"""
+
+
+def test_parse_word_html_ti(tmp_path):
+    raw = tmp_path / "9.1.html"
+    raw.write_text(TI_HTML, encoding="utf-8")
+    act = pco.parse_one(raw, _meta("TI", "9.1", "ti_rl", "it"))
+    sites = {u["site"]: u["text"] for u in act["units"]}
+    assert list(sites) == ["Ingress", "Art. 1 cpv. 1", "Art. 1 cpv. 2", "Art. 2"]
+    assert sites["Art. 1 cpv. 1"] == "La presente legge si applica alle persone soggette alla LAMal."
+    assert sites["Art. 1 cpv. 2"] == "Il Consiglio di Stato emana le disposizioni.⟦fn:ftn1⟧"
+    assert sites["Art. 2"] == "Le autorità applicano l’art. 3 cpv. 2 LAMal."
+    assert act["footnotes"]["ftn1"].startswith("Cpv. modificato")
+
+
+GE_HTML = """<html><head><meta charset="utf-8"></head><body>
+<p class=GC>Le GRAND CONSEIL de la République et canton de Genève décrète ce qui suit&nbsp;:</p>
+<p class=chapitre>Chapitre I But</p>
+<p class=article>Art. 1 But</p>
+<p class=Texte><sup>1</sup>&nbsp;La présente loi régit l’application de la loi fédérale sur l’assurance-maladie, du 18 mars 1994.<sup><a href="!W!TAB_j3_05#FN">(9)</a></sup></p>
+<p class=Texte><sup>2</sup>&nbsp;Sont soumis à la présente loi&nbsp;:</p>
+<p class=retrait1>a) toute personne tenue de s'assurer;</p>
+<p class=chapitre>Chapitre II Dispositions finales et transitoires</p>
+<p class=article>Art. 2 Entrée en vigueur</p>
+<p class=Texte>La présente loi entre en vigueur le 1er janvier 2027.</p>
+</body></html>"""
+
+
+def test_parse_word_html_ge(tmp_path):
+    raw = tmp_path / "J_3_05.htm"
+    raw.write_text(GE_HTML, encoding="utf-8")
+    act = pco.parse_one(raw, _meta("GE", "J 3 05", "word_htm", "fr"))
+    assert act["footnotes"] == {}  # '(9)' points to the history table, not a footnote
+    units = [(u["site"], u["transitional"]) for u in act["units"]]
+    assert ("Art. 1 al. 1", False) in units and ("Art. 2", True) in units
+    al1 = next(u["text"] for u in act["units"] if u["site"] == "Art. 1 al. 1")
+    assert al1.endswith("du 18 mars 1994.") and "(9)" not in al1
+
+
+def test_parse_word_html_eli_links(tmp_path):
+    html = ('<html><body><p><b>Art. 1</b> Selon la <a href="https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/fr">'
+            'loi fédérale sur l\'assurance-maladie</a>, du 18 mars 1994.</p></body></html>')
+    raw = tmp_path / "1.htm"
+    raw.write_text(html, encoding="utf-8")
+    act = pco.parse_one(raw, _meta("NE", "1", "word_htm", "fr"), {"1995/1328_1328_1328": "832.10"})
+    assert act["units"][0]["text"] == "Selon la loi fédérale sur l'assurance-maladie⟦fn:eli-1⟧, du 18 mars 1994."
+    assert act["footnotes"] == {"eli-1": "SR 832.10"}
+
+
+# --- PDF (word boxes as `pdftotext -bbox-layout` gives them) ----------------------------------------------
+
+BODY, SMALL, NOTE = 10.0, 6.5, 8.0  # type heights: body text, raised figures, note text
+
+
+def _line(y: float, items: list, x: float = 70.0) -> list[tuple]:
+    """Words of one line. An item is 'text' (body size), (text, height) or (text, height, 'attach') for a
+    figure set right against the word before it."""
+    words = []
+    for it in items:
+        text, h, attach = (it, BODY, False) if isinstance(it, str) else (it[0], it[1], len(it) > 2)
+        if attach and words:
+            x = words[-1][2] + 0.3
+        w = 0.5 * h * max(1, len(text))
+        base = y + BODY  # a common baseline: raised figures sit high
+        y0 = base - h - (2.5 if h == SMALL else 0)
+        words.append((x, y0, x + w, y0 + h, text))
+        x += w + 3
+    return words
+
+
+def _page(lines: list[list[tuple]]) -> dict:
+    return {"w": 595.0, "h": 842.0, "blocks": [l for l in lines if l]}
+
+
+def _filler(y0: float, n: int) -> list[list[tuple]]:
+    """Body lines enough to set the body type size and the text column."""
+    return [_line(y0 + 14 * i, "Der Kanton regelt das Nähere in einer Verordnung über die Ausführung .".split())
+            for i in range(n)]
+
+
+def test_parse_pdf_end_notes(monkeypatch):
+    """ZH/SZ style: the notes, numbered 1 … N, follow the text of the act."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests", ("1", SMALL, "a")]),
+          _line(130, ["§", "1.", ("1", SMALL), "Der", "Kanton", "vollzieht", "das", "Bundesgesetz", "über", "Tests",
+                      "vom", "1.", "Januar", "2000", ("2", SMALL, "a"), "."]),
+          _line(144, [("2", SMALL), "Der", "Regierungsrat", "erlässt", "die", "Verordnung", "."]),
+          _line(170, ["§", "2.", "Art.", "5", "Abs.", "2", "des", "Bundesgesetzes", "über", "Tests", ("2", SMALL, "a"),
+                      "gilt", "sinngemäss", "."])] + _filler(200, 12)
+    p1 = [_line(100, [("1", SMALL), ("OS", NOTE), ("50,", NOTE), ("1.", NOTE)]),
+          _line(112, [("2", SMALL), ("SR", NOTE), ("999.1.", NOTE)])]
+    monkeypatch.setattr(pco, "pdf_words", lambda _p: [_page(p0), _page(p1)])
+    act = pco.parse_one(Path("x.pdf"), _meta("ZH", "999", "lexfind_pdf", "de"))
+    assert act["footnotes"]["1"] == "OS 50, 1."
+    assert act["footnotes"]["2"] == "SR 999.1."
+    sites = {u["site"]: u["text"] for u in act["units"]}
+    assert sites["Ingress"] == "Gesetz über Tests⟦fn:1⟧"
+    assert sites["§ 1 Abs. 1"] == "Der Kanton vollzieht das Bundesgesetz über Tests vom 1. Januar 2000⟦fn:2⟧ ."
+    assert sites["§ 1 Abs. 2"] == "Der Regierungsrat erlässt die Verordnung ."
+    assert sites["§ 2"].startswith("Art. 5 Abs. 2 des Bundesgesetzes über Tests⟦fn:2⟧ gilt")
+    assert act["has_text"]
+
+
+def test_parse_pdf_foot_notes(monkeypatch):
+    """LexWork PDFs (BE, GR): notes '1)' at the foot of the page; the act ends in tables of amendments."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests"]),
+          _line(130, ["Art.", "1", "Zweck"]),
+          _line(144, [("1", SMALL), "Es", "gilt", "das", "Bundesgesetz", "vom", "1.", "Januar", "2000", ("1)", SMALL), "."])] \
+        + _filler(170, 12) \
+        + [_line(600, [("1)", SMALL), ("SR", NOTE), ("999.1", NOTE)])]
+    p1 = [_line(100, ["Art.", "2", "Inkrafttreten"]),
+          _line(114, [("1", SMALL), "Dieses", "Gesetz", "tritt", "in", "Kraft", "."]),
+          _line(140, ["Änderungstabelle", "-", "Nach", "Beschluss"]),
+          _line(154, ["01.01.2020", "Erlass", "Erstfassung", ("1)", SMALL)])] + _filler(200, 2)
+    monkeypatch.setattr(pco, "pdf_words", lambda _p: [_page(p0), _page(p1)])
+    act = pco.parse_one(Path("x.pdf"), _meta("BE", "999.1", "lexfind_pdf", "de"))
+    assert act["footnotes"] == {"1": "SR 999.1"}
+    sites = {u["site"]: u["text"] for u in act["units"]}
+    assert sites["Art. 1 Abs. 1"].startswith("Es gilt das Bundesgesetz vom 1. Januar 2000⟦fn:1⟧ . Der Kanton")
+    assert sites["Art. 2 Abs. 1"] == "Dieses Gesetz tritt in Kraft ."
+    assert not any("Änderungstabelle" in t for t in sites.values())
+
+
+def test_parse_pdf_paren_end_notes(monkeypatch):
+    """JU: notes '1)' collected at the end of the act, after a margin numbering '2.' of the articles."""
+    body = [_line(100, ["Loi", "sur", "les", "tests"]),
+            _line(130, ["vu", "la", "loi", "fédérale", "du", "18", "mars", "1994", ("1)", SMALL), ","]),
+            _line(160, ["Article", "premier", "La", "présente", "loi", "s'applique", "aux", "tests", "."]),
+            _line(190, [("2.", SMALL), "Art.", "2", ("2)", SMALL), ("1", SMALL), "Le", "Gouvernement", "édicte", "."])]
+    p0 = body + _filler(220, 12)
+    p1 = _filler(100, 6) + [_line(400, [("1)", SMALL), ("RS", NOTE), ("832.10", NOTE)]),
+                            _line(412, [("2)", SMALL), ("Nouvelle", NOTE), ("teneur", NOTE)])]
+    monkeypatch.setattr(pco, "pdf_words", lambda _p: [_page(p0), _page(p1)])
+    act = pco.parse_one(Path("x.pdf"), _meta("JU", "9.1", "lexfind_pdf", "fr"))
+    assert act["footnotes"] == {"1": "SR 832.10", "2": "Nouvelle teneur"}
+    sites = {u["site"]: u["text"] for u in act["units"]}
+    assert "1994⟦fn:1⟧ ," in sites["Ingress"]
+    assert sites["Art. 1"] == "La présente loi s'applique aux tests ."
+    # the margin numbering '2.' is dropped; note 2 marks the article label, '1' is the paragraph
+    assert sites["Art. 2 al. 1"].startswith("⟦fn:2⟧ Le Gouvernement édicte .")
+
+
+def test_drop_running_lines():
+    head = _line(60, ["Kantonsverfassung", "101"])
+    pages = [[head, _line(100, ["Text", str(i)]), _line(800, [str(i + 1)])] for i in range(4)]
+    out = pco.drop_running_lines(pages)
+    assert all(len(lines) == 1 and lines[0][0][4] == "Text" for lines in out)
+
+
+# --- fetch helpers -------------------------------------------------------------------------------------
+
+def test_ge_file():
+    assert fco.ge_file("D 1 05.15") == "rsg_d1_05p15"
+    assert fco.ge_file("J 3 05") == "rsg_j3_05"
+    with pytest.raises(ValueError):
+        fco.ge_file("A1")
+
+
+def test_safe_name():
+    assert fco.safe_name("D 1 05.15") == "D_1_05.15"
+    assert fco.safe_name("832.10") == "832.10"
+
+
+def test_ti_parse_list():
+    page = ('<li><a href="/CAN/RLeggi/public/index.php/raccolta-leggi/legge-piatta/num/370">'
+            '<span>853.100</span> Legge di applicazione della LAMal - 26.06.1997</a></li>'
+            '<li><a href="/x/legge-piatta/num/12">1.1.1.1 Costituzione &amp; altro</a></li>'
+            '<li><a href="/x/legge-piatta/num/13">Indice</a></li>')
+    assert fco.ti_parse_list(page) == [
+        {"sn": "1.1.1.1", "title": "Costituzione & altro", "abbr": "", "ti_num": "12"},
+        {"sn": "853.100", "title": "Legge di applicazione della LAMal - 26.06.1997", "abbr": "", "ti_num": "370"}]
+
+
+def test_source_urls():
+    act = {"sn": "D 1 05.15", "lexfind_id": 42, "ti_num": "7", "vd_id": "abc"}
+    assert fco.source_url("ZH", "lexfind_pdf", act, "de") == "https://www.lexfind.ch/tol/42/de"
+    assert fco.source_url("GE", "word_htm", act, "fr").endswith("/rsg/htm/rsg_d1_05p15.htm")
+    assert fco.source_url("NE", "word_htm", {"sn": "832.10"}, "fr") == \
+        "https://rsn.ne.ch/DATA/program/books/rsne/htm/832.10.htm"
+    assert fco.public_link("TI", "ti_rl", act, "it").endswith("/legge/num/7")
+
+
+def test_throttle_spaces_requests_per_host(monkeypatch):
+    clock = {"t": 100.0}
+    sleeps = []
+    monkeypatch.setattr(fco.time, "monotonic", lambda: clock["t"])
+
+    def fake_sleep(s):
+        sleeps.append(round(s, 3))
+        clock["t"] += s
+    monkeypatch.setattr(fco.time, "sleep", fake_sleep)
+    th = fco.Throttle(1.0)
+    for host in ("a.ch", "a.ch", "b.ch", "silgeneve.ch", "silgeneve.ch"):
+        lk = th.wait(host)
+        th.done(host, lk)
+    # a second request to a.ch waits 1 s; b.ch does not wait; silgeneve.ch asks for 5 s (robots.txt)
+    assert sleeps == [1.0, 5.0]
+
+
+# --- checker: French and Italian grammar ------------------------------------------------------------------
+
+@pytest.mark.parametrize("clause, g, expected", [
+    ("vu les articles 37 et 38 de la Constitution fédérale du 18 avril 1999", cf.FR, ["37 et 38"]),
+    ("au sens de l'article 3, alinéa 1, lettre a, de l'ordonnance fédérale du 18 avril 1984 (OPP 2)", cf.FR,
+     ["3, alinéa 1, lettre a"]),
+    ("selon l'art. 24e al. 5 LMSI", cf.FR, ["24e al. 5"]),
+    # another instrument between the group and the marker
+    ("l'art. 11 du présent décret et la loi fédérale", cf.FR, []),
+    ("l'article 5 de la loi cantonale et l'ordonnance fédérale", cf.FR, []),
+    ("des articles 104c, 107, par un tribunal arbitral, conformément au Code de procédure civile", cf.FR, []),
+    ("dans un établissement (art. 84, 85 et 93, 2e al., CP", cf.FR, ["84, 85 et 93"]),  # '2e al.': a paragraph
+    ("in applicazione degli art. 3 e 36 della Legge federale del 16 dicembre 1983", cf.IT, ["3 e 36"]),
+    ("ai sensi dell'articolo 50e, capoverso 3 della Legge federale", cf.IT, ["50e, capoverso 3"]),
+])
+def test_romance_attributed_groups(clause, g, expected):
+    assert [m.group(1) for m in cf.attributed_groups(clause, g)] == expected
+
+
+@pytest.mark.parametrize("group, g, expected", [
+    ("37 et 38", cf.FR, [("37", "", False), ("38", "", False)]),
+    ("3, alinéa 1, lettre a", cf.FR, [("3", "1/a", False)]),
+    ("8 al. 1 lit. a, lit. b et lit. c", cf.FR, [("8", "1/a", False)]),  # sibling letters: not a deeper path
+    ("117 à 123", cf.FR, [("117", "", True), ("123", "", True)]),
+    ("359 ss", cf.FR, [("359", "", False)]),
+    ("5bis, al. 2", cf.FR, [("5bis", "2", False)]),
+    ("22, ch. 3, let. a", cf.FR, [("22", "", False)]),  # nothing resolved under a 'ch.'
+    ("24e al. 5", cf.FR, [("24e", "5", False)]),
+    ("3 e 36", cf.IT, [("3", "", False), ("36", "", False)]),
+    ("12 cpv. 2 lett. a", cf.IT, [("12", "2/a", False)]),
+])
+def test_romance_item_targets(group, g, expected):
+    assert cf.item_targets(group, g) == expected
+
+
+def test_romance_dates():
+    assert cf.act_dates("la loi fédérale du 1 er janvier 2000 et la LAMal, du 18 mars 1994", cf.FR) == \
+        [(16, (2000, 1, 1)), (50, (1994, 3, 18))]
+    assert cf.act_dates("l'ordonnance du 17.06.2016", cf.FR) == [(13, (2016, 6, 17))]
+    assert cf.act_dates("dans sa teneur du 1er mai 2020", cf.FR) == []  # a version, not the act
+    assert cf.act_dates("la legge federale del 18 marzo 1994", cf.IT) == [(18, (1994, 3, 18))]
+    assert cf.act_dates("vom 18. März 1994") == [(0, (1994, 3, 18))]  # German stays the default
+
+
+def test_german_default_unchanged():
+    assert cf.GRAMMARS["de"] is cf.DE
+    assert cf.DE.group_re is cf.GROUP_RE and cf.DE.item_re is cf.ITEM_RE
+    # French words mean nothing to the German grammar
+    assert cf.attributed_groups("vu l'article 3, alinéa 1, de la loi") == []
+
+
+class _Fed:
+    """A federal model with one act, SR 999.1 'Loi fédérale du 18 mars 1994 sur les tests', Art. 1–10."""
+    ref_date = "2026-01-01"
+    chapters: set = set()
+
+    def __init__(self):
+        self.status = {"999.1": "inForce", "999.2": "repealed"}
+        arts = [{"num": str(i), "raw_num": f"Art. {i}", "status": "inForce", "expanded_nums": [str(i)],
+                 "parsed_subs": False} for i in range(1, 11)]
+        self._doc = {"articles": arts, "_lookup": {a["num"]: a for a in arts}}
+
+    def doc(self, sr):
+        return self._doc if sr == "999.1" else None
+
+    def title(self, sr):
+        return {"999.1": "Bundesgesetz vom 18. März 1994 über Tests"}.get(sr, "")
+
+
+def _act(lang: str, text: str, fns: dict, canton: str = "NE") -> dict:
+    return {"canton": canton, "sn": "1", "title": "t", "link": "", "version_id": None, "lang": lang,
+            "date_of_decision": "2020-01-01", "has_text": True, "footnotes": fns,
+            "units": [{"site": "Art. 1", "text": text, "transitional": False}]}
+
+
+def test_check_act_french():
+    stats = Counter()
+    f = cf.check_act(_act("fr", "Selon l'article 12, alinéa 2, de la loi fédérale sur les tests⟦fn:1⟧. "
+                                "Vu la loi fédérale sur les tests, du 4 octobre 1991⟦fn:1⟧. "
+                                "Vu l'ordonnance abrogée⟦fn:2⟧.", {"1": "SR 999.1", "2": "SR 999.2"}), _Fed(), stats)
+    kinds = sorted((x["kind"], x["target"]) for x in f)
+    assert kinds == [("cantonalDanglingRef", "Art. 12 (2)"), ("cantonalPredecessorAct", "SR 999.1"),
+                     ("cantonalRefToInactiveAct", "SR 999.2")]
+    assert stats["article_refs"] == 1
+
+
+def test_check_act_italian_and_ack():
+    f = cf.check_act(_act("it", "ai sensi dell'art. 5 cpv. 1 della legge federale⟦fn:1⟧.",
+                          {"1": "SR 999.1"}, "TI"), _Fed(), Counter())
+    assert f == []  # Art. 5 exists
+    f = cf.check_act(_act("fr", "vu l'ordonnance⟦fn:1⟧.", {"1": "SR 999.2, abrogée le 1er janvier 2000"}),
+                     _Fed(), Counter())
+    assert f[0]["acknowledged"] is True
+
+
+# --- checker: fetch records and canton filter ------------------------------------------------------------
+
+def test_fetch_records_merges_both_sources(tmp_path):
+    raw = tmp_path / "raw" / "_fetch.json"
+    other = tmp_path / "raw_other" / "_fetch.json"
+    raw.parent.mkdir()
+    other.parent.mkdir()
+    raw.write_text(json.dumps({"cantons": [{"canton": "AG", "finished_at": "2026-01-01", "complete": True}]}))
+    other.write_text(json.dumps({"cantons": [{"canton": "VD", "finished_at": "2026-02-01", "complete": False}]}))
+    recs = cf.fetch_records([raw, other], ["AG", "VD", "ZH"])
+    assert recs == {"AG": {"fetched_at": "2026-01-01", "complete": True},
+                    "VD": {"fetched_at": "2026-02-01", "complete": False},
+                    "ZH": {"fetched_at": "", "complete": False}}
+    assert cf.fetch_records(raw, ["AG"]) == {"AG": {"fetched_at": "2026-01-01", "complete": True}}
+
+
+def test_main_canton_filter(tmp_path, monkeypatch):
+    fed_dir = tmp_path / "fed"
+    (fed_dir / "parsed" / "de").mkdir(parents=True)
+    (fed_dir / "catalog.json").write_text(json.dumps({
+        "ref_date": "2026-01-01", "active_by_sr": {}, "repealed_only_srs": ["999.2"],
+        "not_yet_in_force_srs": [], "other_known_srs": []}))
+    for canton in ("NE", "AG"):
+        d = tmp_path / "data" / "cantonal" / "parsed" / canton
+        d.mkdir(parents=True)
+        act = _act("fr" if canton == "NE" else "de", "x⟦fn:1⟧", {"1": "SR 999.2"}, canton)
+        (d / "1.json").write_text(json.dumps(act))
+    out = tmp_path / "out.json"
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path / "data"), "--federal-data-dir", str(fed_dir),
+                                     "--out", str(out), "--cantons", "ne"])
+    assert cf.main() == 0
+    res = json.loads(out.read_text())
+    assert list(res["by_canton"]) == ["NE"] and res["by_kind"] == {"cantonalRefToInactiveAct": 1}
+
+
+def test_main_default_is_lexwork_only(tmp_path, monkeypatch):
+    """With no --cantons, the run covers the 17 LexWork cantons only, so results/cantonal_fed_refs.json (and
+    its reviews) do not silently gain the unreviewed candidates of the other nine; 'other' and 'all' are opt-in."""
+    fed_dir = tmp_path / "fed"
+    (fed_dir / "parsed" / "de").mkdir(parents=True)
+    (fed_dir / "catalog.json").write_text(json.dumps({
+        "ref_date": "2026-01-01", "active_by_sr": {}, "repealed_only_srs": ["999.2"],
+        "not_yet_in_force_srs": [], "other_known_srs": []}))
+    for canton in ("NE", "AG"):
+        d = tmp_path / "data" / "cantonal" / "parsed" / canton
+        d.mkdir(parents=True)
+        act = _act("fr" if canton == "NE" else "de", "x⟦fn:1⟧", {"1": "SR 999.2"}, canton)
+        (d / "1.json").write_text(json.dumps(act))
+    base = ["x", "--data-dir", str(tmp_path / "data"), "--federal-data-dir", str(fed_dir)]
+    for sel, want in ((None, ["AG"]), ("other", ["NE"]), ("all", ["AG", "NE"])):
+        out = tmp_path / f"{sel}.json"
+        monkeypatch.setattr("sys.argv", base + ["--out", str(out)] + (["--cantons", sel] if sel else []))
+        assert cf.main() == 0
+        assert list(json.loads(out.read_text())["by_canton"]) == want
+    monkeypatch.setattr("sys.argv", base + ["--cantons", "all"])
+    with pytest.raises(SystemExit):
+        cf.main()
