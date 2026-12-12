@@ -163,8 +163,8 @@
   },
   "elapsed_sec": 166.35,
   "by_review": {
-    "confirmed": 383,
-    "known": 278,
+    "confirmed": 381,
+    "known": 280,
     "not_an_error": 110,
     "false_positive": 37,
     "editorial": 151,
@@ -186,8 +186,8 @@
       "substantive": 15
     },
     "danglingRef": {
-      "confirmed": 72,
-      "known": 21,
+      "confirmed": 70,
+      "known": 23,
       "not_an_error": 9,
       "false_positive": 8,
       "substantive": 2
@@ -272,7 +272,7 @@
   },
   "confirmed_by_significance": {
     "substantive": 56,
-    "minor": 287,
+    "minor": 285,
     "editorial": 40
   },
   "confirmed_rechecked": 167,

@@ -1,6 +1,6 @@
 {
-  "quotes": 466,
-  "verbatim": 463,
+  "quotes": 468,
+  "verbatim": 465,
   "marked": 3,
   "by_source": {
     "tools/featured_cases.json": {
@@ -13,8 +13,8 @@
       }
     },
     "tools/hand_reviews.json": {
-      "quotes": 225,
-      "verbatim": 225
+      "quotes": 227,
+      "verbatim": 227
     },
     "tools/legal_basis_reviews.json": {
       "quotes": 3,

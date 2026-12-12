@@ -5046,9 +5046,9 @@
       "dst_art": "74",
       "path": "5"
     },
-    "review": "confirmed",
+    "review": "known",
     "significance": "minor",
-    "review_note": "VRV Art. 1 Abs. 7 (DE/FR/IT) defines cycle lanes by 'Art. 74 Abs. 5 SSV', which no longer exists (cycle lanes are now in SSV Art. 74a); the only footnote renames the SSV."
+    "review_note": "VRV Art. 1 Abs. 7 cites Art. 74 Abs. 5 SSV; Fedlex footnotes the citation in DE/FR/IT pointing to Art. 74a Abs. 1 SSV (previously missed because the parser kept only the first three footnotes per article)."
   },
   {
     "id": "9e5fa75acafc",
@@ -6324,7 +6324,7 @@
     "review_note": "ATSV Art. 7(3) refers to benefits subject to default interest 'under Art. 6', but ATSV Art. 6 was repealed with effect 1 Dec 2007 (AS 2007 5155)."
   },
   {
-    "id": "b0fb63e5bc01",
+    "id": "d3dec3660d46",
     "kind": "danglingRef",
     "family": "reference",
     "basis": "proved",
@@ -6336,7 +6336,7 @@
     "art_num": "16",
     "part": "",
     "quote": "Die gemäss Absatz 1 geltend gemachte Beitragsforderung erlischt fünf Jahre nach Ablauf des Kalenderjahres, in welchem sie rechtskräftig wurde. Während der Dauer eines öffentlichen Inventars oder einer Nachlassstundung ruht die Frist. Ist bei Ablauf der Frist ein Schuldbetreibungs",
-    "detail": "Cites 'Artikel 20 Absatz 3' -> subdivision '3' does not exist in SR 831.10 Art. 20.",
+    "detail": "Cites 'Artikel 20 Absatz 3' -> subdivision '3' does not exist in SR 831.10 Art. 20. Fedlex already flags this in a footnote.",
     "evidence": {
       "type": "missingSub",
       "dst_sr": "831.10",
@@ -6345,9 +6345,9 @@
       "dst_art": "20",
       "path": "3"
     },
-    "review": "confirmed",
+    "review": "known",
     "significance": "minor",
-    "review_note": "AHVG Art. 16(2) (DE/FR/IT) allows offsetting 'gemäss Artikel 20 Absatz 3'; since the ATSG revision (AS 2002 3371) Art. 20 has only Abs. 1-2 and offsetting is in Abs. 2."
+    "review_note": "AHVG Art. 16 Abs. 2 cites Art. 20 Abs. 3; Fedlex footnotes the citation in DE/FR/IT stating that Art. 20 Abs. 3 (1953 version) corresponds today to Art. 20 Abs. 2 (1994 version)."
   },
   {
     "id": "5a0aeda9e0de",

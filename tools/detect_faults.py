@@ -312,7 +312,7 @@ def check_numbering_gaps_and_dups(doc: dict, faults: list[dict]):
         counts = defaultdict(int)
         for p, _ in subs:
             leaf = p.rsplit("/", 1)[-1]
-            if not re.fullmatch(r"(?:\d+(?:[a-z](?:bis|ter|quater)?|bis|ter|quater)?|[a-z](?:bis|ter|quater)?)", leaf):
+            if not re.fullmatch(rf"(?:\d+(?:[a-z]{_LATIN_ORD_FULL}?|{_LATIN_ORD_FULL})?|[a-z]{_LATIN_ORD_FULL}?)", leaf):
                 continue
             counts[p] += 1
         for p, c in counts.items():
@@ -2645,9 +2645,9 @@ INGRESS_SINGLE_PARENT_RE = re.compile(
 )
 
 # Left-to-right ingress item tokenizer (fixes Absatz-masking FN regex on UEV 133-138, JSFVV 10/20/25 + 8 new genuine broken ingresses)
-_INGRESS_ART_TOK = r"\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)?"
-_INGRESS_SUB_TOK = r"\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])?"
-_INGRESS_LET_TOK = r"[a-z](?:bis|ter|quater)?\b"
+_INGRESS_ART_TOK = rf"\d+(?:[a-z]{_LATIN_ORD_FULL}?|{_LATIN_ORD_FULL})?"
+_INGRESS_SUB_TOK = rf"\d+(?:{_LATIN_ORD_FULL}|[a-z])?"
+_INGRESS_LET_TOK = rf"[a-z]{_LATIN_ORD_FULL}?\b"
 _INGRESS_BST_OPT = rf"(?:\s*(?:\bBst\.?|Buchstaben|Buchstabe|lit\.)\s+{_INGRESS_LET_TOK}(?:\s*(?:,|und|sowie|–|-)\s*{_INGRESS_LET_TOK})*)?"
 # A listed number followed by its own subdivision ("…, 7 Abs. 1") is the next article, not a paragraph.
 # (letters or items may follow a listed paragraph: "Absätze 1 und 2 Buchstabe a")
@@ -2891,6 +2891,8 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
     repealed_srs = set(catalog["repealed_only_srs"]) - known_non_repealed
     bv_lookup = lookups_de.get("101", {})
     de_abbr_map = _build_de_abbr_map(catalog)
+    _ref_str = (catalog.get("ref_date") or "")[:4]
+    ref_year = int(_ref_str) if _ref_str.isdigit() else 2025
 
     for sr, doc in docs_de.items():
         # 1. Broken Ingress / Preamble (citing repealed SR, repealed/missing BV article, or repealed parent enabling article)
@@ -3243,8 +3245,6 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
             # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT/intertemporal provisions,
             #    historical schedules, reference periods, continuations, conditionals & past relative clauses; fixes Issues #7 & #20)
             if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:350]):
-                _ref_str = (catalog.get("ref_date") or "")[:4]
-                ref_year = int(_ref_str) if _ref_str.isdigit() else 2025
                 for m in DEADLINE_RE_DE.finditer(txt):
                     year = int(m.group(4))
                     if year >= ref_year:

@@ -511,9 +511,10 @@ def test_t2_group_b_parser_and_detector_fixes(tmp_path: Path):
     assert "pct:50" in pa.extract_quantities("Der Satz beträgt 50 % des Betrags.")
     assert "pct:6.5" in pa.extract_quantities("Le taux est de 6,5 %.")
 
-    # B4: same-base N-Nb ranges expand; multi-base ranges do not fabricate intermediate letters.
+    # B4: N-Mc ranges expand integer bases plus terminal-base letters without fabricating letters on earlier bases.
     assert pa._expand_art_piece("274-274c") == ["274", "274a", "274b", "274c"]
-    assert pa._expand_art_piece("9-10c") == ["9-10c"]
+    assert pa._expand_art_piece("9-10c") == ["9", "10", "10a", "10b", "10c"]
+    assert pa._expand_art_piece("20a-21") == ["20a-21"]
 
     # B6/B7: extended Latin ordinals (quinquies..noviesdecies) in norm_art_num, CIT_PATTERNS, SELF_SUB_PATTERNS.
     assert pa.norm_art_num("Art. 126 tredecies", "art_126_tredecies")[0] == "126tredecies"
@@ -608,3 +609,61 @@ def test_t2_nonies_subdivision_roundtrip(tmp_path: Path):
 
     missing = [(f["evidence"]["type"], f["evidence"]["path"]) for f in faults if f["kind"] == "danglingRef"]
     assert missing == [("missingSub", "3decies")]
+
+
+def test_t2_expand_art_piece_mixed_and_latin():
+    """Mixed number+letter and Latin-ordinal repealed article blocks expand completely."""
+    import parse_akn as pa
+
+    assert pa._expand_art_piece("9-10c") == ["9", "10", "10a", "10b", "10c"]
+    assert pa._expand_art_piece("130-142c") == [str(i) for i in range(130, 143)] + ["142a", "142b", "142c"]
+    assert pa._expand_art_piece("200-203a") == ["200", "201", "202", "203", "203a"]
+    assert pa._expand_art_piece("48bis-48sexies") == ["48bis", "48ter", "48quater", "48quinquies", "48sexies"]
+    assert pa._expand_art_piece("134sexies-134octies") == ["134sexies", "134septies", "134octies"]
+    assert pa._expand_art_piece("48-48ter") == ["48", "48bis", "48ter"]
+    assert pa._expand_art_piece("48sexies-48bis") == ["48sexies-48bis"]
+
+
+def test_t2_hyphenated_abbr_not_range():
+    """A hyphen+digit inside a trailing act abbreviation (Covid-19-SBüG) must not set is_range or drop dst_sub."""
+    import parse_akn as pa
+
+    abbrs = {"Covid-19-SBüG": "951.26", "OR": "220"}
+    cits = pa.extract_citations_from_text("Art. 5 Abs. 2 Covid-19-SBüG", "de", "999", "1", "1", abbrs)
+    assert [(c["dst_sr"], c["dst_art"], c["dst_sub"], c["is_range"]) for c in cits] == [
+        ("951.26", "5", "2", False)
+    ]
+    cits2 = pa.extract_citations_from_text("Art. 5–7 Abs. 2 OR", "de", "999", "1", "1", abbrs)
+    assert [(c["dst_sr"], c["dst_art"], c["dst_sub"], c["is_range"]) for c in cits2] == [
+        ("220", "5", "", True)
+    ]
+
+
+def test_t2_art_notes_not_truncated(tmp_path):
+    """Articles retain all authorialNotes (not only the first three) so later correction footnotes are visible."""
+    import parse_akn as pa
+
+    notes_xml = "".join(f"<authorialNote><p>Note {i}.</p></authorialNote>" for i in range(1, 6))
+    art = make_article_xml("art_1", "<b>Art. 1</b>", body_xml=make_para_xml("art_1", "1", f"Text.{notes_xml}"))
+    xp = tmp_path / "notes.xml"
+    xp.write_text(make_akn_xml(articles_xml=art, sr="900.4"), encoding="utf-8")
+    doc = pa.parse_xml_file(xp, "900.4", "de", {}, {})
+    assert len(doc["articles"][0]["notes"]) == 5
+
+
+def test_t2_detector_extended_latin_ordinals():
+    """Duplicate-subdivision and ingress tokenizers accept extended Latin ordinals beyond quater/decies."""
+    import detect_faults as df
+
+    doc = {
+        "sr": "900.5", "abbr": "T", "articles": [{
+            "eid": "art_1", "num": "1", "raw_num": "Art. 1", "part": "", "status": "inForce",
+            "parsed_subs": True, "subs": [("1quinquies", "inForce"), ("1quinquies", "inForce")],
+            "full_text": "", "para_texts": {}, "notes": [],
+        }],
+    }
+    faults: list[dict] = []
+    df.check_numbering_gaps_and_dups(doc, faults)
+    assert [f["kind"] for f in faults] == ["duplicateDesignation"]
+    items = df.ingress_items("12undecies Abs. 2nonies Bst. aquinquies")
+    assert items == [("12undecies", ["2nonies"])]

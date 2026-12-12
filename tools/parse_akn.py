@@ -81,14 +81,6 @@ def is_not_yet_in_force_notes(notes: list[str]) -> bool:
     return False
 
 
-# Map Latin/numeric suffixes used in Swiss article/paragraph designations
-LATIN_TO_ASCII = {
-    "bis": "bis", "ter": "ter", "quater": "quater", "quinquies": "quinquies",
-    "sexies": "sexies", "septies": "septies", "octies": "octies", "novies": "novies",
-    "decies": "decies", "undecies": "undecies", "duodecies": "duodecies",
-}
-
-
 def norm_ws(s: str) -> str:
     return " ".join(s.replace("\u00ad", "").replace("\u00a0", " ").replace("\u2009", " ").split())
 
@@ -294,6 +286,21 @@ def split_range_label(raw: str, txt: str) -> list[str] | None:
     return None
 
 
+_LATIN_ORD_FULL = (
+    r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+    r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)"
+)
+_LATIN_ORD_SEQ = (
+    "bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "decies",
+    "undecies", "duodecies", "terdecies", "quaterdecies", "quinquiesdecies", "sexiesdecies",
+    "septiesdecies", "octiesdecies", "noviesdecies",
+)
+_LATIN_ORD_INDEX = {o: i for i, o in enumerate(_LATIN_ORD_SEQ)} | {
+    "nonies": _LATIN_ORD_SEQ.index("novies"),
+    "tredecies": _LATIN_ORD_SEQ.index("terdecies"),
+}
+
+
 def _expand_art_piece(piece: str) -> list[str]:
     piece = piece.strip(" .:")
     if not piece:
@@ -308,17 +315,19 @@ def _expand_art_piece(piece: str) -> list[str]:
         n, c1, c2 = m2.group(1), m2.group(2), m2.group(3)
         if ord(c1) <= ord(c2):
             return [f"{n}{chr(c)}" for c in range(ord(c1), ord(c2) + 1)]
-    m3 = re.fullmatch(r"(\d+)-\1([a-z])", piece)
+    m3 = re.fullmatch(r"(\d+)-(\d+)([a-z])", piece)
     if m3:
-        n, c2 = m3.group(1), m3.group(2)
-        return [n] + [f"{n}{chr(c)}" for c in range(ord("a"), ord(c2) + 1)]
+        a, b, c2 = int(m3.group(1)), int(m3.group(2)), m3.group(3)
+        if a <= b and b - a <= 50:
+            return [str(i) for i in range(a, b + 1)] + [f"{b}{chr(c)}" for c in range(ord("a"), ord(c2) + 1)]
+    m4 = re.fullmatch(rf"(\d+[a-z]?)({_LATIN_ORD_FULL})?-\1({_LATIN_ORD_FULL})", piece)
+    if m4:
+        base, o1, o2 = m4.group(1), m4.group(2), m4.group(3)
+        i1 = -1 if o1 is None else _LATIN_ORD_INDEX[o1]
+        i2 = _LATIN_ORD_INDEX[o2]
+        if i1 <= i2:
+            return ([base] if i1 < 0 else []) + [f"{base}{_LATIN_ORD_SEQ[i]}" for i in range(max(0, i1), i2 + 1)]
     return [piece]
-
-
-_LATIN_ORD_FULL = (
-    r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
-    r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)"
-)
 
 
 def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
@@ -1347,9 +1356,10 @@ def extract_citations_from_text(
         p_ziff = m.group(4)
         maybe_abbr = m.group(5)
         matched_span = m.group(0)
-        is_range = bool(re.search(r"(?:–|-|\bbis\b|\bà\b|\ba\b)\s*\d+", matched_span))
+        cit_span = text[m.start():m.start(5)] if maybe_abbr else matched_span
+        is_range = bool(re.search(r"(?:–|-|\bbis\b|\bà\b|\ba\b)\s*\d+", cit_span))
         # Do NOT apply trailing subdivision of a multi-article list to the first article ("Art. 4b und 11 Abs. 3"; #18.4)
-        is_multi_art = bool(re.search(r"(?:–|-|\bbis\b|\bund\b|\bà\b|\bet\b|\ba\b|\be\b)\s*\d+", matched_span))
+        is_multi_art = bool(re.search(r"(?:–|-|\bbis\b|\bund\b|\bà\b|\bet\b|\ba\b|\be\b)\s*\d+", cit_span))
 
         sub_parts = []
         if p_abs:
@@ -2798,7 +2808,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
             "inline_srs": sorted(set(art_inline_srs)),
             "citations": citations,
             "quantities": quantities,
-            "notes": art_notes[:3],
+            "notes": art_notes,
         }
         if art_status == "inForce":
             sr_notes: list[dict] = []
