@@ -384,9 +384,62 @@ def rUnpArt : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr 
 theorem t_unparsed_subs :
     lintBillRefs [] [a1de, aUnparsed] [rUnpMiss, rUnpInact] = [] ∧
     (lintBillRefs [] [a1de, aUnparsedRep] [rUnpArt]).length = 1 := by decide
+-- Legacy 6-tuple lintBill preserves non-German source languages (FR-only and bilingual).
+def a1it : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .it, part := "", parsedSubs := true }
+theorem t_legacy_wrapper_fr_it :
+    (lintBill [] [a1fr] [("100", "1", "", "100", "2", "")]).length = 1 ∧
+    (lintBill [] [a1it] [("100", "1", "", "100", "2", "")]).length = 1 ∧
+    (lintBill [] [a1de, a1fr, a2de, a2fr] [("100", "1", "1", "100", "2", "")]).length = 1 := by decide
 """,
         "lintBillRefs respects lang and parsedSubs",
     )
+
+
+def test_t2_detector_parity_and_missing_sub_match_kernel_guards():
+    """Python detector skips notYetInForce/unknown parity peers and non-canonical missingSub paths."""
+    import detect_faults as df
+
+    def _mk(lang: str, st: str, subs: list[list[str]]) -> dict:
+        return {
+            "sr": "900.1", "abbr": "T", "title": "T", "preamble_text": "", "preamble_srs": [],
+            "articles": [{
+                "eid": "art_1", "num": "1", "expanded_nums": ["1"], "part": "", "status": st,
+                "heading": "H", "full_text": "Normtext eins.", "para_texts": {"1": "Normtext eins.", "2": "Zwei."},
+                "subs": subs, "parsed_subs": True, "notes": [], "citations": [], "quantities": {},
+                "inline_srs": [], "hist_srs": [],
+            }],
+        }
+
+    # Article-level notYetInForce peer must not emit langArtMismatch.
+    faults: list[dict] = []
+    df.check_trilingual_parity(
+        {"de": {"900.1": _mk("de", "inForce", [["1", "inForce"]])},
+         "fr": {"900.1": _mk("fr", "notYetInForce", [["1", "notYetInForce"]])},
+         "it": {"900.1": _mk("it", "inForce", [["1", "inForce"]])}},
+        faults,
+    )
+    assert [f for f in faults if f["basis"] == "proved"] == []
+
+    # Subdivision-level notYetInForce peer must not emit langSubMismatch.
+    faults2: list[dict] = []
+    df.check_trilingual_parity(
+        {"de": {"900.1": _mk("de", "inForce", [["1", "inForce"], ["2", "inForce"]])},
+         "fr": {"900.1": _mk("fr", "inForce", [["1", "inForce"], ["2", "notYetInForce"]])},
+         "it": {"900.1": _mk("it", "inForce", [["1", "inForce"], ["2", "unknown"]])}},
+        faults2,
+    )
+    assert [f for f in faults2 if f["basis"] == "proved"] == []
+
+    # Non-canonical missingSub paths ('01', '1/A') must not be emitted as proved danglingRef.
+    ref_doc = _mk("de", "inForce", [["1", "inForce"]])
+    ref_doc["articles"][0]["citations"] = [
+        {"src_path": "1", "dst_sr": "900.1", "dst_art": "1", "dst_sub": "01", "raw": "Art. 1 Abs. 01", "kind": "internal_art", "is_range": False},
+        {"src_path": "1", "dst_sr": "900.1", "dst_art": "1", "dst_sub": "2", "raw": "Art. 1 Abs. 2", "kind": "internal_art", "is_range": False},
+    ]
+    faults3: list[dict] = []
+    cat = {"active_by_sr": {"900.1": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    df.check_references({"900.1": ref_doc}, {"900.1": df.build_art_lookup(ref_doc)}, cat, faults3)
+    assert [f["evidence"]["path"] for f in faults3 if f["kind"] == "danglingRef"] == ["2"]
 
 
 # ============================================================================

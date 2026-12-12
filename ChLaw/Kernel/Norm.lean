@@ -147,12 +147,23 @@ def lintBillRefs (ops : List BillOp) (arts : List Art) (refs : List BillRef) :
   ) []
   dupFaults ++ artCounts ++ refFaults
 
-/-- Main-body convenience wrapper around `lintBillRefs` (backward-compatible 6-tuple signature). -/
+/-- Main-body convenience wrapper around `lintBillRefs` (backward-compatible 6-tuple signature).
+Each legacy tuple is checked in every distinct language in which its source article appears after
+`ops` (falling back to `.de` when the source is absent), so French-only and Italian-only corpora
+are still checked while `lintBillRefs` keeps explicit-language resolution isolated. -/
 def lintBill (ops : List BillOp) (arts : List Art) (refs : List (String × String × String × String × String × String)) :
     List (FaultKind × String) :=
-  lintBillRefs ops arts (refs.map (fun (sSr, sArt, sPath, dSr, dArt, dPath) =>
-    { srcSr := sSr, srcArt := sArt, srcPath := sPath,
-      dstSr := dSr, dstArt := dArt, dstPath := dPath }))
+  let after := applyBill ops arts
+  let mkRefs : String × String × String × String × String × String → List BillRef :=
+    fun (sSr, sArt, sPath, dSr, dArt, dPath) =>
+      let langs := after.foldl (fun acc a =>
+        if a.sr == sSr && a.part == "" && a.num == sArt && !acc.any (fun l => l == a.lang)
+        then acc ++ [a.lang] else acc) []
+      let langs := if langs.isEmpty then [.de] else langs
+      langs.map (fun l =>
+        { srcSr := sSr, srcArt := sArt, srcPath := sPath,
+          dstSr := dSr, dstArt := dArt, dstPath := dPath, lang := l })
+  lintBillRefs ops arts (refs.flatMap mkRefs)
 
 theorem applyBill_nil (arts : List Art) : applyBill [] arts = arts := rfl
 
