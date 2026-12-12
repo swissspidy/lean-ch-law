@@ -758,7 +758,34 @@ def test_check_payload_rejects_vd_maintenance_page():
         fco.check_payload(b'<div data-class="akn-num">1</div>', ".html", "vd_blv")
     fco.check_payload(b'<div class="akn-article">Art. 1</div>', ".html", "vd_blv")
     fco.check_payload(b'<span class="x akn-num">1</span>', ".html", "vd_blv")
-    fco.check_payload(b"<html><body>NE act</body></html>", ".html", "word_htm")
+    fco.check_payload(b"<html><body>NE act</body></html>", ".html", "")
+
+
+def test_check_payload_rejects_ne_ge_ti_maintenance_pages():
+    # an HTTP 200 maintenance page must not replace a cached NE, GE or TI act
+    page = b"<html><head><title>Maintenance</title></head><body>Service indisponible</body></html>"
+    for platform in ("word_htm", "ti_rl"):
+        with pytest.raises(ValueError):
+            fco.check_payload(page, ".html", platform)
+    # the other export tool's mark does not count
+    with pytest.raises(ValueError):
+        fco.check_payload(b'<meta name="generator" content="Aspose.Words for Java 16.11.0.0" />', ".html", "word_htm")
+    with pytest.raises(ValueError):
+        fco.check_payload(b'<meta name=Generator content="Microsoft Word 15 (filtered)">', ".html", "ti_rl")
+    fco.check_payload(b'<html><head>\n<meta name=Generator content="Microsoft Word 15 (filtered)">', ".html", "word_htm")
+    fco.check_payload(b'<html><head>\n<meta name=Generator content="Microsoft Word 14 (filtered)">', ".html", "word_htm")
+    fco.check_payload(b'<div id="contenutoLeggePiatta"><html><head>\r\n<meta name="generator" '
+                      b'content="Aspose.Words for Java 16.11.0.0" />', ".html", "ti_rl")
+
+
+def test_check_payload_accepts_every_cached_ne_ge_ti_act():
+    root = Path(__file__).resolve().parent.parent / "data" / "cantonal" / "raw_other"
+    files = [(f, p) for c, p in (("NE", "word_htm"), ("GE", "word_htm"), ("TI", "ti_rl"))
+             for f in sorted((root / c).glob("*.html"))]
+    if not files:
+        pytest.skip("no cached NE, GE or TI acts")
+    for f, p in files:
+        fco.check_payload(f.read_bytes(), ".html", p)
 
 
 def test_empty_listing_keeps_the_cache(tmp_path):

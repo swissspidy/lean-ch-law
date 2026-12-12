@@ -231,6 +231,12 @@ def write_json(path: Path, obj) -> None:
 
 
 VD_AKN_CLASS_RE = re.compile(rb'(?<![\w-])class="(?:[^"]*\s)?akn-')  # a class token starting with akn-
+# NE and GE publish Word's HTML export, TI embeds the act as Aspose.Words HTML in its page: every cached act
+# names its generator, which a maintenance or error page served with HTTP 200 does not
+GENERATOR_RE = {
+    "word_htm": re.compile(rb'(?i)<meta\s+name=["\']?generator["\']?\s+content=["\']?Microsoft Word\b'),
+    "ti_rl": re.compile(rb'(?i)<meta\s+name=["\']?generator["\']?\s+content=["\']?Aspose\.Words\b'),
+}
 
 
 def check_payload(data: bytes, ext: str, platform: str = "") -> None:
@@ -242,6 +248,8 @@ def check_payload(data: bytes, ext: str, platform: str = "") -> None:
     # VD serves Akoma Ntoso markup: a maintenance page with HTTP 200 must not be cached under the act's version
     if platform == "vd_blv" and not VD_AKN_CLASS_RE.search(data):
         raise ValueError("response is not a VD act (no Akoma Ntoso markup)")
+    if platform in GENERATOR_RE and not GENERATOR_RE[platform].search(data):
+        raise ValueError(f"response is not a {platform} act (no generator mark)")
 
 
 def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, stats: dict) -> list[str]:
