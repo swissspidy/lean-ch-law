@@ -18,7 +18,7 @@ Steps (each one reads what the step before wrote, so a run can stop and resume):
     python3 tools/llm_parity.py collect                              # wait, then merge results
 
 `prepare` aligns the three XML files of each act by paragraph eId (downloading any that are missing
-into data/xml/<lang>/ with fetch_fedlex.download_one) and writes chunks of about --chunk-chars
+into data/llm_parity/xml/<lang>/ with fetch_fedlex.download_one) and writes chunks of about --chunk-chars
 characters to data/llm_parity/chunks.jsonl. `submit` sends every chunk --runs times (independent
 runs; a finding any run reports is kept, since a single pass misses some) as one batch and records
 the batch id in data/llm_parity/batches.json. `collect` polls until the batches have ended, writes
@@ -40,6 +40,7 @@ import shutil
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,7 +62,8 @@ KIND = "trilingualMeaningDivergence"
 # Elements whose text is a unit of its own: put a space around them so words don't run together
 # ("…sein.4 Die Werbung" in the raw XML).
 _BLOCK = {NS + t for t in ("p", "point", "item", "list", "blockList", "intro", "wrapUp", "content",
-                            "listIntroduction", "listWrapUp", "subparagraph", "alinea", "table", "tr", "td")}
+                            "listIntroduction", "listWrapUp", "subparagraph", "alinea", "subheading",
+                            "caption", "table", "tr", "th", "td")}
 
 SYSTEM_PROMPT = """\
 You compare the three language versions of Swiss federal law. German (DE), French (FR) and Italian (IT) \
@@ -178,41 +180,90 @@ def article_label(art: ET.Element) -> str:
     return m.group(0) if m else art.get("eId", "")
 
 
-_LATIN = "bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies"
-# "Art. 8a", "Art. 12bis", "Art. 12 bis", "2bis"; not the "und"/"et"/"e" of "Art. 69 und 70".
-_NUM_RE = re.compile(rf"^(?:Art\.?\s*)?(\d+)(?:\s?({_LATIN})|([a-z]))?\b", re.I)
+# Longer compound ordinals first so they win over prefixes (e.g. terdecies before ter).
+_LATIN = (
+    "quinquiesdecies|quaterdecies|septiesdecies|sexiesdecies|octiesdecies|noviesdecies|"
+    "terdecies|tredecies|duodecies|undecies|decies|quinquies|quater|septies|sexies|"
+    "octies|novies|nonies|ter|bis"
+)
+# "Art. 8a", "Art. 12bis", "Art. 12 bis", "Art. 30aquinquies", "Art. 126ztredecies", "2bis";
+# not the "und"/"et"/"e" of "Art. 69 und 70".
+_NUM_RE = re.compile(rf"^(?:Art\.?\s*)?(\d+)(?:([a-z])(?:\s?({_LATIN}))?|\s?({_LATIN}))?(?![0-9a-z])", re.I)
+_HEAD_LATIN_RE = re.compile(rf"^({_LATIN})(?=$|[\s–—\-.,;:]|[A-ZÄÖÜÀÉÈ])")
+_INLINE_FMT = {NS + t for t in ("sup", "i", "b")}
 
 
 def _num_id(prefix: str, label: str) -> str | None:
-    """'Art. 86l' -> 'art_86_l', '2bis' -> 'para_2_bis' (the eId spelling), or None if no number."""
+    """'Art. 86l' -> 'art_86_l', 'Art. 30aquinquies' -> 'art_30_a_quinquies', '2bis' -> 'para_2_bis'."""
     m = _NUM_RE.match(label.replace("\xa0", " ").strip())
     if not m:
         return None
-    suffix = m.group(2) or m.group(3)
-    return f"{prefix}_{m.group(1)}" + (f"_{suffix.lower()}" if suffix else "")
+    parts = [prefix, m.group(1)]
+    if m.group(2):
+        parts.append(m.group(2).lower())
+    latin = m.group(3) or m.group(4)
+    if latin:
+        parts.append(latin.lower())
+    return "_".join(parts)
+
+
+def _heading_latin_suffix(art: ET.Element) -> str:
+    """If <heading> starts with an inline-formatted Latin ordinal split out of <num> (e.g.
+    SR 951.311 Art. 126z<sup>tredecies</sup>, SR 351.1 FR Art. 80d<sup>novie</sup><b><sup>s</sup></b>),
+    return that ordinal; otherwise ''."""
+    head = art.find(NS + "heading")
+    if head is None or (head.text and head.text.strip()):
+        return ""
+    if not len(head) or head[0].tag not in _INLINE_FMT:
+        return ""
+    # Concatenate leading inline formatting elements only (stopping at authorialNote or plain tail text).
+    buf: list[str] = []
+    for c in head:
+        if c.tag not in _INLINE_FMT:
+            break
+        buf.append("".join(_text_no_notes(c)))
+        if c.tail and c.tail.strip():
+            buf.append(c.tail)
+            break
+    m = _HEAD_LATIN_RE.match("".join(buf).strip())
+    return m.group(1).lower() if m else ""
 
 
 def _articles(root: ET.Element):
     """Yield (base id, label, article element) for each article with an eId, in document order.
 
     The base id is the XML eId, which Fedlex keeps the same across the languages. Where an eId repeats
-    within one language (SR 232.14: the FR and IT XML give Art. 86l the eId of Art. 86k), the later
-    article is keyed by its printed number instead; the printed number is not used otherwise, because
-    the markup sometimes splits it (IT SR 142.312: "Art. 24" in the number, "a" in the heading).
+    within one language (e.g. SR 232.14 FR/IT giving Art. 86l the eId of Art. 86k, SR 951.311 giving
+    Art. 126ztredecies the eId of Art. 126z with <sup>tredecies</sup> in <heading>, or SR 642.211 IT
+    giving Art. 28 the eId art_31 before the real Art. 31), every occurrence of the repeated eId is
+    keyed by its printed number (including a leading split-off Latin ordinal in <heading>), with a
+    `_dupN` fallback so no article ever silently overwrites another. Unique eIds are kept as-is,
+    because the markup sometimes splits a letter into the heading (IT SR 142.312: art_24_a).
     """
-    seen: set[str] = set()
-    for art in root.iter(NS + "article"):
+    arts = [art for art in root.iter(NS + "article") if art.get("eId")]
+    counts = Counter(art.get("eId") for art in arts)
+    seen_bases: set[str] = set()
+    for art in arts:
         eid = art.get("eId")
-        if not eid:
-            continue
         label = article_label(art)
         base = eid
-        if eid in seen:
+        if counts[eid] > 1 or base in seen_bases:
             head_eid, _, last = eid.rpartition("/")
-            alt = _num_id("art", label) if last.startswith("art_") else None
-            if alt:
-                base = f"{head_eid}/{alt}" if head_eid else alt
-        seen.add(eid)
+            eff_label = label
+            if last.startswith("art_"):
+                suf = _heading_latin_suffix(art)
+                if suf and not eff_label.lower().endswith(suf):
+                    eff_label = eff_label + suf
+                alt = _num_id("art", eff_label)
+                if alt:
+                    base = f"{head_eid}/{alt}" if head_eid else alt
+                    label = eff_label
+        if base in seen_bases:
+            n = 2
+            while f"{base}_dup{n}" in seen_bases:
+                n += 1
+            base = f"{base}_dup{n}"
+        seen_bases.add(base)
         yield base, label, art
 
 
@@ -263,7 +314,7 @@ def units_of(root: ET.Element, split: set[str] | None = None) -> dict[str, tuple
             continue
         if base in split:
             pid = paras[0].get("eId").rpartition("/")[2] if paras else ""
-            if not re.fullmatch(r"para_[0-9]+(?:_[a-z]+)?", pid):
+            if not re.fullmatch(r"para_[0-9]+(?:_[a-z]+)*", pid):
                 pid = "para_1"  # no paragraph, or an unnumbered one (eId .../para)
             units[f"{base}/{pid}"] = (label, t)
         else:
@@ -368,45 +419,53 @@ def cmd_prepare(args) -> None:
     from fetch_fedlex import FETCH_LOCK, acquire_data_dir_lock
     # Hold fetch_fedlex.py's lock from reading the catalog until every file is parsed, so a refresh
     # cannot replace a file in data/xml between its URL check and its parse.
+    DATA.mkdir(parents=True, exist_ok=True)
     lock_fh = acquire_data_dir_lock(DATA)
     if lock_fh is None:
         sys.exit(f"fetch_fedlex.py holds {_rel(DATA / FETCH_LOCK)}; run prepare when it has finished")
-    catalog = load_catalog()
-    # --all: the audit's scope, domestic acts without the cantonal constitutions (SR 131.2xx).
-    srs = sorted(sr for sr, a in catalog.items() if a.get("domestic") and not a.get("is_cantonal_constitution")) \
-        if args.all else args.sr
-    if not srs:
-        sys.exit("give --sr (repeatable) or --all")
-    WORK.mkdir(parents=True, exist_ok=True)
-    n_units = n_chunks = 0
-    skipped: dict[str, str] = {}
-    # Write the new chunks beside the old file and replace it only when every act is done: an interrupted
-    # prepare leaves the previous chunks.jsonl whole, never a prefix that looks like a complete scope.
-    tmp = CHUNKS.with_name(CHUNKS.name + ".tmp")
-    with tmp.open("w", encoding="utf-8") as fh:
-        for sr in srs:
-            act = catalog.get(sr)
-            if act is None:
-                skipped[sr] = "not an active act in data/catalog.json"
-                print(f"  {sr}: {skipped[sr]}, skipped", file=sys.stderr)
-                continue
-            paths = ensure_xml(sr, act)
-            if paths is None:
-                skipped[sr] = "no XML in all three languages"
-                print(f"  {sr}: {skipped[sr]}, skipped", file=sys.stderr)
-                continue
-            units = align({lang: ET.parse(p).getroot() for lang, p in paths.items()})
-            for c in chunk_units(sr, act["titles"]["de"], units, args.chunk_chars):
-                fh.write(json.dumps(c, ensure_ascii=False) + "\n")
-                n_chunks += 1
-            n_units += len(units)
-    # The scope goes first, in the same file, so it is replaced together with the chunks it describes.
-    final = CHUNKS.with_name(CHUNKS.name + ".new")
-    with final.open("w", encoding="utf-8") as out, tmp.open(encoding="utf-8") as body:
-        out.write(json.dumps({"scope": {"selected": len(srs), "skipped": skipped}}, ensure_ascii=False) + "\n")
-        shutil.copyfileobj(body, out)
-    final.replace(CHUNKS)
-    tmp.unlink()
+    try:
+        catalog = load_catalog()
+        # --all: the audit's scope, domestic acts without the cantonal constitutions (SR 131.2xx).
+        srs = sorted(sr for sr, a in catalog.items() if a.get("domestic") and not a.get("is_cantonal_constitution")) \
+            if args.all else list(dict.fromkeys(args.sr))
+        if not srs:
+            sys.exit("give --sr (repeatable) or --all")
+        WORK.mkdir(parents=True, exist_ok=True)
+        n_units = n_chunks = 0
+        skipped: dict[str, str] = {}
+        # Write the new chunks beside the old file and replace it only when every act is done: an interrupted
+        # prepare leaves the previous chunks.jsonl whole, never a prefix that looks like a complete scope.
+        tmp = CHUNKS.with_name(CHUNKS.name + ".tmp")
+        final = CHUNKS.with_name(CHUNKS.name + ".new")
+        try:
+            with tmp.open("w", encoding="utf-8") as fh:
+                for sr in srs:
+                    act = catalog.get(sr)
+                    if act is None:
+                        skipped[sr] = "not an active act in data/catalog.json"
+                        print(f"  {sr}: {skipped[sr]}, skipped", file=sys.stderr)
+                        continue
+                    paths = ensure_xml(sr, act)
+                    if paths is None:
+                        skipped[sr] = "no XML in all three languages"
+                        print(f"  {sr}: {skipped[sr]}, skipped", file=sys.stderr)
+                        continue
+                    units = align({lang: ET.parse(p).getroot() for lang, p in paths.items()})
+                    title = (act.get("titles") or {}).get("de") or next(iter((act.get("titles") or {}).values()), "")
+                    for c in chunk_units(sr, title, units, args.chunk_chars):
+                        fh.write(json.dumps(c, ensure_ascii=False) + "\n")
+                        n_chunks += 1
+                    n_units += len(units)
+            # The scope goes first, in the same file, so it is replaced together with the chunks it describes.
+            with final.open("w", encoding="utf-8") as out, tmp.open(encoding="utf-8") as body:
+                out.write(json.dumps({"scope": {"selected": len(srs), "skipped": skipped}}, ensure_ascii=False) + "\n")
+                shutil.copyfileobj(body, out)
+            final.replace(CHUNKS)
+        finally:
+            tmp.unlink(missing_ok=True)
+            final.unlink(missing_ok=True)
+    finally:
+        lock_fh.close()
     print(f"{len(srs)} act(s), {n_units} units, {n_chunks} chunks -> {_rel(CHUNKS)}")
     report_scope()
 
@@ -544,13 +603,16 @@ def cmd_submit(args) -> None:
         if not meta.get("retry"):
             # A full submission plans every chunk: one prepared since (a new act) is a change too.
             changed += sorted(set(by_id) - {w["chunk"] for w in meta["index"].values()})
-        if same and not changed and not args.retry_failed:
+        same_retry = bool(args.retry_failed) == bool(meta.get("retry"))
+        if same and not changed and same_retry:
             resumable = True
         elif not meta.get("collected"):
             why = (f"has {[meta.get(k) for k in params]}; resume it with the same --model, --effort and --runs"
                    if not same else
                    f"was made from other text ({len(changed)} chunks changed, e.g. {changed[0]}); prepare it "
-                   "as before to resume it" if changed else "is unfinished; resume it without --retry-failed")
+                   "as before to resume it" if changed else
+                   ("is a --retry-failed submission; resume it with --retry-failed"
+                    if meta.get("retry") else "is unfinished; resume it without --retry-failed"))
             sys.exit(f"the unfinished submission in {_rel(BATCHES)} {why}, or run collect to close it")
         # else: a partial submission that was collected is closed; start a new one below
     if resumable:
@@ -559,6 +621,17 @@ def cmd_submit(args) -> None:
         sys.exit(f"the batches in {_rel(BATCHES)} have not been collected; run collect first")
     else:
         coverage = read_raw()[1]
+        if args.retry_failed and coverage:
+            cur_pairs = {(c["id"], c["sha"]) for c in chunks}
+            max_prev_run = max(
+                (int(run_s) for k in coverage
+                 for chunk_id, run_s, sha in [k.rsplit("|", 2)]
+                 if (chunk_id, sha) in cur_pairs and run_s.isdigit()),
+                default=0,
+            )
+            if args.runs < max_prev_run:
+                sys.exit(f"--retry-failed with --runs {args.runs} would discard existing run {max_prev_run} "
+                         f"results in {_rel(RAW)}; pass --runs {max_prev_run} or higher")
         meta = {**params, "complete": False, "collected": False, "retry": bool(args.retry_failed),
                 "batches": [], "index": {}}
         for run in range(1, args.runs + 1):
@@ -587,7 +660,8 @@ def cmd_submit(args) -> None:
     part, reqs, size = [], [], 0
     for cid in todo:
         p = request_params(by_id[meta["index"][cid]["chunk"]]["text"], args.model, args.effort)
-        n = len(json.dumps({"custom_id": cid, "params": p}, ensure_ascii=False).encode("utf-8")) + 2
+        # ensure_ascii=True gives a conservative upper bound if the SDK escapes non-ASCII characters.
+        n = len(json.dumps({"custom_id": cid, "params": p}, ensure_ascii=True).encode("utf-8")) + 2
         if part and (len(part) >= args.batch_size or size + n > args.batch_bytes):
             send(part, reqs)
             part, reqs, size = [], [], 0
@@ -605,22 +679,39 @@ def client_batches(anthropic):
     return anthropic.Anthropic().messages.batches
 
 
+_FINDING_KINDS = frozenset(FINDING_SCHEMA["properties"]["findings"]["items"]["properties"]["kind"]["enum"])
+_FINDING_STR_FIELDS = ("kind", "quote_de", "quote_fr", "quote_it", "explanation")
+
+
 def parse_message_findings(text: str) -> list[dict]:
     data = json.loads(text)
-    return [f for f in data.get("findings", []) if isinstance(f, dict) and f.get("unit")]
+    if not isinstance(data, dict):
+        raise ValueError("top-level JSON value is not an object")
+    findings = data.get("findings", [])
+    if not isinstance(findings, list):
+        raise ValueError("'findings' is not a list")
+    return [f for f in findings if isinstance(f, dict) and f.get("unit")]
 
 
 def clean_finding(f: dict, chunk_text: str | None = None) -> dict | None:
-    """The finding with its enum values in canonical case, or None if it is not usable: a confidence or
-    language outside the schema, or (given the chunk) a unit that is not in the chunk it came from."""
+    """The finding with its enum values in canonical case, or None if it is not usable: a missing/non-string
+    required field, a kind/confidence/language outside the schema, or (given the chunk) a unit not in it."""
+    if not isinstance(f, dict):
+        return None
+    unit = f.get("unit")
+    if not isinstance(unit, str) or not unit:
+        return None
+    if any(not isinstance(f.get(k), str) for k in _FINDING_STR_FIELDS):
+        return None
+    kind = f["kind"].strip().lower()
     conf = str(f.get("confidence", "")).strip().lower()
     odd = str(f.get("odd_language", "")).strip()
     odd = odd.lower() if odd.lower() == "unclear" else odd.upper()
-    if conf not in CONF_RANK or odd not in ("DE", "FR", "IT", "unclear") or not f.get("unit"):
+    if kind not in _FINDING_KINDS or conf not in CONF_RANK or odd not in ("DE", "FR", "IT", "unclear"):
         return None
-    if chunk_text is not None and f"\n## {f['unit']} (" not in chunk_text:
+    if chunk_text is not None and f"\n## {unit} (" not in chunk_text:
         return None
-    return {**f, "confidence": conf, "odd_language": odd}
+    return {**f, "kind": kind, "confidence": conf, "odd_language": odd}
 
 
 def cmd_collect(args) -> None:
@@ -704,7 +795,7 @@ def cmd_collect(args) -> None:
             text = next((blk.text for blk in msg.content if blk.type == "text"), "")
             try:
                 found = parse_message_findings(text)
-            except json.JSONDecodeError:
+            except ValueError:
                 coverage[key] = "unparsable output"
                 continue
             coverage[key] = "ok"
@@ -757,8 +848,8 @@ def report_coverage(coverage: dict) -> int:
 # --- merge -----------------------------------------------------------------------------------------
 
 def site_of(sr: str, unit: str) -> str:
-    """'art_5/para_3' -> 'SR 812.212.5 Art. 5 Abs. 3' (art_8_a -> Art. 8a; an annex prefix is kept)."""
-    m = re.match(r"(?:(.*)/)?art_([0-9]+(?:_[a-z]+)?)(?:/para_([0-9]+(?:_[a-z]+)?))?(/heading)?$", unit)
+    """'art_5/para_3' -> 'SR 812.212.5 Art. 5 Abs. 3' (art_30_a_quinquies -> Art. 30aquinquies; annex prefix kept)."""
+    m = re.match(r"(?:(.*)/)?art_([0-9]+(?:_[a-z]+)*)(?:/para_([0-9]+(?:_[a-z]+)*))?(/heading)?$", unit)
     if not m:
         return f"SR {sr} {unit}"
     s = f"SR {sr} " + (f"{m.group(1)} " if m.group(1) else "") + f"Art. {m.group(2).replace('_', '')}"
@@ -771,14 +862,14 @@ def site_of(sr: str, unit: str) -> str:
 
 def article_key(sr: str, unit: str) -> tuple[str, str]:
     """(sr, full article eId): only the paragraph or heading part of the unit is dropped, so an annex
-    path (annex_III/lvl_u1/lvl_B/lvl_I/art_6) and the article suffix (art_8_a) are kept."""
-    m = re.match(r"(.*?art_[0-9]+(?:_[a-z]+)?)(?:/|$)", unit)
+    path (annex_III/lvl_u1/lvl_B/lvl_I/art_6) and the article suffix (art_30_a_quinquies) are kept."""
+    m = re.match(r"(.*?art_[0-9]+(?:_[a-z]+)*)(?:/|$)", unit)
     return sr, (m.group(1) if m else unit)
 
 
 def unit_para(unit: str) -> str | None:
     """'art_5/para_3' -> '3', 'art_5/para_2_bis' -> '2bis'; None for an article or heading unit."""
-    m = re.search(r"/para_([0-9]+(?:_[a-z]+)?)$", unit)
+    m = re.search(r"/para_([0-9]+(?:_[a-z]+)*)$", unit)
     return m.group(1).replace("_", "") if m else None
 
 
@@ -795,13 +886,14 @@ CONF_RANK = {"high": 0, "medium": 1, "low": 2}
 
 def merge(rows: list[dict], faults_path: Path = FAULTS, reviews_path: Path = REVIEWS,
           out_path: Path = RESULTS) -> list[dict]:
-    """One candidate per (sr, unit): the most confident report wins; runs that agree are counted.
+    """One candidate per (sr, unit): the most confident report wins; runs that report the unit are listed.
 
     also_detector: a trilingual detector reported the same paragraph (or the same article, where the
-    candidate or the detector finding names no paragraph); detector_same_article: it reported anything
-    in the same article. A review is attached as `review` only if it was made of a claim about the same
-    language as the candidate's; otherwise it is kept as `site_review`, a note on the site that does not
-    confirm the current claim."""
+    candidate is an unsplit article or the detector finding names no paragraph; a /heading unit only
+    matches an article-level detector finding); detector_same_article: it reported anything in the same
+    article. A review is attached as `review` only if it was made of a claim about the same language as
+    the candidate's; otherwise it is kept as `site_review`, a note on the site that does not confirm
+    the current claim."""
     by_site: dict[tuple[str, str], dict] = {}
     skipped = 0
     for r in rows:
@@ -822,7 +914,7 @@ def merge(rows: list[dict], faults_path: Path = FAULTS, reviews_path: Path = REV
                 cur["llm"] = cand
                 cur["model"] = r.get("model")  # the model of the report shown
     if skipped:
-        print(f"  {skipped} raw row(s) skipped: a confidence or language outside the schema", file=sys.stderr)
+        print(f"  {skipped} raw row(s) skipped: missing field or value outside the schema", file=sys.stderr)
     detector: dict[tuple[str, str], set[str | None]] = {}
     if faults_path.exists():
         for f in json.loads(faults_path.read_text(encoding="utf-8")):
@@ -836,7 +928,10 @@ def merge(rows: list[dict], faults_path: Path = FAULTS, reviews_path: Path = REV
         c["runs"] = sorted(x for x in c["runs"] if x is not None)
         paras = detector.get(article_key(sr, unit))
         para = unit_para(unit)
-        c["also_detector"] = paras is not None and (para is None or None in paras or para in paras)
+        is_heading = unit.endswith("/heading")
+        c["also_detector"] = paras is not None and (
+            (None in paras) if is_heading else (para is None or None in paras or para in paras)
+        )
         c["detector_same_article"] = paras is not None
         if c["site"] in reviews:
             rv = reviews[c["site"]]
@@ -923,7 +1018,10 @@ def main() -> None:
     lock_fh = acquire_data_dir_lock(WORK)
     if lock_fh is None:
         sys.exit(f"another llm_parity.py command is running in {_rel(WORK)}; run this one when it has finished")
-    args.fn(args)
+    try:
+        args.fn(args)
+    finally:
+        lock_fh.close()
 
 
 if __name__ == "__main__":
