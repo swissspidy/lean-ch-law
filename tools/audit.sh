@@ -361,7 +361,7 @@ python3 - <<'EOF'
 import re, sys
 from pathlib import Path
 
-def strip_comments(src: str) -> str:
+def strip_comments_and_strings(src: str) -> str:
     out, i, n, depth = [], 0, len(src), 0
     while i < n:
         two = src[i:i + 2]
@@ -379,6 +379,28 @@ def strip_comments(src: str) -> str:
         elif two == "--":
             j = src.find("\n", i)
             i = n if j < 0 else j
+        elif src[i] == "«":
+            j = src.find("»", i + 1)
+            out.append("«_»")
+            i = n if j < 0 else j + 1
+        elif src[i] == "r" and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'.»")):
+            j = i + 1
+            while j < n and src[j] == "#":
+                j += 1
+            if j < n and src[j] == '"':
+                hashes = j - i - 1
+                close = '"' + "#" * hashes
+                k = src.find(close, j + 1)
+                out.append(" ")
+                i = n if k < 0 else k + len(close)
+            else:
+                out.append(src[i]); i += 1
+        elif src[i] == '"':
+            i += 1
+            while i < n and src[i] != '"':
+                i += 2 if src[i] == "\\" else 1
+            out.append(" ")
+            i += 1
         else:
             out.append(src[i]); i += 1
     return "".join(out)
@@ -387,7 +409,7 @@ disk_mods = {
     "ChLaw." + ".".join(p.relative_to("ChLaw").with_suffix("").parts)
     for p in Path("ChLaw").rglob("*.lean")
 }
-root_txt = strip_comments(Path("ChLaw.lean").read_text(encoding="utf-8"))
+root_txt = strip_comments_and_strings(Path("ChLaw.lean").read_text(encoding="utf-8"))
 all_imports = re.findall(r"(?<![A-Za-z0-9_.«])import\s+(?:all\s+)?([^\s;]+)", root_txt)
 imported_mods = {m for m in all_imports if m.startswith("ChLaw.")}
 foreign_imports = sorted({m for m in all_imports if not m.startswith("ChLaw.")})

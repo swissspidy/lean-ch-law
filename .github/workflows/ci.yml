@@ -84,11 +84,6 @@ jobs:
           python3 tools/parse_akn.py --xml-dir data/xml_future --parsed-dir data/parsed_future
           python3 tools/detect_faults.py
           python3 tools/lint_upcoming.py
-          # Offline deterministic checks anchored to the pinned catalog/parsed corpus.
-          # (check_consolidations.py and check_formulas.py query live SPARQL, so they are omitted here.)
-          python3 tools/legal_basis.py
-          python3 tools/unused_delegations.py
-          python3 tools/spent_acts.py
           python3 tools/emit_lean.py
           # Rebuild the exports before audit.sh --check-exports and pytest so parity checks compare
           # regenerated files with each other, not with the committed copies.
@@ -132,12 +127,26 @@ jobs:
 
       # Refresh summary.json and docs/index.html with the fresh mutation_results.json before pytest/drift.
       - name: Refresh exports after mutation harness
+        id: refresh_exports
         if: env.FULL_CORPUS == 'true'
         run: |
           python3 tools/export_results.py
           python3 tools/build_explorer.py
 
+      # Offline deterministic checks anchored to the pinned catalog/parsed corpus. Run after quote,
+      # Lean, and mutation checks so a stale review file after a catalog refresh does not suppress
+      # independent corpus validation. (check_consolidations.py and check_formulas.py query live SPARQL.)
+      - name: Regenerate reviewed offline reports
+        id: reviewed_reports
+        if: env.FULL_CORPUS == 'true'
+        run: |
+          python3 tools/legal_basis.py
+          python3 tools/unused_delegations.py
+          python3 tools/spent_acts.py
+
       - name: Test suite
+        id: pytest
+        if: ${{ !cancelled() && (success() || (env.FULL_CORPUS == 'true' && steps.refresh_exports.outcome == 'success')) }}
         run: python3 -m pytest tests -q -p no:cacheprovider -rs
 
       # The scheduled run re-downloads the consolidations pinned in the committed data/catalog.json
@@ -145,11 +154,11 @@ jobs:
       # committed tree is reproducible. Moving to a newer Fedlex snapshot is a deliberate
       # `fetch_fedlex.py --refresh-catalog` + commit, not something CI does on its own.
       - name: Report differences between the regenerated and committed tree
-        if: env.FULL_CORPUS == 'true'
+        if: ${{ env.FULL_CORPUS == 'true' && !cancelled() && steps.refresh_exports.outcome == 'success' }}
         run: git diff --stat -- ChLaw.lean ChLaw results docs || true
 
       # Fail on reproducible drift (e.g. a changed repeal-impact status_date), ignoring only
       # run-specific fields such as elapsed_sec.
       - name: Regenerated tree matches the committed one
-        if: env.FULL_CORPUS == 'true'
+        if: ${{ env.FULL_CORPUS == 'true' && !cancelled() && steps.refresh_exports.outcome == 'success' }}
         run: python3 tools/check_drift.py

@@ -245,6 +245,15 @@ def test_audit_step1_lexer_blocks_skip_kernel_tc_and_greek_binders():
     assert import_re.findall(strip("import ChLaw.Kernel.Basic import Lean\npublic meta import all Std.Data\n")) == [
         "ChLaw.Kernel.Basic", "Lean", "Std.Data"
     ]
+    # Step 3's import scan must also ignore imports inside string literals while catching multi-import lines.
+    s3_start = text.index("def strip_comments_and_strings(")
+    s3_end = text.index("disk_mods = {")
+    ns3: dict = {"re": re}
+    exec(text[s3_start:s3_end], ns3)
+    sample = 'import ChLaw.Kernel.Basic import ChLaw.Kernel.Fault\ndef importNote : String := "import Lean"\ndef raw := r#"import Std"#\n'
+    assert import_re.findall(ns3["strip_comments_and_strings"](sample)) == [
+        "ChLaw.Kernel.Basic", "ChLaw.Kernel.Fault"
+    ]
 
 
 def test_check_drift_preserves_key_names_and_includes_root_chlaw():
