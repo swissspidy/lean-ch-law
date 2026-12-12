@@ -53,8 +53,8 @@ def _mechanical_key(f: dict) -> str:
     site = f.get("site", "")
     if kind == "expired":
         m = _DEADLINE_DATE_RE.search(f.get("detail", ""))
-        if m:
-            iso = f"{m.group(3)}-{_DE_MONTHS[m.group(2).lower()]}-{int(m.group(1)):02d}"
+        if m and (mm := _DE_MONTHS.get(m.group(2).casefold())):
+            iso = f"{m.group(3)}-{mm}-{int(m.group(1)):02d}"
             return f"{site}|{iso}"
         return f"{site}|{ev.get('rule', '')}"
     if kind == "staleName":
