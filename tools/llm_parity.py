@@ -344,8 +344,9 @@ def ensure_xml(sr: str, act: dict) -> dict[str, Path] | None:
     A file in data/xml is used only if fetch_fedlex accepts it as cached for the catalog's URL (complete,
     URL marker matching). Otherwise the file is downloaded into this tool's own cache
     (data/llm_parity/xml), so prepare never replaces anything in data/xml, manually supplied files
-    included, and needs no lock against fetch_fedlex.py. If the download fails the act is skipped, so the
-    languages are never compared across different revisions."""
+    included. cmd_prepare holds fetch_fedlex.py's lock until the files are parsed, so a checked file
+    cannot be replaced before it is read. If the download fails the act is skipped, so the languages
+    are never compared across different revisions."""
     from fetch_fedlex import cached_xml_ok, download_one, sr_to_filename
     paths = {}
     for lang in LANGS:
@@ -364,6 +365,12 @@ def ensure_xml(sr: str, act: dict) -> dict[str, Path] | None:
 
 
 def cmd_prepare(args) -> None:
+    from fetch_fedlex import FETCH_LOCK, acquire_data_dir_lock
+    # Hold fetch_fedlex.py's lock from reading the catalog until every file is parsed, so a refresh
+    # cannot replace a file in data/xml between its URL check and its parse.
+    lock_fh = acquire_data_dir_lock(DATA)
+    if lock_fh is None:
+        sys.exit(f"fetch_fedlex.py holds {_rel(DATA / FETCH_LOCK)}; run prepare when it has finished")
     catalog = load_catalog()
     # --all: the audit's scope, domestic acts without the cantonal constitutions (SR 131.2xx).
     srs = sorted(sr for sr, a in catalog.items() if a.get("domestic") and not a.get("is_cantonal_constitution")) \
@@ -452,17 +459,23 @@ def cmd_submit(args) -> None:
     by_id = {c["id"]: c for c in chunks}
     meta = _load_json(BATCHES, None)
     params = {"model": args.model, "effort": args.effort, "runs": args.runs}
+    resumable = False
     if meta and not meta.get("complete"):
-        if {k: meta.get(k) for k in params} != params:
-            sys.exit(f"{_rel(BATCHES)} is an unfinished submission with {[meta.get(k) for k in params]}; "
-                     "resume it with the same --model, --effort and --runs")
+        same = {k: meta.get(k) for k in params} == params
         changed = sorted({w["chunk"] for w in meta["index"].values()
                           if by_id.get(w["chunk"], {}).get("sha") != w["sha"]})
-        if changed:
-            sys.exit(f"{_rel(CHUNKS)} has changed since this submission started ({len(changed)} chunks, e.g. "
-                     f"{changed[0]}); prepare it as before to resume, or collect the accepted batches first")
+        if same and not changed and not args.retry_failed:
+            resumable = True
+        elif not meta.get("collected"):
+            why = (f"has {[meta.get(k) for k in params]}; resume it with the same --model, --effort and --runs"
+                   if not same else
+                   f"was made from other text ({len(changed)} chunks changed, e.g. {changed[0]}); prepare it "
+                   "as before to resume it" if changed else "is unfinished; resume it without --retry-failed")
+            sys.exit(f"the unfinished submission in {_rel(BATCHES)} {why}, or run collect to close it")
+        # else: a partial submission that was collected is closed; start a new one below
+    if resumable:
         print(f"resuming the submission in {_rel(BATCHES)}")
-    elif meta and not meta.get("collected"):
+    elif meta and meta.get("complete") and not meta.get("collected"):
         sys.exit(f"the batches in {_rel(BATCHES)} have not been collected; run collect first")
     else:
         coverage = _load_json(COVERAGE, {})
@@ -487,6 +500,7 @@ def cmd_submit(args) -> None:
     def send(part: list[str], reqs: list) -> None:
         b = batches.create(requests=reqs)
         meta["batches"].append({"id": b.id, "custom_ids": part})
+        meta["collected"] = False  # this batch's results are not in raw.jsonl yet
         _save_json(BATCHES, meta)  # checkpoint: collect finds this batch even if the next one fails
         print(f"batch {b.id}: {len(part)} requests")
 

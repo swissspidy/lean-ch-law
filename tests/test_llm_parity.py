@@ -396,6 +396,40 @@ def test_collect_skips_answers_about_text_changed_since_submit(api):
     assert lp.report_coverage(json.loads(lp.COVERAGE.read_text())) == 1  # chunk 1 has no answer
 
 
+def test_collected_partial_submission_can_be_closed(api):
+    # Batch 1 accepted, batch 2 fails, the text is then re-prepared: collect closes the old submission
+    # and a retry starts a new one with the changed chunk and the chunk never sent.
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())
+    _reprepare_chunk_1()
+    with pytest.raises(SystemExit, match="run collect to close it"):
+        lp.cmd_submit(_args(retry_failed=True))
+    lp.cmd_collect(_args())
+    lp.cmd_submit(_args(retry_failed=True, batch_size=10))
+    assert sorted(api.batches.created[-1]) == sorted(lp.custom_id(f"1.1#{i}", 1) for i in (1, 2, 3))
+
+
+def test_resumed_batch_must_be_collected_before_a_new_submission(api):
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())
+    lp.cmd_collect(_args())  # collects batch 1 of the partial submission
+    lp.cmd_submit(_args())  # same text: resumes and sends the rest
+    meta = json.loads(lp.BATCHES.read_text())
+    assert meta["complete"] is True and meta["collected"] is False
+    with pytest.raises(SystemExit, match="run collect first"):
+        lp.cmd_submit(_args(retry_failed=True))
+
+
+def test_prepare_waits_for_the_fetcher(monkeypatch, tmp_path):
+    import fetch_fedlex
+    monkeypatch.setattr(lp, "DATA", tmp_path)
+    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: None)
+    with pytest.raises(SystemExit, match="fetch_fedlex.py holds"):
+        lp.cmd_prepare(types.SimpleNamespace(all=False, sr=["1.1"], chunk_chars=1000))
+
+
 def test_batches_are_split_by_size(api):
     one = len(json.dumps({"custom_id": lp.custom_id("1.1#1", 1),
                           "params": lp.request_params(lp.read_chunks()[0]["text"], lp.MODEL, "medium")}))
