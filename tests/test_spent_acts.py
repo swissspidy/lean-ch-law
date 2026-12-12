@@ -77,8 +77,9 @@ def test_unnumbered_act_reads_decisions_after_beschliesst(tmp_path):
 
 @pytest.mark.parametrize("p", ["", "akn:"])
 def test_unnumbered_body_from_xml_with_or_without_prefix(tmp_path, p):
+    ns = ' xmlns:akn="http://docs.oasis-open.org/legaldocml/ns/akn/3.0"' if p else ""
     (tmp_path / "1.xml").write_text(
-        f'<{p}akomaNtoso><{p}body><{p}p>1. Der Bund zahlt 350 000 Franken.<{p}authorialNote>'
+        f'<{p}akomaNtoso{ns}><{p}body><{p}p>1. Der Bund zahlt 350 000 Franken.<{p}authorialNote>'
         f'<{p}p>Gegenstandslos geworden.</{p}p></{p}authorialNote></{p}p></{p}body></{p}akomaNtoso>', encoding="utf-8")
     (c,) = sa.compute({"1": _act("1", GRANT, [], pre="Die Bundesversammlung, beschliesst:")}, CUTOFF, tmp_path)
     assert c["chf_amounts"] == ["350000"] and c["spent_notes"] == 1
@@ -138,6 +139,12 @@ def test_xml_body_stops_at_closing_body_tag(tmp_path):
     (c,) = sa.compute({"1": _act("1", GRANT, [], pre="Die Bundesversammlung, beschliesst:")}, CUTOFF, tmp_path)
     assert c["chf_amounts"] == ["100"]
     assert sa.body_srs({"sr": "1"}, tmp_path) == set()
+    # A fake </body> inside an XML comment must not truncate the body.
+    (tmp_path / "2.xml").write_text(
+        "<akomaNtoso><body><!-- </body> --><p>SR 4</p></body><conclusions><p>SR 9</p></conclusions></akomaNtoso>",
+        encoding="utf-8",
+    )
+    assert sa.body_srs({"sr": "2"}, tmp_path) == {"4"}
 
 
 def test_sr_sort_key_handles_non_numeric_segments(tmp_path):

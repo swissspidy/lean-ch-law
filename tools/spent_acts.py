@@ -49,6 +49,7 @@ import re
 import stat
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -110,8 +111,6 @@ def inbound_citations(docs: dict[str, dict], xml_dir: Path) -> dict[str, set[str
 
 TAG_RE = re.compile(r"<[^>]+>")
 SR_REF_RE = re.compile(r"\bSR\s+(\d+(?:\.\d+)*)\b")
-# Akoma Ntoso elements, with or without a namespace prefix (<body>, <akn:body>)
-BODY_RE = re.compile(r"<((?:\w+:)?)body\b.*?</\1body>", re.S)
 NOTE_RE = re.compile(r"<((?:\w+:)?)authorialNote\b.*?</\1authorialNote>", re.S)
 
 
@@ -119,9 +118,14 @@ def _xml_body(doc: dict, xml_dir: Path) -> str:
     xml = xml_dir / f"{doc['sr']}.xml"
     if not xml.exists():
         return ""
-    raw = xml.read_text(encoding="utf-8")
-    m = BODY_RE.search(raw)
-    return m.group(0) if m else ""
+    try:
+        root = ET.parse(xml).getroot()
+    except (ET.ParseError, OSError, LookupError, ValueError):
+        return ""
+    for el in root.iter():
+        if el.tag.rsplit("}", 1)[-1] == "body":
+            return ET.tostring(el, encoding="unicode")
+    return ""
 
 
 def body_srs(doc: dict, xml_dir: Path) -> set[str]:
@@ -237,6 +241,8 @@ def _existing_mode(path: Path) -> int | None:
     try:
         st = os.stat(path)
     except FileNotFoundError:
+        return None
+    if not (hasattr(os, "geteuid") and hasattr(os, "getegid")):
         return None
     if st.st_uid == os.geteuid() and st.st_gid == os.getegid():
         return stat.S_IMODE(st.st_mode)
