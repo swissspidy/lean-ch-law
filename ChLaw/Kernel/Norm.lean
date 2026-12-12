@@ -105,8 +105,11 @@ def applyBillRefs (ops : List BillOp) (refs : List BillRef) : List BillRef :=
 
 /-- Re-resolve a part- and language-aware reference list against an updated corpus and report any
 newly broken or duplicate targets. Matches `Art.lang` (so parallel DE/FR/IT versions are never
-conflated), skips subdivision checks when `parsedSubs = false` (matching `Fault.lean`), and
-strictly uses `da.isInactive` (never flagging `.notYetInForce` as `.refToInactive`). -/
+conflated), checks article-level inactivity before subdivision resolution (so references to a
+subdivision of a repealed/vacant article still report `.refToInactive` even when
+`parsedSubs = false`), skips subdivision checks when `parsedSubs = false` (matching `Fault.lean`),
+and strictly uses `Status.isInactive` / `da.isInactive` (never flagging `.notYetInForce` as
+`.refToInactive`). -/
 def lintBillRefs (ops : List BillOp) (arts : List Art) (refs : List BillRef) :
     List (FaultKind × String) :=
   let after := applyBill ops arts
@@ -138,9 +141,11 @@ def lintBillRefs (ops : List BillOp) (arts : List Art) (refs : List BillRef) :
         | none =>
           acc ++ [(.danglingRef, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> missing {fmtArtKey r.dstSr r.dstPart r.dstArt}")]
         | some da =>
-          if da.parsedSubs && !da.has r.dstPath then
+          if da.status.isInactive then
+            acc ++ [(.refToInactive, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> repealed {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
+          else if da.parsedSubs && !da.has r.dstPath then
             acc ++ [(.danglingRef, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> missing {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
-          else if (r.dstPath == "" || da.parsedSubs) && da.isInactive r.dstPath && !da.live r.dstPath then
+          else if da.parsedSubs && da.isInactive r.dstPath && !da.live r.dstPath then
             acc ++ [(.refToInactive, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> repealed {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
           else acc
     | none => acc

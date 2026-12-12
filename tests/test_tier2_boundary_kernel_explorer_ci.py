@@ -377,13 +377,16 @@ def rFr : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "
 theorem t_lang_scoped_ref :
     lintBillRefs [] [a1de, a1fr, a2de, a2fr] [rDe] = [] ∧
     (lintBillRefs [] [a1de, a1fr, a2de, a2fr] [rFr]).length = 1 := by decide
--- Unparsed subs suppress dup, missingSub, and sub-level refToInactive, while whole-article repeal still fires.
+-- Unparsed subs suppress dup, missingSub, and sub-level refToInactive, while whole-article repeal
+-- still fires even when a reference names a subdivision.
 def rUnpMiss : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "3", dstPath := "9" }
 def rUnpInact : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "3", dstPath := "1" }
 def rUnpArt : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "4", dstPath := "" }
+def rUnpArtSub : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "4", dstPath := "1" }
 theorem t_unparsed_subs :
     lintBillRefs [] [a1de, aUnparsed] [rUnpMiss, rUnpInact] = [] ∧
-    (lintBillRefs [] [a1de, aUnparsedRep] [rUnpArt]).length = 1 := by decide
+    (lintBillRefs [] [a1de, aUnparsedRep] [rUnpArt]).length = 1 ∧
+    (lintBillRefs [] [a1de, aUnparsedRep] [rUnpArtSub]).map Prod.fst = [.refToInactive] := by decide
 -- Legacy 6-tuple lintBill preserves non-German source languages (FR-only and bilingual).
 def a1it : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .it, part := "", parsedSubs := true }
 theorem t_legacy_wrapper_fr_it :
