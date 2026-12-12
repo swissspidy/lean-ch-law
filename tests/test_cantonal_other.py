@@ -405,6 +405,24 @@ def test_pdf_article_labels(monkeypatch):
     assert sites["§ 2"].startswith("Die Gemeinden vollziehen . Der Kanton")
 
 
+def test_pdf_transitional_headings(monkeypatch):
+    """A paragraph that opens with 'au moment de l'entrée en vigueur' is not a heading and does not mark the
+    rest of the act transitional (JU 916.21, CT-b6e9a38dc3); a numbered final-provisions heading that follows a
+    paragraph's last line without a break is one (ZH 131.1 '7. Teil: Schlussbestimmungen')."""
+    p0 = [_line(100, ["Ordonnance", "sur", "les", "tests"]),
+          _line(130, ["Art.", "1", "Autorisation"]),
+          _line(144, [("1", SMALL), "Les", "entreprises", "existant", "au", "moment", "de", "l'entrée", "en", "vigueur"]),
+          _line(158, ["doivent", "demander", "une", "autorisation", "."]),
+          _line(180, ["Art.", "2", "Contrôle"]),
+          _line(194, [("1", SMALL), "Le", "service", "contrôle", "les", "entreprises", "."]),
+          _line(208, ["7.", "Teil:", "Schlussbestimmungen"]),
+          _line(230, ["Art.", "3", "Abrogation"]),
+          _line(244, [("1", SMALL), "Le", "règlement", "est", "abrogé", "."])] + _filler(270, 12)
+    act, _ = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
+    trans = {u["site"]: u["transitional"] for u in act["units"]}
+    assert not trans["Art. 1 al. 1"] and not trans["Art. 2 al. 1"] and trans["Art. 3 al. 1"]
+
+
 def test_pdf_exponents_and_latin_labels(monkeypatch):
     """'400 m²', '20 W/m²': a raised 2 after a unit is an exponent, even when a note 2 exists; 'Art. 12ter'
     is Art. 12ter, not Art. 12t (its 'er' is not the French ordinal)."""

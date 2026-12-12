@@ -59,6 +59,14 @@ TRANSITIONAL_RE = re.compile(
     r"Übergang|Schluss-?\s*und|Schlussbestimmung|Inkrafttreten|Aufhebung bisherigen|"
     r"transitoire|finales?\b|entrée en vigueur|abrogation du droit|"
     r"transitori|finali\b|entrata in vigore", re.I)
+# a numbered heading of final or transitional provisions ('7. Teil: Schlussbestimmungen', 'V. Schluss- und
+# Übergangsbestimmungen', 'Chapitre IV Dispositions transitoires et finales'), recognised even when it follows
+# a paragraph's last line without a break
+FINAL_HEADING_RE = re.compile(
+    r"^(?:(?:[IVXLC]+|[A-Z]|\d+(?:\.\d+)*)\.?\s+)?"
+    r"(?:(?:Teil|Abschnitt|Kapitel|Titel|Titre|Chapitre|Section|Partie|Capitolo|Titolo|Sezione|Parte)\s*[\dIVXLC]*\.?\s*:?\s*)?"
+    r"(?:Schluss-|Schlussbestimmung|Übergangs-|Übergangsbestimmung|Dispositions?\s+(?:transitoires|finales)|"
+    r"Disposizioni\s+(?:transitorie|finali))[^,;]{0,60}(?<![-–,])$")
 CHAPTER_HEADING_RE = re.compile(
     r"^(?:(?:Chapitre|Titre|Section|Capitolo|Titolo|Sezione|Kapitel|Abschnitt|Teil|Partie|Parte)\b|"
     r"[IVXLC]+\.?\s|[A-Z]\.\s|\d+(?:\.\d+)*\.?\s+[A-ZÄÖÜÉÈ])")
@@ -876,7 +884,12 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             cur_unit = None
         if not line.strip():
             continue
-        if len(line) < 120 and not re.search(r"[.;:,]$", line) and cur_unit is None:
+        # a line that opens a numbered paragraph is body text, not a heading ('2 Les entreprises existant au
+        # moment de l'entrée en vigueur de la présente' must not mark the rest of the act transitional)
+        heading_like = cur_unit is None and new_para is None
+        if new_para is None and FINAL_HEADING_RE.match(line):
+            heading_like = True  # '7. Teil: Schlussbestimmungen' straight after a paragraph's last line
+        if len(line) < 120 and not re.search(r"[.;:,]$", line) and heading_like:
             if TRANSITIONAL_RE.search(line):
                 trans = True
             elif CHAPTER_HEADING_RE.match(line) and art:

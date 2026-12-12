@@ -1131,6 +1131,30 @@
   ]
  },
  {
+  "id": "CT-95093fd4d4",
+  "kind": "cantonalRefToInactive",
+  "site": "GR 420.575 Art. 12ter Abs. 5",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 12ter Abs. 5 of the intercantonal diploma agreement (GR publication, checked against the PDF) says the register uses the AHV number 'gemäss Artikel 50e Absatz 3' AHVG systematically. Art. 50d-50g AHVG were repealed with effect from 1 January 2022 (AS 2021 758). Systematic use of the AHV number by authorities is now governed by Art. 153b ff. AHVG (authorised users in Art. 153c). Stale label, same as the other cantons' copies of this agreement.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "GR",
+    "sn": "420.575",
+    "unit": "Art. 12ter Abs. 5",
+    "text": "Im Register wird ebenfalls die Versichertennummer gemäss Artikel 50e Absatz 3 des Bundesgesetzes vom 20. Dezember 1946"
+   },
+   {
+    "source": "federal",
+    "sr": "831.10",
+    "eid": "art_153_b",
+    "text": "Die Verwendung der AHV-Nummer nach Artikel 50c gilt als systematisch"
+   }
+  ]
+ },
+ {
   "id": "CT-c47e134b01",
   "kind": "cantonalRefToInactiveAct",
   "site": "GR 496.100 Art. 34a Abs. 2",
@@ -1606,6 +1630,31 @@
   ]
  },
  {
+  "id": "CT-8036db1c9d",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "JU 141.11 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The preamble (as amended 1984, checked against the PDF) cites the federal ordinance of 22 December 1980 on the acte d'origine, note 1 'RS 143.12'. Fedlex: that ordinance has been no longer in force since 1 July 2004, when the Civil Status Ordinance of 28 April 2004 (OEC, SR 211.112.2) took over the rules on civil-status documents. The footnote does not record the repeal. Stale ingress label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "141.11",
+    "unit": "Ingress",
+    "text": "vu l’ordonnance fédérale du 22 décembre 1980 sur l’acte d’origine"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "141.11",
+    "unit": "footnote:1",
+    "text": "SR 143.12"
+   }
+  ]
+ },
+ {
   "id": "CT-05bb34689f",
   "kind": "cantonalRefToInactive",
   "site": "JU 142.11 Ingress",
@@ -1764,6 +1813,31 @@
     "sn": "410.101",
     "unit": "Annexe Art. 1 al. 4",
     "text": "telles que stipulées à l'article 16, alinéa 2, de la loi fédérale sur les hautes écoles spécialisées"
+   }
+  ]
+ },
+ {
+  "id": "CT-d130bfc5d5",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "JU 410.111 Art. 25 al. 4",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 25 al. 4 (new wording of 27 August 2024) cites art. 83 al. 1 let. g of the 'loi sur l'école obligatoire', a cantonal school law. Its note 9 reads 'RS 831.232.41', and the PDF has the same note, so this is not a parse error. SR 831.232.41 was the federal ordinance of 11 September 1972 on the recognition of special schools in the invalidity insurance (ORESp), no longer in force since 1 January 2008. The note was evidently left over from the earlier wording of the paragraph. It should point to the cantonal school law (RSJU), so this is a wrong footnote for an obvious target.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "410.111",
+    "unit": "Art. 25 al. 4",
+    "text": "Le déplacement dans un autre cercle scolaire à titre de sanction disciplinaire (art. 83, al. 1, lettre g, de la loi sur l'école obligatoire"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "410.111",
+    "unit": "footnote:9",
+    "text": "SR 831.232.41"
    }
   ]
  },
@@ -3514,6 +3588,56 @@
     "sn": "915.119",
     "unit": "Annexe",
     "text": "En vertu de l'article 65 de la loi fédérale du 19 avril 1978 sur la formation professionnelle"
+   }
+  ]
+ },
+ {
+  "id": "CT-b6e9a38dc3",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "JU 916.21 Art. 31 al. 3",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 31 al. 3 of the 1978 ordinance says cantonal subsidies in the mountain region are governed by the 'ordonnance générale sur l'agriculture' (note 11, SR 916.01) and the federal law on investment aid in mountain regions (LIM, note 12, SR 901.1). The LIM was repealed on 1 January 2008 and replaced by the Federal Act of 6 October 2006 on regional policy (SR 901.0). SR 916.01 now holds the agricultural import ordinance of 26 October 2011, so the other footnote is dead too. The subsidy regime for the mountain region is defined entirely by reference to repealed law, so the rule has no workable content. (The unit is not transitional: the parser's transitional flag is wrong here.)",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "916.21",
+    "unit": "Art. 31 al. 3",
+    "text": "L'octroi de subventions cantonales en région de montagne est régi par les prescriptions de l'ordonnance générale sur l'agriculture"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "916.21",
+    "unit": "footnote:12",
+    "text": "SR 901.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-407cac3970",
+  "kind": "cantonalPredecessorAct",
+  "site": "JU 916.21 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The preamble cites the federal ordinance of 5 March 1962 on plant protection (note 2, 'RS 916.20'). That ordinance was replaced by the Plant Protection Ordinance of 28 February 2001 and then by the Plant Health Ordinance of 31 October 2018 (OSaVé, SR 916.20, in force 1 January 2020). Unlike note 1 ('Voir actuellement ...'), note 2 does not record the replacement. Stale ingress label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "916.21",
+    "unit": "Ingress",
+    "text": "vu l'ordonnance du 5 mars 1962 sur la protection des végétaux"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "916.21",
+    "unit": "footnote:2",
+    "text": "SR 916.20"
    }
   ]
  },
@@ -7296,6 +7420,31 @@
   ]
  },
  {
+  "id": "CT-1f290d139d",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "SZ 270.110 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The EGzSchKG preamble (wording of 27 October 1993, PDF checked) implements Art. 31 ff. of the Lugano Convention of 16 September 1988 (note 6, SR 0.275.11). Fedlex: the 1988 Convention is no longer in force (since 1 May 2011). For Switzerland it was replaced by the Lugano Convention of 30 October 2007 (SR 0.275.12, in force 1 January 2011), where recognition and enforcement are Art. 32 ff./38 ff. Footnote 2 ('Ingress in der Fassung vom 27. Oktober 1993') is an amendment-history note, not an intentional 'in der Fassung' reference to the treaty. Stale ingress label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SZ",
+    "sn": "270.110",
+    "unit": "Ingress",
+    "text": "in Ausführung der Art. 31 ff. des Lugano-Übereinkommens über die gerichtliche Zuständigkeit und die Vollstreckung gerichtlicher Entscheidungen in Zivil- und Handelssachen vom 16. September 1988,"
+   },
+   {
+    "source": "cantonal",
+    "canton": "SZ",
+    "sn": "270.110",
+    "unit": "footnote:6",
+    "text": "SR 0.275.11."
+   }
+  ]
+ },
+ {
   "id": "CT-017c39ccf5",
   "kind": "cantonalDanglingRef",
   "site": "SZ 312.420 § 37",
@@ -7802,6 +7951,24 @@
   ]
  },
  {
+  "id": "CT-bcdbe18b83",
+  "kind": "cantonalPredecessorAct",
+  "site": "SZ 711.111 Anhang Abs. 8",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "A note (**) in the annex table (PDF checked) refers, for the definition, to Art. 2 of the 'Verordnung vom 14. Juni 2002 über Fernmeldeanlagen (SR 784.101.2)'. That ordinance was replaced by the Ordinance of 25 November 2015 on telecommunications installations (FAV, SR 784.101.2, in force 13 June 2016), whose Art. 2 still contains the definitions. Stale label; the intended definition is easy to find.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SZ",
+    "sn": "711.111",
+    "unit": "Anhang Abs. 8",
+    "text": "Für die Begriffsbestimmung vergleiche Artikel 2 der Verordnung vom 14. Juni 2002 über Fernmeldeanlagen"
+   }
+  ]
+ },
+ {
   "id": "CT-d2d5b38c01",
   "kind": "cantonalRefToUnknownSr",
   "site": "SZ 711.111 § 3 Abs. 1",
@@ -8103,6 +8270,31 @@
   ]
  },
  {
+  "id": "CT-215f93965f",
+  "kind": "cantonalDanglingRef",
+  "site": "VD 142.91 Art. 3 al. 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Art. 3 al. 1 let. a of the 1996 detention concordat refers to the authorities competent under art. 13c LSEE. The official BLV note reads 'Actuellement loi fédérale du 16.12.2005 sur les étrangers (RS 142.20)', so it records that the LSEE has been replaced. The detector then looked for art. 13c in the LEI, where it does not exist. This is the same pattern as CT-228398f628 (art. 43 of the same concordat), which was ruled not an error.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "142.91",
+    "unit": "Art. 3 al. 1",
+    "text": "désignation des autorités administratives ou judiciaires compétentes au sens de l'article 13c LSEE"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "142.91",
+    "unit": "footnote:17d68e5d-19bd-4f24-9360-49e73fa37453",
+    "text": "Actuellement loi fédérale du 16.12.2005 sur les étrangers (RS 142.20)"
+   }
+  ]
+ },
+ {
   "id": "CT-228398f628",
   "kind": "cantonalDanglingRef",
   "site": "VD 142.91 Art. 43 al. 2",
@@ -8141,6 +8333,30 @@
     "sr": "831.40",
     "eid": "art_52_a",
     "text": "Für die Prüfung bestimmt die Vorsorgeeinrichtung eine Revisionsstelle sowie einen Experten für berufliche Vorsorge."
+   }
+  ]
+ },
+ {
+  "id": "CT-468450fd31",
+  "kind": "cantonalRefToInactive",
+  "site": "VD 172.55.1 Art. 5 al. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Item 40 of the fee tariff (version of 1.1.2026) charges CHF 100 for a 'décision sur recours jugé téméraire au sens de l'article 103, alinéa 4' LACI. Art. 103-104 LACI were repealed when the ATSG/LPGA took effect (1 January 2003). Today the objection procedure before the insurer is free of charge (art. 52 al. 3 LPGA), and costs for reckless conduct can only be imposed by the cantonal court (art. 61 let. fbis LPGA). The fee therefore rests on a repealed procedure, and it is doubtful that it can still be levied at all.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "172.55.1",
+    "unit": "Art. 5 al. 1",
+    "text": "Décision sur recours jugé téméraire au sens de l'article 103, alinéa 4, de la loi fédérale sur l'assurance-chômage du 25 juin 1982"
+   },
+   {
+    "source": "federal",
+    "sr": "830.1",
+    "eid": "art_52",
+    "text": "Das Einspracheverfahren ist kostenlos."
    }
   ]
  },
@@ -8195,6 +8411,30 @@
     "sn": "178.11.1",
     "unit": "Art. 17 al. 1",
     "text": "au sens de la loi fédérale du 19 décembre 2003 sur la signature électronique"
+   }
+  ]
+ },
+ {
+  "id": "CT-b1b15f0396",
+  "kind": "cantonalDanglingRef",
+  "site": "VD 211.02 Art. 17 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 17 ch. 3 CDPJ (version 1.3.2024) makes the legal service competent to bring the ex officio action for nullity of a registered partnership under 'art. 9, al. 2 LPart'. The LPart amendment of 14 June 2024 (in force 1 January 2025, AS 2024 590) rewrote art. 9 as a single paragraph listing the grounds. The ex officio action by the cantonal authority is now art. 9b al. 1 LPart. Stale article label; the intended rule is obvious.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "211.02",
+    "unit": "Art. 17 al. 1",
+    "text": "pour intenter d'office l'action en nullité de mariage ou de partenariat fondée sur une cause absolue (art. 106 CC ; art. 9, al. 2 LPart"
+   },
+   {
+    "source": "federal",
+    "sr": "211.231",
+    "eid": "art_9_b",
+    "text": "von Amtes wegen zu erheben"
    }
   ]
  },
@@ -8433,6 +8673,24 @@
   ]
  },
  {
+  "id": "CT-ce2bdfde31",
+  "kind": "cantonalRefToInactive",
+  "site": "VD 221.313 Art. 15 al. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 15 let. a (version 1.1.2011) makes the department competent to 'former opposition contre l'affermage complémentaire (art. 33, al. 4 LBFA)'. Art. 33-35 LBFA (control of additional leasing, Zupacht) were repealed with effect from 1 September 2008 (AS 2008 3589) without a replacement. The cantonal competence refers to a federal procedure that no longer exists, so letter a is dead letter.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "221.313",
+    "unit": "Art. 15 al. 1",
+    "text": "former opposition contre l'affermage complémentaire (art. 33, al. 4 LBFA"
+   }
+  ]
+ },
+ {
   "id": "CT-1dd6cd8a96",
   "kind": "cantonalPredecessorAct",
   "site": "VD 221.41 Ingress",
@@ -8525,6 +8783,30 @@
     "sn": "312.05",
     "unit": "Art. 7 al. 3",
     "text": "ainsi que les articles 2 et 3 de l'ordonnance du 4 mars 1996 sur les amendes d'ordre (OAO)"
+   }
+  ]
+ },
+ {
+  "id": "CT-e3710f27a5",
+  "kind": "cantonalRefToInactive",
+  "site": "VD 312.11 Art. 26 al. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 26 al. 3 (version 2.1.2011) gives the municipality powers over community service (TIG) by reference to art. 38 and 39 CP. Art. 37-39 CP were repealed by the sanctions reform with effect from 1 January 2018 (AS 2016 1249). TIG is now a form of execution of short custodial sentences, monetary penalties and fines under art. 79a CP. That article includes the warning and the execution of the original penalty after non-performance (art. 79a al. 6). The cantonal powers still make sense, but the article labels are stale.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "312.11",
+    "unit": "Art. 26 al. 3",
+    "text": "fixer les modalités de l'exécution du travail d'intérêt général (art. 38 CP"
+   },
+   {
+    "source": "federal",
+    "sr": "311.0",
+    "eid": "art_79_a",
+    "text": "in der Form von gemeinnütziger Arbeit vollzogen werden"
    }
   ]
  },
@@ -8685,6 +8967,31 @@
   ]
  },
  {
+  "id": "CT-c4ee5a7a0a",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 400.97 Art. 23 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 23 let. d of the Broye gymnasium convention (version 1.1.2024) names the 'ordonnance ... du 30 novembre 1998 sur la maturité professionnelle'. The BLV note silently names the BMV of 24.06.2009 (RS 412.103.1), without recording a replacement. That ordinance has itself been replaced by the Ordinance of 13 June 2025 on the federal vocational baccalaureate (OMPr, SR 412.103.1, in force 1 March 2026). Both the text and the footnote are now stale; the intended qualification is clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "400.97",
+    "unit": "Art. 23 al. 1",
+    "text": "la maturité professionnelle commerciale selon l'ordonnance de l'OFFT du 30 novembre 1998 sur la maturité professionnelle"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "400.97",
+    "unit": "footnote:14b150bc-3b4d-44a9-8b7e-bad8f8953023",
+    "text": "Ordonnance du 24.06.2009 sur la maturité professionnelle fédérale (RS 412.103.1)"
+   }
+  ]
+ },
+ {
   "id": "CT-84cae96363",
   "kind": "cantonalPredecessorAct",
   "site": "VD 412.12.1 Ingress",
@@ -8807,6 +9114,24 @@
     "sn": "414.11.1",
     "unit": "Art. 81 al. 1",
     "text": "selon l'Ordonnance fédérale du 15 février 1995 sur la reconnaissance des certificats de maturité gymnasiale"
+   }
+  ]
+ },
+ {
+  "id": "CT-ee3b52874a",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 414.11.4 Art. 2 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 2 let. e ch. 2 (version 1.1.2021) requires a maturity certificate recognised under the federal ordinance of 15 February 1995 (ORM, note: RS 413.11). That ordinance was replaced by the ORM of 28 June 2023 (SR 413.11, in force 1 August 2024). Certificates issued under the 1995 regime remain valid, but new certificates are recognised under the 2023 ordinance, so the reference is stale. The intended requirement (a Swiss-recognised gymnasial maturity) is clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "414.11.4",
+    "unit": "Art. 2 al. 1",
+    "text": "au sens de l'ordonnance fédérale du 15 février 1995 sur la reconnaissance des certificats de maturité gymnasiale"
    }
   ]
  },
@@ -9105,6 +9430,30 @@
   ]
  },
  {
+  "id": "CT-1186842e3f",
+  "kind": "cantonalDanglingRef",
+  "site": "VD 520.11 Art. 3 al. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 3 al. 3 let. i (version 1.3.2015) gives the department power over claims for damages and recourse actions 'prévues à l'article 67, alinéa 1 LPPCi'. The BLV note is garbled (it names the LPBC of 20.06.2014 with 'RS 520.1'). SR 520.1 is now the LPPCi of 20 December 2019 (in force 1 January 2021), whose art. 67 only lists protective installations. Liability and recourse are now in art. 78 ff. LPPCi, and art. 87 tells the cantons to designate the deciding authorities. Stale label, as in the earlier findings for this act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "520.11",
+    "unit": "Art. 3 al. 3",
+    "text": "statuer sur les demandes en dommages-intérêts et les actions récursoires prévues à l'article 67, alinéa 1 LPPCi"
+   },
+   {
+    "source": "federal",
+    "sr": "520.1",
+    "eid": "art_87",
+    "text": "Die Kantone bezeichnen die Behörden"
+   }
+  ]
+ },
+ {
   "id": "CT-368ba75421",
   "kind": "cantonalPredecessorAct",
   "site": "VD 520.11 Ingress",
@@ -9323,6 +9672,55 @@
     "sn": "721.01",
     "unit": "Art. 1 al. 1",
     "text": "et de l'ordonnance du 2 novembre 1994 sur l'aménagement des cours d'eau"
+   }
+  ]
+ },
+ {
+  "id": "CT-8fe89b0cdd",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "VD 721.01 Art. 27 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 27 al. 1 let. a (version 1.1.2026) applies federal expropriation law 'pour les cas visés par la loi fédérale sur la police des eaux' (note: law of 22.06.1877, RS 721.10). Fedlex shows that law as no longer in force; hydraulic engineering is governed by the LACE of 21 June 1991 (SR 721.100). Its art. 17 lets the cantons expropriate and declare the federal Expropriation Act applicable. Stale label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "721.01",
+    "unit": "Art. 27 al. 1",
+    "text": "pour les cas visés par la loi fédérale sur la police des eaux"
+   },
+   {
+    "source": "federal",
+    "sr": "721.100",
+    "eid": "art_17",
+    "text": "Die Kantone können in ihren Ausführungsvorschriften das Bundesgesetz vom 20. Juni 1930 über die Enteignung als anwendbar erklären."
+   }
+  ]
+ },
+ {
+  "id": "CT-aa5b9311f6",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "VD 721.01.1 Art. 5 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 5 let. d (version 1.1.2004) has the sector head monitor conditions of concessions 'fondées sur les lois sur la police des eaux'. The note points to the federal water police law of 22.06.1877 (RS 721.10), which Fedlex shows as no longer in force, replaced by the LACE of 21 June 1991 (SR 721.100). The plural wording probably also covers the cantonal law (BLV 721.01), but the footnote names only the repealed federal act. Stale footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "721.01.1",
+    "unit": "Art. 5 al. 1",
+    "text": "il veille au respect des conditions posées par l'Etat lors de l'octroi des concessions fondées sur les lois sur la police des eaux"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "721.01.1",
+    "unit": "footnote:5ab837a3-15eb-4db1-9b28-436cb6633c1f",
+    "text": "Loi fédérale du 22.06.1877 sur la police des eaux (RS 721.10)"
    }
   ]
  },
@@ -9945,6 +10343,31 @@
   ]
  },
  {
+  "id": "CT-c707c11a95",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "VD 800.01 Art. 100 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 100 let. a of the public health law (version 1.2.2025) defines the dentist's scope 'dans les limites fixées par le règlement des examens fédéraux'. The note reads 'Voir ordonnance du 19.11.1980 concernant les examens de médecin-dentiste (RS 811.112.3)'. That ordinance has been no longer in force since 31 December 2010. Dental training and examinations are now governed by the LPMéd (SR 811.11) and its examination ordinance (SR 811.113.3). The note points to, but does not record the repeal of, the old ordinance. Stale footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "800.01",
+    "unit": "Art. 100 al. 1",
+    "text": "dans les limites fixées par le règlement des examens fédéraux"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "800.01",
+    "unit": "footnote:e64862ee-77d7-479a-a140-b37ead8cfaf8",
+    "text": "Voir ordonnance du 19.11.1980 concernant les examens de médecin-dentiste (RS 811.112.3)"
+   }
+  ]
+ },
+ {
   "id": "CT-61f2729b39",
   "kind": "cantonalPredecessorAct",
   "site": "VD 811.01.1 Art. 50 al. 1",
@@ -10037,6 +10460,24 @@
     "sn": "812.05.1",
     "unit": "Ingress",
     "text": "vu l'ordonnance VII sur l'assurance-maladie concernant l'autorisation donnée aux laboratoires"
+   }
+  ]
+ },
+ {
+  "id": "CT-4619831d0a",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 813.11.1 Art. 1 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 let. a (version 1.1.2016) lists the 'ordonnance du 18 mai 2005 sur les produits chimiques (OChim - RS 813.11)' among the federal acts executed, and the note also names the 2005 ordinance. It was replaced by the OChim of 5 June 2015 (SR 813.11, in force 1 July 2015). Stale label; same pattern as CT-dcb7b18e38 (NE).",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "813.11.1",
+    "unit": "Art. 1 al. 1",
+    "text": "l'ordonnance du 18 mai 2005 sur les produits chimiques (OChim - RS 813.11)"
    }
   ]
  },
@@ -10139,6 +10580,56 @@
     "sn": "814.31",
     "unit": "Ingress",
     "text": "vu l'ordonnance générale, du 19 juin 1972 sur la protection des eaux"
+   }
+  ]
+ },
+ {
+  "id": "CT-b5afe15a1f",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 814.31.1 Art. 1 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 (version 1.1.2026) defines 'loi fédérale' as the federal law on water protection against pollution of 8 October 1971. The BLV note silently names the LEaux of 24.01.1991 (SR 814.20, in force 1 November 1992), without recording a replacement. The definition is stale; the intended current act is clear from the note. Knock-on errors in provisions that cite article numbers of the 'loi fédérale' are reported separately (e.g. CT-4f66728bdb).",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "814.31.1",
+    "unit": "Art. 1 al. 1",
+    "text": "la loi fédérale sur la protection des eaux contre la pollution, du 8 octobre 1971"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "814.31.1",
+    "unit": "footnote:aca1a334-66df-46f6-a767-dd36bc0ca536",
+    "text": "Loi fédérale du 24.01.1991 sur la protection des eaux (RS 814.20)"
+   }
+  ]
+ },
+ {
+  "id": "CT-479d0cad77",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 814.31.1 Art. 1 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The same definition article defines 'ordonnance générale' as the general water protection ordinance of 19 June 1972. The note silently names the OEaux of 28.10.1998 (SR 814.201, in force 1 January 1999), without recording a replacement. Stale definition; the intended current act is clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "814.31.1",
+    "unit": "Art. 1 al. 1",
+    "text": "l'ordonnance générale sur la protection des eaux, du 19 juin 1972"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "814.31.1",
+    "unit": "footnote:914dd0af-2c74-49f4-9398-cdef7b1b1048",
+    "text": "Ordonnance du 28.10.1998 sur la protection des eaux (RS 814.201)"
    }
   ]
  },
@@ -10873,6 +11364,30 @@
   ]
  },
  {
+  "id": "CT-011951fc29",
+  "kind": "cantonalRefToInactive",
+  "site": "VD 850.051.1 Art. 3d al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 3d al. 1 let. a (version 1.3.2026) requires a clean 'extrait de casier judiciaire destiné à des particuliers au sens de l'art. 371 du code pénal'. Art. 370 and 371 CP were repealed with effect from 23 January 2023 by the Criminal Records Act (LCJ, SR 330). The private extract is now art. 41 and 54 LCJ. Stale label; the intended document is unchanged in substance.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "850.051.1",
+    "unit": "Art. 3d al. 1",
+    "text": "son extrait de casier judiciaire destiné à des particuliers au sens de l'art. 371 du code pénal"
+   },
+   {
+    "source": "federal",
+    "sr": "330",
+    "eid": "art_54",
+    "text": "Jede Person kann bei der registerführenden Stelle einen sie betreffenden Privatauszug (Art. 41) anfordern."
+   }
+  ]
+ },
+ {
   "id": "CT-7dae1baaba",
   "kind": "cantonalRefToInactiveAct",
   "site": "VD 850.11.1 Art. 13 al. 1",
@@ -11107,6 +11622,24 @@
   ]
  },
  {
+  "id": "CT-337e4712dd",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "VD 914.01.3 Art. 29 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 29 let. b (version 22.4.2026) refers to 'régions menacées' meeting the criteria of the FOAG ordinance on investment aid and social measures in agriculture (OIMAS, note: RS 913.211). Fedlex: the OIMAS has been no longer in force since 1 January 2023, replaced together with the old OAS by the Ordinance of 2 November 2022 on structural improvements (OAS, SR 913.1). Stale reference, as is the ingress of this règlement (CT-26314a36f7).",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "914.01.3",
+    "unit": "Art. 29 al. 1",
+    "text": "les régions menacées répondant aux critères de l'ordonnance de l'Office fédéral de l'agriculture sur les aides à l'investissement et les mesures d'accompagnement social dans l'agriculture"
+   }
+  ]
+ },
+ {
   "id": "CT-c6fed9b4af",
   "kind": "cantonalDanglingRef",
   "site": "VD 914.01.3 Art. 32 al. 1",
@@ -11121,6 +11654,54 @@
     "sn": "914.01.3",
     "unit": "Art. 32 al. 1",
     "text": "au sens des article 93, alinéa 1, lettre c, et 107, alinéa 1, lettre d, de la loi fédérale sur l'agriculture"
+   }
+  ]
+ },
+ {
+  "id": "CT-d548a69340",
+  "kind": "cantonalRefToInactive",
+  "site": "VD 914.01.3 Art. 47 al. 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Art. 47 sits in Chapter IV, 'Dispositions transitoires et finales', Section I on reconversion aid. It gives the board competences for federal reconversion aid under art. 26-27 OMAS. Art. 19-27 OMAS (reconversion aid) applied only until 31 December 2019 (art. 33 OMAS) and are now repealed. Aid already granted still runs, and art. 28-29 OMAS (20-year restriction, repayment) remain in force. The cantonal provision deliberately keeps the old-law competences for these residual cases.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "914.01.3",
+    "unit": "Art. 47 al. 1",
+    "text": "En matière d'octroi d'aides fédérales à la reconversion professionnelle des agriculteurs, le conseil est compétent pour"
+   },
+   {
+    "source": "federal",
+    "sr": "914.11",
+    "eid": "art_33",
+    "text": "Die Geltungsdauer des 2. Abschnitts (Art. 19–30) wird bis zum 31. Dezember 2019 verlängert."
+   }
+  ]
+ },
+ {
+  "id": "CT-7c7ab83fe3",
+  "kind": "cantonalRefToInactive",
+  "site": "VD 914.01.3 Art. 49 al. 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Art. 49 is in the same transitional section on reconversion aid (Chapter IV, Section I). It covers payment of the aid (art. 27 al. 1 OMAS) and the 20-year control and repayment (art. 29 OMAS). Art. 19-27 OMAS lapsed after 31 December 2019, but art. 29 OMAS still governs the aid already granted. This is a deliberate transitional reference to old law.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "914.01.3",
+    "unit": "Art. 49 al. 1",
+    "text": "procéder au versement des aides en faveur des bénéficiaires (art. 27 al. 1 OMAS"
+   },
+   {
+    "source": "federal",
+    "sr": "914.11",
+    "eid": "art_29",
+    "text": "Erfolgt die Aufgabe der Bewirtschaftung des Betriebes"
    }
   ]
  },
@@ -11341,6 +11922,49 @@
   ]
  },
  {
+  "id": "CT-02ef42b094",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "VD 930.01.1 Art. 44 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 44 let. c (version 15.7.2024) exempts slot machines operated in casinos 'au sens de la législation fédérale sur les jeux de hasard', with a note to the LMJ of 18.12.1998 (RS 935.52). The LMJ was repealed on 1 January 2019 and replaced by the Federal Act of 29 September 2017 on gambling (LJAr, SR 935.51). The wording is generic, so only the footnote is stale (same pattern as CT-89be3e2754).",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "930.01.1",
+    "unit": "Art. 44 al. 1",
+    "text": "exploités dans les maisons de jeu au sens de la législation fédérale sur les jeux de hasard"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "930.01.1",
+    "unit": "footnote:c0834799-af47-4b66-954f-9e685cf6a5a8",
+    "text": "Loi fédérale du 18.12.1998 sur les jeux de hasard et les maisons de jeu (RS 935.52)"
+   }
+  ]
+ },
+ {
+  "id": "CT-74e2c559ba",
+  "kind": "cantonalRefToInactiveAct",
+  "site": "VD 935.31.3 Art. 6 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 6 let. d (version 1.1.2016) makes delegation to communes conditional on staff able to carry out the checks required by the federal 'Ordonnance son et laser' (note: ordinance of 24.01.1996, RS 814.49). That ordinance was replaced by the SLV of 28 February 2007, which was in turn repealed on 1 June 2019 and replaced by the O-LRNIS of 27 February 2019 (SR 814.711). Stale label; the intended noise checks at events are clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "935.31.3",
+    "unit": "Art. 6 al. 1",
+    "text": "les contrôles imposés par l'ordonnance fédérale sur la protection contre les nuisances sonores et les rayons laser"
+   }
+  ]
+ },
+ {
   "id": "CT-786d50c876",
   "kind": "cantonalRefToInactiveAct",
   "site": "VD 935.95 Art. 23 al. 2",
@@ -11379,6 +12003,49 @@
   ]
  },
  {
+  "id": "CT-dbef3424ae",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 963.11 Art. 10 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 10 let. d (version 1.1.2009) reserves employers' obligations under the 'lois fédérales du 13 juin 1911 sur l'assurance maladie et accidents (LAMA)'. The LAMA was replaced for accidents by the LAA of 20 March 1981 (SR 832.20, from 1984) and for sickness by the LAMal of 18 March 1994 (SR 832.10, from 1996). The BLV note silently names the LAMal, although employers' prevention duties are now mainly in the LAA (art. 82). This is a general reservation of federal law, so the stale label does not change the rule.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "963.11",
+    "unit": "Art. 10 al. 1",
+    "text": "les obligations des employeurs (lois fédérales du 13 juin 1911 sur l'assurance maladie et accidents (LAMA"
+   }
+  ]
+ },
+ {
+  "id": "CT-667840c263",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 963.11 Art. 10 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The same reservation (let. f) cites the federal explosives ordinance of 26 March 1980. That ordinance was replaced by the Explosives Ordinance of 27 November 2000 (OExpl, SR 941.411, in force 1 February 2001). The BLV note instead names the ordinance of 27.06.1984 on the use of explosives by the police (RS 941.413), which is in force but is not the act meant. Both the text and the footnote are off. As a general reservation of federal law, it does not change the rule.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "963.11",
+    "unit": "Art. 10 al. 1",
+    "text": "les explosifs (loi fédérale du 25 mars 1977"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "963.11",
+    "unit": "footnote:f47d8404-ef65-480a-8801-78e46ea9a036",
+    "text": "Ordonnance du 27.06.1984 sur l'emploi de matières explosives par la police (RS 941.413)"
+   }
+  ]
+ },
+ {
   "id": "CT-dc57c87979",
   "kind": "cantonalRefToInactiveAct",
   "site": "VD 963.11 Art. 3 al. 2",
@@ -11387,6 +12054,31 @@
   "fixed_in_newer_version": false,
   "note": "Art. 3 al. 2 refers generically to technical norms 'admises par les autorités fédérales'. The BLV note itself records the repeal: 'Anciennement ordonnance du 21.08.1962 … (RS 720.1), abrogé par art.32 de l'ordonnance du 11.12.2000 entré en vigueur le 01.02.2001'. The text does not depend on the repealed ordinance, and the footnote documents its repeal.",
   "quotes": []
+ },
+ {
+  "id": "CT-cd3bcc0f29",
+  "kind": "cantonalPredecessorAct",
+  "site": "VD 963.41 Art. 6a al. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 6a al. 2 ch. 4 (version 1.3.2026) refers to work vehicles 'au sens de l'ordonnance du Conseil fédéral sur la construction et l'équipement des véhicules routiers du 27 août 1969'. That ordinance (OCE) was replaced by the OETV of 19 June 1995 (SR 741.41, in force 1 October 1995). The BLV note silently names the OETV, which still defines work motor vehicles. Stale label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "963.41",
+    "unit": "Art. 6a al. 2",
+    "text": "au sens de l'ordonnance du Conseil fédéral sur la construction et l'équipement des véhicules routiers du 27 août 1969"
+   },
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "963.41",
+    "unit": "footnote:7003db88-d5cf-434b-8afc-9d096c9840bd",
+    "text": "Ordonnance du 19.06.1995 concernant les exigences techniques requises pour les véhicules routiers (RS 741.41)"
+   }
+  ]
  },
  {
   "id": "CT-e928ac3d6a",
@@ -12358,6 +13050,30 @@
     "sn": "704.12",
     "unit": "§ 20 Abs. 1",
     "text": "einen Mutationsplan und eine Mutationstabelle gemäss Art. 66 TVAV"
+   }
+  ]
+ },
+ {
+  "id": "CT-b2b21f087b",
+  "kind": "cantonalRefToInactive",
+  "site": "ZH 704.12 § 35",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "§ 35 KVAV (2012, as in the PDF of 1.1.18) has the survey authority fix the reference system 'gemäss Art. 57 Abs. 2 VAV'. Art. 57 Abs. 2 VAV, a transitional provision of the amendment of 21 May 2008, was repealed with effect from 1 January 2024 (AS 2023 529). The reference frame of geodata is now governed by Art. 4 GeoIV (SR 510.620) together with its transitional periods. The § 35 delegation is spent or stale; minor.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "704.12",
+    "unit": "§ 35",
+    "text": "Die Vermessungsaufsicht legt das Lagebezugssystem gemäss Art. 57 Abs. 2 VAV fest."
+   },
+   {
+    "source": "federal",
+    "sr": "510.620",
+    "eid": "art_4",
+    "text": "Der Lagebezug der Geobasisdaten richtet sich"
    }
   ]
  },
