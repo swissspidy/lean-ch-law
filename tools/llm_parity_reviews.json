@@ -2,6 +2,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 142.312 Art. 18 Abs. 1",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "substantive",
   "origin": "enacted",
@@ -11,6 +12,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 142.312 Art. 74 Abs. 3",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "substantive",
   "origin": "enacted",
@@ -20,6 +22,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 142.312 Art. 50 Abs. 2",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
@@ -29,6 +32,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 142.312 Art. 68 Abs. 6",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
@@ -38,6 +42,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 142.312 Art. 30a Abs. 1",
+  "odd_language": "FR",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
@@ -47,6 +52,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 232.14 Art. 40e Abs. 6",
+  "odd_language": "FR",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
@@ -56,6 +62,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 232.14 Art. 50a Abs. 4",
+  "odd_language": "DE",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "sr_consolidation",
@@ -65,6 +72,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 232.14 Art. 8a Abs. 2",
+  "odd_language": "IT",
   "verdict": "known",
   "significance": "none",
   "rechecked": false,
@@ -73,6 +81,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 232.14 Art. 86k Abs. 1",
+  "odd_language": "unclear",
   "verdict": "false_positive",
   "significance": "none",
   "rechecked": false,
@@ -81,6 +90,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 232.14 Art. 86l Abs. 1",
+  "odd_language": "unclear",
   "verdict": "false_positive",
   "significance": "none",
   "rechecked": false,
@@ -89,6 +99,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 747.301 Art. 20 Abs. 3",
+  "odd_language": "FR",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "unverified",
@@ -98,6 +109,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 747.301 annex_III/lvl_u1/lvl_A/lvl_I Art. 1 Abs. 1",
+  "odd_language": "FR",
   "verdict": "confirmed",
   "significance": "editorial",
   "origin": "unverified",
@@ -107,6 +119,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 951.311 Art. 126l Abs. 3",
+  "odd_language": "FR",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
@@ -116,6 +129,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 951.311 Art. 7",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "sr_consolidation",
@@ -125,6 +139,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 951.311 Art. 41 Abs. 2ter",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
@@ -134,6 +149,7 @@
  {
   "kind": "trilingualMeaningDivergence",
   "site": "SR 951.311 Art. 74 Abs. 2",
+  "odd_language": "IT",
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",

@@ -17,7 +17,8 @@
    "explanation": "The Italian text gives a six-month window for self-departure to obtain return of seized assets, while DE and FR say seven months (and IT Abs. 2 says sette mesi).",
    "confidence": "high"
   },
-  "also_detector": false,
+  "also_detector": true,
+  "detector_same_article": true,
   "review": {
    "verdict": "confirmed",
    "significance": "substantive",
@@ -42,7 +43,8 @@
    "explanation": "DE and IT require a final (rechtskräftig / passata in giudicato) expulsion decision, and Abs. 2 a final cantonal decision; FR uses 'exécutoire' (enforceable) in both places, a different legal status.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -62,7 +64,8 @@
    "explanation": "DE and IT require a final (rechtskräftig / passata in giudicato) non-entry decision; FR says 'exécutoire' (enforceable), a different legal status. The same FR wording recurs in Art. 24.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -83,6 +86,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -107,7 +111,8 @@
    "explanation": "The flat-rate reimbursement for fingerprinting is CHF 40 in DE and IT but CHF 35 in FR.",
    "confidence": "high"
   },
-  "also_detector": true
+  "also_detector": true,
+  "detector_same_article": true
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -127,7 +132,8 @@
    "explanation": "DE and IT exclude planning (Projektierung/progettazione) costs for housing without an SEM guarantee; FR refers to the execution (mise à exécution) of the project, which covers a different category of costs.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -148,6 +154,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -172,7 +179,8 @@
    "explanation": "In FR, item (c) (medical and dental care) is merged into item (b) with a stray 'etc.', so the enumeration is garbled and the open-ended 'etc.' could be read as implying further items.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -193,6 +201,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -218,6 +227,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "substantive",
@@ -242,7 +252,8 @@
    "explanation": "DE and FR bar a partial waiver until the EPO has finally decided on an opposition, a limitation or a revocation. The IT version mentions only the opposition, so the limitation and revocation procedures are dropped.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -262,7 +273,8 @@
    "explanation": "The DE and IT versions cross-refer to Art. 112a EPC for the petition for review, while the FR version cites Art. 112bis EPC. The cross-reference differs between languages.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -282,7 +294,8 @@
    "explanation": "The Italian text speaks of 'rivendicazioni' (patent claims), whereas the German and French texts speak of requests (Anträge / requêtes). Read literally, the Italian version would make the exemption from a domicile of notification apply to claim filings, which is a different meaning.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -302,7 +315,8 @@
    "explanation": "The German and Italian texts exclude inventions that offend the dignity of creation (Würde der Kreatur / dignità della creatura). The French text refers instead to the integrity of living organisms, a different concept that changes the scope of the public-order exclusion.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -323,6 +337,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -348,6 +363,7 @@
    "confidence": "medium"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -372,7 +388,8 @@
    "explanation": "The German text links the three conditions cumulatively with 'und'. The French and Italian texts replace the link and item c with a stray 'etc.' / 'ec.', which obscures whether the conditions are cumulative. Probably a typesetting artifact.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -392,7 +409,8 @@
    "explanation": "The German and Italian texts refer to final judgments (rechtskräftig / passate in giudicato). The French text refers to enforceable judgments (exécutoires), a different legal concept.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -413,6 +431,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "false_positive",
    "significance": "none",
@@ -438,6 +457,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "false_positive",
    "significance": "none",
@@ -463,6 +483,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "known",
    "significance": "none",
@@ -487,7 +508,8 @@
    "explanation": "DE and FR set a window of less than three months before entry into force. The IT wording ('before three months have elapsed since entry into force') points to a window after entry into force, which reverses the time bound.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -508,6 +530,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -532,7 +555,8 @@
    "explanation": "The German text sets the earliest date for the public hearing at 10 days after the summons, while the French and Italian texts both require at least 30 days.",
    "confidence": "high"
   },
-  "also_detector": true
+  "also_detector": true,
+  "detector_same_article": true
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -553,6 +577,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "editorial",
@@ -577,7 +602,8 @@
    "explanation": "The German and Italian texts refer to the range of articles 84 to 87 of the KUVG/LAMI, while the French text refers only to articles 84 and 87, which could be read as excluding articles 85 and 86. Probably a range rendered as two separate articles, so confidence is low.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": true,
+  "detector_same_article": true
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -597,7 +623,8 @@
    "explanation": "German requires representatives to show the current approved drug information to the professional (vorlegen), whereas French and Italian only require it to be kept available. This may be a translation nuance, but the scope of the duty differs slightly.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -617,7 +644,8 @@
    "explanation": "The French version says the advertising copy must be kept for six months at least, adding 'au moins'. The German and Italian versions give a fixed six-month period with no minimum wording. Likely a stylistic difference, but it touches the retention duration.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -637,7 +665,8 @@
    "explanation": "The definition criterion is stated as a fact in German and Italian ('is added'/'viene aggiunto'), but the French 'peut être ajouté' is modal ('can be added'). This is a minor difference in how the definitional criterion reads.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -657,7 +686,8 @@
    "explanation": "The DE ('erwerbslos', unemployed) and IT ('senza attività lucrativa', without gainful activity) conditions are close, but the FR 'sans revenu' (without income) is a different and stricter test that could exclude people who are not employed but have some income.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -677,7 +707,8 @@
    "explanation": "DE and FR apply the penal provisions Art. 87 to 91 AHVG (a range). The IT version reads 'articoli 87 e 91', which names only Art. 87 and Art. 91 and drops Art. 88 to 90.",
    "confidence": "high"
   },
-  "also_detector": true
+  "also_detector": true,
+  "detector_same_article": true
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -697,7 +728,8 @@
    "explanation": "The German text of Art. 6 stops after paragraph 5; it has no paragraph 6 (SNB may charge a fee for extraordinary work on damaged coins, deducted from the refund) and no paragraph 7 (disputes decided by the Federal Finance Administration). Both paragraphs are present in the French and Italian versions, so a German reader would miss these rules.",
    "confidence": "high"
   },
-  "also_detector": true
+  "also_detector": true,
+  "detector_same_article": true
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -717,7 +749,8 @@
    "explanation": "The DE and FR versions describe the criterion as limited marketability or tradability ('négociables'), whereas the IT 'limitato impatto sul mercato' (limited market impact) describes a different concept; the IT wording is probably a loose translation but could mislead on the scope of the notice-period option.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -737,7 +770,8 @@
    "explanation": "The DE and FR versions set a cap of CHF 20 million on the required own-share holdings ('höchstens' / 'au plus'), while the IT version says 'ma almeno' (but at least), turning the cap into a minimum.",
    "confidence": "high"
   },
-  "also_detector": true
+  "also_detector": true,
+  "detector_same_article": true
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -758,6 +792,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -782,7 +817,8 @@
    "explanation": "The FR version adds a cross-reference to arts. 107 to 107d, which are empty in all three languages (apparently repealed); the DE and IT versions contain no such reference, so a reader could be pointed to provisions that have no text.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -803,6 +839,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -828,6 +865,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -852,7 +890,8 @@
    "explanation": "The Italian renders the target funds (Zielfonds / fonds cibles) as 'fondi strategici' (strategic funds), a term that suggests a different category of fund. The same term is used in arts. 31, 73 and 73a. Terminology choice rather than a clear substantive divergence, so low confidence.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -872,7 +911,8 @@
    "explanation": "The Italian cross-reference has a stray letter 'd' after article 53, which reads as a sub-article that the German and French texts do not cite. Probably a typo, but the reference is different in form.",
    "confidence": "low"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -892,7 +932,8 @@
    "explanation": "German and French limit the derivatives of a feeder fund to hedging (Absicherung / couverture). The Italian 'a fini di garanzia' means collateral or security purposes, which is a different permitted use.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -913,6 +954,7 @@
    "confidence": "high"
   },
   "also_detector": false,
+  "detector_same_article": false,
   "review": {
    "verdict": "confirmed",
    "significance": "minor",
@@ -937,6 +979,7 @@
    "explanation": "The German and French say the prospectus must explain whether derivatives are used to hedge investment positions. The Italian says they are used as a guarantee of investment 'rubriche' (headings or entries), which is a different and unclear object of the purpose.",
    "confidence": "medium"
   },
-  "also_detector": false
+  "also_detector": false,
+  "detector_same_article": false
  }
 ]

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import re
+import sys
+import types
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -58,6 +60,39 @@ def test_single_paragraph_is_the_article():
     fr = _doc('<article eId="art_14"><num>Art. 14</num><paragraph eId="art_14/para">'
               '<content><p>Texte.</p></content></paragraph></article>')
     assert set(lp.units_of(de)) == set(lp.units_of(fr)) == {"art_14"}
+
+
+def test_paragraph_split_is_the_same_in_every_language():
+    # DE has two paragraphs, FR one (numbered), IT none: all three use paragraph units, and the FR and
+    # IT text is set beside DE paragraph 1, not left as an article unit that DE does not have.
+    de = _doc(_art("art_6", "Art. 6", [("1", "Eins."), ("2", "Zwei.")]))
+    fr = _doc(_art("art_6", "Art. 6", [("1", "Un.")]))
+    it = _doc('<article eId="art_6"><num>Art. 6</num><content><p>Uno.</p></content></article>')
+    units = {u["unit"]: u for u in lp.align({"de": de, "fr": fr, "it": it})}
+    assert set(units) == {"art_6/para_1", "art_6/para_2"}
+    assert units["art_6/para_1"]["text"] == {"de": "1 Eins.", "fr": "1 Un.", "it": "Uno."}
+    assert units["art_6/para_2"]["text"]["fr"] is None and units["art_6/para_2"]["text"]["it"] is None
+
+
+def test_unsplit_articles_stay_whole_in_every_language():
+    de = _doc(_art("art_14", "Art. 14", [("1", "Text.")]))
+    fr = _doc('<article eId="art_14"><num>Art. 14</num><content><p>Texte.</p></content></article>')
+    assert [u["unit"] for u in lp.align({"de": de, "fr": fr, "it": de})] == ["art_14"]
+
+
+def test_ensure_xml_always_checks_the_cache(monkeypatch, tmp_path):
+    # An existing file is not trusted by its path: download_one checks its URL marker every time.
+    import fetch_fedlex
+    calls = []
+    monkeypatch.setattr(lp, "DATA", tmp_path)
+    for lang in lp.LANGS:
+        (tmp_path / "xml" / lang).mkdir(parents=True)
+        lp.xml_path("1.1", lang).write_text("<old/>")
+    monkeypatch.setattr(fetch_fedlex, "download_one",
+                        lambda url, dest: (calls.append(url), (dest.name, url != "u-it", "x"))[1])
+    act = {"xml": {lang: f"u-{lang}" for lang in lp.LANGS}}
+    assert lp.ensure_xml("1.1", act) is None  # IT fails: the act is skipped, not read from the old file
+    assert calls == ["u-de", "u-fr", "u-it"]
 
 
 def test_list_items_keep_their_letters_apart():
@@ -152,7 +187,7 @@ def test_merge_unions_runs_keeps_most_confident_and_attaches_reviews(tmp_path):
     faults.write_text(json.dumps([{"kind": "trilingualNumMismatch", "family": "trilingual", "sr": "1.1",
                                    "art_eid": "art_9"}]))
     reviews = tmp_path / "reviews.json"
-    reviews.write_text(json.dumps([{"site": "SR 1.1 Art. 5 Abs. 3", "verdict": "confirmed",
+    reviews.write_text(json.dumps([{"site": "SR 1.1 Art. 5 Abs. 3", "odd_language": "FR", "verdict": "confirmed",
                                     "significance": "minor", "note": "n"}]))
     out = tmp_path / "out.json"
     merged = lp.merge([_row("art_5/para_3", "low", 1), _row("art_5/para_3", "high", 2),
@@ -163,6 +198,144 @@ def test_merge_unions_runs_keeps_most_confident_and_attaches_reviews(tmp_path):
     assert a["review"]["verdict"] == "confirmed" and a["also_detector"] is False
     assert by_site["SR 1.1 Art. 9 Abs. 1"]["also_detector"] is True
     assert json.loads(out.read_text()) == merged
+
+
+def test_merge_canonicalises_confidence_and_skips_invalid_rows(tmp_path):
+    rows = [_row("art_5/para_3", "High", 1), _row("art_5/para_3", "LOW", 2), _row("art_6", "certain", 1),
+            {**_row("art_7", "high", 1), "odd_language": "fr"}]
+    merged = lp.merge(rows, tmp_path / "none.json", tmp_path / "none.json", tmp_path / "out.json")
+    assert [(c["unit"], c["llm"]["confidence"], c["llm"]["odd_language"]) for c in merged] == \
+        [("art_5/para_3", "high", "FR"), ("art_7", "high", "FR")]
+
+
+def test_merge_matches_detector_by_paragraph_and_full_eid(tmp_path):
+    faults = tmp_path / "faults.json"
+    faults.write_text(json.dumps([
+        {"kind": "trilingualNumMismatch", "sr": "1.1", "art_eid": "art_9", "site": "SR 1.1 Art. 9 (2/b)"},
+        {"kind": "trilingualRefMismatch", "sr": "1.1", "art_eid": "annex_III/lvl_u1/art_6",
+         "site": "SR 1.1 Art. 6 [annex_III/lvl_u1]"},
+        {"kind": "trilingualRefMismatch", "sr": "1.1", "art_eid": "art_6", "site": "SR 1.1 Art. 6 (1)"},
+    ]))
+    merged = lp.merge([_row("art_9/para_1", "high", 1), _row("art_9/para_2", "high", 1),
+                       _row("annex_III/lvl_u1/art_6/para_2", "low", 1), _row("annex_IV/art_6/para_1", "low", 1)],
+                      faults, tmp_path / "none.json", tmp_path / "out.json")
+    flags = {c["unit"]: (c["also_detector"], c["detector_same_article"]) for c in merged}
+    assert flags == {"art_9/para_1": (False, True), "art_9/para_2": (True, True),
+                     "annex_III/lvl_u1/art_6/para_2": (True, True), "annex_IV/art_6/para_1": (False, False)}
+
+
+def test_review_of_another_claim_is_only_a_site_note(tmp_path):
+    reviews = tmp_path / "reviews.json"
+    reviews.write_text(json.dumps([{"site": "SR 1.1 Art. 5 Abs. 3", "odd_language": "IT", "verdict": "confirmed",
+                                    "significance": "minor", "note": "n"}]))
+    (c,) = lp.merge([_row("art_5/para_3", "high", 1)], tmp_path / "none.json", reviews, tmp_path / "out.json")
+    assert "review" not in c
+    assert c["site_review"]["verdict"] == "confirmed" and c["site_review"]["reviewed_odd_language"] == "IT"
+
+
+def test_clean_finding_rejects_units_outside_the_chunk():
+    chunk = "# SR 1.1: T (part 1 of 1)\n\n## art_5/para_3 (Art. 5 Abs. 3)\n[DE] x"
+    f = _row("art_5/para_3", "Medium", 1)
+    assert lp.clean_finding(f, chunk)["confidence"] == "medium"
+    assert lp.clean_finding({**f, "unit": "art_5/para_4"}, chunk) is None
+    assert lp.clean_finding({**f, "unit": "art_5/para"}, chunk) is None
+
+
+# --- submit / collect without the API -------------------------------------------------------------
+
+class _FakeBatches:
+    def __init__(self, fail_on=None):
+        self.created, self.fail_on, self.outputs = [], fail_on, {}
+
+    def create(self, requests):
+        if self.fail_on is not None and len(self.created) == self.fail_on:
+            self.fail_on = None
+            raise RuntimeError("API down")
+        self.created.append([r["custom_id"] for r in requests])
+        return types.SimpleNamespace(id=f"b{len(self.created)}")
+
+    def retrieve(self, bid):
+        return types.SimpleNamespace(processing_status="ended")
+
+    def results(self, bid):
+        for cid in self.created[int(bid[1:]) - 1]:
+            out = self.outputs.get(cid)
+            if out is None:
+                yield types.SimpleNamespace(custom_id=cid, result=types.SimpleNamespace(type="errored"))
+                continue
+            msg = types.SimpleNamespace(stop_reason="end_turn",
+                                        content=[types.SimpleNamespace(type="text", text=json.dumps(out))])
+            yield types.SimpleNamespace(custom_id=cid, result=types.SimpleNamespace(type="succeeded", message=msg))
+
+
+@pytest.fixture
+def api(monkeypatch, tmp_path):
+    """Work files in tmp_path, a fake anthropic package and a fake batches endpoint."""
+    for name, val in {"WORK": tmp_path, "CHUNKS": tmp_path / "chunks.jsonl", "BATCHES": tmp_path / "batches.json",
+                      "RAW": tmp_path / "raw.jsonl", "COVERAGE": tmp_path / "coverage.json"}.items():
+        monkeypatch.setattr(lp, name, val)
+    fake = types.ModuleType("anthropic")
+    mods = {"anthropic": fake, "anthropic.types": types.ModuleType("t"),
+            "anthropic.types.messages": types.ModuleType("m"),
+            "anthropic.types.message_create_params": types.SimpleNamespace(MessageCreateParamsNonStreaming=dict),
+            "anthropic.types.messages.batch_create_params": types.SimpleNamespace(
+                Request=lambda **kw: kw)}
+    for k, v in mods.items():
+        monkeypatch.setitem(sys.modules, k, v)
+    batches = _FakeBatches()
+    monkeypatch.setattr(lp, "client_batches", lambda _mod: batches)
+    merged = []
+    monkeypatch.setattr(lp, "merge", lambda rows: merged.append(rows))
+    chunks = [{"id": f"1.1#{i}", "sr": "1.1", "part": i, "parts": 3,
+               "text": f"# SR 1.1: T (part {i} of 3)\n\n## art_{i} (Art. {i})\n[DE] x"} for i in (1, 2, 3)]
+    lp.CHUNKS.write_text("".join(json.dumps(c) + "\n" for c in chunks))
+    return types.SimpleNamespace(batches=batches, merged=merged)
+
+
+def _args(**kw):
+    base = {"model": lp.MODEL, "effort": "medium", "runs": 1, "batch_size": 1, "retry_failed": False, "poll": 0}
+    return types.SimpleNamespace(**{**base, **kw})
+
+
+def test_submit_checkpoints_each_batch_and_resumes(api):
+    api.batches.fail_on = 1  # the second batch fails after the first was accepted
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())
+    meta = json.loads(lp.BATCHES.read_text())
+    assert meta["complete"] is False and [b["id"] for b in meta["batches"]] == ["b1"]
+    with pytest.raises(SystemExit):
+        lp.cmd_submit(_args(runs=2))  # a resume must use the same settings
+    lp.cmd_submit(_args())
+    meta = json.loads(lp.BATCHES.read_text())
+    sent = [cid for b in api.batches.created for cid in b]
+    assert meta["complete"] is True and len(sent) == len(set(sent)) == 3
+    with pytest.raises(SystemExit):
+        lp.cmd_submit(_args())  # not collected yet
+
+
+def _finding(i):
+    return {"unit": f"art_{i}", "kind": "omission", "odd_language": "IT", "quote_de": "d", "quote_fr": "f",
+            "quote_it": "i", "explanation": "e", "confidence": "high"}
+
+
+def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
+    lp.cmd_submit(_args(batch_size=10))
+    cids = api.batches.created[0]
+    api.batches.outputs = {cids[0]: {"findings": [_finding(1), _finding(2)]}, cids[1]: {"findings": []}}
+    lp.cmd_collect(_args())
+    cov = json.loads(lp.COVERAGE.read_text())
+    assert cov == {"1.1#1|1": "ok", "1.1#2|1": "ok", "1.1#3|1": "errored"}
+    assert [r["unit"] for r in api.merged[-1]] == ["art_1"]  # art_2 is not in chunk 1: dropped
+    assert lp.report_coverage(cov) == 1
+
+    lp.cmd_submit(_args(retry_failed=True, batch_size=10))
+    assert api.batches.created[-1] == [lp.custom_id("1.1#3", 1)]
+    api.batches.outputs = {lp.custom_id("1.1#3", 1): {"findings": [_finding(3)]}}
+    lp.cmd_collect(_args())
+    assert set(json.loads(lp.COVERAGE.read_text()).values()) == {"ok"}
+    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_3"]
+    lp.cmd_submit(_args(retry_failed=True))  # nothing left to send
+    assert len(api.batches.created) == 2
 
 
 # The same vocabulary as tools/hand_reviews.json.
@@ -183,9 +356,11 @@ def test_reviews_are_well_formed_and_match_candidates():
         # Where a confirmed divergence sits: the binding AS/RO/RU text, only Fedlex's consolidated SR
         # text, or not traceable (the original publication is not digitised).
         assert (rv.get("origin") in {"enacted", "sr_consolidation", "unverified"}) == (rv["verdict"] == "confirmed")
+        assert rv["odd_language"] in {"DE", "FR", "IT", "unclear"}
         assert rv["site"] in sites, rv["site"]
         assert rv["site"] not in seen
         seen.add(rv["site"])
     for c in results:
         if c["site"] in seen:
+            # The candidate still makes the claim that was reviewed, so the verdict applies to it.
             assert c["review"]["verdict"] == next(r["verdict"] for r in reviews if r["site"] == c["site"])

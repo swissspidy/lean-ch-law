@@ -47,6 +47,7 @@ WORK = DATA / "llm_parity"
 CHUNKS = WORK / "chunks.jsonl"
 BATCHES = WORK / "batches.json"
 RAW = WORK / "raw.jsonl"
+COVERAGE = WORK / "coverage.json"
 RESULTS = ROOT / "results" / "llm_parity.json"
 REVIEWS = ROOT / "tools" / "llm_parity_reviews.json"
 FAULTS = ROOT / "results" / "faults.json"
@@ -191,17 +192,14 @@ def _num_id(prefix: str, label: str) -> str | None:
     return f"{prefix}_{m.group(1)}" + (f"_{suffix.lower()}" if suffix else "")
 
 
-def units_of(root: ET.Element) -> dict[str, tuple[str, str]]:
-    """Map unit id -> (label, text) for one language version of an act.
+def _articles(root: ET.Element):
+    """Yield (base id, label, article element) for each article with an eId, in document order.
 
-    Units are the paragraphs of each article (art_5/para_3), the article text where an article has no
-    paragraphs or only one (art_5), and the article heading (art_5/heading). Ids are the XML eIds,
-    which Fedlex keeps the same across the languages. Where an eId repeats within one language (SR
-    232.14: the FR and IT XML give Art. 86l the eId of Art. 86k), the later article is keyed by its
-    printed number instead; the printed number is not used otherwise, because the markup sometimes
-    splits it (IT SR 142.312: "Art. 24" in the number, "a" in the heading).
+    The base id is the XML eId, which Fedlex keeps the same across the languages. Where an eId repeats
+    within one language (SR 232.14: the FR and IT XML give Art. 86l the eId of Art. 86k), the later
+    article is keyed by its printed number instead; the printed number is not used otherwise, because
+    the markup sometimes splits it (IT SR 142.312: "Art. 24" in the number, "a" in the heading).
     """
-    units: dict[str, tuple[str, str]] = {}
     seen: set[str] = set()
     for art in root.iter(NS + "article"):
         eid = art.get("eId")
@@ -215,13 +213,40 @@ def units_of(root: ET.Element) -> dict[str, tuple[str, str]]:
             if alt:
                 base = f"{head_eid}/{alt}" if head_eid else alt
         seen.add(eid)
+        yield base, label, art
+
+
+def _paragraphs(art: ET.Element) -> list[ET.Element]:
+    return [p for p in art.findall(NS + "paragraph") if p.get("eId")]
+
+
+def split_articles(root: ET.Element) -> set[str]:
+    """Base ids of the articles that have more than one paragraph in this language version."""
+    return {base for base, _, art in _articles(root) if len(_paragraphs(art)) > 1}
+
+
+def units_of(root: ET.Element, split: set[str] | None = None) -> dict[str, tuple[str, str]]:
+    """Map unit id -> (label, text) for one language version of an act.
+
+    Units are the paragraphs of each article (art_5/para_3), the article text where an article is not
+    split into paragraphs (art_5), and the article heading (art_5/heading). `split` names the articles
+    to split; `align` passes the articles that have several paragraphs in any language, so that every
+    language uses the same units. Without it, an article is split where this version has several
+    paragraphs. Where an article is split but this version has at most one paragraph, its whole text
+    is that paragraph's unit (the paragraph's own eId, or para_1 where it has none), so it is set
+    beside the first paragraph of the other versions and the others show as missing in it.
+    """
+    if split is None:
+        split = split_articles(root)
+    units: dict[str, tuple[str, str]] = {}
+    for base, label, art in _articles(root):
         head = art.find(NS + "heading")
         if head is not None:
             t = element_text(head)
             if t:
                 units[f"{base}/heading"] = (label, t)
-        paras = [p for p in art.findall(NS + "paragraph") if p.get("eId")]
-        if len(paras) > 1:
+        paras = _paragraphs(art)
+        if base in split and len(paras) > 1:
             for p in paras:
                 t = element_text(p)
                 if not t:
@@ -230,18 +255,26 @@ def units_of(root: ET.Element) -> dict[str, tuple[str, str]]:
                 pnum = element_text(num) if num is not None else ""
                 pid = p.get("eId").rpartition("/")[2]
                 units[f"{base}/{pid}"] = (f"{label} Abs. {pnum}" if pnum else label, t)
+            continue
+        # One paragraph (numbered or not, which differs between languages) is the article itself.
+        body = [c for c in art if c.tag not in (NS + "num", NS + "heading")]
+        t = norm_ws(" ".join(element_text(c) for c in body))
+        if not t:
+            continue
+        if base in split:
+            pid = paras[0].get("eId").rpartition("/")[2] if paras else "para_1"
+            units[f"{base}/{pid}"] = (label, t)
         else:
-            # One paragraph (numbered or not, which differs between languages) is the article itself.
-            body = [c for c in art if c.tag not in (NS + "num", NS + "heading")]
-            t = norm_ws(" ".join(element_text(c) for c in body))
-            if t:
-                units[base] = (label, t)
+            units[base] = (label, t)
     return units
 
 
 def align(roots: dict[str, ET.Element]) -> list[dict]:
-    """Units of all three languages, in German document order (then any unit only FR/IT have)."""
-    per_lang = {lang: units_of(r) for lang, r in roots.items()}
+    """Units of all three languages, in German document order (then any unit only FR/IT have).
+
+    An article is split into paragraphs in every language where any language has several."""
+    split = set().union(*(split_articles(r) for r in roots.values())) if roots else set()
+    per_lang = {lang: units_of(r, split) for lang, r in roots.items()}
     order: list[str] = []
     seen: set[str] = set()
     for lang in LANGS:
@@ -298,6 +331,12 @@ def xml_path(sr: str, lang: str) -> Path:
 
 
 def ensure_xml(sr: str, act: dict) -> dict[str, Path] | None:
+    """The act's XML in all three languages, as the catalog lists it, or None.
+
+    Every file goes through fetch_fedlex.download_one, which accepts a cached file only if it is complete
+    and its URL marker names the catalog's URL; anything else (another consolidation, a pending or
+    missing marker) is fetched again. If that fails the act is skipped, so the languages are never
+    compared across different revisions."""
     from fetch_fedlex import download_one
     paths = {}
     for lang in LANGS:
@@ -305,16 +344,21 @@ def ensure_xml(sr: str, act: dict) -> dict[str, Path] | None:
         if not url:
             return None
         p = xml_path(sr, lang)
-        if not p.exists():
-            name, ok, msg = download_one(url, p)
-            if not ok:
-                print(f"  {sr} [{lang}]: download failed ({msg})", file=sys.stderr)
-                return None
+        _, ok, msg = download_one(url, p)
+        if not ok:
+            print(f"  {sr} [{lang}]: download failed ({msg})", file=sys.stderr)
+            return None
         paths[lang] = p
     return paths
 
 
 def cmd_prepare(args) -> None:
+    from fetch_fedlex import FETCH_LOCK, acquire_data_dir_lock
+    # prepare writes to the same XML cache as fetch_fedlex.py, so it takes the same lock: a fetch with
+    # another catalog could otherwise leave one revision's bytes beside the other's URL marker.
+    lock_fh = acquire_data_dir_lock(DATA)
+    if lock_fh is None:
+        sys.exit(f"fetch_fedlex.py (or another prepare) holds {_rel(DATA / FETCH_LOCK)}; try again when it ends")
     catalog = load_catalog()
     # --all: the audit's scope, domestic acts without the cantonal constitutions (SR 131.2xx).
     srs = sorted(sr for sr, a in catalog.items() if a.get("domestic") and not a.get("is_cantonal_constitution")) \
@@ -364,29 +408,77 @@ def read_chunks() -> list[dict]:
     return [json.loads(line) for line in CHUNKS.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _load_json(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(path)
+
+
+def cov_key(chunk_id: str, run: int) -> str:
+    return f"{chunk_id}|{run}"
+
+
 def cmd_submit(args) -> None:
+    """Send the chunks (x runs) as Message Batches, recording each accepted batch before the next.
+
+    The manifest (data/llm_parity/batches.json) stays "complete": false until every batch is accepted;
+    running submit again then resumes, sending only requests no accepted batch holds. A complete
+    manifest must be collected before a new submission. --retry-failed sends only the chunk runs that
+    data/llm_parity/coverage.json does not record as processed."""
     import anthropic
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
     chunks = read_chunks()
-    client = anthropic.Anthropic()
-    index = {}
-    requests = []
-    for run in range(1, args.runs + 1):
-        for c in chunks:
-            cid = custom_id(c["id"], run)
-            index[cid] = {"chunk": c["id"], "sr": c["sr"], "run": run}
-            requests.append(Request(custom_id=cid, params=MessageCreateParamsNonStreaming(
-                **request_params(c["text"], args.model, args.effort))))
-    batch_ids = []
-    for i in range(0, len(requests), args.batch_size):
-        b = client.messages.batches.create(requests=requests[i:i + args.batch_size])
-        batch_ids.append(b.id)
-        print(f"batch {b.id}: {len(requests[i:i + args.batch_size])} requests")
-    WORK.mkdir(parents=True, exist_ok=True)
-    BATCHES.write_text(json.dumps({"model": args.model, "effort": args.effort, "runs": args.runs,
-                                   "batches": batch_ids, "index": index}, indent=1), encoding="utf-8")
+    meta = _load_json(BATCHES, None)
+    params = {"model": args.model, "effort": args.effort, "runs": args.runs}
+    if meta and not meta.get("complete"):
+        if {k: meta.get(k) for k in params} != params:
+            sys.exit(f"{_rel(BATCHES)} is an unfinished submission with {[meta.get(k) for k in params]}; "
+                     "resume it with the same --model, --effort and --runs")
+        print(f"resuming the submission in {_rel(BATCHES)}")
+    elif meta and not meta.get("collected"):
+        sys.exit(f"the batches in {_rel(BATCHES)} have not been collected; run collect first")
+    else:
+        coverage = _load_json(COVERAGE, {})
+        meta = {**params, "complete": False, "collected": False, "retry": bool(args.retry_failed),
+                "batches": [], "index": {}}
+        for run in range(1, args.runs + 1):
+            for c in chunks:
+                if args.retry_failed and coverage.get(cov_key(c["id"], run)) == "ok":
+                    continue
+                meta["index"][custom_id(c["id"], run)] = {"chunk": c["id"], "sr": c["sr"], "run": run}
+        _save_json(BATCHES, meta)
+        if not meta["index"]:
+            meta.update(complete=True, collected=True)
+            _save_json(BATCHES, meta)
+            print("nothing to submit: coverage.json records every chunk run as processed")
+            return
+    texts = {c["id"]: c["text"] for c in chunks}
+    batches = client_batches(anthropic)
+    sent = {cid for b in meta["batches"] for cid in b["custom_ids"]}
+    todo = [cid for cid in meta["index"] if cid not in sent]
+    for i in range(0, len(todo), args.batch_size):
+        part = todo[i:i + args.batch_size]
+        b = batches.create(requests=[
+            Request(custom_id=cid, params=MessageCreateParamsNonStreaming(
+                **request_params(texts[meta["index"][cid]["chunk"]], args.model, args.effort)))
+            for cid in part])
+        meta["batches"].append({"id": b.id, "custom_ids": part})
+        _save_json(BATCHES, meta)  # checkpoint: collect finds this batch even if the next one fails
+        print(f"batch {b.id}: {len(part)} requests")
+    meta["complete"] = True
+    _save_json(BATCHES, meta)
+    print(f"{len(meta['index'])} requests in {len(meta['batches'])} batch(es) -> {_rel(BATCHES)}")
+
+
+def client_batches(anthropic):
+    return anthropic.Anthropic().messages.batches
 
 
 def parse_message_findings(text: str) -> list[dict]:
@@ -394,41 +486,98 @@ def parse_message_findings(text: str) -> list[dict]:
     return [f for f in data.get("findings", []) if isinstance(f, dict) and f.get("unit")]
 
 
+def clean_finding(f: dict, chunk_text: str | None = None) -> dict | None:
+    """The finding with its enum values in canonical case, or None if it is not usable: a confidence or
+    language outside the schema, or (given the chunk) a unit that is not in the chunk it came from."""
+    conf = str(f.get("confidence", "")).strip().lower()
+    odd = str(f.get("odd_language", "")).strip()
+    odd = odd.lower() if odd.lower() == "unclear" else odd.upper()
+    if conf not in CONF_RANK or odd not in ("DE", "FR", "IT", "unclear") or not f.get("unit"):
+        return None
+    if chunk_text is not None and f"\n## {f['unit']} (" not in chunk_text:
+        return None
+    return {**f, "confidence": conf, "odd_language": odd}
+
+
 def cmd_collect(args) -> None:
+    """Wait for the batches, then update raw.jsonl and coverage.json for the chunk runs they held.
+
+    Rows of other chunk runs are kept (from earlier collects, e.g. before --retry-failed), unless this
+    was a fresh submission, which starts raw.jsonl and coverage.json anew. Every chunk run gets a
+    coverage entry, "ok" or why it was not processed, so a missing finding can be told from a failure."""
     import anthropic
 
-    meta = json.loads(BATCHES.read_text(encoding="utf-8"))
-    client = anthropic.Anthropic()
-    for bid in meta["batches"]:
-        while (b := client.messages.batches.retrieve(bid)).processing_status != "ended":
-            print(f"batch {bid}: {b.processing_status}, {b.request_counts.processing} processing")
+    meta = _load_json(BATCHES, None)
+    if meta is None:
+        sys.exit(f"no {_rel(BATCHES)}; run submit first")
+    if not meta.get("complete"):
+        print(f"warning: {_rel(BATCHES)} is an unfinished submission; collecting the accepted batches",
+              file=sys.stderr)
+    batches = client_batches(anthropic)
+    for b in meta["batches"]:
+        while (st := batches.retrieve(b["id"])).processing_status != "ended":
+            print(f"batch {b['id']}: {st.processing_status}, {st.request_counts.processing} processing")
             time.sleep(args.poll)
-    rows, failed = [], []
-    for bid in meta["batches"]:
-        for res in client.messages.batches.results(bid):
-            where = meta["index"].get(res.custom_id, {})
+    texts = {c["id"]: c["text"] for c in read_chunks()}
+    fresh = not meta.get("retry")
+    rows = [] if fresh or not RAW.exists() else \
+        [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
+    coverage = {} if fresh else _load_json(COVERAGE, {})
+    collected = {cov_key(w["chunk"], w["run"]) for w in meta["index"].values()}
+    rows = [r for r in rows if cov_key(r.get("chunk"), r.get("run")) not in collected]
+    for k in collected:
+        coverage[k] = "no result (not submitted or expired)"
+    dropped = 0
+    for b in meta["batches"]:
+        for res in batches.results(b["id"]):
+            where = meta["index"].get(res.custom_id)
+            if where is None:
+                continue
+            key = cov_key(where["chunk"], where["run"])
             if res.result.type != "succeeded":
-                failed.append((res.custom_id, res.result.type))
+                coverage[key] = res.result.type
                 continue
             msg = res.result.message
             if msg.stop_reason not in ("end_turn", "stop_sequence"):
-                failed.append((res.custom_id, f"stop_reason={msg.stop_reason}"))
+                coverage[key] = f"stop_reason={msg.stop_reason}"
                 continue
             text = next((blk.text for blk in msg.content if blk.type == "text"), "")
             try:
                 found = parse_message_findings(text)
             except json.JSONDecodeError:
-                failed.append((res.custom_id, "unparsable output"))
+                coverage[key] = "unparsable output"
                 continue
+            coverage[key] = "ok"
             for f in found:
-                rows.append({**f, "sr": where.get("sr"), "chunk": where.get("chunk"), "run": where.get("run"),
+                f = clean_finding(f, texts.get(where["chunk"]))
+                if f is None:
+                    dropped += 1
+                    continue
+                rows.append({**f, "sr": where["sr"], "chunk": where["chunk"], "run": where["run"],
                              "model": meta["model"]})
+    WORK.mkdir(parents=True, exist_ok=True)
     with RAW.open("w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    for cid, why in failed:
-        print(f"  {cid}: {why} (resubmit this chunk)", file=sys.stderr)
+    _save_json(COVERAGE, coverage)
+    meta["collected"] = True
+    _save_json(BATCHES, meta)
+    if dropped:
+        print(f"  {dropped} finding(s) dropped: a unit not in their chunk or a value outside the schema",
+              file=sys.stderr)
+    report_coverage(coverage)
     merge(rows)
+
+
+def report_coverage(coverage: dict) -> int:
+    """Print how many chunk runs were not processed; returns that number."""
+    bad = {k: v for k, v in coverage.items() if v != "ok"}
+    if bad:
+        print(f"WARNING: {len(bad)} of {len(coverage)} chunk runs not processed (see {_rel(COVERAGE)}); "
+              "their text has not been compared. Resubmit them with: submit --retry-failed", file=sys.stderr)
+        for k, v in sorted(bad.items())[:20]:
+            print(f"  {k}: {v}", file=sys.stderr)
+    return len(bad)
 
 
 # --- merge -----------------------------------------------------------------------------------------
@@ -447,8 +596,24 @@ def site_of(sr: str, unit: str) -> str:
 
 
 def article_key(sr: str, unit: str) -> tuple[str, str]:
-    m = re.match(r"(.*?art_[0-9]+(?:_[a-z]+)?)", unit)
-    return sr, (m.group(1).split("/")[-1] if m else unit)
+    """(sr, full article eId): only the paragraph or heading part of the unit is dropped, so an annex
+    path (annex_III/lvl_u1/lvl_B/lvl_I/art_6) and the article suffix (art_8_a) are kept."""
+    m = re.match(r"(.*?art_[0-9]+(?:_[a-z]+)?)(?:/|$)", unit)
+    return sr, (m.group(1) if m else unit)
+
+
+def unit_para(unit: str) -> str | None:
+    """'art_5/para_3' -> '3', 'art_5/para_2_bis' -> '2bis'; None for an article or heading unit."""
+    m = re.search(r"/para_([0-9]+(?:_[a-z]+)?)$", unit)
+    return m.group(1).replace("_", "") if m else None
+
+
+def fault_para(f: dict) -> str | None:
+    """The paragraph a detector finding names: its `para`, else the first part of the site's "(3/b)"."""
+    if f.get("para"):
+        return str(f["para"])
+    m = re.search(r"\(([0-9]+[a-z]*)(?:/[^)]*)?\)\s*(?:\[|$)", f.get("site", ""))
+    return m.group(1) if m else None
 
 
 CONF_RANK = {"high": 0, "medium": 1, "low": 2}
@@ -456,41 +621,64 @@ CONF_RANK = {"high": 0, "medium": 1, "low": 2}
 
 def merge(rows: list[dict], faults_path: Path = FAULTS, reviews_path: Path = REVIEWS,
           out_path: Path = RESULTS) -> list[dict]:
-    """One candidate per (sr, unit): the most confident report wins; runs that agree are counted."""
+    """One candidate per (sr, unit): the most confident report wins; runs that agree are counted.
+
+    also_detector: a trilingual detector reported the same paragraph (or the same article, where the
+    candidate or the detector finding names no paragraph); detector_same_article: it reported anything
+    in the same article. A review is attached as `review` only if it was made of a claim about the same
+    language as the candidate's; otherwise it is kept as `site_review`, a note on the site that does not
+    confirm the current claim."""
     by_site: dict[tuple[str, str], dict] = {}
+    skipped = 0
     for r in rows:
+        r = clean_finding(r)
+        if r is None:
+            skipped += 1
+            continue
         key = (r["sr"], r["unit"])
         cur = by_site.get(key)
         cand = {k: r[k] for k in ("kind", "odd_language", "quote_de", "quote_fr", "quote_it", "explanation",
                                   "confidence")}
         if cur is None:
             by_site[key] = {"kind": KIND, "sr": r["sr"], "unit": r["unit"], "site": site_of(r["sr"], r["unit"]),
-                            "runs": {r.get("run")}, "model": r.get("model"), **{"llm": cand}}
+                            "runs": {r.get("run")}, "model": r.get("model"), "llm": cand}
         else:
             cur["runs"].add(r.get("run"))
             if CONF_RANK[cand["confidence"]] < CONF_RANK[cur["llm"]["confidence"]]:
                 cur["llm"] = cand
-    known = set()
+    if skipped:
+        print(f"  {skipped} raw row(s) skipped: a confidence or language outside the schema", file=sys.stderr)
+    detector: dict[tuple[str, str], set[str | None]] = {}
     if faults_path.exists():
         for f in json.loads(faults_path.read_text(encoding="utf-8")):
-            if f.get("family") == "trilingual" or str(f.get("kind", "")).startswith("trilingual"):
-                known.add((f["sr"], f.get("art_eid")))
+            if str(f.get("kind", "")).startswith("trilingual"):
+                detector.setdefault((f["sr"], f.get("art_eid")), set()).add(fault_para(f))
     reviews = {}
     if reviews_path.exists():
         reviews = {rv["site"]: rv for rv in json.loads(reviews_path.read_text(encoding="utf-8"))}
     out = []
     for (sr, unit), c in sorted(by_site.items(), key=lambda kv: (kv[0][0], kv[1]["site"])):
         c["runs"] = sorted(x for x in c["runs"] if x is not None)
-        c["also_detector"] = article_key(sr, unit) in known
+        paras = detector.get(article_key(sr, unit))
+        para = unit_para(unit)
+        c["also_detector"] = paras is not None and (para is None or None in paras or para in paras)
+        c["detector_same_article"] = paras is not None
         if c["site"] in reviews:
             rv = reviews[c["site"]]
-            c["review"] = {k: rv[k] for k in ("verdict", "significance", "note") if k in rv}
+            entry = {k: rv[k] for k in ("verdict", "significance", "note") if k in rv}
+            if rv.get("odd_language") == c["llm"]["odd_language"]:
+                c["review"] = entry
+            else:
+                c["site_review"] = {**entry, "reviewed_odd_language": rv.get("odd_language")}
         out.append(c)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     by_conf = {k: sum(1 for c in out if c["llm"]["confidence"] == k) for k in CONF_RANK}
     print(f"{len(out)} candidates ({by_conf}), {sum(c['also_detector'] for c in out)} also found by a "
           f"detector, {sum('review' in c for c in out)} reviewed -> {_rel(out_path)}")
+    if any("site_review" in c for c in out):
+        print(f"  {sum('site_review' in c for c in out)} review(s) are of another claim at the same site "
+              "(site_review); re-check them", file=sys.stderr)
     return out
 
 
@@ -501,6 +689,8 @@ def _rel(p: Path) -> str:
 def cmd_merge(args) -> None:
     """Re-merge data/llm_parity/raw.jsonl (e.g. after adding reviews) without calling the API."""
     rows = [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if COVERAGE.exists():
+        report_coverage(_load_json(COVERAGE, {}))
     merge(rows)
 
 
@@ -518,6 +708,8 @@ def main() -> None:
     s.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
     s.add_argument("--runs", type=int, default=2, help="independent passes per chunk (findings are unioned)")
     s.add_argument("--batch-size", type=int, default=10000)
+    s.add_argument("--retry-failed", action="store_true",
+                   help="send only the chunk runs that coverage.json does not record as processed")
     s.set_defaults(fn=cmd_submit)
     c = sub.add_parser("collect", help="wait for the batches and merge their findings")
     c.add_argument("--poll", type=int, default=60, help="seconds between status checks")
