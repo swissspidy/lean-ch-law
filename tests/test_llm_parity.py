@@ -506,6 +506,30 @@ def test_merge_replaces_the_report_atomically(tmp_path):
     assert len(json.loads(out.read_text())) == 1 and not (tmp_path / "out.json.tmp").exists()
 
 
+def test_merge_refuses_without_raw_findings(monkeypatch, tmp_path):
+    monkeypatch.setattr(lp, "RAW", tmp_path / "raw.jsonl")
+    monkeypatch.setattr(lp, "CHUNKS", tmp_path / "chunks.jsonl")
+    merged = []
+    monkeypatch.setattr(lp, "merge", lambda rows: merged.append(rows))
+    with pytest.raises(SystemExit, match="nothing to merge"):
+        lp.cmd_merge(None)
+    lp.write_raw([], {})  # a collect with no findings is a valid, empty report
+    lp.cmd_merge(None)
+    assert merged == [[]]
+
+
+def test_resume_refuses_newly_prepared_chunks(api):
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())
+    chunks = lp.read_chunks()
+    extra = {**chunks[0], "id": "1.2#1", "sr": "1.2", "text": chunks[0]["text"].replace("SR 1.1", "SR 1.2")}
+    extra["sha"] = lp.text_sha(extra["text"])
+    lp.CHUNKS.write_text("".join(json.dumps(c) + "\n" for c in [*chunks, extra]))
+    with pytest.raises(SystemExit, match="changed"):
+        lp.cmd_submit(_args())
+
+
 def test_batches_are_split_by_size(api):
     one = len(json.dumps({"custom_id": lp.custom_id("1.1#1", 1),
                           "params": lp.request_params(lp.read_chunks()[0]["text"], lp.MODEL, "medium")}))

@@ -521,6 +521,9 @@ def cmd_submit(args) -> None:
         same = {k: meta.get(k) for k in params} == params
         changed = sorted({w["chunk"] for w in meta["index"].values()
                           if by_id.get(w["chunk"], {}).get("sha") != w["sha"]})
+        if not meta.get("retry"):
+            # A full submission plans every chunk: one prepared since (a new act) is a change too.
+            changed += sorted(set(by_id) - {w["chunk"] for w in meta["index"].values()})
         if same and not changed and not args.retry_failed:
             resumable = True
         elif not meta.get("collected"):
@@ -799,6 +802,10 @@ def _rel(p: Path) -> str:
 
 def cmd_merge(args) -> None:
     """Re-merge data/llm_parity/raw.jsonl (e.g. after adding reviews) without calling the API."""
+    if not RAW.exists():
+        # The report is tracked but raw.jsonl is not: on a fresh checkout there is nothing to merge, and
+        # merging nothing would replace the reviewed report with an empty one.
+        sys.exit(f"no {_rel(RAW)}; nothing to merge (run collect first). {_rel(RESULTS)} is left as it is")
     rows, coverage = read_raw()
     report_scope()
     if coverage:
