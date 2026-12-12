@@ -6,8 +6,28 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "Asylum Ordinance 2: people who leave Switzerland on their own within seven months of their asylum application (DE 'innerhalb von sieben Monaten', FR 'dans les sept mois') can ask the SEM to pay back the assets taken from them; the Italian Abs. 1 says 'entro sei mesi' (six months), while the Italian Abs. 2 of the same article keeps 'sette mesi'. Enacted so in RU 2017 6545 (eli/oc/2017/721, PDF-A checked in DE/FR/IT); no Fedlex note; the consolidation scheduled for 1 Jan 2027 keeps it. An Italian reader loses a month of the refund window."
+  "rechecked": true,
+  "note": "Asylum Ordinance 2: people who leave Switzerland on their own within seven months of their asylum application (DE 'innerhalb von sieben Monaten', FR 'dans les sept mois') can ask the SEM to pay back the assets taken from them; the Italian Abs. 1 says 'entro sei mesi' (six months), while the Italian Abs. 2 of the same article keeps 'sette mesi'. Enacted so in RU 2017 6545 (eli/oc/2017/721, PDF-A checked in DE/FR/IT); no Fedlex note; the consolidation scheduled for 1 Jan 2027 keeps it. An Italian reader loses a month of the refund window.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_18/para_1",
+    "text": "innerhalb von sieben Monaten nach Einreichung des Asylgesuches"
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_18/para_1",
+    "text": "dans les sept mois suivant le dépôt de leur demande d’asile"
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_18/para_1",
+    "text": "entro sei mesi dal deposito della domanda d’asilo"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -16,8 +36,28 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "Individual return assistance: the lump sum 'kann durch eine materielle Zusatzhilfe ergänzt werden' (FR 'peut être complété'), i.e. material aid comes on top of it; the Italian says the lump sum 'può essere sostituita' (can be replaced) by it. Abs. 4 (material aid up to CHF 3000, or 5000) is the same in all three. Enacted so in RU 2018 2875 (eli/oc/2018/440, PDF-A checked in DE/IT); no Fedlex note; unchanged in the 2027 consolidation."
+  "rechecked": true,
+  "note": "Individual return assistance: the lump sum 'kann durch eine materielle Zusatzhilfe ergänzt werden' (FR 'peut être complété'), i.e. material aid comes on top of it; the Italian says the lump sum 'può essere sostituita' (can be replaced) by it. Abs. 4 (material aid up to CHF 3000, or 5000) is the same in all three. Enacted so in RU 2018 2875 (eli/oc/2018/440, PDF-A checked in DE/IT); no Fedlex note; unchanged in the 2027 consolidation.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_74/para_3",
+    "text": "Die Pauschale kann durch eine materielle Zusatzhilfe ergänzt werden."
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_74/para_3",
+    "text": "Le forfait peut être complété par une aide complémentaire matérielle."
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_74/para_3",
+    "text": "La somma forfettaria può essere sostituita da un aiuto materiale supplementare."
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -26,8 +66,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "Quarterly partial payments by the SEM to the cantons: DE 'in der Höhe von 80 Prozent der vorgesehenen Kosten', FR 'se montant à 80 %'; IT 'di un importo minimo pari all’80 per cento' (at least 80 %). In the original Italian text (RU 1999 2318, eli/oc/1999/360, PDF-A checked); no Fedlex note; unchanged in the 2027 consolidation. Advance payments between Confederation and cantons, settled against the half-yearly accounts of Abs. 1, hence minor."
+  "rechecked": true,
+  "note": "Quarterly partial payments by the SEM to the cantons: DE 'in der Höhe von 80 Prozent der vorgesehenen Kosten', FR 'se montant à 80 %'; IT 'di un importo minimo pari all’80 per cento' (at least 80 %). In the original Italian text (RU 1999 2318, eli/oc/1999/360, PDF-A checked); no Fedlex note; unchanged in the 2027 consolidation. Advance payments between Confederation and cantons, settled against the half-yearly accounts of Abs. 1, hence minor.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_50/para_2",
+    "text": "gewährt quartalsweise Teilzahlungen in der Höhe von 80 Prozent der vorgesehenen Kosten."
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_50/para_2",
+    "text": "procède tous les trimestres à des paiements partiels, se montant à 80 % des frais prévus."
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_50/para_2",
+    "text": "garantisce ogni trimestre pagamenti parziali di un importo minimo pari all’80 per cento delle spese previste."
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -36,8 +96,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "Federal contributions for return counselling require the cantons' activity report for the preceding calendar year (DE 'vorhergehende Kalenderjahr', FR 'année civile précédente'); the Italian requires one 'per l’anno civile successivo' (following year), which cannot exist when the contributions are paid in the first quarter (Abs. 5). Enacted so by the amendment of 24 Oct 2007 (RU 2007 5585, eli/oc/2007/768, PDF-A checked in DE/FR/IT); the consolidated Art. 68 carries no footnote for that recast. Unchanged in the 2027 consolidation. The Italian reading is impossible, so its intent is clear."
+  "rechecked": true,
+  "note": "Federal contributions for return counselling require the cantons' activity report for the preceding calendar year (DE 'vorhergehende Kalenderjahr', FR 'année civile précédente'); the Italian requires one 'per l’anno civile successivo' (following year), which cannot exist when the contributions are paid in the first quarter (Abs. 5). Enacted so by the amendment of 24 Oct 2007 (RU 2007 5585, eli/oc/2007/768, PDF-A checked in DE/FR/IT); the consolidated Art. 68 carries no footnote for that recast. Unchanged in the 2027 consolidation. The Italian reading is impossible, so its intent is clear.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_68/para_6",
+    "text": "Tätigkeitsberichtes der Kantone für das vorhergehende Kalenderjahr."
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_68/para_6",
+    "text": "rapport d’activité portant sur l’année civile précédente."
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_68/para_6",
+    "text": "rapporto di attività dei Cantoni per l’anno civile successivo."
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -46,8 +126,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "The SEM adjusts the base lump sums if the product deviates by at least 10 % and 'die Voraussetzungen nach den Absätzen 2 oder 3 erfüllt sind' (IT 'capoverso 2 o 3'); the French requires 'les conditions mentionnées aux al. 2 et 3', which cannot both hold: Abs. 2 is the condition for an increase, Abs. 3 for a decrease. Enacted so in RO 2018 2875 (eli/oc/2018/440, PDF-A checked in DE/FR/IT); unchanged in the 2027 consolidation. Read literally, the French never allows an adjustment; the intent is clear."
+  "rechecked": true,
+  "note": "The SEM adjusts the base lump sums if the product deviates by at least 10 % and 'die Voraussetzungen nach den Absätzen 2 oder 3 erfüllt sind' (IT 'capoverso 2 o 3'); the French requires 'les conditions mentionnées aux al. 2 et 3', which cannot both hold: Abs. 2 is the condition for an increase, Abs. 3 for a decrease. Enacted so in RO 2018 2875 (eli/oc/2018/440, PDF-A checked in DE/FR/IT); unchanged in the 2027 consolidation. Read literally, the French never allows an adjustment; the intent is clear.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_30_a/para_1",
+    "text": "die Voraussetzungen nach den Absätzen 2 oder 3 erfüllt sind."
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_30_a/para_1",
+    "text": "les conditions mentionnées aux al. 2 et 3 sont remplies."
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_30_a/para_1",
+    "text": "i presupposti di cui al capoverso 2 o 3"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -56,8 +156,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "Compulsory licences: the court withdraws the licence 'auf Antrag' (IT 'dietro richiesta') when the circumstances that justified it have ceased; the French 'il retire la licence à l’ayant droit si…' omits the request, so withdrawal reads as ex officio. Enacted so in RO 2008 2551 (eli/oc/2008/366, PDF-A checked in DE/FR/IT); unchanged in the 2027 consolidation. Minor because civil courts decide on the parties' motions anyway (Dispositionsmaxime)."
+  "rechecked": true,
+  "note": "Compulsory licences: the court withdraws the licence 'auf Antrag' (IT 'dietro richiesta') when the circumstances that justified it have ceased; the French 'il retire la licence à l’ayant droit si…' omits the request, so withdrawal reads as ex officio. Enacted so in RO 2008 2551 (eli/oc/2008/366, PDF-A checked in DE/FR/IT); unchanged in the 2027 consolidation. Minor because civil courts decide on the parties' motions anyway (Dispositionsmaxime).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_40_e/para_6",
+    "text": "Insbesondere entzieht er dem Berechtigten auf Antrag die Lizenz, wenn die Umstände"
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_40_e/para_6",
+    "text": "En particulier, il retire la licence à l’ayant droit si les circonstances"
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_40_e/para_6",
+    "text": "In particolare, dietro richiesta, revoca la licenza all’avente diritto ove le circostanze"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -66,8 +186,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "sr_consolidation",
-  "rechecked": false,
-  "note": "Deposit of biological material: the Federal Council regulates the deposit, the information on the material, the reference to the deposit and access to the deposited samples (FR 'et l’accès aux échantillons déposés', IT 'nonché l’accesso ai campioni depositati'). The German consolidated text stops after 'an den Hinweis auf die Hinterlegung' without the last item or a full stop. AS 2008 2551 (eli/oc/2008/366, PDF-A) reads '… sowie den Zugang zu den hinterlegten Proben.', so only the German SR consolidation is wrong; the 2027 consolidation repeats it. The delegation is exercised in PatV either way."
+  "rechecked": true,
+  "note": "Deposit of biological material: the Federal Council regulates the deposit, the information on the material, the reference to the deposit and access to the deposited samples (FR 'et l’accès aux échantillons déposés', IT 'nonché l’accesso ai campioni depositati'). The German consolidated text stops after 'an den Hinweis auf die Hinterlegung' without the last item or a full stop. AS 2008 2551 (eli/oc/2008/366, PDF-A) reads '… sowie den Zugang zu den hinterlegten Proben.', so only the German SR consolidation is wrong; the 2027 consolidation repeats it. The delegation is exercised in PatV either way.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_50_a/para_4",
+    "text": "an die Angaben zum biologischen Material und an den Hinweis auf die Hinterlegung"
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_50_a/para_4",
+    "text": "et au renvoi au dépôt, et l’accès aux échantillons déposés."
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_50_a/para_4",
+    "text": "e al rinvio al deposito, nonché l’accesso ai campioni depositati."
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -75,8 +215,28 @@
   "odd_language": "IT",
   "verdict": "known",
   "significance": "none",
-  "rechecked": false,
-  "note": "The Italian reservation of Art. 1a Abs. 1 is verified case CH-12 (Italian SR consolidation error; RU 2009 2615 correct), found there on review; the model found it again blind."
+  "rechecked": true,
+  "note": "The Italian reservation of Art. 1a Abs. 1 is verified case CH-12 (Italian SR consolidation error; RU 2009 2615 correct), found there on review; the model found it again blind.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_8_a/para_2",
+    "text": "Artikel 9a Absatz 3 bleibt vorbehalten."
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_8_a/para_2",
+    "text": "L’art. 9a, al. 3, est réservé."
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_8_a/para_2",
+    "text": "Sono fatti salvi gli articoli 1a capoverso 1 e 9a capoverso 3."
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -84,7 +244,7 @@
   "odd_language": "unclear",
   "verdict": "false_positive",
   "significance": "none",
-  "rechecked": false,
+  "rechecked": true,
   "note": "The DE/FR/IT texts of Art. 86k agree. The pilot keyed articles by eId, and the FR and IT XML give Art. 86l the eId art_86_k, so the pilot compared German Art. 86k with French/Italian Art. 86l. A markup defect, not a divergence in meaning; llm_parity.py now keys a repeated eId by the printed article number."
  },
  {
@@ -93,7 +253,7 @@
   "odd_language": "unclear",
   "verdict": "false_positive",
   "significance": "none",
-  "rechecked": false,
+  "rechecked": true,
   "note": "Same markup defect as Art. 86k (the FR and IT XML give Art. 86l the eId art_86_k); aligned by article number, the three versions of Art. 86l agree."
  },
  {
@@ -103,8 +263,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "unverified",
-  "rechecked": false,
-  "note": "Maritime Navigation Ordinance: an applicant for a Swiss certificate of competency must show that they have reached the prescribed minimum age (DE 'Mindestalter', IT 'età minima'); the French says 'l’âge maximum fixé'. The French Art. 21 Abs. 1 itself reads 'L’âge minimum est de 23 ans…', so the intent is clear. Abs. 3 has no amendment footnote, so it dates from the original ordinance of 20 Nov 1956, which Fedlex has not digitised; origin not traced. No Fedlex note; no consolidation scheduled."
+  "rechecked": true,
+  "note": "Maritime Navigation Ordinance: an applicant for a Swiss certificate of competency must show that they have reached the prescribed minimum age (DE 'Mindestalter', IT 'età minima'); the French says 'l’âge maximum fixé'. The French Art. 21 Abs. 1 itself reads 'L’âge minimum est de 23 ans…', so the intent is clear. Abs. 3 has no amendment footnote, so it dates from the original ordinance of 20 Nov 1956, which Fedlex has not digitised; origin not traced. No Fedlex note; no consolidation scheduled.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "747.301",
+    "eid": "art_20/para_3",
+    "text": "dass er das vorgeschriebene Mindestalter erreicht"
+   },
+   {
+    "lang": "fr",
+    "sr": "747.301",
+    "eid": "art_20/para_3",
+    "text": "qu’il a atteint l’âge maximum fixé"
+   },
+   {
+    "lang": "it",
+    "sr": "747.301",
+    "eid": "art_20/para_3",
+    "text": "di avere raggiunta l’età minima prescritta"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -113,8 +293,28 @@
   "verdict": "confirmed",
   "significance": "editorial",
   "origin": "unverified",
-  "rechecked": false,
-  "note": "Annex III (model crew contract), Art. 1 Abs. 1: the French cites Art. 84 of the 'loi fédérale du 23 novembre 1953 sur la navigation maritime'; the Act is of 23 September 1953 (IT '23 settembre 1953', and the French text itself elsewhere). The title identifies the Act, so editorial. Origin not traced (1956 text not digitised)."
+  "rechecked": true,
+  "note": "Annex III (model crew contract), Art. 1 Abs. 1: the French cites Art. 84 of the 'loi fédérale du 23 novembre 1953 sur la navigation maritime'; the Act is of 23 September 1953 (IT '23 settembre 1953', and the French text itself elsewhere). The title identifies the Act, so editorial. Origin not traced (1956 text not digitised).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "747.301",
+    "eid": "annex_III/lvl_u1/lvl_A/lvl_I/art_1/para_1",
+    "text": "In Übereinstimmung mit Artikel 84 des Seeschifffahrtsgesetzes"
+   },
+   {
+    "lang": "fr",
+    "sr": "747.301",
+    "eid": "annex_III/lvl_u1/lvl_A/lvl_I/art_1/para_1",
+    "text": "Conformément à l’art. 84 de la loi fédérale du 23 novembre 1953"
+   },
+   {
+    "lang": "it",
+    "sr": "747.301",
+    "eid": "annex_III/lvl_u1/lvl_A/lvl_I/art_1/para_1",
+    "text": "Conformemente all’articolo 84 della legge federale del 23 settembre 1953"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -123,8 +323,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "L-QIF minimum assets: when the fund management extends the deadline, it must inform the custodian bank and the audit firm without delay (DE 'die Depotbank und die Prüfgesellschaft', IT 'la banca depositaria e la società di audit'); the French names only 'la société d’audit'. Enacted so in RO 2024 73 (eli/oc/2024/73, XML checked in DE/FR/IT); no Fedlex note."
+  "rechecked": true,
+  "note": "L-QIF minimum assets: when the fund management extends the deadline, it must inform the custodian bank and the audit firm without delay (DE 'die Depotbank und die Prüfgesellschaft', IT 'la banca depositaria e la società di audit'); the French names only 'la société d’audit'. Enacted so in RO 2024 73 (eli/oc/2024/73, XML checked in DE/FR/IT); no Fedlex note.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_126_l/para_3",
+    "text": "so muss sie die Depotbank und die Prüfgesellschaft unverzüglich darüber informieren"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_126_l/para_3",
+    "text": "elle doit en informer immédiatement la société d’audit et publier sa décision"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_126_l/para_3",
+    "text": "deve informarne senza indugio la banca depositaria e la società di audit"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -133,8 +353,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "sr_consolidation",
-  "rechecked": false,
-  "note": "Authorisation documents, Bst. b: the partnership agreement for the limited partnership for collective investment (DE 'KmGK', FR 'SCmPC'); the Italian consolidated text says 'nel caso della SICAF', which is a different legal form already covered by Bst. a. RU 2024 73 Ziff. I Abs. 2 (eli/oc/2024/73, XML) orders 'società in accomandita per investimenti collettivi di capitale' to be replaced by 'SAcCol' in Art. 7 Bst. b, and the original text (RU 2006 5787) named the partnership; so only the Italian SR consolidation is wrong."
+  "rechecked": true,
+  "note": "Authorisation documents, Bst. b: the partnership agreement for the limited partnership for collective investment (DE 'KmGK', FR 'SCmPC'); the Italian consolidated text says 'nel caso della SICAF', which is a different legal form already covered by Bst. a. RU 2024 73 Ziff. I Abs. 2 (eli/oc/2024/73, XML) orders 'società in accomandita per investimenti collettivi di capitale' to be replaced by 'SAcCol' in Art. 7 Bst. b, and the original text (RU 2006 5787) named the partnership; so only the Italian SR consolidation is wrong.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_7/para",
+    "text": "den Gesellschaftsvertrag im Fall der KmGK"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_7/para",
+    "text": "le contrat de société s’il s’agit d’une société en commandite de placements collectifs"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_7/para",
+    "text": "il contratto di società nel caso della SICAF"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -143,8 +383,28 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
-  "rechecked": false,
-  "note": "When FINMA examined every provision on approving a fund contract, it examines every provision again on its amendment if the fund is to be offered abroad and foreign law requires it (DE 'und das ausländische Recht es verlangt', FR 'et si le droit étranger l’exige'). The Italian sentence ends '…se il fondo d’investimento è destinato ad essere offerto all’estero e', without the second condition. Already truncated in RU 2019 4459 (FIDLEV annex 11, eli/oc/2019/759, PDF-A), whose parallel Art. 35a Abs. 3 is complete; no Fedlex note."
+  "rechecked": true,
+  "note": "When FINMA examined every provision on approving a fund contract, it examines every provision again on its amendment if the fund is to be offered abroad and foreign law requires it (DE 'und das ausländische Recht es verlangt', FR 'et si le droit étranger l’exige'). The Italian sentence ends '…se il fondo d’investimento è destinato ad essere offerto all’estero e', without the second condition. Already truncated in RU 2019 4459 (FIDLEV annex 11, eli/oc/2019/759, PDF-A), whose parallel Art. 35a Abs. 3 is complete; no Fedlex note.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_41/para_2_ter",
+    "text": "sofern der Anlagefonds im Ausland angeboten werden soll und das ausländische Recht es verlangt."
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_41/para_2_ter",
+    "text": "Si le fonds de placement est proposé à l’étranger et si le droit étranger l’exige,"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_41/para_2_ter",
+    "text": "se il fondo d’investimento è destinato ad essere offerto all’estero e"
+   }
+  ]
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -153,7 +413,822 @@
   "verdict": "confirmed",
   "significance": "minor",
   "origin": "enacted",
+  "rechecked": true,
+  "note": "Money-market instruments issued or guaranteed by, Bst. f, the OECD (DE 'Organisation für wirtschaftliche Zusammenarbeit (OECD)', FR 'Organisation de coopération et de développement économiques (OCDE)'). The Italian spells out 'Organizzazione per la sicurezza e la cooperazione in Europa', the OSCE, with the abbreviation '(OCSE)', which is the Italian for OECD. In the original RU 2006 5787 (eli/oc/2006/859, PDF-A); RU 2019 4633 amended only Bst. k. (The German name also lacks 'und Entwicklung'.)",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_74/para_2",
+    "text": "der Organisation für wirtschaftliche Zusammenarbeit (OECD);"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_74/para_2",
+    "text": "l’Organisation de coopération et de développement économiques (OCDE);"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_74/para_2",
+    "text": "dall’Organizzazione per la sicurezza e la cooperazione in Europa (OCSE);"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 24 Abs. 1",
+  "odd_language": "FR",
+  "verdict": "not_an_error",
+  "significance": "none",
   "rechecked": false,
-  "note": "Money-market instruments issued or guaranteed by, Bst. f, the OECD (DE 'Organisation für wirtschaftliche Zusammenarbeit (OECD)', FR 'Organisation de coopération et de développement économiques (OCDE)'). The Italian spells out 'Organizzazione per la sicurezza e la cooperazione in Europa', the OSCE, with the abbreviation '(OCSE)', which is the Italian for OECD. In the original RU 2006 5787 (eli/oc/2006/859, PDF-A); RU 2019 4633 amended only Bst. k. (The German name also lacks 'und Entwicklung'.)"
+  "note": "FR renders 'rechtskräftig' / 'passata in giudicato' as 'exécutoire' in Abs. 1 let. bbis and dbis (and also Abs. 2 and 4). Although strictly distinct from 'entré en force' under Art. 336 ZPO / Art. 39 VwVG—and internally inconsistent with 'entrée en force' in parent Art. 88 Abs. 3 AsylG and Art. 18 Abs. 1 / Art. 20 Abs. 1 let. f of this ordinance—'exécutoire' is a widespread, established Swiss-French legislative translation of 'rechtskräftig' (cf. SR 142.311 Art. 32 Abs. 1 let. d, SR 143.5 Art. 19 Abs. 1 let. dbis, SR 142.31 Art. 82 Abs. 1). In data/xml_future (2027-01-01), only let. b, let. d, and Abs. 3 change; 'exécutoire' is unchanged.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_24/para_1",
+    "text": "ein Flüchtling mit einer rechtskräftigen Landesverweisung"
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_24/para_1",
+    "text": "le réfugié frappé d’une décision exécutoire d’expulsion pénale"
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_24/para_1",
+    "text": "con sentenza passata in giudicato, un’espulsione"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 3 Abs. 3",
+  "odd_language": "FR",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "rechecked": false,
+  "note": "In both let. a and let. c, FR renders 'rechtskräftigen Nichteintretensentscheid' as 'décision de non-entrée en matière exécutoire' while using 'entrée en force' for the adjacent negative decision (and in let. d–e). This follows the established (though strictly imprecise vs. Art. 39 VwVG / Art. 107a AsylG) Swiss-French asylum-law rendering of 'rechtskräftig' as 'exécutoire' seen in parent Art. 82 Abs. 1, 83a, 86 Abs. 1, and 87 Abs. 1 AsylG (and alternating with 'entrée en force' in the 24 Oct. 2007 transitional provision of SR 142.312). Unchanged in data/xml_future (2027-01-01).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_3/para_3",
+    "text": "Personen mit einem rechtskräftigen Nichteintretensentscheid oder einem rechtskräftig abgewiesenen Asylgesuch"
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_3/para_3",
+    "text": "les personnes frappées d’une décision de non-entrée en matière exécutoire ou dont la décision d’asile négative est entrée en force"
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_3/para_3",
+    "text": "una decisione di non entrata nel merito passata in giudicato o con una decisione negativa passata in giudicato"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 32",
+  "odd_language": "FR",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Verified case CH-42 (Asylum Ordinance 2 fingerprinting flat rate: CHF 40 in DE/IT vs. CHF 35 in FR, enacted in AS/RO/RU 1999 2318); also reported by trilingualNumMismatch.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_32/para",
+    "text": "Pauschalbeträge von je 40 Franken für das Erheben der Fingerabdrücke"
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_32/para",
+    "text": "une indemnisation forfaitaire de 35 francs pour le relevé des empreintes digitales"
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_32/para",
+    "text": "somme forfettarie di franchi 40 per il rilevamento dattiloscopico"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 35 Abs. 2",
+  "odd_language": "FR",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "In Abs. 2 let. b, DE ('Projektierung') and IT ('spese di progettazione') exclude planning/design costs for accommodations lacking an SEM financing guarantee (or not completed within the forfeiture deadline), whereas FR excludes 'la mise à exécution du projet' (execution of the project). This contrasts with Abs. 1 let. c of the same article, where FR renders 'Projektierungsarbeiten' as 'la mise sur pied du projet' and separates it from 'la préparation de son exécution'. Unchanged in data/xml_future (2027-01-01).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.312",
+    "eid": "art_35/para_2",
+    "text": "Projektierung von Unterkünften, für welche das SEM keine Finanzierungszusicherung erteilt hat"
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_35/para_2",
+    "text": "la mise à exécution du projet pour des logements pour lesquels le SEM n’a pas donné de garantie de financement"
+   },
+   {
+    "lang": "it",
+    "sr": "142.312",
+    "eid": "art_35/para_2",
+    "text": "le spese di progettazione degli alloggi per i quali la SEM non ha rilasciato una garanzia di finanziamento"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 142.312 Art. 53a",
+  "odd_language": "FR",
+  "verdict": "false_positive",
+  "significance": "none",
+  "rechecked": false,
+  "note": "The FR XML is not garbled: item b (eId 'art_53_a/para/lbl_b') ends with 'de repas, et' and is followed by a separate item c (eId 'art_53_a/para/lbl_c') starting with '<num>c. </num>'. The supposed 'etc.' is purely a text-extraction artifact from concatenating adjacent <item> elements without whitespace; all three versions list the same three cumulative items. Unchanged in data/xml_future (2027-01-01).",
+  "quotes": [
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_53_a/para",
+    "text": "de repas, et"
+   },
+   {
+    "lang": "fr",
+    "sr": "142.312",
+    "eid": "art_53_a/para",
+    "text": "d’assistance médicale et dentaire de base ou d’urgence."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 127",
+  "odd_language": "IT",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE and FR bar a partial waiver of a European patent until the EPO has finally decided on an opposition, a limitation, or a revocation ('eine Beschränkung oder einen Widerruf' / 'de la limitation ou de la révocation'). Despite carrying the same footnote for the 16 Dec. 2005 EPC-2000 revision (RU 2007 6479), IT mentions only the opposition and omits limitation and revocation. Unchanged in data/xml_future (2027-01-01).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_127/para",
+    "text": "über einen Einspruch, eine Beschränkung oder einen Widerruf noch nicht rechtskräftig entschieden worden ist."
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_127/para",
+    "text": "au sujet de l’opposition, de la limitation ou de la révocation."
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_127/para",
+    "text": "o questo non abbia ancora statuito definitivamente sull’opposizione."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 128",
+  "odd_language": "FR",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "rechecked": false,
+  "note": "In the authentic French text of the European Patent Convention (EPC 2000, SR 0.232.142.2), inserted articles are officially numbered with 'bis'/'ter' suffixes (e.g. art. 112bis, art. 134bis—cf. the same DE/IT '134a' vs. FR '134bis' pattern in SR 935.621), whereas the German text and Swiss Italian translation use 'a'/'b' (Art. 112a). All three versions therefore cite the exact same EPC provision. In data/xml_future (2027-01-01), only a stray '[tab]' in IT is removed; the citations are unchanged.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_128/para",
+    "text": "nach Artikel 112a des Europäischen Patentübereinkommens"
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_128/para",
+    "text": "en vertu de l’art. 112bis de la Convention sur le brevet européen"
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_128/para",
+    "text": "in virtù dell’articolo 112a della Convenzione sul brevetto europeo"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 13 Abs. 1",
+  "odd_language": "IT",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "In the current XML, IT Abs. 1 let. b erroneously writes 'rivendicazioni' (patent claims, twice) where DE has 'Anträgen'/'Anträge' and FR has 'requêtes' (requests). However, the scheduled 2027-01-01 consolidation in data/xml_future/it/232.14.xml (LF of 15 March 2024, RU 2026 232) fixes IT let. b to 'richieste' (and 'tasse'), and also aligns FR let. b ('qui ne donnent pas lieu' instead of 'et de requêtes ne donnant pas lieu').",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_13/para_1",
+    "text": "Behandlung von Anträgen nach der Patenterteilung, soweit die Anträge zu keiner Beanstandung Anlass geben."
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_13/para_1",
+    "text": "traitement de requêtes après la délivrance du brevet et de requêtes ne donnant pas lieu à des notifications."
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_13/para_1",
+    "text": "trattamento di rivendicazioni dopo il rilascio del brevetto, a condizione che tali rivendicazioni non diano adito a contestazioni."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 2 Abs. 1",
+  "odd_language": "FR",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "rechecked": false,
+  "note": "'Intégrité des organismes vivants' is the official, established Swiss-French constitutional equivalent of 'Würde der Kreatur' / 'dignità della creatura', mirroring Art. 120 Abs. 2 BV (SR 101) and Art. 8 Abs. 1 GTG (SR 814.91). Unchanged in data/xml_future (2027-01-01).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_2/para_1",
+    "text": "die Würde der Kreatur missachten"
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_2/para_1",
+    "text": "à l’intégrité des organismes vivants"
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_2/para_1",
+    "text": "leda la dignità della creatura"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 57 Abs. 1",
+  "odd_language": "unclear",
+  "verdict": "false_positive",
+  "significance": "none",
+  "rechecked": false,
+  "note": "All three XML versions properly have cumulative conjunctions at the end of item b (DE 'und', FR 'et', IT 'e') followed by a separate item c ('<num>c. </num>'). The reported 'etc.' and 'ec.' are text-extraction artifacts from concatenating adjacent <item> elements without whitespace. In data/xml_future (2027-01-01), the paragraph is re-tagged 'art_57/para' with updated terminology, still with separate items b and c.",
+  "quotes": [
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_57/para_1",
+    "text": "la demande antérieure était encore pendante, et"
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_57/para_1",
+    "text": "la domanda anteriore era ancora pendente e"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 Art. 70a",
+  "odd_language": "FR",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "rechecked": false,
+  "note": "FR renders 'rechtskräftige Urteile' / 'sentenze passate in giudicato' as 'jugements exécutoires'. Although strictly distinct from 'entrés en force' under Art. 336 ZPO, this is standard Swiss-French legislative boilerplate copied verbatim across IP statutes (identical in SR 231.1 Art. 66a and SR 232.12 Art. 40; cf. also SR 220 Art. 257e Abs. 3 and SR 232.16 Art. 13a). Unchanged in data/xml_future (2027-01-01).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "art_70_a/para",
+    "text": "Die Gerichte stellen rechtskräftige Urteile dem IGE in vollständiger Ausfertigung unentgeltlich zu."
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "art_70_a/para",
+    "text": "Les tribunaux communiquent gratuitement à l’IPI les jugements exécutoires en version intégrale."
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "art_70_a/para",
+    "text": "Le autorità giudiziarie trasmettono all’IPI, gratuitamente e in copia integrale, le sentenze passate in giudicato."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 232.14 disp_u1 Art. 148",
+  "odd_language": "IT",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE and FR exempt European patents from filing a translation when the relevant mention is published less than three months before the entry into force of the 16 Dec. 2005 amendment (1 May 2008), whereas IT says 'prima che siano trascorsi tre mesi dall’entrata in vigore' (before three months have elapsed since entry into force), reversing the window to after entry into force. IT also omits the third alternative—publication of the mention of limitation ('Beschränkung' / 'limitation')—present in DE and FR. In data/xml_future (2027-01-01), the eId changes from 'disp_u1/art_148' to 'art_148' (with para_1/para_2), but the IT text is unchanged.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "232.14",
+    "eid": "disp_u1/art_148",
+    "text": "weniger als drei Monate vor Inkrafttreten der Änderung"
+   },
+   {
+    "lang": "fr",
+    "sr": "232.14",
+    "eid": "disp_u1/art_148",
+    "text": "moins de trois mois avant l’entrée en vigueur de la modification du 16 décembre 2005"
+   },
+   {
+    "lang": "it",
+    "sr": "232.14",
+    "eid": "disp_u1/art_148",
+    "text": "prima che siano trascorsi tre mesi dall’entrata in vigore della modifica della presente legge"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 747.301 Art. 64 Abs. 2",
+  "odd_language": "DE",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Verified case CH-24 (Maritime Navigation Ordinance hearing notice: 10 days in DE vs. 30 days in FR/IT); also reported by trilingualNumMismatch.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "747.301",
+    "eid": "art_64/para_2",
+    "text": "Die Verhandlung findet frühestens 10 Tage seit der Vorladung statt."
+   },
+   {
+    "lang": "fr",
+    "sr": "747.301",
+    "eid": "art_64/para_2",
+    "text": "Ledit débat ne peut avoir lieu moins de trente jours après la convocation."
+   },
+   {
+    "lang": "it",
+    "sr": "747.301",
+    "eid": "art_64/para_2",
+    "text": "L’udienza deve aver luogo non prima di trenta giorni dalla data della convocazione."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 747.301 annex_III/lvl_u1/lvl_B/lvl_I Art. 6 Abs. 2",
+  "odd_language": "FR",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Already reported by trilingualRefMismatch and reviewed in tools/hand_reviews.json (confirmed/editorial): FR cites 'art. 84 et 87' of the repealed 1911 KUVG instead of the range 84–87 (DE/IT), while the FR footnote points to the full current range 'art. 28 à 33' LAA (SR 832.20).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "747.301",
+    "eid": "annex_III/lvl_u1/lvl_B/lvl_I/art_6/para_2",
+    "text": "der Artikel 84–87 KUVG"
+   },
+   {
+    "lang": "fr",
+    "sr": "747.301",
+    "eid": "annex_III/lvl_u1/lvl_B/lvl_I/art_6/para_2",
+    "text": "Aux art. 84 et 87 de la loi susmentionnée"
+   },
+   {
+    "lang": "it",
+    "sr": "747.301",
+    "eid": "annex_III/lvl_u1/lvl_B/lvl_I/art_6/para_2",
+    "text": "agli articoli 84 a 87 della LAMI"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 812.212.5 Art. 12 Abs. 1",
+  "odd_language": "unclear",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE requires medical representatives to actively present the latest Swissmedic-approved product information ('legen letztere vor'), whereas FR ('qu’ils tiennent à disposition') and IT ('la tengono a disposizione') require only keeping it available. DE is the odd language out (not 'unclear'); no scheduled consolidation exists in data/xml_future for SR 812.212.5.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "812.212.5",
+    "eid": "art_12/para_1",
+    "text": "zuletzt genehmigte Arzneimittelinformation und legen letztere vor."
+   },
+   {
+    "lang": "fr",
+    "sr": "812.212.5",
+    "eid": "art_12/para_1",
+    "text": "la dernière information approuvée par Swissmedic, qu’ils tiennent à disposition."
+   },
+   {
+    "lang": "it",
+    "sr": "812.212.5",
+    "eid": "art_12/para_1",
+    "text": "approvata da Swissmedic, e la tengono a disposizione."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 812.212.5 Art. 25 Abs. 3",
+  "odd_language": "FR",
+  "verdict": "confirmed",
+  "significance": "editorial",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "In lit. e, FR inserts an explicit minimum qualifier ('durant six mois au moins') that has no counterpart in DE ('während sechs Monaten') or IT ('per sei mesi'), unlike other thresholds in SR 812.212.5 where 'mindestens'/'au moins'/'almeno' are aligned. Because a statutory retention duty operates as a minimum period anyway, the practical effect is minimal; no scheduled consolidation exists in data/xml_future for SR 812.212.5.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "812.212.5",
+    "eid": "art_25/para_3",
+    "text": "während sechs Monaten nach deren letzter zweckbestimmter Verwendung auf"
+   },
+   {
+    "lang": "fr",
+    "sr": "812.212.5",
+    "eid": "art_25/para_3",
+    "text": "durant six mois au moins à compter de la dernière utilisation promotionnelle"
+   },
+   {
+    "lang": "it",
+    "sr": "812.212.5",
+    "eid": "art_25/para_3",
+    "text": "per sei mesi a partire dall’ultimo impiego promozionale"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 817.022.41 Art. 2 Abs. 1",
+  "odd_language": "FR",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "In lit. h ch. 2 (defining food ingredients with flavouring properties), DE ('zugesetzt wird') and IT ('viene aggiunto') use the indicative ('is added'), whereas FR uses the modal 'peut être ajouté' ('can/may be added'), slightly broadening the definitional criterion from actual to potential addition. No scheduled consolidation exists in data/xml_future for SR 817.022.41.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "817.022.41",
+    "eid": "art_2/para_1",
+    "text": "Lebensmitteln in erster Linie zum Zweck der Aromatisierung oder zur Veränderung ihres Aromas zugesetzt wird"
+   },
+   {
+    "lang": "fr",
+    "sr": "817.022.41",
+    "eid": "art_2/para_1",
+    "text": "peut être ajouté à des denrées alimentaires dans le but principal de les aromatiser ou de modifier leur arôme"
+   },
+   {
+    "lang": "it",
+    "sr": "817.022.41",
+    "eid": "art_2/para_1",
+    "text": "viene aggiunto alle derrate alimentari allo scopo principale di conferirvi un aroma o di modificarne l’aroma"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 834.1 Art. 1a Abs. 1bis",
+  "odd_language": "FR",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE conditions entitlement between instruction services on being 'erwerbslos' (unemployed/without gainful work) and IT on being 'senza attività lucrativa' (without gainful activity, which also awkwardly echoes sentence 2's exclusion of 'persone che non esercitano un’attività lucrativa'), whereas FR requires being 'sans revenu' (without income), a literally different and stricter criterion. The 2027-01-01 consolidation in data/xml_future leaves the body text of para. 1bis unchanged in all three languages (only a comma-to-semicolon tweak in DE's second footnote and ellipsis normalization in IT's heading).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "834.1",
+    "eid": "art_1_a/para_1_bis",
+    "text": "nur Anspruch auf eine Entschädigung, wenn sie erwerbslos sind."
+   },
+   {
+    "lang": "fr",
+    "sr": "834.1",
+    "eid": "art_1_a/para_1_bis",
+    "text": "n’ont droit à l’allocation entre deux services d’instruction ou entre deux parties d’école de recrues que s’ils sont sans revenu."
+   },
+   {
+    "lang": "it",
+    "sr": "834.1",
+    "eid": "art_1_a/para_1_bis",
+    "text": "hanno diritto a un’indennità tra due servizi d’istruzione o parti separate di una scuola reclute soltanto se sono senza attività lucrativa."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 834.1 Art. 25",
+  "odd_language": "IT",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Verified case CH-51 (Italian EOG Art. 25 cites AHVG penal Art. '87 e 91' instead of Art. 87–91); also reported by trilingualRefMismatch.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "834.1",
+    "eid": "art_25/para",
+    "text": "Die Artikel 87–91 des AHVG"
+   },
+   {
+    "lang": "fr",
+    "sr": "834.1",
+    "eid": "art_25/para",
+    "text": "Les art. 87 à 91 LAVS"
+   },
+   {
+    "lang": "it",
+    "sr": "834.1",
+    "eid": "art_25/para",
+    "text": "Gli articoli 87 e 91 della LAVS"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 941.101 Art. 6 Abs. 6",
+  "odd_language": "DE",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Verified case CH-56 (German Coinage Ordinance Art. 6 omits Abs. 6–7 in the SR consolidation; AS 2021 46 contains them); also reported by trilingualSubMismatch.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "941.101",
+    "eid": "art_6/para_5",
+    "text": "Die eidgenössische Münzstätte überprüft die eingelieferten Münzen im Verdachtsfall auf ihre Echtheit."
+   },
+   {
+    "lang": "fr",
+    "sr": "941.101",
+    "eid": "art_6/para_6",
+    "text": "La Banque nationale suisse peut prélever une indemnité correspondant au temps de travail extraordinaire"
+   },
+   {
+    "lang": "fr",
+    "sr": "941.101",
+    "eid": "art_6/para_7",
+    "text": "Tout litige est réglé par décision de l’Administration fédérale des finances."
+   },
+   {
+    "lang": "it",
+    "sr": "941.101",
+    "eid": "art_6/para_6",
+    "text": "Per i lavori straordinari eseguiti in relazione all’accettazione e alla preparazione del controllo delle monete danneggiate"
+   },
+   {
+    "lang": "it",
+    "sr": "941.101",
+    "eid": "art_6/para_7",
+    "text": "In caso di controversie, l’Amministrazione federale delle finanze (AFF) emana una decisione."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 109 Abs. 1",
+  "odd_language": "IT",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE ('beschränkter Marktgängigkeit') and FR ('difficilement évaluables ou négociables') refer to limited marketability/tradability, whereas IT writes 'di limitato impatto sul mercato' (limited market impact), a distinct concept. In the enabling statute SR 951.31 Art. 79 Abs. 1 and the parallel 2024 L-QIF rule SR 951.311 Art. 126m Abs. 1, IT instead writes 'con accesso limitato al mercato'; no scheduled consolidation exists in data/xml_future for SR 951.311.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_109/para_1",
+    "text": "mit erschwerter Bewertung oder beschränkter Marktgängigkeit"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_109/para_1",
+    "text": "difficilement évaluables ou négociables"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_109/para_1",
+    "text": "di difficile valutazione o di limitato impatto sul mercato"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 122b",
+  "odd_language": "IT",
+  "verdict": "known",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Verified case CH-37 (SICAF own-share rule: CHF 20 million cap in DE/FR vs. minimum in IT, enacted in RU 2013 607); also reported by trilingualBoundFlip.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_122_b/para",
+    "text": "höchstens jedoch 20 Millionen Franken:"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_122_b/para",
+    "text": "mais au plus 20 millions de francs:"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_122_b/para",
+    "text": "ma almeno 20 milioni di franchi, nella misura seguente:"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 144 Abs. 1",
+  "odd_language": "FR",
+  "verdict": "confirmed",
+  "significance": "editorial",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "FR alone adds 'visés aux art. 107 à 107d' (with 'd' in <i> tags), referring to articles repealed with effect from 1 January 2020 (RO 2019 4459), whereas DE and IT contain no such cross-reference. This is a transitional provision whose deadline expired on 31 December 2022, so the stale extra reference is purely editorial; no scheduled consolidation exists in data/xml_future for SR 951.311.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_144/para_1",
+    "text": "vereinfachte Prospekte sowie wesentliche Informationen für die Anlegerinnen und Anleger"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_144/para_1",
+    "text": "les prospectus simplifiés et les informations clés pour l’investisseur visés aux art. 107 à 107"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_144/para_1",
+    "text": "i prospetti semplificati e le informazioni chiave per gli investitori si possono continuare a utilizzare"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 73 Abs. 1",
+  "odd_language": "IT",
+  "verdict": "not_an_error",
+  "significance": "none",
+  "rechecked": false,
+  "note": "Although 'fondi strategici' is an idiosyncratic Italian label compared with 'Zielfonds' / 'fonds cibles', it is explicitly introduced parenthetically in the heading of Art. 73 ('Investimenti in altri investimenti collettivi di capitale (fondi strategici)') and in Art. 126r, and used uniformly 18 times across SR 951.311 (including the 2024 L-QIF articles 126r–126s). Because it is the ordinance's own consistently defined term of art, there is no meaning divergence; no scheduled consolidation exists in data/xml_future for SR 951.311.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_73",
+    "text": "Anlagen in anderen kollektiven Kapitalanlagen (Zielfonds)"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_73",
+    "text": "Investissements dans d’autres placements collectifs (fonds cibles)"
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_73",
+    "text": "Investimenti in altri investimenti collettivi di capitale (fondi strategici)"
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 73 Abs. 2",
+  "odd_language": "IT",
+  "verdict": "confirmed",
+  "significance": "editorial",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "In lit. b, IT contains a stray unitalicized 'd' after '53' ('articolo 53 d LICol', likely a remnant of 'della' from the 2013 revision RU 2013 607), whereas DE and FR cite 'Artikel 53 KAG' / 'art. 53 LPCC'. SR 951.31 has no Art. 53d (only Art. 53), so this is a clerical citation typo with no real ambiguity; no scheduled consolidation exists in data/xml_future for SR 951.311.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_73/para_2",
+    "text": "oder schweizerischen Effektenfonds nach Artikel 53 KAG gleichwertig sind."
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_73/para_2",
+    "text": "ou à des fonds suisses en valeurs mobilières au sens de l’art. 53 LPCC."
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_73/para_2",
+    "text": "o a fondi in valori mobiliari svizzeri secondo l’articolo 53 d LICol."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 73a Abs. 3",
+  "odd_language": "IT",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE ('zum Zweck der Absicherung') and FR ('à des fins de couverture') restrict a feeder fund's derivatives exclusively to hedging, whereas IT writes 'a fini di garanzia' (for guarantee/collateral purposes) instead of 'a fini di copertura'. In SR 951.311 Art. 37 Abs. 2 lit. a (2024) and throughout SR 951.312 IT uses 'copertura' for hedging, while 'garanzia' denotes collateral/security (e.g. Art. 126p Abs. 1 lit. b); no scheduled consolidation exists in data/xml_future for SR 951.311.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_73_a/para_3",
+    "text": "Die derivativen Finanzinstrumente dürfen ausschliesslich zum Zweck der Absicherung verwendet werden."
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_73_a/para_3",
+    "text": "Les instruments financiers dérivés doivent être utilisés exclusivement à des fins de couverture."
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_73_a/para_3",
+    "text": "Gli strumenti finanziari derivati possono essere utilizzati esclusivamente a fini di garanzia."
+   }
+  ]
+ },
+ {
+  "kind": "trilingualMeaningDivergence",
+  "site": "SR 951.311 Art. 85 Abs. 1",
+  "odd_language": "IT",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "origin": "unverified",
+  "rechecked": false,
+  "note": "DE ('zur Absicherung von Anlagepositionen') and FR ('servent à couvrir des positions de placement') require the prospectus to state whether derivatives hedge investment positions, whereas IT mistranslates both terms as 'come garanzia di rubriche di investimento' (as a guarantee of investment headings/entries). By contrast, the parallel provision SR 951.312 Art. 49 Abs. 2 correctly renders the same phrase as 'a copertura delle posizioni d’investimento'; no scheduled consolidation exists in data/xml_future for SR 951.311.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "951.311",
+    "eid": "art_85/para_1",
+    "text": "oder zur Absicherung von Anlagepositionen getätigt werden"
+   },
+   {
+    "lang": "fr",
+    "sr": "951.311",
+    "eid": "art_85/para_1",
+    "text": "ou si elles servent à couvrir des positions de placement."
+   },
+   {
+    "lang": "it",
+    "sr": "951.311",
+    "eid": "art_85/para_1",
+    "text": "o come garanzia di rubriche di investimento"
+   }
+  ]
  }
 ]

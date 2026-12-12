@@ -1764,9 +1764,9 @@
   "kind": "refToInactive",
   "site": "SR 941.204.1 Art. 5",
   "detail": "Inline footnote cites SR 817.06, which is officially repealed in Fedlex.",
-  "verdict": "confirmed",
+  "verdict": "known",
   "significance": "minor",
-  "note": "MeAV-EJPD Art. 5(2) refers to tobacco products under the Tabakverordnung of 27 Oct 2004 (footnote SR 817.06), which Fedlex lists as repealed."
+  "note": "MeAV-EJPD Art. 5(2) refers to tobacco products under the repealed Tabakverordnung of 27 Oct 2004 (SR 817.06). Fixed in the scheduled 2027-01-01 consolidation (EJPD ordinance of 26 Nov 2026, AS 2026 734), which replaces the reference with Art. 3 of the Tabakproduktegesetz of 1 Oct 2021 (SR 818.32)."
  },
  {
   "scope": "live",
@@ -1996,9 +1996,9 @@
   "kind": "trilingualRefMismatch",
   "site": "SR 172.220.113.40 Art. 32",
   "detail": "Cross-references diverge (FR differs from DE+IT): DE=['16', '17', '18', '19', '22', '42a', '47a', '60b'], FR=['16', '17', '18', '19', '22c', '42a', '47a', '60b'], IT=['16', '17', '18', '19', '22', '42a', '47a', '60b'] (missing=['22'], extra=['22c']).",
-  "verdict": "confirmed",
+  "verdict": "known",
   "significance": "minor",
-  "note": "DE/IT art. 32 para 2 let. c cite 'Art. 22 Bst. c' FZG (Art. 22 has no letters) where FR cites art. 22c FZG for divorce benefits.",
+  "note": "DE/IT art. 32 para 2 let. c cite 'Art. 22 Bst. c' FZG (Art. 22 has no letters) where FR cites art. 22c FZG for divorce benefits. Fixed in the scheduled 2027-01-01 consolidation (ETH Board ordinance of 23 Sept 2026, AS 2026 736), which recasts Art. 32 and cites Art. 22c in all three languages.",
   "quotes": [
    {
     "lang": "de",

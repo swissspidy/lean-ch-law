@@ -7117,9 +7117,9 @@
       "type": "repealedSr",
       "cited_sr": "817.06"
     },
-    "review": "confirmed",
+    "review": "known",
     "significance": "minor",
-    "review_note": "MeAV-EJPD Art. 5(2) refers to tobacco products under the Tabakverordnung of 27 Oct 2004 (footnote SR 817.06), which Fedlex lists as repealed."
+    "review_note": "MeAV-EJPD Art. 5(2) refers to tobacco products under the repealed Tabakverordnung of 27 Oct 2004 (SR 817.06). Fixed in the scheduled 2027-01-01 consolidation (EJPD ordinance of 26 Nov 2026, AS 2026 734), which replaces the reference with Art. 3 of the Tabakproduktegesetz of 1 Oct 2021 (SR 818.32)."
   },
   {
     "kind": "danglingRef",
@@ -8477,9 +8477,9 @@
         "art:60b"
       ]
     },
-    "review": "confirmed",
+    "review": "known",
     "significance": "minor",
-    "review_note": "DE/IT art. 32 para 2 let. c cite 'Art. 22 Bst. c' FZG (Art. 22 has no letters) where FR cites art. 22c FZG for divorce benefits."
+    "review_note": "DE/IT art. 32 para 2 let. c cite 'Art. 22 Bst. c' FZG (Art. 22 has no letters) where FR cites art. 22c FZG for divorce benefits. Fixed in the scheduled 2027-01-01 consolidation (ETH Board ordinance of 23 Sept 2026, AS 2026 736), which recasts Art. 32 and cites Art. 22c in all three languages."
   },
   {
     "kind": "trilingualArtMissing",

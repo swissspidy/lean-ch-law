@@ -44,7 +44,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "not_an_error",
+   "significance": "none",
+   "note": "FR renders 'rechtskräftig' / 'passata in giudicato' as 'exécutoire' in Abs. 1 let. bbis and dbis (and also Abs. 2 and 4). Although strictly distinct from 'entré en force' under Art. 336 ZPO / Art. 39 VwVG—and internally inconsistent with 'entrée en force' in parent Art. 88 Abs. 3 AsylG and Art. 18 Abs. 1 / Art. 20 Abs. 1 let. f of this ordinance—'exécutoire' is a widespread, established Swiss-French legislative translation of 'rechtskräftig' (cf. SR 142.311 Art. 32 Abs. 1 let. d, SR 143.5 Art. 19 Abs. 1 let. dbis, SR 142.31 Art. 82 Abs. 1). In data/xml_future (2027-01-01), only let. b, let. d, and Abs. 3 change; 'exécutoire' is unchanged."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -65,7 +70,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "not_an_error",
+   "significance": "none",
+   "note": "In both let. a and let. c, FR renders 'rechtskräftigen Nichteintretensentscheid' as 'décision de non-entrée en matière exécutoire' while using 'entrée en force' for the adjacent negative decision (and in let. d–e). This follows the established (though strictly imprecise vs. Art. 39 VwVG / Art. 107a AsylG) Swiss-French asylum-law rendering of 'rechtskräftig' as 'exécutoire' seen in parent Art. 82 Abs. 1, 83a, 86 Abs. 1, and 87 Abs. 1 AsylG (and alternating with 'entrée en force' in the 24 Oct. 2007 transitional provision of SR 142.312). Unchanged in data/xml_future (2027-01-01)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -112,7 +122,12 @@
    "confidence": "high"
   },
   "also_detector": true,
-  "detector_same_article": true
+  "detector_same_article": true,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "Verified case CH-42 (Asylum Ordinance 2 fingerprinting flat rate: CHF 40 in DE/IT vs. CHF 35 in FR, enacted in AS/RO/RU 1999 2318); also reported by trilingualNumMismatch."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -133,7 +148,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "substantive",
+   "note": "In Abs. 2 let. b, DE ('Projektierung') and IT ('spese di progettazione') exclude planning/design costs for accommodations lacking an SEM financing guarantee (or not completed within the forfeiture deadline), whereas FR excludes 'la mise à exécution du projet' (execution of the project). This contrasts with Abs. 1 let. c of the same article, where FR renders 'Projektierungsarbeiten' as 'la mise sur pied du projet' and separates it from 'la préparation de son exécution'. Unchanged in data/xml_future (2027-01-01)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -180,7 +200,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "false_positive",
+   "significance": "none",
+   "note": "The FR XML is not garbled: item b (eId 'art_53_a/para/lbl_b') ends with 'de repas, et' and is followed by a separate item c (eId 'art_53_a/para/lbl_c') starting with '<num>c. </num>'. The supposed 'etc.' is purely a text-extraction artifact from concatenating adjacent <item> elements without whitespace; all three versions list the same three cumulative items. Unchanged in data/xml_future (2027-01-01)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -253,7 +278,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "substantive",
+   "note": "DE and FR bar a partial waiver of a European patent until the EPO has finally decided on an opposition, a limitation, or a revocation ('eine Beschränkung oder einen Widerruf' / 'de la limitation ou de la révocation'). Despite carrying the same footnote for the 16 Dec. 2005 EPC-2000 revision (RU 2007 6479), IT mentions only the opposition and omits limitation and revocation. Unchanged in data/xml_future (2027-01-01)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -274,7 +304,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "not_an_error",
+   "significance": "none",
+   "note": "In the authentic French text of the European Patent Convention (EPC 2000, SR 0.232.142.2), inserted articles are officially numbered with 'bis'/'ter' suffixes (e.g. art. 112bis, art. 134bis—cf. the same DE/IT '134a' vs. FR '134bis' pattern in SR 935.621), whereas the German text and Swiss Italian translation use 'a'/'b' (Art. 112a). All three versions therefore cite the exact same EPC provision. In data/xml_future (2027-01-01), only a stray '[tab]' in IT is removed; the citations are unchanged."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -295,7 +330,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "In the current XML, IT Abs. 1 let. b erroneously writes 'rivendicazioni' (patent claims, twice) where DE has 'Anträgen'/'Anträge' and FR has 'requêtes' (requests). However, the scheduled 2027-01-01 consolidation in data/xml_future/it/232.14.xml (LF of 15 March 2024, RU 2026 232) fixes IT let. b to 'richieste' (and 'tasse'), and also aligns FR let. b ('qui ne donnent pas lieu' instead of 'et de requêtes ne donnant pas lieu')."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -316,7 +356,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "not_an_error",
+   "significance": "none",
+   "note": "'Intégrité des organismes vivants' is the official, established Swiss-French constitutional equivalent of 'Würde der Kreatur' / 'dignità della creatura', mirroring Art. 120 Abs. 2 BV (SR 101) and Art. 8 Abs. 1 GTG (SR 814.91). Unchanged in data/xml_future (2027-01-01)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -389,7 +434,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "false_positive",
+   "significance": "none",
+   "note": "All three XML versions properly have cumulative conjunctions at the end of item b (DE 'und', FR 'et', IT 'e') followed by a separate item c ('<num>c. </num>'). The reported 'etc.' and 'ec.' are text-extraction artifacts from concatenating adjacent <item> elements without whitespace. In data/xml_future (2027-01-01), the paragraph is re-tagged 'art_57/para' with updated terminology, still with separate items b and c."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -410,7 +460,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "not_an_error",
+   "significance": "none",
+   "note": "FR renders 'rechtskräftige Urteile' / 'sentenze passate in giudicato' as 'jugements exécutoires'. Although strictly distinct from 'entrés en force' under Art. 336 ZPO, this is standard Swiss-French legislative boilerplate copied verbatim across IP statutes (identical in SR 231.1 Art. 66a and SR 232.12 Art. 40; cf. also SR 220 Art. 257e Abs. 3 and SR 232.16 Art. 13a). Unchanged in data/xml_future (2027-01-01)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -509,7 +564,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "substantive",
+   "note": "DE and FR exempt European patents from filing a translation when the relevant mention is published less than three months before the entry into force of the 16 Dec. 2005 amendment (1 May 2008), whereas IT says 'prima che siano trascorsi tre mesi dall’entrata in vigore' (before three months have elapsed since entry into force), reversing the window to after entry into force. IT also omits the third alternative—publication of the mention of limitation ('Beschränkung' / 'limitation')—present in DE and FR. In data/xml_future (2027-01-01), the eId changes from 'disp_u1/art_148' to 'art_148' (with para_1/para_2), but the IT text is unchanged."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -556,7 +616,12 @@
    "confidence": "high"
   },
   "also_detector": true,
-  "detector_same_article": true
+  "detector_same_article": true,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "Verified case CH-24 (Maritime Navigation Ordinance hearing notice: 10 days in DE vs. 30 days in FR/IT); also reported by trilingualNumMismatch."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -603,7 +668,12 @@
    "confidence": "low"
   },
   "also_detector": true,
-  "detector_same_article": true
+  "detector_same_article": true,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "Already reported by trilingualRefMismatch and reviewed in tools/hand_reviews.json (confirmed/editorial): FR cites 'art. 84 et 87' of the repealed 1911 KUVG instead of the range 84–87 (DE/IT), while the FR footnote points to the full current range 'art. 28 à 33' LAA (SR 832.20)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -624,7 +694,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "minor",
+   "note": "DE requires medical representatives to actively present the latest Swissmedic-approved product information ('legen letztere vor'), whereas FR ('qu’ils tiennent à disposition') and IT ('la tengono a disposizione') require only keeping it available. DE is the odd language out (not 'unclear'); no scheduled consolidation exists in data/xml_future for SR 812.212.5."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -645,7 +720,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "editorial",
+   "note": "In lit. e, FR inserts an explicit minimum qualifier ('durant six mois au moins') that has no counterpart in DE ('während sechs Monaten') or IT ('per sei mesi'), unlike other thresholds in SR 812.212.5 where 'mindestens'/'au moins'/'almeno' are aligned. Because a statutory retention duty operates as a minimum period anyway, the practical effect is minimal; no scheduled consolidation exists in data/xml_future for SR 812.212.5."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -666,7 +746,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "minor",
+   "note": "In lit. h ch. 2 (defining food ingredients with flavouring properties), DE ('zugesetzt wird') and IT ('viene aggiunto') use the indicative ('is added'), whereas FR uses the modal 'peut être ajouté' ('can/may be added'), slightly broadening the definitional criterion from actual to potential addition. No scheduled consolidation exists in data/xml_future for SR 817.022.41."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -687,7 +772,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "minor",
+   "note": "DE conditions entitlement between instruction services on being 'erwerbslos' (unemployed/without gainful work) and IT on being 'senza attività lucrativa' (without gainful activity, which also awkwardly echoes sentence 2's exclusion of 'persone che non esercitano un’attività lucrativa'), whereas FR requires being 'sans revenu' (without income), a literally different and stricter criterion. The 2027-01-01 consolidation in data/xml_future leaves the body text of para. 1bis unchanged in all three languages (only a comma-to-semicolon tweak in DE's second footnote and ellipsis normalization in IT's heading)."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -708,7 +798,12 @@
    "confidence": "high"
   },
   "also_detector": true,
-  "detector_same_article": true
+  "detector_same_article": true,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "Verified case CH-51 (Italian EOG Art. 25 cites AHVG penal Art. '87 e 91' instead of Art. 87–91); also reported by trilingualRefMismatch."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -729,7 +824,12 @@
    "confidence": "high"
   },
   "also_detector": true,
-  "detector_same_article": true
+  "detector_same_article": true,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "Verified case CH-56 (German Coinage Ordinance Art. 6 omits Abs. 6–7 in the SR consolidation; AS 2021 46 contains them); also reported by trilingualSubMismatch."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -750,7 +850,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "minor",
+   "note": "DE ('beschränkter Marktgängigkeit') and FR ('difficilement évaluables ou négociables') refer to limited marketability/tradability, whereas IT writes 'di limitato impatto sul mercato' (limited market impact), a distinct concept. In the enabling statute SR 951.31 Art. 79 Abs. 1 and the parallel 2024 L-QIF rule SR 951.311 Art. 126m Abs. 1, IT instead writes 'con accesso limitato al mercato'; no scheduled consolidation exists in data/xml_future for SR 951.311."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -771,7 +876,12 @@
    "confidence": "high"
   },
   "also_detector": true,
-  "detector_same_article": true
+  "detector_same_article": true,
+  "review": {
+   "verdict": "known",
+   "significance": "none",
+   "note": "Verified case CH-37 (SICAF own-share rule: CHF 20 million cap in DE/FR vs. minimum in IT, enacted in RU 2013 607); also reported by trilingualBoundFlip."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -818,7 +928,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "editorial",
+   "note": "FR alone adds 'visés aux art. 107 à 107d' (with 'd' in <i> tags), referring to articles repealed with effect from 1 January 2020 (RO 2019 4459), whereas DE and IT contain no such cross-reference. This is a transitional provision whose deadline expired on 31 December 2022, so the stale extra reference is purely editorial; no scheduled consolidation exists in data/xml_future for SR 951.311."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -891,7 +1006,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "not_an_error",
+   "significance": "none",
+   "note": "Although 'fondi strategici' is an idiosyncratic Italian label compared with 'Zielfonds' / 'fonds cibles', it is explicitly introduced parenthetically in the heading of Art. 73 ('Investimenti in altri investimenti collettivi di capitale (fondi strategici)') and in Art. 126r, and used uniformly 18 times across SR 951.311 (including the 2024 L-QIF articles 126r–126s). Because it is the ordinance's own consistently defined term of art, there is no meaning divergence; no scheduled consolidation exists in data/xml_future for SR 951.311."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -912,7 +1032,12 @@
    "confidence": "low"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "editorial",
+   "note": "In lit. b, IT contains a stray unitalicized 'd' after '53' ('articolo 53 d LICol', likely a remnant of 'della' from the 2013 revision RU 2013 607), whereas DE and FR cite 'Artikel 53 KAG' / 'art. 53 LPCC'. SR 951.31 has no Art. 53d (only Art. 53), so this is a clerical citation typo with no real ambiguity; no scheduled consolidation exists in data/xml_future for SR 951.311."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -933,7 +1058,12 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "minor",
+   "note": "DE ('zum Zweck der Absicherung') and FR ('à des fins de couverture') restrict a feeder fund's derivatives exclusively to hedging, whereas IT writes 'a fini di garanzia' (for guarantee/collateral purposes) instead of 'a fini di copertura'. In SR 951.311 Art. 37 Abs. 2 lit. a (2024) and throughout SR 951.312 IT uses 'copertura' for hedging, while 'garanzia' denotes collateral/security (e.g. Art. 126p Abs. 1 lit. b); no scheduled consolidation exists in data/xml_future for SR 951.311."
+  }
  },
  {
   "kind": "trilingualMeaningDivergence",
@@ -980,6 +1110,11 @@
    "confidence": "medium"
   },
   "also_detector": false,
-  "detector_same_article": false
+  "detector_same_article": false,
+  "review": {
+   "verdict": "confirmed",
+   "significance": "minor",
+   "note": "DE ('zur Absicherung von Anlagepositionen') and FR ('servent à couvrir des positions de placement') require the prospectus to state whether derivatives hedge investment positions, whereas IT mistranslates both terms as 'come garanzia di rubriche di investimento' (as a guarantee of investment headings/entries). By contrast, the parallel provision SR 951.312 Art. 49 Abs. 2 correctly renders the same phrase as 'a copertura delle posizioni d’investimento'; no scheduled consolidation exists in data/xml_future for SR 951.311."
+  }
  }
 ]

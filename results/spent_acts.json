@@ -11,10 +11,10 @@
   "oneOffGrant": 6
  },
  "by_review": {
-  "ongoing": 10,
-  "outdated": 2,
-  "spent": 5,
-  "open": 3
+  "ongoing": 12,
+  "outdated": 3,
+  "open": 4,
+  "spent": 1
  },
  "candidates": [
   {
@@ -81,7 +81,7 @@
    ],
    "detail": "Text unchanged since 1973-01-01; cited by 0 live act(s); 13 live article(s); wording that may keep it alive: jährlich.",
    "review": "outdated",
-   "review_note": "Not a one-off act but a standing standard employment contract (NAV, Art. 359a OR) for assistant doctors from 1971, never amended. Large parts are overtaken by later mandatory law: working and rest time (Art. 4) for assistant doctors in public hospitals is now governed by the Labour Act (ArGV 1 Art. 4a, SR 822.111); the 6 % supplementary pension (Art. 11) predates the mandatory BVG (1985); household and child allowances (Art. 8) are now set by the FamZG; and pay during military service (Art. 9) predates the EOG regime. A NAV yields to any other agreement, so it does little harm, but as written it is unfit for current practice. A candidate for repeal or rewrite."
+   "review_note": "Not a one-off act but a standing standard employment contract (NAV, Art. 359a OR) for assistant doctors from 1971 (preamble amended once by BRB of 24 Jan 1973, AS 1973 337). Large parts are overtaken by later mandatory law: working and rest time (Art. 4) for assistant doctors in public hospitals is now governed by the Labour Act (ArGV 1 Art. 4a, SR 822.111); the 6 % supplementary pension (Art. 11) predates the mandatory BVG (1985); and household and child allowances (Art. 8) are now set by the FamZG (while EOG, SR 834.1, dates from 1952, Art. 9 sets default pay during military service alongside it). A NAV yields to any other agreement, so it does little harm, but as written it is unfit for current practice. A candidate for repeal or rewrite."
   },
   {
    "sr": "221.215.328.4",
@@ -121,8 +121,8 @@
    ],
    "ongoing_wording": [],
    "detail": "Text unchanged since 1973-01-01; cited by 0 live act(s); 4 live article(s).",
-   "review": "spent",
-   "review_note": "1966 NAV on insurance benefits for staff exposed to radiation at work. It applies only to staff 'soweit dieses nicht gemäss dem Bundesgesetz vom 13. Juni 1911 über die Kranken- und Unfallversicherung gegen Unfälle versichert ist'. That accident-insurance regime was replaced by the UVG (1984), which insures every employee mandatorily and pays more than this NAV's minimums (e.g. Heilungskosten 'bis 4000 Franken pro Fall'). Read by its purpose, nobody is left in its scope; read literally (nobody is insured under the 1911 act any more), it would cover everyone with benefits below the UVG. Either way it no longer does anything. Side finding: the footnotes to Art. 1 and 2 point to 'V vom 30. Juni 1976 (SR 814.50)', but SR 814.50 is now the Radiation Protection Act; the current ordinance is the StSV of 2017 (SR 814.501)."
+   "review": "outdated",
+   "review_note": "1966 standing NAV on insurance benefits for staff exposed to radiation at work (preamble amended by BRB of 24 Jan 1973, AS 1973 337). Art. 1 Abs. 2 limits scope to staff not insured against accidents under the 1911 KUVG. The UVG (SR 832.20, in force 1 Jan 1984) made accident and occupational-disease insurance mandatory for all employees—including ionising radiation (UVV Annex 1, SR 832.202)—with higher benefits than this NAV's minimums (e.g. Heilungskosten 'bis 4000 Franken pro Fall'). Nearly emptied of scope, though Art. 3 Abs. 1 also covers non-occupational accidents, leaving narrow residual edge cases (e.g. staff working under 8 hours/week excluded from UVG non-occupational cover under Art. 8 Abs. 2 UVG, or Art. 2 UVV exclusions). Side finding: the footnotes to Art. 1 and 2 point to 'V vom 30. Juni 1976 (SR 814.50)', but SR 814.50 is now the Radiation Protection Act; the current ordinance is the StSV of 2017 (SR 814.501)."
   },
   {
    "sr": "231.5",
@@ -139,8 +139,8 @@
    "chf_amounts": [],
    "ongoing_wording": [],
    "detail": "Text unchanged since 1924-11-22; cited by 0 live act(s); no numbered articles.",
-   "review": "spent",
-   "review_note": "1924 Federal Council decree applying 'das Bundesgesetz vom 7. Dezember 1922 betreffend das Urheberrecht' to US works with reciprocity limits (applied art excluded; mechanical-reproduction rules). The 1922 Act was replaced by the URG of 1992 (SR 231.1), whose Art. 80 applies the new law to older works too, and both states are now bound by the Berne Convention and TRIPS. The decree only adjusts how a repealed act applies, so nothing in it still operates."
+   "review": "open",
+   "review_note": "1924 Federal Council decree (never amended) issued under Art. 6 Abs. 2 of the 1922 Copyright Act (repealed by Art. 79 Bst. a URG, SR 231.1). Point 1 (applying the 1922 Act to US works with reciprocity limits) is overtaken by the URG of 1992 (Art. 80), the Berne Convention and TRIPS. However, point 2 waives the domestic commercial establishment requirement for US citizens seeking mechanical-recording compulsory licences (and allows export to the US), and live Art. 23 Abs. 1–2 URG still retains that requirement and the Federal Council's reciprocity-waiver power, with no replacement decree. Whether point 2 still operates under Art. 23 Abs. 2 URG is not settled from the SR text alone."
   },
   {
    "sr": "232.149.336",
@@ -157,8 +157,8 @@
    "chf_amounts": [],
    "ongoing_wording": [],
    "detail": "Text unchanged since 1908-02-17; cited by 0 live act(s); no numbered articles.",
-   "review": "spent",
-   "review_note": "1908 Federal Council decree suspending, for the United States, the working requirement of Art. 18 Abs. 1 of the Patent Act of 21 June 1907, so that working an invention in the US counts as working it in Switzerland. The 1907 Act was replaced by the Patent Act of 1954 (SR 232.14), whose Art. 37 now says for every country 'Als Ausführung im Inland gilt auch die Einfuhr'. The decree modifies a repealed provision and its purpose is met by general law."
+   "review": "open",
+   "review_note": "1908 Federal Council decree (never amended) suspending, for the United States, the working requirement of Art. 18 Abs. 1 of the 1907 Patent Act (repealed by AS 1955 871 Art. 109 Abs. 2 Ziff. 1), so that working an invention in the US counts as working it in Switzerland. Fedlex's footnote maps Art. 18 Abs. 1–2 to live Art. 37–39 PatG (SR 232.14). Art. 37 Abs. 1 equates only importation ('Einfuhr') with domestic working, not working in the US without importing, and Art. 39 still empowers the Federal Council to disapply Art. 37–38 on reciprocity. Whether this decree still carries legal effect under Art. 39 PatG cannot be decided from the SR text alone."
   },
   {
    "sr": "414.110.1",
@@ -240,8 +240,8 @@
     "jährlich"
    ],
    "detail": "Text unchanged since 1913-12-19; cited by 0 live act(s); no numbered articles; wording that may keep it alive: jährlich.",
-   "review": "spent",
-   "review_note": "1913 decree on support for the Red Cross. Point 1 (a subsidy) is marked spent by Fedlex ('Betraf den zugesicherten Bundesbeitrag, der ausbezahlt wurde'); point 3 raised the annual contribution under the 1903 decree, which was repealed by Art. 4 Abs. 1 of the 1951 decree on the Swiss Red Cross (SR 513.51); point 2 authorises handing over material from war reserves. Art. 3 of the 1951 decree now governs all federal contributions and 'besondere Erleichterungen' for the Red Cross, as the Fedlex footnote says. Overtaken: nothing in the 1913 decree is needed beside SR 513.51. (The parser drops this act's body; the tool reads it from the XML.)"
+   "review": "open",
+   "review_note": "1913 federal decree on support for the Red Cross (never amended). Point 1 (a subsidy) is marked spent by Fedlex ('Betraf den zugesicherten Bundesbeitrag, der ausbezahlt wurde'); point 3 raised the annual contribution under the 1903 decree, which was repealed by Art. 4 Abs. 1 of the 1951 decree on the Swiss Red Cross (SR 513.51). However, SR 513.51 did not repeal SR 513.511, and point 2's authorisation to release material from war reserves ('Kriegsreserven') for equipping 'dieser Rotkreuzkolonnen' and for lodging/feeding sick and wounded is not expressly duplicated in SR 513.51 or SR 513.52. Confirming point 2 is wholly spent requires BBl 1913 I 177 and VBS/SRC practice. (The parser drops this act's body; the tool reads it from the XML.)"
   },
   {
    "sr": "672.1",
@@ -258,8 +258,8 @@
    "chf_amounts": [],
    "ongoing_wording": [],
    "detail": "Text unchanged since 1953-01-10; cited by 0 live act(s); 2 live article(s).",
-   "review": "open",
-   "review_note": "1952 decree authorising the Federal Council to exchange reciprocity declarations on taxing shipping and air transport companies in only one state. It is an authorisation, not a one-off act, so it is spent only if no declaration made under it is still relied on. The declarations are not in the SR and were not looked for; most such cases are now covered by double-taxation treaties. Not decided."
+   "review": "ongoing",
+   "review_note": "1952 referendum-subject federal decree (in force 10 Jan 1953, AS 1953 3; never amended) granting the Federal Council a standing authorisation to exchange reciprocity declarations on taxing shipping and air transport companies in only one state. StADG (SR 672.2) governs implementation of tax agreements and does not replace this treaty-making delegation. Seven active bilateral shipping/aviation tax agreements and exchanges of notes remain in Fedlex under SR 0.672.9* (1957–1999, e.g. SR 0.672.914.95, 0.672.917.25, 0.672.947.25, 0.672.948.95, 0.672.964.95, 0.672.977.25, 0.672.978.55)."
   },
   {
    "sr": "721.311",
@@ -401,8 +401,8 @@
     "jährlich"
    ],
    "detail": "Text unchanged since 1912-12-24; cited by 0 live act(s); 11 live article(s); wording that may keep it alive: Eigentum, Unterhalt, alljährlich, jährlich.",
-   "review": "open",
-   "review_note": "1912 agreement between the Confederation and Geneva: purchase of Cornavin station and the line to La Plaine (done 1913), and an SBB link from Châtelaine to Eaux-Vives, with construction to begin by 1 Jan 1918 and costs split in thirds, and transfer of the Eaux-Vives–Annemasse line to the SBB once the link opened. The link was not built then; it was built a century later as part of CEVA (Léman Express, opened 2019). Whether the 1912 cost split and transfer clauses were applied to CEVA or replaced by later agreements was not checked. Not spent until that is known."
+   "review": "ongoing",
+   "review_note": "1912 federal act approving the 7 May 1912 Confederation–Geneva convention (purchase of Cornavin station and the line to La Plaine, construction of the Cornavin–Eaux-Vives link, and transfer of Eaux-Vives–Annemasse to SBB). Active SR 742.149.1 (protocol of 26 April 2002, Stand 9 Nov 2011; AS 2012 7, 9—missed by the citation scan because it names the 7 May 1912 contract without citing SR 742.32) explicitly interprets and executes that convention (its text is unpublished in AS/SR, available from BAV), and Annex Art. 8–9 impose ongoing SBB operation/maintenance and Federal Supreme Court dispute jurisdiction."
   },
   {
    "sr": "747.224.25",
@@ -458,7 +458,7 @@
    "ongoing_wording": [],
    "detail": "Text unchanged since 1991-04-01; cited by 0 live act(s); 8 live article(s); 4 Fedlex note(s) marking parts spent.",
    "review": "spent",
-   "review_note": "1962 Act on subsidies for fighting rheumatic diseases. Its only implementing ordinance (SR 818.211) was repealed in 1986 and not replaced, and the subsidies are 'kann' grants (Art. 2), so the Act grants nothing. Already confirmed as a dead letter in the unused-delegations check (tools/unused_delegations_reviews.json)."
+   "review_note": "1962 Act on subsidies for fighting rheumatic diseases (amended by BG of 5 Oct 1984, AS 1985 1992, and SuG of 5 Oct 1990, SR 616.1). Art. 2 and 4 remain standing discretionary ('kann') grant provisions on the books, but the Act's only implementing ordinance (SR 818.211) was repealed on 1 Jan 1986 with no replacement and no other domestic act cites it. Confirmed as a dead letter in the unused-delegations check (tools/unused_delegations_reviews.json, re-checked)."
   }
  ]
 }

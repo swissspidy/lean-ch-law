@@ -163,8 +163,8 @@
   },
   "elapsed_sec": 60.48,
   "by_review": {
-    "confirmed": 383,
-    "known": 273,
+    "confirmed": 381,
+    "known": 275,
     "not_an_error": 109,
     "false_positive": 36,
     "editorial": 144,
@@ -172,15 +172,15 @@
   },
   "review_by_kind": {
     "refToInactive": {
-      "confirmed": 140,
-      "known": 17,
+      "confirmed": 139,
+      "known": 18,
       "not_an_error": 24,
       "false_positive": 4,
       "substantive": 18
     },
     "trilingualRefMismatch": {
-      "confirmed": 97,
-      "known": 0,
+      "confirmed": 96,
+      "known": 1,
       "not_an_error": 19,
       "false_positive": 0,
       "substantive": 15
@@ -272,7 +272,7 @@
   },
   "confirmed_by_significance": {
     "substantive": 56,
-    "minor": 287,
+    "minor": 285,
     "editorial": 40
   },
   "confirmed_rechecked": 167,
