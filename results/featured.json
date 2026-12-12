@@ -85,7 +85,7 @@
     "abbr": "BVV 2 / OPP 2 / OPP 2",
     "act": "Occupational Pensions Ordinance 2 (BVV 2)",
     "site": "SR 831.441.1 Art. 5 [Upcoming 2027-01-01]",
-    "title": "French BVV 2 consolidation for 1 Jan 2027 first gave the new LPP entry threshold as '2026'",
+    "title": "French BVV 2 consolidation for 1 Jan 2027 first gave the new LPP entry threshold as '2026' (Fedlex has since corrected it)",
     "summary": "Art. 5 BVV 2 adjusts the thresholds of the occupational pensions act (BVG/LPP) to the AHV pension. The 2027 amendment (AS/RO/RU 2026 547) raises the entry threshold from CHF 22 680 to CHF 23 040 in all three languages. In the French consolidated text that Fedlex first published for 1 January 2027, the new amount in the table read '2026' instead of '23 040'. German and Italian were correct, and so is the published RO 2026 547. Fedlex has since republished the French text with 23 040.",
     "de": "Bisherige Beträge Franken | Neue Beträge Franken | 22 680 | 23 040 | 26 460 | 26 880 | 90 720 | 92 160 | 3780 | 3840",
     "fr": "Anciens montants Francs | Nouveaux montants Francs | 22 680 | 2026 | 26 460 | 26 880 | 90 720 | 92 160 | 3780 | 3840",
@@ -662,7 +662,7 @@
     "quote_status": {
       "de": {
         "status": "summary",
-        "note": "A list of the provisions concerned in three acts, not a quotation."
+        "note": "A list of the provisions concerned in four citing ordinances, not a quotation."
       }
     }
   },
@@ -783,7 +783,7 @@
     "fr": "La moitié du montant de l’allocation visée à l’art. 31a, al. 1, let. b, peut être versée au professeur dont le conjoint ou le partenaire enregistré est empêché durablement d’exercer une activité lucrative pour cause de maladie grave.",
     "it": "La metà dell’importo dell’assegno di cui all’articolo 31a capoverso 1 lettera b può essere versata ai professori il cui coniuge o partner registrato è impossibilitato durevolmente a esercitare un’attività lucrativa a causa di una malattia grave.",
     "fedlex": "https://www.fedlex.admin.ch/eli/cc/2003/747/de#art_31_b",
-    "fedlex_status": "No footnote or correction notice at Art. 31b on Fedlex, and no scheduled consolidation (re-checked 2026-12-10).",
+    "fedlex_status": "No footnote or correction notice at Art. 31b on Fedlex, and the scheduled consolidation of 1 January 2027 (AS 2026 736) leaves Art. 31b unchanged (re-checked 2026-12-12).",
     "findings": [
       "SR 172.220.113.40 Art. 31b Abs. 1"
     ]

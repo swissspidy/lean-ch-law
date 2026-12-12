@@ -6,7 +6,7 @@ Two kinds of quotation are checked against the Akoma Ntoso XML (data/xml, data/x
 * the DE/FR/IT quotes of each verified case (tools/featured_cases.json), which the explorer shows as the text of
   the provision. They are searched in the act(s) named in the case's site, in the live and the scheduled text;
 * the `quotes` evidence of each hand review (tools/hand_reviews.json, tools/legal_basis_reviews.json,
-  tools/unused_delegations_reviews.json): a list of {"lang", "sr", "eid", "text"}. Each must occur in the element
+  tools/unused_delegations_reviews.json, tools/llm_parity_reviews.json): a list of {"lang", "sr", "eid", "text"}. Each must occur in the element
   with that eId (an article, `preamble`, a paragraph such as `art_9/para_1`, or any other eId) of that act, in that
   language, in the live or scheduled text. A review note may still quote more loosely (an English gloss, a translation); only `quotes` is evidence.
   Every confirmed substantive finding needs such evidence: its own `quotes`, or the quotes of the verified case
