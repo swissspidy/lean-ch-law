@@ -1037,6 +1037,31 @@ def test_fetch_canton_keeps_old_format_body_on_failed_replacement(tmp_path, monk
     assert (be_dir / "1.1.json").read_bytes() == b'{"cached":true}'
     assert json.loads((be_dir / "1.1.meta.json").read_text())["raw"] == "1.1.json"
 
+    # 3) Cached LexFind PDF must survive a PDF-only LexWork response (no structured text).
+    (be_dir / "1.1.json").unlink()
+    (be_dir / "1.1.pdf").write_bytes(b"%PDF-cached")
+    (be_dir / "1.1.meta.json").write_text(json.dumps({
+        "platform": "lexfind_pdf", "canton": "BE", "sn": "1.1", "raw": "1.1.pdf", "version": None,
+    }))
+    pdf_only_idx = {"1": [{"systematic_number": "1.1", "title": "T", "structured_document_id": None}]}
+    pdf_only_body = json.dumps({"text_of_law": {
+        "systematic_number": "1.1",
+        "selected_version": {"id": 2, "structured_document_id": None, "json_content": None},
+    }}).encode()
+    http_pdf_only = _FailingHttp({"lightweight_index": pdf_only_idx, "show_as_json": pdf_only_body})
+    stats3 = fco.fetch_canton(http_pdf_only, "BE", tmp_path, None, False)
+    assert stats3["complete"] is False and len(stats3["failed"]) == 1
+    assert (be_dir / "1.1.pdf").read_bytes() == b"%PDF-cached"
+    assert json.loads((be_dir / "1.1.meta.json").read_text())["platform"] == "lexfind_pdf"
+    assert not (be_dir / "1.1.json").exists()
+
+    # 4) Without a cached fallback body, a PDF-only LexWork response is accepted.
+    (be_dir / "1.1.pdf").unlink()
+    (be_dir / "1.1.meta.json").unlink()
+    stats4 = fco.fetch_canton(http_pdf_only, "BE", tmp_path, None, False)
+    assert stats4["complete"] is True and stats4["fetched"] == 1 and stats4["failed"] == []
+    assert json.loads((be_dir / "1.1.meta.json").read_text())["platform"] == "lexwork"
+
 
 def test_vd_date_norm_and_parser_state_machine_fixes(monkeypatch):
     # VD dateAdoption DD.MM.YYYY -> ISO YYYY-MM-DD.

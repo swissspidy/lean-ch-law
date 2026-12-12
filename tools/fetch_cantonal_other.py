@@ -282,8 +282,16 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
         try:
             data = http.get(url, "application/json")
             # the version actually downloaded, not the index's: a response with another one is fetched again
-            # next time; one without a selected version is a failure and the cached files stay
-            got = check_response(json.loads(data), sn, allow_unstructured=want_vid is None)
+            # next time; one without a selected version is a failure and the cached files stay. Do not let a
+            # PDF-only LexWork record (no structured text) overwrite a cached fallback body such as a LexFind PDF.
+            old_raw = old.get("raw") if old else None
+            has_fallback_body = (
+                old is not None and old.get("platform") != "lexwork"
+                and isinstance(old_raw, str) and old_raw not in ("", ".", "..")
+                and Path(old_raw).name == old_raw and (out / old_raw).is_file()
+            )
+            got = check_response(json.loads(data), sn,
+                                 allow_unstructured=want_vid is None and not has_fallback_body)
             meta_path.unlink(missing_ok=True)  # until the new sidecar is written, the body is not a cache hit
             write_atomic(raw_path, data)
             write_json(meta_path, {"platform": "lexwork", "canton": canton, "sn": sn, "title": a.get("title", ""),

@@ -85,17 +85,6 @@ def cached_version_id(path: Path) -> int | None:
         return None
 
 
-def cached_is_unstructured(path: Path, systematic_number: str) -> bool:
-    """True when `path` holds a valid cached PDF-only LexWork response (selected_version has id, no structured_document_id)."""
-    try:
-        tol = json.loads(path.read_text(encoding="utf-8"))["text_of_law"]
-        sv = tol.get("selected_version")
-        return (tol.get("systematic_number") == systematic_number and isinstance(sv, dict)
-                and sv.get("id") is not None and sv.get("structured_document_id") is None)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return False
-
-
 def http_get(url: str, retries: int = 3) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     for attempt in range(retries + 1):
@@ -200,8 +189,7 @@ def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -
         sn = a["systematic_number"]
         dest = out / act_filename(sn)
         want_vid = a.get("structured_document_id")
-        if dest.exists() and (cached_version_id(dest) == want_vid if want_vid is not None
-                              else cached_is_unstructured(dest, sn)):
+        if want_vid is not None and dest.exists() and cached_version_id(dest) == want_vid:
             stats["cached"] += 1
             continue
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"

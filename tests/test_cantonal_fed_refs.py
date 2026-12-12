@@ -902,7 +902,8 @@ def test_cantonal_checker_and_lexwork_bug_fixes(tmp_path, monkeypatch):
     parsed_lw = pl.parse_act(raw_lw, "AG")
     assert [u["site"] for u in parsed_lw["units"]] == ["Art. 5 Abs. 1bis", "Art. 5 Abs. 2–3"]
 
-    # 9. fetch_cantonal accepts and caches PDF-only LexWork acts when the index lists structured_document_id: null.
+    # 9. fetch_cantonal accepts PDF-only LexWork acts when the index lists structured_document_id: null,
+    #    and re-requests them on subsequent runs because lightweight_index exposes no version key for them.
     pdf_only = {"text_of_law": {"systematic_number": "101.2",
                                 "selected_version": {"id": 2, "structured_document_id": None, "json_content": None}}}
     with pytest.raises(ValueError):
@@ -920,4 +921,4 @@ def test_cantonal_checker_and_lexwork_bug_fixes(tmp_path, monkeypatch):
     s1 = fc.fetch_canton("OW", tmp_path, 0.0, None)
     assert s1["complete"] is True and s1["fetched"] == 1 and s1["failed"] == []
     s2 = fc.fetch_canton("OW", tmp_path, 0.0, None)
-    assert s2["complete"] is True and s2["cached"] == 1 and s2["fetched"] == 0
+    assert s2["complete"] is True and s2["cached"] == 0 and s2["fetched"] == 1 and s2["failed"] == []
