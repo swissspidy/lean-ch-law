@@ -430,6 +430,42 @@ def test_prepare_waits_for_the_fetcher(monkeypatch, tmp_path):
         lp.cmd_prepare(types.SimpleNamespace(all=False, sr=["1.1"], chunk_chars=1000))
 
 
+def test_one_command_at_a_time(monkeypatch, tmp_path):
+    import fetch_fedlex
+    monkeypatch.setattr(lp, "WORK", tmp_path)
+    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: None)
+    monkeypatch.setattr(sys, "argv", ["llm_parity.py", "merge"])
+    with pytest.raises(SystemExit, match="another llm_parity.py command"):
+        lp.main()
+
+
+def test_interrupted_prepare_keeps_the_previous_chunks(monkeypatch, tmp_path):
+    import fetch_fedlex
+    monkeypatch.setattr(lp, "DATA", tmp_path)
+    monkeypatch.setattr(lp, "CHUNKS", tmp_path / "chunks.jsonl")
+    monkeypatch.setattr(lp, "WORK", tmp_path)
+    monkeypatch.setattr(fetch_fedlex, "acquire_data_dir_lock", lambda d: object())
+    lp.CHUNKS.write_text("old\n")
+    act = {"titles": {"de": "T"}, "xml": {}}
+    monkeypatch.setattr(lp, "load_catalog", lambda: {"1.1": act, "1.2": act})
+    doc = _doc(_art("art_1", "Art. 1", [("1", "a"), ("2", "b")]))
+    calls = []
+
+    def ensure(sr, a):
+        calls.append(sr)
+        if sr == "1.2":
+            raise KeyboardInterrupt
+        return {lang: "x" for lang in lp.LANGS}
+    monkeypatch.setattr(lp, "ensure_xml", ensure)
+    monkeypatch.setattr(lp.ET, "parse", lambda p: types.SimpleNamespace(getroot=lambda: doc))
+    with pytest.raises(KeyboardInterrupt):
+        lp.cmd_prepare(types.SimpleNamespace(all=False, sr=["1.1", "1.2"], chunk_chars=1000))
+    assert calls == ["1.1", "1.2"] and lp.CHUNKS.read_text() == "old\n"
+    monkeypatch.setattr(lp, "ensure_xml", lambda sr, a: {lang: "x" for lang in lp.LANGS})
+    lp.cmd_prepare(types.SimpleNamespace(all=False, sr=["1.1", "1.2"], chunk_chars=1000))
+    assert [c["sr"] for c in lp.read_chunks()] == ["1.1", "1.2"]
+
+
 def test_batches_are_split_by_size(api):
     one = len(json.dumps({"custom_id": lp.custom_id("1.1#1", 1),
                           "params": lp.request_params(lp.read_chunks()[0]["text"], lp.MODEL, "medium")}))

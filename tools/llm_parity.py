@@ -379,7 +379,10 @@ def cmd_prepare(args) -> None:
         sys.exit("give --sr (repeatable) or --all")
     WORK.mkdir(parents=True, exist_ok=True)
     n_units = n_chunks = 0
-    with CHUNKS.open("w", encoding="utf-8") as fh:
+    # Write the new chunks beside the old file and replace it only when every act is done: an interrupted
+    # prepare leaves the previous chunks.jsonl whole, never a prefix that looks like a complete scope.
+    tmp = CHUNKS.with_name(CHUNKS.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as fh:
         for sr in srs:
             act = catalog.get(sr)
             if act is None:
@@ -394,6 +397,7 @@ def cmd_prepare(args) -> None:
                 fh.write(json.dumps(c, ensure_ascii=False) + "\n")
                 n_chunks += 1
             n_units += len(units)
+    tmp.replace(CHUNKS)
     print(f"{len(srs)} act(s), {n_units} units, {n_chunks} chunks -> {_rel(CHUNKS)}")
 
 
@@ -776,6 +780,13 @@ def main() -> None:
     m = sub.add_parser("merge", help="re-merge raw findings with reviews and detector results")
     m.set_defaults(fn=cmd_merge)
     args = ap.parse_args()
+    # One command at a time per work directory: submit and collect both rewrite batches.json, and an
+    # older copy written last would drop a batch the other had recorded.
+    from fetch_fedlex import acquire_data_dir_lock
+    WORK.mkdir(parents=True, exist_ok=True)
+    lock_fh = acquire_data_dir_lock(WORK)
+    if lock_fh is None:
+        sys.exit(f"another llm_parity.py command is running in {_rel(WORK)}; run this one when it has finished")
     args.fn(args)
 
 
