@@ -203,6 +203,53 @@ def test_repealed_order_is_ignored():
     assert _sites([law]) == []
 
 
+def test_title_stem_does_not_collide_on_shared_prefix():
+    # "Bundespersonalgesetz vom 24. März 2000" must not swallow "Bundesgesetzes vom 24. März 2000"
+    bpg = _statute("172.220.1", [_art("9", ORDER)], title="Bundespersonalgesetz vom 24. März 2000 (BPG)", abbr="BPG")
+    other = _statute("194.1", [_art("9", ORDER)],
+                     title="Bundesgesetz vom 24. März 2000 über die Pflege des Erscheinungsbildes", abbr="")
+    pre = ("Der Schweizerische Bundesrat, gestützt auf Artikel 9 des Bundesgesetzes vom 24. März 2000 "
+           "[[SR:194.1]] über die Pflege des Erscheinungsbildes, verordnet:")
+    idx = ud.Index({"172.220.1": bpg, "194.1": other})
+    assert idx.ingress_links(_ord("194.11", pre)) == {"194.1": {"9"}}
+
+
+def test_non_statute_marker_stops_article_bleed_and_strips_sr_numbers():
+    law = _statute("10", [_art("5", ORDER), _art("9", "Text.")])
+    parent_ord = _ord("10.1", "Der Schweizerische Bundesrat verordnet:", abbr="VOX")
+    pre = ("Das Departement, gestützt auf Artikel 5 der Verordnung [[SR:10.1]] "
+           "und Artikel 9 des Veloweggesetzes [[SR:10]], verordnet:")
+    idx = ud.Index({"10": law, "10.1": parent_ord})
+    assert idx.ingress_links(_ord("10.11", pre)) == {"10": {"9"}}
+
+
+def test_sentence_range_endpoints_do_not_cite_articles():
+    law = _statute("10", [_art("1", ORDER), _art("3", ORDER), _art("5", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf Artikel 5 Absatz 1 Sätze 1–3 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == [
+        ("delegationUncited", "SR 10 Art. 1"),
+        ("delegationUncited", "SR 10 Art. 3"),
+    ]
+
+
+def test_bare_to_lettered_article_range_and_die_ausfuehrung():
+    law = _statute("10", [_art("31a", ORDER), _art("31", "Text.")])
+    pre = "Der Schweizerische Bundesrat, gestützt auf die Artikel 31–31b des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law, _ord("10.1", pre)]) == []
+    law2 = _statute("11", [_art("19", ORDER),
+                           _art("30", "Der Bundesrat erlässt die Bestimmungen über die Ausführung dieses Gesetzes.")])
+    pre2 = "Der Schweizerische Bundesrat, gestützt auf Artikel 30 des Veloweggesetzes (VWG), verordnet:"
+    assert _sites([law2, _ord("11.1", pre2)]) == []
+
+
+def test_constitution_body_citation_does_not_satisfy_delegation():
+    law = _statute("10", [_art("19", ORDER)])
+    bv = {"sr": "101", "abbr": "BV", "title": "Bundesverfassung", "preamble_text": "Das Schweizervolk",
+          "preamble_srs": [], "articles": [_art("197", "Nach Artikel 19 VWG.",
+                                                citations=[{"dst_sr": "10", "dst_art": "19", "raw": "Artikel 19 VWG"}])]}
+    assert _sites([law, bv]) == [("statuteWithoutOrdinance", "SR 10")]
+
+
 def test_committed_report_matches_reviews():
     report = json.loads((ROOT / "results/unused_delegations.json").read_text(encoding="utf-8"))
     reviews = json.loads((ROOT / "tools/unused_delegations_reviews.json").read_text(encoding="utf-8"))

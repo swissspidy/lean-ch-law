@@ -66,9 +66,7 @@
    "kind": "sensitiveDataNoBasis",
    "detail": "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances.",
    "quote": "one betreiben gemeinsam ein Informationssystem zur Veranlagung und zum Bezug der Ergänzungssteuer (Informationssystem Ergänzungssteuer). Die zuständigen kantonalen Behörden können darin die folgenden besonders schützenswerten Personendaten bearbeiten, sofern diese Daten für die Erfüllung ihrer Aufgaben nach dieser Verordnung erforderlich sind: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Der Bund richtet ei",
-   "parents": [
-    "101"
-   ],
+   "parents": [],
    "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
    "review": "not_an_error",
    "significance": null,
@@ -85,9 +83,7 @@
    "kind": "sensitiveDataNoBasis",
    "detail": "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances.",
    "quote": "atistiken über die Ergänzungssteuer erstellen und publizieren. Die ESTV kann zur Erfüllung ihrer Aufgaben nach dieser Verordnung sämtliche Daten des Informationssystems, einschliesslich der folgenden besonders schützenswerten Personendaten, bearbeiten: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Sie kann diese Daten verwenden, um ihre Aufgaben im Bereich der direkten Bundessteuer zu erfüllen. Sie kann Stat",
-   "parents": [
-    "101"
-   ],
+   "parents": [],
    "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
    "review": "not_an_error",
    "significance": null,
@@ -104,9 +100,7 @@
    "kind": "sensitiveDataNoBasis",
    "detail": "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances.",
    "quote": "Die ESTV betreibt ein Informationssystem zum Empfang und zur Bearbeitung der GIR (Informationssystem GIR). Sie kann darin die folgenden besonders schützenswerten Personendaten bearbeiten, sofern diese Daten für die Erfüllung ihrer Aufgaben nach dieser Verordnung erforderlich sind: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Das Informationssys",
-   "parents": [
-    "101"
-   ],
+   "parents": [],
    "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
    "review": "not_an_error",
    "significance": null,
@@ -123,9 +117,7 @@
    "kind": "sensitiveDataNoBasis",
    "detail": "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances.",
    "quote": "steuer sowie der Kantons- und Gemeindesteuern zu erfüllen. Die ESTV kann zur Erfüllung ihrer Aufgaben nach dieser Verordnung sämtliche Daten des Informationssystems GIR, einschliesslich der folgenden besonders schützenswerten Personendaten, bearbeiten: Daten über verwaltungs- und strafrechtliche Verfolgungen oder Sanktionen. Sie kann diese Daten verwenden, um ihre Aufgaben im Bereich der direkten Bundessteuer zu erfüllen. Sie kann Stat",
-   "parents": [
-    "101"
-   ],
+   "parents": [],
    "ingress": "Der Schweizerische Bundesrat, gestützt auf Artikel 197 Ziffer 15 der Bundesverfassung , verordnet:",
    "review": "not_an_error",
    "significance": null,
