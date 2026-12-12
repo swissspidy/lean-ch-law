@@ -52,7 +52,8 @@ import parse_lexwork  # noqa: E402
 
 FN = "⟦fn:{}⟧"
 WS_RE = re.compile(r"\s+")
-LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+LATIN = (r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+         r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)")
 PARA_LABEL = {"de": "Abs.", "fr": "al.", "it": "cpv."}
 # headings under which provisions are transitional, final or commencement clauses
 TRANSITIONAL_RE = re.compile(
@@ -457,6 +458,9 @@ def parse_word_html(raw: bytes, meta: dict, eli_map: dict[str, str] | None = Non
         if not plain:
             continue
         cls = p.cls().lower()
+        am = ANNEX_RE.match(plain)
+        if am and len(plain.split()) <= 8 and not re.search(r"[.,;:]$", plain):
+            last_art_int = -1
         # a bold label ends where the bold run ends ('Art. 4' + 'Le autorità …' in TI)
         lead = clean(re.sub(r"⟦fn:[^⟧]*⟧|⟦b⟧", "", s).replace(BOLD_CLOSE, " "))
         m = ART_LABEL_RE.match(RAISED_RE.sub(" ⟦⟧ ", lead))
@@ -471,7 +475,7 @@ def parse_word_html(raw: bytes, meta: dict, eli_map: dict[str, str] | None = Non
         if label_ok:
             sym = "§" if m.group("p") else "Art."
             art, para = f"{sym} {num}", ""
-            last_art_int = max(last_art_int, n_int)
+            last_art_int = n_int if n_int <= 1 else max(last_art_int, n_int)
             # drop the label: the first len(label) characters of the paragraph without markers
             rest = drop_prefix(s, m.group(0).strip())
             pn, rest = take_raised_number(rest)
@@ -566,6 +570,15 @@ CITATION_TAIL_RE = re.compile(
     r"^(?:des|der|dem|den|und|bis|ff?\.|Abs\.|Absatz|Absätze|Bst\.|Buchstabe|lit\.|Ziff\.|Ziffer|Satz|al\.|alinéa|"
     r"let\.|lettre|ch\.|chiffre|cpv\.|capoverso|lett\.|lettera|n\.|de|du|des|della|del|LS|SR|RS)(?![\w])")
 LABEL_ONLY_RE = re.compile(rf"^(?:Art(?:\.|icle|icolo)?\s*\d+\s?[a-z]?(?:\s?{LATIN})?(?:er)?|§\s*\d+[a-z]?|Article premier)\.?$")
+# Standalone repealed/grouped article-range line ('§§ 1–17.', '§§ 39–40 a.', '§§ 45 a und 46.'):
+# advances last_art_int so an act whose opening articles are repealed (e.g. ZH 230) is not stuck in Ingress.
+REPEALED_RANGE_RE = re.compile(
+    rf"^(?P<sym>§§|Artt?\.|Articles?|Articol[oi])\s*"
+    rf"(?P<n1>\d+){_ART_SFX}?\s*(?:[–—-]|bis|und|et|e|à|a)\s*(?P<n2>\d+){_ART_SFX}?"
+    rf"\.?(?:\s*(?:…|\.\.\.|aufgehoben|abrog\w*)\.?)?$", re.I)
+# Introduces an embedded agreement/text whose own articles restart at Art. 1 (e.g. ZH 410.4 § 2).
+EMBEDDED_TEXT_RE = re.compile(
+    r"(?:folgenden\s+Wortlaut|nachstehenden\s+Wortlaut|teneur\s+suivante|seguente\s+tenore)\s*:\s*$", re.I)
 
 
 def pdf_words(pdf: Path) -> list[dict]:
@@ -832,6 +845,7 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     art, para, trans = "", "", False
     last_art_int = -1
     label_sym = ""  # the symbol of the act's article labels: 'Art.' or '§' (ZH)
+    outer_state: tuple[str, int] | None = None  # saved (label_sym, last_art_int) around an embedded agreement
     annex = ""      # 'Anhang 2' once an annex starts: its articles are numbered afresh
     cur_unit: dict | None = None
     prev_page = -1
@@ -885,10 +899,21 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
                 first_on_page or cur_unit is None or len(plain.split()) <= 3):
             annex = am.group(0).strip()
             art, para, trans = annex, "", False
-            last_art_int, label_sym = -1, ""
+            last_art_int, label_sym, outer_state = -1, "", None
             cur_unit = None
             line = ANNEX_RE.sub("", line, count=1).strip()
-        lm = None if am else ART_LABEL_RE.match(line)
+        rm = None if am else REPEALED_RANGE_RE.match(plain)
+        if rm:
+            rsym = "§" if rm.group("sym").startswith("§") else "Art."
+            r1, r2 = int(rm.group("n1")), int(rm.group("n2"))
+            rok = (r1 <= 3 if last_art_int < 0 else last_art_int <= r1 <= last_art_int + 30) and r1 <= r2
+            if rok and (not label_sym or rsym == label_sym):
+                art = f"{annex} {rsym} {r1}–{r2}".strip()
+                para = ""
+                last_art_int = r2
+                label_sym = rsym
+                cur_unit = None
+        lm = None if (am or rm) else ART_LABEL_RE.match(line)
         if lm and not re.match(r"^\s*Artikel", line):  # 'Artikel 5 Absatz 3 …' in a recital: no label
             num = "1" if lm.group("prem") else norm_art(lm.group("n") or lm.group("p") or "")
             n_int = int(re.match(r"\d+", num).group()) if re.match(r"\d+", num) else 0
@@ -898,7 +923,13 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             # of label ('Art. 28 VAV' in a ZH act of §§), and what follows is a heading, a paragraph or
             # nothing ('Art. 5 Zweck', 'Art. 5 1 Der …'), not '… des Gesetzes' or 'Absatz 3 der …'
             ok = n_int <= 3 if last_art_int < 0 else last_art_int <= n_int <= last_art_int + 30
-            if ok and (not label_sym or sym == label_sym) and not CITATION_TAIL_RE.match(rest):
+            sym_ok = not label_sym or sym == label_sym
+            if (not ok or not sym_ok) and outer_state is not None and sym == outer_state[0] \
+                    and outer_state[1] <= n_int <= outer_state[1] + 30 and not CITATION_TAIL_RE.match(rest):
+                label_sym, last_art_int = outer_state
+                outer_state = None
+                ok = sym_ok = True
+            if ok and sym_ok and not CITATION_TAIL_RE.match(rest):
                 art = f"{annex} {sym} {num}".strip()
                 para = ""
                 last_art_int = n_int
@@ -926,6 +957,9 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             units.append(cur_unit)
         else:
             cur_unit["text"] = join_lines(cur_unit["text"], line)
+        if label_sym and outer_state is None and EMBEDDED_TEXT_RE.search(plain):
+            outer_state = (label_sym, last_art_int)
+            last_art_int, label_sym = -1, ""
     for u in units:
         u["text"] = clean(u["text"])
     act["units"] = [u for u in units if u["text"]]

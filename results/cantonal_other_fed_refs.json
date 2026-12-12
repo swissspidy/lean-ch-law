@@ -1,5 +1,5 @@
 {
- "note": "Candidates from an automated check, not reviewed.",
+ "note": "Candidates from an automated check; review verdicts live in tools/cantonal_fed_refs_reviews.json and tools/cantonal_other_fed_refs_reviews.json.",
  "federal_ref_date": "2026-12-11",
  "cantonal_fetched_at": "2026-12-12T00:25:30.779823+00:00",
  "cantonal_fetch_complete": true,

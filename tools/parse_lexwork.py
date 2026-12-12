@@ -32,7 +32,7 @@ WS_RE = re.compile(r"\s+")
 MARKER_RE = re.compile(r"<a\b[^>]*class=[\"']footnote[\"'][^>]*href=[\"']#([^\"']+)[\"'][^>]*>\s*\[\d+\]\s*</a>")
 FOOTNOTE_LI_RE = re.compile(r"<li\b[^>]*>(.*?)</li>", re.S)
 FOOTNOTE_ID_RE = re.compile(r"\bname=[\"']([^\"']+)[\"']")
-NUMBER_SPAN_RE = re.compile(r"<span class=[\"']number[\"']>\s*([^<]*?)\s*</span>")
+NUMBER_SPAN_RE = re.compile(r"<span class=[\"']number[\"']>(.*?)</span>", re.S)
 INGRESS_RE = re.compile(r"<div class=[\"']ingress_foundation[\"']>(.*?)</div>", re.S)
 # headings under which provisions are transitional, final or commencement clauses
 TRANSITIONAL_RE = re.compile(r"Übergang|Schluss-?\s*und|Schlussbestimmung|Inkrafttreten|Aufhebung bisherigen", re.I)
@@ -125,7 +125,7 @@ def parse_act(raw: dict, canton: str) -> dict | None:
                 units.append({"site": art, "text": plain(ARTICLE_NUMBER_RE.sub("", h)), "transitional": trans})
         elif kind == "paragraph":
             nm = NUMBER_SPAN_RE.search(h)
-            para = CHANGE_MARK_RE.sub("", nm.group(1)) if nm else ""
+            para = CHANGE_MARK_RE.sub("", WS_RE.sub(" ", html.unescape(TAG_RE.sub("", nm.group(1)))).strip()) if nm else ""
             body = NUMBER_SPAN_RE.sub("", h, count=1) if nm else h
             units.append({"site": f"{art} Abs. {para}" if para else art, "text": plain(body), "transitional": trans})
         elif kind == "enumeration":

@@ -1036,3 +1036,41 @@ def test_fetch_canton_keeps_old_format_body_on_failed_replacement(tmp_path, monk
     assert stats2["complete"] is False and stats2["platform"] == "lexfind_pdf" and len(stats2["failed"]) == 1
     assert (be_dir / "1.1.json").read_bytes() == b'{"cached":true}'
     assert json.loads((be_dir / "1.1.meta.json").read_text())["raw"] == "1.1.json"
+
+
+def test_vd_date_norm_and_parser_state_machine_fixes(monkeypatch):
+    # VD dateAdoption DD.MM.YYYY -> ISO YYYY-MM-DD.
+    http = _FakeHttp({"CONSOLIDE": [{"versionType": "ACTUELLE", "htmlId": "h1", "dateAdoption": "14.04.2003", "titre": "T"}]})
+    _, _, extra = fco.fetch_vd_act(http, {"sn": "101.01", "vd_id": "1", "title": "T"})
+    assert extra["date_of_decision"] == "2003-04-14"
+
+    # parse_word_html resets last_art_int on annexes so Art. 2 of an annex is not dropped after Art. 10.
+    html = (b"<html><body>"
+            b"<p><b>Art. 10</b> Dix.</p>"
+            b"<p><b>Annexe</b></p>"
+            b"<p><b>Art. 1</b> Un.</p>"
+            b"<p><b>Art. 2</b> Deux.</p>"
+            b"</body></html>")
+    act = pco.parse_word_html(html, _meta("NE", "1", "word_htm", "fr"))
+    assert list(dict.fromkeys(u["site"] for u in act["units"])) == ["Art. 10", "Art. 1", "Art. 2"]
+
+    # parse_pdf advances past standalone repealed-range headers (ZH 230) and handles embedded
+    # agreements introduced by 'folgenden Wortlaut:' that switch § -> Art. and back to § (ZH 410.4).
+    p230 = [
+        _line(100, ["§§", "1–17."]),
+        _line(120, ["§§", "18–24."]),
+        _line(140, ["§", "25.", "Erste", "Bestimmung."]),
+        _line(160, ["§", "26.", "Zweite", "Bestimmung."]),
+    ] + _filler(200, 12)
+    a230, _ = _parse_pdf(monkeypatch, [p230], canton="ZH")
+    assert [u["site"] for u in a230["units"]] == ["§ 1–17", "§ 18–24", "§ 25", "§ 26"]
+
+    p410 = [
+        _line(100, ["§", "1.", "Beitritt."]),
+        _line(120, ["§", "2.", "Die", "Vereinbarung", "hat", "folgenden", "Wortlaut:"]),
+        _line(140, ["Art.", "1", "Zweck"]),
+        _line(160, ["Art.", "2", "Geltungsbereich"]),
+        _line(180, ["§", "3.", "Kündigung."]),
+    ] + _filler(220, 12)
+    a410, _ = _parse_pdf(monkeypatch, [p410], canton="ZH")
+    assert [u["site"] for u in a410["units"]] == ["§ 1", "§ 2", "Art. 1", "Art. 2", "§ 3"]

@@ -783,3 +783,137 @@ def test_checker_regex_and_status_hardening(tmp_path):
     meta.write_text(json.dumps({"cantons": [{"canton": "AG", "finished_at": "t", "complete": True, "listed": 5}]}))
     assert cf.fetch_records(meta, ["AG"], parsed_counts={"AG": 4})["AG"]["complete"] is False
     assert cf.fetch_records(meta, ["AG"], parsed_counts={"AG": 5})["AG"]["complete"] is True
+
+
+def test_cantonal_checker_and_lexwork_bug_fixes(tmp_path, monkeypatch):
+    # 1. Multi-act FR/IT and 3-digit SR footnotes, while keeping echoed same-SR VD comments single.
+    assert cf.parse_sr_footnote("SR 414.711, RS 414.711.12, RS 414.711.5") == "multi"
+    assert cf.parse_sr_footnote("SR 832.10; RS 832.102") == "multi"
+    assert cf.parse_sr_footnote("SR 210 und 220") == "multi"
+    assert cf.parse_sr_footnote("SR 210 et 220") == "multi"
+    assert cf.parse_sr_footnote("SR 210 e 220") == "multi"
+    assert cf.parse_sr_footnote("SR 210, 2020") == ("210", "2020")  # 4-digit year, not a 3-digit SR
+    assert cf.parse_sr_footnote("SR 142.20 Actuellement loi fédérale (RS 142.20)") == (
+        "142.20", "Actuellement loi fédérale (RS 142.20)"
+    )
+
+    # 2. DE paragraph ranges stay inside the subdivision; article ranges with a following Abs. still split.
+    assert cf.item_targets("3 Abs. 1–2", cf.DE) == [("3", "1", False)]
+    assert cf.item_targets("36 Absätze 3 bis 5", cf.DE) == [("36", "3", False)]
+    assert cf.item_targets("3 Abs. 1 – 5 Abs. 2", cf.DE) == [("3", "", True), ("5", "", True)]
+    assert cf.item_targets("3 Abs. 1 Bst. a bis c", cf.DE) == [("3", "1/a", False)]
+    assert cf.item_targets("3 Abs. 1 Bst. abis", cf.DE) == [("3", "1/abis", False)]
+    assert cf.item_targets("3 Abs. 1undecies", cf.DE) == [("3", "1undecies", False)]
+
+    # 3. FR art. 1er / ainsi que; IT dell' dates and n./numero cut_label.
+    assert cf.item_targets("1er, al. 2", cf.FR) == [("1", "2", False)]
+    assert [m.group(1) for m in cf.FR.group_re.finditer("art. 1er ainsi que 5")] == ["1er ainsi que 5"]
+    assert cf.item_targets("1er ainsi que 5", cf.FR) == [("1", "", False), ("5", "", False)]
+    assert cf.act_dates("Legge federale dell'8 ottobre 2004", cf.IT) == [(15, (2004, 10, 8))]
+    assert cf.item_targets("12 cpv. 2 n. 3", cf.IT) == [("12", "2", False)]
+    assert cf.item_targets("12 cpv. 2 numero 3", cf.IT) == [("12", "2", False)]
+
+    # 4. names_two_acts ignores parenthetical short titles after a comma inside the title.
+    arg_tail = " des Bundesgesetzes vom 13. März 1964 über die Arbeit in Industrie, Gewerbe und Handel (Arbeitsgesetz, ArG)"
+    assert cf.names_two_acts(arg_tail, cf.DE) is False
+    assert cf.names_two_acts(" des Obligationenrechts, Bundesgesetz über Tests", cf.DE) is True
+
+    # 5. expand_num_ranges handles mixed number+letter and Latin-ordinal blocks, keeping 20a-21 intact.
+    assert cf.expand_num_ranges(["130-142c"]) == [str(i) for i in range(130, 143)] + ["142a", "142b", "142c"]
+    assert cf.expand_num_ranges(["48bis-48sexies"]) == ["48bis", "48ter", "48quater", "48quinquies", "48sexies"]
+    assert cf.expand_num_ranges(["48-48ter"]) == ["48", "48bis", "48ter"]
+    assert cf.expand_num_ranges(["10nonies-10decies"]) == ["10nonies", "10decies"]
+    assert cf.expand_num_ranges(["20a-21"]) == ["20a-21"]
+
+    # 6. decision_year handles ISO and Swiss DD.MM.YYYY, rejecting empty/unparseable strings.
+    assert cf.decision_year("") is None
+    assert cf.decision_year(None) is None
+    assert cf.decision_year("1999-12-31") == 1999
+    assert cf.decision_year("14.04.2003") == 2003
+    assert cf.decision_year("14.04.1995") == 1995
+
+    # 7. SR 101 empty/post-2000 DD.MM.YYYY is not suppressed; f_suffix is DE-only with trailing dot and no sub;
+    #    CITES_REPEAL_RE looks past intervening non-SR footnotes (e.g. RO 1980 1776).
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    (tmp_path / "catalog.json").write_text(json.dumps({
+        "ref_date": "2026-01-01",
+        "active_by_sr": {
+            "101": {"titles": {"de": "Bundesverfassung vom 18. April 1999"}},
+            "916.40": {"titles": {"de": "Tierseuchengesetz vom 1. Juli 1966"}},
+            "220": {"titles": {"de": "Obligationenrecht vom 30. März 1911"}},
+        },
+        "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": [],
+    }))
+    (tmp_path / "parsed" / "de" / "101.json").write_text(json.dumps({
+        "sr": "101", "articles": [{"num": "1", "raw_num": "Art. 1", "expanded_nums": ["1"], "part": "",
+                                   "status": "inForce", "parsed_subs": True, "subs": []}],
+    }))
+    (tmp_path / "parsed" / "de" / "916.40.json").write_text(json.dumps({
+        "sr": "916.40", "articles": [{"num": "43", "raw_num": "Art. 43", "expanded_nums": ["43"], "part": "",
+                                      "status": "repealed", "parsed_subs": True, "subs": []}],
+    }))
+    (tmp_path / "parsed" / "de" / "220.json").write_text(json.dumps({
+        "sr": "220", "articles": [{"num": "517", "raw_num": "Art. 517", "expanded_nums": ["517"], "part": "",
+                                   "status": "inForce", "parsed_subs": True, "subs": [["1", "inForce"]]}],
+    }))
+    model = cf.FederalModel(tmp_path)
+    for dt, expect_dangling in (("", True), ("14.04.2003", True), ("14.04.1995", False), ("1995-04-14", False)):
+        act = {"canton": "VD", "sn": "1", "title": "T", "link": "", "version_id": 1, "date_of_decision": dt,
+               "lang": "fr", "footnotes": {"1": "SR 101"},
+               "units": [{"site": "Art. 1", "transitional": False, "text": "art. 22bis Cst.⟦fn:1⟧"}]}
+        res = cf.check_act(act, model, Counter())
+        assert bool(res) is expect_dangling, (dt, res)
+
+    act_f_de = {"canton": "BS", "sn": "1", "title": "T", "link": "", "version_id": 1, "date_of_decision": "2020-01-01",
+                "footnotes": {"1": "SR 220"},
+                "units": [
+                    {"site": "§ 1", "transitional": False, "text": "Art. 517f. des Obligationenrechts⟦fn:1⟧"},
+                    {"site": "§ 2", "transitional": False, "text": "Art. 517f OR⟦fn:1⟧"},
+                    {"site": "§ 3", "transitional": False, "text": "Art. 517f Abs. 1 OR⟦fn:1⟧"},
+                ]}
+    st_f = Counter()
+    res_f = cf.check_act(act_f_de, model, st_f)
+    assert st_f["f_suffix"] == 1
+    assert [r["unit"] for r in res_f] == ["§ 2", "§ 3"]
+    act_f_fr = act_f_de | {"canton": "JU", "lang": "fr",
+                           "units": [{"site": "Art. 1", "transitional": False, "text": "art. 517f. du code des obligations⟦fn:1⟧"}]}
+    assert len(cf.check_act(act_f_fr, model, Counter())) == 1
+
+    act_ju = {"canton": "JU", "sn": "916.570", "title": "T", "link": "", "version_id": 1, "date_of_decision": "",
+              "lang": "fr", "footnotes": {"1": "RO 1980 1776", "2": "SR 916.40"},
+              "units": [{"site": "Ingress", "transitional": False,
+                         "text": "vu l'abrogation du 20 juin 1980⟦fn:1⟧ des articles 43 de la loi fédérale du 1er juillet 1966 sur les épizooties⟦fn:2⟧"}]}
+    st_ju = Counter()
+    assert cf.check_act(act_ju, model, st_ju) == [] and st_ju["historical_version"] == 1
+
+    # 8. parse_lexwork keeps <sup>bis</sup> and unescapes &ndash; in paragraph number spans.
+    raw_lw = {"text_of_law": {"systematic_number": "1.1", "title": "T", "selected_version": {
+        "structured_document_id": 1, "json_content": {"document": {"content": {
+            "type": "article", "number": {"de": "Art. 5"}, "text": {"de": "Titel"}, "html_content": {"de": ""},
+            "children": [
+                {"type": "paragraph", "html_content": {"de": '<span class="number">1<sup>bis</sup> *</span>Text A'}},
+                {"type": "paragraph", "html_content": {"de": '<span class="number">2&ndash;3</span>…'}},
+            ],
+        }}}}}}
+    parsed_lw = pl.parse_act(raw_lw, "AG")
+    assert [u["site"] for u in parsed_lw["units"]] == ["Art. 5 Abs. 1bis", "Art. 5 Abs. 2–3"]
+
+    # 9. fetch_cantonal accepts and caches PDF-only LexWork acts when the index lists structured_document_id: null.
+    pdf_only = {"text_of_law": {"systematic_number": "101.2",
+                                "selected_version": {"id": 2, "structured_document_id": None, "json_content": None}}}
+    with pytest.raises(ValueError):
+        fc.check_response(pdf_only, "101.2")
+    assert fc.check_response(pdf_only, "101.2", allow_unstructured=True) is None
+    with pytest.raises(ValueError):
+        fc.check_response({"text_of_law": {"systematic_number": "101.2", "selected_version": {}}},
+                          "101.2", allow_unstructured=True)
+    ow_dir = tmp_path / "OW"
+    ow_dir.mkdir()
+    idx_bytes = json.dumps({"1": [{"systematic_number": "101.2", "structured_document_id": None}]}).encode()
+    body_bytes = json.dumps(pdf_only).encode()
+    calls = []
+    monkeypatch.setattr(fc, "http_get", lambda u: calls.append(u) or (idx_bytes if "lightweight_index" in u else body_bytes))
+    s1 = fc.fetch_canton("OW", tmp_path, 0.0, None)
+    assert s1["complete"] is True and s1["fetched"] == 1 and s1["failed"] == []
+    s2 = fc.fetch_canton("OW", tmp_path, 0.0, None)
+    assert s2["complete"] is True and s2["cached"] == 1 and s2["fetched"] == 0

@@ -70,24 +70,47 @@ def parse_sr_footnote(text: str):
     m = SR_FOOTNOTE_RE.match(text)
     if not m:
         return None
+    sr = m.group(1)
     note = m.group(2).strip()
-    # 'SR 741.03 und SR 741.031' and 'SR 741.03 und 741.031' name two acts ('SR 741.21, Art. 107' names one)
-    if re.search(r"\bSR\s*\d", note) or re.match(r"^(?:und|sowie|bzw\.|oder|,|;|/)\s*\d{1,3}(?:\.\d+)+", note):
+    # 'SR 741.03 und SR 741.031', 'RS 414.711, RS 414.711.12', and 'SR 210 und 220' name several acts
+    # ('SR 741.21, Art. 107' names one; ignore an echoed copy of the same SR/RS number such as VD's
+    # 'SR 142.20 Actuellement … (RS 142.20)').
+    if any(m2.group(1) != sr for m2 in re.finditer(rf"\b(?:SR|RS)\s*({SR_NUM})(?!\d)", note)):
         return "multi"
-    return m.group(1), re.sub(r"^[\s.,;:/]+", "", note).strip()
+    if re.match(r"^(?:und|sowie|bzw\.|oder|et|ou|ainsi\s+que|e|o|nonché|,|;|/)\s*"
+                r"(?:0\.\d+(?:\.\d+)*|\d{1,3}(?:\.\d+)+|\d{3})(?!\d)", note):
+        return "multi"
+    return sr, re.sub(r"^[\s.,;:/]+", "", note).strip()
 
-LATIN = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
+LATIN = (r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+         r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)")
+_LATIN_SEQ = (
+    "bis", "ter", "quater", "quinquies", "sexies", "septies", "octies", "novies", "decies",
+    "undecies", "duodecies", "terdecies", "quaterdecies", "quinquiesdecies", "sexiesdecies",
+    "septiesdecies", "octiesdecies", "noviesdecies",
+)
+_LATIN_INDEX = {o: i for i, o in enumerate(_LATIN_SEQ)} | {
+    "nonies": _LATIN_SEQ.index("novies"),
+    "tredecies": _LATIN_SEQ.index("terdecies"),
+}
 # 'Art. 52f bis' is Art. 52fbis, but 'Art. 8 bis 12' is the range Art. 8–12
 # 'Artikel 30 d' is Art. 30d: a lone letter after a space (not 'f.', not the start of a word)
 NUM = rf"\d+(?:[a-z]|\s[a-z](?![\w.]))?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
 # abbreviations end in a dot and may run into the number ("Abs.2", "lit.a"); spelled-out labels are whole words
 SUBUNIT = r"(?:Abs\.|Ziff\.|lit\.|Bst\.|(?:Absatz|Absätze|Ziffern?|Buchstaben?)(?![\w]))"
-SUB = rf"(?:\s*{SUBUNIT}\s*(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w]))*"
+_DE_PARA = r"Abs\.|(?:Absatz|Absätze)(?![\w])"
+# Guard spaced 'bis' before a single letter so 'Bst. a bis c' is a letter range, not 'Bst. abis'.
+_DE_SUB_VAL = (rf"(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|"
+               rf"[a-z](?:{LATIN}|\s{LATIN}(?!\s*(?:\d|Art|[a-z](?![\w]))))?)(?![\w])")
+# 'Abs. 1–2' and 'Absätze 3 bis 5' are paragraph ranges, not article ranges ('Art. 3 Abs. 1 – 5 Abs. 2'
+# still runs from Art. 3 to Art. 5 because the endpoint is followed by a paragraph label).
+SUB = (rf"(?:\s*{SUBUNIT}\s*{_DE_SUB_VAL}"
+       rf"(?:\s*(?:–|-|bis\s+)\s*{_DE_SUB_VAL}(?!\s*(?:{_DE_PARA})))?)*")
 ITEM = rf"{NUM}{SUB}(?:\s*(?:(?:–|-)\s*(?:Art\.\s*)?(?=\d)|bis\s+(?:Art\.\s*)?(?=\d))\s*{NUM}{SUB})?(?:\s*ff?\.)?"
 CONN = r"\s*(?:,|und|sowie|bzw\.|oder)\s*(?:Art\.\s*)?"
 GROUP_RE = re.compile(rf"\b(?:Art(?:ikel[ns]?|\.)|Artt\.)\s*({ITEM}(?:{CONN}{ITEM})*)")
 ITEM_RE = re.compile(rf"({NUM})({SUB})(?:\s*(?:(?:–|-)\s*(?:Art\.\s*)?(?=\d)|bis\s+(?:Art\.\s*)?(?=\d))\s*({NUM})({SUB}))?(\s*ff?\.)?")
-SUB_PART_RE = re.compile(rf"{SUBUNIT}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|[a-z])(?![\w])")
+SUB_PART_RE = re.compile(rf"{SUBUNIT}\s*({_DE_SUB_VAL})")
 # text that may sit between two article groups of one instrument ('Art. 5 und den Art. 7')
 CONNECTOR_GAP_RE = re.compile(r"^[\s,]*(?:(?:und|sowie|bzw\.|oder|den|die|der|dem|in|im)\s*,?\s*)*$")
 # between the last article group and the marker: something that names or introduces another instrument
@@ -195,7 +218,7 @@ DE = Grammar(GROUP_RE, ITEM_RE, SUB_PART_RE, re.compile(r"Art\.\s*$"), "Ziff", C
                                            _amending_clause_tail(MONTHS)))
 
 
-def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, gap_words: str, other: str,
+def _romance_grammar(art: str, sub: str, cut: str | tuple[str, ...], range_word: str, conn: str, gap_words: str, other: str,
                      outside: str, ack: str, date_word: str, months: list[str], not_date: str, amending: str,
                      act_words: str, link: str = r"(?!)", particularly: str = r"(?!)", implementing: str = r"(?!)",
                      cantonal_date: str = r"(?!)", nested_date: str = r"(?!)",
@@ -203,9 +226,9 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
     """French and Italian: 'art. 12 al. 2 let. a', 'l'article 3, alinéa 1, lettre a', 'art. 12 cpv. 2 lett. a'.
     Subdivisions may be set off by commas; 'ss' / 'segg.' play the part of 'ff.'."""
     subunit = rf"(?:{sub})"
-    # no lone letter after a space: 'art. 3 e 36' is articles 3 and 36
-    num = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?(?![\w])"
-    sub_val = rf"(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])"
+    # no lone letter after a space: 'art. 3 e 36' is articles 3 and 36; allow FR '1er' / '1 er'
+    num = rf"(?:1\s?er|\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?)(?![\w])"
+    sub_val = rf"(?:1\s?er|\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z](?:{LATIN}|\s{LATIN}(?!\s*\d))?)(?![\w])"
     # 'al. 1 à 2' is a range of paragraphs, not of articles: a range right after a subdivision value stays in it
     # ('art. 3 al. 1 – 5 al. 2' runs from Art. 3 to Art. 5: an endpoint followed by a paragraph label is an
     # article; a deeper label stays inside the paragraph range: 'al. 1 à 2 ch. 1')
@@ -223,7 +246,7 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
     return Grammar(
         group_re=re.compile(rf"(?<![\w])(?:{art})\s*({item}(?:{conn_re}{item})*)"),
         item_re=re.compile(rf"({num})({sub_re})(?:\s*{rng}\s*({num})({sub_re}))?(\s*{suffix})?"),
-        sub_part_re=re.compile(rf"{subunit}\s*(\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])"),
+        sub_part_re=re.compile(rf"{subunit}\s*({sub_val})"),
         restart_re=re.compile(rf"(?:{art})\s*$"),
         cut_label=cut,
         connector_gap_re=re.compile(rf"^[\s,]*(?:(?:{gap_words})\s*,?\s*)*$"),
@@ -232,9 +255,9 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
             rf"(?<![A-Za-z{lower}])[{lower}]{{3,}}\.\s+[{upper}]|^\s*\.\s+[{upper}]"),
         outside_main_re=re.compile(outside, re.I),
         ack_re=re.compile(ack, re.I),
-        date_re=re.compile(rf"\b(?:{date_word})\s+(\d{{1,2}})(?:\s?er|°)?\.?\s*(" + "|".join(months) + r")\s+(\d{4})\b"),
+        date_re=re.compile(rf"\b(?:{date_word})(\d{{1,2}})(?:\s?er|°)?\.?\s*(" + "|".join(months) + r")\s+(\d{4})\b"),
         months={m: i for i, m in enumerate(months, 1)},
-        date_dotted_re=re.compile(rf"\b(?:{date_word})\s+(\d{{1,2}})\.(\d{{1,2}})\.(\d{{4}})\b"),
+        date_dotted_re=re.compile(rf"\b(?:{date_word})(\d{{1,2}})\.(\d{{1,2}})\.(\d{{4}})\b"),
         not_act_date_re=re.compile(rf"(?:{not_date})\S*\s*(?:[\w’']+\s+){{0,2}}$", re.I),
         amending_act_re=re.compile(rf"^\s*(?:[\w’']+\s+){{0,3}}(?:{amending})\b", re.I),
         act_word_re=re.compile(rf"\b(?:{act_words})\b", re.I),
@@ -254,7 +277,7 @@ FR = _romance_grammar(
     art=r"[Aa]rt(?:icles?|\.)",
     sub=r"al\.|ch\.|let\.|lit\.|(?:alinéas?|chiffres?|lettres?)(?![\w])",
     para=r"al\.|alinéas?(?![\w])",
-    cut="ch", range_word="à", conn=r"et|ainsi\s+qu['’]?|ou",
+    cut="ch", range_word="à", conn=r"et|ainsi\s+qu(?:e|['’])|ou",
     gap_words=r"et|ainsi\s+que|ou|l['’]|les|la|le|aux|à|de|des|du",
     # 'des articles 104c, 107, par un tribunal …, conformément au Code de procédure civile': a phrase that
     # introduces the footnoted act anew
@@ -262,7 +285,7 @@ FR = _romance_grammar(
           r"\bet\s+(?:(?:à|selon|de|dans)\s+)?(?:la|le|les|l['’]|du|des|aux?)\b|\bConstitution\s+cantonale\b|\bCst\.?\s*-?\s*[A-Z]{2}\b",
     outside=r"titre\s+final|tit\.\s*fin|dispositions?\s+(?:transitoires?|finales?)|annexe|\bch\.\s*\d+\s*annexe",
     ack=r"\b(?:remplacée?s?|abrogée?s?|n['’]est\s+plus\s+en\s+vigueur|depuis\s+le\s+\d|actuellement|anciennement|aujourd['’]hui)",
-    date_word="du",
+    date_word=r"du\s+",
     months=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
             "novembre", "décembre"],
     not_date=r"teneur|modification|état|modifiée?|révision|version",
@@ -281,13 +304,13 @@ IT = _romance_grammar(
     art=r"[Aa]rt(?:icol[oi]|t?\.)",
     sub=r"cpv\.|lett\.|n\.|cifra|(?:capoversi|capoverso|lettere|lettera|numer[oi])(?![\w])",
     para=r"cpv\.|capovers[oi](?![\w])",
-    cut="cifra", range_word="a", conn=r"e|nonché|o",
+    cut=("cifra", "n.", "numero", "numeri"), range_word="a", conn=r"e|nonché|o",
     gap_words=r"e|nonché|o|l['’]|gli|la|il|agli|ai|al|del|della|dei",
     other=r"\bnonché\b|\bo\b|\bconformemente\b|\bin\s+virtù\b|\bsecondo\b|\bai\s+sensi\b|\bin\s+relazione\s+con\b|\bpresente\b|"
           r"\be\s+(?:(?:secondo|nella|nel)\s+)?(?:la|il|i|gli|l['’]|del|della|dei|degli)\b|\bCostituzione\s+cantonale\b|\bCost\.?\s*-?\s*[A-Z]{2}\b",
     outside=r"titolo\s+finale|tit\.\s*fin|disposizion[ei]\s+(?:transitori[ae]|final[ei])|allegato",
     ack=r"\b(?:sostituit[oaie]|abrogat[oaie]|non\s+è\s+più\s+in\s+vigore|dal\s+\d|attualmente|ora|oggi|già)",
-    date_word="del",
+    date_word=r"del\s+|dell['’]\s*",
     months=["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre",
             "ottobre", "novembre", "dicembre"],
     not_date=r"tenore|modifica|stato|modificat[oa]|revisione|versione",
@@ -305,7 +328,8 @@ GRAMMARS = {"de": DE, "fr": FR, "it": IT}
 
 
 def norm_num(n: str) -> str:
-    return re.sub(r"\s+", "", n).lower()
+    s = re.sub(r"\s+", "", n).lower()
+    return "1" if s == "1er" else s
 
 
 def act_dates(text: str, g: Grammar = DE) -> list[tuple[int, tuple[int, int, int]]]:
@@ -344,7 +368,12 @@ def names_two_acts(tail: str, g: Grammar = DE) -> bool:
     # genitive, and a second act follows after a comma
     gen = re.match(r"^\s*(?:des|der|du|de\s+la|de\s+l['’]|della|del|dello)\s+(?:Schweizerischen\s+|schweizerischen\s+)?(\w+)", tail)
     if gen and re.search(r"(?:recht|buch|gesetz|ordnung)e?s$|^(?:Code|code|loi|Constitution|codice|legge)$", gen.group(1)):
-        if g.act_word_re.search(tail[gen.end():].split(",", 1)[1] if "," in tail[gen.end():] else ""):
+        # Strip parenthetical short titles such as '(Arbeitsgesetz, ArG)' so a comma inside the title
+        # ('Industrie, Gewerbe und Handel (Arbeitsgesetz, ArG)') is not read as introducing a second act.
+        after_gen, prev = tail[gen.end():], None
+        while after_gen != prev:
+            prev, after_gen = after_gen, re.sub(r"\([^()]*\)", "", after_gen)
+        if "," in after_gen and g.act_word_re.search(after_gen.split(",", 1)[1]):
             return True
     m = ABBR_LEAD_RE.match(re.sub(r"^\s*,\s*", " ", tail))
     if not m or not is_abbr(m.group(0).strip()):
@@ -485,22 +514,50 @@ def span_has_live_other(doc: dict, num: str, spans: list[tuple[str, str | None]]
 
 
 def expand_num_ranges(nums: list[str]) -> list[str]:
-    """A repealed block kept as one article ('274-274g' in the OR, '40-45') stands for each of its articles:
-    274, 274a … 274g; 40 … 45. Other numbers are kept as they are."""
+    """A repealed block kept as one article ('274-274g' in the OR, '40-45', '130-142c', '48bis-48sexies')
+    stands for each of its articles. Other numbers (e.g. '20a-21') are kept as they are."""
     out = []
     for n in nums:
-        m = re.fullmatch(r"(\d+)([a-z]?)[-–](\d+)([a-z]?)", n.strip().lower())
-        if not m:
-            out.append(n)
+        s = n.strip().lower()
+        m = re.fullmatch(r"(\d+)([a-z]?)[-–](\d+)([a-z]?)", s)
+        if m:
+            a, la, b, lb = int(m.group(1)), m.group(2), int(m.group(3)), m.group(4)
+            if a == b and lb and (not la or la < lb):
+                out += ([str(a)] if not la else []) + [f"{a}{chr(c)}" for c in range(ord(la or "a"), ord(lb) + 1)]
+            elif a < b <= a + 60 and not la and not lb:
+                out += [str(k) for k in range(a, b + 1)]
+            elif a < b <= a + 60 and not la and lb:
+                out += [str(k) for k in range(a, b + 1)] + [f"{b}{chr(c)}" for c in range(ord("a"), ord(lb) + 1)]
+            else:
+                out.append(n)
             continue
-        a, la, b, lb = int(m.group(1)), m.group(2), int(m.group(3)), m.group(4)
-        if a == b and lb and (not la or la < lb):
-            out += ([str(a)] if not la else []) + [f"{a}{chr(c)}" for c in range(ord(la or "a"), ord(lb) + 1)]
-        elif a < b <= a + 60 and not la and not lb:
-            out += [str(k) for k in range(a, b + 1)]
-        else:
-            out.append(n)
+        ml = re.fullmatch(rf"(\d+[a-z]?)({LATIN})?[-–]\1({LATIN})", s)
+        if ml:
+            base, o1, o2 = ml.group(1), ml.group(2), ml.group(3)
+            i1 = -1 if o1 is None else _LATIN_INDEX[o1]
+            i2 = _LATIN_INDEX[o2]
+            if i1 <= i2:
+                seq = [f"{base}{_LATIN_SEQ[i]}" for i in range(max(0, i1), i2 + 1)]
+                if i1 >= 0:
+                    seq[0] = f"{base}{o1}"
+                if i1 == i2 and o1 != o2:
+                    seq.append(f"{base}{o2}")
+                else:
+                    seq[-1] = f"{base}{o2}"
+                out += ([base] if i1 < 0 else []) + seq
+                continue
+        out.append(n)
     return out
+
+
+def decision_year(s: str | None) -> int | None:
+    """Extract the 4-digit year from ISO ('YYYY-MM-DD' / 'YYYY') or Swiss ('DD.MM.YYYY') dates; else None."""
+    s = (s or "").strip()
+    m = re.fullmatch(r"(\d{4})(?:-\d{2}-\d{2})?", s)
+    if m:
+        return int(m.group(1))
+    m = re.fullmatch(r"\d{1,2}\.\d{1,2}\.(\d{4})", s)
+    return int(m.group(1)) if m else None
 
 
 class FederalModel:
@@ -574,11 +631,12 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             "clause": clause[-300:], "link": act["link"], "version_id": act["version_id"], **extra,
         })
 
-    def check_articles(unit: dict, sr: str, clause: str, group_texts: list[str], ack: dict):
+    def check_articles(unit: dict, sr: str, clause: str, group_texts: list[str], ack: dict, ctx_text: str | None = None):
         doc = fed.doc(sr)
         if doc is None:
             stats["no_federal_text"] += 1
             return
+        src_text = clause if ctx_text is None else ctx_text
         for gt in group_texts:
             for num, path, in_range, span in item_targets(gt, g, with_span=True):
                 stats["article_refs"] += 1
@@ -591,13 +649,15 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     stats["range_partly_live"] += 1
                     continue
                 target = f"Art. {num}" + (f" ({path})" if path else "")
-                if art is None and re.fullmatch(r"\d+f", num) and num[:-1] in doc["_lookup"]:
+                if (lang == "de" and not path and art is None and re.fullmatch(r"\d+f", num)
+                        and num[:-1] in doc["_lookup"] and re.search(rf"\b{re.escape(num)}\.", src_text)):
                     # 'Art. 517f.' is mostly 'Art. 517 f.' (and the following one), not an Art. 517f
                     stats["f_suffix"] += 1
                     continue
                 if art is None:
                     # the 1874 constitution also had SR 101: a pre-2000 cantonal act may cite it
-                    if sr == "101" and act.get("date_of_decision", "") < "2000":
+                    yr = decision_year(act.get("date_of_decision"))
+                    if sr == "101" and yr is not None and yr < 2000:
                         stats["old_constitution"] += 1
                         continue
                     stats["dangling"] += 1
@@ -634,16 +694,18 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
 
     for unit in act["units"]:
         text = unit["text"]
-        prev_end, prev_names_act = 0, False
+        prev_end, prev_sr_end, prev_names_act = 0, 0, False
         for m in FN_RE.finditer(text):
             # 'StPO[1], insbesondere Artikel 69 …, die JStPO[2]': only a previous footnote that names an act
             # (an SR number) can own the articles; an editorial note before them cannot
             prev_marker = prev_names_act
+            clause_start, sr_start = prev_end, prev_sr_end
             clause, prev_end = text[prev_end:m.start()], m.end()
             fn = parse_sr_footnote(fns.get(m.group(1), ""))
             prev_names_act = fn is not None and fn != "multi"
             if fn is None:
                 continue
+            prev_sr_end = m.end()
             if fn == "multi":
                 stats["sr_footnote_not_single"] += 1
                 continue
@@ -697,6 +759,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                 continue
             # articles named in the footnote itself ('SR 741.21, Art. 107 Abs. 3') or in the clause
             group_texts = [m2.group(1) for m2 in g.group_re.finditer(note)] if g.note_article_re.match(note) else []
+            ctx_text = note if group_texts else clause
             if group_texts and g.outside_main_re.search(note):
                 stats["outside_main"] += 1
                 continue
@@ -705,7 +768,9 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                 if groups and prev_marker and g.particularly_re.match(clause[:groups[0].start()]):
                     stats["belongs_to_previous_footnote"] += 1  # 'StPO[1], insbesondere Artikel 69, die JStPO[2]'
                     continue
-                if groups and (CITES_REPEAL_RE.search(clause[max(0, groups[0].start() - 80):groups[0].start()])
+                # Look past intervening non-SR footnotes (e.g. 'vu l'abrogation du 20 juin 1980[RO] des articles …')
+                before_grp = FN_RE.sub("", text[sr_start:clause_start + groups[0].start()]) if groups else ""
+                if groups and (CITES_REPEAL_RE.search(before_grp[-80:])
                                or HISTORICAL_VERSION_RE.search(clause[groups[0].start():])):
                     stats["historical_version"] += 1
                     continue
@@ -714,7 +779,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     continue
                 group_texts = [grp.group(1) for grp in groups]
             if group_texts:
-                check_articles(unit, sr, clause, group_texts, ack)
+                check_articles(unit, sr, clause, group_texts, ack, ctx_text=ctx_text)
     # a provision that cites the same target twice yields one candidate (the first)
     return list({f["id"]: f for f in reversed(findings)}.values())[::-1]
 
@@ -800,7 +865,7 @@ def main() -> int:
     for c in missing:
         fetch[c]["complete"] = False
     out = {
-        "note": "Candidates from an automated check, not reviewed.",
+        "note": "Candidates from an automated check; review verdicts live in tools/cantonal_fed_refs_reviews.json and tools/cantonal_other_fed_refs_reviews.json.",
         "federal_ref_date": fed.ref_date,
         # the oldest per-canton fetch, and whether every canton's last fetch was complete
         "cantonal_fetched_at": min((r["fetched_at"] for r in fetch.values() if r["fetched_at"]), default=""),

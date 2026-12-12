@@ -3783,7 +3783,7 @@
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Same ingress as CT-5a6acc3a11: the clause refers to 'l'abrogation du 20 juin 1980' of Art. 37-40 and 43 LFE. The repeal of Art. 43 is the very fact cited; not a stale reference.",
+  "note": "The ingress cites 'l'abrogation du 20 juin 1980' (RO 1980 1776) of Art. 37-40 and 43 LFE; the repeal of Art. 43 is the very fact cited, not a stale reference.",
   "quotes": [
    {
     "source": "cantonal",
