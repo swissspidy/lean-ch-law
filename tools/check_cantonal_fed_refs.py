@@ -704,6 +704,7 @@ def fetch_records(meta_path: Path | list[Path], cantons) -> dict[str, dict]:
         except (OSError, ValueError):
             continue
         rows = meta.get("cantons") if isinstance(meta, dict) else None
+        rows = rows if isinstance(rows, list) else []
         # a malformed receipt is skipped (its cantons stay incomplete) without hiding the other one
         recs |= {r["canton"]: r for r in rows or [] if isinstance(r, dict) and isinstance(r.get("canton"), str)}
     return {c: {"fetched_at": recs.get(c, {}).get("finished_at", ""),

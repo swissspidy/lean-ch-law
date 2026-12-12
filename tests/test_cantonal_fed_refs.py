@@ -631,7 +631,7 @@ def test_malformed_receipt_does_not_hide_the_other(tmp_path):
     raw.parent.mkdir()
     other.parent.mkdir()
     other.write_text(json.dumps({"cantons": [{"canton": "VD", "finished_at": "t", "complete": True}]}))
-    for bad in ("[]", '{"cantons": [1, {"complete": true}]}', '{"cantons": null}'):
+    for bad in ("[]", '{"cantons": [1, {"complete": true}]}', '{"cantons": null}', '{"cantons": 1}', '{"cantons": "AG"}'):
         raw.write_text(bad)
         assert cf.fetch_records([raw, other], ["AG", "VD"]) == {
             "AG": {"fetched_at": "", "complete": False}, "VD": {"fetched_at": "t", "complete": True}}
