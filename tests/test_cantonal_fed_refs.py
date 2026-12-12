@@ -539,9 +539,24 @@ def test_f_is_the_next_article_only(fed):
 
 
 def test_range_exemption_applies_per_occurrence(fed):
-    """'Art. 2 und Art. 1–2': the range is exempt, the standalone Art. 2 is still reported (review)."""
-    assert _run("nach Art. 2 und Art. 1–2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
-        [("cantonalRefToInactive", "Art. 2")]
+    """'Art. 2 und Art. 1–2' and 'Art. 2 und Art. 2 ff.': the range is exempt, the standalone Art. 2 is
+    still reported (review)."""
+    for text in ("nach Art. 2 und Art. 1–2 TestG⟦fn:1⟧", "nach Art. 2 und Art. 2 ff. TestG⟦fn:1⟧"):
+        kinds, stats = _run(text, {"1": "SR 999.1"}, fed)
+        assert kinds == [("cantonalRefToInactive", "Art. 2")] and stats["range_partly_live"] == 1
+
+
+@pytest.mark.parametrize("text,lang,exempt", [
+    ("selon l'art. 2 ss de la LT⟦fn:1⟧", "fr", True),        # plural: Art. 2 and the ones after it
+    ("ai sensi dell'art. 2 segg. della LT⟦fn:1⟧", "it", True),
+    ("ai sensi dell'art. 2 seg. della LT⟦fn:1⟧", "it", True),  # singular: Art. 2 and 3 (3 in force)
+])
+def test_romance_suffix_spans(fed, text, lang, exempt):
+    """'ss' and 'segg.' play the part of 'ff.'; 'seg.' that of 'f.' (review)."""
+    kinds, stats = _run(text, {"1": "SR 999.1"}, fed, lang)
+    assert (kinds == []) == exempt and stats["range_partly_live"] == int(exempt)
+    assert cf.suffix_span(" ss") is None and cf.suffix_span(" segg.") is None
+    assert cf.suffix_span(" seg.") == cf.NEXT and cf.suffix_span(" f.") == cf.NEXT
 
 
 def test_entry_into_force_date_still_checks_articles(tmp_path):

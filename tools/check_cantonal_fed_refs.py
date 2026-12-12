@@ -393,10 +393,11 @@ def attributed_groups(clause: str, g: Grammar = DE) -> list[re.Match]:
     return list(reversed(picked))
 
 
-def item_targets(group_text: str, g: Grammar = DE) -> list[tuple[str, str, bool]]:
+def item_targets(group_text: str, g: Grammar = DE, with_span: bool = False) -> list[tuple]:
     """(article number, subdivision path, is_range_endpoint) for each article an article group names.
     'Art. 83 Abs. 1 Bst. b' -> ('83', '1/b'); 'Art. 35–38' -> ('35', ''), ('38', '') as range endpoints;
-    a subdivision under a 'Ziff.' is not resolved (path cut before it)."""
+    a subdivision under a 'Ziff.' is not resolved (path cut before it). With `with_span`, each tuple also
+    carries the span that its own item names, as ranges_in gives it ('Art. 2 ff.' -> ('2', None)), or None."""
     out = []
     prev_had_sub = False
     for m in g.item_re.finditer(group_text):
@@ -417,13 +418,20 @@ def item_targets(group_text: str, g: Grammar = DE) -> list[tuple[str, str, bool]
                 parts.append(norm_num(p.group(1)))
             return "/".join(parts)
         is_range = bool(m.group(3))
-        out.append((norm_num(m.group(1)), "" if is_range else path(m.group(2)), is_range))
+        span = (norm_num(m.group(1)), norm_num(m.group(3))) if is_range else \
+            (norm_num(m.group(1)), suffix_span(m.group(5))) if m.group(5) else None
+        out.append((norm_num(m.group(1)), "" if is_range else path(m.group(2)), is_range) + ((span,) if with_span else ()))
         if is_range:
-            out.append((norm_num(m.group(3)), "", True))
+            out.append((norm_num(m.group(3)), "", True) + ((span,) if with_span else ()))
     return out
 
 
 NEXT = "+1"  # 'Art. 30 f.': the article and the next one
+
+
+def suffix_span(suffix: str) -> str | None:
+    """None (the article and the ones after it) for the plural 'ff.', 'ss', 'segg.'; NEXT for 'f.', 's.', 'seg.'."""
+    return None if re.search(r"ff|ss|segg", suffix) else NEXT
 
 
 def ranges_in(group_text: str, g: Grammar = DE) -> list[tuple[str, str | None]]:
@@ -434,7 +442,7 @@ def ranges_in(group_text: str, g: Grammar = DE) -> list[tuple[str, str | None]]:
         if m.group(3):
             out.append((norm_num(m.group(1)), norm_num(m.group(3))))
         elif m.group(5):
-            out.append((norm_num(m.group(1)), None if "ff" in m.group(5) else NEXT))
+            out.append((norm_num(m.group(1)), suffix_span(m.group(5))))
     return out
 
 
@@ -548,12 +556,12 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             stats["no_federal_text"] += 1
             return
         for gt in group_texts:
-            spans = ranges_in(gt, g)
-            for num, path, in_range in item_targets(gt, g):
+            for num, path, in_range, span in item_targets(gt, g, with_span=True):
                 stats["article_refs"] += 1
                 art = doc["_lookup"].get(num)
-                # only the occurrence inside the range: 'Art. 2 und Art. 1–2' still checks the first Art. 2
-                own = spans if in_range else [s for s in spans if s[0] == num and s[1] in (None, NEXT)]
+                # only the occurrence that names the range: 'Art. 2 und Art. 1–2' and 'Art. 2 und Art. 2 ff.'
+                # still check the standalone Art. 2
+                own = [span] if span else []
                 if own and not path and (art is None or art["status"] != "inForce") \
                         and span_has_live_other(doc, num, own):
                     stats["range_partly_live"] += 1
