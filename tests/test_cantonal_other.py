@@ -754,6 +754,8 @@ def test_check_payload_rejects_vd_maintenance_page():
         fco.check_payload(b"<html><body>Maintenance akn</body></html>", ".html", "vd_blv")
     with pytest.raises(ValueError):  # 'akn-' inside another class name is not an akn- class
         fco.check_payload(b'<div class="not-akn-num">1</div>', ".html", "vd_blv")
+    with pytest.raises(ValueError):  # another attribute ending in 'class' is not the class attribute
+        fco.check_payload(b'<div data-class="akn-num">1</div>', ".html", "vd_blv")
     fco.check_payload(b'<div class="akn-article">Art. 1</div>', ".html", "vd_blv")
     fco.check_payload(b'<span class="x akn-num">1</span>', ".html", "vd_blv")
     fco.check_payload(b"<html><body>NE act</body></html>", ".html", "word_htm")

@@ -230,7 +230,7 @@ def write_json(path: Path, obj) -> None:
     write_atomic(path, json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8"))
 
 
-VD_AKN_CLASS_RE = re.compile(rb'class="(?:[^"]*\s)?akn-')  # a class token starting with akn-
+VD_AKN_CLASS_RE = re.compile(rb'(?<![\w-])class="(?:[^"]*\s)?akn-')  # a class token starting with akn-
 
 
 def check_payload(data: bytes, ext: str, platform: str = "") -> None:

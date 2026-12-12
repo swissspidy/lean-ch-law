@@ -197,7 +197,9 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
     num = rf"\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?(?![\w])"
     sub_val = rf"(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*\d))?|[a-z])(?![\w])"
     # 'al. 1 à 2' is a range of paragraphs, not of articles: a range right after a subdivision value stays in it
-    sub_re = rf"(?:\s*,?\s*{subunit}\s*{sub_val}(?:\s*(?:–|-|{range_word}\s+)\s*{sub_val})?)*"
+    # ('art. 3 al. 1 – 5 al. 2' runs from Art. 3 to Art. 5: an endpoint followed by its own label is an article)
+    sub_re = (rf"(?:\s*,?\s*{subunit}\s*{sub_val}"
+              rf"(?:\s*(?:–|-|{range_word}\s+)\s*{sub_val}(?!\s*,?\s*{subunit}))?)*")
     rng = rf"(?:–|-|{range_word}\s+(?:l'|l’)?(?:{art})?\s*(?=\d))"
     suffix = r"(?:ss\.?|segg?\.?|s\.)(?![\w])"  # 'ss', 'segg.' (plural); 's.', 'seg.' (the next article)
     item = rf"{num}{sub_re}(?:\s*{rng}\s*{num}{sub_re})?(?:\s*{suffix})?"
