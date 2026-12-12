@@ -1,6 +1,6 @@
 {
-  "quotes": 468,
-  "verbatim": 465,
+  "quotes": 707,
+  "verbatim": 704,
   "marked": 3,
   "by_source": {
     "tools/featured_cases.json": {
@@ -27,6 +27,14 @@
     "tools/llm_parity_reviews.json": {
       "quotes": 123,
       "verbatim": 123
+    },
+    "tools/cantonal_fed_refs_reviews.json": {
+      "quotes": 157,
+      "verbatim": 157
+    },
+    "tools/cantonal_other_fed_refs_reviews.json": {
+      "quotes": 82,
+      "verbatim": 82
     }
   },
   "reviews": 698,

@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Check that every quotation the project publishes as Fedlex text is verbatim Fedlex text.
 
-Two kinds of quotation are checked against the Akoma Ntoso XML (data/xml, data/xml_future):
+Three kinds of quotation are checked against the Akoma Ntoso XML (data/xml, data/xml_future):
 
 * the DE/FR/IT quotes of each verified case (tools/featured_cases.json), which the explorer shows as the text of
   the provision. They are searched in the act(s) named in the case's site, in the live and the scheduled text;
-* the `quotes` evidence of each hand review (tools/hand_reviews.json, tools/legal_basis_reviews.json,
+* the `quotes` evidence of each federal hand review (tools/hand_reviews.json, tools/legal_basis_reviews.json,
   tools/unused_delegations_reviews.json, tools/llm_parity_reviews.json): a list of {"lang", "sr", "eid", "text"}. Each must occur in the element
   with that eId (an article, `preamble`, a paragraph such as `art_9/para_1`, or any other eId) of that act, in that
   language, in the live or scheduled text. A review note may still quote more loosely (an English gloss, a translation); only `quotes` is evidence.
-  Every confirmed substantive finding needs such evidence: its own `quotes`, or the quotes of the verified case
-  that lists it (tests/test_quotes.py).
+  Every confirmed substantive finding in these four files needs such evidence: its own `quotes`, or the quotes of the verified case
+  that lists it (tests/test_quotes.py);
+* the `source == "federal"` entries in the `quotes` lists of the cantonal review files (tools/cantonal_fed_refs_reviews.json,
+  tools/cantonal_other_fed_refs_reviews.json): {"source": "federal", "sr", "eid", "text"} with an optional `"lang"`
+  (defaulting to `"de"`). Cantonal-text quotes (`source == "cantonal"`) live outside Fedlex and are not checked here,
+  and `--harvest` and the federal `confirmed_substantive` counts stay scoped to the four federal review files.
 
 A verified case may mark one language's text as not a current quotation (`quote_status`, see QUOTE_STATUSES):
 text Fedlex has since corrected, text quoted from the AS/RO/RU because the consolidation lacks it, or a one-line
@@ -56,6 +60,10 @@ REVIEW_FILES = (
     "tools/legal_basis_reviews.json",
     "tools/unused_delegations_reviews.json",
     "tools/llm_parity_reviews.json",
+)
+CANTONAL_REVIEW_FILES = (
+    "tools/cantonal_fed_refs_reviews.json",
+    "tools/cantonal_other_fed_refs_reviews.json",
 )
 FEATURED_FILE = "tools/featured_cases.json"
 RESULT_FILE = ROOT / "results" / "quote_check.json"
@@ -365,6 +373,18 @@ def review_quotes(path: str) -> list[dict]:
     return out
 
 
+def cantonal_federal_quotes(path: str) -> list[dict]:
+    """The `source == "federal"` evidence quotes in a cantonal review file (defaulting `lang` to `'de'`)."""
+    out = []
+    for r in json.loads((ROOT / path).read_text(encoding="utf-8")):
+        for q in r.get("quotes", []):
+            if q.get("source") != "federal":
+                continue
+            out.append({"source": path, "id": f"{r['id']} {r['kind']} {r['site']}", "lang": q.get("lang", "de"),
+                        "srs": [q["sr"]], "eid": q.get("eid", ""), "text": q["text"]})
+    return out
+
+
 def case_has_quotes(case: dict) -> bool:
     """Whether the case shows at least one current quotation (a text with no quote_status), which is checked."""
     return any(case.get(lang) and lang not in case.get("quote_status", {}) for lang in LANGS)
@@ -413,7 +433,9 @@ def run_check(require_corpus: bool) -> int:
         print(msg, file=sys.stderr)
         return 1 if require_corpus else 0
     cases = json.loads((ROOT / FEATURED_FILE).read_text(encoding="utf-8"))
-    items = featured_quotes(cases) + [q for p in REVIEW_FILES for q in review_quotes(p)]
+    items = (featured_quotes(cases)
+             + [q for p in REVIEW_FILES for q in review_quotes(p)]
+             + [q for p in CANTONAL_REVIEW_FILES for q in cantonal_federal_quotes(p)])
     res = check(items)
     errors = quote_status_errors(cases)
     failed = [r for r in res if not r["ok"]]
@@ -444,7 +466,7 @@ def run_check(require_corpus: bool) -> int:
     }
     RESULT_FILE.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{summary['verbatim']} of {summary['quotes']} quotes verbatim, {summary['marked']} marked as not current "
-          f"({summary['reviews_with_quotes']} of {summary['reviews']} reviews carry quotes)")
+          f"({summary['reviews_with_quotes']} of {summary['reviews']} federal reviews carry quotes)")
     for r in failed:
         what = f"STILL FOUND although marked {r['status']}" if r["status"] and r["found"] else "NOT FOUND"
         if r["unavailable"]:

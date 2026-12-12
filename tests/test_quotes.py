@@ -19,6 +19,7 @@ pytestmark = pytest.mark.tier1
 
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW_FILES = [ROOT / p for p in cq.REVIEW_FILES]
+CANTONAL_REVIEW_FILES = [ROOT / p for p in cq.CANTONAL_REVIEW_FILES]
 
 
 @pytest.fixture
@@ -132,13 +133,58 @@ def test_review_quotes_are_well_formed():
 
 
 @pytest.mark.corpus_free
+def test_cantonal_federal_quotes_are_well_formed():
+    """Every `source == 'federal'` entry in a cantonal review file names an act, eId and non-empty text."""
+    for path in CANTONAL_REVIEW_FILES:
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            qs = r.get("quotes", [])
+            assert isinstance(qs, list), r["site"]
+            seen = set()
+            for q in qs:
+                assert isinstance(q, dict), (r["site"], q)
+                if q.get("source") != "federal":
+                    continue
+                assert {"source", "sr", "eid", "text"} <= set(q) <= {"source", "lang", "sr", "eid", "text"}, (r["site"], q)
+                lang = q.get("lang", "de")
+                assert lang in ("de", "fr", "it") and q["sr"] and q["eid"] and q["text"].strip(), (r["site"], q)
+                key = (lang, cq.norm(q["text"]))
+                assert key not in seen, (r["site"], q)
+                seen.add(key)
+
+
+@pytest.mark.corpus_free
+def test_cantonal_federal_quotes_filters_and_defaults_lang(tmp_path, monkeypatch):
+    reviews = [{
+        "id": "CT-1", "kind": "cantonalDanglingRef", "site": "AG 1.1 § 1",
+        "quotes": [
+            {"source": "cantonal", "canton": "AG", "sn": "1.1", "unit": "§ 1", "text": "kantonale Klausel"},
+            {"source": "federal", "sr": "999.1", "eid": "art_1", "text": "Die Frist beträgt zehn Tage"},
+            {"source": "federal", "lang": "fr", "sr": "999.1", "eid": "art_1", "text": "Le délai est de dix jours"},
+        ],
+    }]
+    (tmp_path / "c.json").write_text(json.dumps(reviews), encoding="utf-8")
+    monkeypatch.setattr(cq, "ROOT", tmp_path)
+    assert cq.cantonal_federal_quotes("c.json") == [
+        {"source": "c.json", "id": "CT-1 cantonalDanglingRef AG 1.1 § 1", "lang": "de",
+         "srs": ["999.1"], "eid": "art_1", "text": "Die Frist beträgt zehn Tage"},
+        {"source": "c.json", "id": "CT-1 cantonalDanglingRef AG 1.1 § 1", "lang": "fr",
+         "srs": ["999.1"], "eid": "art_1", "text": "Le délai est de dix jours"},
+    ]
+
+
+@pytest.mark.corpus_free
 def test_committed_quote_report_is_clean():
     """The committed report lists no failed quote and accounts for every quote in the review files."""
     report = json.loads((ROOT / "results/quote_check.json").read_text(encoding="utf-8"))
     assert report["failed"] == [] and report["errors"] == []
     assert report["verbatim"] + report["marked"] == report["quotes"]
-    n_review_quotes = sum(len(r.get("quotes", [])) for p in REVIEW_FILES
-                          for r in json.loads(p.read_text(encoding="utf-8")))
+    n_review_quotes = (
+        sum(len(r.get("quotes", [])) for p in REVIEW_FILES
+            for r in json.loads(p.read_text(encoding="utf-8")))
+        + sum(1 for p in CANTONAL_REVIEW_FILES
+              for r in json.loads(p.read_text(encoding="utf-8"))
+              for q in r.get("quotes", []) if q.get("source") == "federal")
+    )
     reviewed = sum(v["quotes"] for k, v in report["by_source"].items() if k != cq.FEATURED_FILE)
     assert reviewed == n_review_quotes
     assert (report["confirmed_substantive_with_quotes"] + report["confirmed_substantive_in_verified_case"]
@@ -370,7 +416,9 @@ def test_all_quotes_are_verbatim_fedlex_text():
     if not cq.corpus_available():
         pytest.skip("needs the gitignored Fedlex corpus in data/xml")
     cases = json.loads((ROOT / cq.FEATURED_FILE).read_text(encoding="utf-8"))
-    items = cq.featured_quotes(cases) + [q for p in cq.REVIEW_FILES for q in cq.review_quotes(p)]
+    items = (cq.featured_quotes(cases)
+             + [q for p in cq.REVIEW_FILES for q in cq.review_quotes(p)]
+             + [q for p in cq.CANTONAL_REVIEW_FILES for q in cq.cantonal_federal_quotes(p)])
     assert cq.quote_status_errors(cases) == []
     failed = [r for r in cq.check(items) if not r["ok"]]
     assert not failed, "\n".join(f"{r['id']} {r['lang']}: {r['text'][:100]}" for r in failed[:20])
