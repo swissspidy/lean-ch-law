@@ -35,6 +35,9 @@ INGRESS_RE = re.compile(r"<div class=[\"']ingress_foundation[\"']>(.*?)</div>", 
 TRANSITIONAL_RE = re.compile(r"Übergang|Schluss-?\s*und|Schlussbestimmung|Inkrafttreten|Aufhebung bisherigen", re.I)
 # an article under such a heading whose own heading names a standing rule ('§ 39 Rechtsschutz', '§ 40
 # Strafbestimmung' under '5. Schluss- und Übergangsbestimmungen') is not itself transitional
+# final provisions, where standing rules sit beside transitional ones: under a heading of transitional
+# provisions only ('Übergangsbestimmungen'), '§ 12 Hängige Strafverfahren' stays transitional
+FINAL_PROVISIONS_RE = re.compile(r"Schluss|Inkrafttreten|Aufhebung bisherigen", re.I)
 LIVE_ARTICLE_RE = re.compile(r"Rechtsschutz|Rechtsmittel|Beschwerde|Straf|Vollzug|Ausführungsbestimmung|Gebühr|Datenschutz", re.I)
 
 ARTICLE_NUMBER_RE = re.compile(r"<div class=[\"']article_number[\"']>.*?</div>", re.S)
@@ -93,12 +96,13 @@ def parse_act(raw: dict, canton: str) -> dict | None:
     if m:
         units.append({"site": "Ingress", "text": plain(m.group(1)), "transitional": False})
 
-    def walk(node: dict, art: str, trans: bool, para: str):
+    def walk(node: dict, art: str, trans: bool, para: str, final: bool = False):
         kind = node.get("type")
         h = _de(node.get("html_content"))
         if kind == "title":
             heading = _de(node.get("text"))
             trans = trans or bool(TRANSITIONAL_RE.search(heading))
+            final = final or bool(TRANSITIONAL_RE.search(heading) and FINAL_PROVISIONS_RE.search(heading))
             if MARKER_RE.search(h):
                 units.append({"site": art or "Titel", "text": plain(h), "transitional": trans})
         elif kind == "article":
@@ -107,7 +111,7 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             heading = _de(node.get("text"))
             if TRANSITIONAL_RE.search(heading):
                 trans = True
-            elif trans and LIVE_ARTICLE_RE.search(heading):
+            elif trans and final and LIVE_ARTICLE_RE.search(heading):
                 trans = False
             para = ""
             if MARKER_RE.search(h):
@@ -125,7 +129,7 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             else:
                 units.append({"site": art, "text": plain(h), "transitional": trans})
         for ch in node.get("children") or []:
-            walk(ch, art, trans, para)
+            walk(ch, art, trans, para, final)
 
     walk(doc["content"], "", False, "")
     for u in units:

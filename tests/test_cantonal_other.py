@@ -628,7 +628,10 @@ def test_check_act_french():
 def test_check_act_italian_and_ack():
     f = cf.check_act(_act("it", "ai sensi dell'art. 5 cpv. 1 della legge federale⟦fn:1⟧.",
                           {"1": "SR 999.1"}, "TI"), _Fed(), Counter())
-    assert f == []  # Art. 5 exists
+    stats = Counter()
+    f = cf.check_act(_act("it", "ai sensi dell'art. 5 cpv. 1 della legge federale⟦fn:1⟧.",
+                          {"1": "SR 999.1"}, "TI"), _Fed(), stats)
+    assert f == [] and stats["article_refs"] == 1  # Art. 5 exists, and the Italian citation was checked
     f = cf.check_act(_act("fr", "vu l'ordonnance⟦fn:1⟧.", {"1": "SR 999.2, abrogée le 1er janvier 2000"}),
                      _Fed(), Counter())
     assert f[0]["acknowledged"] is True
@@ -701,6 +704,11 @@ def test_main_default_is_lexwork_only(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", base + ["--cantons", "all"])
     with pytest.raises(SystemExit):
         cf.main()
+    for bad in (",", "ZHH", "NE,XX"):  # an empty or mistyped list fails instead of writing an empty report
+        monkeypatch.setattr("sys.argv", base + ["--out", str(tmp_path / "bad.json"), "--cantons", bad])
+        with pytest.raises(SystemExit):
+            cf.main()
+    assert not (tmp_path / "bad.json").exists()
 
 
 class _FakeHttp:
@@ -756,3 +764,29 @@ def test_lexwork_records_the_downloaded_version(tmp_path):
     assert json.loads((out / "1.1.meta.json").read_text())["version"] is None
     fco.fetch_lexwork_canton(http, "BE", out, None, stats)
     assert stats["fetched"] == 2 and stats["cached"] == 0
+
+
+def test_fetch_main_rejects_empty_selection_and_dedupes(tmp_path, monkeypatch):
+    """'--cantons ,' fails before touching the cache; 'TI,TI' starts one worker (review)."""
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", ","])
+    assert fco.main() == 2
+    assert not (tmp_path / "cantonal").exists()
+    seen = []
+    monkeypatch.setattr(fco, "fetch_canton", lambda http, c, *a: seen.append(c) or
+                        {"canton": c, "failed": [], "finished_at": "", "complete": True})
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", "ti,TI"])
+    assert fco.main() == 0 and seen == ["TI"]
+
+
+def test_bad_sidecar_fails_only_its_act(tmp_path, monkeypatch, capsys):
+    """An unreadable sidecar is reported and the next act is still parsed (review)."""
+    raw = tmp_path / "cantonal" / "raw_other" / "NE"
+    raw.mkdir(parents=True)
+    (raw / "1.meta.json").write_text("{not json")
+    (raw / "2.meta.json").write_text(json.dumps(_meta("NE", "2", "word_htm", "fr") | {"raw": "2.html"}))
+    (raw / "2.html").write_text("<html><body><p>Art. 1 Objet</p><p>La loi s'applique.</p></body></html>")
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", "NE",
+                                     "--catalog", str(tmp_path / "none.json")])
+    assert pco.main() == 1
+    assert (tmp_path / "cantonal" / "parsed" / "NE" / "2.json").exists()
+    assert "1.meta.json" in capsys.readouterr().err

@@ -55,7 +55,11 @@ SR_FOOTNOTE_RE = re.compile(rf"^SR\s*({SR_NUM})(?![\d])\s*(.*)$")
 ACK_RE = re.compile(r"\b(?:ersetzt|aufgehoben|abgelöst|nicht mehr in Kraft|seit\s+(?:dem\s+)?\d|heute|jetzt|neu:)", re.I)
 # the clause cites a repeal ('vu l'abrogation du 20 juin 1980 des articles 37 à 40') or an earlier version
 # ('Art. 57bis SVG in der Fassung vom 16. März 1967'): the old text is meant
-CITES_REPEAL_RE = re.compile(r"\b(?:abrogation|Aufhebung|abrogazione)\b", re.I)
+# a repeal phrase that introduces the cited articles ('vu l'abrogation des articles …', 'nach Aufhebung der
+# Art. …'), not one about another act ('Nach Aufhebung der kantonalen Verordnung gilt Art. 2 …')
+CITES_REPEAL_RE = re.compile(
+    r"\b(?:abrogation|Aufhebung|abrogazione)\b(?:\s*(?:des?|du|der|von|vom|dell['’]|degli|della|del|di|l['’])|"
+    r"\s+\d{1,2}(?:er|\.)?\s+\w+\s+\d{4}|\s+\d{1,2}\.\d{1,2}\.\d{4}|\s*,)*\s*$", re.I)  # '… du 20 juin 1980 des articles
 HISTORICAL_VERSION_RE = re.compile(r"\b(?:in\s+der\s+(?:Fassung|Version)\s+(?:vom|gemäss)|dans\s+sa\s+(?:teneur|version)\s+du|"
                                    r"nel(?:la)?\s+(?:tenore|versione)\s+del)\b", re.I)
 
@@ -419,15 +423,18 @@ def item_targets(group_text: str, g: Grammar = DE) -> list[tuple[str, str, bool]
     return out
 
 
+NEXT = "+1"  # 'Art. 30 f.': the article and the next one
+
+
 def ranges_in(group_text: str, g: Grammar = DE) -> list[tuple[str, str | None]]:
-    """(first, last) for each range an article group names ('Art. 319–343' -> ('319', '343')) and
-    (first, None) for 'Art. 30 ff.' / 'Art. 30 f.' (the article and the ones after it)."""
+    """(first, last) for each range an article group names ('Art. 319–343' -> ('319', '343')),
+    (first, None) for 'Art. 30 ff.' (the article and the ones after it) and (first, NEXT) for 'Art. 30 f.'."""
     out = []
     for m in g.item_re.finditer(group_text):
         if m.group(3):
             out.append((norm_num(m.group(1)), norm_num(m.group(3))))
         elif m.group(5):
-            out.append((norm_num(m.group(1)), None))
+            out.append((norm_num(m.group(1)), None if "ff" in m.group(5) else NEXT))
     return out
 
 
@@ -441,7 +448,7 @@ def span_has_live_other(doc: dict, num: str, spans: list[tuple[str, str | None]]
         if num not in (lo, hi) or lo not in pos:
             continue
         i = pos[lo]
-        j = pos.get(hi, -1) if hi is not None else i + 3
+        j = i + 1 if hi == NEXT else i + 3 if hi is None else pos.get(hi, -1)
         if j < i:
             continue
         if any(st == "inForce" and n != num for n, st in order[i:j + 1]):
@@ -545,8 +552,10 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             for num, path, in_range in item_targets(gt, g):
                 stats["article_refs"] += 1
                 art = doc["_lookup"].get(num)
-                if spans and not path and (art is None or art["status"] != "inForce") \
-                        and span_has_live_other(doc, num, spans):
+                # only the occurrence inside the range: 'Art. 2 und Art. 1–2' still checks the first Art. 2
+                own = spans if in_range else [s for s in spans if s[0] == num and s[1] in (None, NEXT)]
+                if own and not path and (art is None or art["status"] != "inForce") \
+                        and span_has_live_other(doc, num, own):
                     stats["range_partly_live"] += 1
                     continue
                 target = f"Art. {num}" + (f" ({path})" if path else "")
@@ -586,11 +595,14 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
 
     for unit in act["units"]:
         text = unit["text"]
-        prev_end = 0
+        prev_end, prev_names_act = 0, False
         for m in FN_RE.finditer(text):
-            prev_marker = prev_end > 0
+            # 'StPO[1], insbesondere Artikel 69 …, die JStPO[2]': only a previous footnote that names an act
+            # (an SR number) can own the articles; an editorial note before them cannot
+            prev_marker = prev_names_act
             clause, prev_end = text[prev_end:m.start()], m.end()
             fn = parse_sr_footnote(fns.get(m.group(1), ""))
+            prev_names_act = fn is not None
             if fn is None:
                 continue
             if fn == "multi":
@@ -637,8 +649,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             fed_date = title_date(fed.title(sr))
             if dates and fed_date and dates[-1][1] != fed_date and dates[-1][1] == getattr(fed, "entry_date", lambda _: None)(sr):
                 stats["entry_into_force_date"] += 1  # 'VMob vom 1. Januar 2018': dated by its entry into force
-                continue
-            if dates and fed_date and dates[-1][1] != fed_date:
+            elif dates and fed_date and dates[-1][1] != fed_date:
                 cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
                 have = "%02d.%02d.%04d" % fed_date[::-1]
                 stats["predecessor"] += 1
@@ -697,6 +708,11 @@ def main() -> int:
     sets = {"lexwork": set(LEXWORK_HOSTS), "other": set(OTHER_CANTONS), "all": set()}
     key = args.cantons.strip().lower()
     only = sets[key] if key in sets else {c.strip().upper() for c in args.cantons.split(",") if c.strip()}
+    if key not in sets:
+        # an explicit list must name known cantons: an empty or mistyped list would scan all or nothing
+        unknown = sorted(only - set(LEXWORK_HOSTS) - set(OTHER_CANTONS))
+        if not only or unknown:
+            ap.error(f"--cantons: unknown canton code(s): {', '.join(unknown) or '(none given)'}")
     if args.out is None:
         if key not in ("lexwork", "other"):
             ap.error("--out is required unless --cantons is 'lexwork' or 'other'")

@@ -3310,8 +3310,15 @@
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Annex 1 (parsed into Art. 14 al. 2) refers to Art. 12 al. 1quinquies COVID-19 Act (repealed). Spent, time-limited COVID-19 hardship programme: the ordinance (validity tied to the federal hardship ordinance) implemented the federal COVID-19 measure it cites (Loi COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-04f90c91ed: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).]",
+  "note": "Annex 1 refers to Art. 12 al. 1quinquies COVID-19 Act (repealed). Spent, time-limited COVID-19 hardship programme: the ordinance (validity tied to the federal hardship ordinance) implemented the federal COVID-19 measure it cites (Loi COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-04f90c91ed: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).] The second quote (Art. 14 al. 2) shows the time limit.",
   "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "901.811",
+    "unit": "Annexe 1",
+    "text": "au sens de l'article 12, alinéa 1 quinquies , de la loi fédérale COVID-19"
+   },
    {
     "source": "cantonal",
     "canton": "JU",
@@ -3328,8 +3335,15 @@
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Annex 1 (parsed into Art. 14 al. 2) refers to companies under Art. 8a al. 1 of the COVID-19 hardship ordinance (Art. 8a–8f repealed). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OMCR 20). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-f6dafdedd0: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).]",
+  "note": "Annex 1 refers to companies under Art. 8a al. 1 of the COVID-19 hardship ordinance (Art. 8a–8f repealed). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OMCR 20). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-f6dafdedd0: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).] The second quote (Art. 14 al. 2) shows the time limit.",
   "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "901.811",
+    "unit": "Annexe 1",
+    "text": "Ce maximum est porté à 30 % pour les entreprises visées à l'article 8a, alinéa 1, de l’ordonnance fédérale sur les cas de rigueur COVID-19"
+   },
    {
     "source": "cantonal",
     "canton": "JU",
@@ -3346,8 +3360,15 @@
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Annex 1 (parsed into Art. 14 al. 2) mentions loans under the COVID-19 joint guarantee ordinance of 25 March 2020 (SR 951.261, repealed; replaced by the LCaS-COVID-19). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OCaS-COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-d4c8d62371: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).]",
+  "note": "Annex 1 mentions loans under the COVID-19 joint guarantee ordinance of 25 March 2020 (SR 951.261, repealed; replaced by the LCaS-COVID-19). Spent, time-limited COVID-19 hardship programme: the ordinance implemented the federal COVID-19 measure it cites (OCaS-COVID-19). Per the consistency rule, a spent Covid support act citing the federal measure it implemented is not an error. [Carried over from CT-d4c8d62371: unit label 'Art. 14 al. 2' -> 'Annexe 1' (parser fix).] The second quote (Art. 14 al. 2) shows the time limit.",
   "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "901.811",
+    "unit": "Annexe 1",
+    "text": "les crédits visés par l’ordonnance fédérale du 25 mars 2020 sur les cautionnements solidaires liés au COVID-19"
+   },
    {
     "source": "cantonal",
     "canton": "JU",
@@ -7819,7 +7840,7 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 14 Abs. 2 of the central-Swiss police concordat refers to fines 'nach dem Ordnungsbussengesetz (OBG)', footnoted SR 741.03. The OBG of 24 June 1970 (SR 741.03) was repealed on 1 Jan 2018 and replaced by the OBG of 18 March 2016 (SR 314.1). The text itself is undated, so only the footnote is stale.",
+  "note": "Art. 14 Abs. 2 of the central-Swiss police concordat refers to fines 'nach dem Ordnungsbussengesetz (OBG)', footnoted SR 741.03. The OBG of 24 June 1970 (SR 741.03) was repealed on 1 Jan 2020 and replaced by the OBG of 18 March 2016 (SR 314.1; fully in force on 1 Jan 2020 under its Art. 18, some provisions from 1 Jan 2018). The text itself is undated, so only the footnote is stale.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8343,7 +8364,7 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Item 40 of the fee tariff (version of 1.1.2026) charges CHF 100 for a 'décision sur recours jugé téméraire au sens de l'article 103, alinéa 4' LACI. Art. 103-104 LACI were repealed when the ATSG/LPGA took effect (1 January 2003). Today the objection procedure before the insurer is free of charge (art. 52 al. 3 LPGA), and costs for reckless conduct can only be imposed by the cantonal court (art. 61 let. fbis LPGA). The fee therefore rests on a repealed procedure, and it is doubtful that it can still be levied at all.",
+  "note": "Item 40 of the fee tariff (version of 1.1.2026) charges CHF 100 for a 'décision sur recours jugé téméraire au sens de l'article 103, alinéa 4' LACI. Art. 103-104 LACI were repealed when the ATSG/LPGA took effect (1 January 2003). Item 40 defines its trigger by that repealed provision, so the tariff item needs updating to current law. Under the LPGA, decisions of the unemployment fund are challenged by objection (free of charge, art. 52 al. 3 LPGA) and then by appeal to the cantonal insurance court, whose costs for reckless appeals are governed by art. 61 let. fbis LPGA. Whether the department still takes decisions that item 40 could apply to, and on what cantonal basis, needs checking against the current tariff.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8757,7 +8778,7 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The same unit cites art. 2 and 10 of the federal Fixed Penalties Act of 24 June 1970 (LAO). It was replaced by the Fixed Penalties Act of 18 March 2016 (LAO, SR 314.1, in force 1.1.2018). The footnote already names the 2016 act, but the text keeps the 1970 date and its article numbers, which do not match the new act. Stale label.",
+  "note": "The same unit cites art. 2 and 10 of the federal Fixed Penalties Act of 24 June 1970 (LAO). It was replaced by the Fixed Penalties Act of 18 March 2016 (LAO, SR 314.1, fully in force 1.1.2020 under its Art. 18, some provisions from 1.1.2018). The footnote already names the 2016 act, but the text keeps the 1970 date and its article numbers, which do not match the new act. Stale label.",
   "quotes": [
    {
     "source": "cantonal",
@@ -10079,7 +10100,7 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Ingress cites the LAO of 24 June 1970; SR 314.1 is now the LAO of 18 March 2016 (in force 1.1.2018) which replaced it. Ingress only.",
+  "note": "Ingress cites the LAO of 24 June 1970; SR 314.1 is now the LAO of 18 March 2016 (fully in force 1.1.2020 under its Art. 18, some provisions from 1.1.2018) which replaced it. Ingress only.",
   "quotes": [
    {
     "source": "cantonal",
@@ -10133,7 +10154,7 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Ingress cites the LAO of 24 June 1970, replaced by the LAO of 18 March 2016 (SR 314.1, in force 1.1.2018). Ingress only.",
+  "note": "Ingress cites the LAO of 24 June 1970, replaced by the LAO of 18 March 2016 (SR 314.1, fully in force 1.1.2020 under its Art. 18, some provisions from 1.1.2018). Ingress only.",
   "quotes": [
    {
     "source": "cantonal",
@@ -11574,7 +11595,7 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 26 requires networks to meet the 'exigences minimales fixées par l'ordonnance fédérale sur la qualité écologique (ci-après : OQE)'. The OQE (RS 910.14) was repealed on 1 January 2014. The minimum requirements for networking are now in the OPD of 23 October 2013 (SR 910.13, Art. 61–62 and annex 4). Stale act in a current (2025) version.",
+  "note": "Art. 26 requires networks to meet the 'exigences minimales fixées par l'ordonnance fédérale sur la qualité écologique (ci-après : OQE)'. The OQE (RS 910.14) was repealed on 1 January 2014. Its networking requirements moved to the OPD of 23 October 2013 (SR 910.13, Art. 61–62 and annex 4). Those articles were themselves repealed on 1 January 2026; under the transitional Art. 115i OPD the old-law networking contribution is still paid in 2026 and 2027, and from 2028 networking is supported through the cantonal projects of Art. 78 OPD. Stale act in a current (2025) version.",
   "quotes": [
    {
     "source": "cantonal",

@@ -417,7 +417,8 @@ def _run(text, fns, fed, lang="de", site="§ 1"):
 def test_range_with_one_repealed_endpoint_is_not_reported(fed):
     """'Art. 1–2 TestG' still names Art. 1 (in force); 'Art. 2 ff.' too. A lone repealed article is reported."""
     assert _run("nach Art. 1–2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
-    assert _run("nach Art. 1 - Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+    kinds, stats = _run("nach Art. 1 - Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)
+    assert kinds == [] and stats["article_refs"] == 2 and stats["range_partly_live"] == 1  # checked, not dropped
     assert _run("nach Art. 2 ff. TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
     assert _run("nach Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == [("cantonalRefToInactive", "Art. 2")]
 
@@ -524,3 +525,62 @@ def test_live_article_under_transitional_title_is_not_transitional():
     act = pl.parse_act(raw, "XX")
     assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == \
         {"§ 39 Abs. 1": False, "§ 43 Abs. 1": True}
+
+
+def test_f_is_the_next_article_only(fed):
+    """'Art. 2 f.' is Art. 2 and 3 (Art. 3 in force: not reported); 'Art. 1 f.' with Art. 2 repealed names
+    Art. 1 (in force) too. The span of 'f.' never reaches past the next article (review)."""
+    assert _run("nach Art. 2 f. TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+    assert cf.ranges_in("Art. 2 f.") == [("2", cf.NEXT)] and cf.ranges_in("Art. 2 ff.") == [("2", None)]
+    order = [("1", "repealed"), ("2", "repealed"), ("3", "inForce")]
+    doc = {"_order": order}
+    assert not cf.span_has_live_other(doc, "1", [("1", cf.NEXT)])
+    assert cf.span_has_live_other(doc, "1", [("1", None)])
+
+
+def test_range_exemption_applies_per_occurrence(fed):
+    """'Art. 2 und Art. 1–2': the range is exempt, the standalone Art. 2 is still reported (review)."""
+    assert _run("nach Art. 2 und Art. 1–2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+
+
+def test_entry_into_force_date_still_checks_articles(tmp_path):
+    """A citation dated by the act's entry into force passes the date check and its articles are still
+    checked (review)."""
+    cat = {"ref_date": "2026-12-11", "active_by_sr": {"999.1": {
+        "titles": {"de": "Bundesgesetz vom 1. Januar 2000 über Tests (TestG)"}, "date_entry": "2000-07-01"}},
+        "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    (tmp_path / "catalog.json").write_text(json.dumps(cat))
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    arts = [{"part": "", "num": "1", "expanded_nums": ["1"], "raw_num": "Art. 1", "status": "inForce", "parsed_subs": True, "subs": []},
+            {"part": "", "num": "2", "expanded_nums": ["2"], "raw_num": "Art. 2", "status": "repealed", "parsed_subs": True, "subs": []}]
+    (tmp_path / "parsed" / "de" / "999.1.json").write_text(json.dumps({"sr": "999.1", "articles": arts}))
+    fed = cf.FederalModel(tmp_path)
+    assert _run("nach Art. 2 des Bundesgesetzes über Tests vom 1. Juli 2000⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+
+
+def test_editorial_note_does_not_own_the_next_citation(fed):
+    """'… gilt[0], insbesondere Art. 2 des Testgesetzes[1]': [0] names no act, so the articles belong to [1];
+    after an SR footnote they belong to that one (review)."""
+    text = "Die Regelung gilt⟦fn:0⟧, insbesondere Art. 2 des Testgesetzes⟦fn:1⟧"
+    assert _run(text, {"0": "Fassung gemäss Beschluss vom 1. Mai 2010", "1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+    assert _run(text, {"0": "SR 999.2", "1": "SR 999.1"}, fed)[0] == [("cantonalRefToInactiveAct", "SR 999.2")]
+
+
+def test_repeal_of_another_act_does_not_hide_the_citation(fed):
+    """'Nach Aufhebung der kantonalen Verordnung gilt Art. 2 TestG': the repeal is of another act (review)."""
+    assert _run("Nach Aufhebung der kantonalen Verordnung gilt Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == \
+        [("cantonalRefToInactive", "Art. 2")]
+    assert _run("nach Aufhebung der Art. 2 TestG⟦fn:1⟧", {"1": "SR 999.1"}, fed)[0] == []
+
+
+def test_article_under_transitional_only_title_stays_transitional():
+    """Under 'Übergangsbestimmungen' alone, '§ 12 Hängige Strafverfahren' is transitional (review)."""
+    raw = _raw_act("", [], {}, titles=[
+        {"type": "title", "number": {"de": "6."}, "text": {"de": "Übergangsbestimmungen"},
+         "html_content": {"de": "<div>6.</div>"}, "children": [
+             _article("§ 12", "Hängige Strafverfahren", [_para("1", "Es gilt das bisherige Recht.")])]}])
+    act = pl.parse_act(raw, "XX")
+    assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == {"§ 12 Abs. 1": True}

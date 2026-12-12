@@ -373,7 +373,10 @@ def main() -> int:
                     help="download again acts whose platform gives no version key (PDF and HTML copies)")
     args = ap.parse_args()
 
-    cantons = [c.strip().upper() for c in args.cantons.split(",") if c.strip()]
+    cantons = list(dict.fromkeys(c.strip().upper() for c in args.cantons.split(",") if c.strip()))  # one worker each
+    if not cantons:
+        print("No canton given", file=sys.stderr)
+        return 2
     unknown = [c for c in cantons if c not in CANTONS]
     if unknown:
         print(f"Not one of the non-LexWork cantons: {', '.join(unknown)}", file=sys.stderr)

@@ -982,14 +982,15 @@ def main() -> int:
         out.mkdir(parents=True, exist_ok=True)
         keep = set()
         for mf in sorted(cdir.glob("*.meta.json")):
-            meta = json.loads(mf.read_text(encoding="utf-8"))
-            raw_path = cdir / meta["raw"]
             name = mf.name[:-len(".meta.json")] + ".json"
             try:
+                # a bad sidecar fails this act only, not the acts after it
+                meta = json.loads(mf.read_text(encoding="utf-8"))
+                raw_path = cdir / meta["raw"]
                 act = parse_one(raw_path, meta, eli_map)
             except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.TimeoutExpired) as e:
                 errors += 1
-                print(f"[{cdir.name}] {raw_path.name}: {e}", file=sys.stderr)
+                print(f"[{cdir.name}] {mf.name}: {e}", file=sys.stderr)
                 keep.add(name)  # keep the last good parse: a failed reparse must not silently drop the act
                 continue
             total += 1
