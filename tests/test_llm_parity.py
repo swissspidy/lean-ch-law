@@ -347,15 +347,24 @@ def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
     assert [r["unit"] for r in api.merged[-1]] == ["art_1"]  # its valid finding is kept meanwhile
     assert lp.report_coverage(cov) == 2
 
+    # A retry that fails keeps the run's earlier valid finding, and the run stays retryable.
     lp.cmd_submit(_args(retry_failed=True, batch_size=10))
     assert api.batches.created[-1] == [lp.custom_id("1.1#1", 1), lp.custom_id("1.1#3", 1)]
-    api.batches.outputs = {lp.custom_id("1.1#1", 1): {"findings": [_finding(1)]},
+    api.batches.outputs = {}
+    lp.cmd_collect(_args())
+    assert [r["unit"] for r in api.merged[-1]] == ["art_1"]
+    assert lp.read_raw()[1][f"1.1#1|1|{sha['1.1#1']}"] == "errored"
+
+    # A new answer replaces the earlier rows, here with no finding at all.
+    lp.cmd_submit(_args(retry_failed=True, batch_size=10))
+    assert api.batches.created[-1] == [lp.custom_id("1.1#1", 1), lp.custom_id("1.1#3", 1)]
+    api.batches.outputs = {lp.custom_id("1.1#1", 1): {"findings": []},
                            lp.custom_id("1.1#3", 1): {"findings": [_finding(3)]}}
     lp.cmd_collect(_args())
     assert set(lp.read_raw()[1].values()) == {"ok"}
-    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_3"]
+    assert [r["unit"] for r in api.merged[-1]] == ["art_3"]
     lp.cmd_submit(_args(retry_failed=True))  # nothing left to send
-    assert len(api.batches.created) == 2
+    assert len(api.batches.created) == 3
     assert not lp.RAW.with_name("raw.jsonl.tmp").exists()
 
 
@@ -422,6 +431,23 @@ def test_resumed_batch_must_be_collected_before_a_new_submission(api):
     assert meta["complete"] is True and meta["collected"] is False
     with pytest.raises(SystemExit, match="run collect first"):
         lp.cmd_submit(_args(retry_failed=True))
+
+
+def test_collect_does_not_read_batches_it_imported_before(api):
+    api.batches.fail_on = 1
+    with pytest.raises(RuntimeError):
+        lp.cmd_submit(_args())
+    api.batches.outputs = {lp.custom_id(f"1.1#{i}", 1): {"findings": [_finding(i)]} for i in (1, 2, 3)}
+    lp.cmd_collect(_args())  # imports batch 1 of the partial submission
+    lp.cmd_submit(_args())  # resumes and sends the rest
+    read = []
+    results = api.batches.results
+    api.batches.results = lambda bid: (read.append(bid), results(bid))[1]
+    api.batches.retrieve = lambda bid: (read.append(bid), types.SimpleNamespace(processing_status="ended"))[1]
+    lp.cmd_collect(_args())
+    assert "b1" not in read  # e.g. expired by now: its findings are in raw.jsonl already
+    assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_2", "art_3"]
+    assert set(lp.read_raw()[1].values()) == {"ok"}
 
 
 def test_prepare_waits_for_the_fetcher(monkeypatch, tmp_path):

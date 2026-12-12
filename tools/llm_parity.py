@@ -623,7 +623,9 @@ def cmd_collect(args) -> None:
     Rows and coverage of other chunk runs are kept (from earlier collects, e.g. before --retry-failed)
     as long as their text is still the prepared one; a fresh submission starts both anew. Every chunk
     run gets a coverage entry, "ok" or why it was not processed, so a missing finding can be told from
-    a failure. A chunk whose prepared text changed after submission counts as not processed."""
+    a failure. A chunk whose prepared text changed after submission counts as not processed. A chunk
+    run sent again keeps its earlier rows until it is answered anew, and batches an earlier collect of
+    the same manifest imported are not read again."""
     import anthropic
 
     meta = _load_json(BATCHES, None)
@@ -633,22 +635,31 @@ def cmd_collect(args) -> None:
         print(f"warning: {_rel(BATCHES)} is an unfinished submission; collecting the accepted batches",
               file=sys.stderr)
     batches = client_batches(anthropic)
-    for b in meta["batches"]:
+    # Batches an earlier collect of this manifest imported (before submit resumed it) are in raw.jsonl
+    # already: they are neither waited for nor read again, so an expired one cannot block the rest.
+    new = [b for b in meta["batches"] if not b.get("collected")]
+    for b in new:
         while (st := batches.retrieve(b["id"])).processing_status != "ended":
             print(f"batch {b['id']}: {st.processing_status}, {st.request_counts.processing} processing")
             time.sleep(args.poll)
     chunks = {c["id"]: c for c in read_chunks()}
     current = {cov_key(c["id"], run, c["sha"]) for c in chunks.values() for run in range(1, meta["runs"] + 1)}
-    fresh = not meta.get("retry")
+    fresh = not meta.get("retry") and len(new) == len(meta["batches"])
     rows, coverage = ([], {}) if fresh else read_raw()
     coverage = {k: v for k, v in coverage.items() if k in current}
-    collected = {cov_key(w["chunk"], w["run"], w["sha"]) for w in meta["index"].values()}
-    rows = [r for r in rows if (k := cov_key(r.get("chunk"), r.get("run"), r.get("sha"))) in current
-            and k not in collected]
+    imported = {cid for b in meta["batches"] if b.get("collected") for cid in b["custom_ids"]}
+    collected = {cov_key(w["chunk"], w["run"], w["sha"]) for cid, w in meta["index"].items()
+                 if cid not in imported}
+    rows = [r for r in rows if cov_key(r.get("chunk"), r.get("run"), r.get("sha")) in current]
+    # The earlier rows of a chunk run sent again (e.g. one with an invalid finding) stay until it is
+    # answered anew: a retry that fails keeps them, and the run stays retryable through its coverage.
+    earlier = [r for r in rows if cov_key(r["chunk"], r["run"], r["sha"]) in collected]
+    rows = [r for r in rows if cov_key(r["chunk"], r["run"], r["sha"]) not in collected]
     for k in collected & current:
         coverage[k] = "no result (not submitted or expired)"
+    answered = set()
     dropped = 0
-    for b in meta["batches"]:
+    for b in new:
         for res in batches.results(b["id"]):
             where = meta["index"].get(res.custom_id)
             if where is None:
@@ -670,6 +681,7 @@ def cmd_collect(args) -> None:
                 coverage[key] = "unparsable output"
                 continue
             coverage[key] = "ok"
+            answered.add(key)
             bad = 0
             for f in found:
                 f = clean_finding(f, chunks[where["chunk"]]["text"])
@@ -684,6 +696,7 @@ def cmd_collect(args) -> None:
                 # as not processed so --retry-failed sends it again.
                 coverage[key] = f"{bad} invalid finding(s) dropped"
                 dropped += bad
+    rows += [r for r in earlier if cov_key(r["chunk"], r["run"], r["sha"]) not in answered]
     for k in current - coverage.keys():
         coverage[k] = "not submitted"  # e.g. text prepared after this submission
     stale = len(collected - current)
@@ -698,6 +711,8 @@ def cmd_collect(args) -> None:
     merge(rows)
     # Only now, with raw.jsonl and the report written, may submit start a new submission.
     meta["collected"] = True
+    for b in meta["batches"]:
+        b["collected"] = True
     _save_json(BATCHES, meta)
 
 
