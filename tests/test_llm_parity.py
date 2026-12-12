@@ -341,14 +341,16 @@ def test_collect_records_coverage_and_retry_keeps_earlier_rows(api):
     lp.cmd_collect(_args())
     cov = lp.read_raw()[1]
     sha = {c["id"]: c["sha"] for c in lp.read_chunks()}
-    assert cov == {f"1.1#1|1|{sha['1.1#1']}": "ok", f"1.1#2|1|{sha['1.1#2']}": "ok",
+    # art_2 is not in chunk 1: that finding is dropped, and the run counts as not processed.
+    assert cov == {f"1.1#1|1|{sha['1.1#1']}": "1 invalid finding(s) dropped", f"1.1#2|1|{sha['1.1#2']}": "ok",
                    f"1.1#3|1|{sha['1.1#3']}": "errored"}
-    assert [r["unit"] for r in api.merged[-1]] == ["art_1"]  # art_2 is not in chunk 1: dropped
-    assert lp.report_coverage(cov) == 1
+    assert [r["unit"] for r in api.merged[-1]] == ["art_1"]  # its valid finding is kept meanwhile
+    assert lp.report_coverage(cov) == 2
 
     lp.cmd_submit(_args(retry_failed=True, batch_size=10))
-    assert api.batches.created[-1] == [lp.custom_id("1.1#3", 1)]
-    api.batches.outputs = {lp.custom_id("1.1#3", 1): {"findings": [_finding(3)]}}
+    assert api.batches.created[-1] == [lp.custom_id("1.1#1", 1), lp.custom_id("1.1#3", 1)]
+    api.batches.outputs = {lp.custom_id("1.1#1", 1): {"findings": [_finding(1)]},
+                           lp.custom_id("1.1#3", 1): {"findings": [_finding(3)]}}
     lp.cmd_collect(_args())
     assert set(lp.read_raw()[1].values()) == {"ok"}
     assert sorted(r["unit"] for r in api.merged[-1]) == ["art_1", "art_3"]
@@ -569,3 +571,34 @@ def test_reviews_are_well_formed_and_match_candidates():
         if c["site"] in seen:
             # The candidate still makes the claim that was reviewed, so the verdict applies to it.
             assert c["review"]["verdict"] == next(r["verdict"] for r in reviews if r["site"] == c["site"])
+
+
+def test_a_run_whose_findings_are_all_invalid_is_retried(api):
+    lp.cmd_submit(_args(batch_size=10))
+    cids = api.batches.created[0]
+    api.batches.outputs = {cids[0]: {"findings": [_finding(2)]}, cids[1]: {"findings": []},
+                           cids[2]: {"findings": []}}
+    lp.cmd_collect(_args())
+    assert api.merged[-1] == []  # looks like "no findings", but the answer was about another chunk
+    lp.cmd_submit(_args(retry_failed=True, batch_size=10))
+    assert api.batches.created[-1] == [lp.custom_id("1.1#1", 1)]
+
+
+def test_merge_reports_the_scope_it_was_collected_from(api, monkeypatch, capsys):
+    lp.cmd_submit(_args(batch_size=10))
+    api.batches.outputs = {cid: {"findings": []} for cid in api.batches.created[0]}
+    lp.cmd_collect(_args())
+    assert lp.raw_scope() == lp.read_scope()
+    capsys.readouterr()
+    lp.cmd_merge(None)
+    assert "earlier prepare" not in capsys.readouterr().err
+
+    # A later prepare skips an act and changes a chunk: merge still re-renders the old collection,
+    # but says so, and reports the skipped acts of that collection, not of the new prepare.
+    _reprepare_chunk_1()
+    lines = lp.CHUNKS.read_text().splitlines()
+    lines[0] = json.dumps({"scope": {"selected": 2, "skipped": {"9.9": "new skip"}}})
+    lp.CHUNKS.write_text("\n".join(lines) + "\n")
+    lp.cmd_merge(None)
+    err = capsys.readouterr().err
+    assert "earlier prepare" in err and "9.9" not in err

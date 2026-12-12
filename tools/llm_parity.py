@@ -449,22 +449,34 @@ def _save_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
-def read_raw() -> tuple[list[dict], dict]:
-    """(rows, coverage) from raw.jsonl. Its first line holds the coverage of the findings below it, so the
-    two are replaced together and never describe different collections."""
+def _raw_lines() -> tuple[list[dict], dict]:
+    """(rows, header) of raw.jsonl; the header is its first line, {"coverage": ..., "scope": ...}."""
     if not RAW.exists():
         return [], {}
     rows = [json.loads(line) for line in RAW.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if rows and set(rows[0]) == {"coverage"}:
-        return rows[1:], rows[0]["coverage"]
+    if rows and "coverage" in rows[0] and set(rows[0]) <= {"coverage", "scope"}:
+        return rows[1:], rows[0]
     return rows, {}
 
 
-def write_raw(rows: list[dict], coverage: dict) -> None:
+def read_raw() -> tuple[list[dict], dict]:
+    """(rows, coverage) from raw.jsonl. Its first line holds the coverage of the findings below it, so the
+    two are replaced together and never describe different collections."""
+    rows, header = _raw_lines()
+    return rows, header.get("coverage", {})
+
+
+def raw_scope() -> dict | None:
+    """The prepare scope recorded in raw.jsonl when it was collected, or None (an older raw.jsonl)."""
+    return _raw_lines()[1].get("scope")
+
+
+def write_raw(rows: list[dict], coverage: dict, scope: dict | None = None) -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     tmp = RAW.with_name(RAW.name + ".tmp")  # replace raw.jsonl only once the new one is complete
+    header = {"coverage": coverage} if scope is None else {"coverage": coverage, "scope": scope}
     with tmp.open("w", encoding="utf-8") as fh:
-        fh.write(json.dumps({"coverage": coverage}, ensure_ascii=False) + "\n")
+        fh.write(json.dumps(header, ensure_ascii=False) + "\n")
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     tmp.replace(RAW)
@@ -479,13 +491,15 @@ def read_scope() -> dict:
     return first.get("scope", {})
 
 
-def report_scope() -> int:
-    """Print the acts prepare skipped (never sent, so absent from coverage); returns their number."""
-    scope = read_scope()
+def report_scope(scope: dict | None = None, where: Path | None = None) -> int:
+    """Print the acts prepare skipped (never sent, so absent from coverage); returns their number.
+    The scope is the current prepare's unless given (merge passes the one recorded in raw.jsonl)."""
+    if scope is None:
+        scope = read_scope()
     skipped = scope.get("skipped", {})
     if skipped:
         print(f"WARNING: {len(skipped)} of {scope.get('selected', '?')} selected act(s) were not prepared and "
-              f"have not been compared (see the first line of {_rel(CHUNKS)}):", file=sys.stderr)
+              f"have not been compared (see the first line of {_rel(where or CHUNKS)}):", file=sys.stderr)
         for sr, why in sorted(skipped.items())[:20]:
             print(f"  SR {sr}: {why}", file=sys.stderr)
     return len(skipped)
@@ -656,19 +670,26 @@ def cmd_collect(args) -> None:
                 coverage[key] = "unparsable output"
                 continue
             coverage[key] = "ok"
+            bad = 0
             for f in found:
                 f = clean_finding(f, chunks[where["chunk"]]["text"])
                 if f is None:
-                    dropped += 1
+                    bad += 1
                     continue
                 rows.append({**f, "sr": where["sr"], "chunk": where["chunk"], "run": where["run"],
                              "sha": where["sha"], "model": meta["model"]})
+            if bad:
+                # An answer that names units outside its chunk (or values outside the schema) is not a
+                # reliable comparison, even if it also had usable findings: keep those, but count the run
+                # as not processed so --retry-failed sends it again.
+                coverage[key] = f"{bad} invalid finding(s) dropped"
+                dropped += bad
     for k in current - coverage.keys():
         coverage[k] = "not submitted"  # e.g. text prepared after this submission
     stale = len(collected - current)
     if stale:
         print(f"  {stale} chunk run(s) skipped: their prepared text changed after submission", file=sys.stderr)
-    write_raw(rows, coverage)
+    write_raw(rows, coverage, read_scope())
     if dropped:
         print(f"  {dropped} finding(s) dropped: a unit not in their chunk or a value outside the schema",
               file=sys.stderr)
@@ -801,13 +822,28 @@ def _rel(p: Path) -> str:
 
 
 def cmd_merge(args) -> None:
-    """Re-merge data/llm_parity/raw.jsonl (e.g. after adding reviews) without calling the API."""
+    """Re-merge data/llm_parity/raw.jsonl (e.g. after adding reviews) without calling the API.
+
+    This re-renders the last collection: it warns if chunks.jsonl was prepared again since, and reports
+    the skipped acts recorded at collection rather than those of the newer prepare."""
     if not RAW.exists():
         # The report is tracked but raw.jsonl is not: on a fresh checkout there is nothing to merge, and
         # merging nothing would replace the reviewed report with an empty one.
         sys.exit(f"no {_rel(RAW)}; nothing to merge (run collect first). {_rel(RESULTS)} is left as it is")
     rows, coverage = read_raw()
-    report_scope()
+    # Report what raw.jsonl was collected from, not what was prepared since: they can differ.
+    collected = {(chunk, sha) for chunk, _run, sha in (k.rsplit("|", 2) for k in coverage)}
+    prepared = {(c["id"], c["sha"]) for c in read_chunks()} if CHUNKS.exists() else None
+    same = prepared is not None and collected == prepared
+    if prepared is not None and coverage and not same:
+        print(f"WARNING: {_rel(RAW)} was collected from an earlier prepare than the current {_rel(CHUNKS)}: "
+              f"its findings and coverage describe the text then, not the current text. "
+              f"Run submit and collect to compare the current text", file=sys.stderr)
+    scope = raw_scope()
+    if scope is not None:
+        report_scope(scope, RAW)
+    elif same:
+        report_scope()
     if coverage:
         report_coverage(coverage)
     merge(rows)
