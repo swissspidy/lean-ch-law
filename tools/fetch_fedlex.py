@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -108,7 +109,7 @@ SELECT DISTINCT ?act ?sr ?status ?dateEntry ?dateEnd WHERE {
         elif status_code == "1":
             status = "notYetInForce"
         else:
-            if date_end and date_end < ref_date:
+            if date_end and date_end <= ref_date:
                 status = "repealed"
             elif date_entry and date_entry > ref_date:
                 status = "notYetInForce"
@@ -238,7 +239,7 @@ SELECT DISTINCT ?act ?dateApp ?dateEnd ?xmlUrl WHERE {{
             act = acts.get(uri)
             if act:
                 # If a consolidation is applicable on ref_date and status wasn't repealed, mark inForce!
-                if act["status"] in ("unknown", "other_"):
+                if act["status"] == "unknown" or act["status"].startswith("other_"):
                     act["status"] = "inForce"
                 act["xml"][lang_code] = url
                 if d > act["consolidation_date"]:
@@ -374,7 +375,7 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
         sr = act["sr"]
         if act["status"] == "inForce":
             prev = active_by_sr.get(sr)
-            # Prefer newer date_entry, then more XML languages
+            # Prefer more XML languages, then newer date_entry
             if prev is None or (len(act["xml"]), act["date_entry"]) > (len(prev["xml"]), prev["date_entry"]):
                 active_by_sr[sr] = act
         elif act["status"] == "repealed":
@@ -420,7 +421,22 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
         "other_known_srs": other_known_srs,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+    umask = os.umask(0)
+    os.umask(umask)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=out_path.parent, suffix=".tmp", delete=False) as fh:
+        tmp_cat = Path(fh.name)
+        try:
+            fh.write(json.dumps(catalog, ensure_ascii=False, indent=2))
+            os.chmod(fh.fileno(), 0o666 & ~umask)
+        except BaseException:
+            fh.close()
+            tmp_cat.unlink(missing_ok=True)
+            raise
+    try:
+        tmp_cat.replace(out_path)
+    except BaseException:
+        tmp_cat.unlink(missing_ok=True)
+        raise
     print("[4/4] Catalog saved:", out_path)
     print("      Stats:", json.dumps(catalog["stats"], indent=2))
     return catalog
@@ -522,7 +538,11 @@ def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
                 if not _write_marker(dest, PENDING_MARKER):
                     tmp.unlink(missing_ok=True)
                     raise OSError("could not write the URL marker")
-                tmp.replace(dest)
+                try:
+                    tmp.replace(dest)
+                except BaseException:
+                    tmp.unlink(missing_ok=True)
+                    raise
                 if not _write_marker(dest, url):
                     raise OSError("could not write the URL marker (file left pending)")
                 return (dest.name, True, f"{len(content)}B")
@@ -531,6 +551,11 @@ def download_one(url: str, dest: Path) -> tuple[str, bool, str]:
                 return (dest.name, False, str(e))
             time.sleep(1.5 * (attempt + 1))
     return (dest.name, False, "failed")
+
+
+def _curl_quote(value: str) -> str:
+    """Escape backslashes and double quotes for a curl `-K` config file value."""
+    return value.replace("\\", "\\\\").replace('"', '\\"')
 
 
 def is_federal_act(act: dict) -> bool:
@@ -552,7 +577,6 @@ def is_federal_act(act: dict) -> bool:
 def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: int = 32):
     """Download (url, dest) pairs via curl HTTP/2 multiplexing (15x faster than urllib)."""
     import subprocess
-    import tempfile
 
     pending = []
     cached = 0
@@ -564,6 +588,7 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
             # Drop any stale revision first so a failed download cannot leave it looking current.
             try:
                 dest.unlink(missing_ok=True)
+                dest.with_suffix(".tmp").unlink(missing_ok=True)
                 _url_marker(dest).unlink(missing_ok=True)
                 dest.parent.mkdir(parents=True, exist_ok=True)
             except OSError as e:  # this file only: the other downloads go ahead
@@ -584,7 +609,8 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
         batch = pending[start: start + batch_size]
         cfg_lines = []
         for url, dest in batch:
-            cfg_lines.append(f'url = "{url}"\noutput = "{dest}"\n')
+            tmp = dest.with_suffix(".tmp")
+            cfg_lines.append(f'url = "{_curl_quote(url)}"\noutput = "{_curl_quote(str(tmp))}"\n')
         with tempfile.NamedTemporaryFile("w", suffix=".curl", delete=False, encoding="utf-8") as tf:
             tf.write("".join(cfg_lines))
             cfg_path = Path(tf.name)
@@ -603,8 +629,17 @@ def curl_download_jobs(jobs: list[tuple[str, Path]], label: str, parallel_max: i
             cfg_path.unlink(missing_ok=True)
         done += len(batch)
         for u, d in batch:
-            if xml_complete(d) and mark_downloaded(u, d):
-                ok_prev += 1
+            tmp = d.with_suffix(".tmp")
+            if xml_complete(tmp) and _write_marker(d, PENDING_MARKER):
+                try:
+                    tmp.replace(d)
+                except OSError:
+                    tmp.unlink(missing_ok=True)
+                    continue
+                if _write_marker(d, u):
+                    ok_prev += 1
+            else:
+                tmp.unlink(missing_ok=True)
         ok_now = ok_prev
         dt = time.time() - t0
         rate = done / max(dt, 0.01)

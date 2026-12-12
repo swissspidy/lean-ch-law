@@ -88,7 +88,7 @@ def _output_root_lock(paths):
     publication, so two runs cannot interleave their commits or roll back each other's changes. The
     lock is taken on the directory itself (no lock file among the outputs); without fcntl
     (Windows) runs are not serialized."""
-    dirs = sorted({str(p.parent) for p in paths})
+    dirs = sorted({str(p.parent.resolve()) for p in paths})
     if not dirs:
         yield
         return
@@ -128,13 +128,13 @@ def publish_outputs():
             _publish_locked(run)
     finally:
         _PENDING_CLEANS.clear()
-    _PENDING_WRITES.clear()
-    _PENDING_DELETES.clear()
+        _PENDING_WRITES.clear()
+        _PENDING_DELETES.clear()
 
 
 def _publish_locked(run: str):
     changes = [(path, content) for path, content in sorted(_PENDING_WRITES.items())
-               if not (path.exists() and path.read_text(encoding="utf-8") == content)]
+               if not (path.exists() and path.read_bytes() == content.encode("utf-8"))]
     written = {path for path, _ in changes}
     deletes = [path for path in sorted(_PENDING_DELETES) if path not in _PENDING_WRITES]
     temps: list[Path] = []
@@ -336,6 +336,7 @@ def main():
     eid_part_cands: dict[tuple[str, str, str, str, str], list[tuple[str, dict]]] = defaultdict(list)
     eid_id_map: dict[tuple[str, str, str, str], str] = {}
     num_id_map: dict[tuple[str, str, str, str], str] = {}
+    exact_de_num_map: dict[tuple[str, str, str, str], str] = {}
     act_idx_map: dict[str, str] = {}
     act_modules: list[str] = []
     act_files_kept: set[str] = {"ParityLangs.lean"}
@@ -387,6 +388,8 @@ def main():
                 key_main = (sr, part, a["num"].lower(), "de")
                 if key_main not in num_id_map or a["status"] == "inForce":
                     num_id_map[key_main] = fq
+                if key_main not in exact_de_num_map or a["status"] == "inForce":
+                    exact_de_num_map[key_main] = fq
                 if part == "":
                     all_main_nums.append(a["num"].lower())
 
@@ -406,10 +409,9 @@ def main():
         )
 
     # 2b. Emit ChLaw/Acts/ParityLangs.lean keyed uniquely by (sr, part, num, lang) with explicit lang & parsedSubs (#1/#2/#5/#12/#13)
-    global_art_keys: set[tuple[str, str, str, str]] = {
-        (sr, part, num_l, lang) for (sr, part, num_l, lang) in num_id_map.keys() if lang == "de"
-    }
+    global_art_keys: set[tuple[str, str, str, str]] = set(exact_de_num_map.keys())
     parity_needed: dict[tuple[str, str, str, str], tuple[str, str]] = {}
+    parity_id_map: dict[tuple[str, str, str, str], str] = {}
     for f in proved_faults:
         ev = f["evidence"]
         if ev["type"] in ("langArtMismatch", "langSubMismatch"):
@@ -419,7 +421,7 @@ def main():
             for lk in ("langA", "langB"):
                 lang = ev[lk]
                 pkey = (ev["sr"], part, art_num.lower(), lang)
-                if lang == "de" and pkey in num_id_map:
+                if lang == "de" and pkey in exact_de_num_map:
                     continue
                 if pkey not in parity_needed:
                     parity_needed[pkey] = (art_num, eid)
@@ -450,9 +452,11 @@ def main():
         pl_emitted.add(ident)
         pl_lines.append(emit_art_def(ident, sr, found_art, lang))
         fq = f"ChLaw.Acts.ParityLangs.{ident}"
-        num_id_map[(sr, part, num_l, lang)] = fq
+        parity_id_map[(sr, part, num_l, lang)] = fq
+        # Do not clobber a DE range-article entry used by citation resolution.
+        num_id_map.setdefault((sr, part, num_l, lang), fq)
         if eid:
-            eid_id_map[(sr, part, eid, lang)] = fq
+            eid_id_map.setdefault((sr, part, eid, lang), fq)
     pl_lines += ["", "end ChLaw.Acts.ParityLangs"]
     write_if_changed(acts_dir / "ParityLangs.lean", "\n".join(pl_lines) + "\n")
     clean_stale_lean(acts_dir, act_files_kept)
@@ -654,8 +658,9 @@ def main():
             elif et == "langArtMismatch":
                 eid = ev.get("eid") or f.get("art_eid", "")
                 part = ev.get("part", f.get("part", ""))
-                a1 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langA"])
-                a2 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langB"])
+                num_l = ev["art_num"].lower()
+                a1 = parity_id_map.get((ev["sr"], part, num_l, ev["langA"])) or resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langA"])
+                a2 = parity_id_map.get((ev["sr"], part, num_l, ev["langB"])) or resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langB"])
                 if a1 and a2:
                     if ".Acts.Sr" in a1 or ".Acts.Sr" in a2:
                         f_buckets.add(sr_bucket(ev["sr"]))
@@ -665,8 +670,9 @@ def main():
             elif et == "langSubMismatch":
                 eid = ev.get("eid") or f.get("art_eid", "")
                 part = ev.get("part", f.get("part", ""))
-                a1 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langA"])
-                a2 = resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langB"])
+                num_l = ev["art_num"].lower()
+                a1 = parity_id_map.get((ev["sr"], part, num_l, ev["langA"])) or resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langA"])
+                a2 = parity_id_map.get((ev["sr"], part, num_l, ev["langB"])) or resolve_art(ev["sr"], part, eid, ev["art_num"], ev["langB"])
                 if a1 and a2:
                     if ".Acts.Sr" in a1 or ".Acts.Sr" in a2:
                         f_buckets.add(sr_bucket(ev["sr"]))
