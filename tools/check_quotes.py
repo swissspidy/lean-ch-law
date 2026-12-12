@@ -167,6 +167,17 @@ def expected(sr: str, lang: str, version: str) -> bool:
     return bool((acts.get(sr, {}).get(CATALOG_ROLE[version][1]) or {}).get(lang))
 
 
+def searchable(sr: str, lang: str, version: str) -> bool:
+    """Whether this version is expected by the catalog or present on disk as an accepted XML file."""
+    if expected(sr, lang, version):
+        return True
+    path = dict(VERSIONS)[version] / lang / sr_file(sr)
+    if not path.exists():
+        return False
+    acts = catalog_acts()
+    return acts is None or xml_matches_catalog(path, acts.get(sr, {}), lang, CATALOG_ROLE[version][0])
+
+
 @functools.lru_cache(maxsize=256)
 def load_act(sr: str, lang: str, version: str) -> dict[str, list[str]] | None:
     """eId -> passages for every element with an eId, plus '' for the whole act; None if there is no such XML, or
@@ -383,7 +394,7 @@ def check(items: list[dict]) -> list[dict]:
                     break
             if not hit:
                 unavailable = [f"{sr} {v}" for sr in it["srs"] for v, _ in VERSIONS
-                               if expected(sr, it["lang"], v) and load_act(sr, it["lang"], v) is None]
+                               if searchable(sr, it["lang"], v) and load_act(sr, it["lang"], v) is None]
         ok = status == "summary" or (bool(hit) if not status else not hit and not unavailable)
         results.append({**{k: it[k] for k in ("source", "id", "lang", "text")}, "srs": it["srs"],
                         "eid": it.get("eid", ""), "status": status, "found": hit, "unavailable": unavailable,

@@ -246,6 +246,20 @@ def test_xml_from_a_url_the_catalog_no_longer_lists_is_ignored(tiny_corpus):
 
 
 @pytest.mark.corpus_free
+def test_unlisted_corrupt_xml_is_reported_unavailable(tiny_corpus):
+    (tiny_corpus / "catalog.json").write_text(json.dumps({"active_by_sr": {"999.1": {
+        "xml": {"de": "https://fedlex/live-de"}}}}))
+    (tiny_corpus / "xml/de/999.1.xml.url").write_text("https://fedlex/live-de")
+    # Unlisted upcoming XML with no .url marker is still searchable; if corrupt, it must fail a superseded mark.
+    (tiny_corpus / "xml_future/de/999.1.xml").write_text("<broken", encoding="utf-8")
+    cq.catalog_acts.cache_clear()
+    cq.load_act.cache_clear()
+    [r] = cq.check([{"source": "s", "id": "a", "lang": "de", "srs": ["999.1"], "text": "gibt es nicht",
+                     "status": "superseded"}])
+    assert not r["ok"] and r["unavailable"] == ["999.1 upcoming"]
+
+
+@pytest.mark.corpus_free
 def test_summary_case_is_no_evidence():
     quoted = {"id": "A", "where": "live", "de": "x", "findings": ["SR 1 Art. 1"]}
     summary = {"id": "B", "where": "upcoming", "de": "Art. 1 → Art. 2", "findings": ["SR 2 Art. 1"],

@@ -286,9 +286,9 @@ def main() -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
-        os.replace(tmp, out)
         if existing_mode is not None:
-            os.chmod(out, existing_mode)
+            os.chmod(tmp, existing_mode)
+        os.replace(tmp, out)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise

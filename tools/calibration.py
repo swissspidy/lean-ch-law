@@ -313,7 +313,7 @@ def score(run_path: Path) -> int:
                     ok_quotes += 1
                 else:
                     for v, _ in cq.VERSIONS:
-                        if cq.expected(q["sr"], q["lang"], v) and cq.load_act(q["sr"], q["lang"], v) is None:
+                        if cq.searchable(q["sr"], q["lang"], v) and cq.load_act(q["sr"], q["lang"], v) is None:
                             unavailable_acts.add(f"{q['sr']} {q['lang']} {v}")
         else:
             ok_quotes = None
