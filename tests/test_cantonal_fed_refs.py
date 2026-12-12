@@ -802,6 +802,10 @@ def test_cantonal_checker_and_lexwork_bug_fixes(tmp_path, monkeypatch):
     assert cf.item_targets("36 Absätze 3 bis 5", cf.DE) == [("36", "3", False)]
     assert cf.item_targets("3 Abs. 1 – 5 Abs. 2", cf.DE) == [("3", "", True), ("5", "", True)]
     assert cf.item_targets("3 Abs. 1 Bst. a bis c", cf.DE) == [("3", "1/a", False)]
+    assert [m.group(1) for m in cf.DE.group_re.finditer("Art. 61 lit. a bis lit. c ATSG")] == ["61 lit. a"]
+    assert [m.group(1) for m in cf.DE.group_re.finditer("Art. 9 Abs. 2 lit. b bis lit. e HMG")] == ["9 Abs. 2 lit. b"]
+    assert [m.group(1) for m in cf.DE.group_re.finditer("Art. 3 Abs. 1 bis Abs. 3 OR")] == ["3 Abs. 1"]
+    assert cf.item_targets("3 Abs. 1 bis Bst. a", cf.DE) == [("3", "1bis/a", False)]
     assert cf.item_targets("3 Abs. 1 Bst. abis", cf.DE) == [("3", "1/abis", False)]
     assert cf.item_targets("3 Abs. 1undecies", cf.DE) == [("3", "1undecies", False)]
 

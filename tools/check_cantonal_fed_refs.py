@@ -99,9 +99,11 @@ NUM = rf"\d+(?:[a-z]|\s[a-z](?![\w.]))?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?(?![\w])"
 # abbreviations end in a dot and may run into the number ("Abs.2", "lit.a"); spelled-out labels are whole words
 SUBUNIT = r"(?:Abs\.|Ziff\.|lit\.|Bst\.|(?:Absatz|Absätze|Ziffern?|Buchstaben?)(?![\w]))"
 _DE_PARA = r"Abs\.|(?:Absatz|Absätze)(?![\w])"
-# Guard spaced 'bis' before a single letter so 'Bst. a bis c' is a letter range, not 'Bst. abis'.
-_DE_SUB_VAL = (rf"(?:\d+[a-z]?(?:\s?{LATIN}(?!\s*(?:\d|Art)))?|"
-               rf"[a-z](?:{LATIN}|\s{LATIN}(?!\s*(?:\d|Art|[a-z](?![\w]))))?)(?![\w])")
+_DE_LET = r"lit\.|Bst\.|Buchstaben?(?![\w])"
+# Guard spaced 'bis' before a same-level label or bare value so 'Abs. 1 bis Abs. 3', 'Bst. a bis c',
+# and 'lit. a bis lit. c' are ranges, not '1bis' / 'abis'.
+_DE_SUB_VAL = (rf"(?:\d+[a-z]?(?:{LATIN}|\s{LATIN}(?!\s*(?:\d|Art|{_DE_PARA})))?|"
+               rf"[a-z](?:{LATIN}|\s{LATIN}(?!\s*(?:\d|Art|{_DE_LET}|[a-z](?![\w]))))?)(?![\w])")
 # 'Abs. 1–2' and 'Absätze 3 bis 5' are paragraph ranges, not article ranges ('Art. 3 Abs. 1 – 5 Abs. 2'
 # still runs from Art. 3 to Art. 5 because the endpoint is followed by a paragraph label).
 SUB = (rf"(?:\s*{SUBUNIT}\s*{_DE_SUB_VAL}"

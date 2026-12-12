@@ -2863,24 +2863,6 @@
   ]
  },
  {
-  "id": "CT-1f7fcfae35",
-  "kind": "cantonalRefToInactive",
-  "site": "BS 154.200 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The ingress of BS 154.200 (social insurance court law, version of 01.07.2016) lists the federal bases of its jurisdiction. Art. 106 MVG (SR 833.1) is repealed; cantonal insurance court jurisdiction now follows from Art. 56-61 ATSG (applicable to the MVG). Stale ingress pointer.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BS",
-    "sn": "154.200",
-    "unit": "Ingress",
-    "text": "Art. 106 des Bundesgesetzes über die Militärversicherung (MVG) vom 19. Juni 1992"
-   }
-  ]
- },
- {
   "id": "CT-ad4b1e5e97",
   "kind": "cantonalRefToInactive",
   "site": "BS 154.200 Ingress",
@@ -2895,6 +2877,24 @@
     "sn": "154.200",
     "unit": "Ingress",
     "text": "Art. 57 und 106 des Bundesgesetzes über die Unfallversicherung (UVG) vom 20. März 1981"
+   }
+  ]
+ },
+ {
+  "id": "CT-1f7fcfae35",
+  "kind": "cantonalRefToInactive",
+  "site": "BS 154.200 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The ingress of BS 154.200 (social insurance court law, version of 01.07.2016) lists the federal bases of its jurisdiction. Art. 106 MVG (SR 833.1) is repealed; cantonal insurance court jurisdiction now follows from Art. 56-61 ATSG (applicable to the MVG). Stale ingress pointer.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BS",
+    "sn": "154.200",
+    "unit": "Ingress",
+    "text": "Art. 106 des Bundesgesetzes über die Militärversicherung (MVG) vom 19. Juni 1992"
    }
   ]
  },
@@ -2956,6 +2956,24 @@
     "sn": "257.113",
     "unit": "footnote:structured_documentingress_foundation_fn_17306_2_1_c",
     "text": "SR 741.03"
+   }
+  ]
+ },
+ {
+  "id": "CT-4a3175301c",
+  "kind": "cantonalDanglingRef",
+  "site": "BS 257.140 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The ingress of BS 257.140 (Verordnung über das Informatiksystem der Staatsanwaltschaft, 2.11.2010) cites 'Art. 6, 95 bis 99, 306f und 308' StPO (SR 312.0). The StPO has no Art. 306f; '306f' is a missing-space/period typo for '306 f.' (Art. 306 and 307 StPO, police duties and cooperation with the public prosecutor's office, both in force). Minor drafting slip; intent is obvious.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BS",
+    "sn": "257.140",
+    "unit": "Ingress",
+    "text": "gestützt auf Art. 6, 95 bis 99, 306f und 308 der Schweizerischen Strafprozessordnung (Strafprozessordnung, StPO) vom 5. Oktober 2007"
    }
   ]
  },
@@ -3613,19 +3631,19 @@
   ]
  },
  {
-  "id": "CT-dc2b8bbf9a",
+  "id": "CT-150909960e",
   "kind": "cantonalRefToInactive",
-  "site": "FR 411.0.1 Art. 57",
+  "site": "FR 411.0.1 Art. 57 Abs. 2bis",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "FR Schulgesetz Art. 57 Abs. 2bis (version 2024-2026) lets communes require a 'Sonderprivatauszug ... gemäss Artikel 371a' StGB. Art. 371a StGB was repealed on 23.1.2023 when the Strafregistergesetz (StReG, SR 330) entered into force. The special private extract is now governed by Art. 42 and 55 StReG. I checked the adopted future version of 1.1.2027 (ASF 2025_034): it does not touch this reference.",
+  "note": "FR Schulgesetz Art. 57 Abs. 2bis (version 2024-2026) lets communes require a 'Sonderprivatauszug ... gemäss Artikel 371a' StGB. Art. 371a StGB was repealed on 23.1.2023 when the Strafregistergesetz (StReG, SR 330) entered into force. The special private extract is now governed by Art. 42 and 55 StReG. I checked the adopted future version of 1.1.2027 (ASF 2025_034): it does not touch this reference. [Carried over from CT-dc2b8bbf9a: unit label 'Art. 57' -> 'Art. 57 Abs. 2bis' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "FR",
     "sn": "411.0.1",
-    "unit": "Art. 57",
+    "unit": "Art. 57 Abs. 2bis",
     "text": "einen Sonderprivatauszug aus dem Strafregister gemäss Artikel 371a des Schweizerischen Strafgesetzbuchs"
    },
    {
@@ -6153,13 +6171,13 @@
   ]
  },
  {
-  "id": "CT-b05e5029d5",
-  "kind": "cantonalDanglingRef",
+  "id": "CT-92c0dc6ad0",
+  "kind": "cantonalRefToInactive",
   "site": "NW 654.11 § 4 Abs. 2",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Same § 4 Abs. 2 range 'Art. 138–142' VZV (SR 741.51); Art. 130–142c VZV are repealed (range shown as '130-142c' in Fedlex). Determination of unfitness to drive is now in the SKV (SR 741.013) and SVG Art. 55. Duplicate of CT-76e1f988b8 (start of the same range).",
+  "note": "Same § 4 Abs. 2 range 'Art. 138–142' VZV (SR 741.51); Art. 130–142c VZV are repealed (range shown as '130-142c' in Fedlex). Determination of unfitness to drive is now in the SKV (SR 741.013) and SVG Art. 55. Duplicate of CT-685a45de50 (start of the same range). [Carried over from CT-b05e5029d5: kind cantonalDanglingRef -> cantonalRefToInactive, now that the repealed block 'Art. 130–142c' resolves to its articles.]",
   "quotes": [
    {
     "source": "cantonal",
@@ -6171,13 +6189,13 @@
   ]
  },
  {
-  "id": "CT-76e1f988b8",
-  "kind": "cantonalDanglingRef",
+  "id": "CT-685a45de50",
+  "kind": "cantonalRefToInactive",
   "site": "NW 654.11 § 4 Abs. 2",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "§ 4 Abs. 2 declares 'Art. 138–142 der Verordnung über die Zulassung von Personen und Fahrzeugen zum Strassenverkehr' (VZV, SR 741.51) applicable by analogy. In the current VZV, Art. 130–142c are repealed; the rules on establishing unfitness to drive (blood/breath tests etc.) were moved to the Strassenverkehrskontrollverordnung (SKV, SR 741.013) and SVG Art. 55. The reference leads to repealed articles (detector reports 'no Art. 142' because it is inside a repealed range '130-142c').",
+  "note": "§ 4 Abs. 2 declares 'Art. 138–142 der Verordnung über die Zulassung von Personen und Fahrzeugen zum Strassenverkehr' (VZV, SR 741.51) applicable by analogy. In the current VZV, Art. 130–142c are repealed; the rules on establishing unfitness to drive (blood/breath tests etc.) were moved to the Strassenverkehrskontrollverordnung (SKV, SR 741.013) and SVG Art. 55. The reference leads to repealed articles. [Carried over from CT-76e1f988b8: kind cantonalDanglingRef -> cantonalRefToInactive, now that the repealed block 'Art. 130–142c' resolves to its articles.]",
   "quotes": [
    {
     "source": "cantonal",
@@ -9796,19 +9814,19 @@
   ]
  },
  {
-  "id": "CT-860031273b",
+  "id": "CT-37807f7bb8",
   "kind": "cantonalPredecessorAct",
-  "site": "SG 811.11 Art. 55",
+  "site": "SG 811.11 Art. 55 Abs. 1bis",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Art. 55 Abs. 1bis lit. f of the SG Steuerverordnung (version of 1 Jan 2024) assigns Tarifcode F to cross-border commuters under the CH–IT agreement of 3 Oct 1974. Fedlex: that agreement ceased to be in force on 17 July 2023 and was replaced by the agreement of 23 Dec 2020 (SR 0.642.045.43). The federal QStV (SR 642.118.2, Art. 1) has dropped Tarifcode F and introduced codes R–U for the new agreement. The SG list has neither, so tariff code F refers to a category that no longer exists (practical relevance in SG is limited).",
+  "note": "Art. 55 Abs. 1bis lit. f of the SG Steuerverordnung (version of 1 Jan 2024) assigns Tarifcode F to cross-border commuters under the CH–IT agreement of 3 Oct 1974. Fedlex: that agreement ceased to be in force on 17 July 2023 and was replaced by the agreement of 23 Dec 2020 (SR 0.642.045.43). The federal QStV (SR 642.118.2, Art. 1) has dropped Tarifcode F and introduced codes R–U for the new agreement. The SG list has neither, so tariff code F refers to a category that no longer exists (practical relevance in SG is limited). [Carried over from CT-860031273b: unit label 'Art. 55' -> 'Art. 55 Abs. 1bis' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "SG",
     "sn": "811.11",
-    "unit": "Art. 55",
+    "unit": "Art. 55 Abs. 1bis",
     "text": "Tarifcode F: bei Grenzgängern nach der Vereinbarung zwischen der Schweiz und Italien über die Besteuerung der Grenzgänger und den finanziellen Ausgleich zugunsten der italienischen Grenzgemeinden vom 3. Oktober 1974"
    }
   ]
@@ -11344,19 +11362,19 @@
   ]
  },
  {
-  "id": "CT-4178ed0ec2",
+  "id": "CT-61a03ed405",
   "kind": "cantonalPredecessorAct",
-  "site": "SO 511.11 § 36",
+  "site": "SO 511.11 § 36 Abs. 1bis",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 36 Abs. 1bis of the SO police act (version of 01.04.2024) allows SIS alerts for discreet registration if the conditions of 'Artikel 33 Absatz 2 oder 3 der Verordnung über den nationalen Teil des Schengener Informationssystems (N-SIS) und das SIRENE-Büro vom 7. Mai 2008' are met. The 2008 N-SIS ordinance was replaced by the N-SIS-Verordnung of 8 March 2013 (SR 362.0). In the current text its Art. 33 Abs. 2 contains the conditions for such alerts. Abs. 3 now only concerns informing other Schengen states, so the 'oder 3' no longer fits. Stale label; replacement Art. 33 Abs. 2 N-SIS-Verordnung 2013.",
+  "note": "§ 36 Abs. 1bis of the SO police act (version of 01.04.2024) allows SIS alerts for discreet registration if the conditions of 'Artikel 33 Absatz 2 oder 3 der Verordnung über den nationalen Teil des Schengener Informationssystems (N-SIS) und das SIRENE-Büro vom 7. Mai 2008' are met. The 2008 N-SIS ordinance was replaced by the N-SIS-Verordnung of 8 March 2013 (SR 362.0). In the current text its Art. 33 Abs. 2 contains the conditions for such alerts. Abs. 3 now only concerns informing other Schengen states, so the 'oder 3' no longer fits. Stale label; replacement Art. 33 Abs. 2 N-SIS-Verordnung 2013. [Carried over from CT-4178ed0ec2: unit label '§ 36' -> '§ 36 Abs. 1bis' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "SO",
     "sn": "511.11",
-    "unit": "§ 36",
+    "unit": "§ 36 Abs. 1bis",
     "text": "sofern die Voraussetzungen nach Artikel 33 Absatz 2 oder 3 der Verordnung über den nationalen Teil des Schengener Informationssystems (N-SIS) und das SIRENE-Büro vom 7. Mai 2008 erfüllt sind"
    },
    {
