@@ -18,8 +18,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.event_name == 'schedule' || inputs.full_corpus == true }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   explorer-css:
@@ -64,17 +64,17 @@ jobs:
 
       - name: Install elan + Lean toolchain (from lean-toolchain)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
-          bash elan-init.sh -y --default-toolchain none
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Cache Lake build
         uses: actions/cache@v6
         with:
           path: .lake
-          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'ChLaw/**/*.lean', 'ChLaw.lean') }}
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lakefile.toml', 'lake-manifest.json', 'ChLaw/**/*.lean', 'ChLaw.lean') }}
           restore-keys: |
-            lake-${{ runner.os }}-
+            lake-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}-
 
       - name: Fetch & regenerate full corpus (scheduled / on demand)
         if: env.FULL_CORPUS == 'true'
@@ -84,11 +84,17 @@ jobs:
           python3 tools/parse_akn.py --xml-dir data/xml_future --parsed-dir data/parsed_future
           python3 tools/detect_faults.py
           python3 tools/lint_upcoming.py
+          # Offline deterministic checks anchored to the pinned catalog/parsed corpus.
+          # (check_consolidations.py and check_formulas.py query live SPARQL, so they are omitted here.)
+          python3 tools/legal_basis.py
+          python3 tools/unused_delegations.py
+          python3 tools/spent_acts.py
           python3 tools/emit_lean.py
-          # Rebuild the exports before pytest so the export/Explorer parity tests compare
+          # Rebuild the exports before audit.sh --check-exports and pytest so parity checks compare
           # regenerated files with each other, not with the committed copies.
           python3 tools/export_results.py
           python3 tools/build_explorer.py
+          python3 tools/article_sample.py summarize
           echo "LEAN_CH_LAW_REQUIRE_CORPUS=1" >> "$GITHUB_ENV"
 
       # Every quotation published as Fedlex text (verified cases, review evidence) must still be verbatim in the
@@ -101,18 +107,25 @@ jobs:
       # committed exports and pytest skips the corpus-dependent tests. With FULL_CORPUS every
       # check runs against freshly fetched data and a missing corpus is a hard failure.
       - name: Lean build + static audit (no sorry / native_decide / axioms)
-        run: bash tools/audit.sh
+        run: bash tools/audit.sh --check-exports
 
       # Snapshot the Lean tree the harness receives (which a full-corpus run may have regenerated)
       # and require the harness to leave exactly that tree behind.
       - name: Proof mutation harness
         run: |
-          find ChLaw -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/chlaw-before.sha"
+          find ChLaw.lean ChLaw -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/chlaw-before.sha"
           python3 tools/mutate_test.py
-          find ChLaw -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/chlaw-after.sha"
+          find ChLaw.lean ChLaw -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/chlaw-after.sha"
 
       - name: Mutation harness restored every Lean file
         run: diff -u "$RUNNER_TEMP/chlaw-before.sha" "$RUNNER_TEMP/chlaw-after.sha"
+
+      # Refresh summary.json and docs/index.html with the fresh mutation_results.json before pytest/drift.
+      - name: Refresh exports after mutation harness
+        if: env.FULL_CORPUS == 'true'
+        run: |
+          python3 tools/export_results.py
+          python3 tools/build_explorer.py
 
       - name: Test suite
         run: python3 -m pytest tests -q -p no:cacheprovider -rs
@@ -123,7 +136,7 @@ jobs:
       # `fetch_fedlex.py --refresh-catalog` + commit, not something CI does on its own.
       - name: Report differences between the regenerated and committed tree
         if: env.FULL_CORPUS == 'true'
-        run: git diff --stat -- ChLaw results docs || true
+        run: git diff --stat -- ChLaw.lean ChLaw results docs || true
 
       # Fail on reproducible drift (e.g. a changed repeal-impact status_date), ignoring only
       # run-specific fields such as elapsed_sec.

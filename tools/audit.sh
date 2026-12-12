@@ -25,7 +25,7 @@ import re, sys
 from pathlib import Path
 
 BANNED_RE = re.compile(
-    r"\b(sorry|admit|axiom|native_decide|implemented_by|extern|sorryAx|unsafe|partial|csimp|ofReduceBool|trustCompiler|interpolatedStr)\b"
+    r"\b(sorry|admit|axiom|native_decide|implemented_by|extern|sorryAx|unsafe|partial|csimp|ofReduceBool|ofReduceNat|trustCompiler|interpolatedStr|skipKernelTC|run_elab|run_cmd|addDecl|modifyEnv|setEnv|initialize|builtin_initialize|opaque|bv_decide|macro|elab|syntax)\b"
 )
 INTERP_BANG_PREFIXES = {"s", "m", "f", "println"}
 
@@ -37,7 +37,7 @@ def strip_lean_comments_and_strings(src: str) -> str:
     n = len(src)
 
     def is_ident_char(ch: str) -> bool:
-        if ch.isalnum() or ch in "_'?!":
+        if ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch in "_'?!":
             return True
         cp = ord(ch)
         # Lean.isLetterLike
@@ -328,6 +328,7 @@ def strip_lean_comments_and_strings(src: str) -> str:
 
 lean_files = [Path("ChLaw.lean")] + sorted(Path("ChLaw").rglob("*.lean"))
 bad = []
+bad_imports = []
 for p in lean_files:
     if not p.exists():
         bad.append((str(p), "MISSING_FILE"))
@@ -335,11 +336,18 @@ for p in lean_files:
     stripped = strip_lean_comments_and_strings(p.read_text(encoding="utf-8"))
     for m in BANNED_RE.finditer(stripped):
         bad.append((str(p), m.group(1)))
+    for m in re.finditer(r"^\s*import\s+(\S+)", stripped, re.M):
+        mod = m.group(1)
+        if not (mod == "ChLaw" or mod.startswith("ChLaw.")):
+            bad_imports.append((str(p), mod))
 
-if bad:
-    print("FAIL: Forbidden proof shortcuts found:", bad[:20])
+if bad or bad_imports:
+    if bad:
+        print("FAIL: Forbidden proof shortcuts found:", bad[:20])
+    if bad_imports:
+        print("FAIL: Non-ChLaw imports are forbidden in ChLaw modules:", bad_imports[:20])
     sys.exit(1)
-print(f"OK: Zero forbidden tokens across {len(lean_files)} Lean files (including ChLaw.lean).")
+print(f"OK: Zero forbidden tokens or external imports across {len(lean_files)} Lean files (including ChLaw.lean).")
 EOF
 
 echo "=== [2/5] Running full Lean 4 kernel build (lake build) ==="
@@ -351,21 +359,47 @@ python3 - <<'EOF'
 import re, sys
 from pathlib import Path
 
+def strip_comments(src: str) -> str:
+    out, i, n, depth = [], 0, len(src), 0
+    while i < n:
+        two = src[i:i + 2]
+        if depth:
+            if two == "/-":
+                depth += 1; i += 2
+            elif two == "-/":
+                depth -= 1; i += 2
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+        elif two == "/-":
+            depth = 1; i += 2
+        elif two == "--":
+            j = src.find("\n", i)
+            i = n if j < 0 else j
+        else:
+            out.append(src[i]); i += 1
+    return "".join(out)
+
 disk_mods = {
     "ChLaw." + ".".join(p.relative_to("ChLaw").with_suffix("").parts)
     for p in Path("ChLaw").rglob("*.lean")
 }
-root_txt = Path("ChLaw.lean").read_text(encoding="utf-8")
-imported_mods = set(re.findall(r"^import\s+(ChLaw\.\S+)", root_txt, re.M))
+root_txt = strip_comments(Path("ChLaw.lean").read_text(encoding="utf-8"))
+all_imports = re.findall(r"^\s*import\s+(\S+)", root_txt, re.M)
+imported_mods = {m for m in all_imports if m.startswith("ChLaw.")}
+foreign_imports = sorted({m for m in all_imports if not m.startswith("ChLaw.")})
 
 missing_from_root = sorted(disk_mods - imported_mods)
 dangling_in_root = sorted(imported_mods - disk_mods)
-if missing_from_root or dangling_in_root:
+if missing_from_root or dangling_in_root or foreign_imports:
     print("FAIL: Module-import parity mismatch:")
     if missing_from_root:
         print("  On disk but missing from ChLaw.lean:", missing_from_root[:20])
     if dangling_in_root:
         print("  Imported in ChLaw.lean but missing on disk:", dangling_in_root[:20])
+    if foreign_imports:
+        print("  Non-ChLaw imports in ChLaw.lean:", foreign_imports[:20])
     sys.exit(1)
 print(f"OK: ChLaw.lean imports match all {len(disk_mods)} on-disk ChLaw/**/*.lean modules.")
 EOF
@@ -385,6 +419,8 @@ key_thms = [
     "ChLaw.SrCatalog.isRepealed_sound",
     "ChLaw.SrCatalog.lacks_sound",
     "ChLaw.Loc.inForce_valid",
+    "ChLaw.Consol.stepFaults_nil_sound",
+    "ChLaw.Formulas.violations_nil",
 ]
 
 lean_script = r"""import Lean.CoreM
@@ -555,7 +591,8 @@ private def isAutoCtorIdxImplBy (env : Environment) (name impl : Name) : Bool :=
 """ + "\n" + "\n".join(f"#print axioms {t}" for t in key_thms) + "\n"
 
 env = os.environ.copy()
-env["LEAN_PATH"] = str(Path(".lake/build/lib/lean").resolve())
+lean_lib = str(Path(".lake/build/lib/lean").resolve())
+env["LEAN_PATH"] = f"{lean_lib}:{env['LEAN_PATH']}" if env.get("LEAN_PATH") else lean_lib
 proc = subprocess.run(
     ["lean", "--stdin"],
     input=lean_script,
@@ -577,6 +614,10 @@ if not m_env:
 mod_count = int(m_env.group(1))
 decl_count = int(m_env.group(2))
 thm_count = int(m_env.group(3))
+expected_mods = len(list(Path("ChLaw").rglob("*.lean"))) + 1  # ChLaw.lean + ChLaw/**/*.lean
+if mod_count != expected_mods:
+    print(f"FAIL: Audited {mod_count} ChLaw modules in Lean env, expected {expected_mods}")
+    sys.exit(1)
 env_used = sorted({a.strip() for a in m_env.group(4).split(",") if a.strip()})
 if not set(env_used) <= ALLOWED_AXIOMS:
     print("FAIL: Disallowed axioms in Environment audit:", sorted(set(env_used) - ALLOWED_AXIOMS))
@@ -733,9 +774,13 @@ if lean_bi_count != len(bi_proved_raw):
 fa_path = Path("results/future_amendments.json")
 up_files = sorted(Path("ChLaw/BillLint").glob("Upcoming*.lean"))
 up_proved_count = 0
-if fa_path.exists() and up_files:
+if not fa_path.exists():
+    errors.append("Missing results/future_amendments.json")
+elif not up_files:
+    errors.append("Missing ChLaw/BillLint/Upcoming*.lean")
+else:
     fa = json.loads(fa_path.read_text(encoding="utf-8"))
-    up_txt = "\n".join(p.read_text(encoding="utf-8") for p in up_files)
+    up_txt = "\n".join(_strip_lean(p.read_text(encoding="utf-8"), keep_strings=True) for p in up_files)
     intro = fa.get("introduced_faults", [])
     intro_srs = {f.get("sr", "") for f in intro} | {f.get("dst_sr", "") for f in intro}
     intro_srs.discard("")
@@ -746,13 +791,13 @@ if fa_path.exists() and up_files:
         if c["kind"].startswith("clean"):
             if sr in intro_srs:
                 errors.append(f"Upcoming clean case SR {sr} appears in introduced_faults!")
-            if f"theorem clean_{safe_sr}_passes" not in up_txt:
+            if not re.search(rf"\btheorem\s+clean_{re.escape(safe_sr)}_passes\b", up_txt):
                 errors.append(f"Missing theorem clean_{safe_sr}_passes in Upcoming*.lean")
         else:
             breaking_srs.add(sr)
-            if f"theorem upcoming_{safe_sr}_catches_breakage" not in up_txt:
+            if not re.search(rf"\btheorem\s+upcoming_{re.escape(safe_sr)}_catches_breakage\b", up_txt):
                 errors.append(f"Missing theorem upcoming_{safe_sr}_catches_breakage in Upcoming*.lean")
-            if f"theorem upcoming_{safe_sr}_exact_findings" not in up_txt:
+            if not re.search(rf"\btheorem\s+upcoming_{re.escape(safe_sr)}_exact_findings\b", up_txt):
                 errors.append(f"Missing theorem upcoming_{safe_sr}_exact_findings in Upcoming*.lean")
 
     # Parse every proved tuple inside `theorem upcoming_*_exact_findings` blocks
@@ -760,14 +805,20 @@ if fa_path.exists() and up_files:
         r"theorem\s+upcoming_[0-9A-Za-z_]+_exact_findings\s*:.*?\[(.*?)\]\s*:=\s*by\s+decide",
         re.S,
     )
-    tuple_re = re.compile(
-        r'\(\.(danglingRef|refToInactive|duplicateDesignation),\s*'
-        r'"SR ([0-9.]+) Art\. [^\s]+ \([^"]*\) -> (?:repealed|missing) SR ([0-9.]+) Art\. [^\s"]+(?: \([^"]*\))?"\)'
+    ref_tuple_re = re.compile(
+        r'\(\.(danglingRef|refToInactive),\s*'
+        r'"SR ([0-9.]+) Art\. [^\s]+(?: \[[^\]]+\])? \([^"]*\) -> (?:repealed|missing) SR ([0-9.]+) Art\. [^\s"]+(?: \[[^\]]+\])?(?: \([^"]*\))?"\)'
+    )
+    dup_tuple_re = re.compile(
+        r'\(\.(duplicateDesignation),\s*'
+        r'"SR ([0-9.]+) Art\. [^\s"]+(?: \[[^\]]+\])?(?: \([^"]*\))?"\)'
     )
     lean_exact_counts: Counter[tuple[str, str, str]] = Counter()
     for bm in exact_block_re.finditer(up_txt):
-        for tm in tuple_re.finditer(bm.group(1)):
+        for tm in ref_tuple_re.finditer(bm.group(1)):
             lean_exact_counts[(tm.group(1), tm.group(2), tm.group(3))] += 1
+        for tm in dup_tuple_re.finditer(bm.group(1)):
+            lean_exact_counts[(tm.group(1), tm.group(2), tm.group(2))] += 1
 
     json_proved_counts: Counter[tuple[str, str, str]] = Counter()
     for f in intro:
@@ -789,7 +840,9 @@ if fa_path.exists() and up_files:
 # Repeal impact: citing provisions in future_amendments.json <-> hit lists in RepealImpact.lean
 ri_path = Path("ChLaw/BillLint/RepealImpact.lean")
 ri_checked = 0
-if fa_path.exists() and ri_path.exists():
+if fa_path.exists() and not ri_path.exists():
+    errors.append("Missing ChLaw/BillLint/RepealImpact.lean")
+elif fa_path.exists() and ri_path.exists():
     fa_ri = json.loads(fa_path.read_text(encoding="utf-8")).get("repeal_impact")
     ri_txt = ri_path.read_text(encoding="utf-8")
     if fa_ri is None:
@@ -812,20 +865,24 @@ if fa_path.exists() and ri_path.exists():
 if os.environ.get("CHECK_EXPORTS") == "1":
     faults_exp = json.loads(Path("results/faults.json").read_text(encoding="utf-8"))
     summary_exp = json.loads(Path("results/summary.json").read_text(encoding="utf-8"))
+    catalog_exp = json.loads(Path("data/catalog.json").read_text(encoding="utf-8"))
+    expected_active_federal = catalog_exp["stats"]["active_federal"]
+    proved_exp = (summary_exp.get("by_basis") or {}).get("proved")
     if len(faults_exp) != len(faults_raw):
         errors.append(f"Export fault count mismatch: results/faults.json {len(faults_exp)} != faults_raw.json {len(faults_raw)}")
-    if summary_exp.get("proved_faults") != lean_fault_count:
-        errors.append(f"summary.json proved_faults {summary_exp.get('proved_faults')} != Lean {lean_fault_count}")
+    if proved_exp != lean_fault_count:
+        errors.append(f"summary.json by_basis.proved {proved_exp} != Lean {lean_fault_count}")
     if summary_exp.get("total_faults") != len(faults_raw):
         errors.append(f"summary.json total_faults {summary_exp.get('total_faults')} != faults_raw.json {len(faults_raw)}")
-    if summary_exp.get("active_federal_total") != 2130:
-        errors.append(f"summary.json active_federal_total {summary_exp.get('active_federal_total')} != 2130")
+    if summary_exp.get("active_federal_total") != expected_active_federal:
+        errors.append(f"summary.json active_federal_total {summary_exp.get('active_federal_total')} != catalog {expected_active_federal}")
     for name in ("faults.csv", "summary.json", "featured.json", "future_amendments.json"):
         rp = Path("results") / name
         dp = Path("docs/data") / name
-        if rp.exists() and dp.exists():
-            if rp.read_bytes() != dp.read_bytes():
-                errors.append(f"docs/data/{name} is out of sync with results/{name}")
+        if not rp.exists() or not dp.exists():
+            errors.append(f"Missing export file: results/{name} (exists={rp.exists()}) or docs/data/{name} (exists={dp.exists()})")
+        elif rp.read_bytes() != dp.read_bytes():
+            errors.append(f"docs/data/{name} is out of sync with results/{name}")
 
 if errors:
     print("FAIL: Parity / consistency errors:")
