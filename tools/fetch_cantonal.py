@@ -18,15 +18,20 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import datetime
+import http.client
 import json
+import math
+import os
+import stat
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-UA = "lean-ch-law/0.1 (+https://github.com/lean-ch-law)"
+UA = "lean-ch-law/0.1 (+https://github.com/swissspidy/lean-ch-law)"
 
 # Canton -> LexWork host. AR and GL moved (bgs.ar.ch -> ar.clex.ch, gs.gl.ch -> gesetze.gl.ch).
 LEXWORK_HOSTS: dict[str, str] = {
@@ -57,9 +62,15 @@ def act_filename(systematic_number: str) -> str:
 
 def index_acts(index: dict) -> list[dict]:
     """The acts in force listed in a LexWork index, one entry per systematic number."""
+    if not isinstance(index, dict):
+        raise ValueError("LexWork index is not a JSON object")
     acts: dict[str, dict] = {}
     for entries in index.values():
+        if not isinstance(entries, list):
+            raise ValueError("LexWork index category is not a list")
         for a in entries:
+            if not isinstance(a, dict) or not isinstance(a.get("systematic_number"), str):
+                raise ValueError("LexWork index entry is malformed")
             if a.get("abrogated"):
                 continue
             acts.setdefault(a["systematic_number"], a)
@@ -80,10 +91,13 @@ def http_get(url: str, retries: int = 3) -> bytes:
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
                 return r.read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410) or attempt == retries:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
             if attempt == retries:
                 raise
-            time.sleep(5 * (attempt + 1))
+        time.sleep(5 * (attempt + 1))
     raise AssertionError("unreachable")
 
 
@@ -113,7 +127,9 @@ def check_response(raw: dict, systematic_number: str) -> int:
 def merge_fetch_meta(old: dict, results: list[dict]) -> dict:
     """Per-canton fetch records: a run replaces the records of the cantons it fetched and keeps the others,
     so each canton's data carries the time and outcome of the run that last fetched it."""
-    cantons = {c["canton"]: c for c in old.get("cantons", [])}
+    rows = old.get("cantons") if isinstance(old, dict) else None
+    rows = rows if isinstance(rows, list) else []
+    cantons = {c["canton"]: c for c in rows if isinstance(c, dict) and isinstance(c.get("canton"), str)}
     for r in results:
         cantons[r["canton"]] = r
     return {"cantons": [cantons[c] for c in sorted(cantons)]}
@@ -127,9 +143,29 @@ def mark_started(old: dict, cantons: list[str], started_at: str) -> dict:
 
 
 def write_atomic(path: Path, data: bytes) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_bytes(data)
-    tmp.replace(path)
+    """Atomically write `data` to `path`, preserving the mode of an existing same-owner/group file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        st = os.stat(path)
+        if hasattr(os, "geteuid") and hasattr(os, "getegid") and st.st_uid == os.geteuid() and st.st_gid == os.getegid():
+            mode = stat.S_IMODE(st.st_mode)
+        else:
+            mode = None
+    except FileNotFoundError:
+        mode = None
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        if mode is not None:
+            os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -> dict:
@@ -138,16 +174,18 @@ def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -
     out.mkdir(parents=True, exist_ok=True)
     raw_index = http_get(f"https://{host}/api/de/texts_of_law/lightweight_index")
     index = json.loads(raw_index)
+    all_acts = index_acts(index)
+    if not all_acts:  # a maintenance/empty response with HTTP 200: keep the last good index and cache
+        raise ValueError(f"{canton}: the LexWork index lists no acts")
     write_atomic(out / "_index.json", raw_index)
-    acts = index_acts(index)
-    if limit is not None:
-        acts = acts[:limit]
+    acts = all_acts[:limit] if limit is not None else all_acts
     stats = {"canton": canton, "host": host, "listed": len(acts), "cached": 0, "fetched": 0, "failed": [],
              "version_changed": []}
     for a in acts:
         sn = a["systematic_number"]
         dest = out / act_filename(sn)
-        if dest.exists() and cached_version_id(dest) == a.get("structured_document_id"):
+        want_vid = a.get("structured_document_id")
+        if want_vid is not None and dest.exists() and cached_version_id(dest) == want_vid:
             stats["cached"] += 1
             continue
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"
@@ -156,15 +194,15 @@ def fetch_canton(canton: str, out_root: Path, delay: float, limit: int | None) -
             got = check_response(json.loads(data), sn)  # store only well-formed JSON for this act
             write_atomic(dest, data)
             stats["fetched"] += 1
-            if got != a.get("structured_document_id"):
+            if got != want_vid:
                 stats["version_changed"].append(sn)  # a new version was published after the index was read
-        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead, ValueError) as e:
             stats["failed"].append([sn, str(e)[:200]])
         time.sleep(delay)
     # acts no longer listed (repealed or renumbered) must not linger in the corpus
-    listed = {act_filename(a["systematic_number"]) for a in index_acts(index)}
+    listed = {act_filename(a["systematic_number"]) for a in all_acts}
     for stale in out.glob("*.json"):
-        if not stale.name.startswith("_") and stale.name not in listed:
+        if not stale.name.startswith("_") and stale.name not in listed and (stale.is_file() or stale.is_symlink()):
             stale.unlink()
     stats["finished_at"] = now_iso()
     stats["complete"] = limit is None and not stats["failed"]
@@ -179,8 +217,13 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests to one host")
     ap.add_argument("--limit", type=int, default=None, help="fetch at most N acts per canton (for trials)")
     args = ap.parse_args()
+    if not math.isfinite(args.delay) or args.delay < 0:
+        ap.error("--delay must be a finite number of seconds, at least 0")
 
-    cantons = [c.strip().upper() for c in args.cantons.split(",") if c.strip()]
+    cantons = list(dict.fromkeys(c.strip().upper() for c in args.cantons.split(",") if c.strip()))
+    if not cantons:
+        print("No canton given", file=sys.stderr)
+        return 2
     unknown = [c for c in cantons if c not in LEXWORK_HOSTS]
     if unknown:
         print(f"Not a LexWork canton: {', '.join(unknown)}", file=sys.stderr)
@@ -191,9 +234,10 @@ def main() -> int:
 
     def read_meta() -> dict:
         try:
-            return json.loads(meta_path.read_text(encoding="utf-8"))
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return {}
+        return meta if isinstance(meta, dict) else {}
 
     def write_meta(meta: dict) -> None:
         write_atomic(meta_path, json.dumps(meta, ensure_ascii=False, indent=1).encode("utf-8"))
@@ -209,8 +253,9 @@ def main() -> int:
             except Exception as e:  # one canton's outage should not lose the others
                 s = {"canton": c, "error": str(e)[:300], "finished_at": now_iso(), "complete": False}
             results.append(s)
+            # record each canton as it completes so an interrupted run preserves finished cantons
+            write_meta(merge_fetch_meta(read_meta(), [s]))
             print(json.dumps(s, ensure_ascii=False), flush=True)
-    write_meta(merge_fetch_meta(read_meta(), results))
     return 1 if any("error" in s or s.get("failed") for s in results) else 0
 
 

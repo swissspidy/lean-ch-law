@@ -626,8 +626,6 @@ def test_check_act_french():
 
 
 def test_check_act_italian_and_ack():
-    f = cf.check_act(_act("it", "ai sensi dell'art. 5 cpv. 1 della legge federale⟦fn:1⟧.",
-                          {"1": "SR 999.1"}, "TI"), _Fed(), Counter())
     stats = Counter()
     f = cf.check_act(_act("it", "ai sensi dell'art. 5 cpv. 1 della legge federale⟦fn:1⟧.",
                           {"1": "SR 999.1"}, "TI"), _Fed(), stats)
@@ -920,3 +918,79 @@ def test_checker_without_parsed_root_lists_every_canton_missing(tmp_path, monkey
     (tmp_path / "data" / "cantonal" / "parsed").write_text("not a directory")
     with pytest.raises(NotADirectoryError):
         cf.main()
+
+
+def test_parse_vd_does_not_leak_child_article_transitional_heading():
+    html = """<html><body>
+    <div class="akn-chapter-container extra" position="Chapitre I">
+      <table><tr><td class="akn-num">Chapitre I</td>
+      <td class="akn-heading-container"><div class="akn-heading">Dispositions générales</div></td></tr></table>
+      <div class="akn-article-container" position="Chapitre I, Art. 1">
+        <table><tr><td class="akn-num">Art. 1</td><td class="akn-heading-container"><div class="akn-heading">Objet</div></td></tr></table>
+      </div>
+      <div class="akn-alinea" position="Chapitre I, Art. 1, Al. 1"><sup class="akn-sup-num">1</sup><p>Règle générale.</p></div>
+      <div class="akn-article-container" position="Chapitre I, Art. 2">
+        <table><tr><td class="akn-num">Art. 2</td><td class="akn-heading-container"><div class="akn-heading">Entrée en vigueur</div></td></tr></table>
+      </div>
+    </div></body></html>"""
+    act = pco.parse_vd(html.encode("utf-8"), _meta("VD", "1", "vd_blv", "fr"))
+    by_site = {u["site"]: u["transitional"] for u in act["units"]}
+    assert by_site["Art. 1 al. 1"] is False
+
+
+def test_parse_cantonal_other_regex_and_safety_hardening(tmp_path, monkeypatch):
+    # ART_LABEL_RE must not swallow range/conjunction words 'bis', 'e', 'a' before digits.
+    assert pco.ART_LABEL_RE.match("Art. 8 bis 12 des Gesetzes").group("n") == "8"
+    assert pco.ART_LABEL_RE.match("Art. 3 e 36 della legge").group("n") == "3"
+    assert pco.ART_LABEL_RE.match("Art. 3 a 5 della legge").group("n") == "3"
+    assert pco.ART_LABEL_RE.match("§ 8 bis 12").group("p") == "8"
+    assert pco.ART_LABEL_RE.match("Art. 12 bis Titre").group("n") == "12 bis"
+    # FEDLEX_ELI_RE covers Roman-numeral BS volumes, trailing '_', and '-2' suffixes.
+    assert pco.FEDLEX_ELI_RE.search("https://fedlex.data.admin.ch/eli/cc/VI/142_141_127").group(1) == "VI/142_141_127"
+    assert pco.FEDLEX_ELI_RE.search("https://fedlex.data.admin.ch/eli/cc/49/1003_1028_").group(1) == "49/1003_1028_"
+    assert pco.FEDLEX_ELI_RE.search("https://fedlex.data.admin.ch/eli/cc/62/592_588_602-2").group(1) == "62/592_588_602-2"
+    # drop_prefix tolerates unmatched literal ⟦; WORD_RE accepts negative bbox coords.
+    assert pco.drop_prefix("Art. ⟦unclosed", "Art. 1") == "⟦unclosed"
+    assert pco.WORD_RE.match('<word xMin="-1.5" yMin="0" xMax="10" yMax="12">Hi</word>')
+    # vertical-align:sub and negative offsets are not treated as raised paragraph numbers.
+    sub_html = (b'<html><head><meta name=Generator content="Microsoft Word 15"></head><body>'
+                b'<p><b>Art. 1</b></p>'
+                b'<p><span style="vertical-align:sub">2</span>CO</p>'
+                b'<p><span style="vertical-align:-2pt">3</span>Text</p></body></html>')
+    act = pco.parse_word_html(sub_html, _meta("NE", "1", "word_htm", "fr"))
+    assert all("al. 2" not in u["site"] and "al. 3" not in u["site"] for u in act["units"])
+    # Unknown --cantons exits 2; path-traversal meta["raw"] fails and invalidates _fetch.json.
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", "XX"])
+    assert pco.main() == 2
+    raw_root = tmp_path / "cantonal" / "raw_other"
+    vd_dir = raw_root / "VD"
+    vd_dir.mkdir(parents=True)
+    (tmp_path / "secret.html").write_text("<p>nope</p>")
+    (vd_dir / "1.meta.json").write_text(json.dumps({"platform": "vd_blv", "canton": "VD", "sn": "1",
+                                                    "lang": "fr", "raw": "../../secret.html"}))
+    meta_file = raw_root / "_fetch.json"
+    meta_file.write_text(json.dumps({"cantons": [{"canton": "VD", "complete": True, "listed": 1}]}))
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", "VD",
+                                     "--catalog", str(tmp_path / "missing.json")])
+    assert pco.main() == 1
+    assert json.loads(meta_file.read_text())["cantons"][0]["complete"] is False
+
+
+def test_fetch_cantonal_other_url_encoding_and_vd_validation(tmp_path):
+    assert fco.source_url("NE", "word_htm", {"sn": "10/1"}, "fr").endswith("/10%2F1.htm")
+    assert "/10%2F1?" in fco.public_link("VD", "vd_blv", {"sn": "10/1", "vd_id": "9"}, "fr")
+    http = _FakeHttp({"CONSOLIDE": ["not-a-dict", {"versionType": "ACTUELLE", "htmlId": "h/1", "titre": "T"}]})
+    vid, _, extra = fco.fetch_vd_act(http, {"sn": "10.1", "vd_id": "9", "title": "T"})
+    assert vid == "h/1" and extra["title"] == "T"
+    # Switching platform removes stale old-extension raw files and skips stray subdirectories.
+    be_dir = tmp_path / "BE"
+    be_dir.mkdir()
+    (be_dir / "1.1.pdf").write_bytes(b"%PDF-old")
+    (be_dir / "stray_dir").mkdir()
+    index = {"1": [{"systematic_number": "1.1", "title": "T", "structured_document_id": 7}]}
+    http2 = _FakeHttp({"lightweight_index": index, "show_as_json":
+                       {"text_of_law": {"systematic_number": "1.1", "selected_version": {"structured_document_id": 7}}}})
+    stats = fco.fetch_canton(http2, "BE", tmp_path, None, False)
+    assert stats["complete"] is True
+    assert (be_dir / "1.1.json").exists() and not (be_dir / "1.1.pdf").exists()
+    assert (be_dir / "stray_dir").is_dir()

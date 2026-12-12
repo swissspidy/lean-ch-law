@@ -70,15 +70,21 @@ FINAL_HEADING_RE = re.compile(
 CHAPTER_HEADING_RE = re.compile(
     r"^(?:(?:Chapitre|Titre|Section|Capitolo|Titolo|Sezione|Kapitel|Abschnitt|Teil|Partie|Parte)\b|"
     r"[IVXLC]+\.?\s|[A-Z]\.\s|\d+(?:\.\d+)*\.?\s+[A-ZÄÖÜÉÈ])")
-# an article label at the start of a paragraph or line
+# an article label at the start of a paragraph or line; guard spaced 'bis'/'e'/'a' before digits so
+# 'Art. 8 bis 12', 'Art. 3 e 36', and 'Art. 3 a 5' are not misread as '8bis', '3e', or '3a'.
+_ART_SFX = (
+    rf"(?:{LATIN}|\s{LATIN}(?!\s+\d)|"
+    rf"[a-z](?:{LATIN}|\s{LATIN}(?!\s+\d))?|"
+    rf"\s(?!(?:e|a)\s+\d)[a-z](?:{LATIN}|\s{LATIN}(?!\s+\d))?)"
+)
 ART_LABEL_RE = re.compile(
-    rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+(?:\s?{LATIN}|\s?[a-z](?:\s?{LATIN})?)?)(?:er|e)?(?![\w])\.?)|"
+    rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+{_ART_SFX}?)(?:er|e)?(?![\w])\.?)|"
     rf"(?P<prem>Article\s+premier|Articolo\s+unico|Article\s+unique|Einziger\s+Artikel)|"
-    rf"(?:§\s*(?P<p>\d+(?:\s?{LATIN}|\s?[a-z](?:\s?{LATIN})?)?)(?![\w])\.?))")
+    rf"(?:§\s*(?P<p>\d+{_ART_SFX}?)(?![\w])\.?))")
 PARA_NUM_RE = re.compile(rf"^\d{{1,3}}[a-z]?(?:\s?{LATIN})?$")
 SR_IN_TEXT_RE = re.compile(r"\((?:SR|RS)\s*(\d{1,3}(?:\.\d+)+|\d{3})\)")
 RS_NUM_RE = re.compile(r"\b(?:RS|SR)\s*(\d{1,3}(?:\.\d+)+|\d{3})\b")
-FEDLEX_ELI_RE = re.compile(r"fedlex(?:\.data)?\.admin\.ch/(?:[a-z]{2}/)?eli/cc/(\d{4}/[\w.-]+?|\d+/\d+_\d+_\d+)(?:/|$|#|\?)")
+FEDLEX_ELI_RE = re.compile(r"fedlex(?:\.data)?\.admin\.ch/(?:[a-z]{2}/)?eli/cc/((?:\d+|[IVX]+)/[\w.-]+?)(?:/|$|#|\?)")
 
 
 def clean(s: str) -> str:
@@ -268,10 +274,25 @@ def parse_vd(raw: bytes, meta: dict) -> dict:
             if ch.tag in ("script", "style") or any(k in cls for k in VD_DROP):
                 continue
             pos = ch.attrs.get("position", "")
-            if cls.endswith("-container") and pos and "akn-article-container" not in cls:
-                hd = [x for x in ch.iter() if "akn-heading" in x.cls() and "container" not in x.cls()]
-                num = [x for x in ch.iter() if "akn-num" in x.cls()]
-                headings[pos] = clean(" ".join(x.text() for x in num + hd))
+            cls_tokens = cls.split()
+            if any(t.endswith("-container") for t in cls_tokens) and pos and "akn-article-container" not in cls_tokens:
+                own: list[Node] = []
+                def _collect_own(n: Node) -> None:
+                    for k in n.children:
+                        if not isinstance(k, Node):
+                            continue
+                        kt = k.cls().split()
+                        if k.attrs.get("position") or any(
+                            t.endswith("-container") and t not in ("akn-heading-container", "akn-num-container")
+                            for t in kt
+                        ):
+                            continue
+                        if "akn-heading" in kt or "akn-num" in kt:
+                            own.append(k)
+                        else:
+                            _collect_own(k)
+                _collect_own(ch)
+                headings[pos] = clean(" ".join(x.text() for x in own))
             if "akn-article-container" in cls and pos:
                 hd = [x for x in ch.iter() if "akn-heading" in x.cls() and "container" not in x.cls()]
                 buf: list[str] = []
@@ -379,7 +400,9 @@ def word_paragraph(p: Node, eli_map: dict[str, str] | None, extra_fns: dict[str,
                 continue
             st = _style(c)
             b = bold or c.tag in ("b", "strong") or "font-weight:bold" in st or "font-weight:700" in st
-            r = raised or c.tag == "sup" or ("vertical-align:" in st and "vertical-align:baseline" not in st)
+            r = raised or c.tag == "sup" or bool(
+                re.search(r"vertical-align:\s*(?:super|(?:\d+\.\d*[1-9]\d*|[1-9]\d*(?:\.\d+)?)(?:pt|px|em|%))", st)
+            )
             rec(c, b, r)
 
     rec(p, False, False)
@@ -468,7 +491,7 @@ def parse_word_html(raw: bytes, meta: dict, eli_map: dict[str, str] | None = Non
         if pn and art:
             para = pn
             units.append({"site": site_of(art, para, lang), "text": unmark(rest), "transitional": trans})
-        elif art and units and units[-1]["site"].startswith(art) and \
+        elif art and units and (units[-1]["site"] == art or units[-1]["site"].startswith(art + " ")) and \
                 re.match(r"^(?:[a-z]{1,2}\)|[a-z]\.|[A-Z]\s|\d+\.|[-–•])\s?", plain):
             units[-1]["text"] += " " + plain  # list items join the paragraph that introduces them
         else:
@@ -492,7 +515,10 @@ def drop_prefix(s: str, label: str) -> str:
     i, got = 0, 0
     while i < len(s) and got < len(want):
         if s.startswith("⟦", i):
-            j = s.index("⟧", i) + 1
+            end = s.find("⟧", i)
+            if end == -1:
+                break
+            j = end + 1
             tok = s[i:j]
             if tok.startswith("⟦r:"):
                 inner = re.sub(r"\s+", "", tok[3:-1])
@@ -527,8 +553,8 @@ def take_raised_number(s: str) -> tuple[str, str]:
 
 # --- PDF (poppler bbox) ---------------------------------------------------------------------------------
 
-WORD_RE = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>')
-BLOCK_RE = re.compile(r'<block xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</block>', re.S)
+WORD_RE = re.compile(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)</word>')
+BLOCK_RE = re.compile(r'<block xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">(.*?)</block>', re.S)
 PAGE_RE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">(.*?)</page>', re.S)
 FN_NUM_RE = re.compile(r"^(\d{1,3})\)?[,.]?$")
 CHANGE_TABLE_RE = re.compile(r"^(?:Änderungstabelle|Tableau des modifications|Tabella delle modifiche|"
@@ -970,6 +996,10 @@ def main() -> int:
     raw_root = Path(args.data_dir) / "cantonal" / "raw_other"
     out_root = Path(args.data_dir) / "cantonal" / "parsed"
     want = {c.strip().upper() for c in args.cantons.split(",") if c.strip()}
+    unknown = sorted(want - set(OTHER_CANTONS))
+    if unknown:
+        print(f"Not one of the non-LexWork cantons: {', '.join(unknown)}", file=sys.stderr)
+        return 2
     if not shutil.which("pdftotext"):
         print("pdftotext (poppler-utils) is needed for the PDF cantons", file=sys.stderr)
     cat = Path(args.catalog)
@@ -978,6 +1008,7 @@ def main() -> int:
     for cdir in sorted(p for p in raw_root.iterdir() if p.is_dir()):
         if (want and cdir.name not in want) or cdir.name not in OTHER_CANTONS:
             continue
+        cdir_resolved = cdir.resolve()
         out = out_root / cdir.name
         out.mkdir(parents=True, exist_ok=True)
         keep = set()
@@ -986,18 +1017,23 @@ def main() -> int:
             try:
                 # a bad sidecar fails this act only, not the acts after it
                 meta = json.loads(mf.read_text(encoding="utf-8"))
-                raw_path = cdir / meta["raw"]
+                raw_name = meta["raw"]
+                if (not isinstance(raw_name, str) or not raw_name
+                        or raw_name in (".", "..") or Path(raw_name).name != raw_name):
+                    raise ValueError(f"invalid raw filename in sidecar: {raw_name!r}")
+                raw_path = cdir / raw_name
+                if raw_path.resolve().parent != cdir_resolved:
+                    raise ValueError(f"raw path escapes canton directory: {raw_name!r}")
                 act = parse_one(raw_path, meta, eli_map)
             except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.TimeoutExpired) as e:
                 errors += 1
+                parse_lexwork.invalidate_fetch(raw_root / "_fetch.json", cdir.name, mf.name)
                 print(f"[{cdir.name}] {mf.name}: {e}", file=sys.stderr)
                 keep.add(name)  # keep the last good parse: a failed reparse must not silently drop the act
                 continue
             total += 1
             no_text += not act["has_text"]
-            tmp = out / (name + ".tmp")
-            tmp.write_text(json.dumps(act, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(out / name)
+            parse_lexwork.write_atomic(out / name, json.dumps(act, ensure_ascii=False).encode("utf-8"))
             keep.add(name)
         for stale in out.glob("*.json"):
             if stale.name not in keep:

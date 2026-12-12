@@ -23,6 +23,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch_cantonal import write_atomic  # noqa: E402
+
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 # <a class="footnote" … href="#<id>" …>[n]</a>
@@ -127,14 +130,18 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             units.append({"site": f"{art} Abs. {para}" if para else art, "text": plain(body), "transitional": trans})
         elif kind == "enumeration":
             # list items belong to the paragraph that introduces them
-            if units and units[-1]["site"].startswith(art or "\0"):
+            if units and art and (units[-1]["site"] == art or units[-1]["site"].startswith(art + " ")):
                 units[-1]["text"] += " " + plain(h)
             else:
                 units.append({"site": art, "text": plain(h), "transitional": trans})
         for ch in node.get("children") or []:
             walk(ch, art, trans, para, final)
 
-    walk(doc["content"], "", False, "")
+    content = doc.get("content")
+    if isinstance(content, dict):
+        walk(content, "", False, "")
+    elif content is not None:
+        raise ValueError("document.content is not an object")
     for u in units:
         u["text"] = u["text"].strip()
     return act
@@ -146,13 +153,17 @@ def invalidate_fetch(meta_path: Path, canton: str, filename: str) -> None:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return  # no record: the checker already treats the canton as incomplete
-    for rec in meta.get("cantons", []):
-        if rec.get("canton") == canton:
+    if not isinstance(meta, dict) or not isinstance(meta.get("cantons"), list):
+        return
+    for rec in meta["cantons"]:
+        if isinstance(rec, dict) and rec.get("canton") == canton:
             rec["complete"] = False
-            rec.setdefault("dropped_unparsable", []).append(filename)
-    tmp = meta_path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(meta_path)
+            dropped = rec.get("dropped_unparsable")
+            if not isinstance(dropped, list):
+                dropped = []
+                rec["dropped_unparsable"] = dropped
+            dropped.append(filename)
+    write_atomic(meta_path, json.dumps(meta, ensure_ascii=False, indent=1).encode("utf-8"))
 
 
 def main() -> int:
@@ -182,7 +193,7 @@ def main() -> int:
                 continue
             total += 1
             no_text += not act["has_text"]
-            (out / f.name).write_text(json.dumps(act, ensure_ascii=False), encoding="utf-8")
+            write_atomic(out / f.name, json.dumps(act, ensure_ascii=False).encode("utf-8"))
             keep.add(f.name)
         for stale in out.glob("*.json"):
             if stale.name not in keep:

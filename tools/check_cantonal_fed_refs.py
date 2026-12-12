@@ -44,11 +44,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from detect_faults import sub_status  # noqa: E402
-from fetch_cantonal import LEXWORK_HOSTS  # noqa: E402
+from fetch_cantonal import LEXWORK_HOSTS, write_atomic  # noqa: E402
 from fetch_cantonal_other import CANTONS as OTHER_CANTONS  # noqa: E402
 
 FN_RE = re.compile(r"⟦fn:([^⟧]+)⟧")
-SR_NUM = r"0?\.?\d{1,3}(?:\.\d+)*"
+SR_NUM = r"(?:0\.?)?\d{1,3}(?:\.\d+)*"
 # a footnote that starts with an SR number: 'SR 832.10', 'SR 741.21, Art. 107 Abs. 3',
 # 'SR 817.0. Ersetzt durch das Bundesgesetz …', 'SR 822.221 und SR 741.013, Art. 20–22'
 SR_FOOTNOTE_RE = re.compile(rf"^SR\s*({SR_NUM})(?![\d])\s*(.*)$")
@@ -106,7 +106,9 @@ MONTHS = {m: i for i, m in enumerate(
 DATE_RE = re.compile(r"\bvom\s+(\d{1,2})\.\s*(" + "|".join(MONTHS) + r")\s+(\d{4})\b")
 DATE_DOTTED_RE = re.compile(r"\bvom\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
 # a date that is not the act's own date ('in der Fassung vom', 'Änderung vom', 'Stand vom')
-NOT_ACT_DATE_RE = re.compile(r"(?:Fassung|Änderung|Stand|geändert|Teilrevision|Revision)\S*\s*(?:\w+\s+){0,2}$")
+NOT_ACT_DATE_RE = re.compile(
+    r"\b(?:Fassung(?:en)?|Änderung(?:en)?|Stand|geändert\w*|Teilrevision(?:en)?|Revision(?:en)?)\b\s*(?:\w+\s+){0,2}$"
+)
 # ... or dates an amending act ('Bundesgesetz vom 18. Dezember 1987 über die Revision der Titel …')
 AMENDING_ACT_RE = re.compile(r"^\s*(?:über\s+(?:die|eine)\s+)?(?:\w+\s+){0,2}(?:Revision|Änderung|Teilrevision)\b")
 ABBR_LEAD_RE = re.compile(r"^\s*[A-ZÄÖÜ][\w-]*[A-ZÄÖÜ][\w-]*\b")
@@ -126,7 +128,7 @@ ENACTING_RE = re.compile(
     r"\b(?:Il|Lo)\s+(?:Gran\s+Consiglio|Consiglio\s+di\s+Stato)\b|\b(?:gestützt\s+auf|in\s+Ausführung|vu|richiamat[aoie])\b")
 # an enumerated list item ('10. * OR Art. 515: … 11. * PartG'): a new entry with its own act
 LIST_ITEM_RE = re.compile(r"\b\d{1,2}\.\s*\*\s")
-NOT_ABBR = {"SR", "RS", "AS", "RO", "BBl", "FF", "CHF", "Fr", "AHV", "IV"}
+NOT_ABBR = {"SR", "RS", "AS", "RO", "RU", "BBl", "FF", "CHF", "Fr", "AHV", "IV", "AVS", "AI"}
 
 
 @dataclass(frozen=True)
@@ -173,8 +175,8 @@ class Grammar:
 DE = Grammar(GROUP_RE, ITEM_RE, SUB_PART_RE, re.compile(r"Art\.\s*$"), "Ziff", CONNECTOR_GAP_RE,
              OTHER_INSTRUMENT_RE, OUTSIDE_MAIN_RE, ACK_RE, DATE_RE, MONTHS, DATE_DOTTED_RE, NOT_ACT_DATE_RE,
              AMENDING_ACT_RE, ACT_WORD_RE, TITLE_EXPANSION_RE, re.compile(r"^Art"),
-             link_re=re.compile(r"^\s*,?\s*(?:(?:des|der|dem|den|zum|zur|im|vom|gemäss|nach|über|und|bzw\.|oder|sowie|"
-                                r"in|i\.\s*V\.\s*m\.|f{1,2}\.)\b|[A-ZÄÖÜ(]|$)"),
+             link_re=re.compile(r"^\s*,?\s*(?:(?:des|der|dem|den|zum|zur|im|vom|gemäss|nach|über|und|oder|sowie|in)\b|"
+                                r"(?:bzw\.|i\.\s*V\.\s*m\.|f{1,2}\.)(?!\w)|[A-ZÄÖÜ(]|$)"),
              particularly_re=re.compile(r"^[\s,;:()]*(?:insbesondere|namentlich|vor\s+allem)\s*$"),
              implementing_tail_re=re.compile(r"\b(?:zum|zur)\s+[A-ZÄÖÜ][\w-]*[A-ZÄÖÜ][\w-]*\s*$"),
              cantonal_date_re=re.compile(r"(?:kantonal\w*\s+(?:Vollziehungs|Vollzugs)?[Vv]erordnung|Einführungsgesetz\w*|Anweisung|Kommission|"
@@ -182,7 +184,7 @@ DE = Grammar(GROUP_RE, ITEM_RE, SUB_PART_RE, re.compile(r"Art\.\s*$"), "Ziff", C
                                          r"\b[^.;⟦]{0,90}$"),
              nested_date_re=re.compile(r"\b(?:zum|zur|betreffend)\b[^.;]*?(?:[Aa]bkommen\w*|Übereinkommen\w*|Konvention\w*|"
                                        r"Vertrag\w*)\s*$|\b(?:geändert|abgeändert)\s+(?:durch|mit)\b[^.;]*$"),
-             amending_clause_re=re.compile(r"\b(?:Änderung|Revision|Teilrevision)\s+(?:des|der)\b[^.;⟦]*$"))
+             amending_clause_re=re.compile(r"\b(?:Änderung|Revision|Teilrevision)\s+(?:des|der)\b(?:[^.;⟦]|(?<=\d)\.)*$"))
 
 
 def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, gap_words: str, other: str,
@@ -265,7 +267,7 @@ FR = _romance_grammar(
                   r"arrêté\s+du\s+Grand\s+Conseil|arrêté\s+du\s+Conseil\s+d['’]État",
     nested_date=r"\b(?:concernant|relative?\s+à|relatif\s+à)\b[^.;]*?\b(?:convention|accord|traité)\b[^.;]*$|"
                 r"\bmodifiée?s?\s+par\b[^.;]*$",
-    amending_clause=r"\b(?:modifiant|amendant|portant\s+(?:révision|modification))\b[^.;⟦]*$",
+    amending_clause=r"\b(?:modifiant|amendant|portant\s+(?:révision|modification))\b(?:[^.;⟦]|(?<=\d)\.)*$",
 )
 IT = _romance_grammar(
     art=r"[Aa]rt(?:icol[oi]|t?\.)",
@@ -289,7 +291,7 @@ IT = _romance_grammar(
     cantonal_date=r"regolamento\s+di\s+applicazione|legge\s+di\s+applicazione|decreto|commissione|rapporto|messaggio",
     nested_date=r"\b(?:concernente|relativ[ao])\b[^.;]*?\b(?:convenzione|accordo|trattato)\b[^.;]*$|"
                 r"\bmodificat[ao]\s+da(?:lla)?\b[^.;]*$",
-    amending_clause=r"\b(?:che\s+modifica|recante\s+modifica|modificante)\b[^.;⟦]*$",
+    amending_clause=r"\b(?:che\s+modifica|recante\s+modifica|modificante)\b(?:[^.;⟦]|(?<=\d)\.)*$",
 )
 GRAMMARS = {"de": DE, "fr": FR, "it": IT}
 
@@ -307,6 +309,8 @@ def act_dates(text: str, g: Grammar = DE) -> list[tuple[int, tuple[int, int, int
         if not g.not_act_date_re.search(text[max(0, m.start() - 40):m.start()]):
             out.append((m.start(), (int(m.group(3)), g.months[m.group(2)], int(m.group(1)))))
     for m in g.date_dotted_re.finditer(text):
+        if g.amending_act_re.match(text[m.end():m.end() + 60]):
+            continue
         if not g.not_act_date_re.search(text[max(0, m.start() - 40):m.start()]):
             out.append((m.start(), (int(m.group(3)), int(m.group(2)), int(m.group(1)))))
     return sorted(out)
@@ -532,7 +536,7 @@ class FederalModel:
         return self._docs[sr]
 
     def entry_date(self, sr: str) -> tuple[int, int, int] | None:
-        d = (self.active.get(sr) or {}).get("date_entry", "")
+        d = (self.active.get(sr) or {}).get("date_entry") or ""
         return tuple(int(x) for x in d.split("-")) if re.fullmatch(r"\d{4}-\d\d-\d\d", d) else None
 
     def title(self, sr: str) -> str:
@@ -546,7 +550,11 @@ def finding_id(*parts: str) -> str:
 def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
     findings: list[dict] = []
     fns = act["footnotes"]
-    g = GRAMMARS[act.get("lang", "de")]
+    lang = act.get("lang") or "de"
+    g = GRAMMARS.get(lang)
+    if g is None:
+        stats["unsupported_lang"] += 1
+        return findings
 
     def report(kind: str, unit: dict, sr: str, target: str, clause: str, detail: str, **extra):
         site = f"{act['canton']} {act['sn']} {unit['site']}"
@@ -588,24 +596,31 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     report("cantonalDanglingRef", unit, sr, target, clause,
                            f"SR {sr} has no Art. {num}", range_endpoint=in_range, **ack)
                     continue
-                exists, live = True, art["status"] == "inForce"
+                if art["status"] == "notYetInForce":
+                    stats["target_not_yet_in_force"] += 1  # mostly a version scheduled to replace a live one
+                    continue
+                if art["status"] != "inForce":
+                    stats["inactive"] += 1
+                    report("cantonalRefToInactive", unit, sr, target, clause,
+                           f"SR {sr} {art['raw_num']} is {art['status']}", **ack)
+                    continue
+                exists, live, sub_idx = True, True, None
                 if path and art.get("parsed_subs"):
-                    exists, live, _ = sub_status(art, path)
+                    exists, live, sub_idx = sub_status(art, path)
                     # 'Absatz 1a' in cantonal texts often means paragraph 1, letter a
                     pm = re.fullmatch(r"(\d+)([a-z])", path)
                     if not exists and pm:
-                        exists, live, _ = sub_status(art, f"{pm.group(1)}/{pm.group(2)}")
+                        exists, live, sub_idx = sub_status(art, f"{pm.group(1)}/{pm.group(2)}")
                 if not exists:
                     stats["dangling"] += 1
                     report("cantonalDanglingRef", unit, sr, target, clause,
                            f"SR {sr} Art. {num} has no subdivision {path}", **ack)
-                elif not live and art["status"] == "notYetInForce":
-                    stats["target_not_yet_in_force"] += 1  # mostly a version scheduled to replace a live one
+                elif not live and sub_idx is not None and art["subs"][sub_idx][1] == "notYetInForce":
+                    stats["target_not_yet_in_force"] += 1
                 elif not live:
                     stats["inactive"] += 1
-                    what = f"{art['raw_num']} is {art['status']}" if art["status"] != "inForce" else \
-                        f"{art['raw_num']} subdivision {path} is not in force"
-                    report("cantonalRefToInactive", unit, sr, target, clause, f"SR {sr} {what}", **ack)
+                    report("cantonalRefToInactive", unit, sr, target, clause,
+                           f"SR {sr} {art['raw_num']} subdivision {path} is not in force", **ack)
                 else:
                     stats["ok"] += 1
 
@@ -696,10 +711,11 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
     return list({f["id"]: f for f in reversed(findings)}.values())[::-1]
 
 
-def fetch_records(meta_path: Path | list[Path], cantons) -> dict[str, dict]:
+def fetch_records(meta_path: Path | list[Path], cantons,
+                  parsed_counts: dict[str, int] | None = None) -> dict[str, dict]:
     """{canton: {fetched_at, complete}} from data/cantonal/raw/_fetch.json (LexWork) and
     data/cantonal/raw_other/_fetch.json (the other cantons). A canton without a record (or whose last fetch
-    failed, stopped early or was limited) is marked incomplete."""
+    failed, stopped early, was limited, or yielded fewer parsed acts than listed) is marked incomplete."""
     recs = {}
     for path in [meta_path] if isinstance(meta_path, Path) else meta_path:
         try:
@@ -710,8 +726,16 @@ def fetch_records(meta_path: Path | list[Path], cantons) -> dict[str, dict]:
         rows = rows if isinstance(rows, list) else []
         # a malformed receipt is skipped (its cantons stay incomplete) without hiding the other one
         recs |= {r["canton"]: r for r in rows or [] if isinstance(r, dict) and isinstance(r.get("canton"), str)}
-    return {c: {"fetched_at": recs.get(c, {}).get("finished_at", ""),
-                "complete": bool(recs.get(c, {}).get("complete"))} for c in cantons}
+    out: dict[str, dict] = {}
+    for c in cantons:
+        rec = recs.get(c, {})
+        complete = bool(rec.get("complete"))
+        if complete and parsed_counts is not None:
+            listed = rec.get("listed")
+            if isinstance(listed, int) and not isinstance(listed, bool) and parsed_counts.get(c, 0) < listed:
+                complete = False
+        out[c] = {"fetched_at": rec.get("finished_at", ""), "complete": complete}
+    return out
 
 
 def main() -> int:
@@ -760,10 +784,11 @@ def main() -> int:
     missing = sorted(c for c in only if not per_canton.get(c, {}).get("acts"))
     for c in missing:
         per_canton[c] = Counter()
-    findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"]))
+    findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"], x["target_sr"]))
     kinds = Counter(x["kind"] for x in findings)
+    parsed_counts = {c: s.get("acts", 0) for c, s in per_canton.items()}
     fetch = fetch_records([parsed_root.parent / "raw" / "_fetch.json", parsed_root.parent / "raw_other" / "_fetch.json"],
-                          per_canton)
+                          per_canton, parsed_counts=parsed_counts)
     for c in missing:
         fetch[c]["complete"] = False
     out = {
@@ -778,7 +803,7 @@ def main() -> int:
                       for c, s in sorted(per_canton.items())},
         "findings": findings,
     }
-    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_atomic(Path(args.out), (json.dumps(out, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     print(json.dumps({k: out[k] for k in ("totals", "by_kind")}, ensure_ascii=False))
     return 0
 

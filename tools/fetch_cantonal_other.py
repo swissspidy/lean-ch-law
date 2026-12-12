@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import html as htmlmod
+from http.client import IncompleteRead
 import json
 import math
 import re
@@ -109,7 +110,7 @@ class Http:
             except urllib.error.HTTPError as e:
                 if e.code in (404, 410) or attempt == self.retries:
                     raise
-            except (urllib.error.URLError, TimeoutError, ConnectionError):
+            except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead):
                 if attempt == self.retries:
                     raise
             finally:
@@ -197,7 +198,7 @@ def source_url(canton: str, platform: str, act: dict, lang: str) -> str:
     if platform == "ti_rl":
         return f"{TI_BASE}/legge-piatta/num/{act['ti_num']}"
     if platform == "word_htm" and canton == "NE":
-        return f"https://rsn.ne.ch/DATA/program/books/rsne/htm/{urllib.parse.quote(act['sn'])}.htm"
+        return f"https://rsn.ne.ch/DATA/program/books/rsne/htm/{urllib.parse.quote(act['sn'], safe='')}.htm"
     if platform == "word_htm" and canton == "GE":
         return f"https://silgeneve.ch/legis/program/books/rsg/htm/{ge_file(act['sn'])}.htm"
     raise ValueError(f"no source URL for {canton}/{platform}")
@@ -207,7 +208,8 @@ def public_link(canton: str, platform: str, act: dict, lang: str) -> str:
     if platform == "lexfind_pdf":
         return f"https://{LEXFIND}/fe/{lang}/tol/{act['lexfind_id']}/{lang}"
     if platform == "vd_blv":
-        return (f"https://prestations.vd.ch/pub/blv-publication/actes/consolide/{act['sn']}?"
+        return (f"https://prestations.vd.ch/pub/blv-publication/actes/consolide/"
+                f"{urllib.parse.quote(act['sn'], safe='')}?"
                 + urllib.parse.urlencode({"id": act["vd_id"]}))
     if platform == "ti_rl":
         return f"{TI_BASE}/legge/num/{act['ti_num']}"
@@ -253,7 +255,7 @@ def check_payload(data: bytes, ext: str, platform: str = "") -> None:
 
 
 def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, stats: dict) -> list[str]:
-    """BE and GR: the LexWork JSON API, as in fetch_cantonal.py. Returns the file stems kept."""
+    """BE and GR: the LexWork JSON API, as in fetch_cantonal.py. Returns the file names kept."""
     host = CANTONS[canton]["host"]
     index = http.json(f"https://{host}/api/de/texts_of_law/lightweight_index")
     acts = index_acts(index)
@@ -267,10 +269,12 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
     for a in acts:
         sn = a["systematic_number"]
         stem = safe_name(sn)
-        keep.append(stem)
         meta_path, raw_path = out / f"{stem}.meta.json", out / f"{stem}.json"
+        keep.extend((meta_path.name, raw_path.name))
         old = read_meta(meta_path)
-        if old and raw_path.exists() and old.get("version") == a.get("structured_document_id"):
+        want_vid = a.get("structured_document_id")
+        if (old and raw_path.exists() and old.get("platform") == "lexwork"
+                and want_vid is not None and old.get("version") == want_vid):
             stats["cached"] += 1
             continue
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"
@@ -285,7 +289,7 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
                                    "lang": "de", "url": url, "raw": raw_path.name,
                                    "version": got, "fetched_at": now_iso()})
             stats["fetched"] += 1
-        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead, ValueError) as e:
             stats["failed"].append([sn, str(e)[:200]])
     return keep
 
@@ -296,8 +300,9 @@ def fetch_vd_act(http: Http, act: dict) -> tuple[str, bytes | None, dict]:
     versions = http.json(f"https://prestations.vd.ch/pub/blv-publication/api/actes/CONSOLIDE?{q}")
     if not isinstance(versions, list) or not versions:
         raise ValueError("no versions")
-    cur = [v for v in versions if v.get("versionType") == "ACTUELLE"] or \
-          [v for v in versions if v.get("statut") == "EN_VIGUEUR"]
+    vdicts = [v for v in versions if isinstance(v, dict)]
+    cur = [v for v in vdicts if v.get("versionType") == "ACTUELLE"] or \
+          [v for v in vdicts if v.get("statut") == "EN_VIGUEUR"]
     if not cur:
         raise ValueError("no version in force")
     v = cur[0]
@@ -305,7 +310,7 @@ def fetch_vd_act(http: Http, act: dict) -> tuple[str, bytes | None, dict]:
         raise ValueError("current version has no htmlId")
     extra = {"date_of_decision": v.get("dateAdoption") or "", "version_dates": v.get("versionDateMiseEnVigueur") or "",
              "title": v.get("titre") or act["title"]}
-    return v["htmlId"], None, extra
+    return str(v["htmlId"]), None, extra
 
 
 def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, refresh: bool) -> dict:
@@ -319,7 +324,7 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
         try:
             keep = fetch_lexwork_canton(http, canton, out, limit, stats)
             stats["host"] = cfg["host"]
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead) as e:
             # BELEX and GR-Lex reset connections from some networks: use LexFind's PDF copies instead
             stats["lexwork_error"] = str(e)[:200]
             platform = stats["platform"] = "lexfind_pdf"
@@ -344,39 +349,39 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
         keep = []
         for a in acts:
             stem = safe_name(a["sn"])
-            keep.append(stem)
             meta_path, raw_path = out / f"{stem}.meta.json", out / f"{stem}{ext}"
+            keep.extend((meta_path.name, raw_path.name))
             old = read_meta(meta_path)
             try:
                 version, extra = None, {}
                 if platform == "vd_blv":
                     version, _, extra = fetch_vd_act(http, a)
-                    url = f"https://prestations.vd.ch/pub/blv-publication/api/actes/{version}/html"
+                    url = f"https://prestations.vd.ch/pub/blv-publication/api/actes/{urllib.parse.quote(version, safe='')}/html"
                 else:
                     url = source_url(canton, platform, a, lang)
-                if old and raw_path.exists() and not refresh and old.get("platform") == platform and \
-                        (version is None or old.get("version") == version):
+                if (old and raw_path.exists() and old.get("platform") == platform and
+                        (old.get("version") == version if version is not None else not refresh)):
                     stats["cached"] += 1
                     continue
                 data = http.get(url)
                 check_payload(data, ext, platform)
+                link = public_link(canton, platform, a, lang)
+                meta = {"platform": platform, "canton": canton, "sn": a["sn"], "title": a["title"], "abbr": a.get("abbr", ""),
+                        "lang": lang, "url": url, "link": link, "raw": raw_path.name,
+                        "version": version, "fetched_at": now_iso()} | extra
                 meta_path.unlink(missing_ok=True)  # until the new sidecar is written, the body is not a cache hit
                 write_atomic(raw_path, data)
-                meta = {"platform": platform, "canton": canton, "sn": a["sn"], "title": a["title"], "abbr": a.get("abbr", ""),
-                        "lang": lang, "url": url, "link": public_link(canton, platform, a, lang), "raw": raw_path.name,
-                        "version": version, "fetched_at": now_iso()} | extra
                 write_json(meta_path, meta)
                 stats["fetched"] += 1
-            except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError, KeyError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead, ValueError, KeyError) as e:
                 stats["failed"].append([a["sn"], str(e)[:200]])
-    # acts no longer listed must not linger (only after a full listing: a --limit run keeps the rest)
+    # acts no longer listed (or left over from a different platform extension) must not linger
     if limit is None:
         keep_set = set(keep)
         for f in out.iterdir():
-            if f.name.startswith("_"):
+            if f.name.startswith("_") or f.name in keep_set:
                 continue
-            stem = f.name[:-len(".meta.json")] if f.name.endswith(".meta.json") else f.stem
-            if stem not in keep_set:
+            if f.is_file() or f.is_symlink():
                 f.unlink()
     stats["finished_at"] = now_iso()
     stats["complete"] = limit is None and not stats["failed"]

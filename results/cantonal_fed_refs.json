@@ -2898,23 +2898,6 @@
    "cited_date": "19.03.1965"
   },
   {
-   "id": "CT-1f7fcfae35",
-   "kind": "cantonalRefToInactive",
-   "canton": "BS",
-   "sn": "154.200",
-   "act_title": "Gesetz über das Sozialversicherungsgericht des Kantons Basel-Stadt und über das Schiedsgericht in Sozialversicherungssachen",
-   "site": "BS 154.200 Ingress",
-   "unit": "Ingress",
-   "transitional": false,
-   "target_sr": "833.1",
-   "target": "Art. 106",
-   "target_title": "Bundesgesetz vom 19. Juni 1992 über die Militärversicherung (MVG)",
-   "detail": "SR 833.1 Art. 106 is repealed",
-   "clause": ", – Art. 106 des Bundesgesetzes über die Militärversicherung (MVG) vom 19. Juni 1992",
-   "link": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.200",
-   "version_id": 10373
-  },
-  {
    "id": "CT-ad4b1e5e97",
    "kind": "cantonalRefToInactive",
    "canton": "BS",
@@ -2928,6 +2911,23 @@
    "target_title": "Bundesgesetz vom 20. März 1981 über die Unfallversicherung (UVG)",
    "detail": "SR 832.20 Art. 106 is repealed",
    "clause": ", – Art. 57 und 106 des Bundesgesetzes über die Unfallversicherung (UVG) vom 20. März 1981",
+   "link": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.200",
+   "version_id": 10373
+  },
+  {
+   "id": "CT-1f7fcfae35",
+   "kind": "cantonalRefToInactive",
+   "canton": "BS",
+   "sn": "154.200",
+   "act_title": "Gesetz über das Sozialversicherungsgericht des Kantons Basel-Stadt und über das Schiedsgericht in Sozialversicherungssachen",
+   "site": "BS 154.200 Ingress",
+   "unit": "Ingress",
+   "transitional": false,
+   "target_sr": "833.1",
+   "target": "Art. 106",
+   "target_title": "Bundesgesetz vom 19. Juni 1992 über die Militärversicherung (MVG)",
+   "detail": "SR 833.1 Art. 106 is repealed",
+   "clause": ", – Art. 106 des Bundesgesetzes über die Militärversicherung (MVG) vom 19. Juni 1992",
    "link": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/154.200",
    "version_id": 10373
   },

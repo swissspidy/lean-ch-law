@@ -254,11 +254,17 @@ def test_article_heading_number_is_not_a_citation(fed):
     assert _check(raw, fed) == []
 
 
-def test_decimal_chapter_numbers_are_chapters(fed):
-    """SR numbers branch digit by digit: 'SR 999.' prefixes like '99' and the decimal level '999.1x' chapters."""
-    fed.status["916.401"] = "inForce"
-    fed.chapters = {k[:i] for k in fed.status for i in range(1, len(k)) if k[i - 1] != "."} - set(fed.status)
-    assert {"9", "91", "916", "916.4", "916.40"} <= fed.chapters
+def test_decimal_chapter_numbers_are_chapters(tmp_path):
+    """SR numbers branch digit by digit: 'SR 916.401' yields prefixes '9', '91', '916', '916.4', '916.40'."""
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    (tmp_path / "catalog.json").write_text(json.dumps({
+        "ref_date": "2026-01-01",
+        "active_by_sr": {"916.401": {"titles": {"de": "T"}}},
+        "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": [],
+    }))
+    model = cf.FederalModel(tmp_path)
+    assert {"9", "91", "916", "916.4", "916.40"} <= model.chapters
+    assert "916.401" not in model.chapters
 
 
 def test_article_in_an_earlier_sentence_is_not_attributed():
@@ -652,3 +658,119 @@ def test_nested_transitional_title_resets_the_standing_rule_exception():
          "html_content": {"de": "<div>6.</div>"}, "children": [inner]}])
     act = pl.parse_act(raw, "XX")
     assert {u["site"]: u["transitional"] for u in act["units"] if u["site"] != "Ingress"} == {"§ 12 Abs. 1": True}
+
+
+def test_fetch_cantonal_empty_or_malformed_index_preserves_cache(tmp_path, monkeypatch):
+    import fetch_cantonal as fc
+    out = tmp_path / "AG"
+    out.mkdir()
+    (out / "_index.json").write_text('{"1": [{"systematic_number": "1.1"}]}')
+    (out / "1.1.json").write_text('{"text_of_law": {"systematic_number": "1.1"}}')
+    for payload in (b"{}", b'{"1": []}', b"[]", b'{"1": "bad"}', b'{"1": [{}]}'):
+        monkeypatch.setattr(fc, "http_get", lambda _url, p=payload: p)
+        with pytest.raises(ValueError):
+            fc.fetch_canton("AG", tmp_path, 0.0, None)
+        assert (out / "1.1.json").exists()
+        assert json.loads((out / "_index.json").read_text()) == {"1": [{"systematic_number": "1.1"}]}
+
+
+def test_fetch_cantonal_none_version_is_not_a_cache_hit(tmp_path, monkeypatch):
+    import fetch_cantonal as fc
+    out = tmp_path / "AG"
+    out.mkdir()
+    (out / "1.1.json").write_text("corrupt")
+    index = json.dumps({"1": [{"systematic_number": "1.1", "structured_document_id": None}]}).encode()
+    body = json.dumps({"text_of_law": {"systematic_number": "1.1",
+                                       "selected_version": {"structured_document_id": 42}}}).encode()
+    calls = []
+    def fake_get(url):
+        calls.append(url)
+        return index if "lightweight_index" in url else body
+    monkeypatch.setattr(fc, "http_get", fake_get)
+    stats = fc.fetch_canton("AG", tmp_path, 0.0, None)
+    assert stats["cached"] == 0 and stats["fetched"] == 1
+    assert len(calls) == 2
+
+
+def test_fetch_cantonal_meta_and_cli_hardening(tmp_path, monkeypatch):
+    import fetch_cantonal as fc
+    assert fc.merge_fetch_meta([], [{"canton": "AG", "complete": True}]) == {
+        "cantons": [{"canton": "AG", "complete": True}]
+    }
+    assert fc.merge_fetch_meta({"cantons": None}, [{"canton": "AG", "complete": False}]) == {
+        "cantons": [{"canton": "AG", "complete": False}]
+    }
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", ","])
+    assert fc.main() == 2
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--delay", "-1"])
+    with pytest.raises(SystemExit):
+        fc.main()
+    seen = []
+    monkeypatch.setattr(fc, "fetch_canton", lambda c, *a: (seen.append(c) or {"canton": c, "complete": True, "failed": []}))
+    monkeypatch.setattr("sys.argv", ["x", "--data-dir", str(tmp_path), "--cantons", "AG,AG"])
+    assert fc.main() == 0
+    assert seen == ["AG"]
+
+
+def test_parse_lexwork_header_only_and_malformed_invalidate(tmp_path):
+    raw = {"text_of_law": {"systematic_number": "1.1", "title": "T",
+                           "selected_version": {"structured_document_id": 1,
+                                                "json_content": {"document": {"header": {"de": ""}, "content": None}}}}}
+    act = pl.parse_act(raw, "AG")
+    assert act["units"] == [] and act["has_text"] is True
+    meta = tmp_path / "_fetch.json"
+    for bad in ("[]", '{"cantons": null}'):
+        meta.write_text(bad)
+        pl.invalidate_fetch(meta, "AG", "1.1.json")  # must not raise
+
+
+def test_checker_regex_and_status_hardening(tmp_path):
+    # SR_NUM rejects bare leading dot while keeping missing-dot 0142... typo.
+    assert cf.parse_sr_footnote("SR .123") is None
+    assert cf.parse_sr_footnote("SR 0142.112.681") == ("0142.112.681", "")
+    # DE.link_re matches dot-terminated abbreviations before whitespace.
+    assert cf.DE.link_re.match(" bzw. Art. 2")
+    assert cf.DE.link_re.match(" i. V. m. Art. 2")
+    assert cf.DE.link_re.match(" ff. des Gesetzes")
+    # amending_clause_re handles ordinal/dotted dates without crossing sentence ends.
+    assert cf.DE.amending_clause_re.search("Änderung des Bundesgesetzes vom 1. Januar 2000")
+    assert cf.DE.amending_clause_re.search("Änderung der Verordnung vom 01.01.2020")
+    assert not cf.DE.amending_clause_re.search("Änderung des Gesetzes. Das Gesetz vom 1. Januar 2000")
+    assert cf.FR.amending_clause_re.search("portant révision de la LAI, du 22.03.1991")
+    # NOT_ACT_DATE_RE does not swallow Revisionsaufsichtsbehörde; dotted dates respect amending_act_re.
+    assert cf.title_date("Verordnung der Eidgenössischen Revisionsaufsichtsbehörde vom 14. November 2008") == (2008, 11, 14)
+    assert cf.act_dates("Bundesgesetz vom 18.12.1987 über die Revision des TestG") == []
+    # Repealed article with missing sub -> cantonalRefToInactive; notYetInForce sub -> target_not_yet_in_force.
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    (tmp_path / "catalog.json").write_text(json.dumps({
+        "ref_date": "2026-01-01",
+        "active_by_sr": {"999.1": {"titles": {"de": "Testgesetz"}, "date_entry": None}},
+        "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": [],
+    }))
+    (tmp_path / "parsed" / "de" / "999.1.json").write_text(json.dumps({
+        "sr": "999.1", "articles": [
+            {"num": "10", "raw_num": "Art. 10", "expanded_nums": ["10"], "part": "", "status": "repealed",
+             "parsed_subs": True, "subs": []},
+            {"num": "11", "raw_num": "Art. 11", "expanded_nums": ["11"], "part": "", "status": "inForce",
+             "parsed_subs": True, "subs": [["1", "notYetInForce"]]},
+        ],
+    }))
+    model = cf.FederalModel(tmp_path)
+    assert model.entry_date("999.1") is None
+    act = {"canton": "AG", "sn": "1", "title": "T", "link": "", "version_id": 1, "date_of_decision": "2020-01-01",
+           "footnotes": {"1": "SR 999.1"},
+           "units": [{"site": "§ 1", "transitional": False, "text": "Art. 10 Abs. 2 TestG⟦fn:1⟧"},
+                     {"site": "§ 2", "transitional": False, "text": "Art. 11 Abs. 1 TestG⟦fn:1⟧"}]}
+    stats = Counter()
+    res = cf.check_act(act, model, stats)
+    assert [(r["kind"], r["target"]) for r in res] == [("cantonalRefToInactive", "Art. 10 (2)")]
+    assert stats["target_not_yet_in_force"] == 1
+    # Unsupported/null language does not crash.
+    stats_rm = Counter()
+    assert cf.check_act(act | {"lang": "rm"}, model, stats_rm) == [] and stats_rm["unsupported_lang"] == 1
+    assert cf.check_act(act | {"lang": None}, model, Counter()) != []
+    # fetch_records marks canton incomplete when parsed acts < listed.
+    meta = tmp_path / "_fetch.json"
+    meta.write_text(json.dumps({"cantons": [{"canton": "AG", "finished_at": "t", "complete": True, "listed": 5}]}))
+    assert cf.fetch_records(meta, ["AG"], parsed_counts={"AG": 4})["AG"]["complete"] is False
+    assert cf.fetch_records(meta, ["AG"], parsed_counts={"AG": 5})["AG"]["complete"] is True
