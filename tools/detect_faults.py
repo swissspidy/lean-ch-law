@@ -62,23 +62,29 @@ def guillemets_unbalanced(s: str) -> bool:
     return d != 0
 
 
+def _parens_raw_unbalanced(s: str) -> bool:
+    d = 0
+    for c in s:
+        if c == "(":
+            d += 1
+        elif c == ")":
+            if d == 0:
+                return True
+            d -= 1
+    return d != 0
+
+
 # Parentheses check matching ChLaw.Kernel.Fault.parensUnbalanced!
 def parens_unbalanced(s: str) -> bool:
     """Parentheses balance check outside balanced standard/guillemet quotes.
-    When guillemets are unbalanced, check raw parentheses directly so unclosed « never masks balanced (...)."""
+    When guillemets or standard quotation marks are unbalanced, check raw parentheses directly
+    so an unclosed quote never swallows trailing parentheses."""
     if guillemets_unbalanced(s):
-        d = 0
-        for c in s:
-            if c == "(":
-                d += 1
-            elif c == ")":
-                if d == 0:
-                    return True
-                d -= 1
-        return d != 0
+        return _parens_raw_unbalanced(s)
     q = None
     g_depth = 0
     d = 0
+    bad = False
     for c in s:
         if g_depth > 0:
             if c == "«":
@@ -101,9 +107,12 @@ def parens_unbalanced(s: str) -> bool:
                 d += 1
             elif c == ")":
                 if d == 0:
-                    return True
-                d -= 1
-    return d != 0
+                    bad = True
+                else:
+                    d -= 1
+    if q is not None or g_depth > 0:
+        return _parens_raw_unbalanced(s)
+    return bad or d != 0
 
 
 def has_inline_list_paren(s: str) -> bool:

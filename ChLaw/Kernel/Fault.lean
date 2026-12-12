@@ -16,14 +16,16 @@ Kernel guarantees (`Fault.ok` / `Fault.all_ok` / `Fault.all_sound`):
 1. `Evidence.check` returns `true` ONLY for structural/parity certificates checked directly
    against `Art` (with explicit `lang`, `part`, and `parsedSubs`), `ActIndex`, `SrCatalog`
    (with bucket verification), or character streams bound to an in-force `Art`
-   (`parensUnbalanced` / `guillemetsUnbalanced`). `.inactiveSub` strictly requires `.repealed`
-   or `.vacant` (never `.notYetInForce`). Mechanical rules, readings, and Python-extracted
-   string-set comparisons (`langRefMismatch`, `langNumMismatch`) return `false` so they can
-   never sneak into a Lean-proved theorem list.
+   (`parensUnbalanced` / `guillemetsUnbalanced`). `.inactiveSub`, `.langArtMismatch`, and
+   `.langSubMismatch` strictly require `.repealed` or `.vacant` (never `.notYetInForce` or
+   `.unknown`), and `.missingSub` requires a canonical subdivision path. Mechanical rules,
+   readings, and Python-extracted string-set comparisons (`langRefMismatch`, `langNumMismatch`)
+   return `false` so they can never sneak into a Lean-proved theorem list.
 2. `Evidence.matchesKind` binds `Fault.kind` to the exact `Evidence` constructor.
-3. `Evidence.matchesSite` binds `Fault.sr`, `Fault.dstSr`, and `Fault.site` (including `Art.part`)
-   to the evidence's actual SR / target SR / article so a certificate for one provision cannot be
-   attached to a claim about another.
+3. `Evidence.matchesSite` binds `Fault.sr`, `Fault.dstSr`, and `Fault.site` to the evidence:
+   for single-act certificates it binds the exact `SR <sr> Art. <num>` (including `Art.part`),
+   plus the exact subdivision tag for `.duplicate`, `.gap`, and `.langSubMismatch`; for
+   cross-reference certificates it binds the source `SR <sr> ` prefix and target `dstSr`.
 4. `Evidence.matchesQuote` binds `.parens`/`.guillemets` quotes to the checked character stream,
    and `Fault.siteMatchesKind` enforces `"SR <sr> Ingress"` for `.brokenIngress` and
    `"SR <sr> Art. "` otherwise.
@@ -101,33 +103,41 @@ def parensRawUnbalanced : List Char → Nat → Bool
     else parensRawUnbalanced cs d
 
 /-- Parenthesis balance check outside balanced nested guillemets (`«...»`) and standard
-quotation marks (`„...“`, `“...”`, `"..."`). -/
-def parensQuotedUnbalanced : List Char → Option Char → Nat → Nat → Bool
-  | [], _, _, d => d != 0
-  | c :: cs, q, gDepth + 1, d =>
-    if c == '«' then parensQuotedUnbalanced cs q (gDepth + 2) d
-    else if c == '»' then parensQuotedUnbalanced cs q gDepth d
-    else parensQuotedUnbalanced cs q (gDepth + 1) d
-  | c :: cs, some e, 0, d =>
-    if c == e then parensQuotedUnbalanced cs none 0 d
-    else parensQuotedUnbalanced cs (some e) 0 d
-  | c :: cs, none, 0, d =>
-    if c == '«' then parensQuotedUnbalanced cs none 1 d
-    else if c == '„' then parensQuotedUnbalanced cs (some '“') 0 d
-    else if c == '“' then parensQuotedUnbalanced cs (some '”') 0 d
-    else if c == '"' then parensQuotedUnbalanced cs (some '"') 0 d
-    else if c == '(' then parensQuotedUnbalanced cs none 0 (d + 1)
+quotation marks (`„...“`, `“...”`, `"..."`). Tracks closing-paren underflow in `bad` instead of
+short-circuiting, and returns `none` if a quotation span or guillemet stays unclosed at
+end-of-input so `parensUnbalanced` falls back to raw parenthesis counting. -/
+def parensQuotedUnbalanced : List Char → Option Char → Nat → Nat → Bool → Option Bool
+  | [], some _, _, _, _ => none
+  | [], none, _ + 1, _, _ => none
+  | [], none, 0, d, bad => some (bad || d != 0)
+  | c :: cs, q, gDepth + 1, d, bad =>
+    if c == '«' then parensQuotedUnbalanced cs q (gDepth + 2) d bad
+    else if c == '»' then parensQuotedUnbalanced cs q gDepth d bad
+    else parensQuotedUnbalanced cs q (gDepth + 1) d bad
+  | c :: cs, some e, 0, d, bad =>
+    if c == e then parensQuotedUnbalanced cs none 0 d bad
+    else parensQuotedUnbalanced cs (some e) 0 d bad
+  | c :: cs, none, 0, d, bad =>
+    if c == '«' then parensQuotedUnbalanced cs none 1 d bad
+    else if c == '„' then parensQuotedUnbalanced cs (some '“') 0 d bad
+    else if c == '“' then parensQuotedUnbalanced cs (some '”') 0 d bad
+    else if c == '"' then parensQuotedUnbalanced cs (some '"') 0 d bad
+    else if c == '(' then parensQuotedUnbalanced cs none 0 (d + 1) bad
     else if c == ')' then
       match d with
-      | 0 => true
-      | d + 1 => parensQuotedUnbalanced cs none 0 d
-    else parensQuotedUnbalanced cs none 0 d
+      | 0 => parensQuotedUnbalanced cs none 0 0 true
+      | d + 1 => parensQuotedUnbalanced cs none 0 d bad
+    else parensQuotedUnbalanced cs none 0 d bad
 
-/-- Whether parentheses fail to balance (2-pass: falls back to raw parenthesis counting when
-guillemets are unbalanced, otherwise ignores parentheses inside balanced quotation spans). -/
+/-- Whether parentheses fail to balance (falls back to raw parenthesis counting when guillemets
+or standard quotation marks are unbalanced, otherwise ignores parentheses inside balanced
+quotation spans). -/
 def parensUnbalanced (cs : List Char) : Bool :=
   if guillemetsUnbalanced cs then parensRawUnbalanced cs 0
-  else parensQuotedUnbalanced cs none 0 0
+  else
+    match parensQuotedUnbalanced cs none 0 0 false with
+    | some b => b
+    | none => parensRawUnbalanced cs 0
 
 /-- Structural split of a reversed `List Char` at the last `'/'` into `(Option parentChars, leafChars)`.
 Returns `none` when no `'/'` is present and `some rest.reverse` when `'/'` is present, so a leading
@@ -173,6 +183,25 @@ def isValidParent : Option (List Char) → Bool
   | some [] => false
   | some ('/' :: _) => false
   | some cs => isValidParentAux cs false
+
+/-- Whether `c` may start a canonical cited subdivision segment (`'1'..'9'` or `'a'..'z'`,
+rejecting leading zeros such as `"01"` and uppercase letters). -/
+def isCanonicalSubSegStart (c : Char) : Bool :=
+  ('1' ≤ c && c ≤ '9') || ('a' ≤ c && c ≤ 'z')
+
+/-- Helper checking a `'/'`-separated subdivision path of non-empty lowercase ASCII alphanumeric
+segments with no leading zeros on any segment. `atStart` is true at the start of a segment. -/
+def isCanonicalSubPathAux : List Char → Bool → Bool
+  | [], atStart => !atStart
+  | '/' :: cs, atStart => if atStart then false else isCanonicalSubPathAux cs true
+  | c :: cs, true => isCanonicalSubSegStart c && isCanonicalSubPathAux cs false
+  | c :: cs, false => isArtNumAlnum c && isCanonicalSubPathAux cs false
+
+/-- Check whether `p` is a canonical cited Swiss subdivision path (e.g. `"1"`, `"1bis/a"`,
+`"3/b/1"`): non-empty, no leading/trailing/double `'/'`, no whitespace or uppercase, and no
+segment starting with `'0'`. Mirrors `isCanonicalArtNum` / `isCanonicalSr` for `.missingSub`. -/
+def isCanonicalSubPath (p : String) : Bool :=
+  isCanonicalSubPathAux p.toList true
 
 /-- Verify that `before`, `skipped`, `after` share the exact same valid parent path and form a strict
 `+1` numeric (`n, n+1, n+2`) or lowercase-letter (`c, c+1, c+2`) sequence.
@@ -258,10 +287,12 @@ inductive Evidence where
   /-- Swiss guillemets (`«...»`) in the quoted provision text of in-force `art` fail to balance. -/
   | guillemets (art : Art) (chars : List Char)
   /-- Trilingual parity: article `artA` (with `artA.lang = langA`) is in force while `artB`
-  (with `artB.lang = langB`) is repealed/absent in the same `(sr, part, num)`. -/
+  (with `artB.lang = langB`) is explicitly repealed or vacant (never `.notYetInForce` or
+  `.unknown`) in the same `(sr, part, num)`. -/
   | langArtMismatch (langA langB : Lang) (artA artB : Art)
-  /-- Trilingual parity: subdivision `path` is live in `artA` (`langA`) and absent/inactive in
-  `artB` (`langB`), both parsed and matching `(sr, part, num)`. -/
+  /-- Trilingual parity: subdivision `path` is live in `artA` (`langA`) and absent or explicitly
+  repealed/vacant (never `.notYetInForce` or `.unknown`) in `artB` (`langB`), both parsed and
+  matching `(sr, part, num)`. -/
   | langSubMismatch (langA langB : Lang) (artA artB : Art) (path : String)
   /-- Extracted reference-set divergence (non-kernel; checked in Python & verified against XML/OC). -/
   | langRefMismatch (langA langB : Lang) (refsA refsB : List String)
@@ -273,10 +304,15 @@ inductive Evidence where
   | reading (note : String)
   deriving DecidableEq, Repr, Inhabited
 
+/-- Whether subdivision `p` is definitively absent or repealed/vacant in `a`, excluding articles
+or subdivisions whose status is `.notYetInForce` or `.unknown`. -/
+def subAbsentOrInactive (a : Art) (p : String) : Bool :=
+  (a.status == .inForce || a.status.isInactive) && (!a.has p || a.isInactive p) && !a.live p
+
 /-- Kernel-decidable proof checker. Returns `false` for non-structural evidence (`mechanical`,
 `reading`, `langRefMismatch`, `langNumMismatch`) so only genuine structural proofs pass `Fault.all_ok`. -/
 def Evidence.check : Evidence → Bool
-  | .missingSub a p => a.parsedSubs && (p != "") && !a.has p
+  | .missingSub a p => a.parsedSubs && (p != "") && isCanonicalSubPath p && !a.has p
   | .inactiveSub a p => (p == "" || a.parsedSubs) && a.isInactive p && !a.live p
   | .missingArt num idx => (num != "") && idx.lacks num
   | .repealedSr sr cat => (sr != "") && cat.isRepealed sr
@@ -288,12 +324,12 @@ def Evidence.check : Evidence → Bool
   | .langArtMismatch l1 l2 a1 a2 =>
       l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
       a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
-      ((a1.status == .inForce && a2.status != .inForce) || (a2.status == .inForce && a1.status != .inForce))
+      ((a1.status == .inForce && a2.status.isInactive) || (a2.status == .inForce && a1.status.isInactive))
   | .langSubMismatch l1 l2 a1 a2 p =>
       l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
       a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
       a1.parsedSubs && a2.parsedSubs && (p != "") &&
-      ((a1.live p && !a2.live p) || (a2.live p && !a1.live p))
+      ((a1.live p && subAbsentOrInactive a2 p) || (a2.live p && subAbsentOrInactive a1 p))
   | .langRefMismatch _ _ _ _ => false
   | .langNumMismatch _ _ _ _ => false
   | .mechanical _ => false
@@ -366,7 +402,7 @@ theorem Evidence.check_imp_isProved {ev : Evidence} (h : ev.check = true) : ev.i
 
 /-- Semantic proposition established by a valid kernel-checked `Evidence` certificate. -/
 def Evidence.Holds : Evidence → Prop
-  | .missingSub a p => a.parsedSubs = true ∧ p ≠ "" ∧ a.has p = false
+  | .missingSub a p => a.parsedSubs = true ∧ p ≠ "" ∧ isCanonicalSubPath p = true ∧ a.has p = false
   | .inactiveSub a p => (p = "" ∨ a.parsedSubs = true) ∧ a.has p = true ∧ a.isInactive p = true ∧ a.live p = false
   | .missingArt num idx => num ≠ "" ∧ isCanonicalArtNum num = true ∧ num ∉ idx.articles
   | .repealedSr sr cat =>
@@ -384,12 +420,12 @@ def Evidence.Holds : Evidence → Prop
   | .langArtMismatch l1 l2 a1 a2 =>
       l1 ≠ l2 ∧ a1.lang = l1 ∧ a2.lang = l2 ∧
       a1.sr = a2.sr ∧ a1.part = a2.part ∧ a1.num = a2.num ∧
-      ((a1.status = .inForce ∧ a2.status ≠ .inForce) ∨ (a2.status = .inForce ∧ a1.status ≠ .inForce))
+      ((a1.status = .inForce ∧ a2.status.isInactive = true) ∨ (a2.status = .inForce ∧ a1.status.isInactive = true))
   | .langSubMismatch l1 l2 a1 a2 p =>
       l1 ≠ l2 ∧ a1.lang = l1 ∧ a2.lang = l2 ∧
       a1.sr = a2.sr ∧ a1.part = a2.part ∧ a1.num = a2.num ∧
       a1.parsedSubs = true ∧ a2.parsedSubs = true ∧ p ≠ "" ∧
-      ((a1.live p = true ∧ a2.live p = false) ∨ (a2.live p = true ∧ a1.live p = false))
+      ((a1.live p = true ∧ subAbsentOrInactive a2 p = true) ∨ (a2.live p = true ∧ subAbsentOrInactive a1 p = true))
   | .langRefMismatch _ _ _ _ => False
   | .langNumMismatch _ _ _ _ => False
   | .mechanical _ => False
@@ -399,7 +435,7 @@ theorem Evidence.check_sound {ev : Evidence} (h : ev.check = true) : ev.Holds :=
   cases ev with
   | missingSub a p =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true', bne_iff_ne] at h ⊢
-    exact ⟨h.1.1, h.1.2, h.2⟩
+    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
   | inactiveSub a p =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', beq_iff_eq] at h ⊢
     exact ⟨h.1.1, Art.isInactive_has h.1.2, h.1.2, h.2⟩
@@ -431,7 +467,7 @@ theorem Evidence.check_sound {ev : Evidence} (h : ev.check = true) : ev.Holds :=
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, beq_iff_eq] at h ⊢
     exact ⟨h.1.1.1.1.1.1, h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
   | langSubMismatch l1 l2 a1 a2 p =>
-    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', bne_iff_ne, beq_iff_eq] at h ⊢
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, beq_iff_eq] at h ⊢
     exact ⟨h.1.1.1.1.1.1.1.1.1, h.1.1.1.1.1.1.1.1.2, h.1.1.1.1.1.1.1.2,
            h.1.1.1.1.1.1.2, h.1.1.1.1.1.2, h.1.1.1.1.2,
            h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩

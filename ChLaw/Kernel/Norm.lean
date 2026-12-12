@@ -43,10 +43,10 @@ inductive BillOp where
   | insertArt (sr : String) (artNum : String) (subs : List (String × Status)) (part : String := "") (lang : Lang := .de)
   | removeArt (sr : String) (artNum : String) (part : String := "")
   | removeSub (sr : String) (artNum : String) (path : String) (part : String := "")
-  | addRef (srcSr srcArt srcPath dstSr dstArt dstPath : String) (srcPart : String := "") (dstPart : String := "")
+  | addRef (srcSr srcArt srcPath dstSr dstArt dstPath : String) (srcPart : String := "") (dstPart : String := "") (lang : Lang := .de)
   deriving DecidableEq, Repr, Inhabited
 
-/-- A part-aware cross-reference checked by `lintBillRefs`. -/
+/-- A part- and language-aware cross-reference checked by `lintBillRefs`. -/
 structure BillRef where
   srcSr : String
   srcPart : String := ""
@@ -56,6 +56,7 @@ structure BillRef where
   dstPart : String := ""
   dstArt : String
   dstPath : String
+  lang : Lang := .de
   deriving DecidableEq, Repr, Inhabited
 
 /-- Apply a single amendment operation to an article (with `part` isolation and cascading subdivision ops). -/
@@ -77,7 +78,7 @@ def applyOpToArt (op : BillOp) (a : Art) : Art :=
       else a
   | .insertArt _ _ _ _ _ => a
   | .removeArt _ _ _ => a
-  | .addRef _ _ _ _ _ _ _ _ => a
+  | .addRef _ _ _ _ _ _ _ _ _ => a
 
 /-- Apply a sequence of bill operations to a corpus of articles. -/
 def applyBill (ops : List BillOp) (arts : List Art) : List Art :=
@@ -95,45 +96,51 @@ def applyBill (ops : List BillOp) (arts : List Art) : List Art :=
 def applyBillRefs (ops : List BillOp) (refs : List BillRef) : List BillRef :=
   ops.foldl (fun acc op =>
     match op with
-    | .addRef sSr sArt sPath dSr dArt dPath sPart dPart =>
+    | .addRef sSr sArt sPath dSr dArt dPath sPart dPart lang =>
         acc ++ [{ srcSr := sSr, srcPart := sPart, srcArt := sArt, srcPath := sPath,
-                  dstSr := dSr, dstPart := dPart, dstArt := dArt, dstPath := dPath }]
+                  dstSr := dSr, dstPart := dPart, dstArt := dArt, dstPath := dPath,
+                  lang := lang }]
     | _ => acc
   ) refs
 
-/-- Re-resolve a part-aware reference list against an updated corpus and report any newly broken
-or duplicate targets. Strictly uses `da.isInactive` (never flagging `.notYetInForce` as `.refToInactive`). -/
+/-- Re-resolve a part- and language-aware reference list against an updated corpus and report any
+newly broken or duplicate targets. Matches `Art.lang` (so parallel DE/FR/IT versions are never
+conflated), skips subdivision checks when `parsedSubs = false` (matching `Fault.lean`), and
+strictly uses `da.isInactive` (never flagging `.notYetInForce` as `.refToInactive`). -/
 def lintBillRefs (ops : List BillOp) (arts : List Art) (refs : List BillRef) :
     List (FaultKind × String) :=
   let after := applyBill ops arts
   let allRefs := applyBillRefs ops refs
-  let findArt (sr part num : String) := after.find? (fun a => a.sr == sr && a.part == part && a.num == num)
-  -- 1. Check duplicate subdivisions created by addSub
+  let findArt (sr part num : String) (lang : Lang) :=
+    after.find? (fun a => a.sr == sr && a.part == part && a.num == num && a.lang == lang)
+  -- 1. Check duplicate subdivisions created by addSub (only when parsedSubs = true)
   let dupFaults := after.foldl (fun acc a =>
-    let dups := a.subs.foldl (fun dacc (p, _) =>
-      if a.count p >= 2 && !dacc.any (fun x => x == p) then dacc ++ [p] else dacc
-    ) []
-    acc ++ dups.map (fun p => (.duplicateDesignation, s!"{fmtArtKey a.sr a.part a.num} ({p})"))
+    if !a.parsedSubs then acc
+    else
+      let dups := a.subs.foldl (fun dacc (p, _) =>
+        if p != "" && a.count p >= 2 && !dacc.any (fun x => x == p) then dacc ++ [p] else dacc
+      ) []
+      acc ++ dups.map (fun p => (.duplicateDesignation, s!"{fmtArtKey a.sr a.part a.num} ({p})"))
   ) []
-  -- 2. Check duplicate articles created by insertArt
+  -- 2. Check duplicate articles created by insertArt (within the same language)
   let artCounts := after.foldl (fun acc a =>
-    let c := (after.filter (fun b => b.sr == a.sr && b.part == a.part && b.num == a.num)).length
+    let c := (after.filter (fun b => b.sr == a.sr && b.part == a.part && b.num == a.num && b.lang == a.lang)).length
     let key := fmtArtKey a.sr a.part a.num
     if c >= 2 && !acc.any (fun x => x.2 == key) then acc ++ [(.duplicateDesignation, key)] else acc
   ) []
   -- 3. Check every existing or added cross-reference
   let refFaults := allRefs.foldl (fun acc r =>
-    match findArt r.srcSr r.srcPart r.srcArt with
+    match findArt r.srcSr r.srcPart r.srcArt r.lang with
     | some sa =>
       if !sa.live r.srcPath then acc  -- source itself is not in force
       else
-        match findArt r.dstSr r.dstPart r.dstArt with
+        match findArt r.dstSr r.dstPart r.dstArt r.lang with
         | none =>
           acc ++ [(.danglingRef, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> missing {fmtArtKey r.dstSr r.dstPart r.dstArt}")]
         | some da =>
-          if !da.has r.dstPath then
+          if da.parsedSubs && !da.has r.dstPath then
             acc ++ [(.danglingRef, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> missing {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
-          else if da.isInactive r.dstPath && !da.live r.dstPath then
+          else if (r.dstPath == "" || da.parsedSubs) && da.isInactive r.dstPath && !da.live r.dstPath then
             acc ++ [(.refToInactive, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> repealed {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
           else acc
     | none => acc

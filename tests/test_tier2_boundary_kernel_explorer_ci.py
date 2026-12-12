@@ -269,6 +269,126 @@ theorem t_lint_pending_not_inactive :
     )
 
 
+def test_t2_lean_parens_unbalanced_unclosed_quote_fallback():
+    """Unclosed standard quotes (\", „, “) fall back to raw paren counting in both Lean and Python."""
+    import detect_faults as df
+
+    cases = [
+        ('(")', False),          # unclosed " must not swallow ')'
+        ('"(', True),            # unclosed " must not hide orphan '('
+        ('"(")"', False),        # early ')' underflow must not skip trailing unclosed " fallback
+        ('„(', True),            # unclosed German opening quote
+        ('„(“', False),          # balanced German quotes still mask '('
+        ('“(', True),            # unclosed English opening quote
+        ('“()”', False),         # balanced English quotes
+        ('«"»(', True),          # straight quote inside balanced guillemets is ignored
+    ]
+    for s, expected in cases:
+        assert df.parens_unbalanced(s) is expected, f"Python parens_unbalanced({s!r})"
+
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Fault
+open ChLaw
+theorem t_unclosed_dq_bal : parensUnbalanced ['(', '"', ')'] = false := by decide
+theorem t_unclosed_dq_open : parensUnbalanced ['"', '('] = true := by decide
+theorem t_unclosed_dq_after_underflow : parensUnbalanced ['"', '(', '"', ')', '"'] = false := by decide
+theorem t_unclosed_de_open : parensUnbalanced ['„', '('] = true := by decide
+theorem t_balanced_de_masks : parensUnbalanced ['„', '(', '“'] = false := by decide
+theorem t_unclosed_en_open : parensUnbalanced ['“', '('] = true := by decide
+theorem t_balanced_en : parensUnbalanced ['“', '(', ')', '”'] = false := by decide
+theorem t_dq_inside_guil : parensUnbalanced ['«', '"', '»', '('] = true := by decide
+""",
+        "parensUnbalanced unclosed-quote fallback",
+    )
+
+
+def test_t2_lean_missing_sub_requires_canonical_path():
+    """Evidence.missingSub rejects non-canonical subdivision paths (leading zeros, slashes, uppercase, whitespace)."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Fault
+open ChLaw
+def a : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .de, part := "", parsedSubs := true }
+def chk (p : String) : Bool := (Evidence.missingSub a p).check
+theorem t_valid :
+    chk "2" = true ∧ chk "1/a/2" = true ∧ chk "3nonies/b" = true ∧ chk "a/11" = true ∧ chk "10" = true := by decide
+theorem t_invalid :
+    chk "" = false ∧ chk "0" = false ∧ chk "01" = false ∧ chk "1/01" = false ∧
+    chk "/1" = false ∧ chk "1/" = false ∧ chk "1//a" = false ∧ chk "1/A" = false ∧
+    chk "1 " = false ∧ chk "1" = false := by decide
+""",
+        "Evidence.missingSub canonical subdivision path guard",
+    )
+
+
+def test_t2_lean_parity_rejects_not_yet_in_force_and_unknown():
+    """langArtMismatch and langSubMismatch reject .notYetInForce and .unknown on either article or subdivision."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Fault
+open ChLaw
+def mkArt (l : Lang) (st : Status) (subs : List (String × Status)) : Art :=
+  { id := "SR 100 Art. 1", sr := "100", num := "1", status := st, subs := subs, lang := l, part := "", parsedSubs := true }
+def deLive := mkArt .de .inForce [("1", .inForce)]
+theorem t_art_ok :
+    (Evidence.langArtMismatch .de .fr deLive (mkArt .fr .repealed [])).check = true ∧
+    (Evidence.langArtMismatch .de .fr deLive (mkArt .fr .vacant [])).check = true := by decide
+theorem t_art_rej :
+    (Evidence.langArtMismatch .de .fr deLive (mkArt .fr .notYetInForce [])).check = false ∧
+    (Evidence.langArtMismatch .de .fr deLive (mkArt .fr .unknown [])).check = false ∧
+    (Evidence.langArtMismatch .de .fr deLive (mkArt .fr .inForce [])).check = false := by decide
+theorem t_sub_ok :
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce []) "1").check = true ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .repealed)]) "1").check = true ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .vacant)]) "1").check = true ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .repealed []) "1").check = true := by decide
+theorem t_sub_rej :
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .notYetInForce)]) "1").check = false ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .unknown)]) "1").check = false ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .notYetInForce []) "1").check = false ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .unknown []) "1").check = false ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .repealed), ("1", .inForce)]) "1").check = false := by decide
+""",
+        "langArtMismatch and langSubMismatch reject .notYetInForce and .unknown",
+    )
+
+
+def test_t2_lean_norm_lint_bill_respects_lang_and_parsed_subs():
+    """lintBillRefs isolates languages and skips subdivision checks when parsedSubs = false."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Norm
+open ChLaw
+def a1de : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .de, part := "", parsedSubs := true }
+def a1fr : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [("1", .inForce)], lang := .fr, part := "", parsedSubs := true }
+def a2de : Art := { id := "SR 100 Art. 2", sr := "100", num := "2", status := .inForce, subs := [("1", .inForce)], lang := .de, part := "", parsedSubs := true }
+def a2fr : Art := { id := "SR 100 Art. 2", sr := "100", num := "2", status := .repealed, subs := [], lang := .fr, part := "", parsedSubs := true }
+def aUnparsed : Art := { id := "SR 100 Art. 3", sr := "100", num := "3", status := .inForce, subs := [("1", .repealed), ("1", .repealed)], lang := .de, part := "", parsedSubs := false }
+def aUnparsedRep : Art := { id := "SR 100 Art. 4", sr := "100", num := "4", status := .repealed, subs := [], lang := .de, part := "", parsedSubs := false }
+
+-- Parallel DE/FR articles are not duplicate designations.
+theorem t_bilingual_clean : lintBillRefs [] [a1de, a1fr] [] = [] := by decide
+-- Duplicate within the same language is still caught.
+theorem t_same_lang_dup : (lintBillRefs [] [a1de, a1de] []).length = 1 := by decide
+-- FR ref resolves against FR target (repealed), not DE target (inForce).
+def rDe : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "2", dstPath := "", lang := .de }
+def rFr : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "2", dstPath := "", lang := .fr }
+theorem t_lang_scoped_ref :
+    lintBillRefs [] [a1de, a1fr, a2de, a2fr] [rDe] = [] ∧
+    (lintBillRefs [] [a1de, a1fr, a2de, a2fr] [rFr]).length = 1 := by decide
+-- Unparsed subs suppress dup, missingSub, and sub-level refToInactive, while whole-article repeal still fires.
+def rUnpMiss : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "3", dstPath := "9" }
+def rUnpInact : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "3", dstPath := "1" }
+def rUnpArt : BillRef := { srcSr := "100", srcArt := "1", srcPath := "1", dstSr := "100", dstArt := "4", dstPath := "" }
+theorem t_unparsed_subs :
+    lintBillRefs [] [a1de, aUnparsed] [rUnpMiss, rUnpInact] = [] ∧
+    (lintBillRefs [] [a1de, aUnparsedRep] [rUnpArt]).length = 1 := by decide
+""",
+        "lintBillRefs respects lang and parsedSubs",
+    )
+
+
 # ============================================================================
 # F13 — Upcoming linter corner cases (sunsetting & missing future IT XML)
 # ============================================================================
