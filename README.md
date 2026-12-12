@@ -105,6 +105,13 @@ The explorer shows the quoted DE/FR/IT text, the provenance and the Fedlex statu
   - **20 not an error:** the rules exist in an ordinance that cites another basis (e.g. HRegV for IPRG Art. 160, the Trolleybus Ordinance, EntsV), the order was a one-off that has been carried out (BGRB Art. 5), or a general clause to issue implementing provisions has gone unused because the statute works without them (PüG, FATCA Act).
   - **1 false positive:** the Covid-19 guarantee act (SR 951.26) Art. 26 orders rules only if the Federal Council uses an option it never used.
   - Limits: the check uses citations as a proxy for coverage. Rules placed in an ordinance that does not cite the statute look missing until reviewed. In the other direction it can miss gaps: an Ingress that names the statute as a whole, or cites its statute-wide implementing clause, counts as covering every order in the statute, so an order with no rule behind it never reaches review. Orders addressed to departments, offices or cantons are not checked.
+- **Spent acts** ([`tools/spent_acts.py`](tools/spent_acts.py), [`results/spent_acts.json`](results/spent_acts.json)): an experimental list of candidates for repeal, kept apart from the error counts above. A spent act is still valid law, and whether to repeal it is a policy choice. The check lists acts whose text has not changed in 30 years and that either made a one-off grant or settled a specific work or transaction (by title), or are federal or Federal Council decrees that no live act cites. Decrees approving a treaty are left out. Each candidate carries hints for the reviewer: who cites it, articles Fedlex already marks spent, money amounts, and wording that suggests a lasting obligation. Of 20 candidates:
+  - **5 spent:** the 1962 rheumatism-subsidy act (SR 818.21, also confirmed under unused delegations above); the 1913 Red Cross decree (SR 513.511), overtaken by the 1951 Red Cross decree (SR 513.51); 1908 and 1924 reciprocity decrees with the US (SR 232.149.336, SR 231.5) that adjust the patent and copyright acts of 1907 and 1922, both repealed; and the 1966 standard contract for staff exposed to radiation (SR 221.215.328.6), whose scope depended on the 1911 accident insurance that the UVG replaced.
+  - **2 outdated:** the 1971 standard employment contracts for assistant doctors and nursing staff (SR 221.215.328.1, .4), standing rules whose working-time, insurance and pension clauses are overtaken by the Labour Act, KVG, UVG and BVG.
+  - **10 ongoing:** most old subsidy and property acts still carry a lasting duty. The 1903 Lac de Joux decree binds Vaud to keep the lake levels, the 1875 federal-seat agreement returns the Bundesrathaus to Bern if it stops serving the administration, and the 1905 ETH settlement bars building on a park.
+  - **3 open:** SR 672.1, SR 742.32 (the 1912 Geneva rail agreement, whose link was built only as CEVA in 2019) and SR 747.224.25.
+  - Side findings: two stale footnotes (SR 721.312 names a department renamed in 1998; SR 221.215.328.6 points to SR 814.50, now the Radiation Protection Act rather than the ordinance).
+  - Limits: the title patterns find one-off acts only where the title says so, an act cited only by its title counts as uncited, and the version date shows when the text last changed, not when it was last applied. Every verdict is an AI review against the Fedlex text, not checked by a lawyer and not yet re-checked blind.
 
 ## Cantonal law (experimental)
 
@@ -171,6 +178,7 @@ python3 tools/detect_faults.py
 python3 tools/lint_upcoming.py
 python3 tools/legal_basis.py
 python3 tools/unused_delegations.py
+python3 tools/spent_acts.py   # experimental: candidates for repeal, not errors
 
 # 3b. Check consolidations against their amendments, and formula-derived amounts
 #     (add --future --out results/consolidation_future.json to scan every scheduled

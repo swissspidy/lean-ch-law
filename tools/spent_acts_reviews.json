@@ -1,0 +1,102 @@
+[
+ {
+  "site": "SR 112",
+  "verdict": "ongoing",
+  "note": "1875 agreement between the Confederation and the City of Bern on the federal seat. The payments (Art. 2, last instalment due 1877) are done, but Art. 1 binds the city to keep the courtyard fountain unaltered without Federal Council consent, Art. 4 bars buildings on the Vannazhalde above the terrace and keeps the terrace a public park, and Art. 5 returns the building to the city and the CHF 500,000 to Bern if the Bundesrathaus ever stops serving the federal administration. Still has effect."
+ },
+ {
+  "site": "SR 112.1",
+  "verdict": "ongoing",
+  "note": "The 1875 Federal Assembly decree approving SR 112. Its approval is the legal basis of the still-effective agreement, and point 3 keeps an 1854 contract with Bern on the mint 'bis auf weitere Verständigung' in force. Belongs with SR 112; not spent while SR 112 is not."
+ },
+ {
+  "site": "SR 221.215.328.1",
+  "verdict": "outdated",
+  "note": "Not a one-off act but a standing standard employment contract (NAV, Art. 359a OR) for assistant doctors from 1971, never amended. Large parts are overtaken by later mandatory law: working and rest time (Art. 4) for assistant doctors in public hospitals is now governed by the Labour Act (ArGV 1 Art. 4a, SR 822.111); the 6 % supplementary pension (Art. 11) predates the mandatory BVG (1985); household and child allowances (Art. 8) are now set by the FamZG; and pay during military service (Art. 9) predates the EOG regime. A NAV yields to any other agreement, so it does little harm, but as written it is unfit for current practice. A candidate for repeal or rewrite."
+ },
+ {
+  "site": "SR 221.215.328.4",
+  "verdict": "outdated",
+  "note": "Standing NAV for nursing staff from 1971, never amended. Art. 5 still cites 'Art. 336e und 336f OR' (the footnote says today Art. 336c/336d); Art. 17 orders employees to take out health insurance, which the KVG has made mandatory for everyone since 1996; Art. 18 orders accident insurance that the UVG has made mandatory since 1984, with lower benefits than the UVG; Art. 19 orders a supplementary pension written before the BVG; Art. 8 requires an X-ray and TB test on hiring. Overtaken by later mandatory law in most of its insurance provisions. A candidate for repeal or rewrite."
+ },
+ {
+  "site": "SR 221.215.328.6",
+  "verdict": "spent",
+  "note": "1966 NAV on insurance benefits for staff exposed to radiation at work. It applies only to staff 'soweit dieses nicht gemäss dem Bundesgesetz vom 13. Juni 1911 über die Kranken- und Unfallversicherung gegen Unfälle versichert ist'. That accident-insurance regime was replaced by the UVG (1984), which insures every employee mandatorily and pays more than this NAV's minimums (e.g. Heilungskosten 'bis 4000 Franken pro Fall'). Read by its purpose, nobody is left in its scope; read literally (nobody is insured under the 1911 act any more), it would cover everyone with benefits below the UVG. Either way it no longer does anything. Side finding: the footnotes to Art. 1 and 2 point to 'V vom 30. Juni 1976 (SR 814.50)', but SR 814.50 is now the Radiation Protection Act; the current ordinance is the StSV of 2017 (SR 814.501)."
+ },
+ {
+  "site": "SR 231.5",
+  "verdict": "spent",
+  "note": "1924 Federal Council decree applying 'das Bundesgesetz vom 7. Dezember 1922 betreffend das Urheberrecht' to US works with reciprocity limits (applied art excluded; mechanical-reproduction rules). The 1922 Act was replaced by the URG of 1992 (SR 231.1), whose Art. 80 applies the new law to older works too, and both states are now bound by the Berne Convention and TRIPS. The decree only adjusts how a repealed act applies, so nothing in it still operates."
+ },
+ {
+  "site": "SR 232.149.336",
+  "verdict": "spent",
+  "note": "1908 Federal Council decree suspending, for the United States, the working requirement of Art. 18 Abs. 1 of the Patent Act of 21 June 1907, so that working an invention in the US counts as working it in Switzerland. The 1907 Act was replaced by the Patent Act of 1954 (SR 232.14), whose Art. 37 now says for every country 'Als Ausführung im Inland gilt auch die Einfuhr'. The decree modifies a repealed provision and its purpose is met by general law."
+ },
+ {
+  "site": "SR 414.110.1",
+  "verdict": "ongoing",
+  "note": "1905 property settlement between the Confederation, the Canton and the City of Zurich on the Polytechnikum (ETH). The payments are done and Fedlex already marks Art. 5, 13 and 15 spent, but Art. 2 still bars building on the area west of the main building and obliges the Confederation to keep it a public park, and Art. 10-11 keep mutual rights to use collections. Still has effect."
+ },
+ {
+  "site": "SR 414.110.11",
+  "verdict": "ongoing",
+  "note": "1908 decree approving SR 414.110.1. Its declaration d returns the land and buildings to the Canton of Zurich free of charge if they ever stop serving the ETH, so it still has effect."
+ },
+ {
+  "site": "SR 513.511",
+  "verdict": "spent",
+  "note": "1913 decree on support for the Red Cross. Point 1 (a subsidy) is marked spent by Fedlex ('Betraf den zugesicherten Bundesbeitrag, der ausbezahlt wurde'); point 3 raised the annual contribution under the 1903 decree, which was repealed by Art. 4 Abs. 1 of the 1951 decree on the Swiss Red Cross (SR 513.51); point 2 authorises handing over material from war reserves. Art. 3 of the 1951 decree now governs all federal contributions and 'besondere Erleichterungen' for the Red Cross, as the Fedlex footnote says. Overtaken: nothing in the 1913 decree is needed beside SR 513.51. (The parser drops this act's body; the tool reads it from the XML.)"
+ },
+ {
+  "site": "SR 672.1",
+  "verdict": "open",
+  "note": "1952 decree authorising the Federal Council to exchange reciprocity declarations on taxing shipping and air transport companies in only one state. It is an authorisation, not a one-off act, so it is spent only if no declaration made under it is still relied on. The declarations are not in the SR and were not looked for; most such cases are now covered by double-taxation treaties. Not decided."
+ },
+ {
+  "site": "SR 721.311",
+  "verdict": "ongoing",
+  "note": "1938 subsidy to Zurich for the Limmat correction and the regulating weir. The subsidy and construction (begun 1949, per the footnote) are done, but Art. 4 keeps Zurich responsible for maintaining the works and Art. 5 governs the lake-regulation rules and operation of the weir. Still has effect; Art. 1, 3 and 6 could be marked spent."
+ },
+ {
+  "site": "SR 721.312",
+  "verdict": "ongoing",
+  "note": "1935 subsidy to Bern for the Nidau-Port weir. The subsidy and construction are done, but Art. 5-6 keep Bern responsible for operating and maintaining the weir and lock and keep the lock free for everyone, and Art. 2 bases the Federal Council's weir regulations. Still has effect. Side finding: the footnotes to Art. 4 read 'Heute: Eidgenössisches Verkehrs- und Energiewirtschaftsdepartement', a name the department lost in 1998 (now UVEK); the parallel SR 721.311 was updated to UVEK under the Publication Ordinance."
+ },
+ {
+  "site": "SR 721.313",
+  "verdict": "ongoing",
+  "note": "1858 contract between the Confederation, the cantons of Lake Lucerne and the Zentralbahn on the Lucerne lake outflow. Cost and construction clauses are already marked spent; Art. 6-8 still assign maintenance and weir operation to Lucerne and give the Federal Council the last word. Art. 9-10 concern the Zentralbahn, which became part of the SBB in 1902, and are spent. Still has effect overall."
+ },
+ {
+  "site": "SR 721.322",
+  "verdict": "ongoing",
+  "note": "1903 subsidy to Vaud for regulating the Lac de Joux. The subsidy is marked spent, but Art. 5 still obliges Vaud to keep the lake levels between 1005 and 1008.50 m and makes changes to the sluice regulations subject to Federal Council approval, and Art. 6 keeps federal supervision. Still has effect."
+ },
+ {
+  "site": "SR 721.325",
+  "verdict": "ongoing",
+  "note": "1956 decree approving the Swiss-Italian agreement on regulating Lake Lugano (SR 0.721.325) and granting Ticino a subsidy. The subsidy is spent, but the agreement is in force and Art. 2 makes Ticino bear Switzerland's obligations for maintaining, renewing and operating the works. Still has effect."
+ },
+ {
+  "site": "SR 742.32",
+  "verdict": "open",
+  "note": "1912 agreement between the Confederation and Geneva: purchase of Cornavin station and the line to La Plaine (done 1913), and an SBB link from Châtelaine to Eaux-Vives, with construction to begin by 1 Jan 1918 and costs split in thirds, and transfer of the Eaux-Vives–Annemasse line to the SBB once the link opened. The link was not built then; it was built a century later as part of CEVA (Léman Express, opened 2019). Whether the 1912 cost split and transfer clauses were applied to CEVA or replaced by later agreements was not checked. Not spent until that is known."
+ },
+ {
+  "site": "SR 747.224.25",
+  "verdict": "open",
+  "note": "1960 Federal Council decree exempting scheduled passenger shipping on the Rhine between Basel and Rheinfelden from the 'Postregal' under the 1924 Postal Traffic Act. That Act is repealed; the passenger-transport monopoly is now in Art. 4 PBG (SR 745.1), 'soweit dieses Recht nicht durch andere Erlasse … eingeschränkt ist'. Whether this decree still counts as such an exception or is obsolete under the PBG and VPB was not settled. Not decided."
+ },
+ {
+  "site": "SR 747.224.052",
+  "verdict": "ongoing",
+  "note": "1929 decree approving the Swiss-German treaty on regulating the Rhine between Strasbourg/Kehl and Istein (SR 0.747.224.052.1, still in force), with the cost share of Basel-Stadt. It approves a live treaty, so it is not spent. The detector matched 'Regulierung des'; treaty-approval decrees should arguably be left out of this kind as well."
+ },
+ {
+  "site": "SR 818.21",
+  "verdict": "spent",
+  "note": "1962 Act on subsidies for fighting rheumatic diseases. Its only implementing ordinance (SR 818.211) was repealed in 1986 and not replaced, and the subsidies are 'kann' grants (Art. 2), so the Act grants nothing. Already confirmed as a dead letter in the unused-delegations check (tools/unused_delegations_reviews.json)."
+ }
+]
