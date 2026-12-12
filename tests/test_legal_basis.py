@@ -332,6 +332,62 @@ def test_merge_reviews_rejects_bad_input():
     assert out[0]["review"] == "lead"
 
 
+def test_sensitive_re_and_statute_hooks_variants():
+    for text in (
+        "Das Amt bearbeitet besonders schützenswerte Daten.",
+        "Das Amt bearbeitet biometrischer Daten und genetischer Daten.",
+        "Das Amt bearbeitet Daten über die Intimsphäre.",
+    ):
+        assert lb.sensitive_mentions(text), text
+    # Compound noun "Gesundheitsdaten" (lowercase "daten") counts as a sensitive-data hook
+    law = _statute("10", [_art("9", "Das Bundesamt bearbeitet Gesundheitsdaten.")])
+    assert lb.statute_hooks(law)["sensitive"] == ["9"]
+
+
+def test_sentence_split_keeps_german_ordinal_dates():
+    text = "Nach dem Gesetz vom 18. März 2020 wird mit Busse bestraft, wer gegen Art. 5 verstösst."
+    assert lb.SENTENCE_SPLIT_RE.split(text) == [text]
+    # A genuine sentence break after a number before a non-month still splits
+    two = "Dies gilt nach Artikel 5. Der Bundesrat regelt die Einzelheiten."
+    assert len(lb.SENTENCE_SPLIT_RE.split(two)) == 2
+
+
+def test_incorporated_statutes_excludes_constitution_by_abbr_and_parents_excludes_101():
+    bv = _doc("101", [_art("13", "Schutz der Daten über die Gesundheit.")],
+              pre="Das Schweizervolk und die Kantone", abbr="BV")
+    law = _statute("10", [_art("1", "Es gilt die BV .")])
+    docs = {"101": bv, "10": law}
+    assert lb.incorporated_statutes(law, docs, lb.statute_abbrs(docs)) == set()
+    ordn = _doc("10.1", [_art("5", SENS)], srs=["101", "10"])
+    (cand,) = lb.compute({**docs, "10.1": ordn})
+    assert cand["kind"] == "sensitiveDataNoBasis" and cand["parents"] == ["10"]
+
+
+def test_pointer_targets_word_boundary_and_list_arts():
+    law = _statute("10", [_art("5", "Der Bundesrat regelt den Zugang."),
+                          _art("50", "Mit Busse wird bestraft, wer Daten fälscht."),
+                          _art("52", "Der Bundesrat regelt die Aufsicht.")])
+    # "Art. 5" must not match inside "Art. 50"
+    c5 = _cit("10", "5", "Art. 5")
+    c50 = {**_cit("10", "50", "Art. 50"), "list_arts": ["52"]}
+    c_no_art = {"dst_sr": "10", "dst_art": "", "raw": "Art. 50"}
+    text = "Wer Daten fälscht, wird nach Art. 50 bestraft."
+    out = lb.compute({"10": law, "10.2": _doc("10.2", [_art("5", text, [c5, c50, c_no_art])], srs=["10"])})
+    assert [(c["kind"], c["cited"]["art"]) for c in out] == [("penaltyRefNotPenal", "52")]
+
+
+def test_disciplinary_lead_in_stops_at_period():
+    text = "Disziplinarmassnahmen sind: Verweis. Andere Strafe. Busse bis zu 3000 Franken."
+    assert lb.criminal_penal_sentences(text) == ["Busse bis zu 3000 Franken."]
+
+
+def test_merge_reviews_allows_omitted_significance():
+    cands = [{"kind": "penaltyNoBasis", "site": "SR 1 Art. 1"}]
+    out = lb.merge_reviews(cands, [{"kind": "penaltyNoBasis", "site": "SR 1 Art. 1",
+                                    "verdict": "not_an_error", "note": "ok"}])
+    assert out[0]["review"] == "not_an_error" and out[0]["significance"] is None
+
+
 def test_committed_report_matches_reviews():
     report = json.loads((ROOT / "results/legal_basis.json").read_text(encoding="utf-8"))
     reviews = json.loads((ROOT / "tools/legal_basis_reviews.json").read_text(encoding="utf-8"))

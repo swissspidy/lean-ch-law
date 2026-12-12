@@ -23,8 +23,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import stat
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -51,7 +54,7 @@ GENERAL_RE = re.compile(
     r"|\bmit\s+dem\s+Vollzug\b[^.;]{0,60}\bbeauftragt|\bVollzug\b[^.;]{0,40}\bobliegt\s+dem\s+Bundesrat"
     r"|\bzu[mr]\s+(?:Vollzug|Ausführung|Durchführung)\s+dieses\s+Gesetzes\s+(?:notwendigen|erforderlichen|nötigen)"
     r"\s+(?:Vorschriften|Bestimmungen)"
-    r"|\b(?:Vorschriften|Bestimmungen)\s+über\s+den\s+(?:Vollzug|Ausführung|Durchführung)\s+dieses\s+Gesetzes"
+    r"|\b(?:Vorschriften|Bestimmungen)\s+über\s+(?:den|die)\s+(?:Vollzug|Ausführung|Durchführung)\s+dieses\s+Gesetzes"
 )
 # "Ausführungsbestimmungen zu Artikel 5" / "… über die Gebühren" implement one subject, not the statute.
 # "… zu diesem Gesetz" / "… über den Vollzug dieses Gesetzes" still name the whole statute.
@@ -78,7 +81,9 @@ MARK_RE = re.compile(r"\[\[SR:([0-9.]+)\]\]")
 ART_RANGE_RE = re.compile(r"\b(\d+)\s*[–-]\s*(\d+)\b")
 SUBUNIT_TAIL_RE = re.compile(r"\b(?:Abs(?:atz|ätze|\.)|Sätzen?|Satz|Ziffern?|Ziff\.|Buchstaben?|Bst\.|lit\.)\s*$",
                              re.IGNORECASE)
-LETTER_RANGE_RE = re.compile(r"\b(\d+)([a-z])\s*[–-]\s*(\d+)([a-z])\b")
+SENTENCE_NUM_RE = re.compile(r"\b(?:Sätzen?|Satz)\s+\d+(?:\s*(?:,|und|sowie|–|-)\s*\d+)*", re.IGNORECASE)
+LETTER_RANGE_RE = re.compile(r"\b(\d+)([a-z]?)\s*[–-]\s*(\d+)([a-z])\b")
+GENERIC_ACT_STEMS = {"bundesgesetz", "bundesbeschluss", "gesetz", "beschluss", "verordnung"}
 
 
 def _norm(t: str) -> str:
@@ -94,6 +99,12 @@ def _num(n: str) -> str:
     return re.sub(r"\s+", "", n).lower()
 
 
+def _stem_matches(word: str, stem: str) -> bool:
+    """Match a German act-type noun in nominative or genitive ('Bundesgesetz' -> 'Bundesgesetzes')."""
+    w = word.lower()
+    return w == stem or w == stem + "s" or w == stem + "es"
+
+
 class Index:
     """How Ingresses name statutes: unique abbreviations, and "<type> vom <date> über …" titles."""
 
@@ -107,43 +118,64 @@ class Index:
             title = self.docs[s].get("title", "")
             m = TITLE_REF_RE.search(title)
             if m:
+                stem = m.group(1).lower()
                 words = _words(re.sub(r"\(.*?\)", "", title[m.end():]))[:3]
-                self.by_date[_norm(m.group(2))].append((s, m.group(1)[:6].lower(), words))
+                if not words and stem in GENERIC_ACT_STEMS:
+                    continue
+                self.by_date[_norm(m.group(2))].append((s, stem, words))
 
-    def mentions(self, text: str) -> list[tuple[int, int, str]]:
-        """(start, end, SR) of every statute named in an Ingress text."""
+    def _raw_mentions(self, text: str) -> list[tuple[int, int, str]]:
+        """(start, end, SR) of every statute named in an Ingress text, plus '' stop-markers for
+        non-statute [[SR:...]] / known non-statute abbreviations so their articles do not bleed
+        into the next statute."""
         out: list[tuple[int, int, str]] = []
         for m in MARK_RE.finditer(text):
-            if m.group(1) in self.statutes:
-                out.append((m.start(), m.end(), m.group(1)))
+            s = m.group(1)
+            out.append((m.start(), m.end(), s if s in self.statutes else ""))
         for m in ABBR_REF_RE.finditer(text):
             s = self.abbr.get(m.group(1))
-            if s in self.statutes:
-                out.append((m.start(), m.end(), s))
+            if s is not None:
+                out.append((m.start(), m.end(), s if s in self.statutes else ""))
         for m in TITLE_REF_RE.finditer(text):
             tail = _words(MARK_RE.sub(" ", text[m.end():]))[:3]
             for s, stem, words in self.by_date.get(_norm(m.group(2)), []):
-                if m.group(1).lower().startswith(stem) and tail[:len(words)] == words:
+                if _stem_matches(m.group(1), stem) and tail[:len(words)] == words:
                     out.append((m.start(), m.end(), s))
-        return sorted(out)
+        # Deduplicate overlapping spans (keep earliest start, longest span; prefer non-empty SR).
+        out.sort(key=lambda x: (x[0], -(x[1] - x[0]), x[2] == ""))
+        dedup: list[tuple[int, int, str]] = []
+        for start, end, sr in out:
+            if dedup and start < dedup[-1][1]:
+                continue
+            dedup.append((start, end, sr))
+        return dedup
+
+    def mentions(self, text: str) -> list[tuple[int, int, str]]:
+        """(start, end, SR) of every statute named in an Ingress text."""
+        return [m for m in self._raw_mentions(text) if m[2]]
 
     def ingress_links(self, doc: dict) -> dict[str, set[str] | None]:
         """Statute SR -> article numbers its Ingress cites, or None when it names the statute without
-        articles. A clause's articles are the ones between the previous statute named and this one."""
+        articles. A clause's articles are the ones between the previous act named and this one."""
         text = doc.get("preamble_text_sr") or doc.get("preamble_text", "")
         links: dict[str, set[str] | None] = {}
         prev_end = 0
         last_sr = None
-        for start, end, sr in self.mentions(text):
+        for start, end, sr in self._raw_mentions(text):
             chunk = text[prev_end:start]
+            if not sr:
+                prev_end, last_sr = max(prev_end, end), None
+                continue
             if sr == last_sr and not re.search(r"\b(?:Artikel|Art\.)", chunk):
                 prev_end = max(prev_end, end)  # the same statute named twice ("… vom … (BGBB)")
                 continue
             m_art = re.search(r"\b(?:Artikel|Art\.)", chunk)
             nums: set[str] = set()
             if m_art:
-                # drop dates ("vom 28. August 1992"), whose numbers are not articles
-                chunk = re.sub(r"\bvom\s+" + DATE, " ", chunk[m_art.start():])
+                # drop inline SR markers, dates ("vom 28. August 1992"), and sentence numbers ("Sätze 1–3")
+                chunk = MARK_RE.sub(" ", chunk[m_art.start():])
+                chunk = re.sub(r"\bvom\s+" + DATE, " ", chunk)
+                chunk = SENTENCE_NUM_RE.sub(" ", chunk)
                 nums = {_num(a) for a, _subs, _paths in ingress_items_with_paths(chunk)}
                 # "Artikel 10–12" cites 11 too; a paragraph range ("Artikel 10 Absätze 1–3") does not
                 # cite articles ("Artikel 1, 3 und 10 Absätze 1–3" does not cite Art. 2): a range is
@@ -155,10 +187,13 @@ class Index:
                     lo, hi = m.groups()
                     if {m.start(1), m.start(2)} <= starts and not in_subunit(m.start()) and int(lo) < int(hi) <= int(lo) + 50:
                         nums |= {str(n) for n in range(int(lo), int(hi) + 1)}
-                for m in LETTER_RANGE_RE.finditer(chunk):  # "Artikel 25a–25g"
+                for m in LETTER_RANGE_RE.finditer(chunk):  # "Artikel 25a–25g", "Artikel 31–31b"
                     n1, a, n2, b = m.groups()
-                    if {m.start(1), m.start(3)} <= starts and not in_subunit(m.start()) and n1 == n2 and a < b:
-                        nums |= {f"{n1}{chr(c)}" for c in range(ord(a), ord(b) + 1)}
+                    if ({m.start(1), m.start(3)} <= starts and not in_subunit(m.start())
+                            and n1 == n2 and (not a or a < b)):
+                        if not a:
+                            nums.add(n1)
+                        nums |= {f"{n1}{chr(c)}" for c in range(ord(a or "a"), ord(b) + 1)}
             if sr in links and links[sr] is None:
                 pass
             elif not nums:
@@ -200,7 +235,7 @@ def compute(docs: dict[str, dict]) -> list[dict]:
     # statute SR -> article numbers that an ordinance article cites in its text ("nach Artikel 23bis AlkG")
     body_cited: dict[str, set[str]] = defaultdict(set)
     for sr, doc in docs.items():
-        if sr in idx.statutes:
+        if sr in idx.statutes or sr == "101":
             continue
         for st, nums in idx.ingress_links(doc).items():
             if st != sr:
@@ -279,9 +314,22 @@ def main() -> None:
         "candidates": cands,
     }
     out = Path(args.out)
-    tmp = out.with_suffix(out.suffix + ".tmp")
-    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        mode = stat.S_IMODE(os.stat(out).st_mode)
+    except FileNotFoundError:
+        umask = os.umask(0)
+        os.umask(umask)
+        mode = 0o666 & ~umask
+    fd, tmp = tempfile.mkstemp(dir=out.parent, prefix=out.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        os.chmod(tmp, mode)
+        os.replace(tmp, out)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     print(f"unused_delegations: {len(cands)} candidates {report['by_kind']} reviews {report['by_review']}")
 
 

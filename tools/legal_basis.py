@@ -35,7 +35,7 @@ is reviewed and the verdict is kept in tools/legal_basis_reviews.json; the repor
 A review matches a candidate by kind and site; a penaltyRefNotPenal review also names its "target"
 (the cited statute article, e.g. "SR 10 Art. 51"), since one ordinance article can cite several.
 
-Input: data/parsed/de/*.json (from parse_akn.py) and data/catalog.json.
+Input: data/parsed/de/*.json (from parse_akn.py).
 Output: results/legal_basis.json.
 """
 
@@ -43,8 +43,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import stat
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -96,9 +99,9 @@ DELEGATION_RE = re.compile(
 )
 # Sensitive personal data under Art. 5 Bst. c DSG, and profiling (Art. 34 Abs. 2 DSG).
 SENSITIVE_RE = re.compile(
-    r"besonders\s+schützenswerte(?:n|r)?\s+(?:Personen)?daten|Persönlichkeitsprofil|\bProfiling\b"
-    r"|Daten\s+über\s+(?:die\s+)?(?:Gesundheit|administrative\s+oder\s+strafrechtliche|religiöse|die\s+Intimsphäre|Massnahmen\s+der\s+sozialen\s+Hilfe)"
-    r"|Gesundheitsdaten|biometrische(?:n)?\s+Daten|genetische(?:n)?\s+Daten"
+    r"besonders\s+schützenswerte(?:n|r)?\s+(?:Personendaten|Daten)|Persönlichkeitsprofil|\bProfiling\b"
+    r"|Daten\s+über\s+(?:die\s+)?(?:Gesundheit|administrative\s+oder\s+strafrechtliche|religiöse|Intimsphäre|Massnahmen\s+der\s+sozialen\s+Hilfe)"
+    r"|Gesundheitsdaten|biometrische[nr]?\s+Daten|genetische[nr]?\s+Daten"
 )
 # Sensitive data as a statute names it, in any of its usual phrasings.
 STATUTE_SENSITIVE_RE = re.compile(
@@ -110,10 +113,13 @@ NEGATED_RE = re.compile(r"\b(?:keine[nrs]?|nicht(?!\s+nur\b)|ohne|mit\s+Ausnahme
 PROCESS_RE = re.compile(r"bearbeit|bekannt\s*(?:geben|gegeben)|bekanntgeben|erheb|erfass|speicher|aufbewahr|Zugriff|weitergeb|übermittel|abruf", re.IGNORECASE)
 
 # A sentence ends at '.', ';' or ':' before a capital or digit, but not after a legal abbreviation
-# ("nach Art. 9 des Gesetzes" is one sentence). Python lookbehinds are fixed-width, so one per abbreviation.
+# ("nach Art. 9 des Gesetzes" is one sentence) or a German ordinal date ("18. März 2020").
+# Python lookbehinds are fixed-width, so one per abbreviation.
+_DE_MONTHS = r"Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
 SENTENCE_SPLIT_RE = re.compile(
     r"(?<=[.;:])(?<!\bArt\.)(?<!\bAbs\.)(?<!\bBst\.)(?<!\bZiff\.)(?<!\blit\.)(?<!\bNr\.)(?<!\bSR\.)"
     r"(?<!\b[a-z]\.)"  # a list letter ("a. Verweis; b. Busse") is not a sentence end
+    rf"(?!(?<=\d\.)\s+(?:{_DE_MONTHS})\b)"
     r"\s+(?=[A-ZÄÖÜ0-9])"
 )
 
@@ -175,7 +181,7 @@ def statute_hooks(doc: dict) -> dict[str, list[str]]:
             hooks["blanket"].append(art["num"])
         if DELEGATION_RE.search(t):
             hooks["delegation"].append(art["num"])
-        if STATUTE_SENSITIVE_RE.search(t) and re.search(r"Daten|Personendaten|Informationen", t):
+        if STATUTE_SENSITIVE_RE.search(t) and re.search(r"Daten|Personendaten|Informationen", t, re.IGNORECASE):
             hooks["sensitive"].append(art["num"])
     return hooks
 
@@ -210,7 +216,7 @@ def incorporated_statutes(doc: dict, docs: dict[str, dict], abbrs: dict[str, str
                     out.add(s)
             for tok in re.findall(r"\b[A-ZÄÖÜ][A-Za-zÄÖÜäöü-]*[A-ZÄÖÜ]\b", sent):
                 s = abbrs.get(tok)
-                if s and s != doc.get("sr"):
+                if s and s != doc.get("sr") and s != "101":
                     out.add(s)
     return out
 
@@ -297,14 +303,22 @@ def pointer_targets(span: str, statute_cits: list[dict]) -> list[dict]:
     coordinated with it ("nach Art. 50 XG und Art. 51 XG", "nach Artikel 50 und 51 XG"). A later
     citation joined by anything else describes the conduct ("bestraft nach Art. 50 XG bei Verletzung
     von Art. 9 XG", "..., wenn er gegen Art. 9 XG verstösst") and is left out."""
-    found = sorted(((span.index(c["raw"]), c) for c in statute_cits if c.get("raw") and c["raw"] in span),
-                   key=lambda x: x[0])
+    found: list[tuple[int, dict]] = []
+    for c in statute_cits:
+        raw = c.get("raw")
+        if not raw:
+            continue
+        m = re.search(rf"(?<!\w){re.escape(raw)}(?!\w)", span)
+        if m:
+            found.append((m.start(), c))
+    found.sort(key=lambda x: x[0])
     out: list[dict] = []
     end = None
     for pos, c in found:
         if end is not None and not (pos <= end or COORD_GAP_RE.fullmatch(span[end:pos])):
             break
         out.extend(expand_coordinated(c))
+        out.extend({**c, "dst_art": n, "dst_sub": ""} for n in c.get("list_arts", []) if n != str(c.get("dst_art")))
         out.extend({**c, "dst_art": n, "dst_sub": ""} for n in range_articles(c) if n != str(c.get("dst_art")))
         end = max(end or 0, pos + len(c["raw"]))
     return out
@@ -330,7 +344,14 @@ def criminal_penal_sentences(text: str, heading: str = "") -> list[str]:
         # only a bare list item ("Busse bis zu 3000 Franken") takes its meaning from a lead-in; a
         # complete penal clause ("... wird bestraft, wer ...") stands on its own, even after a list
         if not STANDALONE_PENAL_RE.search(s):
-            lead = next((p for p in reversed(sents[:i]) if ":" in p), "")
+            lead = ""
+            for p in reversed(sents[:i]):
+                ps = p.rstrip()
+                if ps.endswith(":"):
+                    lead = p
+                    break
+                if ps.endswith("."):
+                    break
             if NON_CRIMINAL_RE.search(lead):
                 continue
         out.append(s)
@@ -351,7 +372,8 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
     sentences = criminal_penal_sentences(text, art.get("heading", ""))
     if sentences:
         statute_cits = [c for c in art.get("citations", [])
-                        if c.get("dst_sr") in docs and is_formal_statute(docs[c["dst_sr"]]) and not c.get("hist_as")]
+                        if c.get("dst_sr") in docs and c.get("dst_art")
+                        and is_formal_statute(docs[c["dst_sr"]]) and not c.get("hist_as")]
         pointer_hits: list[dict] = []
         own_penalty = False
         for s in sentences:
@@ -412,7 +434,7 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
     sens = sensitive_mentions(text)
     if sens and PROCESS_RE.search(text):
         stat_parents = set(parents) - {"101"}
-        reach = stat_parents | {i for s in stat_parents for i in incorporated.get(s, ())}
+        reach = (stat_parents | {i for s in stat_parents for i in incorporated.get(s, ())}) - {"101"}
         sens_parents = {s: hooks[s]["sensitive"] for s in sorted(reach) if hooks[s]["sensitive"]}
         if not sens_parents:
             m = sens[0]
@@ -422,7 +444,7 @@ def check_ordinance_article(doc: dict, art: dict, docs: dict[str, dict], lookups
                                    if stat_parents else
                                    "Provides for processing sensitive personal data and no federal statutory parent could be resolved from its Ingress, directly or through parent ordinances."),
                         "quote": text[max(0, m.start() - 200):m.end() + 200],
-                        "parents": sorted(parents),
+                        "parents": sorted(stat_parents),
                         "ingress": doc.get("preamble_text", "")[:400]})
     return out
 
@@ -475,7 +497,7 @@ def merge_reviews(cands: list[dict], reviews: list[dict]) -> list[dict]:
         r = by_key.get(review_key(c))
         if r:
             c["review"] = r["verdict"]
-            c["significance"] = r["significance"]
+            c["significance"] = r.get("significance")
             c["review_note"] = r["note"]
             c["rechecked"] = bool(r.get("rechecked"))
         else:
@@ -520,11 +542,24 @@ def main() -> None:
         "by_review": dict(Counter(c["review"] for c in cands)),
         "candidates": cands,
     }
-    # write to a temporary file and swap it in, so an interrupted run never leaves a partial report
+    # write to a unique temporary file and swap it in, so an interrupted or concurrent run never leaves a partial report
     out = Path(args.out)
-    tmp = out.with_suffix(out.suffix + ".tmp")
-    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        mode = stat.S_IMODE(os.stat(out).st_mode)
+    except FileNotFoundError:
+        umask = os.umask(0)
+        os.umask(umask)
+        mode = 0o666 & ~umask
+    fd, tmp = tempfile.mkstemp(dir=out.parent, prefix=out.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        os.chmod(tmp, mode)
+        os.replace(tmp, out)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     print(f"legal_basis: {len(cands)} candidates {report['by_kind']} reviews {report['by_review']}")
 
 
