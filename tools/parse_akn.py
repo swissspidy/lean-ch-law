@@ -358,9 +358,7 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
 
 
 VALID_SUB_NUM_RE = re.compile(
-    r"^(?:\d+(?:[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)?|"
-    r"bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)?|"
-    r"[a-z](?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)?)$"
+    rf"^(?:\d+(?:[a-z]{_LATIN_ORD_FULL}?|{_LATIN_ORD_FULL})?|[a-z]{_LATIN_ORD_FULL}?)$"
 )
 
 
@@ -377,10 +375,10 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
     # Strip French/Italian ordinals: 1er, 1ère, 1re, 1o, 1°, 2e, 2ème, 3e -> 1, 2, 3 (fixes #3)
     s = re.sub(r"^(\d+)(?:er|ère|re|ème|e|o|°)$", r"\1", s, flags=re.IGNORECASE)
     # Normalize "2. a" / "2. b" sub-numbered items -> "2a" / "2b"
-    s = re.sub(r"^(\d+)\.\s*([a-z](?:bis|ter|quater)?)$", r"\1\2", s, flags=re.IGNORECASE)
+    s = re.sub(rf"^(\d+)\.\s*([a-z]{_LATIN_ORD_FULL}?)$", r"\1\2", s, flags=re.IGNORECASE)
     # Normalize dotted/spaced Latin suffixes like "a.bis" or "1 bis" -> "abis", "1bis"
-    s = re.sub(r"(\w)\.(bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
-    s = re.sub(r"(\w)\s+(bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)\b", r"\1\2", s, flags=re.IGNORECASE)
+    s = re.sub(rf"(\w)\.({_LATIN_ORD_FULL})\b", r"\1\2", s, flags=re.IGNORECASE)
+    s = re.sub(rf"(\w)\s+({_LATIN_ORD_FULL})\b", r"\1\2", s, flags=re.IGNORECASE)
     # Expand joint-repeal / range labels like "1. und 2.", "2 und 3", "1 à 4", "2 et 3", "1 e 2"
     m_joint = re.fullmatch(r"(\d+)\.?\s*(?:und|et|e|à|a|bis|–|—|-)\s*(\d+)\.?", s, flags=re.IGNORECASE)
     if m_joint:
@@ -394,7 +392,7 @@ def norm_sub_num(raw_num: str, eid_part: str) -> list[str]:
         if ord(c1) <= ord(c2) and ord(c2) - ord(c1) <= 15:
             return [chr(c) for c in range(ord(c1), ord(c2) + 1)]
     # Expand joint-repeal labels with Latin ordinal suffixes ("1bis und 1ter", "7bis et 7ter", "5 e 5bis", "abis und ater")
-    _lat_sfx = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)"
+    _lat_sfx = _LATIN_ORD_FULL
     m_lat_joint = re.fullmatch(
         rf"(?:(\d+(?:[a-z](?:{_lat_sfx})?|{_lat_sfx})?)\.?\s+(?:und|et|e)\s+(\d+(?:[a-z](?:{_lat_sfx})?|{_lat_sfx})?)\.?|"
         rf"([a-z](?:{_lat_sfx})?)\.?\s+(?:und|et|e)\s+([a-z](?:{_lat_sfx})?)\.?)",
@@ -565,7 +563,7 @@ def parse_blocklist_items(
                 item_txt, re.IGNORECASE,
             )
             # Latin-suffixed letters written 'a.bis …' or without the dot ('abis sulla vita', SR 641.10 Art. 6/7/22 IT)
-            _lat = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|undecies|duodecies|tredecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noviesdecies|decies)"
+            _lat = _LATIN_ORD_FULL
             lead_txt = re.sub(rf"^([a-z])\.({_lat})\b\.?\s*", r"\1\2. ", item_txt)
             lead_txt = re.sub(rf"^([a-z]{_lat})\s+(?=[a-zà-üA-ZÀ-Ü«])", r"\1. ", lead_txt)
             m_lead_num = re.match(r"^(\d{1,3})\.\s*(.*)", item_txt)
@@ -2324,7 +2322,7 @@ def parse_xml_file(xml_path: Path, sr: str, lang: str, abbr_to_sr: dict[str, str
                         ch0 = ch0[0]
                     if ch0.tag.split("}")[-1] == "sup":
                         sup_s = norm_ws("".join(ch0.itertext())).strip()
-                        if re.fullmatch(r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z])", sup_s, re.IGNORECASE):
+                        if re.fullmatch(rf"(?:{_LATIN_ORD_FULL}|[a-z])", sup_s, re.IGNORECASE):
                             raw_pr_num = f"{raw_pr_num.strip()}{sup_s.lower()}"
 
             # Only map unnumbered para_u1 -> "1" when it is the SOLE paragraph in its container

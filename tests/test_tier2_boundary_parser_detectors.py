@@ -553,3 +553,58 @@ def test_t2_group_b_parser_and_detector_fixes(tmp_path: Path):
     exp_years = [f["evidence"]["rule"] for f in faults if f["kind"] == "expired"]
     assert exp_years == ["expired_deadline:2025"]
 
+
+def test_t2_nonies_subdivision_roundtrip(tmp_path: Path):
+    import detect_faults as df
+    import parse_akn as pa
+    from helpers import make_akn_xml, make_article_xml, make_para_xml
+
+    # Subdivision normalization/validation matches the full suffix set captured by SUB_*_PAT / SELF_SUB_PATTERNS.
+    assert pa.VALID_SUB_NUM_RE.fullmatch("3nonies")
+    assert pa.VALID_SUB_NUM_RE.fullmatch("3novies")
+    assert pa.norm_sub_num("3 nonies", "") == ["3nonies"]
+    assert pa.norm_sub_num("a.nonies", "") == ["anonies"]
+    assert pa.norm_sub_num("2. anonies", "") == ["2anonies"]
+    assert pa.norm_sub_num("3nonies und 3decies", "") == ["3nonies", "3decies"]
+
+    art1 = make_article_xml(
+        "art_1",
+        "<b>Art. 1</b>",
+        body_xml=make_para_xml(
+            "art_1",
+            "1",
+            "Es gilt Artikel 5 Absatz 3nonies. Ferner gilt Artikel 5 Absatz 3novies. "
+            "Schliesslich gilt Artikel 5 Absatz 3decies.",
+        ),
+    )
+    art5 = make_article_xml(
+        "art_5",
+        "<b>Art. 5</b>",
+        body_xml=(
+            make_para_xml("art_5", "1", "Absatz 3nonies bleibt vorbehalten. Absatz 3novies bleibt ebenfalls vorbehalten.")
+            + make_para_xml("art_5", "3nonies", "Besondere Regelung.", para_eid="art_5/para_3_nonies")
+            + make_para_xml("art_5", "3novies", "Kontrollregelung.", para_eid="art_5/para_3_novies")
+            + make_para_xml("art_5", "4", "<sup>nonies</sup> Weitere Regelung.", para_eid="art_5/para_4_nonies")
+        ),
+    )
+    xp = tmp_path / "nonies.xml"
+    xp.write_text(make_akn_xml(articles_xml=art1 + art5, sr="900.3"), encoding="utf-8")
+    doc = pa.parse_xml_file(xp, "900.3", "de", {}, {})
+
+    art5_doc = next(a for a in doc["articles"] if a["num"] == "5")
+    assert art5_doc["parsed_subs"] is True
+    sub_paths = {p for p, st in art5_doc["subs"] if st == "inForce"}
+    assert {"1", "3nonies", "3novies", "4nonies"} <= sub_paths
+
+    catalog = {"active_by_sr": {"900.3": {}}, "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    faults: list[dict] = []
+    refs, _ = df.check_references({"900.3": doc}, {"900.3": df.build_art_lookup(doc)}, catalog, faults)
+
+    ref_targets = {(r["src_art"], r["dst_art"], r["dst_path"]) for r in refs}
+    assert ("1", "5", "3nonies") in ref_targets
+    assert ("1", "5", "3novies") in ref_targets
+    assert ("5", "5", "3nonies") in ref_targets
+    assert ("5", "5", "3novies") in ref_targets
+
+    missing = [(f["evidence"]["type"], f["evidence"]["path"]) for f in faults if f["kind"] == "danglingRef"]
+    assert missing == [("missingSub", "3decies")]
