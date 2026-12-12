@@ -187,6 +187,39 @@ def test_ledger_write_keeps_the_file_mode(tmp_path):
     assert fresh.stat().st_mode & 0o777 == cal._file_mode(tmp_path / "absent")  # 0666 less the umask
 
 
+def test_invalid_verdict_is_rejected(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cal, "RUNS_FILE", tmp_path / "runs.json")
+    answers = _answers(set())
+    answers[ITEMS[0]["id"]]["verdict"] = "maybe"
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps({"date": "2026-01-01", "reviewer": "test", "set_hash": HASH, "answers": answers}))
+    assert cal.score(run) == 2
+    assert not (tmp_path / "runs.json").exists()
+    assert "invalid verdict" in capsys.readouterr().err
+
+
+def test_quotes_fingerprint_handles_null_fields_and_keeps_existing_hash():
+    fp = cal.quotes_fingerprint({
+        "K01": {"verdict": "confirmed", "quotes": [{"lang": None, "sr": "101", "eid": None, "text": None}, "bad"]},
+        "K02": {"verdict": "false_positive", "quotes": None},
+        "K03": None,
+    })
+    assert isinstance(fp, str) and len(fp) == 16
+    committed = ROOT / "tools/calibration_run_2026-12-11.json"
+    if committed.exists():
+        run = json.loads(committed.read_text(encoding="utf-8"))
+        assert cal.quotes_fingerprint(run["answers"]) == "7cea6261ec90a7b0"
+
+
+def test_prompt_rejects_out_of_range_batch(monkeypatch, capsys):
+    for bad in (0, -1, cal.BATCHES + 1, 99):
+        with pytest.raises(ValueError):
+            cal.prompt(bad)
+    monkeypatch.setattr("sys.argv", ["calibration.py", "--prompt", "0"])
+    assert cal.main() == 2
+    assert "error:" in capsys.readouterr().err
+
+
 @pytest.mark.skipif(not (cal.PARSED / "de").exists(), reason="needs the parsed corpus (data/parsed)")
 def test_planted_findings_are_false_in_fedlex():
     """Re-derive each planted claim's refutation from the parsed corpus, so a Fedlex change cannot make it true."""
