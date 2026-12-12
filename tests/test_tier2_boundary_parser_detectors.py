@@ -621,6 +621,9 @@ def test_t2_expand_art_piece_mixed_and_latin():
     assert pa._expand_art_piece("48bis-48sexies") == ["48bis", "48ter", "48quater", "48quinquies", "48sexies"]
     assert pa._expand_art_piece("134sexies-134octies") == ["134sexies", "134septies", "134octies"]
     assert pa._expand_art_piece("48-48ter") == ["48", "48bis", "48ter"]
+    assert pa._expand_art_piece("10nonies-10decies") == ["10nonies", "10decies"]
+    assert pa._expand_art_piece("10duodecies-10tredecies") == ["10duodecies", "10tredecies"]
+    assert pa._expand_art_piece("10nonies-10novies") == ["10nonies", "10novies"]
     assert pa._expand_art_piece("48sexies-48bis") == ["48sexies-48bis"]
 
 

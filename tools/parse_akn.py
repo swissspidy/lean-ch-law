@@ -326,7 +326,14 @@ def _expand_art_piece(piece: str) -> list[str]:
         i1 = -1 if o1 is None else _LATIN_ORD_INDEX[o1]
         i2 = _LATIN_ORD_INDEX[o2]
         if i1 <= i2:
-            return ([base] if i1 < 0 else []) + [f"{base}{_LATIN_ORD_SEQ[i]}" for i in range(max(0, i1), i2 + 1)]
+            seq = [f"{base}{_LATIN_ORD_SEQ[i]}" for i in range(max(0, i1), i2 + 1)]
+            if i1 >= 0:
+                seq[0] = f"{base}{o1}"
+            if i1 == i2 and o1 != o2:
+                seq.append(f"{base}{o2}")
+            else:
+                seq[-1] = f"{base}{o2}"
+            return ([base] if i1 < 0 else []) + seq
     return [piece]
 
 
