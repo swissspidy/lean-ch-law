@@ -7,6 +7,7 @@ import datetime
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 import time
@@ -421,21 +422,25 @@ SELECT DISTINCT ?act ?dateApp ?xmlUrl WHERE {{
         "other_known_srs": other_known_srs,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    umask = os.umask(0)
-    os.umask(umask)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=out_path.parent, suffix=".tmp", delete=False) as fh:
-        tmp_cat = Path(fh.name)
-        try:
-            fh.write(json.dumps(catalog, ensure_ascii=False, indent=2))
-            os.chmod(fh.fileno(), 0o666 & ~umask)
-        except BaseException:
-            fh.close()
-            tmp_cat.unlink(missing_ok=True)
-            raise
     try:
+        st = os.stat(out_path)
+        if hasattr(os, "geteuid") and hasattr(os, "getegid") and st.st_uid == os.geteuid() and st.st_gid == os.getegid():
+            existing_mode: int | None = stat.S_IMODE(st.st_mode)
+        else:
+            existing_mode = None
+    except FileNotFoundError:
+        existing_mode = None
+    tmp_cat: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=out_path.parent, suffix=".tmp", delete=False) as fh:
+            tmp_cat = Path(fh.name)
+            fh.write(json.dumps(catalog, ensure_ascii=False, indent=2))
+        if existing_mode is not None:
+            os.chmod(tmp_cat, existing_mode)
         tmp_cat.replace(out_path)
     except BaseException:
-        tmp_cat.unlink(missing_ok=True)
+        if tmp_cat is not None:
+            tmp_cat.unlink(missing_ok=True)
         raise
     print("[4/4] Catalog saved:", out_path)
     print("      Stats:", json.dumps(catalog["stats"], indent=2))

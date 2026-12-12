@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -46,18 +47,29 @@ def run_lean(path: Path) -> tuple[bool | None, float, str]:
     """Run Lean on `path`. Returns (True, dt, msg) if accepted, (False, dt, msg) if rejected,
     or (None, dt, msg) if execution timed out without a compiler verdict."""
     t0 = time.time()
+    use_pg = os.name == "posix" and hasattr(os, "killpg")
+    proc = subprocess.Popen(
+        [LEAN_BIN, str(path)],
+        env=_lean_env(),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=use_pg,
+    )
     try:
-        proc = subprocess.run(
-            [LEAN_BIN, str(path)],
-            env=_lean_env(),
-            capture_output=True,
-            text=True,
-            timeout=120,
-        )
+        stdout, stderr = proc.communicate(timeout=120)
     except subprocess.TimeoutExpired:
+        if use_pg:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        else:
+            proc.kill()
+        proc.communicate()
         return (None, time.time() - t0, "timeout after 120s")
     dt = time.time() - t0
-    return (proc.returncode == 0, dt, (proc.stderr or proc.stdout)[:240])
+    return (proc.returncode == 0, dt, (stderr or stdout)[:240])
 
 
 def job_passed(ok: bool | None, expected: str) -> bool:

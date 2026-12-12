@@ -761,12 +761,27 @@ def test_mutate_test_timeout_fails_both_expectations(monkeypatch, tmp_path: Path
     import subprocess
     import mutate_test as mt
 
-    def _timeout(*a, **kw):
-        raise subprocess.TimeoutExpired(cmd="lean", timeout=120)
+    killed = []
 
-    monkeypatch.setattr(mt.subprocess, "run", _timeout)
+    class _FakeProc:
+        pid = 424242
+        returncode = None
+        def __init__(self, *a, **kw):
+            self.calls = 0
+        def communicate(self, timeout=None):
+            self.calls += 1
+            if self.calls == 1:
+                raise subprocess.TimeoutExpired(cmd="lean", timeout=120)
+            return ("", "")
+        def kill(self):
+            killed.append(("kill", self.pid))
+
+    monkeypatch.setattr(mt.subprocess, "Popen", _FakeProc)
+    if hasattr(mt.os, "killpg"):
+        monkeypatch.setattr(mt.os, "killpg", lambda pid, sig: killed.append(("killpg", pid)))
     ok, dt, err = mt.run_lean(tmp_path / "m.lean")
     assert ok is None and dt >= 0 and "timeout" in err
+    assert killed and killed[0][1] == 424242
     assert mt.job_passed(None, "pass") is False
     assert mt.job_passed(None, "reject") is False
     assert mt.job_passed(True, "pass") is True and mt.job_passed(False, "pass") is False
