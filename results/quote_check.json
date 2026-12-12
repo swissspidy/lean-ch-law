@@ -1,6 +1,6 @@
 {
-  "quotes": 329,
-  "verbatim": 326,
+  "quotes": 452,
+  "verbatim": 449,
   "marked": 3,
   "by_source": {
     "tools/featured_cases.json": {
@@ -23,12 +23,16 @@
     "tools/unused_delegations_reviews.json": {
       "quotes": 6,
       "verbatim": 6
+    },
+    "tools/llm_parity_reviews.json": {
+      "quotes": 123,
+      "verbatim": 123
     }
   },
-  "reviews": 649,
-  "reviews_with_quotes": 170,
-  "confirmed_substantive": 68,
-  "confirmed_substantive_with_quotes": 48,
+  "reviews": 692,
+  "reviews_with_quotes": 211,
+  "confirmed_substantive": 73,
+  "confirmed_substantive_with_quotes": 53,
   "confirmed_substantive_in_verified_case": 20,
   "failed": [],
   "errors": []

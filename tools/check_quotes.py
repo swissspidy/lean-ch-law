@@ -51,7 +51,12 @@ DATA = ROOT / "data"
 LANGS = ("de", "fr", "it")
 VERSIONS = (("live", DATA / "xml"), ("upcoming", DATA / "xml_future"))
 CATALOG_ROLE = {"live": ("live", "xml"), "upcoming": ("future", "future_xml")}
-REVIEW_FILES = ("tools/hand_reviews.json", "tools/legal_basis_reviews.json", "tools/unused_delegations_reviews.json")
+REVIEW_FILES = (
+    "tools/hand_reviews.json",
+    "tools/legal_basis_reviews.json",
+    "tools/unused_delegations_reviews.json",
+    "tools/llm_parity_reviews.json",
+)
 FEATURED_FILE = "tools/featured_cases.json"
 RESULT_FILE = ROOT / "results" / "quote_check.json"
 
