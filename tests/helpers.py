@@ -26,7 +26,10 @@ TOOLS_DIR = REPO_ROOT / "tools"
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
 
 _lean_env = os.environ.get("LEAN_BIN") or "lean"
-LEAN_BIN = Path(shutil.which(_lean_env) or _lean_env)
+_lean_found = shutil.which(_lean_env)
+LEAN_BIN = Path(os.path.abspath(_lean_found)) if _lean_found else (
+    Path(os.path.abspath(_lean_env)) if Path(_lean_env).exists() else Path(_lean_env)
+)
 LEAN_LIB_PATH = REPO_ROOT / ".lake" / "build" / "lib" / "lean"
 
 AKN_NS = "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"

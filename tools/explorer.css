@@ -419,6 +419,7 @@
 }
 
 /* Small explanatory text inside the panels is set in the serif: give it a readable size.
-   Unlayered (with zero specificity via :where), after the utilities, so it wins over `text-xs`
-   while staying easy to override. Tables keep the compact sans. */
-:where(.tab-panel .text-xs:not(table, table *)) { font-size: 0.8125rem; line-height: 1.55; }
+   Unlayered after the base utilities with (0,1,0) specificity (one class outside :where), so it
+   wins over `.text-xs` while letting later responsive utilities like `sm:text-sm` override it.
+   Tables keep the compact sans. */
+:where(.tab-panel) .text-xs:where(:not(table, table *)) { font-size: 0.8125rem; line-height: 1.55; }
