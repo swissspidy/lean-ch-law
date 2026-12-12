@@ -732,11 +732,20 @@ def test_checker_regex_and_status_hardening(tmp_path):
     assert cf.DE.link_re.match(" bzw. Art. 2")
     assert cf.DE.link_re.match(" i. V. m. Art. 2")
     assert cf.DE.link_re.match(" ff. des Gesetzes")
-    # amending_clause_re handles ordinal/dotted dates without crossing sentence ends.
+    # amending_clause_re handles ordinal/dotted dates without crossing sentence ends (incl. after a year).
     assert cf.DE.amending_clause_re.search("Änderung des Bundesgesetzes vom 1. Januar 2000")
     assert cf.DE.amending_clause_re.search("Änderung der Verordnung vom 01.01.2020")
     assert not cf.DE.amending_clause_re.search("Änderung des Gesetzes. Das Gesetz vom 1. Januar 2000")
+    assert not cf.DE.amending_clause_re.search(
+        "Änderung des Testgesetzes vom 1. Januar 2020. Das Bundesgesetz vom 1. Januar 1990")
+    assert not cf.DE.amending_clause_re.search(
+        "Änderung der Verordnung vom 01.01.2020. Das Bundesgesetz vom 01.01.1990")
     assert cf.FR.amending_clause_re.search("portant révision de la LAI, du 22.03.1991")
+    assert not cf.FR.amending_clause_re.search(
+        "portant révision de la LAI, du 22.03.1991. La loi fédérale du 01.01.1990")
+    assert cf.IT.amending_clause_re.search("che modifica la legge del 22.03.1991")
+    assert not cf.IT.amending_clause_re.search(
+        "che modifica la legge del 22.03.1991. La legge federale del 01.01.1990")
     # NOT_ACT_DATE_RE does not swallow Revisionsaufsichtsbehörde; dotted dates respect amending_act_re.
     assert cf.title_date("Verordnung der Eidgenössischen Revisionsaufsichtsbehörde vom 14. November 2008") == (2008, 11, 14)
     assert cf.act_dates("Bundesgesetz vom 18.12.1987 über die Revision des TestG") == []

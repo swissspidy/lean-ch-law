@@ -270,11 +270,12 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
         sn = a["systematic_number"]
         stem = safe_name(sn)
         meta_path, raw_path = out / f"{stem}.meta.json", out / f"{stem}.json"
-        keep.extend((meta_path.name, raw_path.name))
+        keep.append(meta_path.name)
         old = read_meta(meta_path)
         want_vid = a.get("structured_document_id")
         if (old and raw_path.exists() and old.get("platform") == "lexwork"
                 and want_vid is not None and old.get("version") == want_vid):
+            keep.append(raw_path.name)
             stats["cached"] += 1
             continue
         url = f"https://{host}/api/de/texts_of_law/{urllib.parse.quote(sn, safe='')}/show_as_json"
@@ -288,8 +289,11 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
             write_json(meta_path, {"platform": "lexwork", "canton": canton, "sn": sn, "title": a.get("title", ""),
                                    "lang": "de", "url": url, "raw": raw_path.name,
                                    "version": got, "fetched_at": now_iso()})
+            keep.append(raw_path.name)
             stats["fetched"] += 1
         except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead, ValueError) as e:
+            if meta_path.exists() and old and isinstance(old.get("raw"), str) and Path(old["raw"]).name == old["raw"]:
+                keep.append(old["raw"])
             stats["failed"].append([sn, str(e)[:200]])
     return keep
 
@@ -350,7 +354,7 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
         for a in acts:
             stem = safe_name(a["sn"])
             meta_path, raw_path = out / f"{stem}.meta.json", out / f"{stem}{ext}"
-            keep.extend((meta_path.name, raw_path.name))
+            keep.append(meta_path.name)
             old = read_meta(meta_path)
             try:
                 version, extra = None, {}
@@ -361,6 +365,7 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
                     url = source_url(canton, platform, a, lang)
                 if (old and raw_path.exists() and old.get("platform") == platform and
                         (old.get("version") == version if version is not None else not refresh)):
+                    keep.append(raw_path.name)
                     stats["cached"] += 1
                     continue
                 data = http.get(url)
@@ -372,8 +377,11 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
                 meta_path.unlink(missing_ok=True)  # until the new sidecar is written, the body is not a cache hit
                 write_atomic(raw_path, data)
                 write_json(meta_path, meta)
+                keep.append(raw_path.name)
                 stats["fetched"] += 1
             except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead, ValueError, KeyError) as e:
+                if meta_path.exists() and old and isinstance(old.get("raw"), str) and Path(old["raw"]).name == old["raw"]:
+                    keep.append(old["raw"])
                 stats["failed"].append([a["sn"], str(e)[:200]])
     # acts no longer listed (or left over from a different platform extension) must not linger
     if limit is None:

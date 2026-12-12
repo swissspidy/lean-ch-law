@@ -994,3 +994,45 @@ def test_fetch_cantonal_other_url_encoding_and_vd_validation(tmp_path):
     assert stats["complete"] is True
     assert (be_dir / "1.1.json").exists() and not (be_dir / "1.1.pdf").exists()
     assert (be_dir / "stray_dir").is_dir()
+
+
+def test_fetch_canton_keeps_old_format_body_on_failed_replacement(tmp_path, monkeypatch):
+    class _FailingHttp(_FakeHttp):
+        def get(self, url, accept=None):
+            v = self._find(url)
+            if isinstance(v, Exception):
+                raise v
+            return v if isinstance(v, bytes) else json.dumps(v).encode()
+
+        def json(self, url):
+            v = self._find(url)
+            if isinstance(v, Exception):
+                raise v
+            return v
+
+    # 1) Cached LexFind PDF must survive a failed LexWork JSON replacement.
+    be_dir = tmp_path / "BE"
+    be_dir.mkdir()
+    (be_dir / "1.1.pdf").write_bytes(b"%PDF-cached")
+    (be_dir / "1.1.meta.json").write_text(json.dumps({
+        "platform": "lexfind_pdf", "canton": "BE", "sn": "1.1", "raw": "1.1.pdf", "version": None,
+    }))
+    index = {"1": [{"systematic_number": "1.1", "title": "T", "structured_document_id": 7}]}
+    http_lw_fail = _FailingHttp({"lightweight_index": index, "show_as_json": TimeoutError("boom")})
+    stats = fco.fetch_canton(http_lw_fail, "BE", tmp_path, None, False)
+    assert stats["complete"] is False and len(stats["failed"]) == 1
+    assert (be_dir / "1.1.pdf").read_bytes() == b"%PDF-cached"
+    assert json.loads((be_dir / "1.1.meta.json").read_text())["raw"] == "1.1.pdf"
+
+    # 2) Cached LexWork JSON must survive a failed LexFind PDF fallback replacement.
+    (be_dir / "1.1.pdf").unlink()
+    (be_dir / "1.1.json").write_bytes(b'{"cached":true}')
+    (be_dir / "1.1.meta.json").write_text(json.dumps({
+        "platform": "lexwork", "canton": "BE", "sn": "1.1", "raw": "1.1.json", "version": 7,
+    }))
+    monkeypatch.setattr(fco, "lexfind_list", lambda _http, _c: [{"sn": "1.1", "title": "T", "lexfind_id": 42}])
+    http_pdf_fail = _FailingHttp({"lightweight_index": ConnectionError("reset"), "/tol/42/": TimeoutError("boom")})
+    stats2 = fco.fetch_canton(http_pdf_fail, "BE", tmp_path, None, False)
+    assert stats2["complete"] is False and stats2["platform"] == "lexfind_pdf" and len(stats2["failed"]) == 1
+    assert (be_dir / "1.1.json").read_bytes() == b'{"cached":true}'
+    assert json.loads((be_dir / "1.1.meta.json").read_text())["raw"] == "1.1.json"

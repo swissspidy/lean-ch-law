@@ -172,6 +172,13 @@ class Grammar:
     amending_clause_re: re.Pattern = re.compile(r"(?!)")
 
 
+def _amending_clause_tail(months) -> str:
+    # Allow dots inside dotted dates/SR numbers ('01.01.2020') and ordinal day dots before a month
+    # name ('1. Januar'), without crossing a sentence-ending period after a year ('2020.').
+    m = "|".join(months)
+    return rf"(?:[^.;⟦]|(?<=\d)\.(?=\d)|(?<!\d{{3}})(?<=\d)\.(?=\s*(?:{m})\b))*$"
+
+
 DE = Grammar(GROUP_RE, ITEM_RE, SUB_PART_RE, re.compile(r"Art\.\s*$"), "Ziff", CONNECTOR_GAP_RE,
              OTHER_INSTRUMENT_RE, OUTSIDE_MAIN_RE, ACK_RE, DATE_RE, MONTHS, DATE_DOTTED_RE, NOT_ACT_DATE_RE,
              AMENDING_ACT_RE, ACT_WORD_RE, TITLE_EXPANSION_RE, re.compile(r"^Art"),
@@ -184,7 +191,8 @@ DE = Grammar(GROUP_RE, ITEM_RE, SUB_PART_RE, re.compile(r"Art\.\s*$"), "Ziff", C
                                          r"\b[^.;⟦]{0,90}$"),
              nested_date_re=re.compile(r"\b(?:zum|zur|betreffend)\b[^.;]*?(?:[Aa]bkommen\w*|Übereinkommen\w*|Konvention\w*|"
                                        r"Vertrag\w*)\s*$|\b(?:geändert|abgeändert)\s+(?:durch|mit)\b[^.;]*$"),
-             amending_clause_re=re.compile(r"\b(?:Änderung|Revision|Teilrevision)\s+(?:des|der)\b(?:[^.;⟦]|(?<=\d)\.)*$"))
+             amending_clause_re=re.compile(r"\b(?:Änderung|Revision|Teilrevision)\s+(?:des|der)\b" +
+                                           _amending_clause_tail(MONTHS)))
 
 
 def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, gap_words: str, other: str,
@@ -238,7 +246,7 @@ def _romance_grammar(art: str, sub: str, cut: str, range_word: str, conn: str, g
         implementing_tail_re=re.compile(rf"\b(?:{implementing})\s+(?:l['’]|la\s+|le\s+|il\s+)?[{upper}][\w-]*[{upper}][\w-]*\s*$"),
         cantonal_date_re=re.compile(rf"(?:{cantonal_date})\b[^.;⟦]{{0,90}}$", re.I),
         nested_date_re=re.compile(nested_date),
-        amending_clause_re=re.compile(amending_clause, re.I),
+        amending_clause_re=re.compile(amending_clause + _amending_clause_tail(months), re.I),
     )
 
 
@@ -267,7 +275,7 @@ FR = _romance_grammar(
                   r"arrêté\s+du\s+Grand\s+Conseil|arrêté\s+du\s+Conseil\s+d['’]État",
     nested_date=r"\b(?:concernant|relative?\s+à|relatif\s+à)\b[^.;]*?\b(?:convention|accord|traité)\b[^.;]*$|"
                 r"\bmodifiée?s?\s+par\b[^.;]*$",
-    amending_clause=r"\b(?:modifiant|amendant|portant\s+(?:révision|modification))\b(?:[^.;⟦]|(?<=\d)\.)*$",
+    amending_clause=r"\b(?:modifiant|amendant|portant\s+(?:révision|modification))\b",
 )
 IT = _romance_grammar(
     art=r"[Aa]rt(?:icol[oi]|t?\.)",
@@ -291,7 +299,7 @@ IT = _romance_grammar(
     cantonal_date=r"regolamento\s+di\s+applicazione|legge\s+di\s+applicazione|decreto|commissione|rapporto|messaggio",
     nested_date=r"\b(?:concernente|relativ[ao])\b[^.;]*?\b(?:convenzione|accordo|trattato)\b[^.;]*$|"
                 r"\bmodificat[ao]\s+da(?:lla)?\b[^.;]*$",
-    amending_clause=r"\b(?:che\s+modifica|recante\s+modifica|modificante)\b(?:[^.;⟦]|(?<=\d)\.)*$",
+    amending_clause=r"\b(?:che\s+modifica|recante\s+modifica|modificante)\b",
 )
 GRAMMARS = {"de": DE, "fr": FR, "it": IT}
 
