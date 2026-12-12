@@ -37,10 +37,8 @@ from __future__ import annotations
 import argparse
 import functools
 import json
-import os
 import re
 import sys
-import tempfile
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -491,23 +489,14 @@ def harvest(apply: bool) -> int:
         if changed:  # keep each file's layout (indent 1, with or without a final newline)
             target = ROOT / path
             text = json.dumps(reviews, ensure_ascii=False, indent=1) + ("\n" if original.endswith("\n") else "")
-            # a staging file of this run's own, published with an atomic replace: an interrupted or concurrent write
-            # never leaves a half-written file in place
-            fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=target.name + ".", suffix=".tmp")
-            try:
-                with os.fdopen(fd, "w", encoding="utf-8") as f:
-                    f.write(text)
-                # checked last, right before the replace: a save made while harvesting is kept, not overwritten
-                # (a save in the instant between this read and the replace is not caught: one writer at a time)
-                if target.read_text(encoding="utf-8") != original:
-                    conflicts.append(path)
-                    os.unlink(tmp)
-                    continue
-                os.replace(tmp, target)
-            except BaseException:
-                if os.path.exists(tmp):
-                    os.unlink(tmp)
-                raise
+            # checked right before writing: a save made while harvesting is kept, not overwritten (a save in the
+            # instant between this read and the write is not caught: one writer at a time). The file is rewritten in
+            # place, so it keeps its owner, group, mode and ACLs; the review files are tracked in git, which restores
+            # one left half-written by an interrupted run
+            if target.read_text(encoding="utf-8") != original:
+                conflicts.append(path)
+                continue
+            target.write_text(text, encoding="utf-8")
     print(f"{found_total} note fragments located verbatim, {missed_total} not (translations, glosses or misquotes)")
     for path in conflicts:
         print(f"  NOT WRITTEN: {path} changed while harvesting; run --harvest --apply again", file=sys.stderr)

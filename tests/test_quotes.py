@@ -293,23 +293,25 @@ def test_harvest_apply_does_not_overwrite_a_file_edited_meanwhile(tiny_corpus, m
     assert cq.harvest(apply=True) == 1
     assert path.read_text(encoding="utf-8") == edited
     assert "NOT WRITTEN: r.json changed while harvesting" in capsys.readouterr().err
-    assert not list(tiny_corpus.glob("r.json*.tmp"))  # its staging file is removed
 
 
 @pytest.mark.corpus_free
-def test_harvest_apply_stages_in_a_file_of_its_own(tiny_corpus, monkeypatch):
-    """Each run writes its own staging file, so two runs never publish each other's half-written output."""
+def test_harvest_apply_rewrites_the_review_file_in_place(tiny_corpus, monkeypatch):
+    """The same file is rewritten, not replaced: it keeps its inode and so its owner, group, mode and ACLs."""
     reviews = [{"scope": "live", "kind": "k", "site": "SR 999.1 Art. 1", "verdict": "confirmed",
                 "significance": "minor", "note": "DE says 'Die Gebühr beträgt 40 Franken'."}]
     path = tiny_corpus / "r.json"
     path.write_text(json.dumps(reviews, ensure_ascii=False, indent=1), encoding="utf-8")
-    (tiny_corpus / "r.json.tmp").write_text("another run's half-written output", encoding="utf-8")
+    path.chmod(0o640)
+    before = path.stat()
     monkeypatch.setattr(cq, "ROOT", tiny_corpus)
     monkeypatch.setattr(cq, "REVIEW_FILES", ("r.json",))
     assert cq.harvest(apply=True) == 0
     assert json.loads(path.read_text(encoding="utf-8"))[0]["quotes"]
-    assert (tiny_corpus / "r.json.tmp").read_text(encoding="utf-8") == "another run's half-written output"
-    assert [f.name for f in tiny_corpus.glob("r.json*.tmp")] == ["r.json.tmp"]
+    after = path.stat()
+    assert (after.st_ino, after.st_uid, after.st_gid, after.st_mode) == \
+        (before.st_ino, before.st_uid, before.st_gid, before.st_mode)
+    assert [f.name for f in tiny_corpus.iterdir() if f.name.startswith("r.json")] == ["r.json"]  # no staging file
 
 
 def test_all_quotes_are_verbatim_fedlex_text():
