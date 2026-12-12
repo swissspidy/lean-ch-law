@@ -38,9 +38,14 @@ HISTORICAL_CTX_RE = re.compile(
     re.IGNORECASE,
 )
 
+_LATIN_ORD_FULL = (
+    r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+    r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)"
+)
+
 DEADLINE_RE_DE = re.compile(
     r"\b(bis(?:\s+spätestens)?\s+(?:zum|am)|spätestens\s+(?:bis\s+)?(?:zum|am)|längstens\s+bis(?:\s+(?:zum|am))?)\s+"
-    r"(\d{1,2})\.\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(19\d\d|20[01]\d|202[0-4])\b",
+    r"(\d{1,2})\.\s*(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(19\d\d|20\d\d)\b",
     re.IGNORECASE,
 )
 
@@ -682,7 +687,7 @@ def check_references(
                         # Skip publication-by-reference stub acts with 0 XML articles (e.g. VRHB, SNF, VR-METAS; D-C3)
                         if not target_doc.get("articles"):
                             continue
-                        if not re.fullmatch(r"\d+(?:\.\d+)?(?:[a-z]{1,2}|bis|ter|quater)?", dst_art_num):
+                        if not re.fullmatch(rf"\d+(?:\.\d+)?(?:[a-z]{_LATIN_ORD_FULL}?|{_LATIN_ORD_FULL}|[a-z]{{1,2}})?", dst_art_num):
                             continue
                         if cit.get("hist_as") or cites_old_constitution(doc, dst_sr, a, dst_art_num, dst_sub):
                             continue
@@ -886,7 +891,7 @@ def check_references(
                         "dst_path": exact_dst_path,
                         "dst_idx": dst_idx,
                     })
-                dst_art_key = f"{dst_sr}:{dst_art['num']}"
+                dst_art_key = f"{dst_sr}:{dst_part}:{dst_art['num']}" if dst_part else f"{dst_sr}:{dst_art['num']}"
                 if src_art_key != dst_art_key:
                     art_edges[src_art_key].add(dst_art_key)
 
@@ -3211,8 +3216,12 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
             # 4. Expired dated deadlines worded as live obligations (skip transitional/SchlT/intertemporal provisions,
             #    historical schedules, reference periods, continuations, conditionals & past relative clauses; fixes Issues #7 & #20)
             if not is_trans and not TRANSITIONAL_TEXT_RE.search(a.get("heading", "") + " " + txt[:350]):
+                _ref_str = (catalog.get("ref_date") or "")[:4]
+                ref_year = int(_ref_str) if _ref_str.isdigit() else 2025
                 for m in DEADLINE_RE_DE.finditer(txt):
                     year = int(m.group(4))
+                    if year >= ref_year:
+                        continue
                     ctx = txt[max(0, m.start() - 100): min(len(txt), m.end() + 120)]
                     # Extract the containing sentence around the match without chopping at date periods ('31.')
                     m_sl = list(re.finditer(r"(?<!\d)\.(?:\s|$)", txt[:m.start()]))

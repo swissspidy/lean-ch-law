@@ -8,7 +8,7 @@
   "introduced_faults_count": 49,
   "excluded_sunsetting_callers": 10,
   "excluded_transitional_savings": 2,
-  "resolved_faults_count": 32,
+  "resolved_faults_count": 33,
   "introduced_by_kind": {
     "brokenIngress": 4,
     "danglingRef": 10,
@@ -25,7 +25,7 @@
   "resolved_by_kind": {
     "danglingRef": 3,
     "labelMarkupDefect": 11,
-    "refToInactive": 10,
+    "refToInactive": 11,
     "refToRepealedAct": 2,
     "trilingualArtMissing": 1,
     "trilingualRefMismatch": 2,
@@ -1144,6 +1144,17 @@
       "detail": "Cites 'Artikel 663bbis und 663c Absatz 3 OR' -> SR 220 Art. 663bbis, which is repealed.",
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/123/de#art_6_a"
+    },
+    {
+      "kind": "refToInactive",
+      "family": "reference",
+      "sr": "172.220.111.3",
+      "abbr": "BPV",
+      "site": "SR 172.220.111.3 Art. 88dter",
+      "art_eid": "art_88_d_ter",
+      "detail": "Cites 'Art. 33 BVG' -> SR 831.40 Art. 33, which is repealed.",
+      "future_date": "2027-01-01",
+      "fedlex": "https://www.fedlex.admin.ch/eli/cc/2001/319/de#art_88_d_ter"
     },
     {
       "kind": "refToInactive",
@@ -8923,7 +8934,7 @@
       }
     ]
   },
-  "elapsed_sec": 61.75,
+  "elapsed_sec": 165.23,
   "introduced_by_review": {
     "confirmed": 37,
     "known": 0,

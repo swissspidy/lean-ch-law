@@ -11,6 +11,7 @@ import ChLaw.Acts.Sr78
 namespace ChLaw.Refs.Sr78_1
 
 def refs_0 : List Ref := [
+  { src := { art := ChLaw.Acts.Sr78.a_784_401_27, path := "5", idx := some 21 }, dst := { art := ChLaw.Acts.Sr78.a_784_40_41, path := "2", idx := some 1 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_28, path := "2", idx := some 1 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_28, path := "1", idx := some 0 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_28, path := "3/b", idx := some 4 }, dst := { art := ChLaw.Acts.Sr78.a_784_40_92, path := "4", idx := some 5 } },
   { src := { art := ChLaw.Acts.Sr78.a_784_401_28, path := "4", idx := some 6 }, dst := { art := ChLaw.Acts.Sr78.a_784_401_28, path := "3", idx := some 2 } },

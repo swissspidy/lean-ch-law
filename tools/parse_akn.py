@@ -308,7 +308,17 @@ def _expand_art_piece(piece: str) -> list[str]:
         n, c1, c2 = m2.group(1), m2.group(2), m2.group(3)
         if ord(c1) <= ord(c2):
             return [f"{n}{chr(c)}" for c in range(ord(c1), ord(c2) + 1)]
+    m3 = re.fullmatch(r"(\d+)-\1([a-z])", piece)
+    if m3:
+        n, c2 = m3.group(1), m3.group(2)
+        return [n] + [f"{n}{chr(c)}" for c in range(ord("a"), ord(c2) + 1)]
     return [piece]
+
+
+_LATIN_ORD_FULL = (
+    r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+    r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)"
+)
 
 
 def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
@@ -322,7 +332,7 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
     # Remove spaces between number and letter/latin suffix: "10 a" -> "10a", "10 bis" -> "10bis"
     # Never glue FR/IT conjunctions 'et'/'e'/'a'/'à' when followed by another article number ("62 et 63", "62 e 63")
     s = re.sub(
-        r"(\d+)\s+(?!(?:et|e|a|à)\s+\d)([a-z]{1,2}|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)\b",
+        rf"(\d+)\s+(?!(?:et|e|a|à)\s+\d)([a-z]{{1,2}}|{_LATIN_ORD_FULL})\b",
         r"\1\2",
         s,
         flags=re.IGNORECASE,
@@ -330,7 +340,7 @@ def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
     # Normalize dashes (including Unicode minus U+2212 and figure dash U+2012)
     s = s.replace("–", "-").replace("—", "-").replace("\u2212", "-").replace("\u2012", "-").replace("\u2011", "-").replace(" - ", "-")
     # Detect compound article lists joined by 'und' / 'et' / 'e' / ',' ("33 und 34", "62 et 63", "62 e 63", "82b und 82c", "1, 2 und 3")
-    _lat_all = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)"
+    _lat_all = _LATIN_ORD_FULL
     art_tok = rf"\d+(?:[a-z](?:{_lat_all})?|{_lat_all})?(?:-\d+(?:[a-z](?:{_lat_all})?|{_lat_all})?|-[a-z])?"
     compound_expanded: list[str] = []
     if re.fullmatch(rf"{art_tok}(?:\s*(?:,|\bund\b|\bet\b|\be\b)\s*{art_tok})+", s, re.IGNORECASE) and re.search(r"(?:,|\b(?:und|et|e)\b)", s, re.IGNORECASE):
@@ -612,8 +622,11 @@ def parse_blocklist_items(
 # Citation regexes (DE, FR, IT)
 # Support Swiss complex suffixes (10a, 10bis, 66abis, 80dnovies) AND dotted ordinance numbers (3.01, 16.03a; #15).
 # Guard spaced 'bis' so German preposition "Artikel 26 bis auf 15 Stunden" / "Artikel 14 bis zum 1. Februar" is NEVER read as 'bis' suffix (#18.3).
-LATIN_ORD = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)"
-LATIN_ORD_NON_BIS = r"(?:ter|quater|quinquies|sexies|septies|octies|novies|decies|undecies|duodecies)"
+LATIN_ORD = _LATIN_ORD_FULL
+LATIN_ORD_NON_BIS = (
+    r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+    r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|ter)"
+)
 _BIS_PREP_FOLLOW = (
     r"(?!\s+(?:(?:zum|zur|auf|zu|am|an|im|in|ab|nach|vor|über|unter|Ende|Anfang|Mitte|dahin|heute|"
     r"spätestens|längstens|maximal|höchstens|und|oder|der|die|das|den|dem|des|"
@@ -629,9 +642,9 @@ ART_NUM_PAT = (
     rf"\s+bis\b{_BIS_PREP_FOLLOW}|"
     rf"[a-z]\b)?)"
 )
-SUB_DE_PAT = r"(?:(?:\s*(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+|lit\.\s*)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?)"
-SUB_FR_PAT = r"(?:(?:\s*(?:al\.\s*|alinéa\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:let\.\s*|lettre\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?)"
-SUB_IT_PAT = r"(?:(?:\s*(?:cpv\.\s*|capoverso\s+)(\d+(?:bis|ter|quater)?)\b)?(?:\s*(?:lett\.\s*|lettera\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?)"
+SUB_DE_PAT = rf"(?:(?:\s*(?:Abs\.\s*|Absatz\s+)(\d+{LATIN_ORD}?)\b)?(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+|lit\.\s*)([a-z]{LATIN_ORD}?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?)"
+SUB_FR_PAT = rf"(?:(?:\s*(?:al\.\s*|alinéa\s+)(\d+{LATIN_ORD}?)\b)?(?:\s*(?:let\.\s*|lettre\s+)([a-z]{LATIN_ORD}?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?)"
+SUB_IT_PAT = rf"(?:(?:\s*(?:cpv\.\s*|capoverso\s+)(\d+{LATIN_ORD}?)\b)?(?:\s*(?:lett\.\s*|lettera\s+)([a-z]{LATIN_ORD}?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?)"
 
 CIT_PATTERNS = {
     "de": re.compile(
@@ -661,9 +674,9 @@ CIT_PATTERNS = {
 
 # Same-article subdivision reference: "Absatz 2", "Abs. 3 Bst. a", "al. 2 let. a", "cpv. 2 lett. a"
 SELF_SUB_PATTERNS = {
-    "de": re.compile(r"\b(?:Abs\.\s*|Absatz\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?"),
-    "fr": re.compile(r"\b(?:al\.\s*|alinéa\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:let\.\s*|lettre\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?", re.IGNORECASE),
-    "it": re.compile(r"\b(?:cpv\.\s*|capoverso\s+)(\d+(?:bis|ter|quater)?)\b(?:\s*(?:lett\.\s*|lettera\s+)([a-z](?:bis|ter)?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?", re.IGNORECASE),
+    "de": re.compile(rf"\b(?:Abs\.\s*|Absatz\s+)(\d+{LATIN_ORD}?)\b(?:\s*(?:\bBst(?:\.\s*|\s+)|Buchstabe\s+)([a-z]{LATIN_ORD}?)\b)?(?:\s*(?:Ziff\.\s*|Ziffer\s+)(\d+)\b)?"),
+    "fr": re.compile(rf"\b(?:al\.\s*|alinéa\s+)(\d+{LATIN_ORD}?)\b(?:\s*(?:let\.\s*|lettre\s+)([a-z]{LATIN_ORD}?)\b)?(?:\s*(?:ch\.\s*|chiffre\s+)(\d+)\b)?", re.IGNORECASE),
+    "it": re.compile(rf"\b(?:cpv\.\s*|capoverso\s+)(\d+{LATIN_ORD}?)\b(?:\s*(?:lett\.\s*|lettera\s+)([a-z]{LATIN_ORD}?)\b)?(?:\s*(?:n\.\s*|numero\s+)(\d+)\b)?", re.IGNORECASE),
 }
 
 # Context indicators that an Art. reference points to ANOTHER law (linear-time regex; longer plurals FIRST! fixes #4, #11, #15, #18 & #20)
@@ -674,19 +687,19 @@ _WTOK_DE = (
     rf"erster|ersten|zweiter|zweiten|dritter|dritten|vierter|vierten|fünfter|fünften|letzter|letzten|"
     rf"i\.\s*V\.\s*m\.|bzw\.|resp\.|respektive|beziehungsweise|gegebenenfalls|ggf\.|sowie|und|oder|bis|"
     rf"in|Verbindung|mit|den|dem|die|des|der|Anhängen|Anhänge|Anhang|ff?\.|"
-    rf"\d+(?:\.\d+)*(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?(?:[–-][a-z](?:bis|ter|quater)?)?\.?)"
+    rf"\d+(?:\.\d+)*(?:[a-z]{LATIN_ORD}?|{LATIN_ORD})?|[a-z]{LATIN_ORD}?(?:[–-][a-z]{LATIN_ORD}?)?\.?)"
 )
 _WTOK_DE_LIST = _WTOK_DE
 _WTOK_FR = (
     rf"(?:art\.|articles|article|al\.|alinéas|alinéa|let\.|lettres|lettre|ch\.|chiffres|chiffre|"
     rf"phrases|phrase|phr\.|premier|première|deuxième|troisième|dernière|"
     rf"et|ou|à|en|relation|avec|annexes|annexe|ss?\.|"
-    rf"\d+(?:\.\d+)*(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+    rf"\d+(?:\.\d+)*(?:[a-z]{LATIN_ORD}?|{LATIN_ORD})?|[a-z]{LATIN_ORD}?\.?)"
 )
 _WTOK_IT = (
     rf"(?:art\.|articoli|articolo|cpv\.|capoversi|capoverso|lett\.|lettere|lettera|n\.|numeri|numero|"
     rf"periodo|primo|secondo|terzo|ultimo|e|ed|o|a|in|combinato|disposto|con|allegati|allegato|segg?\.|"
-    rf"\d+(?:\.\d+)*(?:[a-z](?:{LATIN_ORD})?|{LATIN_ORD})?|[a-z](?:bis|ter|quater)?\.?)"
+    rf"\d+(?:\.\d+)*(?:[a-z]{LATIN_ORD}?|{LATIN_ORD})?|[a-z]{LATIN_ORD}?\.?)"
 )
 _EXT_MOD_DE = r"(?:(?:[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]+-?|und|für|über|zur|zum|vom|der|des|im|in)\s+){0,5}"
 _EXT_DATED_DE = r"[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]+\s+vom\s+\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(?:1[89]\d\d|20\d\d)"
@@ -819,7 +832,7 @@ NUM_QTY_PATTERNS = [
     (re.compile(r"(?<!\d\s)\b(?:CHF|Fr\.?)\s*(\d{1,4}(?:['’\s  ]\d{3}(?!\d))+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)(?!\s*(?:mm|cm|m|g|kg)\b)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
     (re.compile(r"\b(?:Franken|francs?|franch[ie])\s+(\d{1,4}(?:['’\s  ]\d{3}(?!\d))+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?", re.IGNORECASE), "chf"),
     (re.compile(r"(\d{1,4}(?:['’\s  ]\d{3}(?!\d))+(?:[.,]\d{2}(?!\d))?|\d+(?:[.,]\d+|,\s+\d{2}(?!\d))?)\s*(Millionen|Milliarden|millions?|milliards?|milion[ie]|miliard[io]|Mio\.?|Mrd\.?)?\s*(?:de\s+|di\s+)?(?:Franken|francs?|franch[ie])\b", re.IGNORECASE), "chf"),
-    (re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:%|Prozent|pour\s*cent|per\s*cento)\b", re.IGNORECASE), "pct"),
+    (re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:%|(?:Prozent|pour\s*cent|per\s*cento)\b)", re.IGNORECASE), "pct"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Tag(?:e[ns]?)?|jours?|giorn[io])\b", re.IGNORECASE), "days"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Wochen?|semaines?|settiman[ae])\b", re.IGNORECASE), "weeks"),
     (re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:Monat(?:e[ns]?)?|mois|mes[ie])\b", re.IGNORECASE), "months"),
@@ -1023,7 +1036,7 @@ def _sr_gap_valid(gap: str) -> bool:
     if re.search(
         r"\b(?:Art\.|Artikel[ns]?|articles?|articoli|articolo|"
         r"(?:und|sowie|oder|aber)\s+(?:des|der|den|die|dem|nach|gemäss|laut)|"
-        r"in\s+Verbindung\s+mit)\b",
+        r"in\s+Verbindung\s+mit)(?!\w)",
         gap,
         re.IGNORECASE,
     ):
@@ -1219,7 +1232,7 @@ _FF_TIGHT_RE = re.compile(r"(\d+)ff\.")
 _HIST_AS_SPAN_RE = re.compile(
     r"^(?:[\s,–-]+(?:Art\.|Artikeln|Artikels|Artikel|Abs\.|Absätzen|Absätze|Absatz|"
     r"Bst\.|Bst\b|Buchstaben|Buchstabe|lit\.|Ziff\.|Ziffern|Ziffer|sowie|und|oder|bis|"
-    r"\d+(?:\.\d+)*(?:[a-z](?:bis|ter|quater)?|bis|ter|quater)?|[a-z](?:bis|ter)?\.?)){0,18}"
+    rf"\d+(?:\.\d+)*(?:[a-z]{LATIN_ORD}?|{LATIN_ORD})?|[a-z]{LATIN_ORD}?\.?)){{0,18}}"
     r"(?:\s+(?:des|der|dieses|dieser))?"
     r"(?:\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,14}(?:\s+\d+)?)?\s*$",
     re.IGNORECASE,
@@ -1356,7 +1369,7 @@ def extract_citations_from_text(
         after_art_sent = extract_clause_tail(after_art)
         # For ext_cue matching only, strip balanced inline article-heading parenthetical glosses (up to 120 chars, no [[SR:]] or nested Art.)
         after_art_no_paren = re.sub(
-            rf"^((?:[\s,–-]+{tok_lang}){{0,10}})\s*\((?![^()]*\[\[SR:)(?![^()]*\b(?:Art\.|Artikel|articles?|articoli?)\b)[^()]{{1,120}}\)",
+            rf"^((?:[\s,–-]+{tok_lang}){{0,10}})\s*\((?![^()]*\[\[SR:)(?![^()]*\b(?:Art\.|Artikel|articles?|articol[oi])(?!\w))[^()]{{1,120}}\)",
             r"\1",
             after_art_sent,
             count=1,
@@ -1455,7 +1468,7 @@ def extract_citations_from_text(
             # Only let same_cue bind if it appears before any separate Art., before commas/coordinated 'und nach',
             # and not preceded by a completed ext_m or chain_m (same_m starts >= 1 due to leading space in after_art_sent)
             before_next_art = re.split(
-                r"\b(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)\b|,|\b(?:und|sowie)\s+(?:nach|gemäss|den\s+Bestimmungen)\b",
+                r"\b(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)(?!\w)|,|\b(?:und|sowie)\s+(?:nach|gemäss|den\s+Bestimmungen)\b",
                 after_art_sent[:80],
                 maxsplit=1,
                 flags=re.IGNORECASE,
@@ -1687,7 +1700,7 @@ def extract_citations_from_text(
                     and not _own_has_sub(own_art_subs, art_raw, dst_sub)
                     and (_m_sr_gloss := re.search(r"\[\[SR:([0-9][0-9.]*)(?:,[^\]]+)?\]\]\s*\(([^()\[\];!?]{1,45})$", pre_law_ctx))
                     and not _FINITE_VERB_DE_RE.search(_m_sr_gloss.group(2))
-                    and not re.search(r"\b(?:Art\.|Artikel[ns]?)\b", _m_sr_gloss.group(2), re.IGNORECASE)
+                    and not re.search(r"\b(?:Art\.|Artikel[ns]?)(?!\w)", _m_sr_gloss.group(2), re.IGNORECASE)
                 ):
                     # Parenthetical gloss right after [[SR:...]] (e.g. "Parlamentsgesetzes [[SR:171.10]] (Übergangsbestimmung zu Art. 40a)")
                     dst_sr = _m_sr_gloss.group(1)
@@ -1819,7 +1832,7 @@ def extract_citations_from_text(
         # Skip EU / international convention / treaty / GloBE citations (only within the same local citation clause,
         # never jumping past a comma/second Art. or 'gestützt auf' clause — preserves CH-14 AIG Art. 111a(2) & 109f(2)(d)!)
         eu_check_window = re.split(
-            r"\b(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo|gestützt\s+auf)\b|,",
+            r"\b(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo|gestützt\s+auf)(?!\w)|,",
             after_art_sent[:140],
             maxsplit=1,
             flags=re.IGNORECASE,
@@ -1827,9 +1840,9 @@ def extract_citations_from_text(
         if dst_sr == own_sr and _in_treaty_guillemets(text, m.start()):
             continue
         if dst_sr == own_sr and re.search(
-            r"\b(?:EMRK|CEDH|CEDU|EPÜ|CBE|PCT|TRIPS|EU|EG|EWG|EFTA|EWR|UN|UNO|WTO|GATT|OECD|ICAO|IMO|"
+            r"\bÜbereink\.(?!\w)|\b(?:EMRK|CEDH|CEDU|EPÜ|CBE|PCT|TRIPS|EU|EG|EWG|EFTA|EWR|UN|UNO|WTO|GATT|OECD|ICAO|IMO|"
             r"GloBE|Mustervorschriften|EU-[A-Za-zÄÖÜäöü0-9-]+(?:verordnung|richtlinie)|"
-            r"Verordnung\s*\(E[UG]|Richtlinie|Reglement|Übereinkommen|Übereink\.|Übereinkunft|Pariser|Wiener|"
+            r"Verordnung\s*\(E[UG]|Richtlinie|Reglement|Übereinkommen|Übereinkunft|Pariser|Wiener|"
             r"Patentübereinkomm|Abkommen|Statut|Konvention|Charta|"
             r"Schengener\s+(?:Grenzkodex|Durchführungsübereinkommen|Besitzstand)|Dublin|Eurodac|Visakodex|Grenzkodex|"
             r"Zollkodex|DSGVO|GDPR|FZA|SDÜ)\w*\b",
@@ -1848,7 +1861,12 @@ def extract_citations_from_text(
         if parent_repeal_list and not same_m:
             continue
         prefix_ctx = text[max(0, m.start() - 40): m.start()]
-        if re.search(r"\b(?:bisherig|alt|früher|ancien|antérieur|precedente|previgente|aufgehoben|abrogé|abrogato)\w*\b", prefix_ctx + " " + after_art_sent[:60], re.IGNORECASE):
+        if re.search(
+            r"\b(?:(?:bisherig|früher|ancien|antérieur|precedente|previgente|aufgehoben|abrogé|abrogato|altrechtlich)\w*"
+            r"|(?-i:alt(?:e[mnrs]?)?|Alt(?:e[mns]?)?))\b",
+            prefix_ctx + " " + after_art_sent[:60],
+            re.IGNORECASE,
+        ):
             continue
         # Full-clause old-law and repeal-clause guards (fixes SR 741.41 Art. 222f/j, PfG SR 211.423.4 Art. 52(2), SR 821.42 Art. 7(1))
         full_clause_ctx = prefix_ctx + " " + after_art_sent
@@ -2005,7 +2023,7 @@ def extract_citations_from_text(
         if re.search(r"\b(?:S|B)?FCL\.\d+", pre_clause):
             continue
         last_art_m = None
-        for am in re.finditer(r"\b(?:Art\.|Artikel|Artikeln|Artikels|Article|Articles|Articolo|Articoli)\b", pre_clause, re.IGNORECASE):
+        for am in re.finditer(r"\b(?:Art\.|Artikel|Artikeln|Artikels|Article|Articles|Articolo|Articoli)(?!\w)", pre_clause, re.IGNORECASE):
             last_art_m = am
         if last_art_m is not None:
             between = pre_clause[last_art_m.start():]

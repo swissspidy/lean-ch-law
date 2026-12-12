@@ -1148,6 +1148,30 @@
     "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
+    "sr": "172.220.111.3",
+    "dst_sr": "831.40",
+    "abbr": "BPV",
+    "site": "SR 172.220.111.3 Art. 88dter",
+    "art_eid": "art_88_d_ter",
+    "art_num": "88dter",
+    "part": "",
+    "quote": "Vereinbaren der Arbeitgeber und die angestellte Person eine Fortsetzung des Anstellungsverhältnisses über das 65. Altersjahr hinaus, so kann auf Verlangen der angestellten Person ihre Altersvorsorge bis zum Ende der Erwerbstätigkeit, höchstens jedoch bis zur Vollendung des 70. Al",
+    "detail": "Cites 'Art. 33 BVG' -> SR 831.40 Art. 33, which is repealed.",
+    "evidence": {
+      "type": "inactiveSub",
+      "dst_sr": "831.40",
+      "dst_part": "",
+      "dst_eid": "art_33",
+      "dst_art": "33",
+      "path": "",
+      "cited_path": ""
+    },
+    "review": "known"
+  },
+  {
+    "kind": "refToInactive",
+    "family": "reference",
+    "basis": "proved",
     "sr": "172.220.111.331",
     "dst_sr": "172.220.111.3",
     "abbr": "",
@@ -1307,7 +1331,7 @@
     "art_num": "64",
     "part": "",
     "quote": "Beendet der Arbeitgeber das Arbeitsverhältnis einer versicherten Person, die das 58. Altersjahr beendet hat, ohne dass sie daran ein Verschulden trifft, so entsteht ein Anspruch auf eine lebenslängliche Altersrente und eine vom Arbeitgeber finanzierte Überbrückungsrente gemäss Ar",
-    "detail": "Cites 'Artikel 62 Absatz 10' -> SR 172.220.142.2 Art. 62und63, which is repealed.",
+    "detail": "Cites 'Artikel 63 Absatz 2' -> SR 172.220.142.2 Art. 62und63, which is repealed.",
     "evidence": {
       "type": "inactiveSub",
       "dst_sr": "172.220.142.2",
@@ -1315,7 +1339,23 @@
       "dst_eid": "art_62_63",
       "dst_art": "62und63",
       "path": "",
-      "cited_path": "10"
+      "cited_path": "2",
+      "cited_paths": [
+        "10",
+        "2"
+      ],
+      "endpoints": [
+        [
+          "",
+          "2",
+          "Artikel 63 Absatz 2"
+        ],
+        [
+          "",
+          "10",
+          "Artikel 62 Absatz 10"
+        ]
+      ]
     },
     "review": "confirmed",
     "significance": "substantive",
@@ -1599,7 +1639,7 @@
     "review_note": "Transitional provision of the 1962 instalment-sale amendment; Fedlex footnotes the cited articles: 'Diese Art. sind heute aufgehoben.'"
   },
   {
-    "kind": "danglingRef",
+    "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
     "sr": "221.213.15",
@@ -1610,11 +1650,14 @@
     "art_num": "3",
     "part": "",
     "quote": "Artikel 274–274g (Behörden und Verfahren).",
-    "detail": "Cites 'Artikel 274–274g' -> SR 220 Art. 274, which does not exist in SR 220 (OR).",
+    "detail": "Cites 'Artikel 274–274g' -> SR 220 Art. 274-274g, which is repealed (stale range endpoint).",
     "evidence": {
-      "type": "missingArt",
+      "type": "inactiveSub",
       "dst_sr": "220",
-      "dst_art": "274",
+      "dst_part": "",
+      "dst_eid": "art_274_274_g",
+      "dst_art": "274-274g",
+      "path": "",
       "cited_path": ""
     },
     "review": "confirmed",
@@ -2685,6 +2728,29 @@
     "family": "reference",
     "basis": "proved",
     "sr": "341",
+    "dst_sr": "210",
+    "abbr": "LSMG",
+    "site": "SR 341 Art. 5 Abs. 1/b/3",
+    "art_eid": "art_5",
+    "art_num": "5",
+    "part": "",
+    "quote": "junge Erwachsene bis zum 22. Altersjahr in Anwendung von Artikel 397a des Zivilgesetzbuches .",
+    "detail": "Cites 'Artikel 397a des Zivilgesetzbuch' -> SR 210 Art. 397a, which does not exist in SR 210 (ZGB).",
+    "evidence": {
+      "type": "missingArt",
+      "dst_sr": "210",
+      "dst_art": "397a",
+      "cited_path": ""
+    },
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "LSMG Art. 5(1)(b)(3) in DE/FR/IT still cites Art. 397a ZGB (old deprivation of liberty for welfare purposes), which was removed by the 2013 adult-protection revision (AS 2011 725; now Art. 426 ZGB). The Fedlex footnote cites only SR 210 without naming the successor."
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "341",
     "dst_sr": "311.0",
     "abbr": "LSMG",
     "site": "SR 341 Art. 8 Abs. 1/a",
@@ -3525,6 +3591,31 @@
     "rechecked": true
   },
   {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "414.110",
+    "dst_sr": "831.10",
+    "abbr": "",
+    "site": "SR 414.110 Art. 17 Abs. 8",
+    "art_eid": "art_17",
+    "art_num": "17",
+    "part": "",
+    "quote": "Professorinnen können auf Antrag der ETH und im Einvernehmen mit dem ETH-Rat bis zum Erreichen der Altersgrenze für Männer gemäss Artikel 21 Absatz 1 Buchstabe a AHVG oder bis zum Semesterende, das auf das Erreichen dieser Altersgrenze folgt, angestellt bleiben.",
+    "detail": "Cites 'Artikel 21 Absatz 1 Buchstabe a AHVG' -> subdivision '1/a' does not exist in SR 831.10 Art. 21.",
+    "evidence": {
+      "type": "missingSub",
+      "dst_sr": "831.10",
+      "dst_part": "",
+      "dst_eid": "art_21",
+      "dst_art": "21",
+      "path": "1/a"
+    },
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "ETH-Gesetz Art. 17(8) in DE/FR/IT lets female professors remain employed until 'the age limit for men under Art. 21 para. 1 let. a AHVG'. AHV 21 (AS 2023 92, in force 1 Jan 2024) rewrote AHVG Art. 21(1) into a unified reference age of 65 with no letters a/b; no Fedlex footnote flags the stale subdivision."
+  },
+  {
     "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
@@ -3758,6 +3849,29 @@
     "significance": "minor",
     "review_note": "NHV art. 23 para. 3 (DE/FR/IT, reworded AS 2017 2815, after the repeal) still cites art. 3 para. 4 NHG, which was repealed with effect 1 Sept 2014 (AS 2014 2629).",
     "rechecked": true
+  },
+  {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "451",
+    "dst_sr": "101",
+    "abbr": "NHG",
+    "site": "SR 451 Art. 2 Abs. 1",
+    "art_eid": "art_2",
+    "art_num": "2",
+    "part": "",
+    "quote": "Unter Erfüllung einer Bundesaufgabe im Sinne von Artikel 24sexies Absatz 2 der Bundesverfassung ist insbesondere zu verstehen:",
+    "detail": "Cites 'Artikel 24sexies Absatz 2 der Bundesverfassun' -> SR 101 Art. 24sexies, which does not exist in SR 101 (BV). Fedlex already flags this in a footnote.",
+    "evidence": {
+      "type": "missingArt",
+      "dst_sr": "101",
+      "dst_art": "24sexies",
+      "cited_path": "2"
+    },
+    "review": "known",
+    "significance": "minor",
+    "review_note": "NHG Art. 2(1) in DE/FR/IT cites Art. 24sexies(2) of the 1874 Federal Constitution (the article was amended after 1999 in other paragraphs); Fedlex footnotes the citation in all three languages ('Heute: Art. 78 Abs. 2 der BV vom 18. April 1999 (SR 101).')."
   },
   {
     "kind": "refToInactive",
@@ -7027,6 +7141,29 @@
     "review": "known"
   },
   {
+    "kind": "danglingRef",
+    "family": "reference",
+    "basis": "proved",
+    "sr": "921.01",
+    "dst_sr": "101",
+    "abbr": "WaV",
+    "site": "SR 921.01 Art. 9 Abs. 3/b",
+    "art_eid": "art_9",
+    "art_num": "9",
+    "part": "",
+    "quote": "Moorlandschaften von besonderer Schönheit und von nationaler Bedeutung nach Artikel 24sexies Absatz 5 der Bundesverfassung;",
+    "detail": "Cites 'Artikel 24sexies Absatz 5 der Bundesverfassun' -> SR 101 Art. 24sexies, which does not exist in SR 101 (BV).",
+    "evidence": {
+      "type": "missingArt",
+      "dst_sr": "101",
+      "dst_art": "24sexies",
+      "cited_path": "5"
+    },
+    "review": "known",
+    "significance": "minor",
+    "review_note": "WaV Art. 9(3)(b) in DE/FR/IT cites Art. 24sexies(5) of the 1874 Federal Constitution (the article was amended in 2013 in other paragraphs); Fedlex footnotes the citation in all three languages naming Art. 78 Abs. 5 BV of 18 April 1999 as the current equivalent."
+  },
+  {
     "kind": "refToInactive",
     "family": "reference",
     "basis": "proved",
@@ -8652,6 +8789,35 @@
       "path": "2"
     },
     "review": "known"
+  },
+  {
+    "kind": "trilingualNumMismatch",
+    "family": "parity",
+    "basis": "extracted",
+    "sr": "173.413.2",
+    "dst_sr": "173.413.2",
+    "abbr": "KR-PatGer",
+    "site": "SR 173.413.2 Art. 6",
+    "art_eid": "art_6",
+    "art_num": "6",
+    "part": "",
+    "quote": "[DE]: Im summarischen Verfahren wird die Entschädigung für die berufsmässige rechtsanwaltliche Vertretung in der Regel auf 30–50 Prozent reduziert || [FR]: En cas de procédure sommaire, l’indemnité du représentant avocat est généralement réduite de 50 à 70 %. || [IT]: Nella procedura sommaria, l’indennità per la rappresentanza professionale in giudizio è ridotta, di norma, al 30–50 per cento.",
+    "detail": "Numeric mismatch (pct): FR has ['70'] while other two languages have ['50'].",
+    "evidence": {
+      "type": "langNumMismatch",
+      "langA": "de",
+      "langB": "fr",
+      "numsA": [
+        "pct:50"
+      ],
+      "numsB": [
+        "pct:70"
+      ],
+      "unit": "pct"
+    },
+    "review": "not_an_error",
+    "significance": "none",
+    "review_note": "Same rule expressed as complement: DE and IT say the fee is reduced *to* 30–50% ('auf 30–50 Prozent reduziert' / 'ridotta … al 30–50 per cento'), while FR says reduced *by* 50–70% ('réduite de 50 à 70 %', amended by RO 2013 675)."
   },
   {
     "kind": "trilingualRefMismatch",
@@ -14348,6 +14514,47 @@
     "review_note": "UVV Art. 70b(3): FR applies Arts 59f, 59h (cantonal processing rules) and 59i OAMal for data transmission where DE/IT cite 59f, 59g (transmission) and 59i KVV."
   },
   {
+    "kind": "trilingualNumMismatch",
+    "family": "parity",
+    "basis": "extracted",
+    "sr": "832.208",
+    "dst_sr": "832.208",
+    "abbr": "",
+    "site": "SR 832.208 Art. 1",
+    "art_eid": "art_1",
+    "art_num": "1",
+    "part": "",
+    "quote": "[DE]: Der Prämienzuschlag für die Verhütung von Berufsunfällen und Berufskrankheiten beträgt 61/2 Prozent der Nettoprämien der Berufsunfallversich || [FR]: Le supplément de prime pour la prévention des accidents et des maladies professionnels s’élève à 6,5 % des primes nettes de l’assurance des  || [IT]: Il premio supplementare per la prevenzione degli infortuni professionali e delle malattie professionali è pari al 6,5 per cento dei premi ne",
+    "detail": "Numeric mismatch (pct): DE has ['10', '2', '26', '42', '58', '74', '90'] while other two languages have ['10', '26', '42', '58', '6.5', '74', '90'].",
+    "evidence": {
+      "type": "langNumMismatch",
+      "langA": "fr",
+      "langB": "de",
+      "numsA": [
+        "pct:10",
+        "pct:26",
+        "pct:42",
+        "pct:58",
+        "pct:6.5",
+        "pct:74",
+        "pct:90"
+      ],
+      "numsB": [
+        "pct:10",
+        "pct:2",
+        "pct:26",
+        "pct:42",
+        "pct:58",
+        "pct:74",
+        "pct:90"
+      ],
+      "unit": "pct"
+    },
+    "review": "false_positive",
+    "significance": "none",
+    "review_note": "DE XML encodes 6½% as 6<sup>1</sup>/2 Prozent, which strips to '61/2 Prozent' so the regex reads the denominator '2'; FR ('6,5 %') and IT ('6,5 per cento') state the same 6.5% rate."
+  },
+  {
     "kind": "labelMarkupDefect",
     "family": "numbering",
     "basis": "proved",
@@ -17453,6 +17660,44 @@
     "review_note": "Basis today: EleG art. 3, 4(3), 15e(2), 15f(3), 15g(3), 15k, 16(7) and 16abis(2), cited in the same Ingress, are in force; art. 15h was repealed with effect 1 Apr 2026."
   },
   {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "734.71",
+    "dst_sr": "734.71",
+    "abbr": "StromVV",
+    "site": "SR 734.71 Art. 8aquinquies (1)",
+    "art_eid": "art_8_a_quinquies",
+    "art_num": "8aquinquies",
+    "part": "",
+    "quote": "Das Gesuch um Genehmigung der Statuten des Datenplattformbetreibers (Art. 17h Abs. 2 StromVG) muss bis am 30. September 2025 eingereicht werden. Das Eidgenössische Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK) kann diese Fri",
+    "detail": "Live-worded deadline 'bis am 30. September 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
+    },
+    "review": "editorial"
+  },
+  {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "734.732.1",
+    "dst_sr": "734.732.1",
+    "abbr": "",
+    "site": "SR 734.732.1 Art. 4 (2)",
+    "art_eid": "art_4",
+    "art_num": "4",
+    "part": "",
+    "quote": "14bis Absatz 4 StromVG. Der Netto-Null-Fahrplan nach Artikel 14bis Absatz 3 Buchstabe b StromVG ist bis zum 31. Dezember 2025 beim Bundesamt für Energie einzureichen. Der Ablauf richtet sich nach dem Bundesgesetz vom 30. September 2022 über die ",
+    "detail": "Live-worded deadline 'bis zum 31. Dezember 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
+    },
+    "review": "editorial"
+  },
+  {
     "kind": "punctuation",
     "family": "wording",
     "basis": "proved",
@@ -17544,6 +17789,25 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2015"
+    },
+    "review": "editorial"
+  },
+  {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "742.144",
+    "dst_sr": "742.144",
+    "abbr": "BGLE",
+    "site": "SR 742.144 Art. 3 (2)",
+    "art_eid": "art_3",
+    "art_num": "3",
+    "part": "",
+    "quote": " müssen bis zum 31. Dezember 2015 durchgeführt werden. Ergänzende Massnahmen nach Artikel 7a müssen bis zum 31. Dezember 2025 durchgeführt werden.",
+    "detail": "Live-worded deadline 'bis zum 31. Dezember 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
     },
     "review": "editorial"
   },
@@ -18268,6 +18532,63 @@
     "review": "editorial"
   },
   {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "946.231.116.9",
+    "dst_sr": "946.231.116.9",
+    "abbr": "",
+    "site": "SR 946.231.116.9 Art. 27a (1)",
+    "art_eid": "art_27_a",
+    "art_num": "27a",
+    "part": "",
+    "quote": "Das SECO kann bis zum 31. März 2025 Ausnahmen von den Verboten nach den Artikeln 4, 5, 6, 10, 10a, 10b, 10c, 10d und 10e bewilligen betreffend den Verkauf,",
+    "detail": "Live-worded deadline 'bis zum 31. März 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
+    },
+    "review": "editorial"
+  },
+  {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "946.231.116.9",
+    "dst_sr": "946.231.116.9",
+    "abbr": "",
+    "site": "SR 946.231.116.9 Art. 27a (3)",
+    "art_eid": "art_27_a",
+    "art_num": "27a",
+    "part": "",
+    "quote": "rinnen und Endnutzer oder eine militärische Endverwendung in Belarus bestimmt sein könnten. Es kann bis zum 31. Dezember 2025 Ausnahmen von den Verboten nach den Artikeln 10f, 10g und 11 Absatz 1 Buchstaben d, e, f und g betreffend die Einfuhr, ",
+    "detail": "Live-worded deadline 'bis zum 31. Dezember 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
+    },
+    "review": "editorial"
+  },
+  {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "946.231.116.9",
+    "dst_sr": "946.231.116.9",
+    "abbr": "",
+    "site": "SR 946.231.116.9 Art. 27b (1)",
+    "art_eid": "art_27_b",
+    "art_num": "27b",
+    "part": "",
+    "quote": "Das SECO kann bis zum 31. März 2025 nach Rücksprache mit den zuständigen Stellen des EDA und des EFD Ausnahmen von den Verboten betreffend Dienstleistungen",
+    "detail": "Live-worded deadline 'bis zum 31. März 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
+    },
+    "review": "editorial"
+  },
+  {
     "kind": "staleName",
     "family": "outdated",
     "basis": "mechanical",
@@ -18397,6 +18718,25 @@
     "evidence": {
       "type": "mechanical",
       "rule": "expired_deadline:2023"
+    },
+    "review": "editorial"
+  },
+  {
+    "kind": "expired",
+    "family": "outdated",
+    "basis": "mechanical",
+    "sr": "946.231.176.72",
+    "dst_sr": "946.231.176.72",
+    "abbr": "",
+    "site": "SR 946.231.176.72 Art. 15 (9novies/a)",
+    "art_eid": "art_15",
+    "art_num": "15",
+    "part": "",
+    "quote": "Mitgliedstaat oder im Vereinigten Königreich niedergelassenen juristischen Person oder Organisation bis zum 30. Juni 2025; und die Erlöse aus dem Verkauf und der Übertragung gesperrt bleiben. Es kann die Freigabe bestimmter gesperrter Gelder",
+    "detail": "Live-worded deadline 'bis zum 30. Juni 2025' passed in 2025.",
+    "evidence": {
+      "type": "mechanical",
+      "rule": "expired_deadline:2025"
     },
     "review": "editorial"
   },
