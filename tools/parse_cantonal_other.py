@@ -87,6 +87,8 @@ ART_LABEL_RE = re.compile(
     rf"(?:§\s*(?P<p>\d+{_ART_SFX}?)(?![\w])\.?))")
 # a law's abbreviation after a cited article ('Art 2 LAMal', 'Art 5 ZGB'): two capitals in one word
 LAW_ABBR_RE = re.compile(r"^[A-ZÄÖÜÉ][\wäöüéè]*[A-ZÄÖÜÉ][\wäöüéè]*(?![\w])")
+# a cited article joined to another ('Art 2 et 3', 'Art 2 à 4', 'Art 2, 5'): no label
+NUM_CONT_RE = re.compile(r"^(?:(?:et|à|und|bis|e|a|ou|oder)\s+\d|[,–-]\s*\d)")
 ART_NODOT_RE = re.compile(r"^\s*Art\s+(?P<n>\d+)(?P<p>)?(?P<prem>)?(?![\w.,])")
 PARA_NUM_RE = re.compile(rf"^\d{{1,3}}[a-z]?(?:\s?{LATIN})?$")
 SR_IN_TEXT_RE = re.compile(r"\((?:SR|RS)\s*(\d{1,3}(?:\.\d+)+|\d{3})\)")
@@ -872,7 +874,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             embeds.append(bi)
         lm0 = ART_LABEL_RE.match(text)
         if lm0 and not lm0.group("prem") and not re.match(r"^\s*Artikel", text) \
-                and not CITATION_TAIL_RE.match(text[lm0.end():].strip()):
+                and not CITATION_TAIL_RE.match(text[lm0.end():].strip()) \
+                and not LAW_ABBR_RE.match(text[lm0.end():].strip()):
             n0 = re.match(r"\d+", lm0.group("n") or lm0.group("p") or "")
             if n0:
                 ahead.append((bi, "§" if lm0.group("p") else "Art.", int(n0.group())))
@@ -977,7 +980,7 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             nm = ART_NODOT_RE.match(line)
             tail = line[nm.end():].strip() if nm else ""
             if nm and int(nm.group("n")) == last_art_int + 1 and not CITATION_TAIL_RE.match(tail) \
-                    and not LAW_ABBR_RE.match(tail):
+                    and not LAW_ABBR_RE.match(tail) and not NUM_CONT_RE.match(tail):
                 lm = nm
         if lm and not re.match(r"^\s*Artikel", line):  # 'Artikel 5 Absatz 3 …' in a recital: no label
             num = "1" if lm.group("prem") else norm_art(lm.group("n") or lm.group("p") or "")

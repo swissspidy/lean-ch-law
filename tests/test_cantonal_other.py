@@ -1257,3 +1257,27 @@ def test_pdf_embedded_agreement_does_not_veto_the_outer_label(monkeypatch):
     act, sites = _parse_pdf(monkeypatch, [p0], canton="ZH")
     assert any(s.startswith("§ 5") for s in sites)
     assert "folgenden Wortlaut" not in sites["§ 1"]
+
+
+def test_pdf_law_citation_is_no_look_ahead_evidence(monkeypatch):
+    """'Art. 3 LAMal est applicable.' at the start of a line cites the federal act: it does not make the act's
+    own 'Art. 5' (after repealed Art. 2–4) a citation."""
+    p0 = [_line(100, ["Loi", "sur", "les", "tests"]),
+          _line(130, ["Art.", "1", "Le", "canton", "subventionne", "."]),
+          _line(160, ["Art.", "5", "Le", "Gouvernement", "décide", ":"]),
+          _line(174, ["Art.", "3", "LAMal", "est", "applicable", "."]),
+          _line(200, ["Art.", "6", "La", "présente", "loi", "entre", "en", "vigueur", "."])] + _filler(230, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
+    assert sites["Art. 5"].startswith("Le Gouvernement décide :")
+    assert "Le Gouvernement" not in sites["Art. 1"]
+
+
+def test_pdf_label_without_period_is_no_joined_citation(monkeypatch):
+    """'Art 2 et 3 de la loi …' at the start of a line cites two articles; it is no label without its period."""
+    p0 = [_line(100, ["Loi", "sur", "les", "tests"]),
+          _line(130, ["Art.", "1", "Sont", "applicables", ":"]),
+          _line(144, ["Art", "2", "et", "3", "de", "la", "loi", "fédérale", "."]),
+          _line(170, ["Art.", "2", "Le", "Gouvernement", "édicte", "."])] + _filler(200, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
+    assert "et 3 de la loi" in sites["Art. 1"]
+    assert sites["Art. 2"].startswith("Le Gouvernement édicte .")
