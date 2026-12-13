@@ -1,0 +1,127 @@
+"""Cantonal citations of the canton's own law (tools/check_cantonal_own_refs.py).
+
+Synthetic parsed acts, so no network or corpus is needed.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+import check_cantonal_own_refs as co
+
+pytestmark = [pytest.mark.tier1, pytest.mark.corpus_free]
+
+TOOLS = Path(__file__).resolve().parent.parent / "tools"
+
+
+def _act(canton: str, sn: str, units: list[tuple[str, str]], footnotes: dict[str, str] | None = None,
+         title: str = "Testgesetz", date: str = "", lang: str = "de") -> dict:
+    return {"canton": canton, "sn": sn, "title": title, "abbr": "", "date_of_decision": date, "version_id": 1,
+            "link": f"https://example.invalid/{canton}/{sn}", "has_text": True, "lang": lang,
+            "units": [{"site": s, "text": t, "transitional": False} for s, t in units],
+            "footnotes": footnotes or {}}
+
+
+# the cited act: Art. 1, Art. 2 (repealed: only '…'), Art. 3, § numbering in BS
+TARGET_SG = _act("SG", "151.2", [("Art. 1 Abs. 1", "Text."), ("Art. 2", "…"), ("Art. 3 Abs. 1", "Text."),
+                                 ("Art. 3 Abs. 2", "Mehr.")], title="Gemeindegesetz", date="2009-04-21")
+
+
+def _run(canton: str, citing: dict, *others: dict) -> list[dict]:
+    return co.check_canton(canton, [citing, *others], Counter())
+
+
+def test_article_checks_against_own_collection():
+    citing = _act("SG", "213.1", [("Ingress", "gestützt auf Art. 1, 2 und 4 des Gemeindegesetzes⟦fn:f1⟧")], {"f1": "sGS 151.2"})
+    got = {(f["kind"], f["target"]) for f in _run("SG", citing, TARGET_SG)}
+    assert got == {("cantonalOwnRefToRepealed", "Art. 2"), ("cantonalOwnDanglingRef", "Art. 4")}
+
+
+def test_section_sign_and_missing_act():
+    target = _act("BS", "640.100", [("§ 12 Abs. 1", "Text."), ("§ 13", "Text.")], title="Steuergesetz", date="2000-04-12")
+    citing = _act("BS", "641.1", [
+        ("§ 1 Abs. 1", "Nach § 12 und § 14 des Steuergesetzes⟦fn:f1⟧ gilt Folgendes."),
+        ("§ 2", "Das Gesetz über die Hundesteuer⟦fn:f2⟧ bleibt vorbehalten."),
+    ], {"f1": "SG 640.100", "f2": "SG 641.900"})
+    got = {(f["kind"], f["unit"], f["target"]) for f in _run("BS", citing, target)}
+    assert got == {("cantonalOwnDanglingRef", "§ 1 Abs. 1", "Art. 14"),
+                   ("cantonalOwnRefToMissingAct", "§ 2", "SG 641.900")}
+
+
+def test_predecessor_by_date_and_constitution_not_another_instrument():
+    kv = _act("SG", "111.1", [("Art. 55", "Text.")], title="Kantonsverfassung", date="2001-06-10")
+    citing = _act("SG", "851.3", [("Ingress", "gestützt auf Art. 55 der Kantonsverfassung vom 16. November 1890⟦fn:f1⟧")],
+                  {"f1": "sGS 111.1"})
+    (f,) = _run("SG", citing, kv)
+    assert f["kind"] == "cantonalOwnPredecessorAct" and f["cited_date"] == "16.11.1890"
+    assert f["target"] == "sGS 111.1" and "10.06.2001" in f["detail"]
+
+
+def test_amending_and_repealing_provisions_are_skipped():
+    citing = _act("NW", "721.1", [
+        ("Art. 63 Abs. 1", "Das Gesetz vom 29. April 1973 über den Feuerschutz⟦fn:f1⟧ wird wie folgt geändert: …"),
+        ("Art. 64", "Aufgehoben werden: a) die Verordnung vom 19. April 1983⟦fn:f2⟧;"),
+    ], {"f1": "NG 613.1", "f2": "NG 999.9"})
+    target = _act("NW", "613.1", [("Art. 1", "Text.")], date="2017-12-13")
+    stats = Counter()
+    assert co.check_canton("NW", [citing, target], stats) == []
+    assert stats["amending_provision"] == 2
+
+
+def test_number_formats():
+    lu = co.CantonalModel("LU", {})
+    assert lu.parse_footnote("SRL Nr. 539c", {}) == ("539c", "")
+    gl = co.CantonalModel("GL", {})
+    assert gl.parse_footnote("GS III B/1/1", {}) == ("III B/1/1", "")
+    zg = co.CantonalModel("ZG", {})
+    assert zg.parse_footnote("BGS 131.2-A8", {}) == ("131.2-A8", "")
+    zh = co.CantonalModel("ZH", {})
+    assert zh.parse_footnote("LS 177.111.", {}) == ("177.111", "")
+    assert zh.parse_footnote("LS 177.111; LS 177.112", {}) == "multi"
+    # the chronological collections record amendments, not acts in force
+    assert zh.parse_footnote("OS 72, 541", {}) is None
+    assert co.CantonalModel("SG", {}).parse_footnote("nGS 45-12", {}) is None
+    assert lu.label("539c") == "SRL Nr. 539c"
+
+
+def test_vd_comment_names_act_and_date():
+    vd = co.CantonalModel("VD", {})
+    assert vd.parse_footnote("Loi du 25.11.1987 sur l’état civil (BLV 211.11)", {}) == \
+        ("211.11", "Loi du 25.11.1987 sur l’état civil")
+    # amendment records are not citations
+    assert vd.parse_footnote("Abrogé et remplacé par Code de droit privé judiciaire vaudois du 12.01.2010 (BLV 211.02)", {}) is None
+    target = _act("VD", "211.11", [("Art. 3 al. 1", "Texte.")], title="Loi sur l'état civil", date="2009-03-24", lang="fr")
+    citing = _act("VD", "211.12", [("Art. 1 al. 1", "L'office applique la loi sur l'état civil⟦fn:c1⟧.")],
+                  {"c1": "Loi du 25.11.1987 sur l’état civil (BLV 211.11)"}, lang="fr")
+    (f,) = _run("VD", citing, target)
+    assert f["kind"] == "cantonalOwnPredecessorAct" and f["cited_date"] == "25.11.1987"
+
+
+def test_repealed_article_placeholders():
+    for text in ("…", "...", "*", "Aufgehoben.", "Abrogé.", "abrogato"):
+        assert co.REPEALED_TEXT_RE.match(text), text
+    assert not co.REPEALED_TEXT_RE.match("Die Bestimmung wird aufgehoben, wenn …")
+
+
+def test_cli_writes_results(tmp_path):
+    parsed = tmp_path / "cantonal" / "parsed" / "SG"
+    parsed.mkdir(parents=True)
+    citing = _act("SG", "213.1", [("Ingress", "gestützt auf Art. 4 des Gemeindegesetzes⟦fn:f1⟧")], {"f1": "sGS 151.2"})
+    for a in (citing, TARGET_SG):
+        (parsed / f"{a['sn']}.json").write_text(json.dumps(a), encoding="utf-8")
+    out = tmp_path / "own.json"
+    subprocess.run([sys.executable, str(TOOLS / "check_cantonal_own_refs.py"), "--data-dir", str(tmp_path),
+                    "--cantons", "SG,GE", "--out", str(out)], check=True, capture_output=True)
+    d = json.loads(out.read_text(encoding="utf-8"))
+    assert d["by_kind"] == {"cantonalOwnDanglingRef": 1}
+    assert d["by_canton"]["GE"]["no_collection_footnotes"] == 1
+    assert d["cantonal_fetch_complete"] is False  # no fetch receipt in tmp_path
+    with pytest.raises(subprocess.CalledProcessError):
+        subprocess.run([sys.executable, str(TOOLS / "check_cantonal_own_refs.py"), "--data-dir", str(tmp_path),
+                        "--cantons", "XX", "--out", str(out)], check=True, capture_output=True)
