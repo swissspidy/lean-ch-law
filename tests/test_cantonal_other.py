@@ -1178,17 +1178,31 @@ def test_pdf_label_that_skips_ahead_must_be_followed(monkeypatch):
 
 def test_pdf_change_table_does_not_veto_a_label(monkeypatch):
     """The table of amendments at the end lists a repealed article again ('Art. 11'); it does not make the
-    label after a repealed 'Art. 10–11' a citation (BE 762.415, here numbered 2–4)."""
+    label after the repealed articles a citation (BE 762.415, here: Art. 2–3 gone, Art. 4 jumps from Art. 1
+    and the table lists Art. 3)."""
     p0 = [_line(100, ["Verordnung", "über", "Tests"]),
           _line(130, ["Art.", "1", "Verteilung"]),
           _line(144, [("1", SMALL), "Das", "Amt", "berechnet", "das", "Angebot", "."]),
-          _line(166, ["Art.", "2", "–3", "…"]),
           _line(188, ["Art.", "4", "Inkrafttreten"]),
           _line(202, [("1", SMALL), "Diese", "Verordnung", "tritt", "in", "Kraft", "."]),
           _line(230, ["Änderungstabelle", "-", "Nach", "Beschluss"]),
           _line(244, ["Art.", "3", "aufgehoben"])] + _filler(270, 12)
     act, sites = _parse_pdf(monkeypatch, [p0])
     assert sites["Art. 4 Abs. 1"] == "Diese Verordnung tritt in Kraft ."
+
+
+def test_pdf_annex_articles_do_not_veto_a_main_label(monkeypatch):
+    """An annex numbers its articles afresh: its 'Art. 2' does not make the main text's 'Art. 5' (after
+    repealed Art. 2–4) a citation."""
+    p0 = [_line(100, ["Verordnung", "über", "Tests"]),
+          _line(130, ["Art.", "1", "Das", "Amt", "berechnet", "das", "Angebot", "."]),
+          _line(160, ["Art.", "5", "Diese", "Verordnung", "tritt", "in", "Kraft", "."]),
+          _line(190, ["Anhang"]),
+          _line(210, ["Art.", "1", "Die", "Parteien", "vereinbaren", "."]),
+          _line(230, ["Art.", "2", "Die", "Vereinbarung", "gilt", "."])] + _filler(260, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0])
+    assert sites["Art. 5"] == "Diese Verordnung tritt in Kraft ."
+    assert "Diese Verordnung" not in sites["Art. 1"]
 
 
 def test_pdf_label_without_period_and_accented_margin_word(monkeypatch):

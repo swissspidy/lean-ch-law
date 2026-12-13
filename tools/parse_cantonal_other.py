@@ -852,10 +852,15 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     # autoriser …' in a list of Civil Code articles after Art. 10b) holds only if the next label that could
     # follow either number follows it, not the label before the skip (Art. 14, 15, … in JU 211.1).
     ahead: list[tuple[int, str, int]] = []  # (body index, symbol, number)
+    scope = 0  # an annex numbers its articles afresh: its labels say nothing about the main text's
+    scope_at: list[int] = []
     for bi, (_pi, l) in enumerate(body):
         if CHANGE_TABLE_RE.match(" ".join(w[4] for w in l[:3])):
             break  # where the loop below stops: the tables of amendments list articles too
         text = " ".join(w[4] for w in l)
+        if ANNEX_RE.match(text) and len(text.split()) <= 8 and not re.search(r"[.,;:]$", text):
+            scope += 1
+        scope_at.append(scope)
         lm0 = ART_LABEL_RE.match(text)
         if lm0 and not lm0.group("prem") and not re.match(r"^\s*Artikel", text) \
                 and not CITATION_TAIL_RE.match(text[lm0.end():].strip()):
@@ -868,6 +873,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
         for bj, s2, m in ahead:
             if bj <= bi or s2 != sym:
                 continue
+            if bi < len(scope_at) and scope_at[bj] != scope_at[bi]:
+                break  # an annex starts before it: its articles are numbered afresh
             if last < m < n:
                 return False  # the labels go on from `last`: n was cited at the start of a line
             if n < m <= n + 30:
