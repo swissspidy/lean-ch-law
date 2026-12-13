@@ -279,7 +279,7 @@
   "ref_date": "2026-12-11",
   "active_federal_total": 2130,
   "cantonal_constitutions_excluded": 26,
-  "featured_verified_count": 37,
+  "featured_verified_count": 39,
   "mutation_test": {
     "total_runs": 107,
     "controls_passed": 18,

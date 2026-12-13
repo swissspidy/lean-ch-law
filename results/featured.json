@@ -909,5 +909,51 @@
     "findings": [
       "SR 142.312 Art. 18 (1)"
     ]
+  },
+  {
+    "id": "CH-62",
+    "severity": "medium",
+    "category": "language",
+    "where": "enacted",
+    "family": "wording",
+    "kind": "wordingSlip",
+    "basis": "manual",
+    "curated": true,
+    "provenance": "Enacted in RU 2001 1393 (eli/oc/2001/196, p. 1394), an Italian-only amendment (AS/RO: 'Betrifft nur den italienischen Text'); reported in issue #75, not found by a detector",
+    "sr": "832.30",
+    "abbr": "VUV / OPA / OPI",
+    "act": "Ordinance on the Prevention of Accidents and Occupational Diseases (Verordnung über die Verhütung von Unfällen und Berufskrankheiten)",
+    "site": "SR 832.30 Art. 4",
+    "title": "Italian VUV Art. 4 drops 'or at the workplaces': work is suspended 'nei locali nelle parti di lavoro'",
+    "summary": "When workers' safety can no longer be ensured otherwise, the employer must suspend work in the buildings or rooms concerned, or at the workplaces or installations concerned (DE 'oder an den betreffenden Arbeitsstätten', FR 'aux emplacements de travail'). The Italian text read 'ovvero nei posti di lavoro' until a 2001 amendment meant to change only the Italian wording replaced it with 'nei locali nelle parti di lavoro', dropping the 'or' and the established term. Workplaces are no longer a separate alternative in Italian; the intended meaning can still be recovered from German and French.",
+    "de": "…so muss der Arbeitgeber die Arbeit in den betreffenden Gebäuden oder Räumen oder an den betreffenden Arbeitsstätten oder Betriebseinrichtungen bis zur Behebung des Schadens oder des Mangels einstellen lassen…",
+    "fr": "…l'employeur fera interrompre le travail dans les bâtiments ou les locaux concernés, aux emplacements de travail ou aux installations touchés jusqu'à ce que le dommage ait été réparé ou le défaut supprimé…",
+    "it": "…il datore di lavoro deve far sospendere il lavoro negli edifici o nei locali nelle parti di lavoro o nelle installazioni corrispondenti finché sia stato rimediato al difetto o all'anomalia…",
+    "fedlex": "https://www.fedlex.admin.ch/eli/cc/1983/1968_1968_1968/it#art_4",
+    "fedlex_status": "No footnote or correction notice in the current consolidation (2018-05-01) in the Fedlex snapshot of 2026-12-11, and no scheduled consolidation (re-checked 2026-12-13).",
+    "findings": []
+  },
+  {
+    "id": "CH-63",
+    "severity": "medium",
+    "category": "consolidation",
+    "where": "consolidation",
+    "family": "wording",
+    "kind": "wordingSlip",
+    "basis": "manual",
+    "curated": true,
+    "provenance": "Fedlex SR consolidation error (FR, since 2017-01-01); RO 2016 4375 (eli/oc/2016/723, p. 4378) replaces the 2nd sentence; reported in issue #76, not found by a detector",
+    "sr": "832.20",
+    "abbr": "UVG / LAA / LAINF",
+    "act": "Federal Accident Insurance Act (Bundesgesetz über die Unfallversicherung)",
+    "site": "SR 832.20 Art. 35 Abs. 2",
+    "title": "French consolidated UVG Art. 35 Abs. 2 keeps both the old and the amended second sentence",
+    "summary": "Art. 35 Abs. 2 lets an insured person whose disability increases significantly after a pension buy-out claim a matching disability pension. The 2015 amendment (RO 2016 4375, in force 1 January 2017) replaced the French second sentence, adding the missing 'à' ('peut prétendre à une rente'); German and Italian say it concerns only the French text. The French consolidation since 2017 adds the new sentence but keeps the old one, so the sentence appears twice, and its footnote says 'Phrase introduite' instead of 'Nouvelle teneur'. Both sentences grant the same right, so the practical effect is small.",
+    "de": "Nimmt jedoch nach dem Auskauf die unfallbedingte Invalidität erheblich zu, so kann der Versicherte eine entsprechende Invalidenrente beanspruchen.",
+    "fr": "…l'assuré peut prétendre une rente d'invalidité correspondant à cet accroissement. Toutefois, si l'invalidité imputable à l'accident s'accroît dans une mesure importante après le rachat de la rente, l'assuré peut prétendre à une rente d'invalidité correspondant à cet accroissement.",
+    "it": "Tuttavia se l'invalidità causata dall'infortunio aumenta notevolmente dopo il riscatto, l'assicurato può pretendere una rendita d'invalidità corrispondente a questo aumento.",
+    "fedlex": "https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/fr#art_35",
+    "fedlex_status": "Not fixed: the current French consolidation (2026-01-01) still has both sentences, with the note 'Phrase introduite', and no later consolidation is scheduled (re-checked 2026-12-13).",
+    "findings": []
   }
 ]

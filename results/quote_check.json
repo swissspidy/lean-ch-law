@@ -1,11 +1,11 @@
 {
-  "quotes": 717,
-  "verbatim": 714,
+  "quotes": 723,
+  "verbatim": 720,
   "marked": 3,
   "by_source": {
     "tools/featured_cases.json": {
-      "quotes": 109,
-      "verbatim": 106,
+      "quotes": 115,
+      "verbatim": 112,
       "marked": {
         "superseded": 1,
         "not_in_consolidation": 1,
@@ -39,8 +39,8 @@
   },
   "reviews": 708,
   "reviews_with_quotes": 227,
-  "confirmed_substantive": 73,
-  "confirmed_substantive_with_quotes": 53,
+  "confirmed_substantive": 72,
+  "confirmed_substantive_with_quotes": 52,
   "confirmed_substantive_in_verified_case": 20,
   "failed": [],
   "errors": []
