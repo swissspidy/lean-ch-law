@@ -3777,24 +3777,6 @@
   ]
  },
  {
-  "id": "CT-e91a463dd3",
-  "kind": "cantonalRefToInactive",
-  "site": "JU 916.570 Ingress",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "The ingress cites 'l'abrogation du 20 juin 1980' (RO 1980 1776) of Art. 37-40 and 43 LFE; the repeal of Art. 43 is the very fact cited, not a stale reference.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "916.570",
-    "unit": "Ingress",
-    "text": "vu l'abrogation du 20 juin 1980 des articles 37 à 40 et 43"
-   }
-  ]
- },
- {
   "id": "CT-9ae72fe829",
   "kind": "cantonalPredecessorAct",
   "site": "JU 916.571 Ingress",
@@ -4961,24 +4943,6 @@
     "sn": "416.651.0",
     "unit": "Ingress",
     "text": "vu la loi fédérale sur les hautes écoles spécialisées (LHES), du 6 octobre 1995"
-   }
-  ]
- },
- {
-  "id": "CT-df3d10a605",
-  "kind": "cantonalRefToInactiveAct",
-  "site": "NE 416.651.0 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The same ingress cites the LHES's implementing ordinances, footnoted SR 414.711 (OHES of 11 Sept 1996) and others; the OHES was repealed 1.1.2015 along with the LHES, replaced by the LEHE framework (SR 414.20) and its ordinances. Stale ingress label.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "416.651.0",
-    "unit": "Ingress",
-    "text": "et ses ordonnances d'application"
    }
   ]
  },
@@ -7924,9 +7888,9 @@
   ]
  },
  {
-  "id": "CT-2e89330a14",
+  "id": "CT-1f2dccd3ac",
   "kind": "cantonalRefToInactive",
-  "site": "SZ 620.110.1 Art. 12ter Abs. 5",
+  "site": "SZ 620.110.1 Art. 12t Abs. 5",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
@@ -7936,7 +7900,7 @@
     "source": "cantonal",
     "canton": "SZ",
     "sn": "620.110.1",
-    "unit": "Art. 12ter Abs. 5",
+    "unit": "Art. 12t Abs. 5",
     "text": "Im Register wird ebenfalls die Versichertennummer gemäss Artikel 50e Abs. 3 des Bundesgesetzes vom 20. Dezember 1946"
    },
    {
@@ -12228,9 +12192,9 @@
   ]
  },
  {
-  "id": "CT-058cd21add",
+  "id": "CT-25f9d61131",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 230 Ingress",
+  "site": "ZH 230 § 48 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
@@ -12240,15 +12204,15 @@
     "source": "cantonal",
     "canton": "ZH",
     "sn": "230",
-    "unit": "Ingress",
+    "unit": "§ 48 Abs. 1",
     "text": "Art. 343 Abs. 1 bis Schweizerische Zivilprozessordnung vom 19. Dezember 2008"
    }
   ]
  },
  {
-  "id": "CT-a78b5231c2",
+  "id": "CT-842369fca1",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 230 Ingress",
+  "site": "ZH 230 § 44 Abs. 2",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
@@ -12258,7 +12222,7 @@
     "source": "cantonal",
     "canton": "ZH",
     "sn": "230",
-    "unit": "Ingress",
+    "unit": "§ 44 Abs. 2",
     "text": "für die Überwachung der Auslosung und Tilgung von Anleihenstiteln (Art. 882 ZGB"
    }
   ]
@@ -12425,9 +12389,9 @@
   ]
  },
  {
-  "id": "CT-1028100001",
+  "id": "CT-6c90cd8f82",
   "kind": "cantonalRefToInactiveAct",
-  "site": "ZH 410.4 § 2 Abs. 4",
+  "site": "ZH 410.4 Art. 1 Abs. 4",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
@@ -12437,15 +12401,15 @@
     "source": "cantonal",
     "canton": "ZH",
     "sn": "410.4",
-    "unit": "§ 2 Abs. 4",
+    "unit": "Art. 1 Abs. 4",
     "text": "gemäss Art. 16 Abs. 2 des Fachhochschulgesetzes"
    }
   ]
  },
  {
-  "id": "CT-aaf881add6",
+  "id": "CT-15d263be9b",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 410.4 § 2 Abs. 5",
+  "site": "ZH 410.4 Art. 12ter Abs. 5",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
@@ -12455,7 +12419,7 @@
     "source": "cantonal",
     "canton": "ZH",
     "sn": "410.4",
-    "unit": "§ 2 Abs. 5",
+    "unit": "Art. 12ter Abs. 5",
     "text": "Versichertennummer gemäss Art. 50 e Abs. 3 des Bundesgesetzes vom 20. Dezember 1946 über die Alters- und Hinterlassenenversicherung"
    },
    {
@@ -13712,6 +13676,42 @@
     "sr": "311.0",
     "eid": "art_36",
     "text": "Wurde die Geldstrafe durch eine Verwaltungsbehörde verhängt, so entscheidet das Gericht über die Ersatzfreiheitsstrafe."
+   }
+  ]
+ },
+ {
+  "id": "CT-a2f05e8f56",
+  "kind": "cantonalDanglingRef",
+  "site": "JU 730.11 Art. 55 al. 1",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "'La loi sur l'énergie' is the cantonal energy act of 24 November 1988 (RSJU 730.1, note 3 in the ingress), whose Art. 17f (analyse of the energy consumption of large consumers) exists. The marker '1)' after 'loi sur l'énergie' in the LexFind PDF resolves to note 1 (RS 814.01, the LPE), which is a footnote-numbering artefact of the source/parse, not a citation of the LPE. Attribution error.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "730.11",
+    "unit": "Art. 55 al. 1",
+    "text": "l’article 17f, alinéa 1, de la loi sur l'énergie"
+   }
+  ]
+ },
+ {
+  "id": "CT-ac78220c9f",
+  "kind": "cantonalDanglingRef",
+  "site": "BE 426.41 Art. 26 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 26 Abs. 1 of the Bernese Denkmalpflegegesetz cites 'Artikel 724 des Schweizerischen Zivilgesetzbuches' correctly (archaeological finds), but its note 4 reads 'SR 101' (checked against the LexFind PDF), the SR number of the Federal Constitution; the ZGB is SR 210, which note 3 gives for Art. 702 ZGB in Art. 18. Wrong SR number in the note.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BE",
+    "sn": "426.41",
+    "unit": "Art. 26 Abs. 1",
+    "text": "Funde im Sinne von Artikel 724 des Schweizerischen Zivilgesetzbuches"
    }
   ]
  }

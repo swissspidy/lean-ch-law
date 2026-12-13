@@ -562,6 +562,24 @@ def decision_year(s: str | None) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def header_year(act: dict, g: Grammar = DE) -> int | None:
+    """The year of the act's own date in its header, for an act without `date_of_decision` (ZH, BE, SZ, GR, TI,
+    NE, GE, JU, whose texts begin 'Loi … du 18 mars 1998 Le Parlement …, vu …'): the last act date before the
+    enacting authority in the Ingress."""
+    ingress = next((u["text"] for u in act.get("units", []) if u.get("site") == "Ingress"), "")
+    m = ENACTING_RE.search(ingress)
+    if not m:
+        return None
+    head = FN_RE.sub("", ingress[:m.start()])
+    # NE prints the date before the title ('701.05 27 juin 2007 Loi d'introduction à la loi fédérale du 18 mars
+    # 1994'): that leading date is the act's own, whatever the title dates after it
+    bare = re.match(rf"^\s*[\d.]*\s*\d{{1,2}}(?:er|\.)?\s*(?:{'|'.join(g.months)})\s+(\d{{4}})\b", head)
+    if bare:
+        return int(bare.group(1))
+    dates = act_dates(head, g)
+    return dates[-1][1][0] if dates else None
+
+
 class FederalModel:
     def __init__(self, data_dir: Path):
         cat = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
@@ -609,6 +627,29 @@ class FederalModel:
     def title(self, sr: str) -> str:
         return ((self.active.get(sr) or {}).get("titles") or {}).get("de", "")
 
+    # what check_act asks of a model of the cited law (CantonalModel in check_cantonal_own_refs.py answers the same)
+    old_constitution_sr = "101"  # the 1874 constitution also had SR 101
+    kinds = {k: k for k in ("cantonalDanglingRef", "cantonalRefToInactive", "cantonalRefToInactiveAct",
+                            "cantonalRefToUnknownSr", "cantonalPredecessorAct")}
+
+    def label(self, sr: str) -> str:
+        return f"SR {sr}"
+
+    def act_date(self, sr: str) -> tuple[int, int, int] | None:
+        return title_date(self.title(sr))
+
+    def unknown_detail(self, sr: str) -> str:
+        return f"SR {sr} is not a Fedlex SR number"
+
+    def parse_footnote(self, text: str, act: dict):
+        return parse_sr_footnote(text)
+
+    def grammar(self, lang: str) -> Grammar | None:
+        return GRAMMARS.get(lang)
+
+    def note_date(self, note: str, g: Grammar) -> tuple[int, int, int] | None:
+        return None  # the federal footnotes give no date ('SR 832.10')
+
 
 def finding_id(*parts: str) -> str:
     return "CT-" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:10]
@@ -618,7 +659,12 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
     findings: list[dict] = []
     fns = act["footnotes"]
     lang = act.get("lang") or "de"
-    g = GRAMMARS.get(lang)
+    # a model of federal law by default; a test stub may give only status, doc and title
+    g = getattr(fed, "grammar", GRAMMARS.get)(lang)
+    K = getattr(fed, "kinds", FederalModel.kinds)
+    label = getattr(fed, "label", lambda sr: f"SR {sr}")
+    parse_footnote = getattr(fed, "parse_footnote", lambda text, _act: parse_sr_footnote(text))
+    old_constitution_sr = getattr(fed, "old_constitution_sr", "101")
     if g is None:
         stats["unsupported_lang"] += 1
         return findings
@@ -658,21 +704,22 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     continue
                 if art is None:
                     # the 1874 constitution also had SR 101: a pre-2000 cantonal act may cite it
-                    yr = decision_year(act.get("date_of_decision"))
-                    if sr == "101" and yr is not None and yr < 2000:
+                    yr = decision_year(act.get("date_of_decision")) or header_year(act, g)
+                    # (its articles ran to 123: 'Art. 724' after 'SR 101' is a wrong SR number, not the old constitution)
+                    if sr == old_constitution_sr and yr is not None and yr < 2000 and int(re.match(r"\d+", num).group()) <= 123:
                         stats["old_constitution"] += 1
                         continue
                     stats["dangling"] += 1
-                    report("cantonalDanglingRef", unit, sr, target, clause,
-                           f"SR {sr} has no Art. {num}", range_endpoint=in_range, **ack)
+                    report(K["cantonalDanglingRef"], unit, sr, target, clause,
+                           f"{label(sr)} has no Art. {num}", range_endpoint=in_range, **ack)
                     continue
                 if art["status"] == "notYetInForce":
                     stats["target_not_yet_in_force"] += 1  # mostly a version scheduled to replace a live one
                     continue
                 if art["status"] != "inForce":
                     stats["inactive"] += 1
-                    report("cantonalRefToInactive", unit, sr, target, clause,
-                           f"SR {sr} {art['raw_num']} is {art['status']}", **ack)
+                    report(K["cantonalRefToInactive"], unit, sr, target, clause,
+                           f"{label(sr)} {art['raw_num']} is {art['status']}", **ack)
                     continue
                 exists, live, sub_idx = True, True, None
                 if path and art.get("parsed_subs"):
@@ -683,14 +730,14 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                         exists, live, sub_idx = sub_status(art, f"{pm.group(1)}/{pm.group(2)}")
                 if not exists:
                     stats["dangling"] += 1
-                    report("cantonalDanglingRef", unit, sr, target, clause,
-                           f"SR {sr} Art. {num} has no subdivision {path}", **ack)
+                    report(K["cantonalDanglingRef"], unit, sr, target, clause,
+                           f"{label(sr)} Art. {num} has no subdivision {path}", **ack)
                 elif not live and sub_idx is not None and art["subs"][sub_idx][1] == "notYetInForce":
                     stats["target_not_yet_in_force"] += 1
                 elif not live:
                     stats["inactive"] += 1
-                    report("cantonalRefToInactive", unit, sr, target, clause,
-                           f"SR {sr} {art['raw_num']} subdivision {path} is not in force", **ack)
+                    report(K["cantonalRefToInactive"], unit, sr, target, clause,
+                           f"{label(sr)} {art['raw_num']} subdivision {path} is not in force", **ack)
                 else:
                     stats["ok"] += 1
 
@@ -703,7 +750,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
             prev_marker = prev_names_act
             clause_start, sr_start = prev_end, prev_sr_end
             clause, prev_end = text[prev_end:m.start()], m.end()
-            fn = parse_sr_footnote(fns.get(m.group(1), ""))
+            fn = parse_footnote(fns.get(m.group(1), ""), act)
             prev_names_act = fn is not None and fn != "multi"
             if fn is None:
                 continue
@@ -721,7 +768,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     stats["sr_chapter"] += 1
                     continue
                 stats["unknown_sr"] += 1
-                report("cantonalRefToUnknownSr", unit, sr, f"SR {sr}", clause, f"SR {sr} is not a Fedlex SR number", **ack)
+                report(K["cantonalRefToUnknownSr"], unit, sr, label(sr), clause, getattr(fed, "unknown_detail", lambda s: f"SR {s} is not a Fedlex SR number")(sr), **ack)
                 continue
             if st == "notYetInForce":
                 # Fedlex gives this status to intercantonal concordats concluded decades ago (SR 279,
@@ -730,8 +777,8 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                 continue
             if st != "inForce":
                 stats["inactive_act"] += 1
-                report("cantonalRefToInactiveAct", unit, sr, f"SR {sr}", clause,
-                       f"Fedlex status of SR {sr}: {st}", act_status=st, **ack)
+                report(K["cantonalRefToInactiveAct"], unit, sr, label(sr), clause,
+                       f"Fedlex status of {label(sr)}: {st}", act_status=st, **ack)
                 continue
             # the act's date in the clause, nearest the marker, against the date in the federal title;
             # a date counts only if nothing between it and the marker introduces another instrument
@@ -749,15 +796,21 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     if g.nested_date_re.search(before) and not sr.startswith("0."):
                         continue  # 'Verordnung vom … zum … Abkommen vom …', '… modifiée par la loi du …'
                     dates.append(d)
-            fed_date = title_date(fed.title(sr))
+            fed_date = fed.act_date(sr) if hasattr(fed, "act_date") else title_date(fed.title(sr))
+            date_ctx = tail[dates[-1][0]:] if dates else ""
+            if not dates and note and hasattr(fed, "note_date"):
+                nd = fed.note_date(note, g)  # 'Loi du 25.11.1987 sur l'état civil (BLV 211.11)'
+                if nd:
+                    dates, date_ctx = [(len(tail), nd)], note  # 'Loi du 29.6.1995 / 25.6.1996 …': both dates
             if dates and fed_date and dates[-1][1] != fed_date and dates[-1][1] == getattr(fed, "entry_date", lambda _: None)(sr):
                 stats["entry_into_force_date"] += 1  # 'VMob vom 1. Januar 2018': dated by its entry into force
-            elif dates and fed_date and dates[-1][1] != fed_date:
+            elif dates and fed_date and dates[-1][1] != fed_date and \
+                    getattr(fed, "date_differs", lambda _sr, _d, _t: True)(sr, dates[-1][1], date_ctx):
                 cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
                 have = "%02d.%02d.%04d" % fed_date[::-1]
                 stats["predecessor"] += 1
-                report("cantonalPredecessorAct", unit, sr, f"SR {sr}", clause,
-                       f"clause cites an act of {cited}; SR {sr} is now the act of {have}", cited_date=cited, **ack)
+                report(K["cantonalPredecessorAct"], unit, sr, label(sr), clause,
+                       f"clause cites an act of {cited}; {label(sr)} is now the act of {have}", cited_date=cited, **ack)
                 continue
             # articles named in the footnote itself ('SR 741.21, Art. 107 Abs. 3') or in the clause
             group_texts = [m2.group(1) for m2 in g.group_re.finditer(note)] if g.note_article_re.match(note) else []
