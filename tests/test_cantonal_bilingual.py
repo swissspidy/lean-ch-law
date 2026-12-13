@@ -113,6 +113,12 @@ def _run(paras, **kw) -> list[dict]:
     ("Ab dem 61. Kilometer.", "Dès le 61e kilomètre."),
     ("Innert 14 Tagen.", "Dans les quinze jours."),
     ("Innert 7 Tagen.", "Dans les huit jours."),
+    ("Die Kosten werden je zur Hälfte getragen.", "Les frais sont supportés à raison de 50 % par chacun."),
+    ("Mindestens eine 50 %-Stelle.", "Au moins à mi-temps."),
+    ("Bei einem Vollpensum 24 Lektionen.", "Pour une activité à 100 %, 24 leçons."),
+    ("Der Ertragsanteil beträgt null Prozent.", "La part de rendement est de 0 %."),
+    ("Rund um die Uhr und an 7 Tagen in der Woche.", "24 heures sur 24 et 7 jours sur 7."),
+    ("Mit 100 Franken.", "Avec cent francs."),
 ])
 def test_equivalent_versions_give_nothing(de, fr):
     assert _run([("1", de, fr)]) == []
@@ -155,6 +161,25 @@ def test_article_number_and_heading_compared_and_only_bilingual_acts():
     assert stats["acts_not_bilingual"] == 1
 
 
+def test_quantities_the_review_of_the_code_found_unreported():
+    """'%' and '‰' end without a word boundary, '8 heures' keeps its unit, '1.50' and '1.5' are one key and
+    'pour cent' is not 100 (code review)."""
+    for de, fr in (("Betrag 50 %.", "Montant."), ("Satz 7 ‰", "Taux"), ("Betrag 1.50 Franken.", "Montant."),
+                   ("Die Frist gilt.", "Le délai est de 8 heures."), ("100 Franken und 5 Prozent.", "5 pour cent.")):
+        f = _run([("1", de, fr)])
+        assert [x["kind"] for x in f] == ["bilingualQuantityOmitted"], (de, fr)
+
+
+def test_number_and_heading_of_an_article_get_their_own_ids():
+    act = _act([("1", "Frist.", "Délai.")])
+    art = act["text_of_law"]["selected_version"]["json_content"]["document"]["content"]["children"][0]
+    art["number"] = {"de": "Art. 3", "fr": "Art. 4"}
+    art["html_content"] = {"de": "<div class='article_number'>Art. 3</div> Frist 5 Tage",
+                           "fr": "<div class='article_number'>Art. 4</div> Délai 6 jours"}
+    f = bi.check_act(act, "VS", Counter())
+    assert len(f) == 2 and len({x["id"] for x in f}) == 2
+
+
 def test_quinze_jours_still_explains_15_days():
     assert _run([("1", "Innert 15 Tagen.", "Dans les quinze jours.")]) == []
     assert _run([("1", "Innert 21 Tagen.", "Dans les quinze jours.")])  # not a wildcard
@@ -173,10 +198,13 @@ def test_reviews_cover_every_candidate():
     reviews = json.loads((TOOLS / "cantonal_bilingual_reviews.json").read_text(encoding="utf-8"))
     by_id = {f["id"]: f for f in findings}
     ids = [r["id"] for r in reviews]
+    assert len(by_id) == len(findings), "candidate ids must be unique"
     assert len(ids) == len(set(ids)) and set(ids) == set(by_id)
     for r in reviews:
         f = by_id[r["id"]]
         assert r["kind"] == f["kind"] and r["site"] == f"{f['canton']} {f['sn']} {f['site']}", r["id"]
+        # the numbers the verdict judged: a refresh that changes them sends the candidate back for review
+        assert (r["only_de"], r["only_fr"]) == (f["only_de"], f["only_fr"]), r["id"]
         assert r["verdict"] in ("confirmed", "not_an_error", "false_positive") and r["note"].strip(), r["id"]
         if r["verdict"] == "confirmed":
             assert r["significance"] in ("substantive", "minor"), r["id"]

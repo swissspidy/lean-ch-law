@@ -66,8 +66,8 @@ TIME_RE = re.compile(r"T\d+:\d{2}")
 # a number with a unit: a quantity whose absence from one version changes what the provision says
 QUANTITY_RE = re.compile(
     r"\b(\d+(?:\.\d+)?)\s*(?:Tag|Tage|Tagen|Arbeitstag\w*|Woche|Wochen|Monat|Monate|Monaten|Jahr|Jahre|Jahren|"
-    r"Stunde|Stunden|Minute|Minuten|Franken|Rappen|Prozent|%|‰|jours?|semaines?|mois|ans?|années?|heures?|"
-    r"minutes?|francs?|centimes?|pour\s*cent)\b|(?:Fr\.|CHF)\s*(\d+(?:\.\d+)?)", re.I)
+    r"Stunde|Stunden|Minute|Minuten|Franken|Rappen|Prozent|jours?|semaines?|mois|ans?|années?|heures?|"
+    r"minutes?|francs?|centimes?|pour\s*cent)\b|\b(\d+(?:\.\d+)?)\s*[%‰]|(?:Fr\.|CHF)\s*(\d+(?:\.\d+)?)", re.I)
 TRANSITIONAL_HEADING_RE = re.compile(r"Übergang|Schluss|Inkrafttreten|transitoire|finales?\b|entrée en vigueur", re.I)
 
 
@@ -129,6 +129,10 @@ def _number_words() -> tuple[dict[str, int], dict[str, int]]:
             base = {"sieben": "siebte"}.get(w, w + "te")
         for e in ("", "n", "r", "s", "m"):
             de.setdefault(base + e, v)
+    # shares and spans said in words: 'zur Hälfte' / '50 %', 'Vollpensum' / '100 %', 'mi-temps' / '50 %'
+    de.update({"null": 0, "hälfte": 50, "halbe": 50, "halben": 50, "voll": 100, "volle": 100, "vollen": 100,
+               "vollpensum": 100})
+    fr.update({"moitié": 50, "mi-temps": 50})
     return fr, de
 
 
@@ -149,6 +153,8 @@ def word_numbers(text: str, lang: str) -> collections.Counter:
         for n in (4, 3, 2, 1):
             key = " ".join(toks[i:i + n])
             v = table.get(key)
+            if lang == "fr" and toks[i] == "cent" and i and toks[i - 1] == "pour":
+                v = None  # 'pour cent' is the unit, not 100
             if v is None and n == 1 and lang == "fr" and key.endswith("s"):
                 v = table.get(key[:-1])
             if v is None and n == 1 and lang == "de" and (m := DE_COMPOUND_RE.match(key)):
@@ -181,6 +187,7 @@ def normalize(text: str, lang: str) -> str:
                    lambda m: _time(m.group(1), m.group(2) or m.group(3)), t)
         t = re.sub(r"\b(\d{1,2})\s*Uhr\s+(\d{2})\b", lambda m: _time(m.group(1), m.group(2)), t)  # '8 Uhr 30'
         t = re.sub(r"\b(\d{1,2})\s*Uhr\b", r"\1", t)
+        t = re.sub(r"\b[Rr]und um die Uhr\b", " vierundzwanzig Stunden ", t)  # explains '24 heures sur 24'
         t = re.sub(r"\bUhr\b", " ", t)
         t = re.sub(r"(?<![\d.,])(\d{1,2})\.(\d{2})\s*Stunden\b", lambda m: _time(m.group(1), m.group(2)), t)  # '8.30 Stunden'
         t = re.sub(r"(?<![\d.,])\b(\d{1,2})\s*Rappen\b", lambda m: "0.%02d Franken" % int(m.group(1)), t)  # '70 Rappen'
@@ -196,7 +203,9 @@ def normalize(text: str, lang: str) -> str:
         t = re.sub(r"(?<![\d.])(\d{1,2})\s*(?:heures?|h\.)\s+(?:(\d{2})\b(?!\s*(?:heures?|h)\b)|et\s+(\d{2})\s*minutes\b)",
                    lambda m: _time(m.group(1), m.group(2) or m.group(3)), t)  # '18 heures 30', '8 h. 30'
         t = re.sub(r"(?<![\d.])(\d{1,2})\.(\d{2})\s*heures?\b", lambda m: _time(m.group(1), m.group(2)), t)
-        t = re.sub(r"\b(\d{1,2})(?:\s+h\b|\s*heures?\b)", r"\1", t)
+        t = re.sub(r"\b(\d+)\s+(heures|jours)\s+sur\s+\1\b", r"\1 \2", t)  # '24 heures sur 24'
+        t = re.sub(r"\b(\d{1,2})\s+h\b", r"\1", t)
+        t = re.sub(r"\b(\d{1,2})\s*heures?\b", r"\1 heures", t)  # keep the unit: '8 heures' may be a time limit
         t = re.sub(r"\b(\d+)\s*fr\.\s*(\d{2})\b", r"\1.\2", t)  # '44 fr. 50'
         t = re.sub(r"(?<![\d.,])\b(\d{1,2})\s*(?:centimes?|cts?\.?)(?!\w)", lambda m: "0.%02d francs" % int(m.group(1)), t)  # '90 centimes'
         t = re.sub(r"\b(\d+)\s+(?:bis|ter|quater)\b(?!\s*\d)", r"\1", t)
@@ -222,6 +231,14 @@ def normalize(text: str, lang: str) -> str:
     return t
 
 
+def _canon(v: str) -> str:
+    """One key per number: '1,50' = '1.50' = '1.5', '4.0' = '4'."""
+    v = v.replace(",", ".").rstrip(".")
+    if re.fullmatch(r"\d+\.\d{1,2}", v):  # an amount
+        v = v.rstrip("0").rstrip(".")
+    return v
+
+
 def features(text: str, lang: str) -> tuple[collections.Counter, collections.Counter, set[str]]:
     """(numbers and dates in digits, numbers in words, quantities) of one version of a node."""
     t = normalize(text, lang)
@@ -237,14 +254,12 @@ def features(text: str, lang: str) -> tuple[collections.Counter, collections.Cou
     t = THOUSANDS_RE.sub(lambda m: re.sub(SEP, "", m.group(0)), t)
     t = re.sub(r"\b(\d+)\s?er\b", r"\1", t)
     words = word_numbers(t, lang)
-    quantities = {re.sub(r"\.0+$", "", (m.group(1) or m.group(2)).replace(",", ".")) for m in QUANTITY_RE.finditer(t.replace(",", "."))}
+    quantities = {_canon(next(g for g in m.groups() if g)) for m in QUANTITY_RE.finditer(t.replace(",", "."))}
     for m in TIME_RE.finditer(t):
         out[m.group(0)[1:]] += 1
     t = TIME_RE.sub(" ", t)
     for m in NUMBER_RE.finditer(t):
-        v = m.group(0).replace(",", ".").rstrip(".")
-        if re.fullmatch(r"\d+\.\d{1,2}", v):  # an amount: '1.50' = '1.5', '4.0' = '4'
-            v = v.rstrip("0").rstrip(".")
+        v = _canon(m.group(0))
         if v != "1":
             out[v] += 1
     return out, words, quantities
@@ -290,10 +305,11 @@ def check_act(raw: dict, canton: str, stats: collections.Counter) -> list[dict]:
     findings: list[dict] = []
     sn = tol["systematic_number"]
 
-    def report(kind: str, site: str, uid: str, de: str, fr: str, only_de: list[str], only_fr: list[str],
+    def report(kind: str, site: str, uid: str, part: str, de: str, fr: str, only_de: list[str], only_fr: list[str],
                transitional: bool, detail: str) -> None:
+        # an article's number and heading are compared apart; the heading's findings get their own ids
         findings.append({
-            "id": finding_id(canton, sn, uid, kind),
+            "id": finding_id(canton, sn, uid, kind, *(["heading"] if part == "heading" else [])),
             "kind": kind, "canton": canton, "sn": sn, "act_title": tol.get("title", ""), "site": site, "uid": uid,
             "transitional": transitional, "only_de": only_de, "only_fr": only_fr, "detail": detail,
             "de": de[:600], "fr": fr[:600], "link": tol.get("canonical_link") or "",
@@ -338,14 +354,14 @@ def check_act(raw: dict, canton: str, stats: collections.Counter) -> list[dict]:
             label = site or ("Titel" if kind == "title" else kind or "")
             if only_de and only_fr:
                 stats["number_conflict"] += 1
-                report("bilingualNumberConflict", label, node.get("uid", ""), de, fr, only_de, only_fr, trans,
+                report("bilingualNumberConflict", label, node.get("uid", ""), part, de, fr, only_de, only_fr, trans,
                        f"German {', '.join(only_de)}; French {', '.join(only_fr)}")
             elif only_de or only_fr:
                 lang, only, quantities = ("German", only_de, qde) if only_de else ("French", only_fr, qfr)
                 missing = sorted(quantities)
                 if missing:
                     stats["quantity_omitted"] += 1
-                    report("bilingualQuantityOmitted", label, node.get("uid", ""), de, fr, only_de, only_fr, trans,
+                    report("bilingualQuantityOmitted", label, node.get("uid", ""), part, de, fr, only_de, only_fr, trans,
                            f"only the {lang} text has {', '.join(missing)}")
                 else:
                     stats["reference_in_one_version"] += 1

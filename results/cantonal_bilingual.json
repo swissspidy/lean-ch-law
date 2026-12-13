@@ -6,8 +6,8 @@
   "nodes_compared": 199901,
   "nodes_one_language_only": 55,
   "number_conflict": 129,
-  "quantity_omitted": 28,
-  "reference_in_one_version": 352
+  "quantity_omitted": 25,
+  "reference_in_one_version": 337
  },
  "by_canton": {
   "FR": {
@@ -17,20 +17,20 @@
    "nodes_one_language_only": 16,
    "number_conflict": 35,
    "quantity_omitted": 7,
-   "reference_in_one_version": 185
+   "reference_in_one_version": 173
   },
   "VS": {
    "acts": 693,
    "nodes_compared": 103622,
    "nodes_one_language_only": 39,
    "number_conflict": 94,
-   "quantity_omitted": 21,
-   "reference_in_one_version": 167
+   "quantity_omitted": 18,
+   "reference_in_one_version": 164
   }
  },
  "by_kind": {
   "bilingualNumberConflict": 129,
-  "bilingualQuantityOmitted": 28
+  "bilingualQuantityOmitted": 25
  },
  "findings": [
   {
@@ -549,7 +549,7 @@
    "version_id": 26154
   },
   {
-   "id": "BI-815b421cb0",
+   "id": "BI-35c025f63f",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
    "sn": "780.11",
@@ -571,7 +571,7 @@
    "version_id": 37367
   },
   {
-   "id": "BI-b1062d62da",
+   "id": "BI-042ad20009",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
    "sn": "780.11",
@@ -592,7 +592,7 @@
    "version_id": 37367
   },
   {
-   "id": "BI-3c624f13bb",
+   "id": "BI-aa3bf5fee8",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
    "sn": "780.11",
@@ -696,7 +696,7 @@
    "version_id": 2438
   },
   {
-   "id": "BI-c464ba117e",
+   "id": "BI-6e109d2f7e",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
    "sn": "831.0.11",
@@ -1687,25 +1687,6 @@
    "version_id": 18305
   },
   {
-   "id": "BI-54f5e11f24",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "411.0",
-   "act_title": "Gesetz über die Primarschule",
-   "site": "Art. 18 Abs. 2",
-   "uid": "t-0--t-2--t-2‐3--a-18--p-2",
-   "transitional": false,
-   "only_de": [
-    "50"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 50",
-   "de": "Das Unterrichtspensum der Klassenlehrperson in ihrer Klasse entspricht mehr als 50 Prozent eines Vollpensums. Das Departement regelt die besonderen Fälle.",
-   "fr": "Le temps d'enseignement du titulaire est supérieur à un mi-temps dans sa classe. Le Département règle les cas particuliers.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/411.0",
-   "version_id": 10700
-  },
-  {
    "id": "BI-62ef18b64f",
    "kind": "bilingualQuantityOmitted",
    "canton": "VS",
@@ -1995,25 +1976,6 @@
    "fr": "Conformément au point 2c de la convention du 4 novembre 1992, l'aménagement de la partie est de la parcelle no 468 devra être terminé au plus tard en même temps que la mise en service du projet \"Cleuson - Dixence 1100 MW\", l'aménagement du solde de la parcelle no 468 sera terminé au plus tard dans les dix ans à compter de l'ouverture (01.06.93) du chantier \"Cleuson - Dixence 1100MW\", soit le 1 er juin 2003.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/451.341",
    "version_id": 695
-  },
-  {
-   "id": "BI-94b8b5f028",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "501.1",
-   "act_title": "Gesetz über den Bevölkerungsschutz und die Bewältigung von besonderen und ausserordentlichen Lagen",
-   "site": "Art. 34",
-   "uid": "t-0--t-4--a-34--p-3--l-c‐",
-   "transitional": false,
-   "only_de": [],
-   "only_fr": [
-    "50"
-   ],
-   "detail": "only the French text has 50",
-   "de": "c) der Kanton und die Stauanlagen-Betreiber tragen je zur Hälfte die Kosten der Planung und Verwaltung der stationären Sirenen der kombinierten Alarmierung.",
-   "fr": "c) l'Etat et les exploitants d'ouvrages d'accumulation prennent en charge à raison de 50 pour cent chacun les dépenses liées à la planification et à la gestion des sirènes stationnaires de l'alarme combinée.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/501.1",
-   "version_id": 5078
   },
   {
    "id": "BI-9cd7cbc439",
@@ -2335,26 +2297,6 @@
    "fr": "La participation minimale de l'employeur se monte à 500 francs par mois pour une activité à plein temps.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/642.109",
    "version_id": 535
-  },
-  {
-   "id": "BI-19c4fabc72",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "645.100",
-   "act_title": "Reglement betreffend die Katastertaxen",
-   "site": "Art. 42 Abs. 4",
-   "uid": "t-0--t-4--a-42--p-4",
-   "transitional": false,
-   "only_de": [],
-   "only_fr": [
-    "50",
-    "50"
-   ],
-   "detail": "only the French text has 50",
-   "de": "Die Kosten der Experten werden vom Staate und den interessierten Gemeinden je zur Hälfte getragen.",
-   "fr": "Les frais des experts seront supportés pour 50 pour cent par l'Etat et pour 50 pour cent par les communes intéressées.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/645.100",
-   "version_id": 1517
   },
   {
    "id": "BI-8eb20d45dd",
@@ -3014,7 +2956,7 @@
    "version_id": 11429
   },
   {
-   "id": "BI-adf7508480",
+   "id": "BI-83fecfceb0",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
    "sn": "850.100",
@@ -3077,7 +3019,7 @@
    "version_id": 11434
   },
   {
-   "id": "BI-72666b70ee",
+   "id": "BI-2a6f0812f2",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
    "sn": "850.400",
@@ -3326,7 +3268,7 @@
    "version_id": 19944
   },
   {
-   "id": "BI-e4cacfb65c",
+   "id": "BI-fae55540b5",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
    "sn": "935.700",

@@ -3,6 +3,12 @@
   "id": "BI-a493e572c1",
   "kind": "bilingualNumberConflict",
   "site": "FR 122.24.411 Art. 32 Abs. 1",
+  "only_de": [
+   "122.24.411"
+  ],
+  "only_fr": [
+   "122.21.411"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -28,6 +34,10 @@
   "id": "BI-b22d34b6ad",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 122.70.11 Art. 38 Abs. 3",
+  "only_de": [],
+  "only_fr": [
+   "65"
+  ],
   "verdict": "not_an_error",
   "note": "French spells out the general age limit (65) against which a lower or higher limit is measured; German implies it from para. 1 ('Das Höchstalter für die Pensionierung beträgt 65 Jahre'). Same meaning.",
   "quotes": [
@@ -58,6 +68,12 @@
   "id": "BI-c91ff0f266",
   "kind": "bilingualNumberConflict",
   "site": "FR 122.70.14 Art. 10",
+  "only_de": [
+   "12"
+  ],
+  "only_fr": [
+   "14"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -90,6 +106,12 @@
   "id": "BI-a7f22068e3",
   "kind": "bilingualNumberConflict",
   "site": "FR 122.72.26 Art. 4 Abs. 1",
+  "only_de": [
+   "17.10.2002"
+  ],
+  "only_fr": [
+   "17.12.2002"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -115,6 +137,12 @@
   "id": "BI-cb66936ce2",
   "kind": "bilingualNumberConflict",
   "site": "FR 124.1 Art. 26 Abs. 2",
+  "only_de": [
+   "13f"
+  ],
+  "only_fr": [
+   "13"
+  ],
   "verdict": "false_positive",
   "note": "\"Art. 13f.\" (und folgender) and \"art. 13s.\" (et suivant) are the same reference.",
   "quotes": [
@@ -138,6 +166,14 @@
   "id": "BI-4db540da05",
   "kind": "bilingualNumberConflict",
   "site": "FR 191.23.31 Art. 3 Abs. 1",
+  "only_de": [
+   "8.3",
+   "8.45"
+  ],
+  "only_fr": [
+   "8:30",
+   "8:45"
+  ],
   "verdict": "false_positive",
   "note": "The land-register extract times are the same (8.30, 8.45, 9.00, 10.00, 8.00, 11.15). Only the notation differs ('8.30 Uhr' vs '8 h. 30').",
   "quotes": [
@@ -161,6 +197,12 @@
   "id": "BI-8167ef7d0e",
   "kind": "bilingualNumberConflict",
   "site": "FR 193.11 Art. 32",
+  "only_de": [
+   "03.09.1990"
+  ],
+  "only_fr": [
+   "03.10.1990"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -186,6 +228,10 @@
   "id": "BI-ef01aa5243",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 210.11 Art. 11 Abs. 1",
+  "only_de": [],
+  "only_fr": [
+   "18"
+  ],
   "verdict": "not_an_error",
   "note": "DE requires a 'volljährige' person, FR a person 'âgée de 18 ans révolus'. Majority is reached at 18 under Art. 14 ZGB, so the condition is the same.",
   "quotes": [
@@ -215,6 +261,10 @@
   "id": "BI-13e141a5a3",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 210.11 Art. 16 Abs. 1",
+  "only_de": [],
+  "only_fr": [
+   "18"
+  ],
   "verdict": "not_an_error",
   "note": "'volljährig' (DE) and 'âgée de 18 ans révolus' (FR) are equivalent under Art. 14 ZGB.",
   "quotes": [
@@ -244,6 +294,12 @@
   "id": "BI-701cceab17",
   "kind": "bilingualNumberConflict",
   "site": "FR 211.2.11 Art. 1",
+  "only_de": [
+   "18.06.2004"
+  ],
+  "only_fr": [
+   "14.09.2004"
+  ],
   "verdict": "false_positive",
   "note": "The definition list is ordered alphabetically by abbreviation in each language, so the letters differ; both versions list the same acts with the same dates.",
   "quotes": [
@@ -267,6 +323,12 @@
   "id": "BI-794b0c504d",
   "kind": "bilingualNumberConflict",
   "site": "FR 211.2.11 Art. 1",
+  "only_de": [
+   "14.09.2004"
+  ],
+  "only_fr": [
+   "29.06.2011"
+  ],
   "verdict": "false_positive",
   "note": "The definition list is ordered alphabetically by abbreviation in each language, so the letters differ; both versions list the same acts with the same dates.",
   "quotes": [
@@ -290,6 +352,12 @@
   "id": "BI-f2479d3fa0",
   "kind": "bilingualNumberConflict",
   "site": "FR 211.2.11 Art. 1",
+  "only_de": [
+   "27.10.1999"
+  ],
+  "only_fr": [
+   "28.04.2004"
+  ],
   "verdict": "false_positive",
   "note": "The definition list is ordered alphabetically by abbreviation in each language, so the letters differ; both versions list the same acts with the same dates.",
   "quotes": [
@@ -313,6 +381,12 @@
   "id": "BI-09d29e6246",
   "kind": "bilingualNumberConflict",
   "site": "FR 211.2.11 Art. 1",
+  "only_de": [
+   "28.04.2004"
+  ],
+  "only_fr": [
+   "27.10.1999"
+  ],
   "verdict": "false_positive",
   "note": "The definition list is ordered alphabetically by abbreviation in each language, so the letters differ; both versions list the same acts with the same dates.",
   "quotes": [
@@ -336,6 +410,10 @@
   "id": "BI-5d95e2edaa",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 222.5.92 Art. 7",
+  "only_de": [
+   "52.5"
+  ],
+  "only_fr": [],
   "verdict": "false_positive",
   "note": "French writes the same 52.5 hours in words (\"cinquante-deux heures et demie\").",
   "quotes": [
@@ -359,6 +437,12 @@
   "id": "BI-cdc92a2226",
   "kind": "bilingualNumberConflict",
   "site": "FR 261.1 Art. 78 Abs. 1",
+  "only_de": [
+   "28.11.1911"
+  ],
+  "only_fr": [
+   "22.11.1911"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -384,6 +468,12 @@
   "id": "BI-46e2a562cf",
   "kind": "bilingualNumberConflict",
   "site": "FR 261.16 Art. 4",
+  "only_de": [
+   "7"
+  ],
+  "only_fr": [
+   "70"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -409,6 +499,12 @@
   "id": "BI-b664e011d8",
   "kind": "bilingualNumberConflict",
   "site": "FR 261.16 Art. 5",
+  "only_de": [
+   "25"
+  ],
+  "only_fr": [
+   "50"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -434,6 +530,12 @@
   "id": "BI-8afd72f960",
   "kind": "bilingualNumberConflict",
   "site": "FR 482.11 Art. 6",
+  "only_de": [
+   "1:50"
+  ],
+  "only_fr": [
+   "50"
+  ],
   "verdict": "false_positive",
   "note": "'Massstab 1:100 oder 1:50' and 'au 100 e ou au 50 e' give the same plan scales.",
   "quotes": [
@@ -457,6 +559,12 @@
   "id": "BI-5b02e28522",
   "kind": "bilingualNumberConflict",
   "site": "FR 52.2 Art. 15 Abs. 2",
+  "only_de": [
+   "25"
+  ],
+  "only_fr": [
+   "25s"
+  ],
   "verdict": "false_positive",
   "note": "'Artikeln 25 ff.' and 'articles 25ss' are the same reference.",
   "quotes": [
@@ -480,6 +588,12 @@
   "id": "BI-ccefef95b4",
   "kind": "bilingualNumberConflict",
   "site": "FR 610.11 Art. 55",
+  "only_de": [
+   "610.31"
+  ],
+  "only_fr": [
+   "611.31"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -505,6 +619,12 @@
   "id": "BI-5c8c9185a3",
   "kind": "bilingualNumberConflict",
   "site": "FR 610.11 Art. 56 Abs. 1",
+  "only_de": [
+   "01.07.1966"
+  ],
+  "only_fr": [
+   "01.07.1996"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -530,6 +650,10 @@
   "id": "BI-4f6bac09b0",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 610.11 Art. 5 Abs. 2",
+  "only_de": [
+   "5"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "DE applies the rule to decrees with validity of 5 years or more; FR says unless their validity is shorter, i.e. shorter than the five years named in para. 1. Same meaning.",
   "quotes": [
@@ -560,6 +684,12 @@
   "id": "BI-f9ed87d493",
   "kind": "bilingualNumberConflict",
   "site": "FR 631.21 Art. 10 Abs. 2",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [
+   "7"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -592,6 +722,12 @@
   "id": "BI-ba5d80882f",
   "kind": "bilingualNumberConflict",
   "site": "FR 631.32 Art. 1",
+  "only_de": [
+   "3"
+  ],
+  "only_fr": [
+   "2"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -624,6 +760,10 @@
   "id": "BI-1787ca9411",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 725.31 Art. 4 Abs. 1",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "DE '2 Wochen', FR 'dans les quinze jours'. In Swiss French legal usage 'quinze jours' is the usual way to say two weeks, so the deadline is the same.",
   "quotes": [
@@ -644,9 +784,16 @@
   ]
  },
  {
-  "id": "BI-815b421cb0",
+  "id": "BI-35c025f63f",
   "kind": "bilingualNumberConflict",
   "site": "FR 780.11 Art. 116",
+  "only_de": [
+   "189"
+  ],
+  "only_fr": [
+   "191",
+   "2"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -676,9 +823,15 @@
   ]
  },
  {
-  "id": "BI-b1062d62da",
+  "id": "BI-042ad20009",
   "kind": "bilingualNumberConflict",
   "site": "FR 780.11 Art. 130",
+  "only_de": [
+   "197"
+  ],
+  "only_fr": [
+   "196"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -708,9 +861,15 @@
   ]
  },
  {
-  "id": "BI-3c624f13bb",
+  "id": "BI-aa3bf5fee8",
   "kind": "bilingualNumberConflict",
   "site": "FR 780.11 Art. 131",
+  "only_de": [
+   "197"
+  ],
+  "only_fr": [
+   "196"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -743,6 +902,10 @@
   "id": "BI-63a7ca1a53",
   "kind": "bilingualQuantityOmitted",
   "site": "FR 780.11 Art. 124",
+  "only_de": [],
+  "only_fr": [
+   "200"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -768,6 +931,13 @@
   "id": "BI-d301dff99e",
   "kind": "bilingualNumberConflict",
   "site": "FR 821.40.11 Art. 2",
+  "only_de": [
+   "3",
+   "32020"
+  ],
+  "only_fr": [
+   "03.06.2020"
+  ],
   "verdict": "false_positive",
   "note": "Both date the ordinance 3 June 2020. DE has a stray '3' ('vom 3. Juni 3 2020'), a typo with no effect on the date.",
   "quotes": [
@@ -791,6 +961,12 @@
   "id": "BI-a00d60e86f",
   "kind": "bilingualNumberConflict",
   "site": "FR 822.0.1 Art. 65 Abs. 1",
+  "only_de": [
+   "17.12.1999"
+  ],
+  "only_fr": [
+   "17.11.1999"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -816,6 +992,12 @@
   "id": "BI-963fd799ab",
   "kind": "bilingualNumberConflict",
   "site": "FR 822.2.1 Art. 45 Abs. 1",
+  "only_de": [
+   "16.09.1999"
+  ],
+  "only_fr": [
+   "16.11.1999"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -845,9 +1027,15 @@
   ]
  },
  {
-  "id": "BI-c464ba117e",
+  "id": "BI-6e109d2f7e",
   "kind": "bilingualNumberConflict",
   "site": "FR 831.0.11 Art. 18",
+  "only_de": [
+   "20"
+  ],
+  "only_fr": [
+   "29"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -873,6 +1061,12 @@
   "id": "BI-9845d918d4",
   "kind": "bilingualNumberConflict",
   "site": "FR 834.1.2 Art. 24c Abs. 3",
+  "only_de": [
+   "31.12.2013"
+  ],
+  "only_fr": [
+   "31.10.2013"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -905,6 +1099,12 @@
   "id": "BI-aaccb9b4b0",
   "kind": "bilingualNumberConflict",
   "site": "FR 866.1.1 Art. 117",
+  "only_de": [
+   "15.11.1868"
+  ],
+  "only_fr": [
+   "15.02.1868"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -930,6 +1130,12 @@
   "id": "BI-cccec25c67",
   "kind": "bilingualNumberConflict",
   "site": "FR 910.11 Art. 2",
+  "only_de": [
+   "03.10.2006"
+  ],
+  "only_fr": [
+   "29.04.1998"
+  ],
   "verdict": "not_an_error",
   "note": "Art. 2 lists abbreviations in alphabetical order of each language, so the letters map to different acts in DE and FR; the same definitions appear in both (federal LwG/LAgr of 29 April 1998, cantonal LandwG/LAgri of 3 October 2006, etc.) and each entry is internally correct. DE letter b is the cantonal law, FR letter b the federal law.",
   "quotes": [
@@ -953,6 +1159,12 @@
   "id": "BI-406763e12a",
   "kind": "bilingualNumberConflict",
   "site": "FR 910.11 Art. 2",
+  "only_de": [
+   "29.04.1998"
+  ],
+  "only_fr": [
+   "03.10.2006"
+  ],
   "verdict": "not_an_error",
   "note": "Art. 2 lists abbreviations in alphabetical order of each language, so the letters map to different acts in DE and FR; the same definitions appear in both (federal LwG/LAgr of 29 April 1998, cantonal LandwG/LAgri of 3 October 2006, etc.) and each entry is internally correct. DE letter c is the federal law, FR letter c the cantonal law.",
   "quotes": [
@@ -976,6 +1188,12 @@
   "id": "BI-ebb1cb8e89",
   "kind": "bilingualNumberConflict",
   "site": "FR 910.11 Art. 2",
+  "only_de": [
+   "23.11.2005"
+  ],
+  "only_fr": [
+   "07.12.1998"
+  ],
   "verdict": "not_an_error",
   "note": "Art. 2 lists abbreviations in alphabetical order of each language, so the letters map to different acts in DE and FR; the same definitions appear in both (federal LwG/LAgr of 29 April 1998, cantonal LandwG/LAgri of 3 October 2006, etc.) and each entry is internally correct. DE e) is the milk quality ordinance; FR e) is the structural improvements ordinance (DE has it elsewhere).",
   "quotes": [
@@ -999,6 +1217,12 @@
   "id": "BI-a14ecb3c90",
   "kind": "bilingualNumberConflict",
   "site": "FR 910.11 Art. 2",
+  "only_de": [
+   "07.12.1998"
+  ],
+  "only_fr": [
+   "26.11.2003"
+  ],
   "verdict": "not_an_error",
   "note": "Art. 2 lists abbreviations in alphabetical order of each language, so the letters map to different acts in DE and FR; the same definitions appear in both (federal LwG/LAgr of 29 April 1998, cantonal LandwG/LAgri of 3 October 2006, etc.) and each entry is internally correct. DE f) is the agricultural terminology ordinance (FR j), FR f) the slaughter cattle ordinance (DE h).",
   "quotes": [
@@ -1022,6 +1246,12 @@
   "id": "BI-96ac2efd3e",
   "kind": "bilingualNumberConflict",
   "site": "FR 910.11 Art. 2",
+  "only_de": [
+   "26.11.2003"
+  ],
+  "only_fr": [
+   "23.11.2005"
+  ],
   "verdict": "not_an_error",
   "note": "Art. 2 lists abbreviations in alphabetical order of each language, so the letters map to different acts in DE and FR; the same definitions appear in both (federal LwG/LAgr of 29 April 1998, cantonal LandwG/LAgri of 3 October 2006, etc.) and each entry is internally correct. DE h) is the slaughter cattle ordinance (FR f), FR h) the primary production ordinance (DE j).",
   "quotes": [
@@ -1045,6 +1275,12 @@
   "id": "BI-4f0160debf",
   "kind": "bilingualNumberConflict",
   "site": "FR 910.11 Art. 2",
+  "only_de": [
+   "23.11.2005"
+  ],
+  "only_fr": [
+   "07.12.1998"
+  ],
   "verdict": "not_an_error",
   "note": "Art. 2 lists abbreviations in alphabetical order of each language, so the letters map to different acts in DE and FR; the same definitions appear in both (federal LwG/LAgr of 29 April 1998, cantonal LandwG/LAgri of 3 October 2006, etc.) and each entry is internally correct. DE j) is the primary production ordinance (FR h), FR j) the terminology ordinance (DE f).",
   "quotes": [
@@ -1068,6 +1304,12 @@
   "id": "BI-7d72119efe",
   "kind": "bilingualNumberConflict",
   "site": "FR 914.10.66 Art. 6 Abs. 1",
+  "only_de": [
+   "25.04.2016"
+  ],
+  "only_fr": [
+   "16.04.2013"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -1093,6 +1335,12 @@
   "id": "BI-e16c0ab8ab",
   "kind": "bilingualNumberConflict",
   "site": "VS 111.010 Art. 6",
+  "only_de": [
+   "12.11.1998"
+  ],
+  "only_fr": [
+   "12.11.1988"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -1125,6 +1373,12 @@
   "id": "BI-f74814a2b8",
   "kind": "bilingualNumberConflict",
   "site": "VS 111.1 Art. 1 Abs. 1",
+  "only_de": [
+   "1815"
+  ],
+  "only_fr": [
+   "12.05.1815"
+  ],
   "verdict": "not_an_error",
   "note": "An editorial note on the 13th star: DE 'Seit 1815', FR 'porté à 13 par la Constitution du 12 mai 1815'. FR only adds detail; the substance is the same.",
   "quotes": [
@@ -1148,6 +1402,10 @@
   "id": "BI-b397ce7700",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 142.400 Art. 28 Abs. 1",
+  "only_de": [],
+  "only_fr": [
+   "15"
+  ],
   "verdict": "not_an_error",
   "note": "DE 'alle zwei Wochen', FR 'tous les 15 jours'. In French usage '15 jours' means two weeks, so the frequency is the same.",
   "quotes": [
@@ -1171,6 +1429,12 @@
   "id": "BI-bcc68ec57a",
   "kind": "bilingualNumberConflict",
   "site": "VS 170.1 Art. 22",
+  "only_de": [
+   "20.09.1919"
+  ],
+  "only_fr": [
+   "20.09.1929"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -1196,6 +1460,12 @@
   "id": "BI-16d43e6c25",
   "kind": "bilingualNumberConflict",
   "site": "VS 170.210 Art. 8 Abs. 3",
+  "only_de": [
+   "5"
+  ],
+  "only_fr": [
+   "6"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -1228,6 +1498,12 @@
   "id": "BI-fbbd4c00f6",
   "kind": "bilingualNumberConflict",
   "site": "VS 170.210 Art. 11 Abs. 2",
+  "only_de": [
+   "5"
+  ],
+  "only_fr": [
+   "6"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -1253,6 +1529,12 @@
   "id": "BI-9698747a87",
   "kind": "bilingualNumberConflict",
   "site": "VS 170.210 Art. 11",
+  "only_de": [
+   "5"
+  ],
+  "only_fr": [
+   "6"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -1278,6 +1560,14 @@
   "id": "BI-ad6a9c32c6",
   "kind": "bilingualNumberConflict",
   "site": "VS 170.210 Art. 11 Abs. 5",
+  "only_de": [
+   "5",
+   "5"
+  ],
+  "only_fr": [
+   "6",
+   "6"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -1303,6 +1593,10 @@
   "id": "BI-9d647d0285",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 172.10 Art. 12 Abs. 2",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [],
   "verdict": "false_positive",
   "note": "'alle 2 Jahre' and French 'bisannuelle' (every two years) say the same thing; the check missed the number word.",
   "quotes": [
@@ -1326,6 +1620,12 @@
   "id": "BI-d08d13d799",
   "kind": "bilingualNumberConflict",
   "site": "VS 172.13 Art. A1-1 Abs. 1",
+  "only_de": [
+   "3c"
+  ],
+  "only_fr": [
+   "3a"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -1358,6 +1658,12 @@
   "id": "BI-b51f6021d4",
   "kind": "bilingualNumberConflict",
   "site": "VS 172.211 Art. 6 Abs. 2",
+  "only_de": [
+   "8.4"
+  ],
+  "only_fr": [
+   "8:40"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -1383,6 +1689,14 @@
   "id": "BI-3c9a4dd04f",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 172.4 Art. 29 Abs. 1",
+  "only_de": [
+   "2",
+   "2",
+   "2",
+   "24",
+   "31"
+  ],
+  "only_fr": [],
   "verdict": "false_positive",
   "note": "German \"1/2 Tag\", \"24. Dezember\", \"31. Dezember\" correspond to French \"demi-journée\", \"veille de Noël\", \"veille du Nouvel-An\"; same holidays.",
   "quotes": [
@@ -1406,6 +1720,10 @@
   "id": "BI-0087e2826f",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 172.410 Art. 15 Abs. 3",
+  "only_de": [
+   "0.5"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "'auf 0.5 Prozent aufgerundet' and 'arrondi au demi supérieur' mean the same; French leaves 'per cent' implicit from the context (0.5 pour cent par an in para. 1).",
   "quotes": [
@@ -1429,6 +1747,12 @@
   "id": "BI-b9bd009290",
   "kind": "bilingualNumberConflict",
   "site": "VS 172.6 Art. 95",
+  "only_de": [
+   "1877"
+  ],
+  "only_fr": [
+   "01.12.1877"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1454,6 +1778,12 @@
   "id": "BI-70c6217565",
   "kind": "bilingualNumberConflict",
   "site": "VS 172.6 Art. 96",
+  "only_de": [
+   "10.03.1976"
+  ],
+  "only_fr": [
+   "10.04.1976"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -1486,6 +1816,12 @@
   "id": "BI-5f2ec2ac6d",
   "kind": "bilingualNumberConflict",
   "site": "VS 172.8 Art. 4",
+  "only_de": [
+   "49"
+  ],
+  "only_fr": [
+   "49a"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "both",
@@ -1517,6 +1853,12 @@
   "id": "BI-c38215cf73",
   "kind": "bilingualNumberConflict",
   "site": "VS 173.12 Art. 16 Abs. 2",
+  "only_de": [
+   "01.10.2006"
+  ],
+  "only_fr": [
+   "12.10.2006"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1549,6 +1891,14 @@
   "id": "BI-c90a1bb8e8",
   "kind": "bilingualNumberConflict",
   "site": "VS 173.8 Art. 32",
+  "only_de": [
+   "24000",
+   "33100"
+  ],
+  "only_fr": [
+   "24900",
+   "33300"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "both",
@@ -1588,6 +1938,12 @@
   "id": "BI-ee197aa40e",
   "kind": "bilingualNumberConflict",
   "site": "VS 173.8 Art. 35 Abs. 2",
+  "only_de": [
+   "8880"
+  ],
+  "only_fr": [
+   "8800"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -1620,6 +1976,12 @@
   "id": "BI-20a6961714",
   "kind": "bilingualNumberConflict",
   "site": "VS 173.8 Art. 45 Abs. 6",
+  "only_de": [
+   "02.03.1997"
+  ],
+  "only_fr": [
+   "26.03.1997"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1652,6 +2014,12 @@
   "id": "BI-f910d14319",
   "kind": "bilingualNumberConflict",
   "site": "VS 175.2 Art. 23",
+  "only_de": [
+   "01.05.1829"
+  ],
+  "only_fr": [
+   "11.05.1829"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1677,6 +2045,12 @@
   "id": "BI-38ddfe47d3",
   "kind": "bilingualNumberConflict",
   "site": "VS 175.2 Art. 23",
+  "only_de": [
+   "01.04.1871"
+  ],
+  "only_fr": [
+   "15.04.1871"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1702,6 +2076,12 @@
   "id": "BI-62c226319d",
   "kind": "bilingualNumberConflict",
   "site": "VS 175.2 Art. 23",
+  "only_de": [
+   "01.04.1894"
+  ],
+  "only_fr": [
+   "17.04.1894"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1727,6 +2107,12 @@
   "id": "BI-8d679a85b4",
   "kind": "bilingualNumberConflict",
   "site": "VS 175.2 Art. 24",
+  "only_de": [
+   "1976"
+  ],
+  "only_fr": [
+   "06.10.1976"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1752,6 +2138,12 @@
   "id": "BI-bd6c29d373",
   "kind": "bilingualNumberConflict",
   "site": "VS 177.1 Art. 19 Abs. 2",
+  "only_de": [
+   "02.02.1962"
+  ],
+  "only_fr": [
+   "22.02.1962"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1784,6 +2176,12 @@
   "id": "BI-65dc0c0243",
   "kind": "bilingualNumberConflict",
   "site": "VS 211.1 Art. 117 Abs. 1",
+  "only_de": [
+   "314b"
+  ],
+  "only_fr": [
+   "314"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1815,6 +2213,13 @@
   "id": "BI-1719bcb784",
   "kind": "bilingualNumberConflict",
   "site": "VS 211.1 Art. 215",
+  "only_de": [
+   "12.11.1993",
+   "3"
+  ],
+  "only_fr": [
+   "17.05.1994"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1840,6 +2245,12 @@
   "id": "BI-74f2ae87b4",
   "kind": "bilingualNumberConflict",
   "site": "VS 211.1 Art. 215",
+  "only_de": [
+   "25.03.1988"
+  ],
+  "only_fr": [
+   "25.05.1988"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -1865,6 +2276,12 @@
   "id": "BI-c894915d44",
   "kind": "bilingualNumberConflict",
   "site": "VS 221.214 Art. 1",
+  "only_de": [
+   "50"
+  ],
+  "only_fr": [
+   "100"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -1890,6 +2307,12 @@
   "id": "BI-4f9e9597e1",
   "kind": "bilingualNumberConflict",
   "site": "VS 270.1 Art. 10 Abs. 11",
+  "only_de": [
+   "2005"
+  ],
+  "only_fr": [
+   "11.02.2005"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1922,6 +2345,12 @@
   "id": "BI-563d1e19da",
   "kind": "bilingualNumberConflict",
   "site": "VS 270.1 Art. 10 Abs. 5",
+  "only_de": [
+   "01.12.2004"
+  ],
+  "only_fr": [
+   "15.12.2004"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -1947,6 +2376,12 @@
   "id": "BI-48d2ae1202",
   "kind": "bilingualNumberConflict",
   "site": "VS 343.300 Art. 11",
+  "only_de": [
+   "124"
+  ],
+  "only_fr": [
+   "172"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -1979,6 +2414,12 @@
   "id": "BI-7cf5b9961f",
   "kind": "bilingualNumberConflict",
   "site": "VS 343.4 Art. 18 Abs. 1",
+  "only_de": [
+   "5"
+  ],
+  "only_fr": [
+   "3"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -2011,6 +2452,12 @@
   "id": "BI-6d832e63ac",
   "kind": "bilingualNumberConflict",
   "site": "VS 405.3 Art. A1-1",
+  "only_de": [
+   "17"
+  ],
+  "only_fr": [
+   "14"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -2043,6 +2490,22 @@
   "id": "BI-ca9325b148",
   "kind": "bilingualNumberConflict",
   "site": "VS 405.3 Art. A1-1",
+  "only_de": [
+   "89984",
+   "89984",
+   "89984",
+   "89984",
+   "89984",
+   "89984"
+  ],
+  "only_fr": [
+   "76380",
+   "76380",
+   "76380",
+   "76380",
+   "76380",
+   "76380"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -2068,6 +2531,26 @@
   "id": "BI-da44944dea",
   "kind": "bilingualNumberConflict",
   "site": "VS 405.3 Art. A1-1",
+  "only_de": [
+   "100"
+  ],
+  "only_fr": [
+   "145",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2",
+   "2"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2090,32 +2573,13 @@
   ]
  },
  {
-  "id": "BI-54f5e11f24",
-  "kind": "bilingualQuantityOmitted",
-  "site": "VS 411.0 Art. 18 Abs. 2",
-  "verdict": "not_an_error",
-  "note": "\"mehr als 50 Prozent eines Vollpensums\" and \"supérieur à un mi-temps\" express the same threshold.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VS",
-    "sn": "411.0",
-    "lang": "de",
-    "text": "mehr als 50 Prozent eines Vollpensums"
-   },
-   {
-    "source": "cantonal",
-    "canton": "VS",
-    "sn": "411.0",
-    "lang": "fr",
-    "text": "supérieur à un mi-temps"
-   }
-  ]
- },
- {
   "id": "BI-62ef18b64f",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 411.101 Art. 20 Abs. 2",
+  "only_de": [],
+  "only_fr": [
+   "15"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -2141,6 +2605,12 @@
   "id": "BI-e135718c79",
   "kind": "bilingualNumberConflict",
   "site": "VS 411.2 Art. 71",
+  "only_de": [
+   "13.03.1987"
+  ],
+  "only_fr": [
+   "13.05.1987"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -2166,6 +2636,12 @@
   "id": "BI-4668a2daa5",
   "kind": "bilingualNumberConflict",
   "site": "VS 411.300 Art. 5 Abs. 2",
+  "only_de": [
+   "14.09.2011"
+  ],
+  "only_fr": [
+   "14.12.2011"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -2198,6 +2674,12 @@
   "id": "BI-a5f8c6b7d3",
   "kind": "bilingualNumberConflict",
   "site": "VS 411.300 Art. 5 Abs. 3",
+  "only_de": [
+   "14.09.2011"
+  ],
+  "only_fr": [
+   "14.12.2011"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -2230,6 +2712,12 @@
   "id": "BI-69b22ece50",
   "kind": "bilingualNumberConflict",
   "site": "VS 413.109 Art. 28 Abs. 1",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [
+   "42"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2262,6 +2750,12 @@
   "id": "BI-ca2f991232",
   "kind": "bilingualNumberConflict",
   "site": "VS 414.300 Art. 22a Abs. 1",
+  "only_de": [
+   "22.03.2012"
+  ],
+  "only_fr": [
+   "3"
+  ],
   "verdict": "not_an_error",
   "note": "German cites the HFSV with its date (22 March 2012) and French only the abbreviation AES, which the French preamble defines with the same date. French '(1/3)' repeats 'tiers', and German says 'einen Drittel'. Same content.",
   "quotes": [
@@ -2292,6 +2786,12 @@
   "id": "BI-0d36460b17",
   "kind": "bilingualNumberConflict",
   "site": "VS 414.7 Art. 54 Abs. 1",
+  "only_de": [
+   "44"
+  ],
+  "only_fr": [
+   "43"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -2324,6 +2824,12 @@
   "id": "BI-cc788ec510",
   "kind": "bilingualNumberConflict",
   "site": "VS 414.7 Art. 55 Abs. 2",
+  "only_de": [
+   "55"
+  ],
+  "only_fr": [
+   "53"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2349,6 +2855,10 @@
   "id": "BI-8d5c064411",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 414.702 Art. 18 Abs. 3",
+  "only_de": [
+   "0.5"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "The total is a percentage (increases of 2%, 1% and 0.5% per year), so 'arrondi au demi supérieur' means rounding up to the next 0.5 percent, as DE says.",
   "quotes": [
@@ -2372,6 +2882,10 @@
   "id": "BI-d4f2dcf8ed",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 419.202 Art. 19 Abs. 3",
+  "only_de": [
+   "0.5"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "DE rounds up to the next 0.5 percent; FR 'arrondi au demi supérieur' (to the next half). The total is a percentage (2%, 1%, 0.5% per year), so FR means the same.",
   "quotes": [
@@ -2395,6 +2909,12 @@
   "id": "BI-e04dedcb11",
   "kind": "bilingualNumberConflict",
   "site": "VS 451.106 Art. 11 Abs. 1",
+  "only_de": [
+   "25"
+  ],
+  "only_fr": [
+   "27"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2427,6 +2947,15 @@
   "id": "BI-49fac6ae7f",
   "kind": "bilingualNumberConflict",
   "site": "VS 451.314 Art. 1 Abs. 1",
+  "only_de": [
+   "000",
+   "1312",
+   "1:50"
+  ],
+  "only_fr": [
+   "1212",
+   "50000"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -2452,6 +2981,12 @@
   "id": "BI-2da57e48b5",
   "kind": "bilingualNumberConflict",
   "site": "VS 451.341 Art. 5 Abs. 1",
+  "only_de": [
+   "18.08.1993"
+  ],
+  "only_fr": [
+   "18"
+  ],
   "verdict": "false_positive",
   "note": "Both refer to the building permits of 18 August and 17 November 1993 for parcels 466 and 468. FR writes 'des 18 août et 17 novembre 1993' and lists the parcels in another order.",
   "quotes": [
@@ -2475,6 +3010,12 @@
   "id": "BI-678056b149",
   "kind": "bilingualNumberConflict",
   "site": "VS 451.341 Art. 5 Abs. 2",
+  "only_de": [
+   "01.06.1993"
+  ],
+  "only_fr": [
+   "01.06.93"
+  ],
   "verdict": "false_positive",
   "note": "'1. Juni 1993' and '(01.06.93)' are the same date in different formats.",
   "quotes": [
@@ -2495,32 +3036,15 @@
   ]
  },
  {
-  "id": "BI-94b8b5f028",
-  "kind": "bilingualQuantityOmitted",
-  "site": "VS 501.1 Art. 34",
-  "verdict": "not_an_error",
-  "note": "'je zur Hälfte' and 'à raison de 50 pour cent chacun' express the same equal split of costs.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VS",
-    "sn": "501.1",
-    "lang": "de",
-    "text": "tragen je zur Hälfte die Kosten"
-   },
-   {
-    "source": "cantonal",
-    "canton": "VS",
-    "sn": "501.1",
-    "lang": "fr",
-    "text": "à raison de 50 pour cent chacun"
-   }
-  ]
- },
- {
   "id": "BI-9cd7cbc439",
   "kind": "bilingualNumberConflict",
   "site": "VS 501.100 Art. 51 Abs. 1",
+  "only_de": [
+   "12"
+  ],
+  "only_fr": [
+   "11"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2553,6 +3077,12 @@
   "id": "BI-6c7ef4cf7b",
   "kind": "bilingualNumberConflict",
   "site": "VS 540.101 Art. A2-2 Abs. 1",
+  "only_de": [
+   "100"
+  ],
+  "only_fr": [
+   "105.5"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -2578,6 +3108,13 @@
   "id": "BI-44b1c8786e",
   "kind": "bilingualNumberConflict",
   "site": "VS 540.102 Art. A1-1",
+  "only_de": [
+   "26",
+   "8008"
+  ],
+  "only_fr": [
+   "1052"
+  ],
   "verdict": "not_an_error",
   "note": "The annex gives the LIGNUM publisher's Zurich office address in German (8008 Zürich) and its Romandie office in French (1052 Le Mont-sur-Lausanne). These are contact addresses of the same publisher, not normative content.",
   "quotes": [
@@ -2601,6 +3138,12 @@
   "id": "BI-cc9c770024",
   "kind": "bilingualNumberConflict",
   "site": "VS 550.3 Titel",
+  "only_de": [
+   "05.10.012"
+  ],
+  "only_fr": [
+   "05.10.2012"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2626,6 +3169,12 @@
   "id": "BI-a094b88e48",
   "kind": "bilingualNumberConflict",
   "site": "VS 611.5 Art. 7 Abs. 4",
+  "only_de": [
+   "33"
+  ],
+  "only_fr": [
+   "34"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2658,6 +3207,13 @@
   "id": "BI-0135cedbf9",
   "kind": "bilingualNumberConflict",
   "site": "VS 611.5 Art. 31 Abs. 2",
+  "only_de": [
+   "17",
+   "20051"
+  ],
+  "only_fr": [
+   "17.06.2005"
+  ],
   "verdict": "false_positive",
   "note": "Both cite the Federal Supreme Court Act of 17 June 2005; the German \"20051\" is the year followed by a footnote number.",
   "quotes": [
@@ -2681,6 +3237,12 @@
   "id": "BI-ae33529938",
   "kind": "bilingualNumberConflict",
   "site": "VS 616.100 Art. 6 Abs. 2",
+  "only_de": [
+   "11.06.2013"
+  ],
+  "only_fr": [
+   "11.06.2003"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2713,6 +3275,39 @@
   "id": "BI-9812303fc1",
   "kind": "bilingualNumberConflict",
   "site": "VS 642.1 Art. 60",
+  "only_de": [
+   "1100501000",
+   "1356601000",
+   "1624701000",
+   "170101000",
+   "1904801000",
+   "2.85",
+   "2196901000",
+   "380201000",
+   "600301000",
+   "840401000"
+  ],
+  "only_fr": [
+   "101000",
+   "1100",
+   "1356",
+   "1624",
+   "170",
+   "1904",
+   "2.8",
+   "201000",
+   "2196",
+   "301000",
+   "380",
+   "401000",
+   "501000",
+   "600",
+   "601000",
+   "701000",
+   "801000",
+   "840",
+   "901000"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -2738,6 +3333,12 @@
   "id": "BI-3a2e443bf6",
   "kind": "bilingualNumberConflict",
   "site": "VS 642.1 Art. 77 Abs. 3",
+  "only_de": [
+   "74"
+  ],
+  "only_fr": [
+   "73"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -2770,6 +3371,12 @@
   "id": "BI-d814f8daa1",
   "kind": "bilingualNumberConflict",
   "site": "VS 642.1 Art. 88a",
+  "only_de": [
+   "29.04.1998"
+  ],
+  "only_fr": [
+   "28.04.1998"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -2795,6 +3402,12 @@
   "id": "BI-0f219ca945",
   "kind": "bilingualNumberConflict",
   "site": "VS 642.1 Art. 158 Abs. 3",
+  "only_de": [
+   "203"
+  ],
+  "only_fr": [
+   "203s"
+  ],
   "verdict": "false_positive",
   "note": "'Artikel 203 ff.' and 'articles 203ss' both mean Art. 203 and following.",
   "quotes": [
@@ -2818,6 +3431,12 @@
   "id": "BI-529436ccd4",
   "kind": "bilingualNumberConflict",
   "site": "VS 642.1 Art. 206 Abs. 4",
+  "only_de": [
+   "13"
+  ],
+  "only_fr": [
+   "3"
+  ],
   "verdict": "false_positive",
   "note": "DE 'Absätze 13' is 'Absätze 1–3' with the en dash lost in the source text. FR 'alinéas 1 à 3'. Same reference.",
   "quotes": [
@@ -2841,6 +3460,12 @@
   "id": "BI-eabe5a013b",
   "kind": "bilingualNumberConflict",
   "site": "VS 642.1 Art. 251 Abs. 1",
+  "only_de": [
+   "249"
+  ],
+  "only_fr": [
+   "248"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -2873,6 +3498,10 @@
   "id": "BI-76a2fea2a0",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 642.109 Art. 3 Abs. 1",
+  "only_de": [],
+  "only_fr": [
+   "500"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -2895,32 +3524,15 @@
   ]
  },
  {
-  "id": "BI-19c4fabc72",
-  "kind": "bilingualQuantityOmitted",
-  "site": "VS 645.100 Art. 42 Abs. 4",
-  "verdict": "not_an_error",
-  "note": "'je zur Hälfte' and '50 pour cent ... et 50 pour cent' are the same split of the experts' costs.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "VS",
-    "sn": "645.100",
-    "lang": "de",
-    "text": "je zur Hälfte getragen"
-   },
-   {
-    "source": "cantonal",
-    "canton": "VS",
-    "sn": "645.100",
-    "lang": "fr",
-    "text": "pour 50 pour cent par l'Etat et pour 50 pour cent par les communes"
-   }
-  ]
- },
- {
   "id": "BI-8eb20d45dd",
   "kind": "bilingualNumberConflict",
   "site": "VS 710.1 Art. 72",
+  "only_de": [
+   "1887"
+  ],
+  "only_fr": [
+   "01.12.1887"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -2946,6 +3558,13 @@
   "id": "BI-c5525a284f",
   "kind": "bilingualNumberConflict",
   "site": "VS 721.8 Art. 59d Abs. 1",
+  "only_de": [
+   "2",
+   "59c"
+  ],
+  "only_fr": [
+   "59b"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -2978,6 +3597,12 @@
   "id": "BI-f068d11715",
   "kind": "bilingualNumberConflict",
   "site": "VS 721.8 Art. 59e Abs. 1",
+  "only_de": [
+   "59c"
+  ],
+  "only_fr": [
+   "59d"
+  ],
   "verdict": "not_an_error",
   "note": "DE 'Artikel 59a bis 59c', FR 'articles 59a à 59d'. Acquisitions take place under Arts. 59a-59c, while 59d only sets out how the pre-emption right of 59c is exercised, so both ranges cover the same acquired participations.",
   "quotes": [
@@ -3001,6 +3626,12 @@
   "id": "BI-207e43452e",
   "kind": "bilingualNumberConflict",
   "site": "VS 725.1 Art. 221 Abs. 1",
+  "only_de": [
+   "216"
+  ],
+  "only_fr": [
+   "217"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -3033,6 +3664,12 @@
   "id": "BI-85a43468f0",
   "kind": "bilingualNumberConflict",
   "site": "VS 725.1 Art. 245",
+  "only_de": [
+   "188"
+  ],
+  "only_fr": [
+   "01.12.1887"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3058,6 +3695,10 @@
   "id": "BI-063a40eb14",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 725.1 Art. 20 Abs. 6",
+  "only_de": [
+   "30"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "FR leaves out the 30-day time limit for the appeal to the Council of State. The general appeal limit of the VS LPJA (Art. 46 al. 1, 30 days) applies anyway, so the result is the same.",
   "quotes": [
@@ -3088,6 +3729,12 @@
   "id": "BI-556b249b5d",
   "kind": "bilingualNumberConflict",
   "site": "VS 725.109 Art. 3",
+  "only_de": [
+   "5"
+  ],
+  "only_fr": [
+   "4"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -3113,6 +3760,12 @@
   "id": "BI-487fc19fbe",
   "kind": "bilingualNumberConflict",
   "site": "VS 725.111 Art. 8 Abs. 1",
+  "only_de": [
+   "263"
+  ],
+  "only_fr": [
+   "363"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3138,6 +3791,12 @@
   "id": "BI-2b95e948b0",
   "kind": "bilingualNumberConflict",
   "site": "VS 726.1-1 Art. 59 Abs. 1",
+  "only_de": [
+   "58"
+  ],
+  "only_fr": [
+   "60"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -3170,6 +3829,10 @@
   "id": "BI-2d0a1e8257",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 740.1 Art. 21",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "French expresses the two-year periodicity with the adjective \"biannuelles\" (used here for \"biennial\"), so it does not omit the quantity; strictly \"biennales\" would be more precise, but both versions mean guidelines issued every two years.",
   "quotes": [
@@ -3193,6 +3856,10 @@
   "id": "BI-1590c276d6",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 740.1 Art. 21",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "French expresses the two-year periodicity with the adjective \"biannuelles\" (used here for \"biennial\"), so it does not omit the quantity; strictly \"biennales\" would be more precise, but both versions mean guidelines issued every two years.",
   "quotes": [
@@ -3216,6 +3883,10 @@
   "id": "BI-d752855dd9",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 740.1 Art. 32",
+  "only_de": [
+   "2"
+  ],
+  "only_fr": [],
   "verdict": "not_an_error",
   "note": "French expresses the two-year periodicity with the adjective \"biannuelles\" (used here for \"biennial\"), so it does not omit the quantity; strictly \"biennales\" would be more precise, but both versions mean guidelines issued every two years.",
   "quotes": [
@@ -3239,6 +3910,12 @@
   "id": "BI-c208cb31bc",
   "kind": "bilingualNumberConflict",
   "site": "VS 741.104 Art. 5",
+  "only_de": [
+   "3"
+  ],
+  "only_fr": [
+   "4"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -3264,6 +3941,12 @@
   "id": "BI-d880ef1075",
   "kind": "bilingualNumberConflict",
   "site": "VS 747.2 Art. 16 Abs. 1",
+  "only_de": [
+   "16.05.1960"
+  ],
+  "only_fr": [
+   "16.05.1968"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -3296,6 +3979,12 @@
   "id": "BI-bca104eea0",
   "kind": "bilingualNumberConflict",
   "site": "VS 748.100 Art. 2",
+  "only_de": [
+   "68"
+  ],
+  "only_fr": [
+   "67"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -3321,6 +4010,12 @@
   "id": "BI-4db5c3be3b",
   "kind": "bilingualNumberConflict",
   "site": "VS 800.102 Art. 8 Abs. 5",
+  "only_de": [
+   "6"
+  ],
+  "only_fr": [
+   "4"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -3353,6 +4048,10 @@
   "id": "BI-10814caf6f",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 800.104 Art. 5",
+  "only_de": [],
+  "only_fr": [
+   "500"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -3385,6 +4084,10 @@
   "id": "BI-0f0e49ec31",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 800.104 Art. 5",
+  "only_de": [],
+  "only_fr": [
+   "500"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -3417,6 +4120,12 @@
   "id": "BI-1ae5915ec1",
   "kind": "bilingualNumberConflict",
   "site": "VS 810.800 Art. T1-1 Abs. 1",
+  "only_de": [
+   "17.03.1996"
+  ],
+  "only_fr": [
+   "27.03.1996"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3442,6 +4151,12 @@
   "id": "BI-a07038df6e",
   "kind": "bilingualNumberConflict",
   "site": "VS 813.200 Art. 25 Abs. 1",
+  "only_de": [
+   "15.09.2008"
+  ],
+  "only_fr": [
+   "15.09.2010"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3467,6 +4182,12 @@
   "id": "BI-cceee7723b",
   "kind": "bilingualNumberConflict",
   "site": "VS 814.100 Art. 12 Abs. 1",
+  "only_de": [
+   "4"
+  ],
+  "only_fr": [
+   "14"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3498,6 +4219,12 @@
   "id": "BI-6495089d85",
   "kind": "bilingualNumberConflict",
   "site": "VS 814.100 Art. 12 Abs. 2",
+  "only_de": [
+   "4"
+  ],
+  "only_fr": [
+   "14"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3529,6 +4256,12 @@
   "id": "BI-8585ea4b6e",
   "kind": "bilingualNumberConflict",
   "site": "VS 814.206 Art. 2",
+  "only_de": [
+   "88"
+  ],
+  "only_fr": [
+   "78"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -3554,6 +4287,12 @@
   "id": "BI-17cfa188a0",
   "kind": "bilingualNumberConflict",
   "site": "VS 817.1 Art. 4 Abs. 3",
+  "only_de": [
+   "3"
+  ],
+  "only_fr": [
+   "2"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3586,6 +4325,12 @@
   "id": "BI-76967db3b5",
   "kind": "bilingualNumberConflict",
   "site": "VS 822.1 Art. 33",
+  "only_de": [
+   "360d"
+  ],
+  "only_fr": [
+   "360e"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -3617,6 +4362,12 @@
   "id": "BI-253bfa0cfe",
   "kind": "bilingualNumberConflict",
   "site": "VS 822.103 Art. 5 Abs. 1",
+  "only_de": [
+   "18.02.2011"
+  ],
+  "only_fr": [
+   "18.02.2009"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3642,6 +4393,10 @@
   "id": "BI-2db9826f67",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 831.305 Art. A1-1",
+  "only_de": [],
+  "only_fr": [
+   "200"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -3674,6 +4429,12 @@
   "id": "BI-27daba429b",
   "kind": "bilingualNumberConflict",
   "site": "VS 832.001 Art. 1 Abs. 1",
+  "only_de": [
+   "55"
+  ],
+  "only_fr": [
+   "55a"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -3705,6 +4466,10 @@
   "id": "BI-b06bb24d0a",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 832.1 Art. 12 Abs. 1",
+  "only_de": [
+   "30"
+  ],
+  "only_fr": [],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -3737,6 +4502,12 @@
   "id": "BI-5c6e218768",
   "kind": "bilingualNumberConflict",
   "site": "VS 832.105 Art. 8",
+  "only_de": [
+   "3"
+  ],
+  "only_fr": [
+   "3a"
+  ],
   "verdict": "not_an_error",
   "note": "German \"anerkannten individuellen Altersvorsorgen (3. Säule)\" and French \"formes reconnues de prévoyance individuelle liée (pilier 3a)\" both mean recognised tied individual pension (pillar 3a), which is limited to the employee maximum; the German is only less specific.",
   "quotes": [
@@ -3760,6 +4531,12 @@
   "id": "BI-b686d39fea",
   "kind": "bilingualNumberConflict",
   "site": "VS 841.102 Art. 1",
+  "only_de": [
+   "15000"
+  ],
+  "only_fr": [
+   "15300"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "unclear",
@@ -3785,6 +4562,12 @@
   "id": "BI-10a3fe9440",
   "kind": "bilingualNumberConflict",
   "site": "VS 850.1 Art. 31 Abs. 1",
+  "only_de": [
+   "328"
+  ],
+  "only_fr": [
+   "328s"
+  ],
   "verdict": "false_positive",
   "note": "'Art. 328 f. ZGB' and 'art. 328s CC' are the same reference.",
   "quotes": [
@@ -3805,9 +4588,15 @@
   ]
  },
  {
-  "id": "BI-adf7508480",
+  "id": "BI-83fecfceb0",
   "kind": "bilingualNumberConflict",
   "site": "VS 850.100 Art. 32",
+  "only_de": [
+   "36"
+  ],
+  "only_fr": [
+   "38"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -3840,6 +4629,12 @@
   "id": "BI-18a9ddc9bf",
   "kind": "bilingualNumberConflict",
   "site": "VS 850.100 Art. 44 Abs. 4",
+  "only_de": [
+   "25"
+  ],
+  "only_fr": [
+   "35"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -3872,6 +4667,12 @@
   "id": "BI-485bcdb3ba",
   "kind": "bilingualNumberConflict",
   "site": "VS 850.301 Art. 31 Abs. 3",
+  "only_de": [
+   "26"
+  ],
+  "only_fr": [
+   "28"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "de",
@@ -3894,9 +4695,15 @@
   ]
  },
  {
-  "id": "BI-72666b70ee",
+  "id": "BI-2a6f0812f2",
   "kind": "bilingualNumberConflict",
   "site": "VS 850.400 Art. 110",
+  "only_de": [
+   "62"
+  ],
+  "only_fr": [
+   "58"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -3922,6 +4729,11 @@
   "id": "BI-15761175dc",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 850.402 Art. 4h",
+  "only_de": [],
+  "only_fr": [
+   "2",
+   "8"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "unclear",
@@ -3947,6 +4759,10 @@
   "id": "BI-192d225484",
   "kind": "bilingualQuantityOmitted",
   "site": "VS 850.402 Art. 41 Abs. 5",
+  "only_de": [],
+  "only_fr": [
+   "18"
+  ],
   "verdict": "not_an_error",
   "note": "FR says children under 18; DE just says 'Kinder'. Under the Jugendgesetz (VS 850.4), which this ordinance implements, a child is anyone under 18, so both mean the same.",
   "quotes": [
@@ -3977,6 +4793,12 @@
   "id": "BI-09b1aee512",
   "kind": "bilingualNumberConflict",
   "site": "VS 850.60 Art. 12 Abs. 3",
+  "only_de": [
+   "13"
+  ],
+  "only_fr": [
+   "14"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -4009,6 +4831,12 @@
   "id": "BI-24e474b883",
   "kind": "bilingualNumberConflict",
   "site": "VS 916.142 Art. 115",
+  "only_de": [
+   "08.07.1992"
+  ],
+  "only_fr": [
+   "12.05.1959"
+  ],
   "verdict": "not_an_error",
   "note": "DE gives 8 July 1992 (the cantonal implementing decree), FR gives 12 May 1959 (the Federal Council wine trade ordinance being implemented). Each date identifies the same repealed decree. The FR date '8 juillet 1992' appears misplaced in letter f ('l'ordonnance du 8 juillet 1992 sur les appellations ... du 7 juillet 1993'), a garble in French letter f.",
   "quotes": [
@@ -4039,6 +4867,12 @@
   "id": "BI-33fc682460",
   "kind": "bilingualNumberConflict",
   "site": "VS 922.110 Art. 8 Abs. 3",
+  "only_de": [
+   "20.09.2027"
+  ],
+  "only_fr": [
+   "20.09.2026"
+  ],
   "verdict": "confirmed",
   "significance": "substantive",
   "wrong_version": "fr",
@@ -4064,6 +4898,12 @@
   "id": "BI-39dec3bcbf",
   "kind": "bilingualNumberConflict",
   "site": "VS 922.110 Art. A1-1",
+  "only_de": [
+   "2030.01.2027"
+  ],
+  "only_fr": [
+   "2031.01.2027"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -4096,6 +4936,12 @@
   "id": "BI-0f47b3724a",
   "kind": "bilingualNumberConflict",
   "site": "VS 922.110 Art. A5-1",
+  "only_de": [
+   "2656295"
+  ],
+  "only_fr": [
+   "26562950"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -4121,6 +4967,12 @@
   "id": "BI-03aabf8560",
   "kind": "bilingualNumberConflict",
   "site": "VS 931.1 Art. 60 Abs. 1",
+  "only_de": [
+   "7"
+  ],
+  "only_fr": [
+   "5"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -4153,6 +5005,12 @@
   "id": "BI-63681e8a64",
   "kind": "bilingualNumberConflict",
   "site": "VS 932.1 Art. 34 Abs. 1",
+  "only_de": [
+   "28.06.1984"
+  ],
+  "only_fr": [
+   "26.06.1984"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "fr",
@@ -4185,6 +5043,12 @@
   "id": "BI-db3ca9301d",
   "kind": "bilingualNumberConflict",
   "site": "VS 935.53 Art. 73 Abs. 2",
+  "only_de": [
+   "31"
+  ],
+  "only_fr": [
+   "3"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -4217,6 +5081,12 @@
   "id": "BI-ff58811935",
   "kind": "bilingualNumberConflict",
   "site": "VS 935.53 Art. 73 Abs. 5",
+  "only_de": [
+   "31"
+  ],
+  "only_fr": [
+   "3"
+  ],
   "verdict": "confirmed",
   "significance": "minor",
   "wrong_version": "de",
@@ -4246,9 +5116,17 @@
   ]
  },
  {
-  "id": "BI-e4cacfb65c",
+  "id": "BI-fae55540b5",
   "kind": "bilingualNumberConflict",
   "site": "VS 935.700 Art. 23",
+  "only_de": [
+   "100",
+   "150"
+  ],
+  "only_fr": [
+   "100e",
+   "150e"
+  ],
   "verdict": "false_positive",
   "note": "'100-, 150- und 200-jähriges Jubiläum' and '100e, 150e et 200e anniversaire' are the same anniversaries.",
   "quotes": [
