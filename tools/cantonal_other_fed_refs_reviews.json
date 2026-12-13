@@ -12318,19 +12318,19 @@
   ]
  },
  {
-  "id": "CT-59728a3432",
+  "id": "CT-0e9697cfa3",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 252 § 91 Abs. 3",
+  "site": "ZH 252 § 89 Abs. 3",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The Grundbuch-introduction (Bereinigung) rules call for an 'Amortisationsverfahren gemäss Art. 870 beziehungsweise Art. 871 ZGB' for missing old mortgage titles (checked against the PDF; the parser labels the paragraph '§ 91 Abs. 3', though it sits around § 89). Art. 866–874 ZGB are repealed (2012 revision). Cancellation of lost mortgage titles is now Art. 865 ZGB. Stale reference in largely spent introduction procedures.",
+  "note": "The Grundbuch-introduction (Bereinigung) rules call for an 'Amortisationsverfahren gemäss Art. 870 beziehungsweise Art. 871 ZGB' for missing old mortgage titles (checked against the PDF; the parser labels the paragraph '§ 91 Abs. 3', though it sits around § 89). Art. 866–874 ZGB are repealed (2012 revision). Cancellation of lost mortgage titles is now Art. 865 ZGB. Stale reference in largely spent introduction procedures. [Carried over from CT-59728a3432: site 'ZH 252 § 91 Abs. 3' -> 'ZH 252 § 89 Abs. 3' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "252",
-    "unit": "§ 91 Abs. 3",
+    "unit": "§ 89 Abs. 3",
     "text": "ist ein Amortisationsverfahren gemäss Art. 870 beziehungsweise Art. 871 ZGB"
    }
   ]
@@ -12888,19 +12888,19 @@
   ]
  },
  {
-  "id": "CT-e819673a0b",
+  "id": "CT-adb8f78007",
   "kind": "cantonalRefToInactive",
-  "site": "ZH 631.1 § 72a",
+  "site": "ZH 631.1 § 72a Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 72a para. 1 grants the participation deduction for 'Buchgewinne auf Beteiligungen infolge Aufwertung gemäss Art. 670 OR'. Art. 670 OR (revaluation of land and participations) was repealed by the company-law reform of 19 June 2020 (in force 1 Jan 2023); revaluation is now Art. 725c OR. Stale label (last amended 2014).",
+  "note": "§ 72a para. 1 grants the participation deduction for 'Buchgewinne auf Beteiligungen infolge Aufwertung gemäss Art. 670 OR'. Art. 670 OR (revaluation of land and participations) was repealed by the company-law reform of 19 June 2020 (in force 1 Jan 2023); revaluation is now Art. 725c OR. Stale label (last amended 2014). [Carried over from CT-e819673a0b: site 'ZH 631.1 § 72a' -> 'ZH 631.1 § 72a Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "631.1",
-    "unit": "§ 72a",
+    "unit": "§ 72a Abs. 1",
     "text": "Buchgewinne auf Beteiligungen infolge Aufwertung gemäss Art. 670 OR"
    }
   ]
@@ -13270,19 +13270,19 @@
   ]
  },
  {
-  "id": "CT-53501fbe44",
+  "id": "CT-db13f01f52",
   "kind": "cantonalPredecessorAct",
-  "site": "ZH 741.1 § 10a",
+  "site": "ZH 741.1 § 10a Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "§ 10a (inserted 2011) grants tax reductions for cars in the two best categories 'nach dem Ausführungsrecht des Bundes zum Energiegesetz vom 26. Juni 1998'. The EnG 1998 was replaced by the Energiegesetz of 30 Sept 2016 (same SR 730.0, in force 1 Jan 2018); energy-label categories are now set under the EnG 2016 implementing ordinances. Superseded act cited by old date.",
+  "note": "§ 10a (inserted 2011) grants tax reductions for cars in the two best categories 'nach dem Ausführungsrecht des Bundes zum Energiegesetz vom 26. Juni 1998'. The EnG 1998 was replaced by the Energiegesetz of 30 Sept 2016 (same SR 730.0, in force 1 Jan 2018); energy-label categories are now set under the EnG 2016 implementing ordinances. Superseded act cited by old date. [Carried over from CT-53501fbe44: site 'ZH 741.1 § 10a' -> 'ZH 741.1 § 10a Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "741.1",
-    "unit": "§ 10a",
+    "unit": "§ 10a Abs. 1",
     "text": "nach dem Ausführungsrecht des Bundes zum Energiegesetz vom 26. Juni 1998"
    }
   ]

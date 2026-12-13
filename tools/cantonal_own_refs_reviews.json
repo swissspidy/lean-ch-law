@@ -7407,42 +7407,6 @@
   ]
  },
  {
-  "id": "CT-a38945aaca",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 170.513 Art. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 16 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 16' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "170.513",
-    "unit": "Art. 3",
-    "text": "publications prévues à l'article 16 de la loi sur l'introduction du Code civil suisse"
-   }
-  ]
- },
- {
-  "id": "CT-c115653e08",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 170.514 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 13 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 13' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "170.514",
-    "unit": "Ingress",
-    "text": "l'article 13 de la loi"
-   }
-  ]
- },
- {
   "id": "CT-23fdc345eb",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 170.812 Ingress",
@@ -7475,78 +7439,6 @@
     "sn": "172.51",
     "unit": "Ingress",
     "text": "relatif à l’institutionnalisation du dialogue interjurassien et à la création de l’Assemblée interjurassienne"
-   }
-  ]
- },
- {
-  "id": "CT-05eac69cdd",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 173.21 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 13 of the decree of 6 December 1978 on the salaries of magistrates, officials and employees, footnoted RSJU 173.411. That number now holds the Décret sur les traitements du personnel de l'Etat of 18 December 2013, which replaced the 1978 decree (its own art. 13, on refusing a salary step, is unrelated; our parse also misses it because the PDF prints 'Art 13'). Stale Ingress basis citing a repealed predecessor.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "173.21",
-    "unit": "Ingress",
-    "text": "1978 concernant le traitement des magistrats, fonctionnaires et employés de la République et Canton du Jura"
-   }
-  ]
- },
- {
-  "id": "CT-0948763005",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 173.461.151 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 13 of the decree of 6 December 1978 on the salaries of magistrates, officials and employees, footnoted RSJU 173.411. That number now holds the Décret sur les traitements du personnel de l'Etat of 18 December 2013, which replaced the 1978 decree (its own art. 13, on refusing a salary step, is unrelated; our parse also misses it because the PDF prints 'Art 13'). Stale Ingress basis citing a repealed predecessor.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "173.461.151",
-    "unit": "Ingress",
-    "text": "1978 concernant le traitement des magistrats, fonctionnaires et employés de la République et Canton du Jura"
-   }
-  ]
- },
- {
-  "id": "CT-223ec975b3",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 173.461.551 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 13 of the decree of 6 December 1978 on the salaries of magistrates, officials and employees, footnoted RSJU 173.411. That number now holds the Décret sur les traitements du personnel de l'Etat of 18 December 2013, which replaced the 1978 decree (its own art. 13, on refusing a salary step, is unrelated; our parse also misses it because the PDF prints 'Art 13'). Stale Ingress basis citing a repealed predecessor.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "173.461.551",
-    "unit": "Ingress",
-    "text": "6 décembre 1978 concernant le traitement des magistrats et fonctionnaires de la République et Canton du Jura"
-   }
-  ]
- },
- {
-  "id": "CT-9c7f16c358",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 173.461.751 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 13 of the decree of 6 December 1978 on the salaries of magistrates, officials and employees, footnoted RSJU 173.411. That number now holds the Décret sur les traitements du personnel de l'Etat of 18 December 2013, which replaced the 1978 decree (its own art. 13, on refusing a salary step, is unrelated; our parse also misses it because the PDF prints 'Art 13'). Stale Ingress basis citing a repealed predecessor.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "173.461.751",
-    "unit": "Ingress",
-    "text": "1978 concernant le traitement des magistrats, fonctionnaires et employés de la République et Canton du Jura"
    }
   ]
  },
@@ -8397,24 +8289,6 @@
   ]
  },
  {
-  "id": "CT-b5e38fa632",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 190.11 Art. 1 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 21 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 21' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "190.11",
-    "unit": "Art. 1 al. 2",
-    "text": "sont des corporations de droit privé au sens de l'article 21 de la loi d'introduction du Code civil suisse"
-   }
-  ]
- },
- {
   "id": "CT-696ae570c2",
   "kind": "cantonalOwnDanglingRef",
   "site": "JU 190.111 Art. 15 al. 2",
@@ -8433,19 +8307,19 @@
   ]
  },
  {
-  "id": "CT-46bbc5894e",
+  "id": "CT-ecc7b448f3",
   "kind": "cantonalOwnRefToMissingAct",
-  "site": "JU 211.1 Art. 30 al. 1",
+  "site": "JU 211.1 Art. 21 al. 1",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "The provision applies or reserves the 'loi sur l'utilisation des eaux' (RSJU 752.41). No act holds that number and no act of that title is in force: it was repealed and replaced by the Loi sur la gestion des eaux (RSJU 814.20). The operative rule refers to a repealed act for its content. (The parse files LiCC art. 21 under the site 'Art. 30 al. 1'.)",
+  "note": "The provision applies or reserves the 'loi sur l'utilisation des eaux' (RSJU 752.41). No act holds that number and no act of that title is in force: it was repealed and replaced by the Loi sur la gestion des eaux (RSJU 814.20). The operative rule refers to a repealed act for its content. (The parse files LiCC art. 21 under the site 'Art. 30 al. 1'.) [Carried over from CT-46bbc5894e: site 'JU 211.1 Art. 30 al. 1' -> 'JU 211.1 Art. 21 al. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "211.1",
-    "unit": "Art. 30 al. 1",
+    "unit": "Art. 21 al. 1",
     "text": "de concessionnaires de forces hydrauliques prévues par l'article 60 de la loi sur l'utilisation des eaux"
    }
   ]
@@ -8465,42 +8339,6 @@
     "sn": "211.1",
     "unit": "Art. 85",
     "text": "au captage et à la dérivation des sources et des eaux souterraines la loi sur l'utilisation des eaux"
-   }
-  ]
- },
- {
-  "id": "CT-7056308b32",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 211.110 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 12 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 12' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "211.110",
-    "unit": "Ingress",
-    "text": "et Canton du Jura, vu l’article 12 de la loi d'introduction du Code civil suisse (LiCC) du 9 novembre 1978"
-   }
-  ]
- },
- {
-  "id": "CT-fee0d1f296",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 212.121 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 19 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 19' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "212.121",
-    "unit": "Ingress",
-    "text": "vu l'article 19 de la loi d'introduction du Code civil suisse du 9 novembre 1978 (LiCC)"
    }
   ]
  },
@@ -8577,60 +8415,6 @@
   ]
  },
  {
-  "id": "CT-79ef0a73e0",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 222.153.21 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 12 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 12' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "222.153.21",
-    "unit": "Ingress",
-    "text": "vu l'article 12 de la loi d'introduction du Code civil suisse du 9 novembre 1978"
-   }
-  ]
- },
- {
-  "id": "CT-673e442321",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 222.153.22 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 12 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 12' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "222.153.22",
-    "unit": "Ingress",
-    "text": "vu l’article 12 de la loi d’introduction du Code civil suisse du 9 novembre 1978"
-   }
-  ]
- },
- {
-  "id": "CT-9533885132",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 222.153.23 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 12 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 12' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "222.153.23",
-    "unit": "Ingress",
-    "text": "vu l'article 12 de la loi d'introduction du Code civil suisse du 9 novembre 1978"
-   }
-  ]
- },
- {
   "id": "CT-b9612d0cb7",
   "kind": "cantonalOwnDanglingRef",
   "site": "JU 271.1 Art. 15",
@@ -8699,24 +8483,6 @@
     "sn": "324.111",
     "unit": "Annexe 2",
     "text": "interdiction d’accès a été prononcée et notifiée (art. 22 et 84, al. 1, ch. 11, de la loi sur les auberges"
-   }
-  ]
- },
- {
-  "id": "CT-f653335941",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 341.11 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 10b exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 10b' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "341.11",
-    "unit": "Ingress",
-    "text": "vu l'article 10b de la loi d'introduction du Code civil suisse du 9 novembre 1978"
    }
   ]
  },
@@ -9275,20 +9041,20 @@
   ]
  },
  {
-  "id": "CT-699ab80c05",
+  "id": "CT-7808553fa9",
   "kind": "cantonalOwnRefToMissingAct",
-  "site": "JU 441.21 Art. 25",
+  "site": "JU 441.21 Art. 26",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "The archives law applies the loi sur l'information et l'accès aux documents officiels (RSJU 170.801) to public access to archives; that law is not in the JU collection (repealed; public access and data protection are now governed by the JU-NE convention CPDT-JUNE, joined by RSJU 170.41). Access rights operate through a repealed act. The parse merged Art. 26 into the unit labelled Art. 25; the clause is Art. 26.",
+  "note": "The archives law applies the loi sur l'information et l'accès aux documents officiels (RSJU 170.801) to public access to archives; that law is not in the JU collection (repealed; public access and data protection are now governed by the JU-NE convention CPDT-JUNE, joined by RSJU 170.41). Access rights operate through a repealed act. The parse merged Art. 26 into the unit labelled Art. 25; the clause is Art. 26. [Carried over from CT-699ab80c05: site 'JU 441.21 Art. 25' -> 'JU 441.21 Art. 26' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "JU",
     "sn": "441.21",
-    "unit": "Art. 25",
-    "text": "peut être restreint si des motifs liés à leur conservation l'exigent. Art 26 La loi sur l'information et l'accès aux documents officiels"
+    "unit": "Art. 26",
+    "text": "La loi sur l'information et l'accès aux documents officiels ainsi que la loi sur la protection des données à caractère personnel sont pour le surplus applicables."
    }
   ]
  },
@@ -9437,24 +9203,6 @@
   ]
  },
  {
-  "id": "CT-6a9ac30e13",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 642.1 Art. 29",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Loi d'impôt art. 157 exists (réclamation), but the source PDF prints its heading as 'Art 157' without a dot, so our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "642.1",
-    "unit": "Art. 29",
-    "text": "articles 157 à 175 de la loi d'impôt"
-   }
-  ]
- },
- {
   "id": "CT-12ce1b8ce3",
   "kind": "cantonalOwnDanglingRef",
   "site": "JU 642.11 Ingress",
@@ -9469,42 +9217,6 @@
     "sn": "642.11",
     "unit": "Ingress",
     "text": "alinéa 2, de la loi du 26 octobre 1978 sur la taxe des successions et donations (dénommée ci-après : \"loi\")"
-   }
-  ]
- },
- {
-  "id": "CT-e5048bfabe",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 648.21 Art. 11 al. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Loi d'impôt art. 157 exists (réclamation), but the source PDF prints its heading as 'Art 157' without a dot, so our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "648.21",
-    "unit": "Art. 11 al. 3",
-    "text": "surplus, la procédure est régie par les articles 157 à 159b de la loi d’impôt"
-   }
-  ]
- },
- {
-  "id": "CT-1e95be5e9d",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 701.11 Art. 20 al. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LATC art. 15 exists in the source PDF ('Plan d'affectation … Art. 15'), but our parse of the LATC of 19 March 2025 dropped it (also art. 23 and 92 are missing).",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "701.11",
-    "unit": "Art. 20 al. 3",
-    "text": "d’affectation communal est considérée comme n’étant pas fondamentale au sens de l’article 15, alinéa 2, LATC"
    }
   ]
  },
@@ -10304,24 +10016,6 @@
     "sn": "917.32",
     "unit": "Ingress",
     "text": "finales et transitoires de la Constitution cantonale, vu les articles 38 à 40 de la loi du 26 octobre 1978"
-   }
-  ]
- },
- {
-  "id": "CT-56353a4804",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "JU 921.11 Art. 58 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "LiCC Art. 21 exists in the source PDF (RSJU 211.1), but the LexFind PDF parse of the LiCC is garbled: headings such as 'Art. 21' followed by a glued note number (e.g. 'Art. 1284)') are not recognised, and Art. 10b–28 are swallowed into other units. Our parse dropped the article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "JU",
-    "sn": "921.11",
-    "unit": "Art. 58 al. 2",
-    "text": "peuvent se constituer en communauté au sens de l'article 21 de la loi d'introduction du Code civil suisse"
    }
   ]
  },
@@ -25424,24 +25118,6 @@
   ]
  },
  {
-  "id": "CT-572b01bbd4",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "SZ 154.111 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 21 of SRSZ 154.100 (Gesetz über den Finanzausgleich) exists in the PDF: it is the final section 'Referendum, Publikation, Inkrafttreten', whose last paragraph gives the Regierungsrat the Vollzug power. The parser dropped this final section, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "154.111",
-    "unit": "Ingress",
-    "text": "Kantons Schwyz, gestützt auf § 21 Abs. 3 des Gesetzes über den Finanzausgleich vom 25. Oktober 2023 (FAG)"
-   }
-  ]
- },
- {
   "id": "CT-af74ce7d3b",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SZ 160.310 Ingress",
@@ -25820,42 +25496,6 @@
   ]
  },
  {
-  "id": "CT-7c5a31d27c",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "SZ 380.312 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 27 of SRSZ 380.300 (Gesetz über soziale Einrichtungen) exists in the PDF: it is the final section 'Referendum, Publikation, Inkrafttreten', whose last paragraph gives the Regierungsrat the Vollzug power. The parser dropped this final section, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "380.312",
-    "unit": "Ingress",
-    "text": "des Kantons Schwyz, gestützt auf § 27 des Gesetzes über soziale Einrichtungen vom 28. März 2007,"
-   }
-  ]
- },
- {
-  "id": "CT-b358389bd3",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "SZ 380.313 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 27 of SRSZ 380.300 (Gesetz über soziale Einrichtungen) exists in the PDF: it is the final section 'Referendum, Publikation, Inkrafttreten', whose last paragraph gives the Regierungsrat the Vollzug power. The parser dropped this final section, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "380.313",
-    "unit": "Ingress",
-    "text": "des Kantons Schwyz, gestützt auf § 27 des Gesetzes über soziale Einrichtungen vom 28. März 2007"
-   }
-  ]
- },
- {
   "id": "CT-b71ff1683f",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SZ 400.112 Ingress",
@@ -26036,24 +25676,6 @@
   ]
  },
  {
-  "id": "CT-2696cd43e4",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "SZ 612.111 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 54 of SRSZ 612.110 (Personal- und Besoldungsgesetz für die Lehrpersonen an der Volksschule) exists in the PDF: it is the final section 'Referendum, Publikation, Inkrafttreten', whose last paragraph gives the Regierungsrat the Vollzug power. The parser dropped this final section, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "612.111",
-    "unit": "Ingress",
-    "text": "gestützt auf § 54 Abs. 3 des Personal- und Besoldungsgesetzes für die Lehrpersonen an der Volksschule,"
-   }
-  ]
- },
- {
   "id": "CT-befad66bcd",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SZ 620.110 Ingress",
@@ -26068,24 +25690,6 @@
     "sn": "620.110",
     "unit": "Ingress",
     "text": "Juni 2006) Der Kantonsrat des Kantons Schwyz, gestützt auf die §§ 42 und 40 Bst. e der Kantonsverfassung,"
-   }
-  ]
- },
- {
-  "id": "CT-a90f91a084",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "SZ 620.111 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Art. 12ter of the IKV (SRSZ 620.110.1) exists in the PDF ('Art. 12ter Register über Gesundheitsfachpersonen'). The parser merged it into Art. 12.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "620.111",
-    "unit": "Ingress",
-    "text": "Vereinbarung über die Anerkennung von Ausbildungsabschlüssen vom 18. Februar 1993/16. Juni 2005 (IKV),"
    }
   ]
  },
@@ -31284,24 +30888,6 @@
   ]
  },
  {
-  "id": "CT-d82bb17536",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 131.11 § 10 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 92 of LS 131.1 (Gemeindegesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "131.11",
-    "unit": "§ 10 Abs. 1",
-    "text": "des zulässigen Aufwandüberschusses gemäss § 92 Abs. 2 des Gemeindegesetzes vom 20. April 2015 (GG)"
-   }
-  ]
- },
- {
   "id": "CT-8fb3e7a451",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "ZH 172.110.6 § 14",
@@ -31320,60 +30906,6 @@
   ]
  },
  {
-  "id": "CT-cf77796696",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 177.11 § 28 Abs. 4",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 24 a of LS 177.10 (Personalgesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "177.11",
-    "unit": "§ 28 Abs. 4",
-    "text": "gewählten Angestellten; handelt es sich um einen Altersrücktritt im Sinne von § 24 a des Personalgesetzes"
-   }
-  ]
- },
- {
-  "id": "CT-786752e1b9",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 177.11 § 7 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 24 c of LS 177.10 (Personalgesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "177.11",
-    "unit": "§ 7 Abs. 1",
-    "text": "betragen als Monate bis zur Erreichung der Altersgrenze gemäss § 24 c Abs. 1 des Personalgesetzes"
-   }
-  ]
- },
- {
-  "id": "CT-b9b05149e6",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 177.111 § 160a",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 24 c of LS 177.10 (Personalgesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "177.111",
-    "unit": "§ 160a",
-    "text": "1 Angestellte können nach Erreichen der Altersgrenze gemäss § 24 c des Personalgesetzes"
-   }
-  ]
- },
- {
   "id": "CT-0867e96e00",
   "kind": "cantonalOwnDanglingRef",
   "site": "ZH 181.10 Art. 205 Abs. 1",
@@ -31388,42 +30920,6 @@
     "sn": "181.10",
     "unit": "Art. 205 Abs. 1",
     "text": "Ausbildung der evangelisch-reformierten Pfarrerinnen und Pfarrer und ihre Zulassung zum Kirchendienst"
-   }
-  ]
- },
- {
-  "id": "CT-396d70a5de",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 181.131 § 17a",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 91 of LS 131.1 (Gemeindegesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "181.131",
-    "unit": "§ 17a",
-    "text": "so gelten diese als zweckgebundene Zuwendungen gemäss § 91 des Gemeindegesetzes vom 20. April 2015 (GG)"
-   }
-  ]
- },
- {
-  "id": "CT-1e3c279cc3",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 181.131 § 17a Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 91 of LS 131.1 (Gemeindegesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "181.131",
-    "unit": "§ 17a Abs. 2",
-    "text": "Die Kirchgemeinden führen das Spendgut und die Pfarramtskasse je als Sonderrechnung. § 91 Abs. 2 GG"
    }
   ]
  },
@@ -31579,56 +31075,20 @@
   ]
  },
  {
-  "id": "CT-cee9b2d594",
+  "id": "CT-7e01f3abab",
   "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 412.106 § 4 Abs. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 88 of LS 131.1 (Gemeindegesetz) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "412.106",
-    "unit": "§ 4 Abs. 2",
-    "text": "Leistungsabgeltung als Eigenwirtschaftsbetriebe gemäss § 88 des Gemeindegesetzes vom 20. April 2015"
-   }
-  ]
- },
- {
-  "id": "CT-1a646b7d37",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 412.107 § 6",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 9 of LS 412.103 (Verordnung über die sonderpädagogischen Massnahmen) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "412.107",
-    "unit": "§ 6",
-    "text": "Therapien gemäss § 9 der Verordnung über die sonderpädagogischen Massnahmen vom 11. Juli 2007 (VSM)"
-   }
-  ]
- },
- {
-  "id": "CT-4630b20c5d",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 413.21 § 4d",
+  "site": "ZH 413.21 § 4d Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The clause cites § 55b of the Personalgesetz of 27 September 1998. In the source, its footnote marker (3) gives LS 170.4, the IDG, which has no § 55b. The Personalgesetz is LS 177.10 (note 4, which no marker uses), so the source's footnote number is wrong.",
+  "note": "The clause cites § 55b of the Personalgesetz of 27 September 1998. In the source, its footnote marker (3) gives LS 170.4, the IDG, which has no § 55b. The Personalgesetz is LS 177.10 (note 4, which no marker uses), so the source's footnote number is wrong. [Carried over from CT-4630b20c5d: site 'ZH 413.21 § 4d' -> 'ZH 413.21 § 4d Abs. 1' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZH",
     "sn": "413.21",
-    "unit": "§ 4d",
-    "text": "1 Die Mitteilung gemäss § 55 b des Personalgesetzes vom 27. September 1998"
+    "unit": "§ 4d Abs. 1",
+    "text": "Die Mitteilung gemäss § 55 b des Personalgesetzes vom 27. September 1998"
    }
   ]
  },
@@ -31795,60 +31255,6 @@
   ]
  },
  {
-  "id": "CT-a62d0ae693",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.401 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.401",
-    "unit": "Ingress",
-    "text": "und § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
-   }
-  ]
- },
- {
-  "id": "CT-a6c481af67",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.411 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.411",
-    "unit": "Ingress",
-    "text": "und § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
-   }
-  ]
- },
- {
-  "id": "CT-2bc8c81a68",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.421 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.421",
-    "unit": "Ingress",
-    "text": "und § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
-   }
-  ]
- },
- {
   "id": "CT-c55ce33ccc",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "ZH 415.423.13 § 32 Abs. 4",
@@ -31885,60 +31291,6 @@
   ]
  },
  {
-  "id": "CT-f49812e7ec",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.431 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.431",
-    "unit": "Ingress",
-    "text": "gestützt auf § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
-   }
-  ]
- },
- {
-  "id": "CT-33c40ec5cd",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.441 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.441",
-    "unit": "Ingress",
-    "text": "und § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
-   }
-  ]
- },
- {
-  "id": "CT-2f01feb77f",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.451 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.451",
-    "unit": "Ingress",
-    "text": "und § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
-   }
-  ]
- },
- {
   "id": "CT-41c35395e9",
   "kind": "cantonalOwnRefToRepealed",
   "site": "ZH 415.456.2 Ingress",
@@ -31971,24 +31323,6 @@
     "sn": "415.456.21",
     "unit": "Ingress",
     "text": "Der Universitätsrat, gestützt auf § 5 a des Universitätsgesetzes vom 15. März 1998"
-   }
-  ]
- },
- {
-  "id": "CT-a8d080c390",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 415.461 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 79 of the Universitätsordnung (LS 415.111) exists in the PDF ('Organisations- § 79. 1 Die Fakultäten erlassen ein Organisationsreglement …'), and it is the correct basis. The ZH parser dropped the section because a marginal note precedes it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "415.461",
-    "unit": "Ingress",
-    "text": "und § 79 der Universitätsordnung der Universität Zürich vom 4. Dezember 1998 (UniO)"
    }
   ]
  },
@@ -32392,24 +31726,6 @@
     "sn": "813.111",
     "unit": "§ 32",
     "text": "2006 (OS 62, 462) Bis zur Aufhebung des Gesetzes über die Registrierung gleichgeschlechtlicher Paare"
-   }
-  ]
- },
- {
-  "id": "CT-f5ce693915",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 813.165.1 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "§ 11 of LS 813.165 (Taxordnung über Leistungen und Gebühren des Kantonsspitals Winterthur) exists in the PDF. The ZH parser dropped it, because the line begins with a marginal note or because of the 'N a.' layout, so it is missing from the parsed act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "813.165.1",
-    "unit": "Ingress",
-    "text": "Abs. 6 der Taxordnung über Leistungen und Gebühren des Kantonsspitals Winterthur vom 7. Juli 2023 (TO KSW)"
    }
   ]
  },
