@@ -504,7 +504,14 @@ QUAL_WORDS_DE = (
     "al", "alinéa", "let", "lettre", "ch", "cpv", "capoverso", "lett", "lettera", "n", "rubrica",
 )
 _STRUCT_QUAL_RE = re.compile(
-    r"^(?:titre(?:\s+marginal)?(?:\s*(?:$|[,(]|\bet\b))|phrase\s+introductive\b|frase\s+introduttiva\b)",
+    r"^(?:titre(?:\s+marginal)?(?:\s*(?:$|[,(]|\bet\b))|"
+    r"phrase\s+introductive\b|frase\s+introduttiva\b|"
+    r"note\s+de\s+bas\s+de\s+page\b|nota\s+a\s+pi[eè]\s+di\s+pagina\b|"
+    r"ne\s+concerne\s+que\b|concerne\s+uniquement\b|riguarda\s+(?:soltanto|solo)\b|"
+    r"(?:première|deuxième|troisième|dernière)\s+phrase\b|"
+    r"(?:prima|seconda|terza|ultima)\s+frase\b|"
+    r"(?:primo|secondo|terzo|ultimo)\s+periodo\b|"
+    r"(?:chiffre|numero)\s+\d)",
     re.IGNORECASE,
 )
 HEADING_RE = re.compile(r"\b(sachüberschrift|titre|rubrica)\b", re.IGNORECASE)

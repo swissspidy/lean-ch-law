@@ -1119,6 +1119,13 @@ def test_consolidation_future_regressions(tmp_path):
     assert cc.ref_coverage("Art. 5 Titre de transport")[:2] == ("5", True)
     assert cc.ref_coverage("Art. 5 Phrase introductive") == ("5", False, ["p/intro"])
     assert cc.ref_coverage("Art. 5 Frase introduttiva") == ("5", False, ["p/intro"])
+    assert cc.ref_coverage("Art. 5 Note de bas de page de l'al. 1") == ("5", False, ["1"])
+    assert cc.ref_coverage("Art. 5 Nota a piè di pagina del cpv. 1") == ("5", False, ["1"])
+    assert cc.ref_coverage("Art. 5 Note explicative")[:2] == ("5", True)
+    assert cc.ref_coverage("Art. 5 Première phrase")[1] is False
+    assert cc.ref_coverage("Art. 5 Prima frase")[1] is False
+    assert cc.ref_coverage("Art. 5 Chiffre 2")[1] is False
+    assert cc.ref_coverage("Art. 5 Chiffre d'affaires")[:2] == ("5", True)
 
     # 3. LBL_RE does not capture 'n' from 'Buchstaben' and parses comma/conjunction letter lists (incl. letter 'e').
     assert cc.ref_coverage("Art. 14 Abs. 3 Buchstaben b und c")[2] == ["3/b", "3/c"]
