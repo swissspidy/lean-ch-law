@@ -255,3 +255,24 @@ def test_voir_comment_kept_after_a_federal_code():
     citing = _act("VD", "123.2", [("Art. 1 al. 1", "Les sûretés sont réglées (art. 125 CPP⟦fn:c1⟧).")],
                   {"c1": "Voir art. 135 de la loi du 25.11.1987 sur les tests (BLV 123.1)"}, lang="fr")
     assert [(f["kind"], f["target"]) for f in _run("VD", citing, target)] == [("cantonalOwnDanglingRef", "Art. 135")]
+
+
+def test_voir_exemption_follows_the_findings_own_footnote():
+    # the same clause before a 'Voir art.' comment and before an ordinary comment: only the first is kept
+    t1 = _act("VD", "123.1", [("Art. 1 al. 1", "Texte.")], title="Loi sur les tests", date="1987-11-25", lang="fr")
+    t2 = _act("VD", "123.3", [("Art. 1 al. 1", "Texte.")], title="Loi sur les essais", date="1990-01-10", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1",
+                                   "Préambule⟦fn:x⟧. Selon l'art. 125 CPP⟦fn:a⟧. Selon l'art. 125 CPP⟦fn:b⟧.")],
+                  {"x": "Note.", "a": "Voir art. 135 de la loi du 25.11.1987 sur les tests (BLV 123.1)",
+                   "b": "Loi du 10.01.1990 sur les essais (BLV 123.3)"}, lang="fr")
+    found = [(f["target_sr"], f["target"]) for f in _run("VD", citing, t1, t2)]
+    assert found == [("123.1", "Art. 135")]
+
+
+def test_voir_exemption_drops_a_federal_clause_date():
+    target = _act("VD", "123.1", [(f"Art. {i} al. 1", "Texte.") for i in range(1, 136)],
+                  title="Loi sur les tests", date="1987-11-25", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1",
+                                   "Selon le code de procédure pénale du 5 octobre 2007 (CPP⟦fn:c1⟧).")],
+                  {"c1": "Voir art. 135 de la loi du 25.11.1987 sur les tests (BLV 123.1)"}, lang="fr")
+    assert _run("VD", citing, target) == []

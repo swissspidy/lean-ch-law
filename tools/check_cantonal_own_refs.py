@@ -314,12 +314,12 @@ def citing_unit(act: dict, f: dict) -> str:
     return next((t for t in units if clause and clause in t), units[0] if units else "")
 
 
-def names_article(act: dict, f: dict) -> bool:
-    """Whether the finding's footnote names the article itself ('Voir art. 135 de la loi … (BLV 123.1)'), so
-    that it holds whatever the clause before it cites ('art. 125 CPP')."""
-    text, clause = citing_unit(act, f), f.get("clause", "")
-    m = cf.FN_RE.match(text, text.find(clause) + len(clause)) if clause and clause in text else None
-    return bool(m and re.match(r"\s*Voir\s+art", act.get("footnotes", {}).get(m.group(1), "")))
+def names_article(f: dict) -> bool:
+    """Whether the finding comes from a footnote that names the article itself ('Voir art. 135 de la loi …
+    (BLV 123.1)'), so that it holds whatever the clause before it cites ('art. 125 CPP'). The finding's own
+    footnote note says so (the comment's article names stay in it). A date in the clause still dates the
+    federal code, so a predecessor finding is not kept."""
+    return f["kind"] != "cantonalOwnPredecessorAct" and bool(re.match(r"art\.", f.get("footnote_note", "")))
 
 
 def check_canton(canton: str, acts: list[dict], stats: Counter) -> list[dict]:
@@ -334,7 +334,7 @@ def check_canton(canton: str, acts: list[dict], stats: Counter) -> list[dict]:
             if AMENDING_PROVISION_RE.search(cf.FN_RE.sub("", citing_unit(act, f))):
                 stats["amending_provision"] += 1
                 continue
-            if canton == "VD" and FEDERAL_CODE_TAIL_RE.search(f["clause"]) and not names_article(act, f):
+            if canton == "VD" and FEDERAL_CODE_TAIL_RE.search(f["clause"]) and not names_article(f):
                 stats["federal_code_named"] += 1  # 'art. 405 CPP' with VD's comment on the cantonal LVCPP
                 continue
             if f["kind"] == "cantonalOwnDanglingRef":
