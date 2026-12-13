@@ -170,6 +170,13 @@ def test_quantities_the_review_of_the_code_found_unreported():
         assert [x["kind"] for x in f] == ["bilingualQuantityOmitted"], (de, fr)
 
 
+def test_shares_in_words_explain_only_percentages():
+    """'halben Jahr' and 'volle Betrag' do not explain an amount in francs (code review)."""
+    for de, fr in (("Nach einem halben Jahr erfolgt die Zahlung.", "Le paiement de 50 francs intervient après un semestre."),
+                   ("Der volle Betrag wird erstattet.", "Le montant plus 100 francs est remboursé.")):
+        assert [x["kind"] for x in _run([("1", de, fr)])] == ["bilingualQuantityOmitted"], (de, fr)
+
+
 def test_number_and_heading_of_an_article_get_their_own_ids():
     act = _act([("1", "Frist.", "Délai.")])
     art = act["text_of_law"]["selected_version"]["json_content"]["document"]["content"]["children"][0]

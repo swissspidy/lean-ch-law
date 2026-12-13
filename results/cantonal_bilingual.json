@@ -7,7 +7,7 @@
   "nodes_one_language_only": 55,
   "number_conflict": 129,
   "quantity_omitted": 25,
-  "reference_in_one_version": 337
+  "reference_in_one_version": 331
  },
  "by_canton": {
   "FR": {
@@ -17,7 +17,7 @@
    "nodes_one_language_only": 16,
    "number_conflict": 35,
    "quantity_omitted": 7,
-   "reference_in_one_version": 173
+   "reference_in_one_version": 171
   },
   "VS": {
    "acts": 693,
@@ -25,7 +25,7 @@
    "nodes_one_language_only": 39,
    "number_conflict": 94,
    "quantity_omitted": 18,
-   "reference_in_one_version": 164
+   "reference_in_one_version": 160
   }
  },
  "by_kind": {

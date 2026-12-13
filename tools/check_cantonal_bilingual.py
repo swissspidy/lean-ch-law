@@ -129,14 +129,17 @@ def _number_words() -> tuple[dict[str, int], dict[str, int]]:
             base = {"sieben": "siebte"}.get(w, w + "te")
         for e in ("", "n", "r", "s", "m"):
             de.setdefault(base + e, v)
-    # shares and spans said in words: 'zur Hälfte' / '50 %', 'Vollpensum' / '100 %', 'mi-temps' / '50 %'
-    de.update({"null": 0, "hälfte": 50, "halbe": 50, "halben": 50, "voll": 100, "volle": 100, "vollen": 100,
-               "vollpensum": 100})
-    fr.update({"moitié": 50, "mi-temps": 50})
+    de["null"] = 0
     return fr, de
 
 
 FR_WORDS, DE_WORDS = _number_words()
+# shares said in words ('zur Hälfte' / '50 %', 'Vollpensum' / '100 %', 'mi-temps' / '50 %'); they explain only a
+# percentage on the other side, so 'nach einem halben Jahr' does not explain '50 francs'
+SHARE_WORDS = {"de": {"hälfte": 50, "halbe": 50, "halben": 50, "voll": 100, "volle": 100, "vollen": 100,
+                      "vollpensum": 100},
+               "fr": {"moitié": 50, "mi-temps": 50}}
+PERCENT_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:%|‰|Prozent|pour\s*cent)", re.I)
 # German compounds that start with a number word ('dreimonatig', 'achtwöchigen', 'vierzehntägigen', '10-jährig')
 DE_COMPOUND_RE = re.compile(r"^(" + "|".join(sorted((w for w in DE_WORDS if w.isalpha()), key=len, reverse=True)) +
                             r"|ein)(?:monatig|wöchig|tägig|jährig|stündig|minütig|fach|mal|teilig|stellig|prozentig)\w*$")
@@ -239,8 +242,9 @@ def _canon(v: str) -> str:
     return v
 
 
-def features(text: str, lang: str) -> tuple[collections.Counter, collections.Counter, set[str]]:
-    """(numbers and dates in digits, numbers in words, quantities) of one version of a node."""
+def features(text: str, lang: str) -> tuple[collections.Counter, collections.Counter, set[str], collections.Counter, set[str]]:
+    """(numbers and dates in digits, numbers in words, quantities, shares in words, percentages) of one version
+    of a node."""
     t = normalize(text, lang)
     out: collections.Counter = collections.Counter()
 
@@ -255,6 +259,8 @@ def features(text: str, lang: str) -> tuple[collections.Counter, collections.Cou
     t = re.sub(r"\b(\d+)\s?er\b", r"\1", t)
     words = word_numbers(t, lang)
     quantities = {_canon(next(g for g in m.groups() if g)) for m in QUANTITY_RE.finditer(t.replace(",", "."))}
+    shares = collections.Counter(v for w in WORD_RE.findall(t) if (v := SHARE_WORDS[lang].get(w.lower())))
+    percents = {_canon(m.group(1)) for m in PERCENT_RE.finditer(t.replace(",", "."))}
     for m in TIME_RE.finditer(t):
         out[m.group(0)[1:]] += 1
     t = TIME_RE.sub(" ", t)
@@ -262,23 +268,24 @@ def features(text: str, lang: str) -> tuple[collections.Counter, collections.Cou
         v = _canon(m.group(0))
         if v != "1":
             out[v] += 1
-    return out, words, quantities
+    return out, words, quantities, shares, percents
 
 
 def compare(de: str, fr: str) -> tuple[list[str], list[str], set[str], set[str]]:
     """(numbers only in German, only in French, German quantities, French quantities missing from the other
     version altogether) of one node."""
-    a, wa, qa = features(de, "de")
-    b, wb, qb = features(fr, "fr")
+    a, wa, qa, sa, pa = features(de, "de")
+    b, wb, qb, sb, pb = features(fr, "fr")
     only_de, only_fr = a - b, b - a
-    # a number in digits on one side may be written in words on the other ('30 Tagen' / 'trente jours')
-    for only, words in ((only_de, wb), (only_fr, wa)):
+    # a number in digits on one side may be written in words on the other ('30 Tagen' / 'trente jours'); a share
+    # in words explains a percentage only ('zur Hälfte' / '50 %')
+    for only, percents, words, shares in ((only_de, pa, wb, sb), (only_fr, pb, wa, sa)):
         for v in list(only):
-            if v.isdigit() and words[int(v)] >= only[v]:
+            if v.isdigit() and (words[int(v)] or (v in percents and shares[int(v)])):  # repeats are paraphrased
                 del only[v]
     # a quantity counts as omitted only when the other version does not have the number at all
-    qa = {v for v in qa if v in only_de and v not in b and not (v.isdigit() and wb[int(v)])}
-    qb = {v for v in qb if v in only_fr and v not in a and not (v.isdigit() and wa[int(v)])}
+    qa = {v for v in qa if v in only_de and v not in b}
+    qb = {v for v in qb if v in only_fr and v not in a}
     return sorted(only_de.elements()), sorted(only_fr.elements()), qa, qb
 
 
