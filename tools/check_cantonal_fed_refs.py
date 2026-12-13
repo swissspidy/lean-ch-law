@@ -802,7 +802,8 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     dates = [(len(tail), nd)]
             if dates and fed_date and dates[-1][1] != fed_date and dates[-1][1] == getattr(fed, "entry_date", lambda _: None)(sr):
                 stats["entry_into_force_date"] += 1  # 'VMob vom 1. Januar 2018': dated by its entry into force
-            elif dates and fed_date and dates[-1][1] != fed_date:
+            elif dates and fed_date and dates[-1][1] != fed_date and \
+                    getattr(fed, "date_differs", lambda _sr, _d, _t: True)(sr, dates[-1][1], tail[dates[-1][0]:]):
                 cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
                 have = "%02d.%02d.%04d" % fed_date[::-1]
                 stats["predecessor"] += 1

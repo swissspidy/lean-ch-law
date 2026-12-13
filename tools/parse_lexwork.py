@@ -123,6 +123,10 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             if MARKER_RE.search(h):
                 # the heading only: the article's own number ('Art. 6a') is not a citation
                 units.append({"site": art, "text": plain(ARTICLE_NUMBER_RE.sub("", h)), "transitional": trans})
+            elif not node.get("children") and plain(heading) in ("…", "...", ""):
+                # a repealed article stays in the text as its number and '…': keep it, so that a citation of it
+                # reads as one of a repealed article rather than of one that does not exist
+                units.append({"site": art, "text": "…", "transitional": trans})
         elif kind == "paragraph":
             nm = NUMBER_SPAN_RE.search(h)
             para = CHANGE_MARK_RE.sub("", WS_RE.sub(" ", html.unescape(TAG_RE.sub("", nm.group(1)))).strip()) if nm else ""

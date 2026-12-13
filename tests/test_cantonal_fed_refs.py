@@ -110,6 +110,13 @@ def test_parse_act_marks_transitional_units():
     assert [(u["site"], u["transitional"]) for u in act["units"]] == [("Ingress", False), ("§ 20 Abs. 1", True)]
 
 
+def test_parse_act_keeps_repealed_article_placeholders():
+    raw = _raw_act("", [_article("§ 4", "…", []), _article("§ 5", "Zweck", [_para("1", "Text")]),
+                        _article("§ 6", "Leer", [])], {})
+    act = pl.parse_act(raw, "XX")
+    assert [(u["site"], u["text"]) for u in act["units"]] == [("Ingress", ""), ("§ 4", "…"), ("§ 5 Abs. 1", "Text")]
+
+
 def test_parse_act_without_text_tree():
     raw = _raw_act("", [], {})
     raw["text_of_law"]["selected_version"]["json_content"] = {}

@@ -70,11 +70,44 @@ REPEALED_TEXT_RE = re.compile(r"^\s*(?:…|\.\.\.|\*|(?:Aufgehoben|aufgehoben|Ab
 # amended, under the number that a successor may hold today, and is spent once in force
 AMENDING_PROVISION_RE = re.compile(
     r"\b(?:[Aa]ufgehoben|[Gg]eändert)\s+(?:werden|wird)\b|\b(?:[Aa]brogée?s?|[Mm]odifiée?s?|[Aa]brogat[oaie]|[Mm]odificat[oaie])\s*:|"
-    r"\b(?:[Ss]ont|[Ee]st)\s+abrogée?s?\b|\b(?:[Ss]ono|[Èè])\s+abrogat[oaie]\b|"
-    r"\b(?:wird|werden|sind|ist)\b[^.;:]{0,80}?\b(?:geändert|aufgehoben|ergänzt)\b|"
-    r"\bAufhebung\s+(?:bisherigen|des\s+bisherigen|von)\b|\b(?:Änderung|Aufhebung)\s+(?:bisherigen\s+)?(?:Rechts|anderer\s+Erlasse)\b|"
+    r"\b(?:[Ss]ont|[Ee]st)\s+abrogée?s?\b|\b(?:[Ss]ono|[Èè])\s+abrogat[oaie]\b|,\s*abrogée?s?\s*[;.]|^\s*Abrogée?s?\s*\.\s|"
+    # the verb may follow the marker, past dates and abbreviations ('Das Gesetz vom 3. Juli 1972[1] wird gemäss
+    # Anhang geändert', 'werden alle …, insbesondere die Verordnung vom … aufgehoben'), but not past a colon
+    r"\b(?:wird|werden|sind|ist)\b[^:;]{0,300}?\b(?:geändert|aufgehoben|ergänzt|ersetzt|angepasst)\b|"
+    r"\b(?:tritt|treten)\b[^:;]{0,300}?\bausser\s+Kraft\b|\b[Ee]s\s+treten\s+ausser\s+Kraft\b|\bausser\s+Kraft\s+gesetzt\b|"
+    r"\b(?:ersetzt|lautet\s+neu|erhält\s+folgenden\s+Wortlaut|erhalten\s+folgende\s+Fassung)\b|\bsind\b[^:;]{0,200}?\bzu\s+ersetzen\b|"
+    r"\bAufhebung\s+(?:bisherigen|des\s+bisherigen|von)\b|\b(?:Änderung|Aufhebung)\s+(?:bisherigen\s+)?(?:Rechts|anderer\s+(?:Erlasse|Gesetze)|von\s+Erlassen)\b|"
+    r"^\s*Änderung\s+(?:des|der|von)\b|"
     r"\b(?:est|sont)\s+(?:modifiée?s?|abrogée?s?|complétée?s?)\b|\bmodifiée?s?\s+comme\s+suit\b|\babrogation\b|"
+    r"\b(?:est|sont)\s+remplacée?s?\s+par\b|\b(?:[Ll]a\s+présente\s+(?:loi|ordonnance)|[Ll]e\s+présent\s+(?:décret|arrêté|règlement))\s+abroge\b|"
     r"\b(?:è|sono)\s+(?:modificat[oaie]|abrogat[oaie])\b")
+# the footnoted words name a federal code: VD comments link 'CPP' to the cantonal law implementing it
+FEDERAL_CODE_TAIL_RE = re.compile(
+    r"(?:\b(?:CPP|CPC|CP|CC|CO|LP|LTF|StPO|ZPO|StGB|ZGB|OR|SchKG|BGG|CPM|MStG)\b|\bsuisse|\bschweizerisch\w*\s+\w+)\s*\)?\s*$")
+# a PDF parse that read fewer plain article numbers than this share of 1..last is not trusted with gaps
+PDF_MIN_COVERAGE = 0.6
+# the date belongs to a federal act named in the cantonal act's title ('Einführungsgesetz zum Bundesgesetz über …
+# vom 16. Dezember 2022', 'Gesetz vom 10. Dezember 1911 betreffend die Einführung des ZGB vom 10. Dezember 1907')
+FEDERAL_IN_TITLE_RE = re.compile(r"\b(?:Bundesgesetz\w*|Bundesbeschluss\w*|Bundesgesetzgebung|Zivilgesetzbuch\w*|ZGB|"
+                                 r"Obligationenrecht\w*|loi\s+fédérale|code\s+civil(?:\s+suisse)?|legge\s+federale)\b"
+                                 r"(?:\s*\([^)]{1,20}\))?\s*(?:vom|du|del)?\s*$")
+ANY_DATE_RE = re.compile(r"\b(\d{1,2})\.\s*(?:(\d{1,2})\.|(" + "|".join(cf.MONTHS) + r"|" +
+                         "|".join(m for m in cf.FR.months) + r"))\s*(\d{4})\b|\b(\d{1,2})(?:er)?\s+(" +
+                         "|".join(cf.FR.months) + "|" + "|".join(cf.IT.months) + r")\s+(\d{4})\b")
+_MONTH_NUM = {**cf.MONTHS, **cf.FR.months, **cf.IT.months}
+
+
+def all_dates(text: str) -> set[tuple[int, int, int]]:
+    out = set()
+    for m in ANY_DATE_RE.finditer(text):
+        if m.group(4):
+            mo = int(m.group(2)) if m.group(2) else _MONTH_NUM[m.group(3)]
+            out.add((int(m.group(4)), mo, int(m.group(1))))
+        else:
+            out.add((int(m.group(7)), _MONTH_NUM[m.group(6)], int(m.group(5))))
+    return out
+
+
 SITE_ART_RE = re.compile(rf"^(?:Art\.|Artikel|§)\s*(\d+[a-z]?(?:\s?{cf.LATIN})?)(?![\w])")
 
 
@@ -87,7 +120,11 @@ def own_grammar(g: cf.Grammar) -> cf.Grammar:
     if art:
         repl["group_re"] = re.compile(g.group_re.pattern.replace(r"\b(?:Art(?:ikel[ns]?|\.)|Artt\.)", art, 1))
         repl["restart_re"] = re.compile(r"(?:Art\.|§)\s*$")
-        repl["item_re"] = re.compile(g.item_re.pattern.replace(r"(?:Art\.\s*)?", r"(?:(?:Art\.|§)\s*)?"))
+        # '§ 5 bis § 8' is a range (TG), not a '§ 5bis'
+        item = g.item_re.pattern.replace(r"(?:Art\.\s*)?", r"(?:(?:Art\.|§)\s*)?").replace(r"(?!\s*(?:\d|Art))", r"(?!\s*(?:\d|Art|§))")
+        repl["item_re"] = re.compile(item)
+        repl["group_re"] = re.compile(repl["group_re"].pattern.replace(r"(?:Art\.\s*)?", r"(?:(?:Art\.|§)\s*)?").replace(
+            r"(?!\s*(?:\d|Art))", r"(?!\s*(?:\d|Art|§))"))
     other = g.other_instrument_re.pattern
     for kv in (r"|\b(?:Kantonsverfassung|KV)\b", r"|\bConstitution\s+cantonale\b|\bCst\.?\s*-?\s*[A-Z]{2}\b",
                r"|\bCostituzione\s+cantonale\b|\bCost\.?\s*-?\s*[A-Z]{2}\b"):
@@ -96,6 +133,7 @@ def own_grammar(g: cf.Grammar) -> cf.Grammar:
         other = other.replace(r"\bArt(?:ikel|\.)|§|", r"\bArt(?:ikel|\.)|", 1)  # '§ 5 und § 7' joins like 'Art.'
     repl["other_instrument_re"] = re.compile(other)
     repl["cantonal_date_re"] = re.compile(r"(?!)")
+    repl["nested_date_re"] = re.compile(f"(?:{g.nested_date_re.pattern})|(?:{FEDERAL_IN_TITLE_RE.pattern})")
     return dataclasses.replace(g, **repl)
 
 
@@ -150,6 +188,28 @@ class CantonalModel:
         m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", a.get("date_of_decision") or "")
         return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
 
+    def known_dates(self, sn: str) -> set[tuple[int, int, int]]:
+        """Every date the act goes by: its decision date, and the dates in its title and in the header and notes
+        of its Ingress (the parliament's enactment, the popular vote, the commencement, a concordat's own date
+        next to the canton's accession: cantons cite acts by any of these)."""
+        a = self.acts.get(sn) or {}
+        out = {d for d in [self.act_date(sn)] if d}
+        out |= all_dates(a.get("title", ""))
+        ingress = next((u["text"] for u in a.get("units", []) if u["site"] == "Ingress"), "")
+        m = cf.ENACTING_RE.search(ingress)
+        out |= all_dates(cf.FN_RE.sub("", ingress[:m.start()] if m else ingress[:200]))
+        for fid in cf.FN_RE.findall(ingress):
+            note = a.get("footnotes", {}).get(fid, "")
+            if not self.any_re.search(note) and not re.search(r"\b(?:SR|RS)\s*\d", note):
+                out |= all_dates(note)  # 'In Vollzug ab 10. November 1981', 'vom Kantonsrat erlassen am …'
+        return out
+
+    def date_differs(self, sn: str, cited: tuple[int, int, int], after: str) -> bool:
+        """'vom 29. Juni 1995 / 25. Juni 1996': a second date right after the first counts too."""
+        known = self.known_dates(sn)
+        second = all_dates(after[:60])
+        return cited not in known and not (second & known)
+
     def note_date(self, note: str, g: cf.Grammar) -> tuple[int, int, int] | None:
         if self.canton != "VD" or not VD_ACT_NOTE_RE.match(note) or re.match(r"\s*Voir\s+art", note):
             return None
@@ -165,7 +225,10 @@ class CantonalModel:
         m = self.fn_re.match(text)
         if m:
             num, note = self.key(m.group(1)), m.group(2).strip()
-            if self.any_re.search(note):
+            # 'SGS 782, SR 814.20' names a federal act too; 'SG 730.150, Nr. 82a' an item of a compilation
+            # 'GS I A/1/1 ; VII E/1/1' gives the next numbers without the label
+            if self.any_re.search(note) or re.search(r"\b(?:SR|RS)\s*\d|^,?\s*Nr\.", note) or \
+                    (self.canton == "GL" and re.match(rf"\s*[;,]\s*{GL_NUM}", note)):
                 return "multi"
             return num, note
         if self.canton == "VD":
@@ -185,10 +248,17 @@ class CantonalModel:
         if a is not None and a.get("has_text"):
             arts: dict[str, list[str]] = {}
             order: list[str] = []
-            for u in a["units"]:
+            # BE files a concordat's text under '<number>-1', next to the decree of accession that footnotes cite
+            units = list(a["units"]) + list((self.acts.get(f"{sn}-1") or {}).get("units", []))
+            annex: set[str] = set()
+            for u in units:
                 k = article_key(u["site"])
                 if k is None:
-                    continue  # Ingress, annexes, numbered items
+                    # an act of accession reproduces the concordat as its annex ('Annexe Art. 12')
+                    ak = article_key(re.sub(r"^(?:Annexe|Anhang|Allegato)\s+", "", u["site"]))
+                    if ak and ak != article_key(u["site"]):
+                        annex.add(ak)
+                    continue  # Ingress, numbered items
                 if k not in arts:
                     arts[k] = []
                     order.append(k)
@@ -198,8 +268,15 @@ class CantonalModel:
                 repealed = all(REPEALED_TEXT_RE.match(t) or not t.strip() for t in texts)
                 lookup[k] = {"status": "repealed" if repealed else "inForce", "raw_num": f"Art. {k}",
                              "parsed_subs": False, "subs": []}
+            for k in annex - set(lookup):
+                lookup[k] = {"status": "inForce", "raw_num": f"Art. {k}", "parsed_subs": False, "subs": []}
             if lookup:
-                d = {"_lookup": lookup, "_order": [(k, lookup[k]["status"]) for k in order]}
+                nums = [int(m.group()) for k in order if (m := re.match(r"\d+", k))]
+                last = max(nums, default=0)
+                ints = {int(k) for k in order if k.isdigit()}
+                d = {"_lookup": lookup, "_order": [(k, lookup[k]["status"]) for k in order],
+                     "_pdf": a.get("platform") == "lexfind_pdf", "_last": last,
+                     "_coverage": len(ints & set(range(1, last + 1))) / last if last else 1.0}
         self._docs[sn] = d
         return d
 
@@ -214,9 +291,23 @@ def check_canton(canton: str, acts: list[dict], stats: Counter) -> list[dict]:
             continue
         for f in cf.check_act(act, model, stats):
             unit = next(u for u in act["units"] if u["site"] == f["unit"])
-            if AMENDING_PROVISION_RE.search(unit["text"]):
+            if AMENDING_PROVISION_RE.search(cf.FN_RE.sub("", unit["text"])):
                 stats["amending_provision"] += 1
                 continue
+            if canton == "VD" and FEDERAL_CODE_TAIL_RE.search(f["clause"]):
+                stats["federal_code_named"] += 1  # 'art. 405 CPP' with VD's comment on the cantonal LVCPP
+                continue
+            if f["kind"] == "cantonalOwnDanglingRef":
+                d = model.doc(f["target_sr"]) or {}
+                n = re.match(r"Art\. (\d+)([a-z]*)", f["target"])
+                # the PDF parse can lose an article inside the act: where it read most numbers but few of
+                # them plain, or read the cited one with a stray letter ('33b' next to '32', '34c'), the gap
+                # says more about the parse than about the act (one past its end is no parse gap)
+                if d.get("_pdf") and n and int(n.group(1)) <= d["_last"] and (
+                        d["_coverage"] < PDF_MIN_COVERAGE or
+                        (not n.group(2) and any(re.fullmatch(n.group(1) + r"[a-z]+", k) for k, _ in d["_order"]))):
+                    stats["pdf_parse_unreliable"] += 1
+                    continue
             findings.append(f)
     return findings
 

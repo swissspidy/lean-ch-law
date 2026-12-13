@@ -132,3 +132,51 @@ def test_repeal_list_with_words_between():
                                                     "aufgehoben: 6. Art. 29–36 der Submissionsordnung⟦fn:f1⟧.")], {"f1": "bGS 712.1"})
     target = _act("AR", "712.1", [("Art. 1", "Text.")], date="2021-01-01")
     assert co.check_canton("AR", [citing, target], Counter()) == []
+
+
+def test_pdf_gaps_trusted_only_where_the_parse_is():
+    def pdf(sn, units):
+        a = _act("ZH", sn, units)
+        a["platform"] = "lexfind_pdf"
+        return a
+    sound = pdf("230", [(f"§ {n}", "Text.") for n in range(1, 11) if n != 5])     # § 5 repealed and left out
+    mislabelled = pdf("231", [("§ 1", "Text."), ("§ 2b", "Text."), ("§ 3c", "Text."), ("§ 4", "Text.")])
+    sparse = pdf("232", [("§ 1", "Text."), ("§ 10", "Text.")])
+    citing = _act("ZH", "100", [("§ 1", "Nach § 5 EG⟦fn:f1⟧, § 2 GOG⟦fn:f2⟧ und § 4 StG⟦fn:f3⟧ sowie § 11 EG⟦fn:f4⟧.")],
+                  {"f1": "LS 230", "f2": "LS 231", "f3": "LS 232", "f4": "LS 230"})
+    stats = Counter()
+    got = {(f["target_sr"], f["target"]) for f in co.check_canton("ZH", [citing, sound, mislabelled, sparse], stats)}
+    assert got == {("230", "Art. 5"), ("230", "Art. 11")}
+    assert stats["pdf_parse_unreliable"] == 2
+
+
+def test_federal_code_names_skipped_only_in_vd_comments():
+    vd_target = _act("VD", "312.01", [("Art. 1 al. 1", "Texte.")], lang="fr")
+    vd = _act("VD", "312.03", [("Art. 2 al. 1", "La fourniture de sûretés (art. 125 CPP⟦fn:c1⟧) est réglée.")],
+              {"c1": "Loi du 19.05.2009 d'introduction du Code de procédure pénale suisse (BLV 312.01)"}, lang="fr")
+    stats = Counter()
+    assert co.check_canton("VD", [vd, vd_target], stats) == [] and stats["federal_code_named"] == 1
+    ar = _act("AR", "921.3", [("Art. 6 Abs. 3", "Es entscheidet das Kantonsgericht (Art. 12 Abs. 1 ZPO⟦fn:f1⟧).")],
+              {"f1": "bGS 231.1"})
+    (f,) = co.check_canton("AR", [ar], Counter())
+    assert f["kind"] == "cantonalOwnRefToMissingAct"
+
+
+def test_date_of_federal_act_in_title_and_of_introductory_act():
+    eg = _act("SG", "331.11", [("Art. 1", "Text.")], title="Einführungsgesetz zur Bundesgesetzgebung über die Krankenversicherung",
+              date="2018-06-05")
+    citing = _act("SG", "331.111", [
+        ("Art. 1", "Nach Art. 1 des Einführungsgesetzes zur Bundesgesetzgebung über die Krankenversicherung vom "
+                   "12. Dezember 1995⟦fn:f1⟧."),
+        ("Art. 2", "Nach Art. 1 des Gesetzes betreffend die Einführung des ZGB vom 10. Dezember 1907⟦fn:f2⟧."),
+    ], {"f1": "sGS 331.11", "f2": "sGS 331.11"})
+    got = {(f["unit"], f["kind"]) for f in _run("SG", citing, eg)}
+    assert got == {("Art. 1", "cantonalOwnPredecessorAct")}
+
+
+def test_more_amending_wordings_and_gl_number_lists():
+    citing = _act("NE", "601.3", [("Art. 27 al. 1", "La loi sur les communes⟦fn:f1⟧ est remplacée par la présente loi."),
+                                  ("Art. 28", "La présente loi abroge la loi sur les eaux⟦fn:f2⟧.")],
+                  {"f1": "RSN 171.1", "f2": "RSN 721.10"}, lang="fr")
+    assert co.check_canton("NE", [citing], Counter()) == []
+    assert co.CantonalModel("GL", {}).parse_footnote("GS I A/1/1 ; VII E/1/1 ; VII E/1/2", {}) == "multi"
