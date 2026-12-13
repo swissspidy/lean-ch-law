@@ -1855,17 +1855,25 @@ _SUCCESSOR_TARGET_RE = re.compile(r"\b(?:SR|RS)\s*\d|\b\d{4}\b")
 _SUCCESSOR_SR_RE = re.compile(r"\b(?:SR|RS)\s*(\d+(?:\.\d+)*)")
 
 
-def _names_successor(note: str, repealed_srs: set[str] | None = None) -> bool:
+def _names_successor(
+    note: str,
+    repealed_srs: set[str] | None = None,
+    active_srs: set[str] | None = None,
+) -> bool:
     """The note points to the current law and names it: an SR/RS number or a dated act after the pointer (a note
-    cut off at 'Siehe heute:' names none). When `repealed_srs` is supplied, returns False if any named successor
-    SR number is itself repealed-only."""
+    cut off at 'Siehe heute:' names none). When `active_srs` is supplied, the note must name at least one SR/RS
+    number and every named SR/RS number must be active in the catalog (so pending, unknown, repealed, and date-only
+    pointers stay on the review path). When only `repealed_srs` is supplied, returns False if any named successor
+    SR number is repealed-only."""
     m = _SUCCESSOR_NOTE_RE.search(note)
     if not (m and _SUCCESSOR_TARGET_RE.search(note, m.end())):
         return False
-    if repealed_srs:
-        srs = _SUCCESSOR_SR_RE.findall(note, m.end())
-        if any(sr in repealed_srs for sr in srs):
+    srs = _SUCCESSOR_SR_RE.findall(note, m.end())
+    if active_srs is not None:
+        if not srs or not all(sr in active_srs for sr in srs):
             return False
+    if repealed_srs and any(sr in repealed_srs for sr in srs):
+        return False
     return True
 
 
@@ -1953,6 +1961,7 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
     article names an active successor ('Siehe heute: …') the evidence says so, since Fedlex then already points the
     reader to the current law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
     repealed_srs = set(catalog.get("repealed_only_srs", ())) if catalog else None
+    active_srs = set(catalog["active_by_sr"]) if (catalog and "active_by_sr" in catalog) else None
     hits: dict[tuple[str, str, str], dict] = {}
     # articles whose German footnote already cites a repealed SR number (refToInactive): an Italian or French
     # bracket note at a citation of the same date is that citation, not a second defect
@@ -2021,11 +2030,11 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     h["langs"].setdefault(lang, (pre[m.start():].strip(), n["note"]))
                     # the article is merged into one finding, so it counts as pointing to the current law only if
                     # every repealed-act citation in it, in every language, has a footnote naming an active successor
-                    if _names_successor(n["note"], repealed_srs):
+                    if _names_successor(n["note"], repealed_srs, active_srs):
                         h["some_successor"] = True
                     else:
                         h["successor"] = False
-                        if repealed_srs and _names_successor(n["note"]):
+                        if repealed_srs and _names_successor(n["note"]) and not _names_successor(n["note"], repealed_srs):
                             h["repealed_successor"] = True
     for (sr, part, num), h in sorted(hits.items()):
         langs = h["langs"]

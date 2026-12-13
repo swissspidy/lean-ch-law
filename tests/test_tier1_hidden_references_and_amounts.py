@@ -226,6 +226,13 @@ def test_successor_note_variants_are_recognised():
     # a named successor SR that is itself repealed-only does not count as an active successor
     assert not detect_faults._names_successor(named[0], repealed_srs={"120.4"})
     assert detect_faults._names_successor(named[0], repealed_srs={"999.9"})
+    # when active_srs is supplied, pending/unknown SRs and date-only pointers (no SR/RS) are rejected
+    assert detect_faults._names_successor(named[0], active_srs={"120.4"})
+    assert not detect_faults._names_successor(named[0], active_srs={"128.31"})
+    assert not detect_faults._names_successor(
+        "[RO 1999 689]. Voir actuellement l’O du 4 nov. 2009 (RO 2004 4937).",
+        active_srs={"742.120"},
+    )
 
 
 def test_repealed_successor_is_not_auto_known(tmp_path: Path):

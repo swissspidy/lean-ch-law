@@ -22896,7 +22896,7 @@
     "review": "known"
   },
   {
-    "id": "e3d68bf4648c",
+    "id": "764477f28ff5",
     "kind": "refToRepealedAct",
     "family": "reference",
     "basis": "mechanical",
@@ -22908,7 +22908,7 @@
     "art_num": "2",
     "part": "",
     "quote": "[DE]: Verordnung vom 25. November 1998 || [FR]: ordonnance du 25 novembre 1998 sur l’octroi de concessions pour les infrastructures ferroviaires || [IT]: ordinanza del 25 novembre 1998",
-    "detail": "Cites the act 'Verordnung vom 25. November 1998', which Fedlex's footnote marks as repealed ('[AS 1999 689. AS 2009 5981 Art. 26 Bst. c]. Heute: der V vom 4. Nov. 2009 über die Konzessionierung und Finanzierung der'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor.",
+    "detail": "Cites the act 'Verordnung vom 25. November 1998', which Fedlex's footnote marks as repealed ('[AS 1999 689. AS 2009 5981 Art. 26 Bst. c]. Heute: der V vom 4. Nov. 2009 über die Konzessionierung und Finanzierung der'); footnote in that form in: DE, FR, IT. Fedlex's footnotes name a successor for only some of these citations.",
     "evidence": {
       "type": "mechanical",
       "rule": "repealed_act_footnote",
@@ -22917,9 +22917,11 @@
         "fr",
         "it"
       ],
-      "successor": true
+      "successor": false
     },
-    "review": "known"
+    "review": "confirmed",
+    "significance": "minor",
+    "review_note": "VPVE Art. 2 (DE/FR/IT) cites the repealed railway-infrastructure concession ordinance of 25 November 1998. DE and IT footnotes point to the 4 November 2009 ordinance (SR 742.120, now reused by the KPFV of 14 October 2015), whereas the FR footnote omits the RS number and cites the wrong RO 2004 4937 (instead of RS 742.120)."
   },
   {
     "id": "6a7e89697ac8",
