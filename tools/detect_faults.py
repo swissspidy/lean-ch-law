@@ -844,6 +844,10 @@ def check_references(
                     sub_st = dst_art["subs"][dst_idx][1] if dst_idx is not None else dst_art["status"]
                     if sub_st not in _INACTIVE_STATUSES:
                         continue
+                    if dst_idx is not None:
+                        exact_dst_path = dst_art["subs"][dst_idx][0]
+                        if not all(st in _INACTIVE_STATUSES for p, st in dst_art["subs"] if p == exact_dst_path):
+                            continue
                     if cit.get("hist_as") or (dst_sr, dst_art["num"]) in art_hist_as_targets:
                         continue
                     q_ctx = a["para_texts"].get(src_path, a["full_text"])
@@ -3114,6 +3118,10 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 if sub_st not in _INACTIVE_STATUSES:
                                     continue
                                 exact_sub_path = part_obj["subs"][sub_idx][0] if sub_idx is not None else sub_num
+                                if sub_idx is not None and not all(
+                                    st in _INACTIVE_STATUSES for p, st in part_obj["subs"] if p == exact_sub_path
+                                ):
+                                    continue
                                 # same sunset exemption as for a whole article: a subdivision that
                                 # expired under its time limit ("In Kraft bis …"), next to a live basis
                                 if has_live_companion and exact_sub_path in part_obj.get("sunset_subs", ()):

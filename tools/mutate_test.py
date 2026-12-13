@@ -375,7 +375,7 @@ def main():
                 'import ChLaw.Kernel.Fault\nopen ChLaw\n'
                 'def a830 : Art := { id := "SR 830.22 Art. 2", sr := "830.22", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [] }\n'
                 'def txt : List Char := "Bereich des «IPSAS 42 («Social Benefits»); «IPSAS 42".toList\n'
-                'def fg : Fault := { kind := .punctuation, sr := "830.22", dstSr := "830.22", site := "SR 830.22 Art. 2", quote := "Bereich des", detail := "", evidence := .guillemets a830 txt }\n'
+                'def fg : Fault := { kind := .punctuation, sr := "830.22", dstSr := "830.22", site := "SR 830.22 Art. 2", quote := "Bereich des «IPSAS 42 («Social Benefits»); «IPSAS 42", detail := "", evidence := .guillemets a830 txt }\n'
                 'theorem ok_guil : fg.ok = true := by decide\n'
                 'theorem ok_parens_balanced : parensUnbalanced txt = false := by decide\n',
             ),
@@ -579,7 +579,7 @@ def main():
                 'import ChLaw.Kernel.Fault\nopen ChLaw\n'
                 'def a830 : Art := { id := "SR 830.22 Art. 2", sr := "830.22", num := "2", lang := .de, status := .inForce, parsedSubs := true, subs := [] }\n'
                 'def txt : List Char := "Bereich des «IPSAS 42 («Social Benefits»); «IPSAS 42".toList\n'
-                'def fp : Fault := { kind := .punctuation, sr := "830.22", dstSr := "830.22", site := "SR 830.22 Art. 2", quote := "Bereich des", detail := "", evidence := .parens a830 txt }\n'
+                'def fp : Fault := { kind := .punctuation, sr := "830.22", dstSr := "830.22", site := "SR 830.22 Art. 2", quote := "Bereich des «IPSAS 42 («Social Benefits»); «IPSAS 42", detail := "", evidence := .parens a830 txt }\n'
                 'theorem bad : fp.ok = true := by decide\n',
             ),
             (

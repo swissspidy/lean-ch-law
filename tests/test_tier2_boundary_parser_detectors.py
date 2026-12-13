@@ -733,16 +733,21 @@ def test_t2_detector_proved_guards_and_regex_boundaries():
         "articles": [
             {
                 "eid": "art_1", "num": "1", "expanded_nums": ["1"], "part": "", "status": "inForce",
-                "heading": "", "parsed_subs": True, "subs": [("1", "inForce")],
-                "para_texts": {"1": "Siehe Art. 01, Art. 2, Art. 3 Abs. 1, Art. 4 Abs. 1 und Geltungsdauer der Regelung nach Art. 5."},
-                "full_text": "Siehe Art. 01, Art. 2, Art. 3 Abs. 1, Art. 4 Abs. 1 und Geltungsdauer der Regelung nach Art. 5.",
+                "heading": "", "parsed_subs": True, "subs": [("1", "inForce"), ("2", "inForce")],
+                "para_texts": {
+                    "1": "Siehe Art. 01, Art. 2, Art. 3 Abs. 1, Art. 4 Abs. 1, Art. 6 Abs. 1 und Art. 7 Abs. 1.",
+                    "2": "Geltungsdauer der Regelung nach Art. 5.",
+                },
+                "full_text": "Siehe Art. 01, Art. 2, Art. 3 Abs. 1, Art. 4 Abs. 1, Art. 6 Abs. 1 und Art. 7 Abs. 1. Geltungsdauer der Regelung nach Art. 5.",
                 "notes": [], "sr_notes": [], "inline_srs": [],
                 "citations": [
                     {"raw": "Art. 01", "dst_sr": "900.7", "dst_art": "01", "dst_sub": "", "src_path": "1"},
                     {"raw": "Art. 2", "dst_sr": "900.7", "dst_art": "2", "dst_sub": "", "src_path": "1"},
                     {"raw": "Art. 3 Abs. 1", "dst_sr": "900.7", "dst_art": "3", "dst_sub": "1", "src_path": "1"},
                     {"raw": "Art. 4 Abs. 1", "dst_sr": "900.7", "dst_art": "4", "dst_sub": "1", "src_path": "1"},
-                    {"raw": "Art. 5", "dst_sr": "900.7", "dst_art": "5", "dst_sub": "", "src_path": "1"},
+                    {"raw": "Art. 6 Abs. 1", "dst_sr": "900.7", "dst_art": "6", "dst_sub": "1", "src_path": "1"},
+                    {"raw": "Art. 7 Abs. 1", "dst_sr": "900.7", "dst_art": "7", "dst_sub": "1", "src_path": "1"},
+                    {"raw": "Art. 5", "dst_sr": "900.7", "dst_art": "5", "dst_sub": "", "src_path": "2"},
                 ],
             },
             {"eid": "art_2", "num": "2", "expanded_nums": ["2"], "part": "", "status": "unknown",
@@ -753,12 +758,18 @@ def test_t2_detector_proved_guards_and_regex_boundaries():
              "heading": "", "parsed_subs": True, "subs": [("1", "unknown")], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
             {"eid": "art_5", "num": "5", "expanded_nums": ["5"], "part": "", "status": "repealed",
              "heading": "", "parsed_subs": True, "subs": [], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
+            {"eid": "art_6", "num": "6", "expanded_nums": ["6"], "part": "", "status": "inForce",
+             "heading": "", "parsed_subs": True, "subs": [("1", "repealed"), ("1", "notYetInForce")], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
+            {"eid": "art_7", "num": "7", "expanded_nums": ["7"], "part": "", "status": "inForce",
+             "heading": "", "parsed_subs": True, "subs": [("1", "repealed"), ("1", "vacant")], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
         ],
     }
     faults: list[dict] = []
     df.check_references({"900.7": src_doc}, {"900.7": df.build_art_lookup(src_doc)},
                         {"active_by_sr": {"900.7": {}}, "repealed_only_srs": [], "other_known_srs": []}, faults)
-    assert faults == [], faults
+    assert [(f["evidence"]["type"], f["evidence"]["dst_art"], f["evidence"]["path"]) for f in faults] == [
+        ("inactiveSub", "7", "1"),
+    ], faults
 
     # Trilingual parity does not treat a mixed repealed+notYetInForce duplicate subdivision as absent/inactive.
     def _mk_doc(subs):
