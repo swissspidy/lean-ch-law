@@ -1,0 +1,4400 @@
+{
+ "note": "Candidates from an automated check; review verdicts live in tools/cantonal_bilingual_reviews.json.",
+ "totals": {
+  "acts": 1504,
+  "acts_without_text": 94,
+  "nodes_compared": 199901,
+  "nodes_one_language_only": 55,
+  "number_conflict": 166,
+  "quantity_omitted": 38,
+  "reference_in_one_version": 355
+ },
+ "by_canton": {
+  "FR": {
+   "acts": 811,
+   "acts_without_text": 94,
+   "nodes_compared": 96279,
+   "nodes_one_language_only": 16,
+   "number_conflict": 45,
+   "quantity_omitted": 12,
+   "reference_in_one_version": 188
+  },
+  "VS": {
+   "acts": 693,
+   "nodes_compared": 103622,
+   "nodes_one_language_only": 39,
+   "number_conflict": 121,
+   "quantity_omitted": 26,
+   "reference_in_one_version": 167
+  }
+ },
+ "by_kind": {
+  "bilingualNumberConflict": 166,
+  "bilingualQuantityOmitted": 38
+ },
+ "findings": [
+  {
+   "id": "BI-0dfdb9c19b",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "122.0.17",
+   "act_title": "Verordnung über die Staatsratssitzungen",
+   "site": "Art. 14 Abs. 1",
+   "uid": "t-0--t-2--t-2‐2--a-14--p-1",
+   "transitional": false,
+   "only_de": [
+    "14"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 14",
+   "de": "Die Entwürfe von Antworten auf Vernehmlassungen des Bundes werden dem Staatsrat grundsätzlich 14 Tage vor dem Schluss der Vernehmlassung unterbreitet; begründete Ausnahmen bleiben vorbehalten. Den Entwürfen liegen die Unterlagen bei, die vom Organ, das für die Vernehmlassung zuständig ist, geliefert werden, oder es wird der Link zur Internet-Adresse angegeben, unter der diese Unterlagen abgerufen werden können.",
+   "fr": "Les projets de réponse aux consultations fédérales sont soumis au Conseil d'Etat en principe quinze jours avant l'échéance de la consultation, sauf exception motivée. Ils sont accompagnés de la documentation fournie par l'organe consultant ou du lien électronique vers l'adresse Internet où cette documentation peut être consultée.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.0.17",
+   "version_id": 37637
+  },
+  {
+   "id": "BI-a493e572c1",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "122.24.411",
+   "act_title": "Verordnung ILFD über die Organisation und die Arbeitsweise des Jugendrates",
+   "site": "Art. 32 Abs. 1",
+   "uid": "t-0--t-10--a-32--p-1",
+   "transitional": true,
+   "only_de": [
+    "122.24.411"
+   ],
+   "only_fr": [
+    "122.21.411"
+   ],
+   "detail": "German 122.24.411; French 122.21.411",
+   "de": "Die Verordnung vom 13. Mai 2009 über die Organisation und die Arbeitsweise des Jugendrates (SGF 122.24.411) wird aufgehoben.",
+   "fr": "L'ordonnance du 13 mai 2009 sur l'organisation et le fonctionnement du Conseil des jeunes (RSF 122.21.411) est abrogée.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.24.411",
+   "version_id": 37936
+  },
+  {
+   "id": "BI-956eb657c9",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "122.70.1",
+   "act_title": "Gesetz über das Staatspersonal",
+   "site": "Art. 91 Abs. 1",
+   "uid": "t-0--t-8--t-8‐6--a-91--p-1",
+   "transitional": false,
+   "only_de": [
+    "59"
+   ],
+   "only_fr": [
+    "59a"
+   ],
+   "detail": "German 59; French 59a",
+   "de": "Mitarbeiterinnen und Mitarbeiter, die Überstunden leisten, die nicht nach Artikel 59 ausgeglichen werden können, haben unter Vorbehalt von Absatz 2 Anspruch auf deren Vergütung zum Stundenansatz und auf eine zusätzliche Entschädigung. In der Nacht oder an einem dienstfreien Tag geleistete Überstunden berechtigen ebenfalls zu einer zusätzlichen Entschädigung, selbst wenn sie ausgeglichen worden sind.",
+   "fr": "Sous réserve de l'alinéa 2, le collaborateur ou la collaboratrice qui accomplit des heures supplémentaires qui ne peuvent être compensées conformément à l'article 59 a droit à leur rémunération au taux horaire majoré d'une rétribution supplémentaire. Les heures supplémentaires accomplies la nuit ou un jour chômé donnent également droit à une rétribution supplémentaire, même si elles ont été compensées.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.70.1",
+   "version_id": 34974
+  },
+  {
+   "id": "BI-b22d34b6ad",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "122.70.11",
+   "act_title": "Reglement über das Staatspersonal",
+   "site": "Art. 38 Abs. 3",
+   "uid": "t-0--t-4--a-38--p-3",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "65"
+   ],
+   "detail": "only the French text has 65",
+   "de": "Die besonderen Bestimmungen für Personalkategorien, für die ein tieferes oder höheres Höchstalter festgelegt wird, bleiben vorbehalten.",
+   "fr": "Les dispositions spéciales applicables à certaines catégories de personnel, en cas de fixation d'un âge limite inférieur ou supérieur à 65 ans, sont en outre réservées.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.70.11",
+   "version_id": 35360
+  },
+  {
+   "id": "BI-c91ff0f266",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "122.70.14",
+   "act_title": "Verordnung über Mobbing, sexuelle Belästigung und zwischenmenschliche Probleme am Arbeitsplatz",
+   "site": "Art. 10",
+   "uid": "t-0--t-4--a-10--p-3--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "12"
+   ],
+   "only_fr": [
+    "14"
+   ],
+   "detail": "German 12; French 14",
+   "de": "b) die Eröffnung eines formellen Verfahrens im Sinne von Artikel 12 zu beantragen;",
+   "fr": "b) de demander l'ouverture d'une procédure formelle au sens de l'article 14;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.70.14",
+   "version_id": 34375
+  },
+  {
+   "id": "BI-a7f22068e3",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "122.72.26",
+   "act_title": "Verordnung über die Wahrung des Lohnbesitzstands bei tieferer Einreihung einer Funktion",
+   "site": "Art. 4 Abs. 1",
+   "uid": "t-0--a-4--p-1",
+   "transitional": false,
+   "only_de": [
+    "17.10.2002"
+   ],
+   "only_fr": [
+    "17.12.2002"
+   ],
+   "detail": "German 17.10.2002; French 17.12.2002",
+   "de": "Bei Beförderung oder Stellenwechsel wird die Besitzstandentschädigung aufgehoben. Bei der Festsetzung des neuen Gehalts, die nach den Artikeln 107-109 des Reglements vom 17. Oktober 2002 über das Staatspersonal (StPR)⟦fn:paragraphtext_content_fn_4240439_2_1_c⟧ erfolgt, wird diese Entschädigung nicht berücksichtigt. Erreicht jedoch das neue Gehalt bei einer Beförderung das bisherige Gehalt plus Besitzstandentschädigung nicht, so wird die Entschädigung bis zum Differenzbetrag weiter ausbezahlt.",
+   "fr": "En cas de promotion ou de changement de poste, l'indemnité de situation acquise est supprimée. Il n'est pas tenu compte de cette indemnité lors de la fixation du nouveau traitement qui se fait conformément aux articles 107 à 109 du règlement du 17 décembre 2002 du personnel de l'Etat (RPers)⟦fn:paragraphtext_content_fn_4240439_3_1_c⟧. Toutefois, en cas de promotion, si le nouveau traitement ne couvre pas l'ancien traitement majoré de l'indemnité de situation acquise, celle-ci est maintenue jusqu'à concurrence de la différence.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.72.26",
+   "version_id": 34401
+  },
+  {
+   "id": "BI-cb66936ce2",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "124.1",
+   "act_title": "Gesetz über die Veröffentlichung der Erlasse und des Amtsblatts",
+   "site": "Art. 26 Abs. 2",
+   "uid": "t-0--t-6--a-26--p-2",
+   "transitional": false,
+   "only_de": [
+    "13f"
+   ],
+   "only_fr": [
+    "13"
+   ],
+   "detail": "German 13f; French 13",
+   "de": "Solche Erlasse können bei hinreichendem allgemeinem Interesse in der Amtlichen Sammlung veröffentlicht werden, gegebenenfalls in Form einer beschränkten Veröffentlichung (Art. 13f.).",
+   "fr": "Ces actes peuvent être publiés, le cas échéant sous la forme d'une publication restreinte (art. 13s.), dans le Recueil officiel s'ils présentent un intérêt général suffisant.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/124.1",
+   "version_id": 36264
+  },
+  {
+   "id": "BI-9d88c482b2",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "130.11",
+   "act_title": "Justizreglement",
+   "site": "Art. 78 Abs. 1",
+   "uid": "t-0--t-2--t-2‐6--a-78--p-1",
+   "transitional": false,
+   "only_de": [
+    "61"
+   ],
+   "only_fr": [
+    "61e"
+   ],
+   "detail": "German 61; French 61e",
+   "de": "Entschädigt der Staat eine amtliche Rechtsbeiständin oder einen amtlichen Rechtsbeistand, so ist Artikel 77 dieses Reglements anwendbar. Die Entschädigung entspricht bei Reisen ausserhalb des Kantons ab dem 61. Kilometer dem Bahnbillett erster Klasse zuzüglich 160 Franken für jeden halben Tag und 90 Franken je Nacht.",
+   "fr": "Lorsque l'Etat indemnise un ou une défenseur-e d'office, l'article 77 du présent règlement est applicable. Toutefois, lors de déplacements hors du canton, dès le 61e kilomètre, l'indemnité correspond au prix du billet de chemin de fer de première classe, plus un montant de 160 francs par demi-journée et de 90 francs par nuit.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/130.11",
+   "version_id": 34427
+  },
+  {
+   "id": "BI-4db540da05",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "191.23.31",
+   "act_title": "Beschluss über die Errichtung der Stiftung Altenryf",
+   "site": "Art. 3 Abs. 1",
+   "uid": "t-0--a-3--p-1",
+   "transitional": false,
+   "only_de": [
+    "11:15",
+    "8.3",
+    "8.45"
+   ],
+   "only_fr": [
+    "11",
+    "15",
+    "30",
+    "45",
+    "8",
+    "8"
+   ],
+   "detail": "German 11:15, 8.3, 8.45; French 11, 15, 30, 45, 8, 8",
+   "de": "Um die Unterhaltspflicht auf die Stiftung zu übertragen und um der Stiftung zu ermöglichen, ihrer Unterhaltspflicht nachzukommen, hat der Grosse Rat des Kantons Freiburg ihr anlässlich ihrer Errichtung die Liegenschaften übertragen, die laut den vom Büro des 1. Grundbuchkreises ausgestellten Auszügen vom 14. April 1966, 8.30, 8.45, 9.00 und 10.00 Uhr, vom 15. April 1966, 8.00 Uhr, und vom 12. Dezember 1966, 11.15 Uhr, im Grundbuch der Gemeinden Posieux und Arconciel wie folgt eingetragen sind⟦fn:paragraphtext_content_fn_2162577_2_1_c⟧:",
+   "fr": "Pour transférer dite obligation d'entretien à la Fondation, tout en lui permettant en même temps d'y faire financièrement face, le Grand Conseil du canton de Fribourg a affecté à sa constitution les biens-fonds désignés au registre foncier des communes de Posieux et d'Arconciel, selon extraits du registre foncier délivrés par le bureau du 1 er arrondissement le 14 avril 1966, à 8 h. 30, 8 h. 45, 9 h. et 10 h., le 15 avril 1966, à 8 h. et le 12 décembre 1966, à 11 h. 15, extraits ci-annexés⟦fn:paragraphtext_content_fn_2162577_3_1_c⟧, ainsi qui suit:",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/191.23.31",
+   "version_id": 19415
+  },
+  {
+   "id": "BI-8167ef7d0e",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "193.11",
+   "act_title": "Statut der Israelitischen Kultusgemeinde des Kantons Freiburg",
+   "site": "Art. 32",
+   "uid": "t-0--t-4--a-32--p-1--l-a‐",
+   "transitional": false,
+   "only_de": [
+    "03.09.1990"
+   ],
+   "only_fr": [
+    "03.10.1990"
+   ],
+   "detail": "German 03.09.1990; French 03.10.1990",
+   "de": "a) die auf Grund von Artikel 4 des Gesetzes vom 3. September 1990 über die Anerkennung der Israelitischen Kultusgemeinde des Kantons Freiburg erhobenen Steuern;",
+   "fr": "a) des impôts prélevés en application de l'article 4 de la loi du 3 octobre 1990 portant reconnaissance de la Communauté israélite du canton de Fribourg;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/193.11",
+   "version_id": 7441
+  },
+  {
+   "id": "BI-ef01aa5243",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "210.11",
+   "act_title": "Ausführungsverordnung zum Schweizerischen Zivilgesetzbuch",
+   "site": "Art. 11 Abs. 1",
+   "uid": "t-0--t-1--t-1‐4--a-11--p-1",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "18"
+   ],
+   "detail": "only the French text has 18",
+   "de": "Öffentliche Anstalten, Gemeinden oder gemeinnützige Unternehmungen, die das Pfandleihgewerbe ausüben, müssen im Besitz einer Bewilligung der SJSD sein. Die Bewilligung wird einer volljährigen natürlichen Person erteilt, die als Verantwortliche bezeichnet worden ist und die:",
+   "fr": "Les établissements publics, les communes ou les entreprises d'utilité générale qui exercent l'activité de prêt sur gages doivent être au bénéfice d'une autorisation délivrée par la DSJS. L'autorisation est accordée à une personne physique, âgée de 18 ans révolus, désignée comme responsable et répondant aux conditions suivantes:",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/210.11",
+   "version_id": 35384
+  },
+  {
+   "id": "BI-13e141a5a3",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "210.11",
+   "act_title": "Ausführungsverordnung zum Schweizerischen Zivilgesetzbuch",
+   "site": "Art. 16 Abs. 1",
+   "uid": "t-0--t-1--t-1‐5--a-16--p-1",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "18"
+   ],
+   "detail": "only the French text has 18",
+   "de": "Die Person, welche die SJSD zur Durchführung der Versteigerungen berechtigt, muss volljährig sein und:",
+   "fr": "La personne que la DSJS autorise à veiller au bon déroulement des enchères doit être âgée de 18 ans révolus et répondre aux conditions suivantes:",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/210.11",
+   "version_id": 35384
+  },
+  {
+   "id": "BI-701cceab17",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "211.2.11",
+   "act_title": "Zivilstandsreglement",
+   "site": "Art. 1",
+   "uid": "t-0--t-1--a-1--p-1--l-c‐",
+   "transitional": false,
+   "only_de": [
+    "18.06.2004"
+   ],
+   "only_fr": [
+    "14.09.2004"
+   ],
+   "detail": "German 18.06.2004; French 14.09.2004",
+   "de": "c) PartG: Bundesgesetz vom 18. Juni 2004 über die eingetragene Partnerschaft;",
+   "fr": "c) LEC, la loi du 14 septembre 2004 sur l'état civil;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/211.2.11",
+   "version_id": 30995
+  },
+  {
+   "id": "BI-794b0c504d",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "211.2.11",
+   "act_title": "Zivilstandsreglement",
+   "site": "Art. 1",
+   "uid": "t-0--t-1--a-1--p-1--l-e‐",
+   "transitional": false,
+   "only_de": [
+    "14.09.2004"
+   ],
+   "only_fr": [
+    "29.06.2011"
+   ],
+   "detail": "German 14.09.2004; French 29.06.2011",
+   "de": "e) ZStG: Zivilstandsgesetz vom 14. September 2004;",
+   "fr": "e) OAdo, l'ordonnance fédérale du 29 juin 2011 sur l'adoption;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/211.2.11",
+   "version_id": 30995
+  },
+  {
+   "id": "BI-f2479d3fa0",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "211.2.11",
+   "act_title": "Zivilstandsreglement",
+   "site": "Art. 1",
+   "uid": "t-0--t-1--a-1--p-1--l-f‐",
+   "transitional": false,
+   "only_de": [
+    "27.10.1999"
+   ],
+   "only_fr": [
+    "28.04.2004"
+   ],
+   "detail": "German 27.10.1999; French 28.04.2004",
+   "de": "f) ZStGV: eidgenössische Verordnung vom 27. Oktober 1999 über die Gebühren im Zivilstandswesen;",
+   "fr": "f) OEC, l'ordonnance fédérale du 28 avril 2004 sur l'état civil;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/211.2.11",
+   "version_id": 30995
+  },
+  {
+   "id": "BI-09d29e6246",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "211.2.11",
+   "act_title": "Zivilstandsreglement",
+   "site": "Art. 1",
+   "uid": "t-0--t-1--a-1--p-1--l-g‐",
+   "transitional": false,
+   "only_de": [
+    "28.04.2004"
+   ],
+   "only_fr": [
+    "27.10.1999"
+   ],
+   "detail": "German 28.04.2004; French 27.10.1999",
+   "de": "g) ZStV: eidgenössische Verordnung vom 28. April 2004 über das Zivilstandswesen.",
+   "fr": "g) OEEC, l'ordonnance fédérale du 27 octobre 1999 sur les émoluments en matière d'état civil.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/211.2.11",
+   "version_id": 30995
+  },
+  {
+   "id": "BI-5d95e2edaa",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "222.5.92",
+   "act_title": "Beschluss über den Normalarbeitsvertrag für die Landwirtschaft",
+   "site": "Art. 7",
+   "uid": "t-0--a-7--p-1--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "52.5"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 52.5",
+   "de": "b) durchschnittlich 52,5 Stunden, wenn der Arbeitnehmer nicht mit dieser Aufgabe betraut ist und wenn er über einen Jahresvertrag verfügt;",
+   "fr": "b) cinquante-deux heures et demie en moyenne, lorsque l'employé n'a pas une telle charge et bénéficie d'un contrat à l'année;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/222.5.92",
+   "version_id": 35525
+  },
+  {
+   "id": "BI-cdc92a2226",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "261.1",
+   "act_title": "Gesetz über das Notariat",
+   "site": "Art. 78 Abs. 1",
+   "uid": "t-0--t-3--a-78--p-1",
+   "transitional": true,
+   "only_de": [
+    "28.11.1911"
+   ],
+   "only_fr": [
+    "22.11.1911"
+   ],
+   "detail": "German 28.11.1911; French 22.11.1911",
+   "de": "Das Einführungsgesetz zum Schweizerischen Zivilgesetzbuch für den Kanton Freiburg, vom 28. November 1911, wird wie folgt geändert: ...",
+   "fr": "La loi d'application du code civil suisse pour le canton de Fribourg, du 22 novembre 1911, est modifiée comme il suit: ...",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/261.1",
+   "version_id": 19791
+  },
+  {
+   "id": "BI-46e2a562cf",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "261.16",
+   "act_title": "Gebührentarif der Notare",
+   "site": "Art. 4",
+   "uid": "t-0--a-4--p-1--l-1‐--sl-b‐",
+   "transitional": false,
+   "only_de": [
+    "7"
+   ],
+   "only_fr": [
+    "70"
+   ],
+   "detail": "German 7; French 70",
+   "de": "b) zuzüglich für die Abschnitte zwischen 5000 und 20'000 Franken: 7 ‰",
+   "fr": "b) plus, sur la tranche entre 5000 et 20'000 francs: 70 ‰",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/261.16",
+   "version_id": 35372
+  },
+  {
+   "id": "BI-b664e011d8",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "261.16",
+   "act_title": "Gebührentarif der Notare",
+   "site": "Art. 5",
+   "uid": "t-0--a-5--p-1‐--l-5‐",
+   "transitional": false,
+   "only_de": [
+    "25"
+   ],
+   "only_fr": [
+    "50"
+   ],
+   "detail": "German 25; French 50",
+   "de": "5. Erbgangsurkunde: Fr. 25 bis 500",
+   "fr": "5. Certificat d'héritiers: Fr. 50 à 500",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/261.16",
+   "version_id": 35372
+  },
+  {
+   "id": "BI-a2702b84b8",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "44.11",
+   "act_title": "Reglement über die Stipendien und Studiendarlehen",
+   "site": "Art. 17",
+   "uid": "t-0--t-4--t-4‐2--a-17--p-1--l-a‐--sl-1‐",
+   "transitional": false,
+   "only_de": [
+    "3b"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 3b; French 3",
+   "de": "1. andere Prämien und Beiträge (Säule 3b) gemäss Steuerveranlagung",
+   "fr": "1. les autres primes et cotisations (3 e pilier b), selon l'avis de taxation",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/44.11",
+   "version_id": 36847
+  },
+  {
+   "id": "BI-d4103e0f4a",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "44.11",
+   "act_title": "Reglement über die Stipendien und Studiendarlehen",
+   "site": "Art. 17",
+   "uid": "t-0--t-4--t-4‐2--a-17--p-1--l-a‐--sl-2‐",
+   "transitional": false,
+   "only_de": [
+    "3a"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 3a; French 3",
+   "de": "2. Beiträge an anerkannte Formen der gebundenen Selbstvorsorge (Säule 3a)",
+   "fr": "2. les primes pour les formes reconnues de prévoyance individuelle liée (3 e pilier a)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/44.11",
+   "version_id": 36847
+  },
+  {
+   "id": "BI-76733285bf",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "44.11",
+   "act_title": "Reglement über die Stipendien und Studiendarlehen",
+   "site": "Art. 17",
+   "uid": "t-0--t-4--t-4‐2--a-17--p-1--l-b‐--sl-1‐",
+   "transitional": false,
+   "only_de": [
+    "3b"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 3b; French 3",
+   "de": "1. andere Prämien und Beiträge (Säule 3b) gemäss Steuerveranlagung",
+   "fr": "1. les autres primes et cotisations (3 e pilier b), selon l'avis de taxation",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/44.11",
+   "version_id": 36847
+  },
+  {
+   "id": "BI-8afd72f960",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "482.11",
+   "act_title": "Ausführungsreglement zum Gesetz über den Schutz der Kulturgüter",
+   "site": "Art. 6",
+   "uid": "t-0--t-1--t-1‐2--a-6--p-3--l-a‐--sl-1‐",
+   "transitional": false,
+   "only_de": [
+    "1:50"
+   ],
+   "only_fr": [
+    "50"
+   ],
+   "detail": "German 1:50; French 50",
+   "de": "1. ein Situationsplan des unbeweglichen Kulturgutes und Pläne des Ausführungsprojekts im Massstab 1:100 oder 1:50, die vom Amt für Kulturgüter genehmigt wurden;",
+   "fr": "1. d'un plan de situation de l'immeuble et des plans du projet définitif au 100 e ou au 50 e , approuvés par le Service des biens culturels;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/482.11",
+   "version_id": 36279
+  },
+  {
+   "id": "BI-5b02e28522",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "52.2",
+   "act_title": "Gesetz über den Bevölkerungsschutz",
+   "site": "Art. 15 Abs. 2",
+   "uid": "t-0--t-2--t-2‐2--a-15--p-2",
+   "transitional": false,
+   "only_de": [
+    "25"
+   ],
+   "only_fr": [
+    "25s"
+   ],
+   "detail": "German 25; French 25s",
+   "de": "Jede Gemeinde verfügt über eine kommunale Verbindungsstelle nach den Artikeln 25 ff.",
+   "fr": "Chaque commune dispose d'un bureau communal de liaison, conformément aux articles 25ss.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/52.2",
+   "version_id": 34295
+  },
+  {
+   "id": "BI-ccefef95b4",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "610.11",
+   "act_title": "Ausführungsreglement zum Gesetz über den Finanzhaushalt des Staates",
+   "site": "Art. 55",
+   "uid": "t-0--t-8--a-55--p-1--l-c‐",
+   "transitional": true,
+   "only_de": [
+    "610.31"
+   ],
+   "only_fr": [
+    "611.31"
+   ],
+   "detail": "German 610.31; French 611.31",
+   "de": "c) der Beschluss vom 1. Juli 1975 betreffend die allgemeinen Richtlinien über den Vollzug des Staatsvoranschlages (SGF 610.31);",
+   "fr": "c) l'arrêté du 1 er juillet 1975 concernant les directives générales pour l'exécution du budget de l'Etat (RSF 611.31);",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/610.11",
+   "version_id": 36873
+  },
+  {
+   "id": "BI-5c8c9185a3",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "610.11",
+   "act_title": "Ausführungsreglement zum Gesetz über den Finanzhaushalt des Staates",
+   "site": "Art. 56 Abs. 1",
+   "uid": "t-0--t-8--a-56--p-1",
+   "transitional": true,
+   "only_de": [
+    "01.07.1966"
+   ],
+   "only_fr": [
+    "01.07.1996"
+   ],
+   "detail": "German 01.07.1966; French 01.07.1996",
+   "de": "Dieses Reglement tritt am 1. Juli 1966 in Kraft.",
+   "fr": "Le présent règlement entre en vigueur le 1 er juillet 1996.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/610.11",
+   "version_id": 36873
+  },
+  {
+   "id": "BI-4f6bac09b0",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "610.11",
+   "act_title": "Ausführungsreglement zum Gesetz über den Finanzhaushalt des Staates",
+   "site": "Art. 5 Abs. 2",
+   "uid": "t-0--t-2--a-5--p-2",
+   "transitional": false,
+   "only_de": [
+    "5"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 5",
+   "de": "Dieselbe Vorschrift gilt auch für die Dekrete und Beschlüsse, sofern ihre Geltungsdauer 5 Jahre oder länger ist.",
+   "fr": "La même règle s'applique aux décrets et arrêtés, à moins que leur durée de validité ne soit plus courte.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/610.11",
+   "version_id": 36873
+  },
+  {
+   "id": "BI-f9ed87d493",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "631.21",
+   "act_title": "Verordnung über die Umsetzung der Steuerreform",
+   "site": "Art. 10 Abs. 2",
+   "uid": "t-0--a-10--p-2",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [
+    "7"
+   ],
+   "detail": "German 2; French 7",
+   "de": "Die Zahlung an die Pfarreien und Kirchgemeinden nach Artikel 2 Abs. 2 wird bis zur Validierung der einschlägigen Dekretsbestimmungen sistiert. Die den Pfarreien und Kirchgemeinden geschuldeten Beträge werden gegebenenfalls direkt nach der Validierung überwiesen.",
+   "fr": "Le versement en faveur des paroisses prévu à l'article 7 al. 2 est suspendu jusqu'à la validation des dispositions pertinentes du décret. Le cas échéant, les montants dus aux paroisses seront versés immédiatement après la validation.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/631.21",
+   "version_id": 36883
+  },
+  {
+   "id": "BI-ba5d80882f",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "631.32",
+   "act_title": "Verordnung über die Quellensteuer",
+   "site": "Art. 1",
+   "uid": "t-0--t-1--a-1--p-1--l-e‐",
+   "transitional": false,
+   "only_de": [
+    "3"
+   ],
+   "only_fr": [
+    "2"
+   ],
+   "detail": "German 3; French 2",
+   "de": "e) bei Ersatzeinkünften nach Artikel 3, die nicht über die Arbeitgeber an die quellensteuerpflichtigen Personen ausbezahlt werden (Tarif G);",
+   "fr": "e) les personnes imposées à la source touchant des revenus acquis en compensation au sens de l'article 2 qui ne sont pas versés par le truchement de l'employeur ou de l'employeuse (barème G);",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/631.32",
+   "version_id": 36887
+  },
+  {
+   "id": "BI-909d53c7b1",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "631.33",
+   "act_title": "Beschluss über die Besteuerung der nichtlandwirtschaftlichen Liegenschaften",
+   "site": "Art. 2 Abs. 2",
+   "uid": "t-0--t-1--a-2--p-2",
+   "transitional": false,
+   "only_de": [
+    "1.5"
+   ],
+   "only_fr": [
+    "50"
+   ],
+   "detail": "German 1.5; French 50",
+   "de": "Für die Ermittlung der Anzahl Einheiten werden die Zimmer, Küchen, geheizten Wintergärten und die Schwimmbäder im Haus in Betracht gezogen. Im Untergeschoss werden einzig die Zimmer mit normalen Fenstern berücksichtigt. Bei den Mansarden wird die Fläche ab einer Höhe von 1.50 m berechnet (SIA-Normen).",
+   "fr": "Pour le calcul du nombre d'unités, les chambres, cuisines, jardins d'hiver chauffés et piscines intérieures sont pris en considération. En sous-sol, seules les chambres disposant d'une fenêtre normale sont retenues. La surface des mansardes est calculée à partir d'une hauteur de 1 m 50 (normes SIA).",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/631.33",
+   "version_id": 35402
+  },
+  {
+   "id": "BI-1787ca9411",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "725.31",
+   "act_title": "Reglement über die Hundehaltung",
+   "site": "Art. 4 Abs. 1",
+   "uid": "t-0--t-2--t-2‐1--a-4--p-1",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 2",
+   "de": "Die ordentliche Halterin oder der ordentliche Halter des Hundes ist verpflichtet, der Datenbank jegliche Adressänderungen und den Tod des Tiers innerhalb von 2 Wochen zu melden.",
+   "fr": "Le détenteur ou la détentrice habituel‑le du chien a l'obligation d'annoncer à la banque de données, dans les quinze jours, tout changement d'adresse ainsi que la mort de l'animal.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/725.31",
+   "version_id": 26154
+  },
+  {
+   "id": "BI-e3fa5776a9",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "76.1",
+   "act_title": "Gesetz über die Enteignung",
+   "site": "Art. 57 Abs. 2",
+   "uid": "t-0--t-2--t-2‐2--t-2‐2‐5--a-57--p-2",
+   "transitional": false,
+   "only_de": [
+    "39"
+   ],
+   "only_fr": [
+    "39a"
+   ],
+   "detail": "German 39; French 39a",
+   "de": "Der Enteigner, die Enteigneten und die anderen Urheber von Eingaben werden zudem durch eine persönliche Anzeige benachrichtigt; sind sie jedoch sehr zahlreich, so kann von einer persönlichen Anzeige abgesehen werden, wenn die in Artikel 39 vorgeschriebene Anzeige diese Möglichkeit vorbehalten hat.",
+   "fr": "L'expropriant, les expropriés et les autres auteurs de productions reçoivent en outre un avis personnel; lorsqu'ils sont très nombreux, l'avis personnel peut être toutefois supprimé si l'avis prescrit par l'article 39 a réservé cette possibilité.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/76.1",
+   "version_id": 20256
+  },
+  {
+   "id": "BI-7b5a61a352",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "76.1",
+   "act_title": "Gesetz über die Enteignung",
+   "site": "Art. 86 Abs. 3",
+   "uid": "t-0--t-2--t-2‐2--t-2‐2‐10--a-86--p-3",
+   "transitional": false,
+   "only_de": [
+    "90"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 90",
+   "de": "Ist eine endgültige Vermessung der enteigneten Grundfläche im Zeitpunkt der Fälligkeit noch nicht möglich, so hat der Enteigner 90 Prozent der Entschädigung, berechnet nach den im Enteignungsplan angegebenen Massen, auszuzahlen. Vorbehalten bleibt eine spätere Nach- oder Rückforderung.",
+   "fr": "Si le mesurage définitif de la surface expropriée n'est pas encore possible à l'échéance, l'expropriant doit payer quatre-vingt-dix pour cent de l'indemnité calculée sur la base des mesures indiquées dans le plan d'expropriation, sous réserve de versement complémentaire ou de restitution partielle.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/76.1",
+   "version_id": 20256
+  },
+  {
+   "id": "BI-0bd10dbbb8",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "780.1",
+   "act_title": "Mobilitätsgesetz",
+   "site": "Art. 138 Abs. 1",
+   "uid": "t-0--t-4--t-4‐3--t-4‐3‐2--a-138--p-1",
+   "transitional": false,
+   "only_de": [
+    "0.6",
+    "0.9"
+   ],
+   "only_fr": [
+    "60",
+    "90"
+   ],
+   "detail": "German 0.6, 0.9; French 60, 90",
+   "de": "Landwirtschaftliche Anpflanzungen mit einer maximalen Höhe von 0,60 Meter über dem Niveau der Fahrbahn und Hecken mit einer maximalen Höhe von 0,90 Meter sind innerhalb des Bauabstands zulässig:",
+   "fr": "Les plantations agricoles d'une hauteur maximale de 60 centimètres par rapport au niveau de la chaussée et les haies vives d'une hauteur maximale de 90 centimètres sont autorisées dans les limites de la distance de construction:",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/780.1",
+   "version_id": 34970
+  },
+  {
+   "id": "BI-815b421cb0",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "780.11",
+   "act_title": "Mobilitätsreglement",
+   "site": "Art. 116",
+   "uid": "t-0--t-7--a-116",
+   "transitional": false,
+   "only_de": [
+    "189"
+   ],
+   "only_fr": [
+    "191",
+    "2"
+   ],
+   "detail": "German 189; French 191, 2",
+   "de": "Kantonales Register (Art. 189 MobG)",
+   "fr": "Registre cantonal (art. 191 al. 2 LMob)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/780.11",
+   "version_id": 37367
+  },
+  {
+   "id": "BI-b1062d62da",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "780.11",
+   "act_title": "Mobilitätsreglement",
+   "site": "Art. 130",
+   "uid": "t-0--t-8--t-8‐2--a-130",
+   "transitional": true,
+   "only_de": [
+    "197"
+   ],
+   "only_fr": [
+    "196"
+   ],
+   "detail": "German 197; French 196",
+   "de": "Vorherige gültige Genehmigung (Art. 193 - 197 MobG)",
+   "fr": "Autorisation antérieure valable (art. 193 à 196 LMob)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/780.11",
+   "version_id": 37367
+  },
+  {
+   "id": "BI-3c624f13bb",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "780.11",
+   "act_title": "Mobilitätsreglement",
+   "site": "Art. 131",
+   "uid": "t-0--t-8--t-8‐2--a-131",
+   "transitional": true,
+   "only_de": [
+    "197"
+   ],
+   "only_fr": [
+    "196"
+   ],
+   "detail": "German 197; French 196",
+   "de": "Provisorische Bewilligung (Art. 193 - 197 MobG)",
+   "fr": "Autorisation provisoire (art. 193 à 196 LMob)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/780.11",
+   "version_id": 37367
+  },
+  {
+   "id": "BI-63a7ca1a53",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "780.11",
+   "act_title": "Mobilitätsreglement",
+   "site": "Art. 124",
+   "uid": "t-0--t-7--a-124--p-1--l-b‐",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "200"
+   ],
+   "detail": "only the French text has 200",
+   "de": "b) Fahrzeuge:",
+   "fr": "b) Véhicules: CHF 200.- par véhicule",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/780.11",
+   "version_id": 37367
+  },
+  {
+   "id": "BI-5df1923f13",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "781.16",
+   "act_title": "Beschluss über die Strassenverkehrsgebühren",
+   "site": "Art. 10",
+   "uid": "t-0--a-10--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "2.3"
+   ],
+   "only_fr": [
+    "2",
+    "30"
+   ],
+   "detail": "German 2.3; French 2, 30",
+   "de": "Bewilligung 1 Tag 1 Mt 12 Mte 24 Mte 36 Mte a) für Fahrten an Sonn- und Feiertagen oder in der Nacht für Fahrzeuge oder Lastenzüge Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 b) für die Benützung eines nicht bewilligten Fahrzeuges auf Strassen, die für Fahrzeuge mit mehr als 2,30 m Breite gesperrt sind Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 c) für den industriellen Gebrauch eines Landwirtschaftsfahrzeuges – Fr. 80 Fr. 100 Fr. 150 Fr. 200 d) für das Fahren mit einem haftpflichtversicherten Fahrzeug ohne Kontrollschilder im werkinternen Verkehr auf einer beschränkten Strecke – Fr. 80 Fr. 100 Fr. 150 Fr",
+   "fr": "Autorisation 1 jour 1 mois 12 mois 24 mois 36 mois a) pour la circulation de nuit, le dimanche et les jours fériés, pour un véhicule ou un train routier Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 b) pour l'utilisation d'un véhicule non autorisé sur les routes interdites aux véhicules de plus de 2 m 30 Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 c) pour l'utilisation industrielle d'un véhicule agricole – Fr. 80 Fr. 100 Fr. 150 Fr. 200 d) pour l'utilisation d'un véhicule dépourvu de plaques, mais au bénéfice d'une assurance responsabilité civile, affecté au trafic interne d'une entreprise sur un parcours l",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/781.16",
+   "version_id": 32948
+  },
+  {
+   "id": "BI-d301dff99e",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "821.40.11",
+   "act_title": "Gesetz zur Genehmigung der Sofortmassnahmen des Staatsrats zur Bewältigung der COVID-19-Epidemie",
+   "site": "Art. 2",
+   "uid": "t-0--a-2--p-1--l-i‐",
+   "transitional": false,
+   "only_de": [
+    "2020",
+    "3",
+    "3"
+   ],
+   "only_fr": [
+    "03.06.2020"
+   ],
+   "detail": "German 2020, 3, 3; French 03.06.2020",
+   "de": "i) Verordnung über die wirtschaftlichen Massnahmen zur Abfederung der Auswirkungen des Coronavirus durch die Unterstützung der Berufsberatung und der Berufsbildung vom 3. Juni 3 2020 (WMV-Bildung-COVID-19) (SGF 821.40.66);",
+   "fr": "i) ordonnance du 3 juin 2020 sur les mesures économiques destinées à lutter contre les effets du coronavirus par un soutien à l'orientation et à la formation professionnelle (OMEF COVID-19) (RSF 821.40.66);",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/821.40.11",
+   "version_id": 14574
+  },
+  {
+   "id": "BI-a00d60e86f",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "822.0.1",
+   "act_title": "Gesetz über das freiburger spital",
+   "site": "Art. 65 Abs. 1",
+   "uid": "t-0--t-9--a-65--p-1",
+   "transitional": true,
+   "only_de": [
+    "17.12.1999"
+   ],
+   "only_fr": [
+    "17.11.1999"
+   ],
+   "detail": "German 17.12.1999; French 17.11.1999",
+   "de": "Das Subventionsgesetz vom 17. Dezember 1999 (SGF 616.1) wird wie folgt geändert: ...",
+   "fr": "La loi du 17 novembre 1999 sur les subventions (RSF 616.1) est modifiée comme il suit: ...",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/822.0.1",
+   "version_id": 30266
+  },
+  {
+   "id": "BI-963fd799ab",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "822.2.1",
+   "act_title": "Gesetz über die Organisation der Pflege im Bereich psychische Gesundheit",
+   "site": "Art. 45 Abs. 1",
+   "uid": "t-0--t-9--a-45--p-1",
+   "transitional": true,
+   "only_de": [
+    "16.09.1999"
+   ],
+   "only_fr": [
+    "16.11.1999"
+   ],
+   "detail": "German 16.09.1999; French 16.11.1999",
+   "de": "Das Gesundheitsgesetz vom 16. September 1999 (SGF 821.0.1) wird wie folgt geändert: ...",
+   "fr": "La loi du 16 novembre 1999 sur la santé (RSF 821.0.1) est modifiée comme il suit: ...",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/822.2.1",
+   "version_id": 2438
+  },
+  {
+   "id": "BI-2a5ebb5952",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "823.16",
+   "act_title": "Beschluss über die Tarife der Familienhilfe",
+   "site": "Art. 1",
+   "uid": "t-0--a-1--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.01",
+    "0.02",
+    "0.02",
+    "0.02",
+    "0.02",
+    "0.02",
+    "0.03"
+   ],
+   "only_fr": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "3"
+   ],
+   "detail": "German 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.02, 0.02, 0.03; French 2, 2, 2, 2, 2, 3",
+   "de": "Steuerbares Einkommen Stundentarif Vermögen ab 30'000 Franken bis Fr. 5000 Fr. 5.00 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 5001 bis 10'000 Fr. 5.95 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 10'001 bis 15000 Fr. 6.90 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 15'001 bis 20'000 Fr. 7.85 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 20'001 bis 25'000 Fr. 8.80 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 25'001 bis 30'000 Fr. 9.75 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 30'001 bis 35'000 Fr. 10.70 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr.",
+   "fr": "Revenu imposable Tarif horaire Fortune dès 30'000 francs jusqu'à Fr. 5000 Fr. 5.00 + 1 ct./heure par tranche de 1000 francs de Fr. 5001 à 10'000 Fr. 5.95 + 1 ct./heure par tranche de 1000 francs de Fr. 10'001 à 15'000 Fr. 6.90 + 1 ct./heure par tranche de 1000 francs de Fr. 15'001 à 20'000 Fr. 7.85 + 1 ct./heure par tranche de 1000 francs de Fr. 20'001 à 25'000 Fr. 8.80 + 1 ct./heure par tranche de 1000 francs de Fr. 25'001 à 30'000 Fr. 9.75 + 1 ct./heure par tranche de 1000 francs de Fr. 30'001 à 35'000 Fr. 10.70 + 1 ct./heure par tranche de 1000 francs de Fr. 35'001 à 40'000 Fr. 11.65 + 1 ct",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/823.16",
+   "version_id": 1263
+  },
+  {
+   "id": "BI-c464ba117e",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "831.0.11",
+   "act_title": "Ausführungsreglement zum Sozialhilfegesetz",
+   "site": "Art. 18",
+   "uid": "t-0--a-18",
+   "transitional": false,
+   "only_de": [
+    "20"
+   ],
+   "only_fr": [
+    "29"
+   ],
+   "detail": "German 20; French 29",
+   "de": "Rückerstattung (Art. 20 und 30 SHG)",
+   "fr": "Remboursement (art. 29 et 30 LASoc)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/831.0.11",
+   "version_id": 31405
+  },
+  {
+   "id": "BI-9845d918d4",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "834.1.2",
+   "act_title": "Gesetz über die sonder- und sozialpädagogischen Institutionen und die professionellen Pflegefamilien",
+   "site": "Art. 24c Abs. 3",
+   "uid": "t-0--t-2--t-2‐5--a-24c--p-3",
+   "transitional": false,
+   "only_de": [
+    "31.12.2013"
+   ],
+   "only_fr": [
+    "31.10.2013"
+   ],
+   "detail": "German 31.12.2013; French 31.10.2013",
+   "de": "Das Verfahren bei strafrechtlicher Unterbringung in geschlossenen Anstalten wird unmittelbar oder sinngemäss im Konkordatsreglement vom 31. Dezember 2013 geregelt.",
+   "fr": "La procédure lors de placements pénaux dans des institutions fermées est régie directement ou par analogie par le règlement concordataire latin du 31 octobre 2013.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/834.1.2",
+   "version_id": 19719
+  },
+  {
+   "id": "BI-aaccb9b4b0",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "866.1.1",
+   "act_title": "Gesetz über die Beschäftigung und den Arbeitsmarkt",
+   "site": "Art. 117",
+   "uid": "t-0--t-5--a-117--p-1--l-d‐",
+   "transitional": true,
+   "only_de": [
+    "15.11.1868"
+   ],
+   "only_fr": [
+    "15.02.1868"
+   ],
+   "detail": "German 15.11.1868; French 15.02.1868",
+   "de": "d) das Nachtragsgesetz vom 15. November 1868 betreffend die Heiligung der Sonn- und Feiertage (SGF 865.10).",
+   "fr": "d) la loi complémentaire du 15 février 1868 sur la sanctification des dimanches et fêtes (RSF 865.10).",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/866.1.1",
+   "version_id": 31427
+  },
+  {
+   "id": "BI-bcd55a54f5",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "866.1.11",
+   "act_title": "Reglement über die Beschäftigung und den Arbeitsmarkt",
+   "site": "Art. 25",
+   "uid": "t-0--t-3--a-25--p-1--l-a‐",
+   "transitional": false,
+   "only_de": [
+    "14"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 14",
+   "de": "a) bei einem RAV angemeldet sind; eine Unterbrechung der Anmeldung für 14 Tage ist jedoch zulässig;",
+   "fr": "a) sont inscrits auprès d'un ORP, une interruption de l'inscription d'une durée de quinze jours pouvant toutefois être tolérée;",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/866.1.11",
+   "version_id": 22698
+  },
+  {
+   "id": "BI-cccec25c67",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "910.11",
+   "act_title": "Landwirtschaftsreglement",
+   "site": "Art. 2",
+   "uid": "t-0--t-1--a-2--p-1--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "03.10.2006"
+   ],
+   "only_fr": [
+    "29.04.1998"
+   ],
+   "detail": "German 03.10.2006; French 29.04.1998",
+   "de": "b) LandwG: Landwirtschaftsgesetz vom 3. Oktober 2006;",
+   "fr": "b) LAgr: la loi fédérale du 29 avril 1998 sur l'agriculture",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/910.11",
+   "version_id": 24887
+  },
+  {
+   "id": "BI-406763e12a",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "910.11",
+   "act_title": "Landwirtschaftsreglement",
+   "site": "Art. 2",
+   "uid": "t-0--t-1--a-2--p-1--l-c‐",
+   "transitional": false,
+   "only_de": [
+    "29.04.1998"
+   ],
+   "only_fr": [
+    "03.10.2006"
+   ],
+   "detail": "German 29.04.1998; French 03.10.2006",
+   "de": "c) LwG: Bundesgesetz vom 29. April 1998 über die Landwirtschaft;",
+   "fr": "c) LAgri: la loi du 3 octobre 2006 sur l'agriculture",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/910.11",
+   "version_id": 24887
+  },
+  {
+   "id": "BI-ebb1cb8e89",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "910.11",
+   "act_title": "Landwirtschaftsreglement",
+   "site": "Art. 2",
+   "uid": "t-0--t-1--a-2--p-1--l-e‐",
+   "transitional": false,
+   "only_de": [
+    "23.11.2005"
+   ],
+   "only_fr": [
+    "07.12.1998"
+   ],
+   "detail": "German 23.11.2005; French 07.12.1998",
+   "de": "e) MQV: Milchqualitätsverordnung des Bundes vom 23. November 2005;",
+   "fr": "e) OAS: l'ordonnance fédérale du 7 décembre 1998 sur les améliorations structurelles dans l'agriculture (ordonnance sur les améliorations structurelles)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/910.11",
+   "version_id": 24887
+  },
+  {
+   "id": "BI-a14ecb3c90",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "910.11",
+   "act_title": "Landwirtschaftsreglement",
+   "site": "Art. 2",
+   "uid": "t-0--t-1--a-2--p-1--l-f‐",
+   "transitional": false,
+   "only_de": [
+    "07.12.1998"
+   ],
+   "only_fr": [
+    "26.11.2003"
+   ],
+   "detail": "German 07.12.1998; French 26.11.2003",
+   "de": "f) LBV: Verordnung des Bundes vom 7. Dezember 1998 über landwirtschaftliche Begriffe und die Anerkennung von Betriebsformen (Landwirtschaftliche Begriffsverordnung)",
+   "fr": "f) OBB: l'ordonnance fédérale du 26 novembre 2003 sur les marchés du bétail de boucherie et de la viande (ordonnance sur le bétail de boucherie)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/910.11",
+   "version_id": 24887
+  },
+  {
+   "id": "BI-96ac2efd3e",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "910.11",
+   "act_title": "Landwirtschaftsreglement",
+   "site": "Art. 2",
+   "uid": "t-0--t-1--a-2--p-1--l-h‐",
+   "transitional": false,
+   "only_de": [
+    "26.11.2003"
+   ],
+   "only_fr": [
+    "23.11.2005"
+   ],
+   "detail": "German 26.11.2003; French 23.11.2005",
+   "de": "h) SV: Verordnung des Bundes vom 26. November 2003 über den Schlachtvieh und Fleischmarkt (Schlachtviehverordnung)",
+   "fr": "h) OPPr: l'ordonnance fédérale du 23 novembre 2005 sur la production primaire",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/910.11",
+   "version_id": 24887
+  },
+  {
+   "id": "BI-4f0160debf",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "910.11",
+   "act_title": "Landwirtschaftsreglement",
+   "site": "Art. 2",
+   "uid": "t-0--t-1--a-2--p-1--l-j‐",
+   "transitional": false,
+   "only_de": [
+    "23.11.2005"
+   ],
+   "only_fr": [
+    "07.12.1998"
+   ],
+   "detail": "German 23.11.2005; French 07.12.1998",
+   "de": "j) VPrP: Verordnung des Bundes vom 23. November 2005 über die Primärproduktion",
+   "fr": "j) OTerm: l'ordonnance fédérale du 7 décembre 1998 sur la terminologie agricole et la reconnaissance des formes d'exploitation (ordonnance sur la terminologie agricole)",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/910.11",
+   "version_id": 24887
+  },
+  {
+   "id": "BI-7d72119efe",
+   "kind": "bilingualNumberConflict",
+   "canton": "FR",
+   "sn": "914.10.66",
+   "act_title": "Verordnung über die Prämien und Gebühren für die Entsorgung tierischer Abfälle",
+   "site": "Art. 6 Abs. 1",
+   "uid": "t-0--a-6--p-1",
+   "transitional": false,
+   "only_de": [
+    "25.04.2016"
+   ],
+   "only_fr": [
+    "16.04.2013"
+   ],
+   "detail": "German 25.04.2016; French 16.04.2013",
+   "de": "Die Verordnung vom 25. April 2016 über die Prämien und Gebühren für die Entsorgung tierischer Abfälle (SGF 914.10.66) wird aufgehoben.",
+   "fr": "L'ordonnance du 16 avril 2013 fixant les primes et les taxes pour l'élimination des déchets animaux (RSF 914.10.66) est abrogée.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/914.10.66",
+   "version_id": 25280
+  },
+  {
+   "id": "BI-dac14e3590",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "917.1",
+   "act_title": "Gesetz über die Bodenverbesserungen",
+   "site": "Art. 150 Abs. 1",
+   "uid": "t-0--t-3--t-3‐6--a-150--p-1",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "10000"
+   ],
+   "detail": "only the French text has 10000",
+   "de": "Der Grundbuchverwalter kann öffentliche Urkunden für die im Artikel 147 Bst. c vorgesehenen Operationen ausfertigen, sofern die Gesamtfläche der auszutauschenden Grundstücke vier Hektaren und die allfällige Ausgleichszahlung zehntausend Franken nicht übersteigen. Dieser Betrag kann vom Staatsrat angepasst werden.",
+   "fr": "Les actes authentiques relatifs aux opérations visées à l'article 147 let. c peuvent être reçus par le conservateur du registre foncier si la surface totale des parcelles à échanger ne dépasse pas quatre hectares et la soulte éventuelle 10'000 francs. Ce montant peut être adapté par le Conseil d'Etat.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/917.1",
+   "version_id": 34667
+  },
+  {
+   "id": "BI-60712023a7",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "FR",
+   "sn": "931.1",
+   "act_title": "Gesetz über den Betrieb der Minen",
+   "site": "Art. 35 Abs. 2",
+   "uid": "t-0--a-35--p-2",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "200"
+   ],
+   "detail": "only the French text has 200",
+   "de": "Das Material dieser Werke darf ohne Genehmigung des Staatsrats weder verrückt noch hinweggenommen werden, bei Vermeidung einer Geldbusse von zweihundert Franken und der Pflicht zum Schadenersatz.",
+   "fr": "Le matériel de ces ouvrages ne peut être déplacé ni enlevé sans l'autorisation du Conseil d'Etat, sous peine de 200 francs d'amende et des dommages-intérêts.",
+   "link": "https://bdlf.fr.ch/app/de/texts_of_law/931.1",
+   "version_id": 18397
+  },
+  {
+   "id": "BI-e16c0ab8ab",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "111.010",
+   "act_title": "Gesetz über die Umsetzung der Neugestaltung des Finanzausgleichs und der Aufgabenteilung zwischen Bund, Kanton und Gemeinden",
+   "site": "Art. 6",
+   "uid": "t-0--a-6--p-4--l-c‐",
+   "transitional": false,
+   "only_de": [
+    "12.11.1998"
+   ],
+   "only_fr": [
+    "12.11.1988"
+   ],
+   "detail": "German 12.11.1998; French 12.11.1988",
+   "de": "c) Ausführungsgesetz zum Bundesgesetz über die Alters- und Hinterlassenenversicherung vom 12. November 1998 (alle Änderungen);",
+   "fr": "c) loi d'application de la loi fédérale sur l'assurance vieillesse et survivants du 12 novembre 1988 (toutes les modifications);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/111.010",
+   "version_id": 1261
+  },
+  {
+   "id": "BI-f74814a2b8",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "111.1",
+   "act_title": "Gesetz über das Siegel der Republik",
+   "site": "Art. 1 Abs. 1",
+   "uid": "t-0--a-1--p-1",
+   "transitional": false,
+   "only_de": [
+    "1815"
+   ],
+   "only_fr": [
+    "12.05.1815"
+   ],
+   "detail": "German 1815; French 12.05.1815",
+   "de": "Die Farben der Republik werden sein: weiss und roth, auf diesem Grunde werden zwölf Sterne gesetzt werden. (Seit 1815 sind es 13 Sterne). Die Legende wird sein: \"Sigillum Reipublicae Valesiae\". Die Siegel der verschiedenen Behörden werden unter den Namen jener Autorität haben, die sie braucht.",
+   "fr": "Les couleurs de la République sont le blanc et le rouge; sur ce fond il y aura douze étoiles (porté à 13 par la Constitution du 12 mai 1815), et pour légende: SIGILLUM REIPUBLICAE VALLESIAE. Les sceaux des différentes autorités porteront au bas le nom de leur office.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/111.1",
+   "version_id": 1255
+  },
+  {
+   "id": "BI-b397ce7700",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "142.400",
+   "act_title": "Ausführungsverordnung zum Einführungsgesetz zum Bundesgesetz über Zwangsmassnahmen im Ausländerrecht",
+   "site": "Art. 28 Abs. 1",
+   "uid": "t-0--t-2--t-2‐2--a-28--p-1",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "15"
+   ],
+   "detail": "only the French text has 15",
+   "de": "Jeder Inhaftierte muss über ein Einzelbett verfügen und über persönliche Bettwäsche, die mindestens alle zwei Wochen zu wechseln ist.",
+   "fr": "Chaque détenu doit disposer d'un lit individuel et d'une literie individuelle changée tous les 15 jours au moins.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/142.400",
+   "version_id": 1237
+  },
+  {
+   "id": "BI-bcc68ec57a",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "170.1",
+   "act_title": "Gesetz über die Verantwortlichkeit der öffentlichen Gemeinwesen und ihrer Amtsträger",
+   "site": "Art. 22",
+   "uid": "t-0--t-5--a-22--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "20.09.1919"
+   ],
+   "only_fr": [
+    "20.09.1929"
+   ],
+   "detail": "German 20.09.1919; French 20.09.1929",
+   "de": "a) Artikel 300 der Zivilprozessordnung vom 20. September 1919;",
+   "fr": "a) article 300 du Code de procédure civile du 20 septembre 1929;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/170.1",
+   "version_id": 1215
+  },
+  {
+   "id": "BI-16d43e6c25",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "170.210",
+   "act_title": "Verordnung über die Videoüberwachung an öffentlichen Orten",
+   "site": "Art. 8 Abs. 3",
+   "uid": "t-0--t-2--a-8--p-3",
+   "transitional": false,
+   "only_de": [
+    "5"
+   ],
+   "only_fr": [
+    "6"
+   ],
+   "detail": "German 5; French 6",
+   "de": "Die Bewilligung kann nach Einreichung eines erneuten Bewilligungsgesuchs durch den Anlagenverantwortlichen zu den gleichen Bedingungen und mit den gleichen Einschränkungen erneuert werden. Zusätzlich zu den in Artikel 5 Absatz 2 aufgeführten Informationen muss im neuen Bewilligungsgesuch die Wirksamkeit der vorhandenen Videoüberwachungsanlage im Hinblick auf die verfolgten Ziele ausgeführt werden.",
+   "fr": "L’autorisation peut être renouvelée suite au dépôt d’une nouvelle demande d’autorisation par le responsable du système, aux mêmes conditions et limites. En sus des informations visées à l’article 6 alinéa 2, la nouvelle demande d’autorisation doit contenir une description de l’efficacité du système de vidéosurveillance existant au regard des buts poursuivis.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/170.210",
+   "version_id": 24231
+  },
+  {
+   "id": "BI-fbbd4c00f6",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "170.210",
+   "act_title": "Verordnung über die Videoüberwachung an öffentlichen Orten",
+   "site": "Art. 11 Abs. 2",
+   "uid": "t-0--t-3--a-11--p-2",
+   "transitional": false,
+   "only_de": [
+    "5"
+   ],
+   "only_fr": [
+    "6"
+   ],
+   "detail": "German 5; French 6",
+   "de": "Die Information muss die in Artikel 5 Absatz 2 Buchstaben a–h aufgeführten Angaben enthalten. Dem Beauftragten ist ein kurzes Nutzungsreglement vorzulegen, das die in den Absätzen 1 und 2 von Artikel 3 dieser Verordnung vorgesehenen Elemente enthält, mit Ausnahme der Massnahmen zur Kontrolle der Anlage.",
+   "fr": "L’information contient les points prévus à l’article 6 alinéa 2 lettres a à h. Un règlement d’utilisation sommaire contenant les éléments prévus aux alinéas 1 et 2 de l’article 3 de la présente ordonnance, à l’exception des mesures de contrôle du système, doit être remis au préposé.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/170.210",
+   "version_id": 24231
+  },
+  {
+   "id": "BI-9698747a87",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "170.210",
+   "act_title": "Verordnung über die Videoüberwachung an öffentlichen Orten",
+   "site": "Art. 11",
+   "uid": "t-0--t-3--a-11--p-4--l-a‐",
+   "transitional": false,
+   "only_de": [
+    "5"
+   ],
+   "only_fr": [
+    "6"
+   ],
+   "detail": "German 5; French 6",
+   "de": "a) der Informationen gemäss Artikel 5 Absatz 2 Buchstabe c;",
+   "fr": "a) des informations de l’article 6 alinéa 2 lettre c;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/170.210",
+   "version_id": 24231
+  },
+  {
+   "id": "BI-ad6a9c32c6",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "170.210",
+   "act_title": "Verordnung über die Videoüberwachung an öffentlichen Orten",
+   "site": "Art. 11 Abs. 5",
+   "uid": "t-0--t-3--a-11--p-5",
+   "transitional": false,
+   "only_de": [
+    "5",
+    "5"
+   ],
+   "only_fr": [
+    "6",
+    "6"
+   ],
+   "detail": "German 5, 5; French 6, 6",
+   "de": "Falls der Anlagenverantwortliche die Vorschläge und Auflagen des Beauftragten nicht zu berücksichtigen gedenkt, muss er bei der Instruktionsbehörde unter Einhaltung des Bewilligungsverfahrens gemäss Artikel 5 und folgende ein Gesuch einreichen. Der Vorschlag des Beauftragten gilt als Stellungnahme im Sinne von Artikel 5 Absatz 2 Buchstabe k.",
+   "fr": "Si le responsable du système n’entend pas appliquer les propositions et conditions proposées par le préposé, il doit déposer une demande auprès de l’autorité instructrice en suivant la procédure d’autorisation des articles 6 et suivants. La proposition du préposé vaudra préavis au sens de l’article 6 alinéa 2 lettre k.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/170.210",
+   "version_id": 24231
+  },
+  {
+   "id": "BI-9d647d0285",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "172.10",
+   "act_title": "Gesetz über die kantonale öffentliche Statistik",
+   "site": "Art. 12 Abs. 2",
+   "uid": "t-0--t-3--a-12--p-2",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 2",
+   "de": "Das Mehrjahresprogramm wird in der Regel alle 4 Jahre erstellt. Es kann jährlich oder alle 2 Jahre entsprechend den Bedürfnissen oder aufgrund von neuen Projekten angepasst werden.",
+   "fr": "Le programme pluriannuel est établi, dans la règle, tous les 4 ans. Il peut être adapté de manière annuelle ou bisannuelle en fonction de besoins ou de projets nouveaux.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.10",
+   "version_id": 13193
+  },
+  {
+   "id": "BI-d08d13d799",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "172.13",
+   "act_title": "Gesetz über die berufliche Vorsorge der Magistraten",
+   "site": "Art. A1-1 Abs. 1",
+   "uid": "t-0--t-A1--a-A1‐1--p-1",
+   "transitional": false,
+   "only_de": [
+    "3c"
+   ],
+   "only_fr": [
+    "3a"
+   ],
+   "detail": "German 3c; French 3a",
+   "de": "Die Entschädigung im Sinne von Artikel 3c Absatz 5 wird unter Anwendung der nachfolgenden Berechnungselemente auf das letzte Jahresgehalt (inkl. 13. Monatslohn) festgelegt:",
+   "fr": "L'indemnité au sens de l'article 3a alinéa 5 est déterminée en appliquant au dernier traitement annuel (y.c. le 13 e salaire) les éléments de calcul suivants:",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.13",
+   "version_id": 16808
+  },
+  {
+   "id": "BI-b51f6021d4",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "172.211",
+   "act_title": "Reglement über die Arbeitszeit in der kantonalen Verwaltung",
+   "site": "Art. 6 Abs. 2",
+   "uid": "t-0--t-2--a-6--p-2",
+   "transitional": false,
+   "only_de": [
+    "8.4"
+   ],
+   "only_fr": [
+    "8:40"
+   ],
+   "detail": "German 8.4; French 8:40",
+   "de": "Die normale Arbeitszeit beträgt 8 Std. 24 pro Tag (indsutrielle Zeit 8.4 Std.) beziehungsweise 42 Stunden pro Woche.",
+   "fr": "La durée de travail ordinaire est de 8h24 par jour (heures industrielles 8h40), respectivement 42 heures par semaine.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.211",
+   "version_id": 16694
+  },
+  {
+   "id": "BI-3c9a4dd04f",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "172.4",
+   "act_title": "Gesetz betreffend die Besoldung der Angestellten des Staates Wallis",
+   "site": "Art. 29 Abs. 1",
+   "uid": "t-0--t-6--a-29--p-1",
+   "transitional": false,
+   "only_de": [
+    "2",
+    "2",
+    "2",
+    "24",
+    "31"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 2",
+   "de": "Neben den kantonalen Feiertagen gelten als arbeitsfreie Tage: Karfreitag, Ostermontag, 1. Mai (1/2 Tag), Pfingstmontag, 1. August, 24. Dezember (1/2 Tag), 26. Dezember oder der nächstfolgende Arbeitstag nach Weihnachten sowie der 31. Dezember (1/2 Tag).",
+   "fr": "Outre les jours fériés cantonaux, sont considérés comme jours fériés: Vendredi-Saint, lundi de Pâques, 1 er mai (demi-journée), lundi de Pentecôte, 1 er Août, veille de Noël (demi-journée), le 26 décembre ou le premier jour ouvrable qui suit la fête de Noël, ainsi que la veille du Nouvel-An (demi-journée).",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.4",
+   "version_id": 23512
+  },
+  {
+   "id": "BI-0087e2826f",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "172.410",
+   "act_title": "Verordnung über die Besoldung der Angestellten des Staates Wallis",
+   "site": "Art. 15 Abs. 3",
+   "uid": "t-0--t-3--a-15--p-3",
+   "transitional": false,
+   "only_de": [
+    "0.5"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 0.5",
+   "de": "Das Schlusstotal wird auf 0.5 Prozent aufgerundet. *",
+   "fr": "Le total final est arrondi au demi supérieur. *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.410",
+   "version_id": 19195
+  },
+  {
+   "id": "BI-b9bd009290",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "172.6",
+   "act_title": "Gesetz über das Verwaltungsverfahren und die Verwaltungsrechtspflege",
+   "site": "Art. 95",
+   "uid": "t-0--t-7--a-95--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "1877"
+   ],
+   "only_fr": [
+    "01.12.1877"
+   ],
+   "detail": "German 1877; French 01.12.1877",
+   "de": "a) das Gesetzt betreffend Organisation und Amtsbefugnisse des Gerichtes über Verwaltungsstreitigkeiten vom Dezember 1877;",
+   "fr": "a) la loi du sur l'organisation et les attributions du Tribunal du contentieux de l'administration 1 er décembre 1877;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.6",
+   "version_id": 18763
+  },
+  {
+   "id": "BI-70c6217565",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "172.6",
+   "act_title": "Gesetz über das Verwaltungsverfahren und die Verwaltungsrechtspflege",
+   "site": "Art. 96",
+   "uid": "t-0--t-7--a-96--p-1--l-c‐",
+   "transitional": true,
+   "only_de": [
+    "10.03.1976"
+   ],
+   "only_fr": [
+    "10.04.1976"
+   ],
+   "detail": "German 10.03.1976; French 10.04.1976",
+   "de": "c) Steuergesetz vom 10. März 1976;",
+   "fr": "c) loi fiscale du 10 avril 1976;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.6",
+   "version_id": 18763
+  },
+  {
+   "id": "BI-5f2ec2ac6d",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "172.8",
+   "act_title": "Gesetz über die Referenzdatenbanken und die Harmonisierung des Personenregisters, des Betriebs- und Unternehmensregisters sowie des Gebäude- und Wohnungsregisters",
+   "site": "Art. 4",
+   "uid": "t-0--t-1--a-4--p-1--l-k‐",
+   "transitional": false,
+   "only_de": [
+    "49"
+   ],
+   "only_fr": [
+    "49a"
+   ],
+   "detail": "German 49; French 49a",
+   "de": "k) AHVN13: AHV-Versichertennummer gemäss Artikel 49 Buchstabe g AHVG.",
+   "fr": "k) NAVS13: numéro d'assuré AVS au sens de l'article 49a lettre g LAVS.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/172.8",
+   "version_id": 6501
+  },
+  {
+   "id": "BI-c38215cf73",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "173.12",
+   "act_title": "Gesetz betreffend die Gehälter der Gerichtsbehörden und der Vertreter der Staatsanwaltschaft",
+   "site": "Art. 16 Abs. 2",
+   "uid": "t-0--a-16--p-2",
+   "transitional": false,
+   "only_de": [
+    "01.10.2006"
+   ],
+   "only_fr": [
+    "12.10.2006"
+   ],
+   "detail": "German 01.10.2006; French 12.10.2006",
+   "de": "Das Gesetz über die staatlichen Vorsorgeeinrichtungen vom 1 Oktober 2006 wird geändert.",
+   "fr": "La loi régissant les institutions étatiques de prévoyance du 12 octobre 2006 est modifiée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/173.12",
+   "version_id": 16811
+  },
+  {
+   "id": "BI-c90a1bb8e8",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "173.8",
+   "act_title": "Gesetz betreffend den Tarif der Kosten und Entschädigungen vor Gerichts- oder Verwaltungsbehörden",
+   "site": "Art. 32",
+   "uid": "t-0--t-4--t-4‐2--a-32--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "24000",
+    "33100"
+   ],
+   "only_fr": [
+    "24900",
+    "33300"
+   ],
+   "detail": "German 24000, 33100; French 24900, 33300",
+   "de": "Für den Streitwert Wird die Gebühr wie folgt festgesetzt bis 2'000 Franken von 550 bis 1'400 Franken von 2'001 bis 10'000 Franken von 1'500 bis 2'500 Franken von 10'001 bis 15'000 Franken von 2'300 bis 3'300 Franken von 15'001 bis 20'000 Franken von 2'900 bis 4'000 Franken von 20'001 bis 30'000 Franken von 3'600 bis 5'400 Franken von 30'001 bis 40'000 Franken von 4'700 bis 6'800 Franken von 40'001 bis 50'000 Franken von 5'800 bis 8'200 Franken von 50'001 bis 60'000 Franken von 6'800 bis 9'200 Franken von 60'001 bis 70'000 Franken von 7'600 bis 10'200 Franken von 70'001 bis 80'000 Franken von 8",
+   "fr": "Pour une valeur litigieuse Les honoraires sont fixés dans les limites inférieure à 2'000 francs de 550 à 1'400 francs de 2'001 à 10'000 francs de 1'500 à 2'500 francs de 10'001 à 15'000 francs de 2'300 à 3'300 francs de 15'001 à 20'000 francs de 2'900 à 4'000 francs de 20'001 à 30'000 francs de 3'600 à 5'400 francs de 30'001 à 40'000 francs de 4'700 à 6'800 francs de 40'001 à 50'000 francs de 5'800 à 8'200 francs de 50'001 à 60'000 francs de 6'800 à 9'200 francs de 60'001 à 70'000 francs de 7'600 à 10'200 francs de 70'001 à 80'000 francs de 8'400 à 11'300 francs de 80'001 à 90'000 francs de 9'",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/173.8",
+   "version_id": 18750
+  },
+  {
+   "id": "BI-ee197aa40e",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "173.8",
+   "act_title": "Gesetz betreffend den Tarif der Kosten und Entschädigungen vor Gerichts- oder Verwaltungsbehörden",
+   "site": "Art. 35 Abs. 2",
+   "uid": "t-0--t-4--t-4‐2--a-35--p-2",
+   "transitional": false,
+   "only_de": [
+    "8880"
+   ],
+   "only_fr": [
+    "8800"
+   ],
+   "detail": "German 8880; French 8800",
+   "de": "Das Honorar wird festgesetzt zwischen 550 und 8'880 Franken:",
+   "fr": "Les honoraires sont fixés entre 550 et 8'800 francs:",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/173.8",
+   "version_id": 18750
+  },
+  {
+   "id": "BI-20a6961714",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "173.8",
+   "act_title": "Gesetz betreffend den Tarif der Kosten und Entschädigungen vor Gerichts- oder Verwaltungsbehörden",
+   "site": "Art. 45 Abs. 6",
+   "uid": "t-0--t-5--a-45--p-6",
+   "transitional": true,
+   "only_de": [
+    "02.03.1997"
+   ],
+   "only_fr": [
+    "26.03.1997"
+   ],
+   "detail": "German 02.03.1997; French 26.03.1997",
+   "de": "Der Artikel 1 Absatz 2 des Beschlusses betreffend die beim Vollzug des Gesundheitsgesetzes anfallenden Kosten und Gebühren vom 2 März 1997 wird geändert.",
+   "fr": "L'article 1er alinéa 2 de l'arrêté sur les frais et émoluments relatifs à l'application de la loi sur la santé du 26 mars 1997 est modifié.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/173.8",
+   "version_id": 18750
+  },
+  {
+   "id": "BI-f910d14319",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "175.2",
+   "act_title": "Gesetz über die Burgerschaften",
+   "site": "Art. 23",
+   "uid": "t-0--t-6--a-23--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "01.05.1829"
+   ],
+   "only_fr": [
+    "11.05.1829"
+   ],
+   "detail": "German 01.05.1829; French 11.05.1829",
+   "de": "a) das Gesetz über die Anerkennung des Bürger- und Gemeinderechtes vom 1. Mai 1829;",
+   "fr": "a) la loi concernant les droits de bourgeoisie et de communauté du 11 mai 1829;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/175.2",
+   "version_id": 1107
+  },
+  {
+   "id": "BI-38ddfe47d3",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "175.2",
+   "act_title": "Gesetz über die Burgerschaften",
+   "site": "Art. 23",
+   "uid": "t-0--t-6--a-23--p-1--l-e‐",
+   "transitional": true,
+   "only_de": [
+    "01.04.1871"
+   ],
+   "only_fr": [
+    "15.04.1871"
+   ],
+   "detail": "German 01.04.1871; French 15.04.1871",
+   "de": "e) der Beschluss betreffend die Vollziehung des Gesetzes über die Burgerschaften vom 1. April 1871;",
+   "fr": "e) l'arrêté concernant l'exécution de la loi sur les bourgeoisies du 15 avril 1871;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/175.2",
+   "version_id": 1107
+  },
+  {
+   "id": "BI-62c226319d",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "175.2",
+   "act_title": "Gesetz über die Burgerschaften",
+   "site": "Art. 23",
+   "uid": "t-0--t-6--a-23--p-1--l-g‐",
+   "transitional": true,
+   "only_de": [
+    "01.04.1894"
+   ],
+   "only_fr": [
+    "17.04.1894"
+   ],
+   "detail": "German 01.04.1894; French 17.04.1894",
+   "de": "g) der Beschluss über die Organisation der Kontrolle der Gemeinderechnungen vom 1. April 1894;",
+   "fr": "g) l'arrêté concernant l'organisation du contrôle des comptes communaux du 17 avril 1894;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/175.2",
+   "version_id": 1107
+  },
+  {
+   "id": "BI-8d679a85b4",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "175.2",
+   "act_title": "Gesetz über die Burgerschaften",
+   "site": "Art. 24",
+   "uid": "t-0--t-6--a-24--p-1--l-e‐",
+   "transitional": true,
+   "only_de": [
+    "1976"
+   ],
+   "only_fr": [
+    "06.10.1976"
+   ],
+   "detail": "German 1976; French 06.10.1976",
+   "de": "e) das Gesetz über das Verwaltungsverfahren und die Verwaltungsrechtspflege vom Oktober 1976;",
+   "fr": "e) la loi sur la procédure et la juridiction administratives du 6 octobre 1976 (LPJA);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/175.2",
+   "version_id": 1107
+  },
+  {
+   "id": "BI-bd6c29d373",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "177.1",
+   "act_title": "Gesetz über den Anwaltsberuf zur Vertretung von Parteien vor den Gerichtsbehörden",
+   "site": "Art. 19 Abs. 2",
+   "uid": "t-0--t-4--a-19--p-2",
+   "transitional": true,
+   "only_de": [
+    "02.02.1962"
+   ],
+   "only_fr": [
+    "22.02.1962"
+   ],
+   "detail": "German 02.02.1962; French 22.02.1962",
+   "de": "Der Artikel 49 Ziffer 4 der Strafprozessordnung vom 2 Februar 1962 wird geändert.",
+   "fr": "L'article 49 chiffre 4 du code de procédure pénale du 22 février 1962 est modifié.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/177.1",
+   "version_id": 17761
+  },
+  {
+   "id": "BI-65dc0c0243",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "211.1",
+   "act_title": "Einführungsgesetz zum Schweizerischen Zivilgesetzbuch",
+   "site": "Art. 117 Abs. 1",
+   "uid": "t-0--t-1--t-1‐3--t-1‐3‐2--t-1‐3‐2‐2--t-1‐3‐2‐2‐6a--a-117--p-1",
+   "transitional": false,
+   "only_de": [
+    "314b"
+   ],
+   "only_fr": [
+    "314"
+   ],
+   "detail": "German 314b; French 314",
+   "de": "Das Verfahren vor der Schutzbehörde richtet sich nach Artikel 443 ff. ZGB. Diese Bestimmungen sind im Verfahren betreffend Kindesschutz sinngemäss anwendbar (Art. 314b Abs. 1 ZGB).",
+   "fr": "Devant l'autorité de protection, la procédure est régie par les articles 443 ss CC. Ces dispositions sont applicables par analogie en matière de protection de l'enfant (art. 314 al. 1 CC).",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/211.1",
+   "version_id": 11755
+  },
+  {
+   "id": "BI-1719bcb784",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "211.1",
+   "act_title": "Einführungsgesetz zum Schweizerischen Zivilgesetzbuch",
+   "site": "Art. 215",
+   "uid": "t-0--t-3--t-3‐3--a-215--p-1--l-i‐",
+   "transitional": true,
+   "only_de": [
+    "12.11.1993",
+    "3"
+   ],
+   "only_fr": [
+    "17.05.1994"
+   ],
+   "detail": "German 12.11.1993, 3; French 17.05.1994",
+   "de": "i) das Dekret zu Artikel 6 § 3 der Europäischen Menschenrechtskonvention im Zivilbereich vom 12. November 1993;",
+   "fr": "i) le décret d'application de l'article 6 § 1 de la Convention européenne des droits de l'homme en matière civile du 17 mai 1994;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/211.1",
+   "version_id": 11755
+  },
+  {
+   "id": "BI-74f2ae87b4",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "211.1",
+   "act_title": "Einführungsgesetz zum Schweizerischen Zivilgesetzbuch",
+   "site": "Art. 215",
+   "uid": "t-0--t-3--t-3‐3--a-215--p-1--l-k‐",
+   "transitional": true,
+   "only_de": [
+    "25.03.1988"
+   ],
+   "only_fr": [
+    "25.05.1988"
+   ],
+   "detail": "German 25.03.1988; French 25.05.1988",
+   "de": "k) das Dekret betreffend die Bezeichnung der zuständigen Behörde für die Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen vom 25. März 1988;",
+   "fr": "k) le décret concernant la désignation de l'autorité compétente pour la promulgation de la force obligatoire générale aux conventions collectives de travail du 25 mai 1988;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/211.1",
+   "version_id": 11755
+  },
+  {
+   "id": "BI-c894915d44",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "221.214",
+   "act_title": "Beschluss über die Entschädigung an die Mitglieder der kantonalen Schlichtungskommission für Mietverhältnisse",
+   "site": "Art. 1",
+   "uid": "t-0--a-1--p-1--l-b‐--sl-3‐",
+   "transitional": false,
+   "only_de": [
+    "50"
+   ],
+   "only_fr": [
+    "100"
+   ],
+   "detail": "German 50; French 100",
+   "de": "3. pro einzelne Stunde Fr. 50",
+   "fr": "3. par heure isolée Fr. 100",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/221.214",
+   "version_id": 1043
+  },
+  {
+   "id": "BI-95423ac5ed",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "221.400",
+   "act_title": "Beschluss über die Organisation der Handelsregisterämter, das Statut und die Entlöhnung des Personals",
+   "site": "Art. 2 Abs. 2",
+   "uid": "t-0--a-2--p-2",
+   "transitional": false,
+   "only_de": [
+    "601"
+   ],
+   "only_fr": [
+    "601e"
+   ],
+   "detail": "German 601; French 601e",
+   "de": "Das Mindesteinkommen des Vorstehers wird ab der 601. jährlich vorgenommenen Eintragung im Tagebuch um 50 Franken pro Eintragung und um 35 Prozent der gemäss den Artikeln 7 und 9 bis 12 des Bundestarifs erhobenen Gebühren erhöht.",
+   "fr": "Le revenu minimal du préposé est majoré d'un montant de 50 francs par inscription, à compter de la 601e inscription opérée annuellement au journal et de 35 pour cent des émoluments perçus en application des articles 7 et 9 à 12 du tarif fédéral.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/221.400",
+   "version_id": 17720
+  },
+  {
+   "id": "BI-027f153149",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "221.602",
+   "act_title": "Beschluss betreffend den Erlass eines Normalarbeitsvertrags für hauswirtschaftliche Arbeitnehmer",
+   "site": "Art. 8 Abs. 2",
+   "uid": "t-0--t-4--a-8--p-2",
+   "transitional": false,
+   "only_de": [
+    "12:30"
+   ],
+   "only_fr": [
+    "12",
+    "30"
+   ],
+   "detail": "German 12:30; French 12, 30",
+   "de": "Die maximale tägliche Arbeitszeit beträgt 12 Stunden und 30 Minuten, Pausen am Morgen und am Nachmittag von je 15 Minuten inbegriffen.",
+   "fr": "La durée journalière maximale du travail est de 12 heures 30, y compris les pauses du matin et de l'après-midi de 15 minutes chacune.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/221.602",
+   "version_id": 22924
+  },
+  {
+   "id": "BI-97424d6853",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "221.608",
+   "act_title": "Beschluss über den Erlass eines Normalarbeitsvertrags für die Landwirtschaft",
+   "site": "Art. 9 Abs. 1",
+   "uid": "t-0--t-4--a-9--p-1",
+   "transitional": false,
+   "only_de": [
+    "53:45"
+   ],
+   "only_fr": [
+    "45",
+    "53"
+   ],
+   "detail": "German 53:45; French 45, 53",
+   "de": "Die wöchentliche Arbeitszeit beträgt im Jahresdurchschnitt 48 Stunden. Sie beträgt 53 Stunden und 45 Minuten für Arbeitnehmende, die hauptsächlich mit der Aufsicht des Viehs beschäftigt sind, und 55 Stunden für Arbeitsverträge die nicht länger als 4 Monate pro Jahr dauern.",
+   "fr": "La durée hebdomadaire du travail est de 48 heures en moyenne annuelle. Elle est de 53 heures et 45 minutes pour les travailleurs principalement préposés à la garde du bétail et de 55 heures pour ceux dont le contrat de travail ne dépasse pas 4 mois par année.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/221.608",
+   "version_id": 20055
+  },
+  {
+   "id": "BI-4f9e9597e1",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "270.1",
+   "act_title": "Einführungsgesetz zur Schweizerischen Zivilprozessordnung",
+   "site": "Art. 10 Abs. 11",
+   "uid": "t-0--t-3--a-10--p-11",
+   "transitional": false,
+   "only_de": [
+    "2005"
+   ],
+   "only_fr": [
+    "11.02.2005"
+   ],
+   "detail": "German 2005; French 11.02.2005",
+   "de": "Das Ausführungsgesetz zum Bundesgesetz über den Bevölkerungsschutz und den Zivilschutz vom Februar 2005 wird abgeändert.",
+   "fr": "La loi d'application de la loi fédérale sur la protection de la population et sur la protection civile du 11 février 2005 est modifiée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/270.1",
+   "version_id": 18751
+  },
+  {
+   "id": "BI-563d1e19da",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "270.1",
+   "act_title": "Einführungsgesetz zur Schweizerischen Zivilprozessordnung",
+   "site": "Art. 10 Abs. 5",
+   "uid": "t-0--t-3--a-10--p-5",
+   "transitional": false,
+   "only_de": [
+    "01.12.2004"
+   ],
+   "only_fr": [
+    "15.12.2004"
+   ],
+   "detail": "German 01.12.2004; French 15.12.2004",
+   "de": "Das Notariatsgesetz vom 1 Dezember 2004 wird abgeändert.",
+   "fr": "La loi sur le notariat du 15 décembre 2004 est modifiée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/270.1",
+   "version_id": 18751
+  },
+  {
+   "id": "BI-ba05f9547d",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "340.100",
+   "act_title": "Verordnung über die Rechte und Pflichten von inhaftierten Personen",
+   "site": "Art. 37 Abs. 1",
+   "uid": "t-0--t-3--a-37--p-1",
+   "transitional": false,
+   "only_de": [
+    "14"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 14",
+   "de": "Jeder inhaftierte Person muss über ein Einzelbett verfügen, das höher als das Bodenniveau angebracht ist, und über persönliche Bettwäsche, die mindestens alle 14 Tage zu wechseln ist. *",
+   "fr": "Chaque détenu doit disposer d'un lit individuel, surélevé par rapport au niveau du sol, et d'une literie individuelle changée tous les quinze jours au moins. *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/340.100",
+   "version_id": 11287
+  },
+  {
+   "id": "BI-48d2ae1202",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "343.300",
+   "act_title": "Reglement über die Gewährung von Ausgangsbewilligungen für erwachsene und junge erwachsene Verurteilte",
+   "site": "Art. 11",
+   "uid": "t-0--t-4--a-11--p-5--l-h‐",
+   "transitional": false,
+   "only_de": [
+    "124"
+   ],
+   "only_fr": [
+    "172"
+   ],
+   "detail": "German 124; French 172",
+   "de": "h) ab dem 8. Monat: höchstens 124 Stunden.",
+   "fr": "h) dès le 8 e mois: maximum 172 heures.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/343.300",
+   "version_id": 18865
+  },
+  {
+   "id": "BI-7cf5b9961f",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "343.4",
+   "act_title": "Konkordat über den Vollzug der strafrechtlichen Einschliessung Jugendlicher aus den Westschweizer Kantonen (und teilweise aus dem Kanton Tessin)",
+   "site": "Art. 18 Abs. 1",
+   "uid": "t-0--t-3--a-18--p-1",
+   "transitional": false,
+   "only_de": [
+    "5"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 5; French 3",
+   "de": "Die Konkordatskantone verfügen zum Vollzug der disziplinarischen Massnahmen nach Artikel 5 über eine zentralisierte Einrichtung, welche in Module gegliedert ist, so dass die Jugendlichen je nach Geschlecht, Alter und Aufenthaltsdauer voneinander getrennt werden können. Es kann sich um die gleiche Einrichtung wie jene nach Artikel 15 handeln.",
+   "fr": "Les cantons concordataires disposent pour l’exécution des mesures disciplinaires telles que définies à l’article 3 ci-dessus d’un établissement centralisé, conçu selon un système modulable, où les personnes mineures pourront être séparées selon les sexes, les âges et la durée de leur séjour. Cet établissement pourra être le même que celui qui est prévu à l’article 15 ci-dessus.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/343.4",
+   "version_id": 12772
+  },
+  {
+   "id": "BI-6d832e63ac",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "405.3",
+   "act_title": "Gesetz über die Besoldung des Personals der obligatorischen Schulzeit und der allgemeinen Mittelschule und Berufsfachschule",
+   "site": "Art. A1-1",
+   "uid": "t-0--t-A1--a-A1‐1--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "17"
+   ],
+   "only_fr": [
+    "14"
+   ],
+   "detail": "German 17; French 14",
+   "de": "Stufe Diplome Lohnklasse Jahreslohn inkl. 13. Monatslohn (min. 100%) Jahreslohn inkl. 13. Monatslohn (max. 145%) Primarstufe Pädagogisches Diplom Kindergarten, Primarstufe oder höhere Stufe 16 Fr. 76'380 Fr. 110'751 Primarstufe Diplom für den Unterricht TG/TW 22 Fr. 68'713 Fr. 99'634 Primarstufe ohne pädagogische Ausbildung (Kindergarten- oder Primarschulunterricht) 32 Fr. 64'081 Fr. 92'918 Primarstufe ohne pädagogische Ausbildung (TG/TW) 23 Fr. 57'694 Fr. 83'656 Primarstufe Kantonales Diplom in schulischer Heilpädagogik 17 Fr. 80'158 Fr. 116'229 Primarstufe Diplom EDK in schulischer Heilpädag",
+   "fr": "Niveau Diplômes Classe salariale Salaires annuels minimal y.c. 13 e (100%) Salaires annuels maximal y.c. 13 e (145%) Primaire Diplôme pédagogique enfantin ou primaire ou de rang supérieur 16 Fr. 76'380 Fr. 110'751 Primaire Diplôme pour l'enseignement des ACM/ACT 22 Fr. 68'713 Fr. 99'634 Primaire Sans formation pédagogique (pour l'enseignement enfantin ou primaire) 32 Fr. 64'081 Fr. 92'918 Primaire Sans formation pédagogique (pour l'enseignement des ACM/ACT) 23 Fr. 57'694 Fr .83'656 Primaire Diplôme cantonal d’enseignement spécialisé 17 Fr. 80'158 Fr. 116'229 Primaire Diplôme d’enseignement spé",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/405.3",
+   "version_id": 18305
+  },
+  {
+   "id": "BI-ca9325b148",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "405.3",
+   "act_title": "Gesetz über die Besoldung des Personals der obligatorischen Schulzeit und der allgemeinen Mittelschule und Berufsfachschule",
+   "site": "Art. A1-1",
+   "uid": "t-0--t-A1--a-A1‐1--p-2--l-1",
+   "transitional": false,
+   "only_de": [
+    "89984",
+    "89984",
+    "89984",
+    "89984",
+    "89984",
+    "89984"
+   ],
+   "only_fr": [
+    "76380",
+    "76380",
+    "76380",
+    "76380",
+    "76380",
+    "76380"
+   ],
+   "detail": "German 89984, 89984, 89984, 89984, 89984, 89984; French 76380, 76380, 76380, 76380, 76380, 76380",
+   "de": "Stufe Diplome Lohnklasse Jahreslohn inkl. 13. Monatslohn (min. 100%) Jahreslohn inkl. 13. Monatslohn (max. 145%) Sekundarstufe 1 (OS) Universitärer Bachelor mit Unterrichtsfach 14 Fr. 89'984 Fr. 130'477 Sekundarstufe 1 (OS) Bachelor FH mit Unterrichtsfach 14 Fr. 89'984 Fr. 130'477 Sekundarstufe 1 (OS) Eidgenössischer Fachausweis 14 Fr. 89'984 Fr. 130'477 Sekundarstufe 1 (OS) Eidgenössisches Fähigkeitszeugnis eines Konservatoriums 14 Fr. 89'984 Fr. 130'477 Sekundarstufe 1 (OS) Bachelor FH in einem Fach und Lehrdiplom in einem anderen Fach mit pädagogischer Ausbildung 14 Fr. 89'984 Fr. 130'477 S",
+   "fr": "Niveau Diplômes Classe salariale Salaires annuels minimal y.c. 13 e (100%) Salaires annuels maximal y.c. 13 e (145%) Secondaire 1 (CO) Bachelor académique avec une branche enseignable 14 Fr. 76'380 Fr. 130'477 Secondaire 1 (CO) Bachelor HES dans la branche spécifique 14 Fr. 76'380 Fr. 130'477 Secondaire 1 (CO) Brevet fédéral 14 Fr. 76'380 Fr. 130'477 Secondaire 1 (CO) Diplôme de capacité professionnelle d'un conservatoire 14 Fr. 76'380 Fr. 130’477 Secondaire 1 (CO) Bachelor HES dans une branche et enseignant une autre branche avec formation pédagogique 14 Fr. 76'380 Fr. 130’477 Secondaire 1 (C",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/405.3",
+   "version_id": 18305
+  },
+  {
+   "id": "BI-da44944dea",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "405.3",
+   "act_title": "Gesetz über die Besoldung des Personals der obligatorischen Schulzeit und der allgemeinen Mittelschule und Berufsfachschule",
+   "site": "Art. A1-1",
+   "uid": "t-0--t-A1--a-A1‐1--p-3--l-1",
+   "transitional": false,
+   "only_de": [
+    "100"
+   ],
+   "only_fr": [
+    "145",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "detail": "German 100; French 145, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2",
+   "de": "Stufe Diplome Lohnklasse Jahreslohn inkl. 13. Monatslohn (min. 100%) Jahreslohn inkl. 13. Monatslohn (min. 100%) Allgemeine Mittelschule Universitärer Master/Master FH mit Unterrichtsfach 9 Fr. 104'792 Fr. 151'949 Allgemeine Mittelschule Eidgenössisches Diplom 9 Fr. 104'792 Fr. 151'949 Allgemeine Mittelschule Berufsqualifizierendes Diplom eines Konservatoriums mit pädagogischer Ausbildung 9 Fr. 104'792 Fr. 151'949 Allgemeine Mittelschule Universitärer Master/Master FH mit Unterrichtsfach 10 Fr. 87'963 Fr. 127'547 Allgemeine Mittelschule Eidgenössisches Diplom 10 Fr. 87'963 Fr. 127'547 Allgemei",
+   "fr": "Niveau Diplômes Classe salariale Salaires annuels minimal y.c. 13 e (100%) Salaires annuels maximal y.c. 13 e (145%) Secondaire 2 (général) Master académique/HES dans la branche enseignable 9 Fr. 104'792 Fr. 151'949 Secondaire 2 (général) Diplôme fédéral 9 Fr. 104'792 Fr. 151'949 Secondaire 2 (général) Diplôme de capacité professionnelle d’un conservatoire avec formation pédagogique 9 Fr. 104'792 Fr. 151'949 Secondaire 2 (général) Master académique/HES dans la branche enseignable 10 Fr. 87'963 Fr. 127'547 Secondaire 2 (général) Diplôme fédéral 10 Fr. 87'963 Fr. 127'547 Secondaire 2 (général) D",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/405.3",
+   "version_id": 18305
+  },
+  {
+   "id": "BI-54f5e11f24",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "411.0",
+   "act_title": "Gesetz über die Primarschule",
+   "site": "Art. 18 Abs. 2",
+   "uid": "t-0--t-2--t-2‐3--a-18--p-2",
+   "transitional": false,
+   "only_de": [
+    "50"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 50",
+   "de": "Das Unterrichtspensum der Klassenlehrperson in ihrer Klasse entspricht mehr als 50 Prozent eines Vollpensums. Das Departement regelt die besonderen Fälle.",
+   "fr": "Le temps d'enseignement du titulaire est supérieur à un mi-temps dans sa classe. Le Département règle les cas particuliers.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/411.0",
+   "version_id": 10700
+  },
+  {
+   "id": "BI-62ef18b64f",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "411.101",
+   "act_title": "Reglement betreffend Urlaube und die im Rahmen der obligatorischen Schulpflicht anwendbaren Disziplinarmassnahmen",
+   "site": "Art. 20 Abs. 2",
+   "uid": "t-0--t-6--a-20--p-2",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "15"
+   ],
+   "detail": "only the French text has 15",
+   "de": "Das Recht, angehört zu werden, muss innert zwei Wochen nach Feststellung der Tat und/oder des Täters wahrgenommen werden.",
+   "fr": "Le droit d'être entendu doit pouvoir être exercé dans un délai de 15 jours au maximum à compter de la connaissance des faits et/ou de leur auteur.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/411.101",
+   "version_id": 21202
+  },
+  {
+   "id": "BI-e135718c79",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "411.2",
+   "act_title": "Gesetz über die Orientierungsschule",
+   "site": "Art. 71",
+   "uid": "t-0--t-7--a-71--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "13.03.1987"
+   ],
+   "only_fr": [
+    "13.05.1987"
+   ],
+   "detail": "German 13.03.1987; French 13.05.1987",
+   "de": "a) das Gesetz über die Orientierungsschule vom 13. März 1987;",
+   "fr": "a) la loi concernant le cycle d'orientation du 13 mai 1987;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/411.2",
+   "version_id": 10688
+  },
+  {
+   "id": "BI-4668a2daa5",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "411.300",
+   "act_title": "Verordnung zum Gesetz über die Sonderschulung",
+   "site": "Art. 5 Abs. 2",
+   "uid": "t-0--t-3--a-5--p-2",
+   "transitional": false,
+   "only_de": [
+    "14.09.2011"
+   ],
+   "only_fr": [
+    "14.12.2011"
+   ],
+   "detail": "German 14.09.2011; French 14.12.2011",
+   "de": "Lehrpersonen, die auf der Primarstufe Hilfsmassnahmen erbringen (begleitetes Studium, Stützunterricht für fremdsprachige Schülerinnen und Schüler), müssen, wie in Artikel 15 des Gesetzes über das Personal der obligatorischen Schulzeit und der allgemeinen Mittelschule und Berufsfachschule vom 14. September 2011 festgelegt, über ein Lehrdiplom für die Vorschulstufe und die Primarstufe verfügen.",
+   "fr": "Le personnel enseignant assurant les mesures d’aide au degré primaire (études dirigées, soutien pédagogique pour élèves allophones) doit être au bénéfice d’un titre d’enseignement du degré primaire, tel que défini à l’article 15 de la loi sur le personnel de la scolarité obligatoire et de l’enseignement secondaire du deuxième degré général et professionnel du 14 décembre 2011.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/411.300",
+   "version_id": 1610
+  },
+  {
+   "id": "BI-a5f8c6b7d3",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "411.300",
+   "act_title": "Verordnung zum Gesetz über die Sonderschulung",
+   "site": "Art. 5 Abs. 3",
+   "uid": "t-0--t-3--a-5--p-3",
+   "transitional": false,
+   "only_de": [
+    "14.09.2011"
+   ],
+   "only_fr": [
+    "14.12.2011"
+   ],
+   "detail": "German 14.09.2011; French 14.12.2011",
+   "de": "Lehrpersonen, die auf Sekundarstufe I Hilfsmassnahmen erbringen (begleitetes Studium, Stützunterricht ausserhalb der Klasse, Stützunterricht für fremdsprachige Schüler), müssen, wie in Artikel 16 des Gesetzes über das Personal der obligatorischen Schulzeit und der allgemeinen Mittelschule und Berufsfachschule vom 14. September 2011 festgelegt, über ein Lehrdiplom für die Sekundarstufe I verfügen.",
+   "fr": "Le personnel enseignant assurant les mesures d’aide au cycle d’orientation (études dirigées, soutien hors classe, soutien pédagogique pour élèves allophones) doit être au bénéfice d’un titre d’enseignement du degré secondaire I, tel que défini à l’article 16 de la loi sur le personnel de la scolarité obligatoire et de l’enseignement secondaire du deuxième degré général et professionnel du 14 décembre 2011.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/411.300",
+   "version_id": 1610
+  },
+  {
+   "id": "BI-f0fb57c2d2",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "412.6",
+   "act_title": "Interkantonale Vereinbarung über die Beiträge an die Ausbildungskosten in der beruflichen Grundbildung",
+   "site": "Art. 2 Abs. 1",
+   "uid": "t-0--t-1--a-2--p-1",
+   "transitional": false,
+   "only_de": [
+    "13",
+    "2002"
+   ],
+   "only_fr": [
+    "13.12.2002"
+   ],
+   "detail": "German 13, 2002; French 13.12.2002",
+   "de": "Die Vereinbarung gilt für den Bereich der beruflichen Grundbildung gemäss Artikel 12 bis 25 des Bundesgesetzes über die Berufsbildung vom 13. Dezem-ber 2002 (Berufsbildungsgesetz, BBG).",
+   "fr": "L'accord est valable pour la formation professionnelle initiale conformément aux art. 12 à 25 de la loi fédérale sur la formation professionnelle du 13 décembre 2002 (LFPr).",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/412.6",
+   "version_id": 1329
+  },
+  {
+   "id": "BI-69b22ece50",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "413.109",
+   "act_title": "Reglement der Schule für Berufsvorbereitung des Kantons Wallis",
+   "site": "Art. 28 Abs. 1",
+   "uid": "t-0--t-4--a-28--p-1",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [
+    "42"
+   ],
+   "detail": "German 2; French 42",
+   "de": "Gegen die Entscheide des Departements kann innert 30 Tagen nach deren Bekanntgabe beim Staatsrat Beschwerde erhoben werden. Wenn es sich um eine Vor- oder Zwischenverfügung handelt (Art. 41 Abs. 2 und Art. 2 VVRG), beträgt die Frist zehn Tage nach deren Bekanntgabe.",
+   "fr": "Les décisions du département sont susceptibles de recours au Conseil d'Etat dans les 30 jours ou, s'il s'agit d'une décision incidente (art. 41 al. 2 et 42 LPJA), dans les dix jours dès sa notification.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/413.109",
+   "version_id": 881
+  },
+  {
+   "id": "BI-ca2f991232",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "414.300",
+   "act_title": "Studienreglement über die Studiengänge Höhere Fachschule (HF) Kindheitspädagogik und Arbeitsagogische Leitung der Fachhochschule Westschweiz Valais-Wallis",
+   "site": "Art. 22a Abs. 1",
+   "uid": "t-0--t-5--a-22a--p-1",
+   "transitional": false,
+   "only_de": [
+    "22.03.2012"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 22.03.2012; French 3",
+   "de": "Die Studierenden, die nicht den Kriterien des Wohnortes in einem zahlungspflichtigen Kanton gemäss der interkantonalen Vereinbarung über Beiträge an die Bildungsgänge der höheren Fachschulen (HFSV) vom 22. März 2012 entsprechen, entrichten neben der ordentlichen Studiengebühr im Sinne von Artikel 22 des vorliegenden Reglements zwecks Kostendeckung eine zusätzliche Gebühr pro Semester, welche sich auf einen Drittel des sich in Kraft befindenden HFSV-Beitrages pro Semester beläuft.",
+   "fr": "Les étudiants ne répondant pas aux critères du domicile dans un canton débiteur au sens de l’AES s’acquittent, en sus de la taxe ordinaire au sens de l’article 22 du présent règlement, d’une taxe supplémentaire par semestre destinée à couvrir les coûts qui s’élève au tiers (1/3) de la contribution AES en vigueur.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/414.300",
+   "version_id": 20934
+  },
+  {
+   "id": "BI-0d36460b17",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "414.7",
+   "act_title": "Interkantonale Vereinbarung der Fachhochschule der Westschweiz",
+   "site": "Art. 54 Abs. 1",
+   "uid": "t-0--t-9--a-54--p-1",
+   "transitional": false,
+   "only_de": [
+    "44"
+   ],
+   "only_fr": [
+    "43"
+   ],
+   "detail": "German 44; French 43",
+   "de": "Ein eventueller Überschuss, der aus Einnahmen gemäss Art. 44 Abs. 3 resultiert, wird der HES-SO erstattet und den Beiträgen der Partnerkantone/Partnerregionen angerechnet.",
+   "fr": "Le supplément éventuel de taxes généré en application de l’art. 43 al.3 est restitué à la HES-SO en diminution du financement à charge des cantons/régions partenaires.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/414.7",
+   "version_id": 1315
+  },
+  {
+   "id": "BI-cc788ec510",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "414.7",
+   "act_title": "Interkantonale Vereinbarung der Fachhochschule der Westschweiz",
+   "site": "Art. 55 Abs. 2",
+   "uid": "t-0--t-9--a-55--p-2",
+   "transitional": false,
+   "only_de": [
+    "55"
+   ],
+   "only_fr": [
+    "53"
+   ],
+   "detail": "German 55; French 53",
+   "de": "Das Rektorat stellt sicher, dass die Errichtung des Forschungs- und Impulsfonds sowie die daraus stammenden Zuwendungen zwischen den Bereichen und den Hochschulen nicht durch die in Art. 55 Abs. 3 vorgesehenen kantonalen Finanzierungen beeinflusst werden.",
+   "fr": "Le Rectorat s’assure que la constitution et l’allocation des fonds de recherche et d’impulsion entre les domaines et les hautes écoles ne soit pas influencée par les financements cantonaux prévus à l’article 53 al. 3.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/414.7",
+   "version_id": 1315
+  },
+  {
+   "id": "BI-8d5c064411",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "414.702",
+   "act_title": "Verordnung betreffend die Besoldung des Personals der Fachhochschule Westschweiz Valais/Wallis",
+   "site": "Art. 18 Abs. 3",
+   "uid": "t-0--t-2--t-2‐3--a-18--p-3",
+   "transitional": false,
+   "only_de": [
+    "0.5"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 0.5",
+   "de": "Das Schlusstotal wird auf 0.5 Prozent aufgerundet.",
+   "fr": "Le total final est arrondi au demi supérieur.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/414.702",
+   "version_id": 24626
+  },
+  {
+   "id": "BI-d4f2dcf8ed",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "419.202",
+   "act_title": "Verordnung betreffend die Besoldung des Personals der Pädagogischen Hochschule Wallis",
+   "site": "Art. 19 Abs. 3",
+   "uid": "t-0--t-2--t-2‐3--a-19--p-3",
+   "transitional": false,
+   "only_de": [
+    "0.5"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 0.5",
+   "de": "Das Schlusstotal wird auf die nächsten 0,5 Prozent aufgerundet.",
+   "fr": "Le total final est arrondi au demi supérieur.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/419.202",
+   "version_id": 14968
+  },
+  {
+   "id": "BI-e04dedcb11",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "451.106",
+   "act_title": "Reglement über die Finanzhilfe zugunsten der Biodiversität, der Landschaft und der Anpassung an den Klimawandel im Siedlungsraum",
+   "site": "Art. 11 Abs. 1",
+   "uid": "t-0--a-11--p-1",
+   "transitional": false,
+   "only_de": [
+    "25"
+   ],
+   "only_fr": [
+    "27"
+   ],
+   "detail": "German 25; French 27",
+   "de": "Die Dienststelle behält sich das Recht vor, die gewährte Subvention zu kürzen oder zu entziehen, wenn die realisierte Massnahme nicht den fachtechnischen Anforderungen oder den geforderten Nachweisen entspricht (Art. 25 kNHG). In einem solchen Fall wird sie die Gründe in einem neuen Entscheid präzisieren, gegen den Rechtsmittel eingelegt werden können (Art. 27 SubG).",
+   "fr": "Le service se réserve le droit de baisser ou supprimer la subvention accordée en cas de non-conformité de la mesure réalisée avec les exigences techniques ou des pièces justificatives requises (art. 27 LcPN). En pareil cas, il précisera les motifs dans une décision sujette à recours (art. 27 LSub).",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/451.106",
+   "version_id": 23984
+  },
+  {
+   "id": "BI-49fac6ae7f",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "451.314",
+   "act_title": "Entscheid betreffend den Schutz der Schwefel- und Alpenanemonen sowie der Enzianpflanzen jeder Gattung in der nachstehend bezeichneten Gegend auf Gebiet der Gemeinden Lens, Chermignon, Montana, Randogne und Icogne",
+   "site": "Art. 1 Abs. 1",
+   "uid": "t-0--a-1--p-1",
+   "transitional": false,
+   "only_de": [
+    "000",
+    "1312",
+    "1:50"
+   ],
+   "only_fr": [
+    "1212",
+    "50000"
+   ],
+   "detail": "German 000, 1312, 1:50; French 1212, 50000",
+   "de": "Das Pflücken und das Ausgraben der Schwefel- und Alpenanemonen sowie der Enzianpflanzen jeder Gattung in der nachstehend begrenzten Gegend (Topogr. Karte 1:50'000) ist verboten: Chrèhèta Punkt 1399 - Militärbaracken - Briesse Punkt 1312 - Abzweigung nach dem Sanaval - Punkt 1241 - Punkt 1308 - Bluche Punkt 1278 - Strasse Siders-Montana und Strasse von Plumachit Punkt 1558 - Vermala Punkt 1672 - Ar Nouva Punkt 1790 - Mentary Punkt 1707 - Pas de l'Ours Punkt 1475 - Pra Recoula Punkt 1304 - Chrèhèta Punkt 1399.",
+   "fr": "Il est interdit de cueillir et de déraciner les anémones soufrées et alpines et les gentianes de toutes espèces dans la région délimitée comme suit (carte topographique 1/50'000): Chrèhèta Pt 1399 - baraques militaires - Briesse Pt 1212 - bifurcation Sanaval - Pt 1241 - Pt 1308 - Bluche Pt 1278 - route de Sierre à Montana et route de Plumachit Pt 1558 - Vermala Pt 1672 - Ar-Nouva Pt 1790 - Mentary Pt 1707 - Pas-de-l'Ours Pt 1475 - Pra-Recoula Pt 1304 - Chrèhèta Pt 1399.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/451.314",
+   "version_id": 739
+  },
+  {
+   "id": "BI-2da57e48b5",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "451.341",
+   "act_title": "Entscheid betreffend den Schutz des Gebietes \"Les Epines\" in Conthey",
+   "site": "Art. 5 Abs. 1",
+   "uid": "t-0--a-5--p-1",
+   "transitional": false,
+   "only_de": [
+    "18.08.1993"
+   ],
+   "only_fr": [
+    "18"
+   ],
+   "detail": "German 18.08.1993; French 18",
+   "de": "Die Unternehmung Genetti darf auf den Parzellen 466 und 468 Material entnehmen gemäss den Baubewilligungen vom 18. August 1993 und 17. November 1993.",
+   "fr": "L'entreprise Genetti est autorisée à extraire des matériaux sur les parcelles 468 et 466 selon autorisations de construire de la Commission cantonale des constructions des 18 août et 17 novembre 1993.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/451.341",
+   "version_id": 695
+  },
+  {
+   "id": "BI-678056b149",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "451.341",
+   "act_title": "Entscheid betreffend den Schutz des Gebietes \"Les Epines\" in Conthey",
+   "site": "Art. 5 Abs. 2",
+   "uid": "t-0--a-5--p-2",
+   "transitional": false,
+   "only_de": [
+    "01.06.1993"
+   ],
+   "only_fr": [
+    "01.06.93"
+   ],
+   "detail": "German 01.06.1993; French 01.06.93",
+   "de": "Gemäss Punkt 2c der Konvention vom 4. November 1992 wird der Ostteil der Parzelle 468 spätestens bei Inbetriebnahme des Werkes \"Cleuson-Dixence 1100MW\" wiederhergestellt sein. Die Wiederherstellung der Restfläche der Parzelle 468 wird spätestens 10 Jahre nach Baubeginn des Werkes \"Cleuson-Dixence 1100MW\" (1. Juni 1993), nämlich am 1. Juni 2003 beendet sein.",
+   "fr": "Conformément au point 2c de la convention du 4 novembre 1992, l'aménagement de la partie est de la parcelle no 468 devra être terminé au plus tard en même temps que la mise en service du projet \"Cleuson - Dixence 1100 MW\", l'aménagement du solde de la parcelle no 468 sera terminé au plus tard dans les dix ans à compter de l'ouverture (01.06.93) du chantier \"Cleuson - Dixence 1100MW\", soit le 1 er juin 2003.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/451.341",
+   "version_id": 695
+  },
+  {
+   "id": "BI-94b8b5f028",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "501.1",
+   "act_title": "Gesetz über den Bevölkerungsschutz und die Bewältigung von besonderen und ausserordentlichen Lagen",
+   "site": "Art. 34",
+   "uid": "t-0--t-4--a-34--p-3--l-c‐",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "50"
+   ],
+   "detail": "only the French text has 50",
+   "de": "c) der Kanton und die Stauanlagen-Betreiber tragen je zur Hälfte die Kosten der Planung und Verwaltung der stationären Sirenen der kombinierten Alarmierung.",
+   "fr": "c) l'Etat et les exploitants d'ouvrages d'accumulation prennent en charge à raison de 50 pour cent chacun les dépenses liées à la planification et à la gestion des sirènes stationnaires de l'alarme combinée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/501.1",
+   "version_id": 5078
+  },
+  {
+   "id": "BI-9cd7cbc439",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "501.100",
+   "act_title": "Verordnung über den Bevölkerungsschutz und die Bewältigung von besonderen und ausserordentlichen Lagen",
+   "site": "Art. 51 Abs. 1",
+   "uid": "t-0--t-12--t-12‐1--a-51--p-1",
+   "transitional": false,
+   "only_de": [
+    "12"
+   ],
+   "only_fr": [
+    "11"
+   ],
+   "detail": "German 12; French 11",
+   "de": "Der Chef des KFO und die Mitglieder des KFO sowie ihre Stellvertreter werden für die Verantwortung, die das Ausüben ihrer Funktion mit sich bringt, und für die ständige Verfügbarkeit gemäss Artikel 12 dieser Verordnung entschädigt.",
+   "fr": "Le chef de l'OCC et les membres titulaires de l'OCC, ainsi que leurs suppléants, sont indemnisés pour la responsabilité que comporte l'exercice de leur fonction et pour la disponibilité permanente qu'ils assurent, selon l'article 11 de la présente ordonnance.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/501.100",
+   "version_id": 14501
+  },
+  {
+   "id": "BI-91814b761a",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "520.300",
+   "act_title": "Beschluss betreffend die Bezeichnung der Kulturgüter von nationaler (A) und regionaler Bedeutung (B), in Anwendung des Bundesgesetzes über den Schutz der Kulturgüter bei bewaffneten Konflikten",
+   "site": "Art. A1-2",
+   "uid": "t-0--t-A1--a-A1‐2--p-3--l-1",
+   "transitional": false,
+   "only_de": [
+    "106.650",
+    "638.700"
+   ],
+   "only_fr": [
+    "106.650638.700"
+   ],
+   "detail": "German 106.650, 638.700; French 106.650638.700",
+   "de": "Gemeinde Objekt Koordination Saint-Maurice Grand-Rue (ensemble) 566.500/118.700 Saint-Maurice Eglise Saint-Sigismond et cure 566.380/118.530 Saint-Maurice Couvent et église des capucins 566.580/118.770 Saint-Maurice Hospice et chapelle Saint-Jacques 566.510/118.500 Saint-Maurice Ermitage Notre-Dame-du-Sex 565.960/118.410 Saint-Maurice Véro liiez, chapelle Saint-Maurice (champ des Martyrs) 566.410/117.190 Saint-Maurice Hôtel de ville (env. 1730) avec archives 566.500/118.800 Saint-Maurice Maison de Bons 566.530/118.730 Saint-Maurice La Gloriette 566.660/118.560 Saint-Maurice Gare et rotonde pou",
+   "fr": "Commune Objet Coordonnées Saint-Maurice Grand-Rue (ensemble) 566.500/118.700 Saint-Maurice Eglise Saint-Sigismond et cure 566.380/118.530 Saint-Maurice Couvent et église des capucins 566.580/118.770 Saint-Maurice Hospice et chapelle Saint-Jacques 566.510/118.500 Saint-Maurice Ermitage Notre-Dame-du-Sex 565.960/118.410 Saint-Maurice Véro liiez, chapelle Saint-Maurice (champ des Martyrs) 566.410/117.190 Saint-Maurice Hôtel de ville (env. 1730) avec archives 566.500/118.800 Saint-Maurice Maison de Bons 566.530/118.730 Saint-Maurice La Gloriette 566.660/118.560 Saint-Maurice Gare et rotonde pour l",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/520.300",
+   "version_id": 641
+  },
+  {
+   "id": "BI-6c7ef4cf7b",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "540.101",
+   "act_title": "Verordnung betreffend den Unterhalt, die Reinigung und die Kontrolle der Feuerungs- und Rauchabzugsanlagen",
+   "site": "Art. A2-2 Abs. 1",
+   "uid": "t-0--t-A2--a-A2‐2--p-1",
+   "transitional": false,
+   "only_de": [
+    "100"
+   ],
+   "only_fr": [
+    "105.5"
+   ],
+   "detail": "German 100; French 105.5",
+   "de": "Für die im Rahmen des Kaminfegerdienstes durchgeführten Arbeiten wird der Preis pro Arbeitsminute auf 1,45 Franken (exkl. MWST) festgelegt. Dieser Preis basiert auf dem Index vom November 2024 mit einem Wert von 107.8 Punkten (Basis 100=Juli 2024). *",
+   "fr": "Pour les travaux effectués dans le cadre du service de ramonage le prix de la minute de travail est fixé à 1,45 francs (TVA non comprise). L'indice de référence est celui de novembre 2024, soit 107.8 (base 105.5=juillet 2024). *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/540.101",
+   "version_id": 20929
+  },
+  {
+   "id": "BI-d88b51c6ce",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "540.101",
+   "act_title": "Verordnung betreffend den Unterhalt, die Reinigung und die Kontrolle der Feuerungs- und Rauchabzugsanlagen",
+   "site": "Art. A2-2",
+   "uid": "t-0--t-A2--a-A2‐2--p-2--l-1",
+   "transitional": false,
+   "only_de": [
+    "1000"
+   ],
+   "only_fr": [
+    "000"
+   ],
+   "detail": "German 1000; French 000",
+   "de": "Pos. Bezeichnung Minuten Franken 1.1 Grundtaxe (einschliesslich der Überprüfung der nichtbenutzten Kamine) 17 24,65 * 2.1 Zuschläge für entlegene Gebäude 3 4,35 * 3.1 Kamine bis zu 3 Stockwerken 12 17,40 * 3.2 Kamine bis zu 5 Stockwerken 16 23,20 * 3.3 Kamine mehr als 5 Stockwerke 20 29,00 * 3.4 Industrielle Kamine oder Zentralheizungen In Regie 3.5 Steigbare Kamine (Gr. Sektion mit Ummantelung, abgeschlossen) In Regie 4.1 Cheminées bis zu 3 Stockwerke, mit Herd und einfachem Rauchfang 35 50,75 * 4.2 Cheminées bis zu 5 Stockwerke, mit Herd und einfachem Rauchfang 39 56,55 * 4.3 Cheminées mit m",
+   "fr": "Pos. Libellés Minutes Francs 1.1 Taxe de base (y compris la vérification des cheminées non utilisées) 17 24,65 * 2.1 Supplément pour bâtiment hors agglomération 3 4,35 * 3.1 Cheminées jusqu'à 3 niveaux 12 17,40 * 3.2 Cheminées jusqu'à 5 niveaux 16 23,20 * 3.3 Cheminées de plus de 5 niveaux 20 29,00 * 3.4 Cheminées industrielles ou centrale de chauffe En régie 3.5 Cheminées pénétrables (Gd. Section avec manteau, borne) En régie 4.1 Cheminées de salon jusqu'à 3 niveaux avec foyer et hotte simple 35 50,75 * 4.2 Cheminées de salon jusqu'à 5 niveaux avec foyer et hotte simple 39 56,55 * 4.3 Cheminé",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/540.101",
+   "version_id": 20929
+  },
+  {
+   "id": "BI-44b1c8786e",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "540.102",
+   "act_title": "Verordnung betreffend Brandverhütungsmassnahmen",
+   "site": "Art. A1-1",
+   "uid": "t-0--t-A1--a-A1‐1--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "26",
+    "8008"
+   ],
+   "only_fr": [
+    "1052"
+   ],
+   "detail": "German 26, 8008; French 1052",
+   "de": "Technische Vorschriften Herausgeber Die diesbezüglichen Norm und Weisungen für die Vorschriften zum Brandschutz der Vereinigung kantonaler Feuerversicherungen (VKF) VKF - Vereinigung kantonaler Feuerversicherungen, Bundesgasse 20 - 3011 Bern Das Schweizerische Brandschutzregister der Vereinigung kantonaler Feuerversicherungen (VKF) Die Normen, Weisungen und Dokumentationen des Schweizerischen Ingenieur- und Architektenvereins, insbesondere die folgenden Dokumente: SIA - Schweizerischer Ingenieur- und Architektenverein, Postfach - 8039 Zürich - Dokumentation 81 Brandrisikobewertung, Berechnungs",
+   "fr": "Prescriptions techniques Editeur La norme et les directives y relatives pour les prescriptions de protection incendie de l'Association des établissements cantonaux d'assurance incendie (AEAI) AEAI - Association des établissements cantonaux d'assurance incendie. Bundesgasse 20, 3011 Berne Le répertoire suisse de la protection incendie de l'Association des établissements cantonaux d'assurance incendie (AEAI) Les normes, directives et documentations de la Société Suisse des ingénieurs et architectes notamment les documentations suivantes: SIA - Société Suisse des ingénieurs et architectes. Case p",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/540.102",
+   "version_id": 23962
+  },
+  {
+   "id": "BI-cc9c770024",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "550.3",
+   "act_title": "Konkordat über die Sicherheitsunternehmen",
+   "site": "Titel",
+   "uid": "t-0--t-T1",
+   "transitional": true,
+   "only_de": [
+    "05.10.012"
+   ],
+   "only_fr": [
+    "05.10.2012"
+   ],
+   "detail": "German 05.10.012; French 05.10.2012",
+   "de": "T1 Übergangsbestimmungen der Revision des Konkordats über die Sicherheitsunternehmen vom 05.10.012 *",
+   "fr": "T1 Droit transitoire de la révision du Concordat sur les entreprises de sécurité du 05.10.2012 *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/550.3",
+   "version_id": 19858
+  },
+  {
+   "id": "BI-a094b88e48",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "611.5",
+   "act_title": "Rahmenvereinbarung für die interkantonale Zusammenarbeit mit Lastenausgleich",
+   "site": "Art. 7 Abs. 4",
+   "uid": "t-0--t-1--t-1‐2--a-7--p-4",
+   "transitional": false,
+   "only_de": [
+    "33"
+   ],
+   "only_fr": [
+    "34"
+   ],
+   "detail": "German 33; French 34",
+   "de": "Die KdK trägt die Bereitstellungskosten der IVK. Alle weiteren Kosten sind gemäss Art. 33 Abs. 5 von den Parteien zu tragen.",
+   "fr": "La CdC supporte les coûts de fonctionnement de la CIC. Tous les autres frais sont à la charge des parties, conformément à l'art. 34 al. 5.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/611.5",
+   "version_id": 1277
+  },
+  {
+   "id": "BI-0135cedbf9",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "611.5",
+   "act_title": "Rahmenvereinbarung für die interkantonale Zusammenarbeit mit Lastenausgleich",
+   "site": "Art. 31 Abs. 2",
+   "uid": "t-0--t-4--a-31--p-2",
+   "transitional": false,
+   "only_de": [
+    "17",
+    "20051"
+   ],
+   "only_fr": [
+    "17.06.2005"
+   ],
+   "detail": "German 17, 20051; French 17.06.2005",
+   "de": "Sie verpflichten sich, bei allen Streitigkeiten im Zusammenhang mit der interkantonalen Zusammenarbeit mit Lastenausgleich vor Erhebung einer Klage gemäss Artikel 120 Absatz 1 Buchstabe b des Bundesgerichtsgesetzes vom 17. Juni 20051 am nachstehend beschriebenen Streitbeilegungsverfahren teil-zunehmen.",
+   "fr": "Lors de tout différend en lien avec la collaboration intercantonale assortie d'une compensation des charges, les cantons s'engagent à participer à la procédure de règlement des différends, avant d'intenter une action au sens de l'art. 120 al. 1 let. b de la loi fédérale du 17 juin 2005 sur le Tribunal fédéral.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/611.5",
+   "version_id": 1277
+  },
+  {
+   "id": "BI-ae33529938",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "616.100",
+   "act_title": "Subventionsverordnung",
+   "site": "Art. 6 Abs. 2",
+   "uid": "t-0--a-6--p-2",
+   "transitional": false,
+   "only_de": [
+    "11.06.2013"
+   ],
+   "only_fr": [
+    "11.06.2003"
+   ],
+   "detail": "German 11.06.2013; French 11.06.2003",
+   "de": "Wenn Artikel 33 der Verordnung über das öffentliche Beschaffungswesen vom 11. Juni 2013 nicht eingehalten wurde, wird eine Kürzung um 20 Prozent vorgenommen.",
+   "fr": "Si l'article 33 de l'ordonnance sur les marchés publics du 11 juin 2003 n'a pas été respecté, il est opéré une réduction de 20 pour cent.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/616.100",
+   "version_id": 16891
+  },
+  {
+   "id": "BI-8f7520fbe0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 32",
+   "uid": "t-0--t-1--t-1‐1--t-1‐1‐2--a-32--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "13203.95101700",
+    "15200.65114400",
+    "17144.00127100",
+    "18929.05139800",
+    "20726.10152500",
+    "22535.65165200",
+    "24358.05177900",
+    "26193.20190600",
+    "28041.00203300",
+    "29901.50216000",
+    "31789.30228800",
+    "33675.30241500",
+    "35574.00254200"
+   ],
+   "only_fr": [
+    "101700",
+    "114400",
+    "127100",
+    "13203.95",
+    "139800",
+    "15200.65",
+    "152500",
+    "165200",
+    "17144",
+    "177900",
+    "18929.05",
+    "190600",
+    "203300",
+    "20726.1",
+    "216000",
+    "22535.65",
+    "228800",
+    "241500",
+    "24358.05",
+    "254200",
+    "26193.2",
+    "28041",
+    "29901.5",
+    "31789.3",
+    "33675.3",
+    "35574"
+   ],
+   "detail": "German 13203.95101700, 15200.65114400, 17144.00127100, 18929.05139800, 20726.10152500, 22535.65165200, 24358.05177900, 26193.20190600, 28041.00203300, 29901.50216000, 31789.30228800, 33675.30241500, 35574.00254200; French 101700, 114400, 127100, 13203.95, 139800, 15200.65, 152500, 165200, 17144, 177900, 18929.05, 190600, 203300, 20726.1, 216000, 22535.65, 228800, 241500, 24358.05, 254200, 26193.2, 28041, 29901.5, 31789.3, 33675.3, 35574",
+   "de": "Klassen Steuersatz in Prozent Steuerbetrag 500 bis 6'300 2.0000 126.00 6'400 bis 12'700 2.7992 355.50 12'800 bis 19'000 3.6915 701.40 19'100 bis 25'400 4.5982 1'167.95 25'500 bis 38'100 6.2978 2'399.45 38'200 bis 50'800 7.6975 3'910.35 50'900 bis 63'500 8.9974 5'713.35 63'600 bis 76'200 10.4963 7'998.20 76'300 bis 88'900 11.7962 10'486.80 89'000 bis 101'600 12.9960 13'203.95 101'700 bis 114'300 13.2989 15'200.65 114'400 bis 127'000 13.4992 17'144.00 127'100 bis 139'700 13.5498 18'929.05 139'800 bis 152'400 13.5998 20'726.10 152'500 bis 165'100 13.6497 22'535.65 165'200 bis 177'800 13.6997 24'3",
+   "fr": "Classes de revenu imposable Taux en pour cent Produit de l'impôt Fr. 500 à 6'300 2.0000 Fr. 126.00 Fr. 6'400 à 12'700 2.7992 Fr. 355.50 Fr. 12'800 à 19'000 3.6915 Fr. 701.40 Fr. 19'100 à 25'400 4.5982 Fr. 1'167.95 Fr. 25'500 à 38'100 6.2978 Fr. 2'399.45 Fr. 38'200 à 50'800 7.6975 Fr. 3'910.35 Fr. 50'900 à 63'500 8.9974 Fr. 5'713.35 Fr. 63'600 à 76'200 10.4963 Fr. 7'998.20 Fr. 76'300 à 88'900 11.7962 Fr. 10'486.80 Fr. 89'000 à 101'600 12.9960 Fr. 13'203.95 Fr. 101'700 à 114'300 13.2989 Fr. 15'200.65 Fr. 114'400 à 127'000 13.4992 Fr. 17'144.00 Fr. 127'100 à 139'700 13.5498 Fr. 18'929.05 Fr. 139'",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-9812303fc1",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 60",
+   "uid": "t-0--t-1--t-1‐1--t-1‐1‐5--a-60--p-1--l-1",
+   "transitional": false,
+   "only_de": [
+    "1.7170101000",
+    "1.9380201000",
+    "1100501000",
+    "1356601000",
+    "1624701000",
+    "1904801000",
+    "2.0600301000",
+    "2.1840401000",
+    "2.85",
+    "2196901000"
+   ],
+   "only_fr": [
+    "1.7",
+    "1.9",
+    "101000",
+    "1100",
+    "1356",
+    "1624",
+    "170",
+    "1904",
+    "2",
+    "2.1",
+    "2.8",
+    "201000",
+    "2196",
+    "301000",
+    "380",
+    "401000",
+    "501000",
+    "600",
+    "601000",
+    "701000",
+    "801000",
+    "840",
+    "901000"
+   ],
+   "detail": "German 1.7170101000, 1.9380201000, 1100501000, 1356601000, 1624701000, 1904801000, 2.0600301000, 2.1840401000, 2.85, 2196901000; French 1.7, 1.9, 101000, 1100, 1356, 1624, 170, 1904, 2, 2.1, 2.8, 201000, 2196, 301000, 380, 401000, 501000, 600, 601000, 701000, 801000, 840, 901000",
+   "de": "Klassen Steuersatz in Promille Steuer 1'000 bis 10'000 1.0 10 11'000 bis 20'000 1.2 24 21'000 bis 30'000 1.3 39 31'000 bis 50'000 1.5 75 51'000 bis 100'000 1.7 170 101'000 bis 200'000 1.9 380 201'000 bis 300'000 2.0 600 301'000 bis 400'000 2.1 840 401'000 bis 500'000 2.2 1'100 501'000 bis 600'000 2.26 1'356 601'000 bis 700'000 2.32 1'624 701'000 bis 800'000 2.38 1'904 801'000 bis 900'000 2.44 2'196 901'000 bis 1'000'000 2.5 2'500 1'001'000 bis 1'100'000 2,55 2'805 1'101'000 bis 1'200'000 2.6 3'120 1'201'000 bis 1'300'000 2.65 3'445 1'301'000 bis 1'400'000 2.7 3'780 1'401'000 bis 1'500'000 2.75",
+   "fr": "Classes de fortune imposable Taux en pour mille Produit de l'impôt Fr. 1'000 à 10'000 1.0 Fr. 10 Fr. 11'000 à 20'000 1.2 Fr. 24 Fr. 21'000 à 30'000 1.3 Fr. 39 Fr. 31'000 à 50'000 1.5 Fr. 75 Fr. 51'000 à 100'000 1.7 Fr. 170 Fr. 101'000 à 200'000 1.9 Fr. 380 Fr. 201'000 à 300'000 2.0 Fr. 600 Fr. 301'000 à 400'000 2.1 Fr. 840 Fr. 401'000 à 500'000 2.2 Fr. 1'100 Fr. 501'000 à 600'000 2.26 Fr. 1'356 Fr. 601'000 à 700'000 2.32 Fr. 1'624 Fr. 701'000 à 800'000 2.38 Fr. 1'904 Fr. 801'000 à 900'000 2.44 Fr. 2'196 Fr. 901'000 à 1'000'000 2.5 Fr. 2'500 Fr. 1'001'000 à 1'100'000 2.55 Fr. 2'805 Fr. 1'101'00",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-3a2e443bf6",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 77 Abs. 3",
+   "uid": "t-0--t-1--t-1‐2--t-1‐2‐1--a-77--p-3",
+   "transitional": false,
+   "only_de": [
+    "74"
+   ],
+   "only_fr": [
+    "73"
+   ],
+   "detail": "German 74; French 73",
+   "de": "Eine Steuerpflicht aufgrund wirtschaftlicher Zugehörigkeit im Sinne von Artikel 74 in einem anderen Kanton als demjenigen des Sitzes oder der tatsächlichen Verwaltung besteht für die gesamte Steuerperiode, auch wenn sie während der Steuerperiode begründet, verändert oder aufgehoben wird. *",
+   "fr": "L'assujettissement à raison du rattachement économique, fondé sur l'article 73, dans un autre canton que celui du siège ou de l'administration effective, vaut pour la période fiscale entière même s'il est créé, modifié ou supprimé au cours de celle-ci. *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-d814f8daa1",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 88a",
+   "uid": "t-0--t-1--t-1‐2--t-1‐2‐2--a-88a--p-2--l-e‐",
+   "transitional": false,
+   "only_de": [
+    "29.04.1998"
+   ],
+   "only_fr": [
+    "28.04.1998"
+   ],
+   "detail": "German 29.04.1998; French 28.04.1998",
+   "de": "e) Berichte, für die gestützt auf Ausführungsbestimmungen zum Landwirtschaftsgesetz vom 29. April 1998 ein Berichtschutz besteht;",
+   "fr": "e) les rapports protégés en vertu d’une disposition d’exécution de la loi sur l’agriculture du 28 avril 1998;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-0f219ca945",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 158 Abs. 3",
+   "uid": "t-0--t-1--t-1‐6--t-1‐6‐7--a-158--p-3",
+   "transitional": false,
+   "only_de": [
+    "203"
+   ],
+   "only_fr": [
+    "203s"
+   ],
+   "detail": "German 203; French 203s",
+   "de": "Bei Selbstanzeige im Sinne der Artikel 203 ff. wird die Nachsteuer ohne Zinsen eingefordert. *",
+   "fr": "Le rappel d'impôt est perçu sans intérêts en cas de dénonciation spontanée au sens des articles 203ss. *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-529436ccd4",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 206 Abs. 4",
+   "uid": "t-0--t-4--a-206--p-4",
+   "transitional": false,
+   "only_de": [
+    "13"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 13; French 3",
+   "de": "Bei Körperschaften und Anstalten des ausländischen Rechts und bei ausländischen Personengesamtheiten ohne juristische Persönlichkeit gelten die Absätze 13 sinngemäss. *",
+   "fr": "Les alinéas 1 à 3 s'appliquent par analogie aux collectivités et établissements de droit étranger et aux communautés de personnes étrangères sans personnalité juridique. *",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-eabe5a013b",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "642.1",
+   "act_title": "Steuergesetz",
+   "site": "Art. 251 Abs. 1",
+   "uid": "t-0--t-7--a-251--p-1",
+   "transitional": true,
+   "only_de": [
+    "249"
+   ],
+   "only_fr": [
+    "248"
+   ],
+   "detail": "German 249; French 248",
+   "de": "Der Steuerpflichtige muss im Jahre 2003 eine vereinfachte Steuererklärung einreichen und diese gemäss dem alten System der zweijährigen Pränumerandobesteuerung ausfüllen. Damit wird insbesondere bezweckt, die ausserordentlichen Einkünfte und die ausserordentlichen Aufwendungen gemäss den Artikeln 247 Absatz 2 und 249 Absatz 2 zu bestimmen, die Rückforderung der Verrechnungssteuer zu beantragen, für die Selbständigerwerbenden und Personen ohne Erwerbstätigkeit die Meldungen an die AHV zu erstatten und Zwischenveranlagungsfälle aufzuzeigen.",
+   "fr": "Le contribuable doit déposer en 2003 une formule de déclaration d'impôts simplifiée, remplie conformément à l'ancien système d'imposition bisannuel praenumerando. Elle a pour but en particulier de déterminer les revenus et les charges extraordinaires des articles 247 alinéa 2 et 248 alinéa 2, de demander le remboursement de l'impôt anticipé, de procéder aux communications AVS pour les indépendants et pour les personnes sans activité lucrative et de déceler les cas de taxation intermédiaire.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
+   "version_id": 19582
+  },
+  {
+   "id": "BI-76a2fea2a0",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "642.109",
+   "act_title": "Beschluss betreffend die Entschädigungen an die Mitglieder der kantonalen Kommission für Katasterschatzungen und der kantonalen Expertenkommission",
+   "site": "Art. 3 Abs. 1",
+   "uid": "t-0--a-3--p-1",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "500"
+   ],
+   "detail": "only the French text has 500",
+   "de": "Die Entschädigungen werden anhand einer Abrechnung der kantonalen Steuerverwaltung ausbezahlt.",
+   "fr": "La participation minimale de l'employeur se monte à 500 francs par mois pour une activité à plein temps.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/642.109",
+   "version_id": 535
+  },
+  {
+   "id": "BI-e257c63db4",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "643.1",
+   "act_title": "Gesetz über die Handänderungssteuer",
+   "site": "Art. 14 Abs. 2",
+   "uid": "t-0--t-5--a-14--p-2",
+   "transitional": false,
+   "only_de": [
+    "100"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 100",
+   "de": "Jeder Wert wird auf 100 Franken aufgerundet.",
+   "fr": "Chaque valeur est arrondie à la centaine de francs supérieure.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/643.1",
+   "version_id": 523
+  },
+  {
+   "id": "BI-6c19125d9d",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "643.1",
+   "act_title": "Gesetz über die Handänderungssteuer",
+   "site": "Art. 16 Abs. 2",
+   "uid": "t-0--t-5--a-16--p-2",
+   "transitional": false,
+   "only_de": [
+    "100"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 100",
+   "de": "Jeder Wert wird auf 100 Franken aufgerundet.",
+   "fr": "Chaque valeur est arrondie à la centaine de francs supérieure.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/643.1",
+   "version_id": 523
+  },
+  {
+   "id": "BI-19c4fabc72",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "645.100",
+   "act_title": "Reglement betreffend die Katastertaxen",
+   "site": "Art. 42 Abs. 4",
+   "uid": "t-0--t-4--a-42--p-4",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "50",
+    "50"
+   ],
+   "detail": "only the French text has 50",
+   "de": "Die Kosten der Experten werden vom Staate und den interessierten Gemeinden je zur Hälfte getragen.",
+   "fr": "Les frais des experts seront supportés pour 50 pour cent par l'Etat et pour 50 pour cent par les communes intéressées.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/645.100",
+   "version_id": 1517
+  },
+  {
+   "id": "BI-ef0ac1f48a",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "701.6",
+   "act_title": "Gesetz über die Erhebung von Grundeigentümerbeiträgen an die Erschliessungskosten und an weitere öffentliche Werke",
+   "site": "Art. 3",
+   "uid": "t-0--t-1--a-3--p-1--l-d‐",
+   "transitional": false,
+   "only_de": [
+    "985"
+   ],
+   "only_fr": [
+    "01.02.1985"
+   ],
+   "detail": "German 985; French 01.02.1985",
+   "de": "d) Forstgesetz vom 1. Februar l985 an die Kosten der Waldverbesserungen (Art. 34);",
+   "fr": "d) la loi forestière du 1 er février 1985, aux frais d'améliorations forestières (art. 34);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/701.6",
+   "version_id": 4481
+  },
+  {
+   "id": "BI-8eb20d45dd",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "710.1",
+   "act_title": "Enteignungsgesetz",
+   "site": "Art. 72",
+   "uid": "t-0--t-10--a-72--p-1--l-1‐",
+   "transitional": true,
+   "only_de": [
+    "1887"
+   ],
+   "only_fr": [
+    "01.12.1887"
+   ],
+   "detail": "German 1887; French 01.12.1887",
+   "de": "1. das Gesetz betreffend Expropriation zum Zwecke öffentlichen Nutzens vom Christmonat 1887;",
+   "fr": "1. la loi concernant les expropriations pour cause d'utilité publique du 1 er décembre 1887;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/710.1",
+   "version_id": 469
+  },
+  {
+   "id": "BI-c5525a284f",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "721.8",
+   "act_title": "Gesetz über die Nutzbarmachung der Wasserkräfte",
+   "site": "Art. 59d Abs. 1",
+   "uid": "t-0--t-2--t-2‐3--a-59d--p-1",
+   "transitional": false,
+   "only_de": [
+    "2",
+    "59c"
+   ],
+   "only_fr": [
+    "59b"
+   ],
+   "detail": "German 2, 59c; French 59b",
+   "de": "Das Vorkaufsrecht des Kantons gilt zu dem mit einem Dritten vereinbarten Kaufpreis, unter Berücksichtigung von Artikel 59c Absatz 2 und ohne die zusätzliche Pflicht, auch allfällige weitere, mit dem Dritten vereinbarte Vertragsmodalitäten erfüllen zu müssen.",
+   "fr": "Sous réserve du pourcentage maximum mentionné à l’article 59b alinéa 1, le droit de préemption s’exerce au prix de vente convenu avec le tiers acquéreur et sans l’obligation supplémentaire de respecter d’autres modalités contractuelles éventuelles convenues avec ce tiers.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/721.8",
+   "version_id": 19325
+  },
+  {
+   "id": "BI-f068d11715",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "721.8",
+   "act_title": "Gesetz über die Nutzbarmachung der Wasserkräfte",
+   "site": "Art. 59e Abs. 1",
+   "uid": "t-0--t-2--t-2‐3--a-59e--p-1",
+   "transitional": false,
+   "only_de": [
+    "59c"
+   ],
+   "only_fr": [
+    "59d"
+   ],
+   "detail": "German 59c; French 59d",
+   "de": "Der Kanton verkauft der Walliser Elektrizitätsgesellschaft AG (nachstehend: WEG) die aufgrund der Artikel 59a bis 59c erworbenen Beteiligungen beziehungsweise Energiebezugsrechte zu Marktbedingungen.",
+   "fr": "Le canton vend à la société Forces Motrices Valaisannes (ci-après: FMV), aux conditions du marché, les droits de participation ou de prélèvement d’énergie acquis en vertu des articles 59a à 59d.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/721.8",
+   "version_id": 19325
+  },
+  {
+   "id": "BI-3ccb549f98",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "721.8",
+   "act_title": "Gesetz über die Nutzbarmachung der Wasserkräfte",
+   "site": "Art. 68 Abs. 1",
+   "uid": "t-0--t-2--t-2‐4--a-68--p-1",
+   "transitional": false,
+   "only_de": [
+    "0.0.15"
+   ],
+   "only_fr": [
+    "0.15"
+   ],
+   "detail": "German 0.0.15; French 0.15",
+   "de": "Die Gemeinwesen sind ermächtigt, für den Betrieb von Pumpwerken auf ihren Territorien eine Pumpwerkabgabe von 0.15 Rappen pro aufgewendete Kilowattstunde Pumpenergie, mindestens jedoch zwei Franken pro Kilowatt für Werke mit 50 und mehr Megawatt installierte Pumpenleistung und 0.50 Franken pro Kilowatt für kleinere Pumpwerke zu erheben.",
+   "fr": "Les communautés sont autorisées à prélever, pour l'exploitation d'installations de pompage sur leurs territoires, une taxe de pompage-turbinage de 0.15 centime par kilowattheure employé d'énergie de pompage, mais au moins de 2 francs par kilowatt pour les installations dont la puissance des pompes est supérieure à 50 mégawatts ou de 0.50 franc par kilowatt pour les installations de pompage plus petites.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/721.8",
+   "version_id": 19325
+  },
+  {
+   "id": "BI-207e43452e",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "725.1",
+   "act_title": "Strassengesetz",
+   "site": "Art. 221 Abs. 1",
+   "uid": "t-0--t-3--t-3‐2--t-3‐2‐6--a-221--p-1",
+   "transitional": false,
+   "only_de": [
+    "216"
+   ],
+   "only_fr": [
+    "217"
+   ],
+   "detail": "German 216; French 217",
+   "de": "Eigentümer von Gebäuden und Anlagen, die nicht aufgrund der Artikel 215 und 216 zur Anlegung von Abstellplätzen und Zufahrten herangezogen werden können und zur Schaffung eines gemeinsamen Abstellplatzes gemäss Artikel 220 verpflichtet sind, können nach Massgabe des ihnen daraus erwachsenden Vorteils zu Beiträgen für die Schaffung öffentlicher Parkplätze oder öffentlicher Garagen in ihrem Quartier aufgerufen werden.",
+   "fr": "Les propriétaires de bâtiments ou d'installations, qui ne peuvent être astreints à aménager des places de stationnement et des voies de circulation en conformité des articles 215 et 217 et ne sont pas appelés à contribuer à la création d'une place de stationnement commune dans le sens de l'article 220, peuvent être appelés à contribuer aux frais d'aménagement de moyens de parcage ou de garage publics dans le quartier, à raison des avantages qu'ils en retirent.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/725.1",
+   "version_id": 18028
+  },
+  {
+   "id": "BI-85a43468f0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "725.1",
+   "act_title": "Strassengesetz",
+   "site": "Art. 245",
+   "uid": "t-0--t-5--a-245--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "188"
+   ],
+   "only_fr": [
+    "01.12.1887"
+   ],
+   "detail": "German 188; French 01.12.1887",
+   "de": "a) Artikel 5 des Gesetzes betreffend Expropriation zum Zwecke öffentlichen Nutzens vom 1. Dezember 188 wird geändert;",
+   "fr": "a) l'article 5 de la loi concernant les expropriations pour cause d'utilité du 1 er décembre 1887 est modifié;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/725.1",
+   "version_id": 18028
+  },
+  {
+   "id": "BI-063a40eb14",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "725.1",
+   "act_title": "Strassengesetz",
+   "site": "Art. 20 Abs. 6",
+   "uid": "t-0--t-1--t-1‐2--a-20--p-6",
+   "transitional": false,
+   "only_de": [
+    "30"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 30",
+   "de": "Die Einspracheentscheide des zuständigen Departementes und des Gemeinderates können innert 30 Tagen seit ihrer Zustellung mit Beschwerde an den Staatsrat weitergezogen werden, der endgültig entscheidet.",
+   "fr": "Les décisions du département compétent et celles du conseil municipal sur les oppositions peuvent faire l'objet d'un recours au Conseil d'Etat qui statue de manière définitive.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/725.1",
+   "version_id": 18028
+  },
+  {
+   "id": "BI-860c6918b0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "725.109",
+   "act_title": "Reglement über die Gebühren für den Sondergebrauch des öffentlichen Eigentums auf kantonalen Verkehrswegen, an der Rhone und am Genfersee",
+   "site": "Art. 3",
+   "uid": "t-0--a-3--p-4--l-l‐",
+   "transitional": false,
+   "only_de": [
+    "30000"
+   ],
+   "only_fr": [
+    "000",
+    "30"
+   ],
+   "detail": "German 30000; French 000, 30",
+   "de": "l) Nutzung des Wasserabflusses bis zu 30'000 l/Min. 0,10 Franken/l pro Min. (Ausbauwassermenge)",
+   "fr": "l) utilisation de l'eau débit jusqu'à 30'000l/min 0,10 francs/l par min (débit équipé)",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/725.109",
+   "version_id": 22427
+  },
+  {
+   "id": "BI-556b249b5d",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "725.109",
+   "act_title": "Reglement über die Gebühren für den Sondergebrauch des öffentlichen Eigentums auf kantonalen Verkehrswegen, an der Rhone und am Genfersee",
+   "site": "Art. 3",
+   "uid": "t-0--a-3--p-4--l-n‐",
+   "transitional": false,
+   "only_de": [
+    "5"
+   ],
+   "only_fr": [
+    "4"
+   ],
+   "detail": "German 5; French 4",
+   "de": "n) Einstiegs- und Kabelzugschächte sowie alle Schächte an beiden Enden einer Rohrleitung 5 Franken/m²",
+   "fr": "n) chambre et regard de tirage pour câbles, ainsi que toute cellule située de part et d'autre d'une conduite 4 francs/m²",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/725.109",
+   "version_id": 22427
+  },
+  {
+   "id": "BI-487fc19fbe",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "725.111",
+   "act_title": "Beschluss betreffend die Erstellung und Einrichtung von Benzin-Tankstellen, Verkaufsständen und Auslagen längs der öffentlichen Strassen",
+   "site": "Art. 8 Abs. 1",
+   "uid": "t-0--t-2--a-8--p-1",
+   "transitional": false,
+   "only_de": [
+    "263"
+   ],
+   "only_fr": [
+    "363"
+   ],
+   "detail": "German 263; French 363",
+   "de": "Auf die Verkaufsstände und Auslagen muss durch ein Vorsignal aufmerksam gemacht werden, welches in einer Entfernung von 150 bis 250 Metern auf der gleichen Strassenseite aufzustellen ist. Die Masse dieses Signals entsprechen denjenigen für \"Camping\" (Nr. 263 der Verordnung über die Strassensignalisation). Auf dem obern Teil des Signals steht das Zeichen für \"Früchte\". Ein zusätzliches Schild (Nr. 385) hat die Entfernung bis zur Anlage anzugeben. Bei der Anlage selbst kann eine Reklametafel aufgestellt werden, deren Form und Ausmasse zugleich mit der Anlage genehmigt werden muss.",
+   "fr": "Les kiosques et étalages seront annoncés par un signal avancé, placé à une distance de 150 à 250 mètres, du côté de la route où se trouve l'installation. Les dimensions de ce signal correspondront à celles de signaux de camping (No 363 de l'ordonnance sur la signalisation routière). Le symbole \"fruits\" figurera dans la partie supérieure du signal. Une plaque complémentaire (No 385) indiquera la distance de l'installation. A la hauteur de celle-ci, un panneau-réclame dont la forme et les dimensions devront être approuvées en même temps que la construction pourra être placé.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/725.111",
+   "version_id": 433
+  },
+  {
+   "id": "BI-2b95e948b0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "726.1-1",
+   "act_title": "Interkantonale Vereinbarung über das öffentliche Beschaffungswesen",
+   "site": "Art. 59 Abs. 1",
+   "uid": "t-0--t-8--a-59--p-1",
+   "transitional": false,
+   "only_de": [
+    "58"
+   ],
+   "only_fr": [
+    "60"
+   ],
+   "detail": "German 58; French 60",
+   "de": "Hat die Beschwerdeinstanz über ein Revisionsgesuch zu entscheiden, so gilt Artikel 58 Absatz 2 sinngemäss.",
+   "fr": "Lorsque l’autorité de recours est appelée à statuer sur une demande de révision, l’article 60 alinéa 2 est applicable par analogie.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/726.1-1",
+   "version_id": 24338
+  },
+  {
+   "id": "BI-2d0a1e8257",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "740.1",
+   "act_title": "Gesetz über den öffentlichen Verkehr und den Alltagslangsamverkehr",
+   "site": "Art. 21",
+   "uid": "t-0--t-2--t-2‐2--a-21--p-3--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 2",
+   "de": "b) die Dienststelle muss die Leistungen des vorgelegten Angebotskonzepts unter Berücksichtigung der alle 2 Jahre von ihr herausgegebenen Richtlinien validieren, und",
+   "fr": "b) le service doit valider les prestations du projet d’offre soumis en tenant compte des directives biannuelles pour la commande de l’offre édictées par ledit service, et",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/740.1",
+   "version_id": 15029
+  },
+  {
+   "id": "BI-1590c276d6",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "740.1",
+   "act_title": "Gesetz über den öffentlichen Verkehr und den Alltagslangsamverkehr",
+   "site": "Art. 21",
+   "uid": "t-0--t-2--t-2‐2--a-21--p-3--l-c‐",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 2",
+   "de": "c) der Konzessionsinhaber muss die Planrechnungen innert der Frist präsentieren, die in den alle 2 Jahre herausgegebenen Richtlinien des Bundes zur Bestellung des Angebots im Regionalverkehr festgesetzt wird.",
+   "fr": "c) le détenteur de la concession doit présenter les comptes prévisionnels dans le délai fixé dans les directives biannuelles édictées par la Confédération pour la commande de l’offre du trafic régional.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/740.1",
+   "version_id": 15029
+  },
+  {
+   "id": "BI-d752855dd9",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "740.1",
+   "act_title": "Gesetz über den öffentlichen Verkehr und den Alltagslangsamverkehr",
+   "site": "Art. 32",
+   "uid": "t-0--t-5--t-5‐1--a-32--p-1--l-f‐",
+   "transitional": false,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 2",
+   "de": "f) sie gibt alle 2 Jahre Richtlinien für die Bestellung des Angebots im Agglomerations- und Ortsverkehr heraus;",
+   "fr": "f) il édicte les directives biannuelles pour la commande de l’offre de trafic d’agglomération et urbain;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/740.1",
+   "version_id": 15029
+  },
+  {
+   "id": "BI-c208cb31bc",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "741.104",
+   "act_title": "Reglement über den Tarif der Gebühren und Kosten im Bereich der Zulassung von Personen und Fahrzeugen zum Strassenverkehr",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--a-5--p-1--l-f‐",
+   "transitional": false,
+   "only_de": [
+    "3"
+   ],
+   "only_fr": [
+    "4"
+   ],
+   "detail": "German 3; French 4",
+   "de": "f) Kontrolle, für die 3 Werktage vor dem abgemachten Datum keine Abmeldung erfolgte: Gebühr der vorgesehenen Kontrolle;",
+   "fr": "f) contrôle non décommandé 4 jours ouvrables avant le jour fixé: émolument identique à celui prévu pour le contrôle;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/741.104",
+   "version_id": 20347
+  },
+  {
+   "id": "BI-d880ef1075",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "747.2",
+   "act_title": "Gesetz betreffend die Anwendung des Bundesgesetzes über die Binnenschiffahrt und das Abkommen zwischen dem Schweizerischen Bundesrat und der Regierung der Französischen Republik betreffend die Schiffahrt auf dem Genfersee",
+   "site": "Art. 16 Abs. 1",
+   "uid": "t-0--t-4--a-16--p-1",
+   "transitional": true,
+   "only_de": [
+    "16.05.1960"
+   ],
+   "only_fr": [
+    "16.05.1968"
+   ],
+   "detail": "German 16.05.1960; French 16.05.1968",
+   "de": "Alle diesem Gesetz widersprechenden Bestimmungen sind aufgehoben insbesondere das interkantonale Reglement betreffend die Schiffahrtspolizei vom 16. Mai 1960.",
+   "fr": "Toutes les dispositions contraires à la présente loi, en particulier le règlement intercantonal concernant la police de la navigation du 16 mai 1968, sont abrogées.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/747.2",
+   "version_id": 383
+  },
+  {
+   "id": "BI-4df82cf7b9",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "747.204",
+   "act_title": "Reglement über den Tarif der Gebühren und Kosten in der Binnenschifffahrt",
+   "site": "Art. 9 Abs. 2",
+   "uid": "t-0--t-4--a-9--p-2",
+   "transitional": true,
+   "only_de": [
+    "2016"
+   ],
+   "only_fr": [
+    "01.07.2016"
+   ],
+   "detail": "German 2016; French 01.07.2016",
+   "de": "Das vorliegende Reglement wird im Amtsblatt veröffentlicht und tritt am 1. Juli.2016 in Kraft.",
+   "fr": "Le présent règlement sera publié au Bulletin officiel pour entrer en vigueur le 1 er juillet 2016.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/747.204",
+   "version_id": 379
+  },
+  {
+   "id": "BI-bca104eea0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "748.100",
+   "act_title": "Ausführungsreglement zum Bundesgesetz über die Luftfahrt",
+   "site": "Art. 2",
+   "uid": "t-0--a-2--p-1--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "68"
+   ],
+   "only_fr": [
+    "67"
+   ],
+   "detail": "German 68; French 67",
+   "de": "b) zur Entgegennahme von Bauvorhaben, die ein Flughindernis darstellen (Art. 68 VO zum LG);",
+   "fr": "b) donner son avis sur les projets d'ouvrages constituant des obstacles au vol (art. 67 O. LN);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/748.100",
+   "version_id": 377
+  },
+  {
+   "id": "BI-4db5c3be3b",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "800.102",
+   "act_title": "Verordnung über die Ombudsstelle für das Gesundheitswesen und die sozialen Institutionen",
+   "site": "Art. 8 Abs. 5",
+   "uid": "t-0--t-3--a-8--p-5",
+   "transitional": false,
+   "only_de": [
+    "6"
+   ],
+   "only_fr": [
+    "4"
+   ],
+   "detail": "German 6; French 4",
+   "de": "Analog gelten die Absätze 2 bis 4 von Artikel 6.",
+   "fr": "Les alinéas 2 à 4 de l'article 4 s'appliquent par analogie.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/800.102",
+   "version_id": 11432
+  },
+  {
+   "id": "BI-10814caf6f",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "800.104",
+   "act_title": "Beschluss betreffend die beim Vollzug des Gesundheitsgesetzes anfallenden Kosten",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--t-2‐2--a-5--p-1--l-g‐--sl-4‐",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "500"
+   ],
+   "detail": "only the French text has 500",
+   "de": "4. Inspektion Fr. 1'000",
+   "fr": "4. inspection Fr. 500 à 1'000",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/800.104",
+   "version_id": 19200
+  },
+  {
+   "id": "BI-0f0e49ec31",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "800.104",
+   "act_title": "Beschluss betreffend die beim Vollzug des Gesundheitsgesetzes anfallenden Kosten",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--t-2‐2--a-5--p-1--l-h‐--sl-4‐",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "500"
+   ],
+   "detail": "only the French text has 500",
+   "de": "4. Inspektion Fr. 1'000",
+   "fr": "4. inspection Fr. 500 à 1'000",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/800.104",
+   "version_id": 19200
+  },
+  {
+   "id": "BI-1ae5915ec1",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "810.800",
+   "act_title": "Verordnung über die Organisation des sanitätsdienstlichen Rettungswesens",
+   "site": "Art. T1-1 Abs. 1",
+   "uid": "t-0--t-T1--a-T1‐1--p-1",
+   "transitional": true,
+   "only_de": [
+    "17.03.1996"
+   ],
+   "only_fr": [
+    "27.03.1996"
+   ],
+   "detail": "German 17.03.1996; French 27.03.1996",
+   "de": "Die Arbeitsverhältnisse der Angestellten der Kantonalen Dachorganisation des Rettungswesens (nachstehend: der Verein) im Sinne von Artikel 6 des Gesetzes (Version vom 17. März 1996) und Artikel 5 der Verordnung über die Organisation des Rettungswesens vom 20. November 1996 werden ab dem 1. Januar 2017 auf die neue Einheit KWRO übertragen.",
+   "fr": "Les rapports de travail du personnel de l'Organisation cantonale faîtière des secours (ci-après: l'association) au sens des articles 6 de la loi (version du 27 mars 1996) et 5 de l'ordonnance sur l'organisation des secours du 20 novembre 1996 sont transférés à la nouvelle entité OCVS dès le 1 er janvier 2017.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/810.800",
+   "version_id": 19130
+  },
+  {
+   "id": "BI-a07038df6e",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "813.200",
+   "act_title": "Anwendungsreglement zur interkantonalen Vereinbarung über das Spital Riviera-Chablais Waadt-Wallis betreffend den Betrieb des Spitals vom 17. Dezember 2008",
+   "site": "Art. 25 Abs. 1",
+   "uid": "t-0--t-8--a-25--p-1",
+   "transitional": true,
+   "only_de": [
+    "15.09.2008"
+   ],
+   "only_fr": [
+    "15.09.2010"
+   ],
+   "detail": "German 15.09.2008; French 15.09.2010",
+   "de": "Der Anwendungsbeschluss vom 15. September 2008 zur interkantonalen Vereinbarung über das Spital Riviera-Chablais Waadt-Wallis vom 17. Dezember 2008 wird aufgehoben.",
+   "fr": "L'arrêté d'application du 15 septembre 2010 de la Convention intercantonale sur l'Hôpital Riviera-Chablais, Vaud-Valais du 17 décembre 2008 est abrogé.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/813.200",
+   "version_id": 21384
+  },
+  {
+   "id": "BI-cceee7723b",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "814.100",
+   "act_title": "Reglement über die Umweltverträglichkeitsprüfung",
+   "site": "Art. 12 Abs. 1",
+   "uid": "t-0--t-2--t-2‐4--a-12--p-1",
+   "transitional": false,
+   "only_de": [
+    "4"
+   ],
+   "only_fr": [
+    "14"
+   ],
+   "detail": "German 4; French 14",
+   "de": "Bevor die zuständige Behörde einen Entscheid über eine Anlage fällt, die im Anhang zu diesem Reglement mit einem Sternchen gekennzeichnet ist, verlangt sie vom BAFU die summarische Stellungnahme nach Artiekl 12 Absatz 3 UVPV und stellt ihm die Dokumente gemäss Artikel 4 Absatz 4 UVPV zur Verfügung.",
+   "fr": "Avant de rendre une décision concernant les installations figurant dans l'annexe du présent règlement et marquées d’un astérisque, l'autorité compétente requiert l'évaluation sommaire de l'OFEV conformément à l'article 12 alinéa 3 OEIE, en lui remettant les documents prévus à l'article 14 alinéa 4 OEIE.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/814.100",
+   "version_id": 18148
+  },
+  {
+   "id": "BI-6495089d85",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "814.100",
+   "act_title": "Reglement über die Umweltverträglichkeitsprüfung",
+   "site": "Art. 12 Abs. 2",
+   "uid": "t-0--t-2--t-2‐4--a-12--p-2",
+   "transitional": false,
+   "only_de": [
+    "4"
+   ],
+   "only_fr": [
+    "14"
+   ],
+   "detail": "German 4; French 14",
+   "de": "In analoger Weise stellt die zuständige Behörde die Dokumente gemäss Artikel 4 Absatz 4 UVPV zur Verfügung:",
+   "fr": "Par analogie, l’autorité compétente remet les documents prévus à l'article 14 alinéa 4 OEIE:",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/814.100",
+   "version_id": 18148
+  },
+  {
+   "id": "BI-8585ea4b6e",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "814.206",
+   "act_title": "Beschluss betreffend die Kies- und Sandausbeutung",
+   "site": "Art. 2",
+   "uid": "t-0--a-2--p-1--l-c‐",
+   "transitional": false,
+   "only_de": [
+    "88"
+   ],
+   "only_fr": [
+    "78"
+   ],
+   "detail": "German 88; French 78",
+   "de": "c) des Strassengesetzes vom 1. Februar 1933 (Art. 76, 77 und 88);",
+   "fr": "c) de la loi sur les routes du 1 er février 1933 (art. 76, 77 et 78);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/814.206",
+   "version_id": 271
+  },
+  {
+   "id": "BI-17cfa188a0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "817.1",
+   "act_title": "Gesetz betreffend die Anwendung des Bundesgesetzes über Lebensmittel und Gebrauchsgegenstände",
+   "site": "Art. 4 Abs. 3",
+   "uid": "t-0--t-2--a-4--p-3",
+   "transitional": false,
+   "only_de": [
+    "3"
+   ],
+   "only_fr": [
+    "2"
+   ],
+   "detail": "German 3; French 2",
+   "de": "Er versieht in seinem Tätigkeitsbereich die Aufgaben von Artikel 3 Absatz 3.",
+   "fr": "Il assume dans son domaine les tâches énumérées à l'article 3 al. 2.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/817.1",
+   "version_id": 12462
+  },
+  {
+   "id": "BI-76967db3b5",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "822.1",
+   "act_title": "Kantonales Arbeitsgesetz",
+   "site": "Art. 33",
+   "uid": "t-0--t-5--a-33--p-1--l-a‐",
+   "transitional": false,
+   "only_de": [
+    "360d"
+   ],
+   "only_fr": [
+    "360e"
+   ],
+   "detail": "German 360d; French 360e",
+   "de": "a) den zehnten Titel des OR (Arbeitsvertrag), insbesondere auf die Artikel 357b und 360d OR (Feststellungsklage);",
+   "fr": "a) au titre dixième du CO (contrat de travail), notamment aux articles 357b CO et 360e CO (actions en constatation de droit);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/822.1",
+   "version_id": 18753
+  },
+  {
+   "id": "BI-253bfa0cfe",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "822.103",
+   "act_title": "Beschluss betreffend die Entschädigungen an die Mitglieder des Arbeitsgerichtes und der Kantonalen Schlichtungskommission für Streitigkeiten nach dem Bundesgesetz über die Gleichstellung",
+   "site": "Art. 5 Abs. 1",
+   "uid": "t-0--a-5--p-1",
+   "transitional": false,
+   "only_de": [
+    "18.02.2011"
+   ],
+   "only_fr": [
+    "18.02.2009"
+   ],
+   "detail": "German 18.02.2011; French 18.02.2009",
+   "de": "Der Beschluss betreffend die Entschädigungen an die Mitglieder des Arbeitsgerichtes vom 18. Februar 2011 wird aufgehoben.",
+   "fr": "L'arrêté fixant les indemnités dues aux membres du Tribunal du travail du 18 février 2009 est abrogé.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/822.103",
+   "version_id": 6100
+  },
+  {
+   "id": "BI-8d2ee20bda",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "822.20",
+   "act_title": "Gesetz betreffend die Ladenöffnung",
+   "site": "Art. 3 Abs. 1",
+   "uid": "t-0--t-1--a-3--p-1",
+   "transitional": false,
+   "only_de": [
+    "18:30"
+   ],
+   "only_fr": [
+    "18",
+    "30"
+   ],
+   "detail": "German 18:30; French 18, 30",
+   "de": "Die Läden können von Montag bis Freitag bis 18.30 Uhr geöffnet bleiben.",
+   "fr": "Les magasins peuvent être ouverts du lundi au vendredi jusqu'à 18 heures 30.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/822.20",
+   "version_id": 3316
+  },
+  {
+   "id": "BI-bc63e17153",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "822.20",
+   "act_title": "Gesetz betreffend die Ladenöffnung",
+   "site": "Art. 6 Abs. 1",
+   "uid": "t-0--t-2--a-6--p-1",
+   "transitional": false,
+   "only_de": [
+    "18:30"
+   ],
+   "only_fr": [
+    "18",
+    "30"
+   ],
+   "detail": "German 18:30; French 18, 30",
+   "de": "Bäckereien, Konditoreien, Molkereien, Blumengeschäfte, Kioske, Tabak- und Zeitungsläden können an Sonn- und Feiertagen bis 18.30 Uhr geöffnet sein, unter Vorbehalt dass sie nicht Teil eines Einkaufszentrums bilden.",
+   "fr": "Les boulangeries, pâtisseries, confiseries, laiteries, magasins de fleurs, kiosques, magasins de tabac et de journaux peuvent être ouverts jusqu'à 18 heures 30 les dimanches et les jours fériés, pour autant qu'ils ne fassent pas partie de centres commerciaux.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/822.20",
+   "version_id": 3316
+  },
+  {
+   "id": "BI-2db9826f67",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "831.305",
+   "act_title": "Reglement über die Vergütung von Krankheits- und Behinderungskosten bei den Ergänzungsleistungen",
+   "site": "Art. A1-1",
+   "uid": "t-0--t-A1--t-A1‐1--a-A1‐1--p-5--l-d‐‐‐",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "200"
+   ],
+   "detail": "only the French text has 200",
+   "de": "d)** Steuergeräte zur selbständigen Bedienung des Telefons sofern ein schwerstgelähmter Versicherter, der nicht in einem Spital oder einer spezialisierten Institution für Chronischkranke untergebracht ist, nur durch diese Vorrichtung mit der Umwelt in Kontakt treten kann.",
+   "fr": "d)** appareils d'écoute pour supports sonores permettant aux aveugles et aux personnes gravement handicapées de la vue d'écouter des textes enregistrés sur supports sonores. La contribution maximale s'élève à 200 francs.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/831.305",
+   "version_id": 10083
+  },
+  {
+   "id": "BI-27daba429b",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "832.001",
+   "act_title": "Ausführungsverordnung über die Beschränkung der Zulassung von Ärzten zur Abrechnung zu Lasten der obligatorischen Krankenpflegeversicherung",
+   "site": "Art. 1 Abs. 1",
+   "uid": "t-0--t-1--a-1--p-1",
+   "transitional": false,
+   "only_de": [
+    "55"
+   ],
+   "only_fr": [
+    "55a"
+   ],
+   "detail": "German 55; French 55a",
+   "de": "Die vorliegende Verordnung bezweckt die Festlegung der Anwendungsmodalitäten von Artikel 55 des Bundesgesetzes über die Krankenversicherung (KVG) und Artikel 57a fortfolgende des Gesundheitsgesetzes (GG) in Bezug auf die Beschränkung der Zulassung von Ärzten zur Abrechnung zu Lasten der obligatorischen Krankenpflegeversicherung (nachfolgend: OKP) im ambulanten Bereich.",
+   "fr": "La présente ordonnance a pour but de fixer les modalités d'application de l'article 55a de la Loi fédérale sur l'assurance-maladie (LAMal) et des articles 57a et suivants de la loi sur la santé (LS) concernant la limitation de l'admission des médecins à facturer à la charge de l'assurance obligatoire des soins (ci-après: l'AOS) dans le domaine ambulatoire.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/832.001",
+   "version_id": 23865
+  },
+  {
+   "id": "BI-b06bb24d0a",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "832.1",
+   "act_title": "Gesetz über die Krankenversicherung",
+   "site": "Art. 12 Abs. 1",
+   "uid": "t-0--t-4--a-12--p-1",
+   "transitional": false,
+   "only_de": [
+    "30"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 30",
+   "de": "Die Entscheide hinsichtlich der Subventionen können Gegenstand einer Einsprache innert 30 Tagen nach ihrer Zustellung beim zuständigen Departement bilden.",
+   "fr": "Les décisions concernant les subventions peuvent faire l'objet d'une réclamation auprès du département compétent.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/832.1",
+   "version_id": 8035
+  },
+  {
+   "id": "BI-5c6e218768",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "832.105",
+   "act_title": "Verordnung über die obligatorische Krankenversicherung und die individuellen Prämienverbilligungen",
+   "site": "Art. 8",
+   "uid": "t-0--t-2--a-8--p-1--l-a‐",
+   "transitional": false,
+   "only_de": [
+    "3"
+   ],
+   "only_fr": [
+    "3a"
+   ],
+   "detail": "German 3; French 3a",
+   "de": "a) * 5 Prozent des eingeschätzten Nettovermögens sowie die Beiträge für die verschiedenen, anerkannten individuellen Altersvorsorgen (3. Säule) bis zum Maximalbetrag des Angestelltenlohns, den im Ausland erworbenen Einkommens- und Vermögenselementen, der negativen Einkommen aus Liegenschaften sowie der nicht verrechneten Verluste einer selbstständigen Erwerbstätigkeit dazugerechnet;",
+   "fr": "a) * s'ajoutent les 5 pour cent de la fortune revalorisée nette, les cotisations à des formes reconnues de prévoyance individuelle liée (pilier 3a) jusqu'à concurrence du montant maximal admis pour les salariés, les éléments de revenus et de fortune acquis à l'étranger, les revenus de la fortune immobilière négatifs ainsi que les pertes commerciales non absorbées d’une activité indépendante;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/832.105",
+   "version_id": 23526
+  },
+  {
+   "id": "BI-11695db788",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "836.1",
+   "act_title": "Ausführungsgesetz zum Bundesgesetz über die Familienzulagen",
+   "site": "Art. 60 Abs. 2",
+   "uid": "t-0--t-7--a-60--p-2",
+   "transitional": true,
+   "only_de": [
+    "11.05.1983"
+   ],
+   "only_fr": [
+    "11",
+    "1983"
+   ],
+   "detail": "German 11.05.1983; French 11, 1983",
+   "de": "Das Gesetz betreffend das Dienstverhältnis der Beamten und Angestelltendes Staates Wallis vom 11. Mai 1983 wird geändert.",
+   "fr": "La loi fixant le statut des fonctionnaires et employés de l'Etat du Valais du 11mai 1983 est modifiée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/836.1",
+   "version_id": 18588
+  },
+  {
+   "id": "BI-b686d39fea",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "841.102",
+   "act_title": "Beschluss welcher die Einkommens- und Vermögensgrenzen in Sachen Wohnungsbeiträge festsetzt",
+   "site": "Art. 1",
+   "uid": "t-0--a-1--p-1--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "15000"
+   ],
+   "only_fr": [
+    "15300"
+   ],
+   "detail": "German 15000; French 15300",
+   "de": "b) Vermögen: 130'000 Franken zuzüglich 15'000 Franken für jedes minderjährige oder noch in der Ausbildung stehende Kind sowie für jede andere Person, für welche die Familie aufkommt, ausgenommen die Ehegatten.",
+   "fr": "b) fortune: 130'000 francs, augmenté de 15'300 francs par enfant mineur ou enfant dont la formation n'est pas achevée ou pour toute autre personne à la charge de la famille, à l'exception des conjoints.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/841.102",
+   "version_id": 177
+  },
+  {
+   "id": "BI-10a3fe9440",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "850.1",
+   "act_title": "Gesetz über die Eingliederung und die Sozialhilfe",
+   "site": "Art. 31 Abs. 1",
+   "uid": "t-0--t-8--t-8‐1--a-31--p-1",
+   "transitional": false,
+   "only_de": [
+    "328"
+   ],
+   "only_fr": [
+    "328s"
+   ],
+   "detail": "German 328; French 328s",
+   "de": "Die materielle Hilfe ist subsidiär zur Unterhaltspflicht (Art. 276 ff. ZGB) und zur Unterstützungspflicht (Art. 328 f. ZGB).",
+   "fr": "L'aide matérielle est subsidiaire à l'obligation d'entretien (art. 276ss CC) et à la dette alimentaire (art. 328s CC).",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.1",
+   "version_id": 11429
+  },
+  {
+   "id": "BI-adf7508480",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "850.100",
+   "act_title": "Verordnung über die Eingliederung und die Sozialhilfe",
+   "site": "Art. 32",
+   "uid": "t-0--t-7--a-32",
+   "transitional": false,
+   "only_de": [
+    "36"
+   ],
+   "only_fr": [
+    "38"
+   ],
+   "detail": "German 36; French 38",
+   "de": "Teilnahmepflicht (Art. 33 Abs. 1 Bst. f und 36 Abs. 1 Bst. c GES)",
+   "fr": "Obligation de participer (art. 33 al. 1 let. f et 38 al. 1 let. c LIAS)",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.100",
+   "version_id": 18866
+  },
+  {
+   "id": "BI-18a9ddc9bf",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "850.100",
+   "act_title": "Verordnung über die Eingliederung und die Sozialhilfe",
+   "site": "Art. 44 Abs. 4",
+   "uid": "t-0--t-8--t-8‐3--a-44--p-4",
+   "transitional": false,
+   "only_de": [
+    "25"
+   ],
+   "only_fr": [
+    "35"
+   ],
+   "detail": "German 25; French 35",
+   "de": "Das Departement legt mittels Weisung die Bedingungen, Modalitäten und Vorgehensweisen zur Übernahme einer Ausbildung, auch für Personen über 25 Jahre oder für Zweitausbildungen, fest.",
+   "fr": "Le département précise par directive les conditions, modalités et procédures de la prise en charge d’une formation, y compris pour les personnes de plus de 35 ans ou pour les secondes formations.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.100",
+   "version_id": 18866
+  },
+  {
+   "id": "BI-485bcdb3ba",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "850.301",
+   "act_title": "Verordnung über das Inkasso und die Bevorschussung von Unterhaltsbeiträgen",
+   "site": "Art. 31 Abs. 3",
+   "uid": "t-0--t-5--a-31--p-3",
+   "transitional": false,
+   "only_de": [
+    "26"
+   ],
+   "only_fr": [
+    "28"
+   ],
+   "detail": "German 26; French 28",
+   "de": "Bei dem Staat gehörenden Forderungen sind die Entscheidungskompetenzen hinsichtlich der Abschreibung von Forderungen gemäss Artikel 26 Absatz 4 dieser Verordnung geregelt. In den Fällen aus den vorstehenden Buchstaben a, b und h verfügt die IBU über uneingeschränkte Kompetenz.",
+   "fr": "Pour la créance appartenant à l’Etat, les compétences de décision en matière d’amortissement de créance sont réglées conformément à l’article 28 alinéa 4 de la présente ordonnance. Pour les cas mentionnés aux lettres a, b et h ci-dessus, le BRACE bénéficie d'une compétence illimitée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.301",
+   "version_id": 11434
+  },
+  {
+   "id": "BI-72666b70ee",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "850.400",
+   "act_title": "Verordnung betreffend verschiedene Einrichtungen für die Jugend",
+   "site": "Art. 110",
+   "uid": "t-0--t-11--a-110",
+   "transitional": true,
+   "only_de": [
+    "62"
+   ],
+   "only_fr": [
+    "58"
+   ],
+   "detail": "German 62; French 58",
+   "de": "Ferienkolonien und Lager (Art. 56 bis 62 JG)",
+   "fr": "Colonies et camps de vacances (art. 56 à 58 LJe)",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.400",
+   "version_id": 14976
+  },
+  {
+   "id": "BI-15761175dc",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "850.402",
+   "act_title": "Reglement über die verschiedenen Einrichtungen für die Jugend",
+   "site": "Art. 4h",
+   "uid": "t-0--t-1a--a-4h--p-1--l-a‐",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "2",
+    "8"
+   ],
+   "detail": "only the French text has 2",
+   "de": "a) das Büro aus den Reihen der Mitglieder für die gesamte Zweijahresperiode oder bis zum Ende des Mandats wählen (Art. 4c Abs. 1);",
+   "fr": "a) élire le bureau parmi ses membres, pour l’intégralité de la période de 2 ans ou jusqu’à l’échéance du mandat (art. 4c al. 8);",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.402",
+   "version_id": 24640
+  },
+  {
+   "id": "BI-192d225484",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "850.402",
+   "act_title": "Reglement über die verschiedenen Einrichtungen für die Jugend",
+   "site": "Art. 41 Abs. 5",
+   "uid": "t-0--t-6--a-41--p-5",
+   "transitional": false,
+   "only_de": [],
+   "only_fr": [
+    "18"
+   ],
+   "detail": "only the French text has 18",
+   "de": "Bei Filmen, welche namentlich aufgrund von gewalttätigen oder pornographischen Szenen die Empfindsamkeit oder die Urteilsfähigkeit eines Kindes verwirren oder aufgrund der Verherrlichung von Verhalten, welche der menschlichen Würde widersprechen, kann das Departement die Ausstrahlung eines Filmes für Kinder verbieten.",
+   "fr": "Lorsque le genre de films projetés le justifie, le Département peut interdire la projection de films à des enfants n'ayant pas 18 ans révolus, notamment lorsque le film projeté est de nature à perturber leur sensibilité ou leur jugement, soit en raison de son caractère violent ou pornographique, soit parce qu'il fait l'apologie de comportements dégradants contraires à la dignité humaine.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.402",
+   "version_id": 24640
+  },
+  {
+   "id": "BI-09b1aee512",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "850.60",
+   "act_title": "Verordnung über die Rechte und die Inklusion von Menschen mit Behinderungen",
+   "site": "Art. 12 Abs. 3",
+   "uid": "t-0--t-4--t-4‐1--t-4‐1‐1--a-12--p-3",
+   "transitional": false,
+   "only_de": [
+    "13"
+   ],
+   "only_fr": [
+    "14"
+   ],
+   "detail": "German 13; French 14",
+   "de": "Sie stellen Menschen mit Behinderungen für ein Jahr in halbgeschützter Beschäftigung an. Jedes Gemeinwesen und jede subventionierte Institution bestimmt von Fall zu Fall die Dauer der Probezeit, die, falls die Beteiligten zufrieden sind, in eine Anstellung für ein Jahr übergeht. Diese Anstellung kann von Jahr zu Jahr erneuert werden, sofern die in Artikel 13 der vorliegenden Verordnung vorgesehenen Bedingungen erfüllt sind und wenn keine Anstellungsmöglichkeiten gefunden werden konnten.",
+   "fr": "Elles engagent des personnes en situation de handicap en emploi semi-protégé pour une année. Chaque collectivité et chaque institution subventionnée détermine, de cas en cas, la durée de temps d'essai qui, si les intéressés sont satisfaits, débouche sur un engagement d'une année. L'engagement peut se renouveler d'année en année lorsque les conditions prévues à l'article 14 de la présente ordonnance sont remplies et qu'aucune autre possibilité d'emploi n'a pu être trouvée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/850.60",
+   "version_id": 23122
+  },
+  {
+   "id": "BI-825fe74fd3",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "910.1",
+   "act_title": "Gesetz über die Landwirtschaft und die Entwicklung des ländlichen Raumes",
+   "site": "Art. 16",
+   "uid": "t-0--t-3--t-3‐2--a-16--p-2--l-2‐--sl-2‐2‐",
+   "transitional": false,
+   "only_de": [
+    "0.01"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 0.01",
+   "de": "2.2. von 0.8 bis 1 Rappen pro Kilo vermarktetes oder verarbeitetes Obst und Gemüse,",
+   "fr": "2.2. de 0.8 à 1 centime par kilo de fruits et légumes commercialisés ou transformés,",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.1",
+   "version_id": 19712
+  },
+  {
+   "id": "BI-2c78229ec9",
+   "kind": "bilingualQuantityOmitted",
+   "canton": "VS",
+   "sn": "910.1",
+   "act_title": "Gesetz über die Landwirtschaft und die Entwicklung des ländlichen Raumes",
+   "site": "Art. 20c",
+   "uid": "t-0--t-3--t-3‐3--a-20c--p-2--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "0.01"
+   ],
+   "only_fr": [],
+   "detail": "only the German text has 0.01",
+   "de": "b) 5 Rappen pro Kilo eingekellerter Weinernte, 1 Rappen pro Kilo vermarkteten oder verarbeiteten Obsts und Gemüses, bzw. 5 Rappen pro Kilo anderer vermarkteter oder verarbeiteter landwirtschaftlicher Erzeugnisse.",
+   "fr": "b) 5 centimes par kilo de vendange encavée, 1 centime par kilo de fruits et légumes commercialisés ou transformés, respectivement 5 centimes par kilo d'autres produits agricoles commercialisés ou transformés.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.1",
+   "version_id": 19712
+  },
+  {
+   "id": "BI-42e3ecd25b",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "910.110",
+   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--a-5--p-1--l-a‐--sl-3‐",
+   "transitional": false,
+   "only_de": [
+    "0.0.05"
+   ],
+   "only_fr": [
+    "0.5"
+   ],
+   "detail": "German 0.0.05; French 0.5",
+   "de": "3. 0,5 Rappen pro Kilogramm vermarktete oder verarbeitete Aprikosen;",
+   "fr": "3. 0,5 centime par kilo d'abricots commercialisés ou transformés;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
+   "version_id": 17674
+  },
+  {
+   "id": "BI-2fe98fc879",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "910.110",
+   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--a-5--p-1--l-b‐--sl-1‐",
+   "transitional": false,
+   "only_de": [
+    "1.0.05"
+   ],
+   "only_fr": [
+    "1.5"
+   ],
+   "detail": "German 1.0.05; French 1.5",
+   "de": "1. 1,5 Rappen pro Quadratmeter Anbaufläche für Kernobst,",
+   "fr": "1. 1,5 centime par mètre carré de culture de fruits à pépins,",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
+   "version_id": 17674
+  },
+  {
+   "id": "BI-37a66497d0",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "910.110",
+   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--a-5--p-1--l-b‐--sl-2‐",
+   "transitional": false,
+   "only_de": [
+    "0.0.15"
+   ],
+   "only_fr": [
+    "0.15"
+   ],
+   "detail": "German 0.0.15; French 0.15",
+   "de": "2. 0,15 Rappen pro Kilogramm vermarktetes oder verarbeitetes Kernobst;",
+   "fr": "2. 0,15 centime par kilo de fruits à pépins commercialisés ou transformés;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
+   "version_id": 17674
+  },
+  {
+   "id": "BI-eaf7b0ca3f",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "910.110",
+   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--a-5--p-1--l-c‐--sl-1‐",
+   "transitional": false,
+   "only_de": [
+    "1.0.05"
+   ],
+   "only_fr": [
+    "1.5"
+   ],
+   "detail": "German 1.0.05; French 1.5",
+   "de": "1. 1,5 Rappen pro Quadratmeter Anbaufläche für Kirschen, Pflaumen oder Zwetschgen,",
+   "fr": "1. 1,5 centime par mètre carré de culture de cerises, de prunes ou de pruneaux,",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
+   "version_id": 17674
+  },
+  {
+   "id": "BI-f9d57cc578",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "910.110",
+   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
+   "site": "Art. 5",
+   "uid": "t-0--t-2--a-5--p-1--l-c‐--sl-2‐",
+   "transitional": false,
+   "only_de": [
+    "0.0.03"
+   ],
+   "only_fr": [
+    "0.3"
+   ],
+   "detail": "German 0.0.03; French 0.3",
+   "de": "2. 0,3 Rappen pro Kilogramm vermarktete oder verarbeitete Kir-schen, Pflaumen oder Zwetschgen.",
+   "fr": "2. 0,3 centime par kilo de cerises, de prunes ou de pruneaux commercialisés ou transformés.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
+   "version_id": 17674
+  },
+  {
+   "id": "BI-24e474b883",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "916.142",
+   "act_title": "Verordnung über den Rebbau und den Wein",
+   "site": "Art. 115",
+   "uid": "t-0--t-15--a-115--p-1--l-g‐",
+   "transitional": true,
+   "only_de": [
+    "08.07.1992"
+   ],
+   "only_fr": [
+    "12.05.1959"
+   ],
+   "detail": "German 08.07.1992; French 12.05.1959",
+   "de": "g) der Beschluss betreffend die Vollziehung der Verordnung des Bundesrates über den Handel mit Wein vom 8. Juli 1992;",
+   "fr": "g) l'arrêté relatif à l'application de l'ordonnance du Conseil fédéral sur le commerce des vins du 12 mai 1959;",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/916.142",
+   "version_id": 22873
+  },
+  {
+   "id": "BI-59e4453eb6",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "916.472",
+   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
+   "site": "Art. 7",
+   "uid": "t-0--t-3--a-7--p-1--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "4.15"
+   ],
+   "only_fr": [
+    "4:15"
+   ],
+   "detail": "German 4.15; French 4:15",
+   "de": "b) pro halben Tag (< 4.15 Stunden) 210 Pkt.",
+   "fr": "b) par demi-journée (<4h15) 210 pts.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
+   "version_id": 13910
+  },
+  {
+   "id": "BI-6c0b8f62c8",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "916.472",
+   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
+   "site": "Art. 7",
+   "uid": "t-0--t-3--a-7--p-1--l-c‐",
+   "transitional": false,
+   "only_de": [
+    "8.3"
+   ],
+   "only_fr": [
+    "8:30"
+   ],
+   "detail": "German 8.3; French 8:30",
+   "de": "c) pro ganzen Tag (8.30 Stunden) 390 Pkt.",
+   "fr": "c) par journée entière (8h30) 390 pts.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
+   "version_id": 13910
+  },
+  {
+   "id": "BI-d41cb49aeb",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "916.472",
+   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
+   "site": "Art. 7",
+   "uid": "t-0--t-3--a-7--p-2--l-a‐",
+   "transitional": false,
+   "only_de": [
+    "4.15"
+   ],
+   "only_fr": [
+    "4:15"
+   ],
+   "detail": "German 4.15; French 4:15",
+   "de": "a) pro halben Tag (<4.15 Stunden) 120 Pkt.",
+   "fr": "a) par demi-journée (<4h15) 120 pts.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
+   "version_id": 13910
+  },
+  {
+   "id": "BI-02d54b5ac8",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "916.472",
+   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
+   "site": "Art. 7",
+   "uid": "t-0--t-3--a-7--p-2--l-b‐",
+   "transitional": false,
+   "only_de": [
+    "8.3"
+   ],
+   "only_fr": [
+    "8:30"
+   ],
+   "detail": "German 8.3; French 8:30",
+   "de": "b) pro ganzen Tag (8.30 Stunden) 200 Pkt.",
+   "fr": "b) par journée entière (8h30) 200 pts.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
+   "version_id": 13910
+  },
+  {
+   "id": "BI-33fc682460",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "922.110",
+   "act_title": "Beschluss über die Ausübung der Jagd im Wallis 2026-2027",
+   "site": "Art. 8 Abs. 3",
+   "uid": "t-0--a-8--p-3",
+   "transitional": false,
+   "only_de": [
+    "20.09.2027"
+   ],
+   "only_fr": [
+    "20.09.2026"
+   ],
+   "detail": "German 20.09.2027; French 20.09.2026",
+   "de": "Die Jagderöffnung 2027-2028 ist auf den 20. September 2027 festgelegt.",
+   "fr": "L'ouverture de l'exercice de la chasse 2027-2028 est fixée au 20 septembre 2026.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/922.110",
+   "version_id": 23870
+  },
+  {
+   "id": "BI-39dec3bcbf",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "922.110",
+   "act_title": "Beschluss über die Ausübung der Jagd im Wallis 2026-2027",
+   "site": "Art. A1-1",
+   "uid": "t-0--t-1--a-A1‐1--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "2030.01.2027"
+   ],
+   "only_fr": [
+    "2031.01.2027"
+   ],
+   "detail": "German 2030.01.2027; French 2031.01.2027",
+   "de": "Patentart Jagdbares Wild Jagddaten Wochentage A Rothirsch, Gämse, Rehgeiss, Wildschwein, Murmeltier, Fuchs, Dachs 21.09.2026 - 03.10.2026 Mo - Sa B Rehbock, Wildschwein, Feldhase, Schneehase, Wildkaninchen, Wildschwein, Fuchs, Dachs, Baummarder, Steinmarder, Rabenkrähe, Nebelkrähe, Saatkrähe, Kolkrabe, Elster, Eichelhäher, Türkentaube, Ringeltaube 06.10.2026 - 24.10.2026 Di + Sa B Feldhase, Schneehase, Wildkaninchen 27.10.2026 - 28.11.2026 Di + Do + Sa B Birkhahn und Schneehuhn (nur mit Vorsteh- oder Apportierhund) 16.10.2026 - 31.10.2026 Mo - Sa B Waldschnepfe (nur mit Vorsteh- oder Apportier",
+   "fr": "Type de permis Espèces chassables Dates de chasse Jours de la semaine A Cerf, chamois, chevrette, sanglier, marmotte, renard, blaireau 21.09.2026 - 03.10.2026 Lu - Sa B Brocard, sanglier, lièvre brun et variable, lapin de garenne, renard, blaireau, martre, fouine, corneille noire et mantelée, pie, geai, grand corbeau, corbeau freux, tourterelle turque, pigeon ramier 06.10.2026 - 24.10.2026 Ma + Sa B Lièvre brun et variable, et lapin de garenne 27.10.2026 - 28.11.2026 Ma + Je + Sa B Coq de tétras-lyre et lagopède (uniquement avec un chien d’arrêt ou un chien qui rapporte) 16.10.2026 - 31.10.202",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/922.110",
+   "version_id": 23870
+  },
+  {
+   "id": "BI-0f47b3724a",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "922.110",
+   "act_title": "Beschluss über die Ausübung der Jagd im Wallis 2026-2027",
+   "site": "Art. A5-1",
+   "uid": "t-0--t-5--a-A5‐1--p-1--l-a‐--sl-7‐",
+   "transitional": true,
+   "only_de": [
+    "2656295"
+   ],
+   "only_fr": [
+    "2656",
+    "2950"
+   ],
+   "detail": "German 2656295; French 2656, 2950",
+   "de": "7. Ernen; Forststrasse Ernen – Rappental (2'654'515/1'138'900 bis 2'656'295/1'138'490),",
+   "fr": "7. Ernen: route forestière Ernen – Rappental (2'654'515/1'138'900 à 2'656'2950/1'138'490),",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/922.110",
+   "version_id": 23870
+  },
+  {
+   "id": "BI-fb858c033c",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "922.110",
+   "act_title": "Beschluss über die Ausübung der Jagd im Wallis 2026-2027",
+   "site": "Art. A5-2",
+   "uid": "t-0--t-5--a-A5‐2--p-1--l-a‐",
+   "transitional": true,
+   "only_de": [
+    "2"
+   ],
+   "only_fr": [
+    "2e"
+   ],
+   "detail": "German 2; French 2e",
+   "de": "Gemeinde(n) Strasse(n) Anniviers, Ayer Forststrasse Morasses: vom Dorf Mottec bis Biolec Anniviers, Ayer Strasse von Nava, von der Kantonsstrasse Ayer St.Luc bis zum Stall Tsahélet (P. 2523) Anniviers, Ayer Strasse von Petit-Mountet: von der Brücke Arpitetta (Höhenlinie 1900m) bis zur Hütte Petit Mountet Anniviers, Ayer Strasse Singline, von der Brücke Singline bis zum Bergrestaurant Sorebois Anniviers, Chandolin Strasse Step, vom Ort \"Sempelet\" bis zur interkommunalen Kläranlage Anniviers, Chandolin Strasse Gozan, von der Talstation des Sesselliftes Chandolin/Le Tsapé bis zu Verzweigung mit d",
+   "fr": "Commune(s) Rue(s) Anniviers, Ayer route forestière des Morasses: du village de Mottec jusqu’au Biolec Anniviers, Ayer route de Nava, de la route cantonale Ayer St.Luc jusqu’à l’étable de Tsahélet (pt 2523) Anniviers, Ayer route du Petit-Mountet: du pont de l’Arpitetta (cote 1900m) jusqu’à la cabane du Petit Mountet Anniviers, Ayer route de Singline, du pont de Singline jusqu’au restaurant d’altitude de Sorebois Anniviers, Chandolin route de la Step, du lieu-dit \"Sempelet\" jusqu’à la Step inter communale Anniviers, Chandolin route de Gozan, depuis le départ du télésiège Chandolin/Le Tsapé jusqu",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/922.110",
+   "version_id": 23870
+  },
+  {
+   "id": "BI-48715647df",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "931.1",
+   "act_title": "Gesetz über die Bergwerke und Steinbrüche",
+   "site": "Art. 54 Abs. 2",
+   "uid": "t-0--t-4--a-54--p-2",
+   "transitional": true,
+   "only_de": [
+    "1828",
+    "6"
+   ],
+   "only_fr": [
+    "06.12.1828"
+   ],
+   "detail": "German 1828, 6; French 06.12.1828",
+   "de": "Dem Concessionären, so vorzieht, unter dem Gesetze vom 6. December 1828 zu bleiben, wird es gestattet wenn er diese seine Absicht innert den drei auf die Inkrafttretung gegenwärtigen Gesetzes folgenden Monaten dem Verwaltungsrath durch ein schriftliches Verlangen erklärt.",
+   "fr": "Le concessionnaire qui préférerait être régi par la loi du 6 décembre 1828, y sera admis, moyennant qu'il déclare son intention, par une demande adressée à l'administration des mines, dans les trois mois dès la mise en vigueur de la présente loi.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/931.1",
+   "version_id": 65
+  },
+  {
+   "id": "BI-03aabf8560",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "931.1",
+   "act_title": "Gesetz über die Bergwerke und Steinbrüche",
+   "site": "Art. 60 Abs. 1",
+   "uid": "t-0--t-4--a-60--p-1",
+   "transitional": true,
+   "only_de": [
+    "7"
+   ],
+   "only_fr": [
+    "5"
+   ],
+   "detail": "German 7; French 5",
+   "de": "Die Aufsuchungsgestattungen (Schürfzettel) oder die Concessionsbewilligungen, welche bei der Bekanntmachung dieses Gesetzes noch nicht ertheilt sind, müssen innert vierzig Tagen, von dieser Bekanntmachung an gerechnet, von den Berechtigten in die durch Artikel 6 und 7 bezeichnete Einschreibung oder Bevollmächtigung umgeändert werden.",
+   "fr": "Les permis de fouilles ou les demandes en concession non encore accordés à l'époque de la promulgation de la présente loi devront, dans le délai de quarante jours à dater de cette promulgation, être échangés par les ayants droit contre l'inscription ou l'autorisation énoncée aux articles 5 et 6.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/931.1",
+   "version_id": 65
+  },
+  {
+   "id": "BI-9c30d94c5d",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "931.1",
+   "act_title": "Gesetz über die Bergwerke und Steinbrüche",
+   "site": "Art. 62 Abs. 1",
+   "uid": "t-0--t-5--a-62--p-1",
+   "transitional": false,
+   "only_de": [
+    "1841",
+    "22"
+   ],
+   "only_fr": [
+    "22.11.1841"
+   ],
+   "detail": "German 1841, 22; French 22.11.1841",
+   "de": "Die in Vollziehung gegenwärtigen Gesetzes vorzunehmenden Besichtigungen durch Sachkundige haben gemäss dem Gesetze des 22. Wintermonats 1841 zu geschehen.",
+   "fr": "Les expertises à opérer en exécution de la présente loi, auront lieu conformément à la loi du 22 novembre 1841.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/931.1",
+   "version_id": 65
+  },
+  {
+   "id": "BI-63681e8a64",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "932.1",
+   "act_title": "Gesetz über die Prostitution",
+   "site": "Art. 34 Abs. 1",
+   "uid": "t-0--t-7--a-34--p-1",
+   "transitional": true,
+   "only_de": [
+    "28.06.1984"
+   ],
+   "only_fr": [
+    "26.06.1984"
+   ],
+   "detail": "German 28.06.1984; French 26.06.1984",
+   "de": "Das Gesetz über die Akten der gerichtlichen Polizei vom 28. Juni 1984 wird geändert.",
+   "fr": "La loi concernant les dossiers de police judiciaire du 26 juin1984 est modifiée.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/932.1",
+   "version_id": 63
+  },
+  {
+   "id": "BI-0f84fe07ab",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "935.53",
+   "act_title": "Gesamtschweizerisches Geldspielkonkordat",
+   "site": "Art. 56 Abs. 1",
+   "uid": "t-0--t-7--t-7‐2--a-56--p-1",
+   "transitional": false,
+   "only_de": [
+    "54"
+   ],
+   "only_fr": [
+    "54s"
+   ],
+   "detail": "German 54; French 54s",
+   "de": "Die GESPA kann Zuschläge bis zu 50 Prozent der Gebühren gemäss Artikel 54 ff. erheben für Dienstleistungen oder Verfügungen, die:",
+   "fr": "La GESPA peut percevoir des suppléments de 50 pour cent au plus aux émoluments prévus aux article 54 s pour les prestations ou les décisions:",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/935.53",
+   "version_id": 19944
+  },
+  {
+   "id": "BI-db3ca9301d",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "935.53",
+   "act_title": "Gesamtschweizerisches Geldspielkonkordat",
+   "site": "Art. 73 Abs. 2",
+   "uid": "t-0--t-8--a-73--p-2",
+   "transitional": true,
+   "only_de": [
+    "31"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 31; French 3",
+   "de": "lm Zeitpunkt des lnkrafttretens dieses Konkordats tritt der Aufsichtsrat der GESPA an die Stelle der Lotterie- und Wettkommission gemäss Artikel 31 Buchstabe b IVLW. Die amtierenden Mitglieder der Lotterie- und Wettkommission können ihre Amtsdauer beenden und werden zu Mitgliedern des Aufsichtsrats. Unter Geltung der IVLW geleistete volle Amtsdauern werden für die Berechnung der maximalen Amtszeit angerechnet.",
+   "fr": "A la date de l’entrée en vigueur du présent concordat, le conseil de surveillance de la GESPA se substitue à la commission des loteries et paris prévue à l'article 3 lettre b CILP. Les membres en fonction de la commission des loteries et paris peuvent terminer leur mandat et deviennent membres du conseil de surveillance. Les mandats complets effectués sous l’empire de la CILP sont pris en compte dans le calcul de la durée maximale des mandats.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/935.53",
+   "version_id": 19944
+  },
+  {
+   "id": "BI-ff58811935",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "935.53",
+   "act_title": "Gesamtschweizerisches Geldspielkonkordat",
+   "site": "Art. 73 Abs. 5",
+   "uid": "t-0--t-8--a-73--p-5",
+   "transitional": true,
+   "only_de": [
+    "31"
+   ],
+   "only_fr": [
+    "3"
+   ],
+   "detail": "German 31; French 3",
+   "de": "lm Zeitpunkt des Inkrafttretens dieses Konkordats tritt das Geldspielgericht an die Stelle der Rekurskommission gemass Artikel 31 Buchstabe c IVLW. Die amtierenden Richterinnen, Richter, Ersatzrichterinnen und Ersatzrichter der Rekurskommission können ihre Amtsdauer beenden und werden zu Richterinnen, Richtern, Ersatzrichterinnen und Ersatzrichtern des Geldspielgerichts. Unter Geltung der IVLW geleistete volle Amtsdauern werden für die Berechnung der maximalen Amtszeit angerechnet.",
+   "fr": "A la date de l’entrée en vigueur du présent concordat, le tribunal des jeux d’argent se substitue à la commission de recours prévue à l'article 3 lettre c CILP. Les juges, juges suppléantes et juges suppléants en fonction de la commission de recours peuvent terminer leur mandat et deviennent juges, juges suppléantes ou juges suppléants du tribunal des jeux d’argent. Les mandats complets effectués sous l’empire de la CILP sont pris en compte dans le calcul de la durée maximale des mandats.",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/935.53",
+   "version_id": 19944
+  },
+  {
+   "id": "BI-e4cacfb65c",
+   "kind": "bilingualNumberConflict",
+   "canton": "VS",
+   "sn": "935.700",
+   "act_title": "Reglement über den Sport-Fonds",
+   "site": "Art. 23",
+   "uid": "t-0--t-4--t-4‐3--a-23",
+   "transitional": false,
+   "only_de": [
+    "100",
+    "150"
+   ],
+   "only_fr": [
+    "100e",
+    "150e"
+   ],
+   "detail": "German 100, 150; French 100e, 150e",
+   "de": "Finanzielle Unterstütstung für 100-, 150- und 200-jähriges Jubiläum eines Sportklubs, eines Sportvereins oder eines kantonalen Sportverbandes",
+   "fr": "Contribution financière pour les 100e, 150e et 200e anniversaire d'un club sportif, société sportive et Association/fédération sportive cantonale",
+   "link": "https://lex.vs.ch/app/de/texts_of_law/935.700",
+   "version_id": 16734
+  }
+ ]
+}
