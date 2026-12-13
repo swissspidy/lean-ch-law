@@ -845,6 +845,32 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
         return None
 
     # 2. body: article labels, paragraph numbers, markers
+    # The lines that open with an article label, read ahead: a label that skips ahead ('Art. 30. Pour
+    # autoriser …' in a list of Civil Code articles after Art. 10b) holds only if the next label that could
+    # follow either number follows it, not the label before the skip (Art. 14, 15, … in JU 211.1).
+    ahead: list[tuple[int, str, int]] = []  # (body index, symbol, number)
+    for bi, (_pi, l) in enumerate(body):
+        if CHANGE_TABLE_RE.match(" ".join(w[4] for w in l[:3])):
+            break  # where the loop below stops: the tables of amendments list articles too
+        text = " ".join(w[4] for w in l)
+        lm0 = ART_LABEL_RE.match(text)
+        if lm0 and not lm0.group("prem") and not re.match(r"^\s*Artikel", text) \
+                and not CITATION_TAIL_RE.match(text[lm0.end():].strip()):
+            n0 = re.match(r"\d+", lm0.group("n") or lm0.group("p") or "")
+            if n0:
+                ahead.append((bi, "§" if lm0.group("p") else "Art.", int(n0.group())))
+
+    def skip_holds(bi: int, sym: str, last: int, n: int) -> bool:
+        """Whether a label n after label `last` starts the act's next run of labels, not a citation."""
+        for bj, s2, m in ahead:
+            if bj <= bi or s2 != sym:
+                continue
+            if last < m < n:
+                return False  # the labels go on from `last`: n was cited at the start of a line
+            if n < m <= n + 30:
+                return True
+        return True
+
     units = act["units"]
     art, para, trans = "", "", False
     last_art_int = -1
@@ -854,7 +880,7 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     cur_unit: dict | None = None
     prev_page = -1
     last_marker = 0
-    for pi, l in body:
+    for bi, (pi, l) in enumerate(body):
         if CHANGE_TABLE_RE.match(" ".join(w[4] for w in l[:3])):
             break  # LexWork PDFs end with tables of amendments, not text
         first_on_page = pi != prev_page
@@ -934,6 +960,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             # of label ('Art. 28 VAV' in a ZH act of §§), and what follows is a heading, a paragraph or
             # nothing ('Art. 5 Zweck', 'Art. 5 1 Der …'), not '… des Gesetzes' or 'Absatz 3 der …'
             ok = n_int <= 3 if last_art_int < 0 else last_art_int <= n_int <= last_art_int + 30
+            if ok and last_art_int >= 0 and n_int > last_art_int + 1:
+                ok = skip_holds(bi, sym, last_art_int, n_int)
             sym_ok = not label_sym or sym == label_sym
             if (not ok or not sym_ok) and outer_state is not None and sym == outer_state[0] \
                     and outer_state[1] <= n_int <= outer_state[1] + 30 and not CITATION_TAIL_RE.match(rest):
