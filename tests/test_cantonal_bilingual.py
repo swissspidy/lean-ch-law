@@ -176,7 +176,8 @@ def test_shares_in_words_explain_only_percentages():
     for de, fr in (("Nach einem halben Jahr erfolgt die Zahlung.", "Le paiement de 50 francs intervient après un semestre."),
                    ("Der volle Betrag wird erstattet.", "Le montant plus 100 francs est remboursé."),
                    ("Die Kosten werden zur Hälfte getragen.", "Les frais sont pris en charge à 50 ‰."),
-                   ("Die Kosten werden zur Hälfte getragen.", "Les frais sont pris en charge à 50 % avec 50 francs en plus.")):
+                   ("Die Kosten werden zur Hälfte getragen.", "Les frais sont pris en charge à 50 % avec 50 francs en plus."),
+                   ("Der Satz steigt um 50 Prozentpunkte; zusätzlich sind 50 Franken zu zahlen.", "La hausse est de moitié.")):
         assert [x["kind"] for x in _run([("1", de, fr)])] == ["bilingualQuantityOmitted"], (de, fr)
 
 

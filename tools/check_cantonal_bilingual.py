@@ -139,7 +139,7 @@ FR_WORDS, DE_WORDS = _number_words()
 SHARE_WORDS = {"de": {"hälfte": 50, "halbe": 50, "halben": 50, "voll": 100, "volle": 100, "vollen": 100,
                       "vollpensum": 100},
                "fr": {"moitié": 50, "mi-temps": 50}}
-PERCENT_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:%|Prozent|pour\s*cent)", re.I)  # not '‰': 50 ‰ is no half
+PERCENT_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:%|(?:Prozent|pour\s*cent)\b)", re.I)  # not '‰': 50 ‰ is no half
 # German compounds that start with a number word ('dreimonatig', 'achtwöchigen', 'vierzehntägigen', '10-jährig')
 DE_COMPOUND_RE = re.compile(r"^(" + "|".join(sorted((w for w in DE_WORDS if w.isalpha()), key=len, reverse=True)) +
                             r"|ein)(?:monatig|wöchig|tägig|jährig|stündig|minütig|fach|mal|teilig|stellig|prozentig)\w*$")
