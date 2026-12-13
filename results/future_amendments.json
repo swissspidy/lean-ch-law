@@ -409,8 +409,8 @@
       "future_date": "2027-01-01",
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2012/856/de#art_112",
       "review": "confirmed",
-      "significance": "substantive",
-      "review_note": "CO2-V Art. 112 (DE/FR/IT) defines geothermal subsidy eligibility under Art. 34a CO2-Gesetz, repealed from 1.1.2027 by Entlastungspaket 2027 (AS 2026 393); no CO2-V amendment in snapshot."
+      "significance": "minor",
+      "review_note": "CO2-V Art. 112 Bst. a (AS 2025 248) points to Art. 34a Abs. 1 Bst. a in DE/FR/IT. AS 2026 393 Ziff. I 10 repeals Art. 34a on 1 Jan 2027 but retains direct geothermal heat projects in Art. 33a Abs. 1 Bst. b. The stale reference alone says nothing about eligibility. No replacement Art. 112 in this snapshot."
     },
     {
       "id": "6da5da38aea0",
@@ -637,7 +637,7 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2016/610/de#art_12",
       "review": "confirmed",
       "significance": "substantive",
-      "review_note": "IAMV Art. 12 Abs. 1 future DE keeps the old text citing Art. 34 of the 2017 ordinance despite a footnote 'Fassung gemäss AS 2026 677'; FR/IT cite Art. 21 and the Art. 8 Abs. 1 condition of the 2026 ordinance."
+      "review_note": "AS 2026 677 Anhang 8 Ziff. II 1 (p. 26) replaces IAMV Art. 12 Abs. 1 and 2. The German amendment itself cites Art. 21 and requires Art. 8 Abs. 1 BPDV in Abs. 1, as do the scheduled FR/IT texts. The 1 Jan 2027 DE consolidation (p. 6) retains the 2017 Art. 34 wording despite note 27."
     },
     {
       "id": "6162f36cc87c",
@@ -804,7 +804,7 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2017/764/de#art_8",
       "review": "confirmed",
       "significance": "substantive",
-      "review_note": "HKSV Art. 8 Abs. 1 future IT lists only 4 items, dropping let. c (CO2 emissions and radioactive waste on the electricity label, added by RU 2024 702) present in DE/FR and today’s IT."
+      "review_note": "HKSV Art. 8 Abs. 1, 1 Jan 2027 IT (p. 5), loses the graphic comparison and let. c on CO2 and radioactive waste in RU 2024 702, annex no. 5 (p. 19), present in current IT and scheduled DE/FR. RU 2023 274 adds para. 1bis, without replacing para. 1. IT note 17 instead cites RU 2023 273 (Syria sanctions)."
     },
     {
       "id": "258650a32389",
@@ -866,7 +866,7 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_quater",
       "review": "confirmed",
       "significance": "substantive",
-      "review_note": "GSchV 2028 FR consolidation omits Art. 41cquater (ecological design and maintenance of waters, AS 2025 450), present in DE/IT and in today’s FR."
+      "review_note": "RO 2025 450, annexe ch. 3 (p. 15), adds Art. 41cquater on ecological design and maintenance. Current FR and scheduled DE/IT include it. The 1 Jan 2028 FR text skips from Art. 41cbis to 41d even in the PDF (p. 23). The change taking effect in 2028 in RO 2019 1489 concerns annex 3.1."
     },
     {
       "id": "848be8d90c2c",
@@ -886,7 +886,7 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/1998/2863_2863_2863/de#art_41_c_ter",
       "review": "confirmed",
       "significance": "substantive",
-      "review_note": "GSchV 2028 FR consolidation omits Art. 41cter (preserving natural watercourse, AS 2025 450) and tags Art. 41d with the 41cter id; DE/IT and today’s FR have it."
+      "review_note": "RO 2025 450, annexe ch. 3 (p. 15), adds Art. 41cter on preserving or restoring the natural course. Current FR and scheduled DE/IT include it. The 1 Jan 2028 FR XML assigns art_41_c_ter to Art. 41d. The PDF (p. 23) also skips from 41cbis to 41d, so the text itself is missing."
     },
     {
       "id": "75dba01de3ff",
@@ -1034,7 +1034,7 @@
       "fedlex": "https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_10",
       "review": "confirmed",
       "significance": "substantive",
-      "review_note": "ELG Art. 10 Abs. 1 Bst. b Ziff. 2 as consolidated for 1 Jan 2027: the rent maximum added for a fourth person in region 2 is CHF 2220 in DE/FR but 2200 in IT (region 1 2340 and region 3 1800 match). RU 2026 434 does not amend Ziff. 2, and the IT footnotes name no other source for the new amounts, so where the IT figure comes from was not traced. Live text (CHF 2160) matches in all three languages."
+      "review_note": "Under ELG Art. 10 Abs. 1 Bst. b Ziff. 2 the supplement for a fourth person in region 2 is CHF 2160 today in DE/FR/IT. RU 2026 546 Art. 2 cpv. 2 lett. c (p. 2), cited in note 39 to lett. b, sets CHF 2220 from 1 Jan 2027 in all three languages. Scheduled IT has CHF 2200 (XML and PDF p. 7), while DE/FR and the parallel IT provision in SR 837.2 Art. 9 have CHF 2220."
     },
     {
       "id": "a72963d5544c",
