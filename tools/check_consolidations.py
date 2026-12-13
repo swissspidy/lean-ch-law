@@ -96,8 +96,7 @@ GLOBAL_RE = re.compile(
     r"sostituzione (?:di (?:un.)?espression|di termin))",
     re.IGNORECASE,
 )
-ART_REF_RE = re.compile(rf"^\s*(?:art\.?|article|articolo)\s*([0-9]+[a-z]?(?:\s*(?:{_LATIN_PAT}))?)(?![0-9a-z])",
-                        re.IGNORECASE)
+ART_REF_RE = re.compile(rf"^\s*(?i:art\.?|article|articolo)\s*([0-9]+[a-z]?(?:\s*(?:{_LATIN_PAT}))?)(?![0-9a-z])")
 ITEM_TAIL_RE = re.compile(r"(?:[;,.:]|\s(?:und|oder|sowie|et|ou|e|o|ovvero|nonché))+\s*$", re.IGNORECASE)
 
 
@@ -501,18 +500,27 @@ QUAL_WORDS_DE = (
     "abs", "absatz", "bst", "buchstabe", "ziff", "sachüberschrift", "einleitungssatz", "fussnote",
     "satz", "schlussteil", "gliederungstitel", "und", "sowie", "zweiter", "erster", "dritter",
     "vierter", "letzter", "betrifft", "einleitung",
-    "al", "alinéa", "let", "lettre", "ch", "chiffre", "titre", "phrase", "note", "et", "ne", "concerne",
-    "premier", "première", "deuxième", "troisième", "dernier", "dernière",
-    "cpv", "capoverso", "lett", "lettera", "n", "numero", "rubrica", "frase", "nota", "e", "nonché",
-    "riguarda", "primo", "prima", "secondo", "seconda", "terzo", "terza", "ultimo", "ultima",
+    # Only unambiguous FR/IT structural qualifiers (words like 'numero', 'première', 'prima' start real headings).
+    "al", "alinéa", "let", "lettre", "ch", "cpv", "capoverso", "lett", "lettera", "n", "rubrica",
 )
 HEADING_RE = re.compile(r"\b(sachüberschrift|titre|rubrica)\b", re.IGNORECASE)
 _PNUM = r"[0-9]+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?"
 # "Abs. 2", and lists "Abs. 2 und 3", "al. 2, 4 et 5"
-PARA_RE = re.compile(rf"\b(?:abs\.|absatz|al\.|alinéa|cpv\.|capoverso)\s*({_PNUM}(?:\s*(?:,|\bund\b|\bet\b|\be\b)\s*{_PNUM}(?![.\d])(?!\d*\s*(?:e|a|ème|er)?\s*(?:phrase|satz|frase|periodo)))*)",
+PARA_RE = re.compile(rf"\b(?:abs\.|al\.|cpv\.|(?:absatz|absätze|alinéas?|capovers[oi])\b)\s*({_PNUM}(?:\s*(?:,|\bund\b|\bet\b|\be\b)\s*{_PNUM}(?![.\d])(?!\d*\s*(?:e|a|ème|er)?\s*(?:phrase|satz|frase|periodo)))*)",
                      re.IGNORECASE)
 INTRO_RE = re.compile(r"\b(?:einleitungssatz|phrase introductive|frase introduttiva)\b", re.IGNORECASE)
-LBL_RE = re.compile(r"\b(?:bst\.|buchstabe|let\.|lett\.|lettera)\s*([a-z](?:\s*(?:bis|ter|quater|quinquies))?)\b", re.IGNORECASE)
+_LNUM = r"[a-z](?:\s*(?:bis|ter|quater|quinquies))?"
+# "Bst. c", "Buchstaben b und c", "let. a, c, d et f", "lettere b e c" (word boundary prevents "Buchstaben" -> "n").
+LBL_RE = re.compile(
+    rf"\b(?i:bst\.|let\.|lett\.|(?:buchstaben?|lettres?|letter[ae])\b)\s*"
+    rf"({_LNUM}(?:\s*(?:,|(?i:\bund\b|\bet\b|\be\b))\s*{_LNUM})*)(?![0-9a-z])"
+)
+_LBL_ITEM_RE = re.compile(rf"(?:^|\s*(?:,|(?i:\bund\b|\bet\b|\be\b))\s*)({_LNUM})")
+
+
+def _split_lbl_list(s: str) -> list[str]:
+    """Extract letters from an LBL_RE match without dropping the letter 'e' as an Italian conjunction."""
+    return [m.group(1) for m in _LBL_ITEM_RE.finditer(s)]
 
 
 def ref_coverage(ref_text: str) -> tuple[str, bool, list[str]]:
@@ -533,7 +541,8 @@ def ref_coverage(ref_text: str) -> tuple[str, bool, list[str]]:
     # pair each letter with the paragraph named before it
     tokens = sorted([(x.start(1) + i, "para", n) for x in PARA_RE.finditer(rest)
                      for i, n in enumerate(re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b)\s*", x.group(1)))]
-                    + [(x.start(), "lbl", x.group(1)) for x in LBL_RE.finditer(rest)]
+                    + [(x.start(1) + i, "lbl", lbl) for x in LBL_RE.finditer(rest)
+                       for i, lbl in enumerate(_split_lbl_list(x.group(1)))]
                     + [(x.start(), "lbl", "intro") for x in INTRO_RE.finditer(rest)])
     cur = ""
     paras: list[str] = []
@@ -621,7 +630,7 @@ def section_articles(ref_text: str) -> list[str]:
         return []
     out: list[str] = []
     for piece in re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b|\bsowie\b)\s*", m.group(1)):
-        r = re.match(r"^(\d+)([a-z]*)\s*[–-]\s*(\d+)([a-z]*)$", piece.strip())
+        r = re.match(r"^(\d+)([a-z]*)\s*(?:[–-]|\bà\b|\ba\b)\s*(\d+)([a-z]*)$", piece.strip())
         if r and not r.group(2) and not r.group(4):
             out += [str(n) for n in range(int(r.group(1)), int(r.group(3)) + 1)]
         elif r and r.group(1) == r.group(3) and len(r.group(2)) <= 1 and len(r.group(4)) == 1 and (
@@ -652,7 +661,7 @@ STAGED_RE = re.compile(r"\b(?:die\s+|les\s+|l[’']|gli\s+)?(?:artikel|art\.|art
                        r"entrano in vigore\s+|entra in vigore\s+)?(?<![a-zà-ÿ])(?:am|le|il)\s+" + _DATE,
                        re.IGNORECASE)  # "Absatz 3am 1. Januar": the text of two elements run together
 COMMENCE_RE = re.compile(r"in kraft|en vigueur|in vigore", re.IGNORECASE)
-_QUAL = r"(?:absatz|abs\.|buchstabe|bst\.|ziffer|ziff\.|al\.|alinéa|let\.|lettre|ch\.|cpv\.|capoverso|lett\.|lettera|n\.)"
+_QUAL = r"(?:abs\.|bst\.|ziff\.|al\.|let\.|ch\.|cpv\.|lett\.|n\.|(?:absatz|absätze|buchstaben?|ziffern?|alinéas?|lettres?|capovers[oi]|letter[ae])\b)"
 
 
 def iso_date(d: str, month: str, y: str) -> str | None:
@@ -665,6 +674,17 @@ def clause_acts(e: ET.Element) -> set[str]:
     831.441.1 in a footnote)."""
     return {rs for r in e.iter(A + "ref")
             if (rs := next((v for k, v in r.attrib.items() if k.endswith("}rs") or k == "rs"), ""))}
+
+
+def _iter_outside_mod(root: ET.Element):
+    """Yield elements of `root` without descending into <mod> or <quotedStructure>."""
+    stack = [root]
+    while stack:
+        e = stack.pop()
+        if e.tag in (A + "mod", A + "quotedStructure"):
+            continue
+        yield e
+        stack.extend(reversed(list(e)))
 
 
 def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed: bool = True,
@@ -681,7 +701,7 @@ def staged_units(oc_path: Path, order: list[str], sr: str | None = None, unnamed
     root = ET.parse(oc_path).getroot()
     out: list[tuple[str, str, str]] = []
     scanned = (A + "p", A + "blockList", A + "paragraph", A + "content")
-    for e in root.iter():
+    for e in _iter_outside_mod(root):
         if e.tag not in scanned or e.find(".//" + A + "mod") is not None:
             continue
         txt = norm_text("".join(e.itertext()))
@@ -724,7 +744,7 @@ MAIN_COMMENCE_RE = re.compile(
 def main_commencement(oc_path: Path) -> str | None:
     """The date at which an amending act commences as a whole, save the provisions `staged_units` lists."""
     root = ET.parse(oc_path).getroot()
-    for e in root.iter():
+    for e in _iter_outside_mod(root):
         if e.tag not in (A + "p", A + "content", A + "paragraph") or e.find(".//" + A + "mod") is not None:
             continue
         txt = norm_text("".join(e.itertext()))
@@ -790,8 +810,22 @@ def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
     parts = re.split(r"\s*(,|\bund\b|\bsowie\b|\bet\b|\be\b|(?<=\d)(?:et|e)(?=\s+\d))\s*", lst.strip())
     groups: list[list[str]] = []   # [article or range, qualifiers]
     joiner = ","
+    _para_kw = r"^(?:abs\.|al\.|cpv\.|(?:absatz|absätze|alinéas?|capovers[oi])\b)"
+    _lbl_tail = rf"(?:bst\.|let\.|lett\.|(?:buchstaben?|lettres?|letter[ae])\b)\s*{_LNUM}(?:\s*(?:,|und|et|e)\s*{_LNUM})*$"
+    _lbl_kw_end = r"(?:bst\.|let\.|lett\.|(?:buchstaben?|lettres?|letter[ae]))$"
     for k, piece in enumerate(parts):
         if k % 2:
+            # In 'let. e', 'let. b et e', or 'lettere d, e e f', 'e' is a letter item, not the Italian conjunction.
+            if piece == "e" and groups:
+                prev_empty = not parts[k - 1].strip()
+                if prev_empty and joiner in (",", "und", "et", "e") and re.search(_lbl_tail, groups[-1][1], re.IGNORECASE):
+                    groups[-1][1] += (", " if joiner == "," else f" {joiner} ") + "e"
+                    joiner = ""
+                    continue
+                if re.search(_lbl_kw_end, groups[-1][1].rstrip(), re.IGNORECASE):
+                    groups[-1][1] += " e"
+                    joiner = ""
+                    continue
             joiner = piece.lower()
             continue
         # "Artikel 7 … sowie Artikel 8 …": a later article named with its own word
@@ -803,9 +837,14 @@ def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
             groups[-1][1] += " " + piece
         elif (not named and re.fullmatch(r"\d+(?:\s*(?:bis|ter|quater))?", piece) and groups
               and joiner in ("und", "et", "e", "sowie")
-              and re.search(r"(?:absatz|abs\.|al\.|alinéa|cpv\.|capoverso)\s*\d+\s*(?:bis|ter|quater)?"
+              and not (k + 2 < len(parts) and re.match(_para_kw, parts[k + 2].strip(), re.IGNORECASE))
+              and re.search(r"(?:absatz|absätze|abs\.|al\.|alinéas?|cpv\.|capovers[oi])\s*\d+\s*(?:bis|ter|quater)?"
                             r"(?:\s+und\s+\d+\s*(?:bis|ter|quater)?)*$", groups[-1][1], re.IGNORECASE)):
-            groups[-1][1] += " und " + piece     # "Absatz 2 und 3"
+            groups[-1][1] += " und " + piece     # "Absatz 2 und 3" (but not "28, al. 2, et 43, al. 1")
+        elif (not named and re.fullmatch(_LNUM, piece) and groups
+              and joiner in (",", "und", "et", "e")
+              and re.search(_lbl_tail, groups[-1][1], re.IGNORECASE)):
+            groups[-1][1] += (", " if joiner == "," else f" {joiner} ") + piece  # "Buchstaben a, c, d und f"
         elif (r := re.fullmatch(r"(\d+[a-z]*)\s*(?:[–-]|\bà\b|\ba\b)\s*(\d+[a-z]*)", piece)):
             groups.append([art_num_norm(r.group(1)) + "–" + art_num_norm(r.group(2)), ""])
         elif (m := re.match(r"^(\d+[a-z]*(?:\s*(?:bis|ter|quater|quinquies|sexies)\b)?)\s*(.*)$", piece,
@@ -1112,6 +1151,7 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
         np_ = http_get(nv, CACHE / "cc" / slug(sr) / f"{nxt}-{lang}.xml")
         before, after = parse_consolidation(pp), parse_consolidation(np_)
         targets: list[tuple[str, str]] = []   # (article, path) the step's instructions cover; path "" = whole
+        lang_only: set[tuple[str, str]] = set()  # leaves explicitly marked as affecting other languages only
         checks: list[dict] = []
         global_replace = False
         unreadable = False
@@ -1240,8 +1280,11 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                         if path == "heading" or path.startswith("u") or art in uncertain:
                             targets.append((art, path))
                             continue  # headings and unnumbered heading lines: covered, not compared
-                        if not txt or OMITTED_RE.match(txt) or LANG_ONLY_RE.match(txt):
-                            continue  # elided or other-language-only unit: neither covered nor compared
+                        if not txt or OMITTED_RE.match(txt):
+                            continue  # elided unit: neither covered nor compared
+                        if LANG_ONLY_RE.match(txt):
+                            lang_only.add((art, path))
+                            continue  # other-language-only unit: neither covered nor compared
                         targets.append((art, path))
                         if RENUMBER_RE.match(txt):
                             continue
@@ -1319,29 +1362,35 @@ def check_step(sr: str, cc: str, prev: str, nxt: str, vers: dict, imps: list[dic
                     continue  # placeholders and stray empty units on both sides
                 changes.append({"art": art, "path": path, "before": excerpt(b or ""), "after": excerpt(a or "")})
         step["langs"][lang] = {"targets": sorted(set(targets)), "assumed": sorted(set(assumed)),
+                               "lang_only": sorted(lang_only),
                                "checks": checks, "changes": changes,
                                "global": global_replace, "fallback": unreadable, "crosslang": crosslang}
     # an act without readable instructions that Fedlex links to the act as a whole: its changes are not
     # known, but it amends all languages alike, so a unit is covered where it changed in another language too
     changed = {lang: {(c["art"], c["path"]) for c in d["changes"]} for lang, d in step["langs"].items()}
     for lang, d in step["langs"].items():
-        others = [v for k, v in changed.items() if k != lang]
-        if d["crosslang"]:
-            mirrored = set().union(*others) if others else set()
-        else:
-            # a unit changed alike in every language is an amendment the extractor did not localise (an
-            # instruction it cannot read); a consolidation slip is made in one language, so only those count.
-            # Changes a language's own global replacement or parsed targets explain are no sign of an
-            # unlocalised amendment of the others.
-            unexplained = [
-                {u for u in v if not any(covers(tuple(t), *u) for t in step["langs"][k]["targets"])}
-                for k, v in changed.items() if k != lang and not step["langs"][k]["global"]
-            ]
-            mirrored = set.intersection(*unexplained) if len(unexplained) == 2 else set()
+        mirrored = mirrored_changes(step, lang, changed)
         own = [tuple(t) for t in d["targets"]]
         inferred = {u for u in changed[lang] & mirrored if not any(covers(t, *u) for t in own)}
         d["assumed"] = sorted(set(map(tuple, d["assumed"])) | inferred)
     return step
+
+
+def mirrored_changes(step: dict, lang: str, changed: dict[str, set[tuple[str, str]]]) -> set[tuple[str, str]]:
+    """Units whose change in `lang` is mirrored by the other languages and therefore treated as an unlocalised
+    amendment rather than a single-language consolidation slip. Excludes global replacements in other languages
+    and units explicitly marked as other-language-only (`LANG_ONLY_RE`) in `lang`."""
+    d = step["langs"][lang]
+    if d.get("crosslang"):
+        others = [v for k, v in changed.items() if k != lang]
+        mirrored = set().union(*others) if others else set()
+    else:
+        others = [v for k, v in changed.items() if k != lang and not step["langs"][k]["global"]]
+        mirrored = set.intersection(*others) if len(others) == 2 else set()
+    excluded = [tuple(t) for t in d.get("lang_only", ())]
+    if not excluded:
+        return mirrored
+    return {u for u in mirrored if not any(covers(t, *u) for t in excluded)}
 
 
 # --------------------------------------------------------------------------------------------- Lean model mirror

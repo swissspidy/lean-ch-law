@@ -125,16 +125,9 @@ def mutants(step: dict, before: dict, after: dict, lang: str, per_kind: int):
         covered = [tuple(t) for t in d["targets"] + d["assumed"]]
         changed = {(c["art"], c["path"]) for c in d["changes"]}
         # Exclude units that check_step's cross-language mirroring would mark as assumed if mutated
-        other_changed = {k: {(c["art"], c["path"]) for c in od["changes"]}
-                         for k, od in step["langs"].items() if k != lang}
-        if d.get("crosslang"):
-            mirrored = set().union(*other_changed.values()) if other_changed else set()
-        else:
-            unexplained = [
-                {u for u in v if not any(cc.covers(tuple(t), *u) for t in step["langs"][k]["targets"])}
-                for k, v in other_changed.items() if not step["langs"][k]["global"]
-            ]
-            mirrored = set.intersection(*unexplained) if len(unexplained) == 2 else set()
+        all_changed = {k: {(c["art"], c["path"]) for c in od["changes"]}
+                       for k, od in step["langs"].items()}
+        mirrored = cc.mirrored_changes(step, lang, all_changed)
         strays = []
         for art in after:
             b_art = before.get(art, {"leaves": {}})["leaves"]

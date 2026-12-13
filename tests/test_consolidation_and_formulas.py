@@ -1097,3 +1097,70 @@ def test_formula_missing_pre_period_blocks_older_predecessor_and_empty_versions_
     assert (tmp_path / "formula.json").read_text() == "KEEP"
 
 
+@pytest.mark.corpus_free
+def test_consolidation_future_regressions(tmp_path):
+    # 1. ART_REF_RE allows uppercase run-in headings without space and does not swallow their first letter.
+    assert cc.ref_coverage("Art. 12bquaterRegelmässige Evaluation")[:2] == ("12bquater", True)
+    assert cc.ref_coverage("Art. 14bDisposition transitoire")[:2] == ("14b", True)
+    assert cc.ref_coverage("Art. 39fHöhe des Assistenzbeitrages")[:2] == ("39f", True)
+    assert cc.ref_coverage("Art. 15Communication à des destinataires")[:2] == ("15", True)
+    assert cc.ref_coverage("Art. 138Grundlage für die Bemessung")[:2] == ("138", True)
+    assert cc.ART_REF_RE.match("Art. 12a1") is None
+    assert cc.ART_REF_RE.match("Art. 12bquaterx") is None
+
+    # 2. Real FR/IT capitalised headings starting with Numero / Première / Prima stay whole-article.
+    assert cc.ref_coverage("Art. 35e Numero di indennità giornaliere")[:2] == ("35e", True)
+    assert cc.ref_coverage("Art. 38a Première échéance de la taxe")[:2] == ("38a", True)
+    assert cc.ref_coverage("Art. 38a Prima scadenza della tassa")[:2] == ("38a", True)
+    assert cc.ref_coverage("Art. 5 Al. 2")[1] is False
+    assert cc.ref_coverage("Art. 5 Cpv. 2")[1] is False
+
+    # 3. LBL_RE does not capture 'n' from 'Buchstaben' and parses comma/conjunction letter lists (incl. letter 'e').
+    assert cc.ref_coverage("Art. 14 Abs. 3 Buchstaben b und c")[2] == ["3/b", "3/c"]
+    assert cc.ref_coverage("Art. 123, al. 2, let. a, c, d et f")[2] == ["2/a", "2/c", "2/d", "2/f"]
+    assert cc.ref_coverage("Art. 14 cpv. 3 lettere b e c")[2] == ["3/b", "3/c"]
+    assert cc.ref_coverage("Art. 14 cpv. 3 lettere d, e e f")[2] == ["3/d", "3/e", "3/f"]
+
+    # 4. section_articles accepts FR 'à' and IT 'a' ranges.
+    assert cc.section_articles("Chapitre 3, section 4 (art. 34 à 36)") == ["34", "35", "36"]
+    assert cc.section_articles("Capitolo 3 (art. 34 a 36)") == ["34", "35", "36"]
+
+    # 5. commenced_units does not glue '43' onto Art. 28 in '28, al. 2, et 43, al. 1' and keeps letter lists.
+    assert cc.commenced_units("28, al. 2, et 43, al. 1", []) == [("28", "2"), ("43", "1")]
+    assert cc.commenced_units("14 Absatz 3 Buchstaben b und c", []) == [("14", "3/b"), ("14", "3/c")]
+    assert cc.commenced_units("123, al. 2, let. a, c, d et f", []) == [
+        ("123", "2/a"), ("123", "2/c"), ("123", "2/d"), ("123", "2/f"),
+    ]
+    assert cc.commenced_units("5 capoverso 1 lettere a e b e 7 lettera b", []) == [
+        ("5", "1/a"), ("5", "1/b"), ("7", "p/b"),
+    ]
+    assert cc.commenced_units("5, al. 1, let. b et e", []) == [("5", "1/b"), ("5", "1/e")]
+    assert cc.commenced_units("5 cpv. 1 lettere d, e e f", []) == [("5", "1/d"), ("5", "1/e"), ("5", "1/f")]
+    assert cc.commenced_units("5, al. 1, let. e", []) == [("5", "1/e")]
+
+    # 6. staged_units and main_commencement do not scan inside <mod>/<quotedStructure>.
+    oc = tmp_path / "oc.xml"
+    oc.write_text(_xml(
+        '<p><mod eId="mod_u1"><ref fedlex:role="modification-reference">Art. 38a</ref>'
+        '<quotedStructure><paragraph eId="mod_u1/para"><content>'
+        '<p>Dès l’entrée en vigueur, la taxe prévue à l’art. 31a est exigible le 31 janvier 2027.</p>'
+        '<p>La présente ordonnance entre en vigueur le 1er mars 2099.</p>'
+        '</content></paragraph></quotedStructure></mod></p>'
+        '<p>La présente ordonnance entre en vigueur le 1er janvier 2027.</p>'
+    ), encoding="utf-8")
+    assert cc.staged_units(oc, []) == []
+    assert cc.main_commencement(oc) == "2027-01-01"
+
+    # 7. mirrored_changes still mirrors 3-language changes when other languages parsed the target,
+    #    but excludes units explicitly marked LANG_ONLY_RE in the target language.
+    step = {"langs": {
+        "de": {"targets": [("10a", ""), ("12", "2")], "global": False},
+        "fr": {"targets": [], "lang_only": [("12", "2")], "global": False},
+        "it": {"targets": [("10a", ""), ("12", "2")], "global": False},
+    }}
+    changed = {
+        "de": {("10a", "heading"), ("12", "2/a")},
+        "fr": {("10a", "heading"), ("12", "2/a")},
+        "it": {("10a", "heading"), ("12", "2/a")},
+    }
+    assert cc.mirrored_changes(step, "fr", changed) == {("10a", "heading")}
