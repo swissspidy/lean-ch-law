@@ -7466,5 +7466,158 @@
     "text": "6,5 per cento dei premi netti"
    }
   ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 142.20 Art. 41b",
+  "detail": "Cites the act 'Verordnung vom 19. Dezember 2001', which Fedlex's footnote marks as repealed ('[AS 2002 377, 2005 4571, 2006 4177 Art. 13 4705 Ziff. II 1, 2008 4943 Ziff. I 3 5747 Anhang Ziff. 2, … ]. Siehe heute: d'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "AIG Art. 41b Abs. 2 (DE/FR/IT) cites Art. 6 of the repealed personnel security screening ordinance of 19 December 2001, and Fedlex's footnote points to the ordinance of 4 March 2011 (SR 120.4), which was itself repealed on 1 January 2024 by the VPSP of 8 November 2023 (SR 128.31, Art. 36 and Annex 8). The scheduled future consolidation of SR 142.20 keeps the same stale footnote.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "142.20",
+    "eid": "art_41_b",
+    "text": "Sicherheitsüberprüfungen im Sinne von Artikel 6 der Verordnung vom 19. Dezember 2001 über die Personensicherheitsprüfungen"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 143.1 Art. 6a",
+  "detail": "Cites the act 'Verordnung vom 19. Dezember 2001', which Fedlex's footnote marks as repealed ('[AS 2002 377, 2005 4571, 2006 4177 Art. 13 4705 Ziff. II 1, 2008 4943 Ziff. I 3 5747 Anhang Ziff. 2, … ]. Siehe heute di'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "AwG Art. 6a Abs. 2 (DE/FR/IT) cites Art. 6 of the repealed personnel security screening ordinance of 19 December 2001, and Fedlex's footnote points to the ordinance of 4 March 2011 (SR 120.4), which was itself repealed on 1 January 2024 by the VPSP of 8 November 2023 (SR 128.31, Art. 36 and Annex 8).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "143.1",
+    "eid": "art_6_a",
+    "text": "Sicherheitsüberprüfungen im Sinne von Artikel 6 der Verordnung vom 19. Dezember 2001 über die Personensicherheitsprüfungen"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 172.211.1 Art. 9",
+  "detail": "Cites the act 'Bundesgesetz vom 24. März 2006', which Fedlex's footnote marks as repealed ('[AS 2007 2387]. Siehe heute: das BG vom 30. September 2016 (SR 974.1).'); footnote in that form in: DE. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "OV-EDA Art. 9 Abs. 1 (DE/FR/IT) cites the repealed Eastern Europe Cooperation Act of 24 March 2006, and Fedlex's footnote points to the Act of 30 September 2016 (SR 974.1), which is itself no longer in force since 31 December 2024 (repealed-only in the Fedlex catalog; compare SR 170.512.1 Art. 1).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "172.211.1",
+    "eid": "art_9",
+    "text": "Bundesgesetz vom 24. März 2006 über die Zusammenarbeit mit den Staaten Osteuropas"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 313.32 Art. 1",
+  "detail": "Cites the act 'Verordnung vom 1. Oktober 1973', which Fedlex's footnote marks as repealed ('[AS 1973 1559, 1989 50, 1996 518 Art. 72 Ziff. 2. AS 1996 1651 Art. 21 Bst. b]. Siehe heute die Kommissionenverordnung v'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Art. 1 Abs. 1 (DE/FR/IT) sets expert compensation by the repealed ordinance of 1 October 1973, and Fedlex's footnote points to the Kommissionenverordnung of 3 June 1996 (SR 172.31), which was itself repealed on 1 January 2010 (AS 2009 6137); extra-parliamentary commission rules now sit in the RVOV (SR 172.010.1, Art. 8a ff.).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "313.32",
+    "eid": "art_1",
+    "text": "Sachverständige sind nach der Verordnung vom 1. Oktober 1973 über die Entschädigungen für Kommissionsmitglieder, Experten und Beauftragte zu entschädigen."
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 747.224.122 Art. 10",
+  "detail": "Cites the act 'Rheinschiffahrtpolizeiverordnung vom 3. März 1954', which Fedlex's footnote marks as repealed ('[AS 1954 1194; 1957 1049; 1958 412; 1960 585; 1961 760; 1965 18, 858; 1966 634, 854. AS 1970 1433 Art. 7 Ziff. 1]. Heute'); footnote in that form in: DE. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Lotsenordnung Art. 10 (DE/FR/IT) requires knowledge of the repealed Rheinschiffahrtpolizeiverordnung of 3 March 1954. Fedlex's footnote points to SR 747.224.111 (1 December 1993 in DE/FR; 2 December 1982 in IT), which was repealed retroactively on 1 January 2025 by SR 747.224.211 Art. 40–41; the current RPNR is published by BAV outside the SR.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "747.224.122",
+    "eid": "art_10",
+    "text": "die Kenntnis der Rheinschiffahrtpolizeiverordnung vom 3. März 1954"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 747.224.122 Art. 14",
+  "detail": "Cites the act 'Rheinschiffahrtpolizeiverordnung vom 3. März 1954', which Fedlex's footnote marks as repealed ('[AS 1954 1194; 1957 1049; 1958 412; 1960 585; 1961 760; 1965 18 858; 1966 634, 854. AS 1970 1433 Art. 7 Ziff. 1]. Siehe '); footnote in that form in: DE. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Lotsenordnung Art. 14 (DE/FR/IT) cites § 2 of the repealed Rheinschiffahrtpolizeiverordnung of 3 March 1954. Fedlex's footnote points to SR 747.224.111 (1 December 1993 in DE; 2 December 1982 in FR/IT), which was repealed retroactively on 1 January 2025 by SR 747.224.211 Art. 40–41; the current RPNR is published by BAV outside the SR.",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "747.224.122",
+    "eid": "art_14",
+    "text": "verantwortlichen Schiffsführer im Sinne des § 2 der Rheinschiffahrtpolizeiverordnung vom 3. März 1954"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 814.012 Art. 1",
+  "detail": "Cites the act 'Verordnung vom 6. Juni 1983', which Fedlex's footnote marks as repealed ('[AS 1983 678. AS 1992 341 Art. 7]. Heute: die Durchgangsstrassenverordnung vom 18. Dez. 1991 (SR 741.272).'); footnote in that form in: DE, FR, IT. Fedlex's footnotes name an active successor for only some of these citations (another named successor is itself repealed).",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "StFV Art. 1 (DE/FR/IT) cites three repealed ordinances; the first two footnotes point to active successors (SR 741.272 and SR 741.621), but the third (Abs. 2 Bst. e, ADNR of 29 April 1970) points to the DETEC ordinance of 2 March 2010 (SR 747.224.141), repealed retroactively on 1 January 2025 by SR 747.224.211 Art. 40–41 (the ADN itself, SR 0.747.208, remains in force; FR footnote also has a duplicated 'du du').",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "814.012",
+    "eid": "art_1",
+    "text": "den Rhein, auf dem gefährliche Güter nach der Verordnung vom 29. April 1970 über die Beförderung gefährlicher Güter auf dem Rhein (ADNR) transportiert oder umgeschlagen werden"
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 831.143.15 Art. 5",
+  "detail": "Cites the act 'Verordnung vom 25. Januar 1952', which Fedlex's footnote marks as repealed ('[AS 1952 78; 1957 845; 1970 1. AS 1973 1559 Art. 12]. Siehe heute: die V des EFD vom 12. Dez. 1996 über die Taggelder un'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Art. 5 (DE/FR/IT) of the 1972 AHV/IV arbitral tribunal rules (itself orphaned since 1 January 2024; see Art. 1 and Ingress) cites the repealed per-diem ordinance of 25 January 1952, and Fedlex's footnote points to the EFD ordinance of 12 December 1996 (SR 172.311), repealed on 1 January 2010 (AS 2009 6137); compensation is now in the RVOV (SR 172.010.1).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "831.143.15",
+    "eid": "art_5",
+    "text": "Die Mitglieder des Schiedsgerichtes beziehen die in der Verordnung vom 25. Januar 1952 über die Taggelder und Reiseentschädigungen von Kommissionsmitgliedern und Experten vorgesehenen Entschädigungen."
+   }
+  ]
+ },
+ {
+  "scope": "live",
+  "kind": "refToRepealedAct",
+  "site": "SR 941.11 Art. 7",
+  "detail": "Cites the act 'Verordnung vom 1. Oktober 1973', which Fedlex's footnote marks as repealed ('[AS 1973 1559, 1989 50, 1996 518 Art. 72 Ziff. 2. AS 1996 1651 Art. 21 Bst. b]. Siehe heute: die V vom 12. Dez. 1996 übe'); footnote in that form in: DE, FR, IT. Fedlex's footnote names a successor that is itself repealed.",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "note": "Art. 7 (DE/FR/IT) cites the repealed ordinance of 1 October 1973 on commission/expert compensation, and Fedlex's footnote points to the ordinance of 12 December 1996 (SR 172.311), which was itself repealed on 1 January 2010 (AS 2009 6137); compensation is now in the RVOV (SR 172.010.1).",
+  "quotes": [
+   {
+    "lang": "de",
+    "sr": "941.11",
+    "eid": "art_7",
+    "text": "Honorare nach der Verordnung vom 1. Oktober 1973 über Entschädigungen für Kommissionsmitglieder, Experten und Beauftragte"
+   }
+  ]
  }
 ]

@@ -161,10 +161,10 @@
       }
     ]
   },
-  "elapsed_sec": 166.35,
+  "elapsed_sec": 164.57,
   "by_review": {
-    "confirmed": 381,
-    "known": 280,
+    "confirmed": 390,
+    "known": 271,
     "not_an_error": 110,
     "false_positive": 37,
     "editorial": 151,
@@ -193,7 +193,7 @@
       "substantive": 2
     },
     "refToRepealedAct": {
-      "confirmed": 13,
+      "confirmed": 22,
       "known": 5,
       "not_an_error": 27,
       "false_positive": 0,
@@ -272,7 +272,7 @@
   },
   "confirmed_by_significance": {
     "substantive": 56,
-    "minor": 285,
+    "minor": 294,
     "editorial": 40
   },
   "confirmed_rechecked": 167,

@@ -125,6 +125,7 @@ def test_emit_lean_parity_placeholder_uses_exact_article_identity():
     pl = src[start:src.index('"ParityLangs.lean"', start)]
     assert "found_art = next(" in pl  # the placeholder lookup is inside the slice
     assert "expanded_nums" not in pl
+    assert "num_id_map.setdefault" not in pl and "eid_id_map.setdefault" not in pl
 
 
 def test_emit_lean_includes_missing_sr_bucket():

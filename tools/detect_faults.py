@@ -42,6 +42,9 @@ _LATIN_ORD_FULL = (
     r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
     r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)"
 )
+# Mirrors ChLaw.Kernel.Index.isCanonicalArtNum and Status.isInactive.
+_CANONICAL_ART_NUM_RE = re.compile(r"^(?:0\.[0-9a-z]+|[1-9][0-9a-z]*)(?:[-.][0-9a-z]+)*$")
+_INACTIVE_STATUSES = frozenset(("repealed", "vacant"))
 
 DEADLINE_RE_DE = re.compile(
     r"\b(bis(?:\s+spätestens)?\s+(?:zum|am)|spätestens\s+(?:bis\s+)?(?:zum|am)|längstens\s+bis(?:\s+(?:zum|am))?)\s+"
@@ -709,6 +712,8 @@ def check_references(
                             r"\(\s*" + re.escape(cit["raw"]), a["para_texts"].get(src_path, a["full_text"])
                         ) and not re.search(r"\b[A-ZÄÖÜ]\w*[A-ZÄÖÜ]\w*\b|\b(?:des|der)\s", cit["raw"]):
                             continue
+                        if not _CANONICAL_ART_NUM_RE.fullmatch(dst_art_num.lower()):
+                            continue
                         fkey = ("missingArt", sr, src_part, a["num"], dst_sr, dst_art_num)
                         if fkey in seen_fault_keys:
                             if fkey in grouped_art_faults:
@@ -737,9 +742,9 @@ def check_references(
                         continue
                     dst_art = target_lookup[dst_art_num]
                 dst_part = dst_art.get("part", "")
-                # Check if target article itself is repealed (NEVER flag .notYetInForce; exempt own commencement/sunset & repeal/old-law clauses — Issue #19!)
+                # Check if target article itself is repealed/vacant (never flag notYetInForce or unknown; exempt own commencement/sunset & repeal/old-law clauses — Issue #19!)
                 if dst_art["status"] != "inForce":
-                    if dst_art["status"] == "notYetInForce":
+                    if dst_art["status"] not in _INACTIVE_STATUSES:
                         continue
                     if cit.get("hist_as") or (dst_sr, dst_art["num"]) in art_hist_as_targets:
                         continue
@@ -757,7 +762,7 @@ def check_references(
                     if dst_sr == sr and (
                         a.get("is_commencement", False)
                         or re.search(r"\b(?:Inkrafttreten|Geltungsdauer)\b", a.get("heading", ""), re.IGNORECASE)
-                        or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d)\b", q_ctx, re.IGNORECASE)
+                        or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d(?:er|es))\b", q_ctx, re.IGNORECASE)
                     ):
                         continue
                     reason = inactive_reason(dst_art)
@@ -834,8 +839,10 @@ def check_references(
                         continue
 
                 if not is_live:
+                    if dst_idx is not None and not dst_art.get("parsed_subs", False):
+                        continue
                     sub_st = dst_art["subs"][dst_idx][1] if dst_idx is not None else dst_art["status"]
-                    if sub_st == "notYetInForce":
+                    if sub_st not in _INACTIVE_STATUSES:
                         continue
                     if cit.get("hist_as") or (dst_sr, dst_art["num"]) in art_hist_as_targets:
                         continue
@@ -853,7 +860,7 @@ def check_references(
                     if dst_sr == sr and (
                         a.get("is_commencement", False)
                         or re.search(r"\b(?:Inkrafttreten|Geltungsdauer)\b", a.get("heading", ""), re.IGNORECASE)
-                        or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d)\b", q_ctx, re.IGNORECASE)
+                        or re.search(r"\b(?:tritt\s+(?:unter\s+Vorbehalt|am|mit|rückwirkend)|treten\s+(?:am|mit)|gilt\s+(?:bis\s+zum|während)|gelten\s+während|Geltungsdauer\s+d(?:er|es))\b", q_ctx, re.IGNORECASE)
                     ):
                         continue
                     exact_dst_path = dst_art["subs"][dst_idx][0] if dst_idx is not None else ""
@@ -1839,19 +1846,27 @@ _REPLACES_ACT_RE = re.compile(
 # "Voiractuellement", "Vedo ora", "].Ora l'O del …")
 _SUCCESSOR_NOTE_RE = re.compile(
     r"\b(?:Siehe\s*(?:heute|jetzt|nunmehr)|Heute\s*:|(?:Voir|V\.)\s*(?:actuellement|aujourd['’]hui|désormais|maintenan?t)|"
-    r"Actuellement\s*:|Ved[io]\s*(?:ora|oggi|adesso)|Ora\s*:|Oggi\s*:)|"
-    r"\]\.?\s*(?:Heute|Jetzt|Actuellement|Désormais|Ora|Oggi)\b",
+    r"Actuellement\s*:|Attualmente\s*:|Ved[io]\s*(?:ora|oggi|adesso)|Ora\s*:|Oggi\s*:)|"
+    r"\]\.?\s*(?:Heute|Jetzt|Actuellement|Attualmente|Désormais|Ora|Oggi)\b",
     re.IGNORECASE,
 )
 
 _SUCCESSOR_TARGET_RE = re.compile(r"\b(?:SR|RS)\s*\d|\b\d{4}\b")
+_SUCCESSOR_SR_RE = re.compile(r"\b(?:SR|RS)\s*(\d+(?:\.\d+)*)")
 
 
-def _names_successor(note: str) -> bool:
+def _names_successor(note: str, repealed_srs: set[str] | None = None) -> bool:
     """The note points to the current law and names it: an SR/RS number or a dated act after the pointer (a note
-    cut off at 'Siehe heute:' names none)."""
+    cut off at 'Siehe heute:' names none). When `repealed_srs` is supplied, returns False if any named successor
+    SR number is itself repealed-only."""
     m = _SUCCESSOR_NOTE_RE.search(note)
-    return bool(m and _SUCCESSOR_TARGET_RE.search(note, m.end()))
+    if not (m and _SUCCESSOR_TARGET_RE.search(note, m.end())):
+        return False
+    if repealed_srs:
+        srs = _SUCCESSOR_SR_RE.findall(note, m.end())
+        if any(sr in repealed_srs for sr in srs):
+            return False
+    return True
 
 
 # the kind of act, so that a successor of another kind adopted on the same day is not taken for the act cited
@@ -1931,12 +1946,13 @@ def _act_dates(text: str) -> set[tuple[int, int, int]]:
 _SENT_END_RE = re.compile(r"(?<![0-9])(?<!\b[A-Za-z])(?<!Abs)(?<!Art)[.;](?:\s|$)")
 
 
-def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict]):
+def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], faults: list[dict], catalog: dict | None = None):
     """Live provisions that cite an act by type and date (no SR number) which Fedlex's own footnote marks as
     repealed ('[AS 2002 377, …]'). The citation detectors only see citations they can resolve to an SR number,
     so these were never checked. One finding per article; languages are merged. When every such footnote in the
-    article names a successor ('Siehe heute: …') the evidence says so, since Fedlex then already points the reader
-    to the current law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
+    article names an active successor ('Siehe heute: …') the evidence says so, since Fedlex then already points the
+    reader to the current law. Excludes transitional, final and commencement provisions and contexts that cite old law on purpose."""
+    repealed_srs = set(catalog.get("repealed_only_srs", ())) if catalog else None
     hits: dict[tuple[str, str, str], dict] = {}
     # articles whose German footnote already cites a repealed SR number (refToInactive): an Italian or French
     # bracket note at a citation of the same date is that citation, not a second defect
@@ -2001,22 +2017,31 @@ def check_repealed_act_citations(docs_by_lang: dict[str, dict[str, dict]], fault
                     post = _SENT_END_RE.split(post, maxsplit=1)[0] if post is not None else _text_after(a, pre)
                     if _OLD_LAW_CTX_RE.search(post) or _AMEND_OR_REPEAL_VERB_RE.search(post):
                         continue
-                    h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": True, "some_successor": False})
+                    h = hits.setdefault(key, {"a": a, "doc": doc, "langs": {}, "successor": True, "some_successor": False, "repealed_successor": False})
                     h["langs"].setdefault(lang, (pre[m.start():].strip(), n["note"]))
                     # the article is merged into one finding, so it counts as pointing to the current law only if
-                    # every repealed-act citation in it, in every language, has a footnote naming the successor
-                    if _names_successor(n["note"]):
+                    # every repealed-act citation in it, in every language, has a footnote naming an active successor
+                    if _names_successor(n["note"], repealed_srs):
                         h["some_successor"] = True
                     else:
                         h["successor"] = False
+                        if repealed_srs and _names_successor(n["note"]):
+                            h["repealed_successor"] = True
     for (sr, part, num), h in sorted(hits.items()):
         langs = h["langs"]
         first = next(l for l in ("de", "fr", "it") if l in langs)
         mention, note = langs[first]
         doc_de = docs_by_lang.get("de", {}).get(sr, h["doc"])
-        succ = (" Fedlex's footnote names a successor." if h["successor"]
-                else " Fedlex's footnotes name a successor for only some of these citations." if h["some_successor"]
-                else " Fedlex's footnote names no successor.")
+        if h["successor"]:
+            succ = " Fedlex's footnote names a successor."
+        elif h["some_successor"] and h["repealed_successor"]:
+            succ = " Fedlex's footnotes name an active successor for only some of these citations (another named successor is itself repealed)."
+        elif h["some_successor"]:
+            succ = " Fedlex's footnotes name a successor for only some of these citations."
+        elif h["repealed_successor"]:
+            succ = " Fedlex's footnote names a successor that is itself repealed."
+        else:
+            succ = " Fedlex's footnote names no successor."
         faults.append({
             "kind": "refToRepealedAct",
             "family": "reference",
@@ -2186,7 +2211,7 @@ def check_trilingual_parity(docs_by_lang: dict[str, dict[str, dict]], faults: li
                     absent = [
                         l for l in ("de", "fr", "it")
                         if sp not in live_subs[l]
-                        and (not sub_statuses[l].get(sp) or bool(sub_statuses[l][sp] & {"repealed", "vacant"}))
+                        and (not sub_statuses[l].get(sp) or sub_statuses[l][sp] <= _INACTIVE_STATUSES)
                     ]
                     if not (present and absent):
                         continue
@@ -2685,7 +2710,7 @@ _INGRESS_SEG_CLAUSE_RE = re.compile(
     r"\s+(?:des|der)\s+(" + _INGRESS_NAME + r")\s*$",
     re.IGNORECASE,
 )
-_INGRESS_CTX_STOP_RE = re.compile(r"[,;]|\b(?:und|sowie|auf|gestützt|Artikel|Art\.)\b", re.IGNORECASE)
+_INGRESS_CTX_STOP_RE = re.compile(r"[,;]|\b(?:(?:und|sowie|auf|gestützt|Artikel)\b|Art\.)", re.IGNORECASE)
 
 
 def _ingress_marked_text(doc: dict) -> str:
@@ -3006,6 +3031,8 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                             # numbered on in a separate part of the parent (e.g. PatG Art. 141 among the
                             # final provisions, disp_u1): it exists, so the Ingress is not broken
                             continue
+                        if not _CANONICAL_ART_NUM_RE.fullmatch(anum.lower()):
+                            continue
                         key_i = ("parent_missing", parent_sr, anum)
                         if key_i not in seen_ingress:
                             seen_ingress.add(key_i)
@@ -3026,10 +3053,10 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                             })
                         continue
                     part_obj = p_lookup[anum]
-                    if part_obj["status"] == "notYetInForce":
-                        # Pending enabling provision (e.g. SR 446.21 citing JSFVG Art. 8/20/25; Issue #19)
-                        continue
                     if part_obj["status"] != "inForce":
+                        if part_obj["status"] not in _INACTIVE_STATUSES:
+                            # Pending or unknown enabling provision (e.g. SR 446.21 citing JSFVG Art. 8/20/25; Issue #19)
+                            continue
                         # Principled sunset exemption: if parent article expired under a time-limited sunset ("in Kraft ... bis ...")
                         # AND another cited enabling article in the same ingress clause remains inForce (e.g. Covid-19-G Art. 19 Abs. 2 for HFMV 20/22)
                         p_notes_joined = " ".join(part_obj.get("notes", []))
@@ -3065,7 +3092,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                     "rule": "ingress_repealed_parent_art",
                                 },
                             })
-                    elif sub_paths and part_obj.get("parsed_subs", True):
+                    elif sub_paths and part_obj.get("parsed_subs", False):
                         for sub_num in sub_paths:
                             # the full cited path ("2/b"), else its nearest recorded ancestor ("2")
                             ex, live, sub_idx = sub_status(part_obj, sub_num)
@@ -3075,7 +3102,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                 ex, live, sub_idx = sub_status(part_obj, anc)
                             if ex and not live:
                                 sub_st = part_obj["subs"][sub_idx][1] if sub_idx is not None else part_obj["status"]
-                                if sub_st == "notYetInForce":
+                                if sub_st not in _INACTIVE_STATUSES:
                                     continue
                                 exact_sub_path = part_obj["subs"][sub_idx][0] if sub_idx is not None else sub_num
                                 # same sunset exemption as for a whole article: a subdivision that
@@ -3118,6 +3145,8 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                     for bn in nums:
                         bnl = bn.lower()
                         if bnl not in bv_lookup:
+                            if not _CANONICAL_ART_NUM_RE.fullmatch(bnl):
+                                continue
                             key_bv = ("bv_missing", bnl)
                             if key_bv not in seen_ingress:
                                 seen_ingress.add(key_bv)
@@ -3136,7 +3165,7 @@ def check_wording_and_outdated(docs_de: dict[str, dict], lookups_de: dict[str, d
                                     "detail": f"Ingress cites Art. {bn} BV, which does not exist in the 1999 Federal Constitution (likely pre-1999 BV numbering).",
                                     "evidence": {"type": "missingArt", "dst_sr": "101", "dst_art": bnl, "rule": "ingress_missing_bv_art"},
                                 })
-                        elif bv_lookup[bnl]["status"] != "inForce" and bv_lookup[bnl]["status"] != "notYetInForce":
+                        elif bv_lookup[bnl]["status"] in _INACTIVE_STATUSES:
                             bv_art = bv_lookup[bnl]
                             key_bv = ("bv_rep", bnl)
                             if key_bv not in seen_ingress:
@@ -3357,7 +3386,7 @@ def main():
     valid_refs, graph_stats = check_references(docs_de, lookups_de, catalog, faults)
     check_trilingual_parity(docs_by_lang, faults)
     check_wording_and_outdated(docs_de, lookups_de, catalog, faults)
-    check_repealed_act_citations(docs_by_lang, faults)
+    check_repealed_act_citations(docs_by_lang, faults, catalog)
 
     # Summarize
     by_family = defaultdict(int)

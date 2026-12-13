@@ -452,11 +452,9 @@ def main():
         pl_emitted.add(ident)
         pl_lines.append(emit_art_def(ident, sr, found_art, lang))
         fq = f"ChLaw.Acts.ParityLangs.{ident}"
+        # Keep ParityLangs entries (including synthetic repealed DE stubs) out of num_id_map/eid_id_map
+        # so citation and non-parity fault resolution never picks them up without importing ParityLangs.
         parity_id_map[(sr, part, num_l, lang)] = fq
-        # Do not clobber a DE range-article entry used by citation resolution.
-        num_id_map.setdefault((sr, part, num_l, lang), fq)
-        if eid:
-            eid_id_map.setdefault((sr, part, eid, lang), fq)
     pl_lines += ["", "end ChLaw.Acts.ParityLangs"]
     write_if_changed(acts_dir / "ParityLangs.lean", "\n".join(pl_lines) + "\n")
     clean_stale_lean(acts_dir, act_files_kept)

@@ -305,22 +305,23 @@ def _expand_art_piece(piece: str) -> list[str]:
     piece = piece.strip(" .:")
     if not piece:
         return []
-    m = re.fullmatch(r"(\d+)-(\d+)", piece)
+    low = piece.lower()
+    m = re.fullmatch(r"(\d+)-(\d+)", low)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
         if a <= b and b - a <= 50:
             return [str(i) for i in range(a, b + 1)]
-    m2 = re.fullmatch(r"(\d+)([a-z])-(?:\1)?([a-z])", piece)
+    m2 = re.fullmatch(r"(\d+)([a-z])-(?:\1)?([a-z])", low)
     if m2:
         n, c1, c2 = m2.group(1), m2.group(2), m2.group(3)
         if ord(c1) <= ord(c2):
             return [f"{n}{chr(c)}" for c in range(ord(c1), ord(c2) + 1)]
-    m3 = re.fullmatch(r"(\d+)-(\d+)([a-z])", piece)
+    m3 = re.fullmatch(r"(\d+)-(\d+)([a-z])", low)
     if m3:
         a, b, c2 = int(m3.group(1)), int(m3.group(2)), m3.group(3)
         if a <= b and b - a <= 50:
             return [str(i) for i in range(a, b + 1)] + [f"{b}{chr(c)}" for c in range(ord("a"), ord(c2) + 1)]
-    m4 = re.fullmatch(rf"(\d+[a-z]?)({_LATIN_ORD_FULL})?-\1({_LATIN_ORD_FULL})", piece)
+    m4 = re.fullmatch(rf"(\d+[a-z]?)({_LATIN_ORD_FULL})?-\1({_LATIN_ORD_FULL})", low)
     if m4:
         base, o1, o2 = m4.group(1), m4.group(2), m4.group(3)
         i1 = -1 if o1 is None else _LATIN_ORD_INDEX[o1]
@@ -340,24 +341,41 @@ def _expand_art_piece(piece: str) -> list[str]:
 def norm_art_num(raw_num: str, eid: str) -> tuple[str, list[str]]:
     """Normalize Swiss article number like 'Art. 10a' -> ('10a', ['10a']) or 'Art. 37–39' -> ('37-39', ['37','38','39'])."""
     s = norm_ws(raw_num)
-    # Remove leading Art. / Artikel / Article / Articolo / § / Ziff.
-    s = re.sub(r"^(?:Art\.?|Artikel|Article|Articolo|§)\s*", "", s, flags=re.IGNORECASE).strip()
+    # Remove leading Artikel / Article / Articolo / Art. / § (longer prefixes before Art.?)
+    s = re.sub(r"^(?:Artikel|Article|Articolo|Art\.?|§)\s*", "", s, flags=re.IGNORECASE).strip()
     s = s.strip(".: ")
-    # Normalize French/Italian/German range conjunctions between numbers ("93 à 96", "93 a 96", "93 bis 96" -> "93-96")
-    s = re.sub(r"(\d+[a-z]?)\s+(?:à|a|bis)\s+(\d+[a-z]?)", r"\1-\2", s, flags=re.IGNORECASE)
-    # Remove spaces between number and letter/latin suffix: "10 a" -> "10a", "10 bis" -> "10bis"
-    # Never glue FR/IT conjunctions 'et'/'e'/'a'/'à' when followed by another article number ("62 et 63", "62 e 63")
+    _lat_all = _LATIN_ORD_FULL
+    _atom = rf"\d+(?:[a-z](?:{_lat_all})?|{_lat_all})?"
+    # Glue spaced Latin ordinal or letter suffix onto the preceding number ("10 a" -> "10a", "48a bis" -> "48abis"),
+    # but never glue a range/list conjunction ('bis'/'et'/'e'/'a'/'à') followed by another article number.
     s = re.sub(
-        rf"(\d+)\s+(?!(?:et|e|a|à)\s+\d)([a-z]{{1,2}}|{_LATIN_ORD_FULL})\b",
+        rf"(\d+[a-z]?)\s+(?!(?:bis|et|e|a|à)\s*\d)({_lat_all})\b",
         r"\1\2",
         s,
         flags=re.IGNORECASE,
     )
-    # Normalize dashes (including Unicode minus U+2212 and figure dash U+2012)
-    s = s.replace("–", "-").replace("—", "-").replace("\u2212", "-").replace("\u2012", "-").replace("\u2011", "-").replace(" - ", "-")
+    s = re.sub(
+        r"(\d+)\s+(?!(?:et|e|a|à)\s*\d)([a-z]{1,2})\b",
+        r"\1\2",
+        s,
+        flags=re.IGNORECASE,
+    )
+    # Separate glued conjunctions/range words from Fedlex inline markup (e.g. '275und276', '663dà663h',
+    # '111a 114', '63be 63c', '93bise 93ter', '1e2'). Requiring (?=\d) keeps '15eter' and '11undecies' intact.
+    s = re.sub(
+        rf"({_atom})\s*(und(?!ecies)|bis|et|à|a|e)\s*(?=\d)",
+        r"\1 \2 ",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(r"\s+", " ", s).strip()
+    # Normalize French/Italian/German range conjunctions between article atoms ("93 à 96", "48bis a 48sexies", "93 bis 96")
+    s = re.sub(rf"({_atom})\s+(?:à|a|bis)\s+({_atom})", r"\1-\2", s, flags=re.IGNORECASE)
+    # Normalize dashes (including Unicode minus U+2212 and figure dash U+2012) and surrounding whitespace
+    s = s.replace("–", "-").replace("—", "-").replace("\u2212", "-").replace("\u2012", "-").replace("\u2011", "-")
+    s = re.sub(r"\s*-\s*", "-", s)
     # Detect compound article lists joined by 'und' / 'et' / 'e' / ',' ("33 und 34", "62 et 63", "62 e 63", "82b und 82c", "1, 2 und 3")
-    _lat_all = _LATIN_ORD_FULL
-    art_tok = rf"\d+(?:[a-z](?:{_lat_all})?|{_lat_all})?(?:-\d+(?:[a-z](?:{_lat_all})?|{_lat_all})?|-[a-z])?"
+    art_tok = rf"{_atom}(?:-{_atom}|-[a-z])?"
     compound_expanded: list[str] = []
     if re.fullmatch(rf"{art_tok}(?:\s*(?:,|\bund\b|\bet\b|\be\b)\s*{art_tok})+", s, re.IGNORECASE) and re.search(r"(?:,|\b(?:und|et|e)\b)", s, re.IGNORECASE):
         for piece in re.split(r"\s*(?:,|\bund\b|\bet\b|\be\b)\s*", s, flags=re.IGNORECASE):
@@ -1377,9 +1395,7 @@ def extract_citations_from_text(
             sub_parts.append(p_ziff.lower())
         dst_sub = "/".join(sub_parts)
 
-        after_art_start = m.start() + len(
-            re.match(r"^(?:Art\.|Artikeln|Artikels|Artikel|articles|article|articoli|articolo)\s+" + ART_NUM_PAT, matched_span, re.IGNORECASE).group(0)
-        )
+        after_art_start = m.end(1)
         after_art = text[after_art_start: after_art_start + 480]
         after_art_sent = extract_clause_tail(after_art)
         # For ext_cue matching only, strip balanced inline article-heading parenthetical glosses (up to 120 chars, no [[SR:]] or nested Art.)
@@ -1458,7 +1474,7 @@ def extract_citations_from_text(
                     and (
                         re.search(r"\b(?:in\s+Verbindung\s+mit|i\.\s*V\.\s*m\.)", cm[0], re.IGNORECASE)
                         or (
-                            re.search(r"\bsowie\s+(?:die\s+|den\s+|dem\s+|der\s+)?(?:Art\.|Artikel[ns]?)\b", cm[0], re.IGNORECASE)
+                            re.search(r"\bsowie\s+(?:die\s+|den\s+|dem\s+|der\s+)?(?:Art\.|Artikel[ns]?\b)", cm[0], re.IGNORECASE)
                             and re.search(r"\b(?:des|der)\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöü0-9-]{1,14}$", cm[0])
                         )
                     )
@@ -1876,10 +1892,11 @@ def extract_citations_from_text(
         if parent_repeal_list and not same_m:
             continue
         prefix_ctx = text[max(0, m.start() - 40): m.start()]
+        old_law_ctx = re.sub(r"\b(?:Jahre?|Monate?|Wochen?|Tage?|Stunden?)\s+alt\b", "", prefix_ctx + " " + after_art_sent[:60])
         if re.search(
             r"\b(?:(?:bisherig|früher|ancien|antérieur|precedente|previgente|aufgehoben|abrogé|abrogato|altrechtlich)\w*"
             r"|(?-i:alt(?:e[mnrs]?)?|Alt(?:e[mns]?)?))\b",
-            prefix_ctx + " " + after_art_sent[:60],
+            old_law_ctx,
             re.IGNORECASE,
         ):
             continue

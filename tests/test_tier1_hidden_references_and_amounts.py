@@ -217,11 +217,25 @@ def test_successor_note_variants_are_recognised():
         "[RO 2005 5433]. V. actuellement l’O du 19 nov. 2014 (RS 172.041.11).",
         "[RU 2000 1555]. Vedo ora l’O del 9 giu. 2017 (RS 431.841).",
         "[RU 2005 5493].Ora l’O del 16 dic. 2016 (RS 817.190).",
+        "[RU 1979 1687]. Attualmente la LF del 13 dic. 2002 (RS 412.10).",
     ]
     assert all(detect_faults._names_successor(n) for n in named)
     assert not detect_faults._names_successor("[AS 1962 1273; 1972 2699; 1977 2249 Ziff. I]")
     # the pointer without the act it points to names no successor
     assert not detect_faults._names_successor("[AS 2002 377, 2005 4571]. Siehe heute:")
+    # a named successor SR that is itself repealed-only does not count as an active successor
+    assert not detect_faults._names_successor(named[0], repealed_srs={"120.4"})
+    assert detect_faults._names_successor(named[0], repealed_srs={"999.9"})
+
+
+def test_repealed_successor_is_not_auto_known(tmp_path: Path):
+    note = "<authorialNote><p>[AS 2002 377]. Siehe heute: die V vom 4. März 2011 (SR 120.4).</p></authorialNote>"
+    docs = _parse(tmp_path, {"de": [f"Es gilt die Verordnung vom 19. Dezember 2001{note}."]})
+    faults: list[dict] = []
+    detect_faults.check_repealed_act_citations(docs, faults, {"repealed_only_srs": ["120.4"]})
+    assert len(faults) == 1
+    assert faults[0]["evidence"]["successor"] is False
+    assert "itself repealed" in faults[0]["detail"]
 
 
 def test_stale_note_on_the_current_act_is_not_reported(tmp_path: Path):

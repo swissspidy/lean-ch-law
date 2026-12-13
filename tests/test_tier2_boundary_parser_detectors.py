@@ -670,3 +670,109 @@ def test_t2_detector_extended_latin_ordinals():
     assert [f["kind"] for f in faults] == ["duplicateDesignation"]
     items = df.ingress_items("12undecies Abs. 2nonies Bst. aquinquies")
     assert items == [("12undecies", ["2nonies"])]
+
+
+def test_t2_norm_art_num_glued_and_ordinal_ranges():
+    """norm_art_num handles full-word prefixes, glued inline-markup conjunctions, Latin-ordinal ranges, and casing."""
+    import parse_akn as pa
+
+    assert pa.norm_art_num("Artikel 5", "art_5") == ("5", ["5"])
+    assert pa.norm_art_num("Article 12", "art_12") == ("12", ["12"])
+    assert pa.norm_art_num("Articolo 7", "art_7") == ("7", ["7"])
+    assert pa.norm_art_num("Art. 275und276", "art_275_276") == ("275und276", ["275", "276"])
+    assert pa.norm_art_num("Art. 64und 65", "art_64_65") == ("64und65", ["64", "65"])
+    assert pa.norm_art_num("Art. 663dà663h", "art_663_d_663_h") == ("663d-663h", ["663d", "663e", "663f", "663g", "663h"])
+    assert pa.norm_art_num("Art. 111a 114", "art_111_114") == ("111-114", ["111", "112", "113", "114"])
+    assert pa.norm_art_num("Art. 107ba 107e", "art_107_b_107_e") == ("107b-107e", ["107b", "107c", "107d", "107e"])
+    assert pa.norm_art_num("Art. 63be 63c", "art_63_b_63_c") == ("63be63c", ["63b", "63c"])
+    assert pa.norm_art_num("Art. 93bise 93ter", "art_93_bis_93_ter") == ("93bise93ter", ["93bis", "93ter"])
+    assert pa.norm_art_num("Art. 1e2", "art_1_2") == ("1e2", ["1", "2"])
+    assert pa.norm_art_num("Art. 48bis à 48sexies", "art_48_bis_48_sexies") == (
+        "48bis-48sexies", ["48bis", "48ter", "48quater", "48quinquies", "48sexies"]
+    )
+    assert pa.norm_art_num("Art. 48bis a 48sexies", "art_48_bis_48_sexies")[1] == [
+        "48bis", "48ter", "48quater", "48quinquies", "48sexies"
+    ]
+    assert pa.norm_art_num("Art. 48a bis und 48a ter", "art_48_a_bis") == ("48abisund48ater", ["48abis", "48ater"])
+    assert pa.norm_art_num("Art. 10BIS-10TER", "art_10_bis_10_ter")[1] == ["10bis", "10ter"]
+    assert pa.norm_art_num("Art. 9 -11", "art_9_11") == ("9-11", ["9", "10", "11"])
+    # Genuine suffixes and Roman numerals remain untouched.
+    assert pa.norm_art_num("Art. 15eter", "art_15_e_ter") == ("15eter", ["15eter"])
+    assert pa.norm_art_num("Art. 11undecies", "art_11_undecies") == ("11undecies", ["11undecies"])
+    assert pa.norm_art_num("Art. I:", "art_I") == ("I", ["I"])
+
+
+def test_t2_age_alt_does_not_suppress_citation(tmp_path: Path):
+    """Age expressions ('18 Jahre alt', '6 Monate alt') must not suppress citations as old-law references."""
+    import parse_akn as pa
+
+    def _cites(text: str) -> list[tuple[str, str]]:
+        body = make_para_xml("art_1", "1", text)
+        xp = tmp_path / "age.xml"
+        xp.write_text(make_akn_xml(articles_xml=make_article_xml("art_1", "<b>Art. 1</b>", body_xml=body),
+                                   sr="900.6"), encoding="utf-8")
+        doc = pa.parse_xml_file(xp, "900.6", "de", {}, {})
+        return [(c["dst_sr"], c["dst_art"]) for a in doc["articles"] for c in a["citations"]]
+
+    assert ("900.6", "5") in _cites("Ist die Person mindestens 18 Jahre alt, gilt Artikel 5.")
+    assert ("900.6", "5") in _cites("Ist das Kind 6 Monate alt, gilt Artikel 5.")
+    assert ("900.6", "5") not in _cites("Gemäss alt Artikel 5 galt eine andere Frist.")
+
+
+def test_t2_detector_proved_guards_and_regex_boundaries():
+    """missingArt rejects non-canonical numbers; inactiveSub rejects unknown/unparsed; Art. and Geltungsdauer match."""
+    import detect_faults as df
+
+    assert df._INGRESS_CTX_STOP_RE.search("Art. 5") is not None
+    assert df._CANONICAL_ART_NUM_RE.fullmatch("01") is None
+    assert df._CANONICAL_ART_NUM_RE.fullmatch("0.01") is not None
+    assert df._CANONICAL_ART_NUM_RE.fullmatch("12bis") is not None
+
+    src_doc = {
+        "sr": "900.7", "abbr": "T", "title": "Test", "preamble_text": "", "preamble_srs": [],
+        "articles": [
+            {
+                "eid": "art_1", "num": "1", "expanded_nums": ["1"], "part": "", "status": "inForce",
+                "heading": "", "parsed_subs": True, "subs": [("1", "inForce")],
+                "para_texts": {"1": "Siehe Art. 01, Art. 2, Art. 3 Abs. 1, Art. 4 Abs. 1 und Geltungsdauer der Regelung nach Art. 5."},
+                "full_text": "Siehe Art. 01, Art. 2, Art. 3 Abs. 1, Art. 4 Abs. 1 und Geltungsdauer der Regelung nach Art. 5.",
+                "notes": [], "sr_notes": [], "inline_srs": [],
+                "citations": [
+                    {"raw": "Art. 01", "dst_sr": "900.7", "dst_art": "01", "dst_sub": "", "src_path": "1"},
+                    {"raw": "Art. 2", "dst_sr": "900.7", "dst_art": "2", "dst_sub": "", "src_path": "1"},
+                    {"raw": "Art. 3 Abs. 1", "dst_sr": "900.7", "dst_art": "3", "dst_sub": "1", "src_path": "1"},
+                    {"raw": "Art. 4 Abs. 1", "dst_sr": "900.7", "dst_art": "4", "dst_sub": "1", "src_path": "1"},
+                    {"raw": "Art. 5", "dst_sr": "900.7", "dst_art": "5", "dst_sub": "", "src_path": "1"},
+                ],
+            },
+            {"eid": "art_2", "num": "2", "expanded_nums": ["2"], "part": "", "status": "unknown",
+             "heading": "", "parsed_subs": True, "subs": [], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
+            {"eid": "art_3", "num": "3", "expanded_nums": ["3"], "part": "", "status": "inForce",
+             "heading": "", "parsed_subs": False, "subs": [("1", "repealed")], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
+            {"eid": "art_4", "num": "4", "expanded_nums": ["4"], "part": "", "status": "inForce",
+             "heading": "", "parsed_subs": True, "subs": [("1", "unknown")], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
+            {"eid": "art_5", "num": "5", "expanded_nums": ["5"], "part": "", "status": "repealed",
+             "heading": "", "parsed_subs": True, "subs": [], "para_texts": {}, "full_text": "", "notes": [], "inline_srs": [], "citations": []},
+        ],
+    }
+    faults: list[dict] = []
+    df.check_references({"900.7": src_doc}, {"900.7": df.build_art_lookup(src_doc)},
+                        {"active_by_sr": {"900.7": {}}, "repealed_only_srs": [], "other_known_srs": []}, faults)
+    assert faults == [], faults
+
+    # Trilingual parity does not treat a mixed repealed+notYetInForce duplicate subdivision as absent/inactive.
+    def _mk_doc(subs):
+        return {"sr": "900.8", "abbr": "P", "title": "Parity", "articles": [{
+            "eid": "art_1", "num": "1", "expanded_nums": ["1"], "part": "", "status": "inForce",
+            "heading": "", "parsed_subs": True, "subs": subs,
+            "para_texts": {"1": "Text eins.", "2": "Text zwei."}, "full_text": "Text eins. Text zwei.",
+            "notes": [], "inline_srs": [], "citations": [], "quantities": {},
+        }]}
+
+    pfaults: list[dict] = []
+    df.check_trilingual_parity({
+        "de": {"900.8": _mk_doc([("1", "inForce"), ("2", "inForce")])},
+        "fr": {"900.8": _mk_doc([("1", "inForce"), ("2", "inForce")])},
+        "it": {"900.8": _mk_doc([("1", "repealed"), ("1", "notYetInForce"), ("2", "inForce")])},
+    }, pfaults)
+    assert not [f for f in pfaults if f["kind"] == "trilingualSubMismatch"], pfaults

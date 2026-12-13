@@ -1,6 +1,6 @@
 {
-  "quotes": 707,
-  "verbatim": 704,
+  "quotes": 716,
+  "verbatim": 713,
   "marked": 3,
   "by_source": {
     "tools/featured_cases.json": {
@@ -13,8 +13,8 @@
       }
     },
     "tools/hand_reviews.json": {
-      "quotes": 227,
-      "verbatim": 227
+      "quotes": 236,
+      "verbatim": 236
     },
     "tools/legal_basis_reviews.json": {
       "quotes": 3,
@@ -37,8 +37,8 @@
       "verbatim": 82
     }
   },
-  "reviews": 698,
-  "reviews_with_quotes": 217,
+  "reviews": 707,
+  "reviews_with_quotes": 226,
   "confirmed_substantive": 73,
   "confirmed_substantive_with_quotes": 53,
   "confirmed_substantive_in_verified_case": 20,
