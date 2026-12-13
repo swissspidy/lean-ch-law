@@ -824,3 +824,23 @@ def test_explorer_inline_cantonal_for_the_single_file_copy():
     assert build_explorer.CANTONAL_INLINE not in out and "</script><b>" not in out
     with pytest.raises(ValueError):
         build_explorer.inline_cantonal("<html></html>", [])
+
+
+def test_explorer_cantonal_drops_a_bilingual_verdict_whose_numbers_changed(tmp_path: Path):
+    """A bilingual id keeps its LexWork uid when a refresh changes the numbers; the old verdict must not follow."""
+    import build_explorer
+
+    for _check, result, reviews in build_explorer.CANTONAL_SOURCES:
+        (tmp_path / result).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / reviews).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / result).write_text('{"findings": []}', encoding="utf-8")
+        (tmp_path / reviews).write_text("[]", encoding="utf-8")
+    base = {"canton": "VS", "sn": "1.1", "site": "Art. 1", "kind": "bilingualNumberConflict", "detail": ""}
+    findings = [dict(base, id="CT-same", only_de=["5"], only_fr=["6"]),
+                dict(base, id="CT-changed", only_de=["5"], only_fr=["7"])]
+    review = {"verdict": "confirmed", "significance": "minor", "note": "n", "only_de": ["5"], "only_fr": ["6"]}
+    (tmp_path / "results/cantonal_bilingual.json").write_text(json.dumps({"findings": findings}), encoding="utf-8")
+    (tmp_path / "tools/cantonal_bilingual_reviews.json").write_text(
+        json.dumps([dict(review, id="CT-same"), dict(review, id="CT-changed")]), encoding="utf-8")
+    verdicts = {r["id"]: r["verdict"] for r in build_explorer.cantonal_findings(tmp_path)}
+    assert verdicts == {"CT-same": "confirmed", "CT-changed": "lead"}

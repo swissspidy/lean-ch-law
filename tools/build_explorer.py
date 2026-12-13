@@ -93,6 +93,8 @@ def cantonal_findings(root: Path = ROOT) -> list[dict]:
         by_id = {r["id"]: r for r in json.loads((root / reviews).read_text(encoding="utf-8"))}
         for f in json.loads((root / result).read_text(encoding="utf-8"))["findings"]:
             rev = by_id.get(f["id"], {})
+            if check == "bilingual" and rev and (rev.get("only_de"), rev.get("only_fr")) != (f["only_de"], f["only_fr"]):
+                rev = {}  # the id keeps its uid but the numbers changed: the verdict judged other numbers
             # the bilingual check records the provision only; the other checks prefix canton and act
             site = f["site"] if check != "bilingual" else f"{f['canton']} {f['sn']} {f['site']}"
             row = {
