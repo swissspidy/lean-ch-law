@@ -1220,3 +1220,27 @@ def test_pdf_label_without_period_and_accented_margin_word(monkeypatch):
     assert sites["Art. 2"] == "La loi sur l'information est applicable ."
     assert "Art 2" not in sites["Art. 1"]
     assert sites["Art. 3"].startswith("Les données sont conservées .")  # (the filler lines follow)
+
+
+def test_pdf_annex_mention_mid_page_keeps_the_look_ahead(monkeypatch):
+    """'Anhang 2 ist Bestandteil' in the middle of a page is text, not an annex heading: the label that follows
+    still shows that 'Art. 5' at the start of a line was cited."""
+    p0 = [_line(100, ["Verordnung", "über", "Tests"]),
+          _line(130, ["Art.", "1", "Das", "Amt", "wendet", "an", ":"]),
+          _line(144, ["Art.", "5.", "Die", "Gebühren", "werden", "erhoben", "."]),
+          _line(158, ["Anhang", "2", "ist", "Bestandteil"]),
+          _line(180, ["Art.", "2", "Diese", "Verordnung", "tritt", "in", "Kraft", "."])] + _filler(210, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0])
+    assert sites["Art. 2"].startswith("Diese Verordnung tritt in Kraft .")
+    assert "Art. 5" not in sites
+
+
+def test_pdf_label_without_period_is_no_law_citation(monkeypatch):
+    """'Art 2 LAMal …' at the start of a line cites the federal act; it is no label without its period."""
+    p0 = [_line(100, ["Loi", "sur", "les", "tests"]),
+          _line(130, ["Art.", "1", "Sont", "applicables", ":"]),
+          _line(144, ["Art", "2", "LAMal", "et", "les", "dispositions", "cantonales", "."]),
+          _line(170, ["Art.", "2", "Le", "Gouvernement", "édicte", "."])] + _filler(200, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
+    assert "LAMal" in sites["Art. 1"]
+    assert sites["Art. 2"].startswith("Le Gouvernement édicte .")

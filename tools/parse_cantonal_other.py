@@ -85,6 +85,8 @@ ART_LABEL_RE = re.compile(
     rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+{_ART_SFX}?)(?:(?<=\d)(?:er|e))?(?![\w])\.?)|"
     rf"(?P<prem>Article\s+premier|Articolo\s+unico|Article\s+unique|Einziger\s+Artikel)|"
     rf"(?:§\s*(?P<p>\d+{_ART_SFX}?)(?![\w])\.?))")
+# a law's abbreviation after a cited article ('Art 2 LAMal', 'Art 5 ZGB'): two capitals in one word
+LAW_ABBR_RE = re.compile(r"^[A-ZÄÖÜÉ][\wäöüéè]*[A-ZÄÖÜÉ][\wäöüéè]*(?![\w])")
 ART_NODOT_RE = re.compile(r"^\s*Art\s+(?P<n>\d+)(?P<p>)?(?P<prem>)?(?![\w.,])")
 PARA_NUM_RE = re.compile(rf"^\d{{1,3}}[a-z]?(?:\s?{LATIN})?$")
 SR_IN_TEXT_RE = re.compile(r"\((?:SR|RS)\s*(\d{1,3}(?:\.\d+)+|\d{3})\)")
@@ -854,12 +856,16 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     ahead: list[tuple[int, str, int]] = []  # (body index, symbol, number)
     scope = 0  # an annex numbers its articles afresh: its labels say nothing about the main text's
     scope_at: list[int] = []
-    for bi, (_pi, l) in enumerate(body):
+    prev_pi = -1
+    for bi, (pi0, l) in enumerate(body):
         if CHANGE_TABLE_RE.match(" ".join(w[4] for w in l[:3])):
             break  # where the loop below stops: the tables of amendments list articles too
         text = " ".join(w[4] for w in l)
-        if ANNEX_RE.match(text) and len(text.split()) <= 8 and not re.search(r"[.,;:]$", text):
+        nw = len(text.split())
+        # as the loop below takes an annex heading: a short line, at the top of a page unless it is very short
+        if ANNEX_RE.match(text) and nw <= 8 and not re.search(r"[.,;:]$", text) and (pi0 != prev_pi or nw <= 3):
             scope += 1
+        prev_pi = pi0
         scope_at.append(scope)
         lm0 = ART_LABEL_RE.match(text)
         if lm0 and not lm0.group("prem") and not re.match(r"^\s*Artikel", text) \
@@ -964,7 +970,9 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
         if lm is None and not (am or rm) and label_sym in ("", "Art.") and last_art_int >= 0:
             # 'Art 26 La loi …' (JU 441.21): a label without its period, taken only as the next number
             nm = ART_NODOT_RE.match(line)
-            if nm and int(nm.group("n")) == last_art_int + 1 and not CITATION_TAIL_RE.match(line[nm.end():].strip()):
+            tail = line[nm.end():].strip() if nm else ""
+            if nm and int(nm.group("n")) == last_art_int + 1 and not CITATION_TAIL_RE.match(tail) \
+                    and not LAW_ABBR_RE.match(tail):
                 lm = nm
         if lm and not re.match(r"^\s*Artikel", line):  # 'Artikel 5 Absatz 3 …' in a recital: no label
             num = "1" if lm.group("prem") else norm_art(lm.group("n") or lm.group("p") or "")
