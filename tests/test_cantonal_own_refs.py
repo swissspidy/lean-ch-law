@@ -276,3 +276,18 @@ def test_voir_exemption_drops_a_federal_clause_date():
                                    "Selon le code de procédure pénale du 5 octobre 2007 (CPP⟦fn:c1⟧).")],
                   {"c1": "Voir art. 135 de la loi du 25.11.1987 sur les tests (BLV 123.1)"}, lang="fr")
     assert _run("VD", citing, target) == []
+
+
+def test_vd_voir_article_comment_dates_the_act():
+    # the comment's own date names a predecessor even when today's act also has the article
+    target = _act("VD", "123.1", [("Art. 1 al. 1", "Texte.")], title="Loi sur les tests", date="1987-11-25", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1", "L'eau est fournie par la commune⟦fn:c1⟧.")],
+                  {"c1": "Voir art. 1 de la loi du 12.03.1950 sur les tests (BLV 123.1)"}, lang="fr")
+    assert [f["kind"] for f in _run("VD", citing, target)] == ["cantonalOwnPredecessorAct"]
+
+
+def test_voir_comment_date_kept_after_a_federal_code():
+    target = _act("VD", "123.1", [("Art. 1 al. 1", "Texte.")], title="Loi sur les tests", date="1987-11-25", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1", "Les sûretés sont réglées (art. 125 CPP⟦fn:c1⟧).")],
+                  {"c1": "Voir art. 1 de la loi du 12.03.1950 sur les tests (BLV 123.1)"}, lang="fr")
+    assert [f["kind"] for f in _run("VD", citing, target)] == ["cantonalOwnPredecessorAct"]

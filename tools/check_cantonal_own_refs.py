@@ -226,7 +226,9 @@ class CantonalModel:
         return cited not in known and not (second & known)
 
     def note_date(self, note: str, g: cf.Grammar) -> tuple[int, int, int] | None:
-        if self.canton != "VD" or not VD_ACT_NOTE_RE.match(note) or re.match(r"\s*Voir\s+art", note):
+        # the comment's article names stay in the note ('art. 135 de la loi du 25.11.1987 …'): its date is the act's
+        note = re.sub(r"^\s*(?=art\.)", "Voir ", note)
+        if self.canton != "VD" or not VD_ACT_NOTE_RE.match(note):
             return None
         m = VD_NOTE_DATE_RE.search(note)
         return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
@@ -317,9 +319,15 @@ def citing_unit(act: dict, f: dict) -> str:
 def names_article(f: dict) -> bool:
     """Whether the finding comes from a footnote that names the article itself ('Voir art. 135 de la loi …
     (BLV 123.1)'), so that it holds whatever the clause before it cites ('art. 125 CPP'). The finding's own
-    footnote note says so (the comment's article names stay in it). A date in the clause still dates the
-    federal code, so a predecessor finding is not kept."""
-    return f["kind"] != "cantonalOwnPredecessorAct" and bool(re.match(r"art\.", f.get("footnote_note", "")))
+    footnote note says so (the comment's article names stay in it). A predecessor finding counts only when its
+    date is the comment's: a date in the clause dates the federal code."""
+    note = f.get("footnote_note", "")
+    if not re.match(r"art\.", note):
+        return False
+    if f["kind"] != "cantonalOwnPredecessorAct":
+        return True
+    m = VD_NOTE_DATE_RE.search(note)
+    return bool(m and f.get("cited_date") == "%02d.%02d.%s" % (int(m.group(1)), int(m.group(2)), m.group(3)))
 
 
 def check_canton(canton: str, acts: list[dict], stats: Counter) -> list[dict]:
