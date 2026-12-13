@@ -1114,6 +1114,11 @@ def test_consolidation_future_regressions(tmp_path):
     assert cc.ref_coverage("Art. 38a Prima scadenza della tassa")[:2] == ("38a", True)
     assert cc.ref_coverage("Art. 5 Al. 2")[1] is False
     assert cc.ref_coverage("Art. 5 Cpv. 2")[1] is False
+    assert cc.ref_coverage("Art. 5 Titre") == ("5", False, ["heading"])
+    assert cc.ref_coverage("Art. 5 Titre et al. 1") == ("5", False, ["heading", "1"])
+    assert cc.ref_coverage("Art. 5 Titre de transport")[:2] == ("5", True)
+    assert cc.ref_coverage("Art. 5 Phrase introductive") == ("5", False, ["p/intro"])
+    assert cc.ref_coverage("Art. 5 Frase introduttiva") == ("5", False, ["p/intro"])
 
     # 3. LBL_RE does not capture 'n' from 'Buchstaben' and parses comma/conjunction letter lists (incl. letter 'e').
     assert cc.ref_coverage("Art. 14 Abs. 3 Buchstaben b und c")[2] == ["3/b", "3/c"]
@@ -1136,6 +1141,11 @@ def test_consolidation_future_regressions(tmp_path):
     ]
     assert cc.commenced_units("5, al. 1, let. b et e", []) == [("5", "1/b"), ("5", "1/e")]
     assert cc.commenced_units("5 cpv. 1 lettere d, e e f", []) == [("5", "1/d"), ("5", "1/e"), ("5", "1/f")]
+    assert cc.commenced_units("5 cpv. 1 lett. a, e 7 cpv. 2", []) == [("5", "1/a"), ("7", "2")]
+    assert cc.commenced_units("5 cpv. 1 lett. a, e f", []) == [("5", "1/a"), ("5", "1/f")]
+    assert cc.commenced_units("5 cpv. 1 lett. a, e, 7 cpv. 2", []) == [("5", "1/a"), ("5", "1/e"), ("7", "2")]
+    assert cc.commenced_units("5 cpv. 1 lett. a, e art. 7 cpv. 2", []) == [("5", "1/a"), ("7", "2")]
+    assert cc.commenced_units("5 cpv. 1 lett. a, e cpv. 2", []) == [("5", "1/a"), ("5", "2")]
     assert cc.commenced_units("5, al. 1, let. e", []) == [("5", "1/e")]
 
     # 6. staged_units and main_commencement do not scan inside <mod>/<quotedStructure>.

@@ -503,6 +503,10 @@ QUAL_WORDS_DE = (
     # Only unambiguous FR/IT structural qualifiers (words like 'numero', 'première', 'prima' start real headings).
     "al", "alinéa", "let", "lettre", "ch", "cpv", "capoverso", "lett", "lettera", "n", "rubrica",
 )
+_STRUCT_QUAL_RE = re.compile(
+    r"^(?:titre(?:\s+marginal)?(?:\s*(?:$|[,(]|\bet\b))|phrase\s+introductive\b|frase\s+introduttiva\b)",
+    re.IGNORECASE,
+)
 HEADING_RE = re.compile(r"\b(sachüberschrift|titre|rubrica)\b", re.IGNORECASE)
 _PNUM = r"[0-9]+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?"
 # "Abs. 2", and lists "Abs. 2 und 3", "al. 2, 4 et 5"
@@ -534,7 +538,7 @@ def ref_coverage(ref_text: str) -> tuple[str, bool, list[str]]:
     art = art_num_norm(m.group(1))
     rest = ref_text[m.end():].strip()
     first = re.split(r"[\s,]+", rest, maxsplit=1)[0].rstrip(".").lower() if rest else ""
-    whole = (not rest) or (rest[0].isupper() and first not in QUAL_WORDS_DE)
+    whole = (not rest) or (rest[0].isupper() and first not in QUAL_WORDS_DE and not _STRUCT_QUAL_RE.match(rest))
     paths: list[str] = []
     if HEADING_RE.search(rest):
         paths.append("heading")
@@ -818,7 +822,16 @@ def commenced_units(lst: str, order: list[str]) -> list[tuple[str, str]]:
             # In 'let. e', 'let. b et e', or 'lettere d, e e f', 'e' is a letter item, not the Italian conjunction.
             if piece == "e" and groups:
                 prev_empty = not parts[k - 1].strip()
-                if prev_empty and joiner in (",", "und", "et", "e") and re.search(_lbl_tail, groups[-1][1], re.IGNORECASE):
+                next_piece = parts[k + 1].strip() if k + 1 < len(parts) else ""
+                next_starts_item = bool(re.match(
+                    rf"^(?:\d|{_LNUM}(?:\s|$)|(?:die\s|les\s|l[’']|gli\s)|"
+                    r"(?:art\.|(?:artikel|articles?|articoli|articolo)\b)|"
+                    r"(?:abs\.|al\.|cpv\.|(?:absatz|absätze|alinéas?|capovers[oi])\b))",
+                    next_piece, re.IGNORECASE,
+                ))
+                if (prev_empty and joiner in (",", "und", "et", "e")
+                        and not (joiner in (",", "e") and next_starts_item)
+                        and re.search(_lbl_tail, groups[-1][1], re.IGNORECASE)):
                     groups[-1][1] += (", " if joiner == "," else f" {joiner} ") + "e"
                     joiner = ""
                     continue
