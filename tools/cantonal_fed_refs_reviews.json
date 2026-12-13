@@ -2039,7 +2039,7 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "BL 515.11 § 76 Abs. 1 lit. a declares eligible 'Kosten gemäss Art. 15 und Art. 15a SVV'. Under the SVV of 2 November 2022 there is no Art. 15a, and Art. 15 now concerns accompanying nature/landscape measures; eligible costs are regulated elsewhere (e.g. Art. 49). The cost basis of cantonal contributions is therefore not determinable from the citation.",
+  "note": "BL 515.11 § 76 Abs. 1 lit. a declares eligible 'Kosten gemäss Art. 15 und Art. 15a SVV'. Under the SVV of 2 November 2022 there is no Art. 15a, and Art. 15 now concerns accompanying nature/landscape measures; eligible costs are regulated elsewhere (e.g. Art. 10 and 23–24). The cost basis of cantonal contributions is therefore not determinable from the citation.",
   "quotes": [
    {
     "source": "cantonal",
@@ -6305,7 +6305,7 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Art. 15 Abs. 3 lets the authority determine means of transport 'im Sinne von Art. 16 Abs. 3 Buchstabe e der Technischen Verordnung über Abfälle (TVA)'. The TVA was replaced on 1.1.2016 by the VVEA of 4.12.2015 (SR 814.600, footnote updated), whose Art. 16 (Bauabfälle) has only Abs. 1–2 and no lit. e; no equivalent transport-means provision was identified in the VVEA. The cited basis no longer exists.",
+  "note": "Art. 15 Abs. 3 lets the authority determine means of transport 'im Sinne von Art. 16 Abs. 3 Buchstabe e der Technischen Verordnung über Abfälle (TVA)'. The TVA was replaced on 1.1.2016 by the VVEA of 4.12.2015 (same SR number, SR 814.600), whose Art. 16 (Bauabfälle) has only Abs. 1–2 and no lit. e; no equivalent transport-means provision was identified in the VVEA. The cited basis no longer exists.",
   "quotes": [
    {
     "source": "cantonal",
@@ -9820,7 +9820,7 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Art. 55 Abs. 1bis lit. f of the SG Steuerverordnung (version of 1 Jan 2024) assigns Tarifcode F to cross-border commuters under the CH–IT agreement of 3 Oct 1974. Fedlex: that agreement ceased to be in force on 17 July 2023 and was replaced by the agreement of 23 Dec 2020 (SR 0.642.045.43). The federal QStV (SR 642.118.2, Art. 1) has dropped Tarifcode F and introduced codes R–U for the new agreement. The SG list has neither, so tariff code F refers to a category that no longer exists (practical relevance in SG is limited). [Carried over from CT-860031273b: unit label 'Art. 55' -> 'Art. 55 Abs. 1bis' (parser fix).]",
+  "note": "Art. 55 Abs. 1bis lit. f of the SG Steuerverordnung (version of 1 Jan 2024) assigns Tarifcode F to cross-border commuters under the CH–IT agreement of 3 Oct 1974. Fedlex: that agreement ceased to be in force on 17 July 2023 and was replaced by the agreement of 23 Dec 2020 (SR 0.642.045.43). The federal QStV (SR 642.118.2, Art. 1) has dropped Tarifcode F and introduced codes R–V for the new agreement. The SG list has neither, so tariff code F refers to a category that no longer exists (practical relevance in SG is limited). [Carried over from CT-860031273b: unit label 'Art. 55' -> 'Art. 55 Abs. 1bis' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
@@ -11573,7 +11573,7 @@
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "§ 1 Abs. 1 Bst. f of SO tax ordinance no. 3 (version of 01.01.2025) defines tariff F for cross-border commuters 'nach der Vereinbarung vom 3. Oktober 1974 zwischen der Schweiz und Italien' (SR 0.642.045.43). That agreement was replaced by the agreement of 23 December 2020 on the taxation of cross-border commuters (same SR number, applicable since 1 January 2024). The federal QStV removed tariff code F (Art. 1 Bst. f now '…') and introduced codes R ff. for commuters under the 2020 agreement. Stale reference; replacement is the 2020 agreement (including its transitional rules for existing commuters) and QStV tariff codes R ff. Practical relevance for Solothurn is small.",
+  "note": "§ 1 Abs. 1 Bst. f of SO tax ordinance no. 3 (version of 01.01.2025) defines tariff F for cross-border commuters 'nach der Vereinbarung vom 3. Oktober 1974 zwischen der Schweiz und Italien' (SR 0.642.045.43). That agreement was replaced by the agreement of 23 December 2020 on the taxation of cross-border commuters (same SR number, applicable since 1 January 2024). The federal QStV removed tariff code F (Art. 1 Abs. 1 Bst. f now '…') and introduced codes R ff. for commuters under the 2020 agreement. Stale reference; replacement is the 2020 agreement (including its transitional rules for existing commuters) and QStV tariff codes R ff. Practical relevance for Solothurn is small.",
   "quotes": [
    {
     "source": "cantonal",

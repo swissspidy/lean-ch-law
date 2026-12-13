@@ -142,7 +142,8 @@ def test_cantonal_federal_quotes_are_well_formed():
             seen = set()
             for q in qs:
                 assert isinstance(q, dict), (r["site"], q)
-                if q.get("source") != "federal":
+                assert q.get("source") in ("cantonal", "federal"), (r["site"], q)
+                if q["source"] != "federal":
                     continue
                 assert {"source", "sr", "eid", "text"} <= set(q) <= {"source", "lang", "sr", "eid", "text"}, (r["site"], q)
                 lang = q.get("lang", "de")
@@ -170,6 +171,11 @@ def test_cantonal_federal_quotes_filters_and_defaults_lang(tmp_path, monkeypatch
         {"source": "c.json", "id": "CT-1 cantonalDanglingRef AG 1.1 § 1", "lang": "fr",
          "srs": ["999.1"], "eid": "art_1", "text": "Le délai est de dix jours"},
     ]
+    bad = [{"id": "CT-2", "kind": "k", "site": "s",
+            "quotes": [{"source": "federal", "lang": None, "sr": "999.1", "eid": "art_1", "text": "x"}]}]
+    (tmp_path / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid federal quote lang"):
+        cq.cantonal_federal_quotes("bad.json")
 
 
 @pytest.mark.corpus_free
@@ -402,7 +408,19 @@ def test_literal_brackets_duplicate_eid_direct_note_and_corrupt_xml(tiny_corpus)
     assert cq.find("[BS 4 103; AS 1958 93]", "de", "999.3", "art_86_k") == {"version": "live", "eid": "art_86_k"}
     # A purely bracketed fake remark plus punctuation must not match a stray '.'
     assert cq.find("[BS 999 FAKE].", "de", "999.3", "art_86_k") is None
+    # A fabricated bracketed official citation adjacent to real text must not be stripped as an editor remark
+    assert cq.find("[BS 999 FAKE] Erster Artikel gilt.", "de", "999.3", "art_86_k") is None
+    assert cq.pieces("[BS 999 FAKE] Art. 5") == ["[BS 999 FAKE] Art. 5"]
     assert cq.pieces("[only a remark].") == []
+    # Apostrophe thousands separators at quote edges are cuts; Unicode superscripts are not digits
+    assert cq._cuts_number("23'040", 0, "23'") is True
+    assert cq._cuts_number("23'040", 2, "'040") is True
+    assert cq._cuts_number("m² 100", 3, "100") is False
+    # A superseded mark with no SR numbers cannot pass vacuously
+    [empty_sr] = cq.check([{"source": "s", "id": "a", "lang": "de", "srs": [], "text": "x", "status": "superseded"}])
+    assert empty_sr["ok"] is False
+    # Spaced 'bis' before a digit is a range, not an ordinal
+    assert cq.site_eid("SR 101 Art. 12 bis 15") == "art_12"
     # Duplicate eIds are both retained rather than dropping the second article
     assert cq.find("Erster Artikel gilt.", "de", "999.3", "art_86_k")
     assert cq.find("Zweiter Artikel mit gleicher eId.", "de", "999.3", "art_86_k")

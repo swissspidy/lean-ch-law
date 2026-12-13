@@ -84,7 +84,7 @@ _TRANS = str.maketrans({
     "­": None, "‍": None, "﻿": None,
 })
 _ELISION_RE = re.compile(r"(?:\s*(?:\[\s*(?:…|\.\.\.)\s*\]|…|\.\.\.|(?<=\s)\|(?=\s))\s*)+")
-_REMARK_RE = re.compile(r"\[(?!\s*(?:…|\.\.\.)\s*\])[^\[\]]*\]")
+_REMARK_RE = re.compile(r"\[(?!\s*(?:…|\.\.\.)\s*\])(?!\s*(?:AS|RO|RU|BS|BBl|FF|SR|RS)\b)[^\[\]]*\]")
 
 
 def norm(s: str) -> str:
@@ -228,28 +228,36 @@ _DECIMAL_SEP = ".,"  # decimal marks: 2,5 and 2.5 are one number
 _DIGITS_ACROSS_BLOCK_RE = re.compile("\\d\x00\\d")  # a digit, a block boundary, a digit
 
 
+def _is_digit(ch: str) -> bool:
+    return ch.isascii() and ch.isdigit()
+
+
 def _cuts_number(p: str, i: int, piece: str) -> bool:
     """Whether `piece` at p[i:] starts or ends inside a larger number (23 040 in 123 040, 4 in 40, 23 in 23 040, 2,
-    2, ,5 or 5 in 2,5).
+    2, ,5 or 5 in 2,5, or 23' / '040 in 23'040).
     A block boundary (BLOCK) is no thousands separator: "1" BLOCK "100 Franken" holds the number 100."""
     j = i + len(piece)
-    # a decimal mark kept at either end of the quote, with the number's other half left out: "2," or ".75" of 1.75
-    if len(piece) > 1 and piece[0] in _DECIMAL_SEP and piece[1].isdigit() and i > 0 and p[i - 1].isdigit():
+    # a decimal mark or apostrophe separator kept at either end of the quote, with the number's other half left out
+    if len(piece) > 1 and piece[0] in _DECIMAL_SEP and _is_digit(piece[1]) and i > 0 and _is_digit(p[i - 1]):
         return True
-    if len(piece) > 1 and piece[-1] in _DECIMAL_SEP and piece[-2].isdigit() and j < len(p) and p[j].isdigit():
+    if len(piece) > 1 and piece[-1] in _DECIMAL_SEP and _is_digit(piece[-2]) and j < len(p) and _is_digit(p[j]):
         return True
-    if piece[0].isdigit() and i > 0:
-        if p[i - 1].isdigit():
+    if piece[0] == "'" and i > 0 and _is_digit(p[i - 1]) and re.match(r"\d{3}(?!\d)", piece[1:]):
+        return True
+    if len(piece) > 1 and piece[-1] == "'" and _is_digit(piece[-2]) and j < len(p) and re.match(r"\d{3}(?!\d)", p[j:j + 4]):
+        return True
+    if _is_digit(piece[0]) and i > 0:
+        if _is_digit(p[i - 1]):
             return True
-        if p[i - 1] in _DECIMAL_SEP and i > 1 and p[i - 2].isdigit():
+        if p[i - 1] in _DECIMAL_SEP and i > 1 and _is_digit(p[i - 2]):
             return True
-        if (p[i - 1] in _GROUP_SEP and i > 1 and p[i - 2].isdigit()
+        if (p[i - 1] in _GROUP_SEP and i > 1 and _is_digit(p[i - 2])
                 and re.match(r"\d{3}(?!\d)", piece)):
             return True
-    if piece[-1].isdigit() and j < len(p):
-        if p[j].isdigit():
+    if _is_digit(piece[-1]) and j < len(p):
+        if _is_digit(p[j]):
             return True
-        if p[j] in _DECIMAL_SEP and j + 1 < len(p) and p[j + 1].isdigit():
+        if p[j] in _DECIMAL_SEP and j + 1 < len(p) and _is_digit(p[j + 1]):
             return True
         if p[j] in _GROUP_SEP and re.match(r"\d{3}(?!\d)", p[j + 1:j + 5]):
             return True
@@ -380,7 +388,10 @@ def cantonal_federal_quotes(path: str) -> list[dict]:
         for q in r.get("quotes", []):
             if q.get("source") != "federal":
                 continue
-            out.append({"source": path, "id": f"{r['id']} {r['kind']} {r['site']}", "lang": q.get("lang", "de"),
+            lang = q["lang"] if "lang" in q else "de"
+            if lang not in LANGS:
+                raise ValueError(f"{path} {r['id']}: invalid federal quote lang {lang!r}")
+            out.append({"source": path, "id": f"{r['id']} {r['kind']} {r['site']}", "lang": lang,
                         "srs": [q["sr"]], "eid": q.get("eid", ""), "text": q["text"]})
     return out
 
@@ -420,7 +431,7 @@ def check(items: list[dict]) -> list[dict]:
             if not hit:
                 unavailable = [f"{sr} {v}" for sr in it["srs"] for v, _ in VERSIONS
                                if searchable(sr, it["lang"], v) and load_act(sr, it["lang"], v) is None]
-        ok = status == "summary" or (bool(hit) if not status else not hit and not unavailable)
+        ok = status == "summary" or (bool(hit) if not status else bool(it["srs"]) and not hit and not unavailable)
         results.append({**{k: it[k] for k in ("source", "id", "lang", "text")}, "srs": it["srs"],
                         "eid": it.get("eid", ""), "status": status, "found": hit, "unavailable": unavailable,
                         "ok": ok})
@@ -489,12 +500,13 @@ def note_fragments(note: str) -> list[str]:
     return [next(g for g in m.groups() if g) for m in _NOTE_QUOTE_RE.finditer(note)]
 
 
-_LATIN = (
+_LATIN_NON_BIS = (
     "quinquiesdecies|quaterdecies|septiesdecies|octiesdecies|noviesdecies|"
     "sexiesdecies|tredecies|terdecies|duodecies|undecies|"
-    "quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter"
+    "quinquies|septies|quater|sexies|octies|novies|nonies|decies|ter"
 )
-_ART_RE = re.compile(rf"\bArt\.\s*(\d+)([a-z]?)(?:\s*({_LATIN}))?(?![0-9a-z])")
+_LATIN = _LATIN_NON_BIS + "|bis"
+_ART_RE = re.compile(rf"\bArt\.\s*(\d+)([a-z]?)(?:({_LATIN})|\s+(bis(?!\s+\d)|{_LATIN_NON_BIS}))?(?![0-9a-z])")
 _EID_RE = re.compile(r"\((art_[0-9a-z_]+)\)")
 
 

@@ -51,7 +51,7 @@
    "detail": "Orders the Federal Council to make rules in Art. 35; no act in the corpus names this statute in its Ingress.",
    "review": "open",
    "significance": null,
-   "review_note": "BEKJ (electronic communication platforms in the judiciary) entered into force in stages from 1 Oct 2025; the platform provisions are not yet consolidated as in force. Art. 35 orders implementing rules, and none exist yet. Whether the in-force part needs them before the platform starts was not established.",
+   "review_note": "BEKJ (electronic communication platforms in the judiciary) entered into force in stages from 1 Oct 2025; the platform provisions are not yet consolidated as in force. Art. 35 orders implementing rules (and is itself not yet in force under the BRB of 19 Sept 2025, which brought only Art. 1–17 and Art. 27 Abs. 1 and 3–6 into force on 1 Oct 2025), and none exist yet. Whether the in-force part needs them before the platform starts was not established.",
    "rechecked": false
   },
   {
@@ -68,7 +68,7 @@
    "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
    "review": "not_an_error",
    "significance": null,
-   "review_note": "Art. 91 orders implementing provisions for Art. 10 Abs. 2 and 86 Abs. 2; VBB (SR 211.412.110) cites exactly those articles in its Ingress.",
+   "review_note": "Art. 91 orders implementing provisions for Art. 10 Abs. 2 and 86 Abs. 2; VBB (SR 211.412.110) cites those articles (along with Art. 7 Abs. 1) in its Ingress.",
    "rechecked": false
   },
   {
@@ -227,7 +227,7 @@
    "detail": "Orders the Federal Council to make rules in Art. 19; no act in the corpus names this statute in its Ingress.",
    "review": "confirmed",
    "significance": "substantive",
-   "review_note": "Cycle Paths Act (Veloweggesetz) Art. 19: the cantons must draw up their cycle-path plans within five years of 1 Jan 2023 (by 31 Dec 2027) and carry them out within twenty; DETEC may extend these deadlines 'ausnahmsweise', and Abs. 3 orders the Federal Council to set the conditions for an extension. No ordinance rests on the Act: no Ingress names it, no ordinance text mentions cycle-path deadlines (DE 'Veloweg', FR 'voies cyclables' searched across the corpus; only the signalling and 30-zone ordinances use the term), and Fedlex lists no act with 'Velo' in its title besides the Act itself. Re-checked in the French ('Le Conseil fédéral fixe les conditions…') and Italian texts, which carry the same order. Once the first deadline passes, DETEC would decide extensions without the conditions the Act requires the Federal Council to lay down.",
+   "review_note": "Cycle Paths Act (Veloweggesetz) Art. 19: the cantons must draw up their cycle-path plans within five years of 1 Jan 2023 (by 31 Dec 2027) and carry them out within twenty; DETEC may extend these deadlines 'ausnahmsweise', and Abs. 2 (second sentence) orders the Federal Council to set the conditions for an extension. No ordinance rests on the Act: no Ingress names it, no ordinance text mentions cycle-path deadlines (DE 'Veloweg', FR 'voies cyclables' searched across the corpus; only the signalling and 30-zone ordinances, OV-UVEK SR 172.217.1 and GeoIV SR 510.620 use the term, none on extension conditions), and Fedlex lists no act with 'Velo' in its title besides the Act itself. Re-checked in the French ('Le Conseil fédéral fixe les conditions…') and Italian texts, which carry the same order. Once the first deadline passes, DETEC would decide extensions without the conditions the Act requires the Federal Council to lay down.",
    "rechecked": true
   },
   {
@@ -320,7 +320,7 @@
    "detail": "Orders the Federal Council to make rules in Art. 35; no act in the corpus names this statute in its Ingress.",
    "review": "confirmed",
    "significance": "minor",
-   "review_note": "Underground Freight Transport Act (UGüTG), in force since 1 Aug 2022, Art. 35: the BAV may publish data on operators, including sensitive data on their compliance with safety rules, and the Federal Council 'regelt die Einzelheiten, insbesondere die Form der Bekanntgabe' (FR 'Le Conseil fédéral règle les modalités'). No ordinance under the Act exists in the corpus or in Fedlex's titles; the Act's other powers to make rules (Art. 8, 27, 39) are 'kann' clauses. Minor because no underground freight operator exists yet, so there are no data to publish.",
+   "review_note": "Underground Freight Transport Act (UGüTG), in force since 1 Aug 2022, Art. 35: the BAV may publish data on operators, including sensitive data on their compliance with safety rules, and the Federal Council 'regelt die Einzelheiten, insbesondere die Form der Bekanntgabe' (FR 'Le Conseil fédéral règle les modalités'). No ordinance under the Act exists in the corpus or in Fedlex's titles; the Act's other specific powers to make rules (Art. 8, 27, 39) are 'kann' clauses (Art. 41 Abs. 2 carries the general order to issue implementing provisions). Minor because no underground freight operator exists yet, so there are no data to publish.",
    "rechecked": true
   },
   {
@@ -356,7 +356,7 @@
    "detail": "Orders the Federal Council to make rules; the 1 act(s) resting on this statute cite other articles only.",
    "review": "not_an_error",
    "significance": null,
-   "review_note": "EntsV (SR 823.201) Art. 16b-16e regulate the performance agreements, inspection tasks and the number of controls; they cite 'Artikel 7a … des Gesetzes', which the citation parser does not resolve.",
+   "review_note": "EntsV (SR 823.201) Art. 16a-16e regulate the scope of inspection, performance agreements, inspection tasks and the number of controls; Art. 16a cites 'Artikel 7a … des Gesetzes', which the citation parser does not resolve.",
    "rechecked": false
   },
   {
@@ -450,7 +450,7 @@
    "detail": "Orders the Federal Council to make rules; the 4 act(s) resting on this statute cite other articles only.",
    "review": "not_an_error",
    "significance": null,
-   "review_note": "EMKV (SR 941.311) regulates the requirements for multi-metal and plaqué wares (e.g. Art. 35a, 37, 41-50).",
+   "review_note": "EMKV (SR 941.311) regulates the requirements for multi-metal and plaqué wares (e.g. Art. 37, 41, 43-50).",
    "rechecked": false
   },
   {
