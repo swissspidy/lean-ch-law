@@ -12947,7 +12947,7 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Ingress cites the arrêté d'exécution du 10 juin 1992 of the law on the fonds cantonal pour la promotion de l'environnement naturel (RSN 461.03); no act holds that number or title in the NE collection, so it was repealed. Stale Ingress basis.",
+  "note": "Ingress cites the loi instituant un fonds cantonal pour la promotion de l'environnement naturel, du 11 février 1992, under RSN 461.03; no act holds that number or that title in the NE collection (the 461 chapter now holds the Loi sur la protection de la nature, RSN 461.10, and the cultural-heritage acts), so it was repealed. Stale Ingress basis.",
   "quotes": [
    {
     "source": "cantonal",
@@ -27382,6 +27382,24 @@
   ]
  },
  {
+  "id": "CT-1e618d628b",
+  "kind": "cantonalOwnDanglingRef",
+  "site": "VD 400.91 Art. 2 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "VD's comments on the concordat's school-entry age and length of compulsory schooling read 'Voir art. 5 de la loi scolaire du 12.06.1984 (BLV 400.01)'. Most of the 1984 loi scolaire was repealed with the LEO of 2011; its current text has no Art. 5. Editorial comment, not operative text.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "400.91",
+    "unit": "Art. 2 al. 1",
+    "text": "L'âge d'entrée à l'école obligatoire est fixé à six ans révolus au 30 juin."
+   }
+  ]
+ },
+ {
   "id": "CT-3efb463062",
   "kind": "cantonalOwnDanglingRef",
   "site": "VD 412.11.3 Ingress",
@@ -28087,6 +28105,24 @@
     "sn": "721.09",
     "unit": "Art. 7 al. 1",
     "text": "publique de trente jours dans la ou les communes territoriales intéressées. Les articles 73 et 74 LATC"
+   }
+  ]
+ },
+ {
+  "id": "CT-fb9ec3ab94",
+  "kind": "cantonalOwnDanglingRef",
+  "site": "VD 721.31 Art. 4 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "VD's comment on 'l'eau est fournie par la commune' reads 'Voir art. 107 ss de la loi du 28.02.1956 sur les communes (BLV 175.11)'. The LC shows Art. 107 only as 'Art. 107 …' (repealed; the parse drops VD's placeholders), so the comment points to a repealed article. Editorial comment, not operative text.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "721.31",
+    "unit": "Art. 4 al. 1",
+    "text": "En règle générale, l'eau est fournie par la commune"
    }
   ]
  },
@@ -30401,14 +30437,14 @@
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The third of three footnotes on the Schulkommission's competence (Gymnasien, WMS, FMS) gives BGS 414.19, which holds no act (only the FMS regulations 414.191 and 414.192 are in force, and the companion numbers 414.111/414.112 are also gone); most likely a repealed FMS regulation. The rule itself is stated in the text; stale footnote.",
+  "note": "The third of three footnotes on the Schulkommission's competence (Gymnasien, WMS, FMS) gives BGS 414.19, which holds no act (only the FMS regulations 414.191 and 414.192 are in force, and the companion numbers 414.111/414.112 are also gone); most likely a repealed FMS regulation. The rule itself is stated in the text; stale footnote. The footnote marker for BGS 414.19 follows those for BGS 414.111 and 414.112 directly after 'legt die Schulkommission fest.', so the candidate's clause is empty.",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "ZG",
     "sn": "416.311",
     "unit": "§ 2 Abs. 1",
-    "text": ""
+    "text": "welche von den Schülerinnen und Schülern bzw. von den Erziehungsberechtigten erhoben werden können, legt die Schulkommission fest."
    }
   ]
  },

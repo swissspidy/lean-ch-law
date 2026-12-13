@@ -252,7 +252,7 @@ class CantonalModel:
                 if len(self.any_re.findall(text)) > 1:
                     return "multi"
                 # the comment's article names ('Voir art. 135 de la loi …') stay in the note
-                return self.key(v.group(1)), text[:v.start()].strip()
+                return self.key(v.group(1)), re.sub(r"^\s*Voir\s+(?=art)", "", text[:v.start()].strip())
         return None
 
     def doc(self, sn: str) -> dict | None:

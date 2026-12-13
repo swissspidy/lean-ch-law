@@ -5,8 +5,8 @@
  "totals": {
   "acts": 13499,
   "collection_footnotes": 32898,
-  "article_refs": 19837,
-  "ok": 19257,
+  "article_refs": 19844,
+  "ok": 19261,
   "repealed_article": 143,
   "amending_provision": 826,
   "acts_without_text": 614,
@@ -16,7 +16,7 @@
   "no_collection_footnotes": 5,
   "collection_footnote_not_single": 187,
   "date_of_other_instrument": 111,
-  "dangling": 432,
+  "dangling": 435,
   "historical_version": 2,
   "collection_chapter": 100,
   "pdf_parse_unreliable": 48,
@@ -25,7 +25,7 @@
   "federal_code_named": 29
  },
  "by_kind": {
-  "cantonalOwnDanglingRef": 316,
+  "cantonalOwnDanglingRef": 318,
   "cantonalOwnPredecessorAct": 448,
   "cantonalOwnRefToMissingAct": 779,
   "cantonalOwnRefToRepealed": 111
@@ -370,9 +370,9 @@
    "collection_footnotes": 4756,
    "collection_footnote_not_single": 42,
    "missing_act": 52,
-   "article_refs": 2148,
-   "ok": 2020,
-   "dangling": 122,
+   "article_refs": 2155,
+   "ok": 2024,
+   "dangling": 125,
    "federal_code_named": 29,
    "repealed_article": 4,
    "amending_provision": 8,
@@ -380,7 +380,7 @@
    "range_partly_live": 2,
    "fetched_at": "2026-12-13T11:23:00.403851+00:00",
    "complete": true,
-   "findings": 141
+   "findings": 143
   },
   "VS": {
    "no_collection_footnotes": 1,
@@ -25440,6 +25440,26 @@
    "acknowledged": false
   },
   {
+   "id": "CT-1e618d628b",
+   "kind": "cantonalOwnDanglingRef",
+   "canton": "VD",
+   "sn": "400.91",
+   "act_title": "CONCORDAT sur la coordination scolaire",
+   "site": "VD 400.91 Art. 2 al. 1",
+   "unit": "Art. 2 al. 1",
+   "transitional": false,
+   "target_sr": "400.01",
+   "target": "Art. 5",
+   "target_title": "LOI scolaire",
+   "detail": "BLV 400.01 has no Art. 5",
+   "clause": "Les cantons concordataires décident de coordonner leurs législations scolaires de la manière suivante: a. L'âge d'entrée à l'école obligatoire est fixé à six ans révolus au 30 juin. Les cantons conservent la possibilité d'avancer ou de retarder la date limite de quatre mois",
+   "link": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/400.91?id=766872b3-6a2f-47da-ab17-d3f2f45d62c6",
+   "version_id": "a860c33e-98b1-49b9-bfc4-97ee18127c5e",
+   "range_endpoint": false,
+   "footnote_note": "art. 5 de la loi scolaire du 12.06.1984",
+   "acknowledged": false
+  },
+  {
    "id": "CT-3efb463062",
    "kind": "cantonalOwnDanglingRef",
    "canton": "VD",
@@ -26208,6 +26228,26 @@
    "version_id": "0f9728f6-92b7-4f2d-98ce-bbd3e2f9a544",
    "range_endpoint": false,
    "footnote_note": "Loi du 04.12.1985 sur l'aménagement du territoire et les constructions",
+   "acknowledged": false
+  },
+  {
+   "id": "CT-fb9ec3ab94",
+   "kind": "cantonalOwnDanglingRef",
+   "canton": "VD",
+   "sn": "721.31",
+   "act_title": "LOI sur la distribution de l'eau",
+   "site": "VD 721.31 Art. 4 al. 1",
+   "unit": "Art. 4 al. 1",
+   "transitional": false,
+   "target_sr": "175.11",
+   "target": "Art. 107",
+   "target_title": "LOI sur les communes",
+   "detail": "BLV 175.11 has no Art. 107",
+   "clause": "En règle générale, l'eau est fournie par la commune",
+   "link": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/721.31?id=ee0b3756-6e72-4177-a5ca-927d20b8b6fe",
+   "version_id": "de2a6302-0a61-4060-b2b0-3ea0beabe158",
+   "range_endpoint": false,
+   "footnote_note": "art. 107 ss de la loi du 28.02.1956 sur les communes",
    "acknowledged": false
   },
   {

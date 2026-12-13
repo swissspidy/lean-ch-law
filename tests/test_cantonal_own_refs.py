@@ -238,3 +238,13 @@ def test_vd_comment_with_two_dates():
     citing = _act("VD", "123.2", [("Art. 1 al. 1", "L'office applique la loi sur les tests⟦fn:c1⟧.")],
                   {"c1": "Loi du 29.6.1995 / 25.6.1996 sur les tests (BLV 123.1)"}, lang="fr")
     assert _run("VD", citing, target) == []
+
+
+def test_vd_comment_voir_article_is_checked():
+    vd = co.CantonalModel("VD", {})
+    assert vd.parse_footnote("Voir art. 135 de la loi du 25.11.1987 sur les tests (BLV 123.1)", {}) == \
+        ("123.1", "art. 135 de la loi du 25.11.1987 sur les tests")
+    target = _act("VD", "123.1", [("Art. 1 al. 1", "Texte.")], title="Loi sur les tests", date="1987-11-25", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1", "L'eau est fournie par la commune⟦fn:c1⟧.")],
+                  {"c1": "Voir art. 135 de la loi du 25.11.1987 sur les tests (BLV 123.1)"}, lang="fr")
+    assert [(f["kind"], f["target"]) for f in _run("VD", citing, target)] == [("cantonalOwnDanglingRef", "Art. 135")]
