@@ -972,6 +972,60 @@
   ]
  },
  {
+  "id": "CT-4f4b5adfb5",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "AR 412.01 Art. 19 Abs. 4",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The footnote to 'VSG' gives bGS 412.0, which holds no act; the Volksschulgesetz of 27 March 2023 that the VSV executes is bGS 412.00. Wrong number (trailing digit dropped); the abbreviation VSG keeps the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "AR",
+    "sn": "412.01",
+    "unit": "Art. 19 Abs. 4",
+    "text": "Bei Massnahmen nach Art. 31 Abs. 1 lit. b und Abs. 2 lit. b VSG"
+   }
+  ]
+ },
+ {
+  "id": "CT-2df9457951",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "AR 412.01 Art. 21 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The footnote to 'VSG' gives bGS 412.0, which holds no act; the Volksschulgesetz of 27 March 2023 that the VSV executes is bGS 412.00. Wrong number (trailing digit dropped); the abbreviation VSG keeps the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "AR",
+    "sn": "412.01",
+    "unit": "Art. 21 Abs. 1",
+    "text": "Bussen nach Art. 37 Abs. 2 VSG"
+   }
+  ]
+ },
+ {
+  "id": "CT-cf567cf15d",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "AR 412.01 Art. 45 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The footnote to 'VSG' gives bGS 412.0, which holds no act; the Volksschulgesetz of 27 March 2023 that the VSV executes is bGS 412.00. Wrong number (trailing digit dropped); the abbreviation VSG keeps the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "AR",
+    "sn": "412.01",
+    "unit": "Art. 45 Abs. 1",
+    "text": "Lernende mit besonderem Bildungsbedarf können im Privatunterricht zusätzliche Förderung im Sinne von Art. 22 Abs. 2 VSG"
+   }
+  ]
+ },
+ {
   "id": "CT-1251a0273f",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "AR 521.1 Art. 23 Abs. 1",
@@ -1531,6 +1585,24 @@
     "sn": "152.221.171.1",
     "unit": "footnote:4",
     "text": "BSG 621.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-adb360baef",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BE 152.221.181.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Footnote 1 to the Personalverordnung vom 18. Mai 2005 (PV) gives BSG 153.011, which holds no act; the PV is BSG 153.011.1 (153.011 is only the number of its group). Wrong number in an Ingress.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BE",
+    "sn": "152.221.181.1",
+    "unit": "Ingress",
+    "text": "Artikel 160c Absatz 1, Artikel 175 Absatz 2 Buchstabe b, Artikel 201 und Artikel 203 Absatz 2 der Personalverordnung vom 18. Mai 2005 (PV)"
    }
   ]
  },
@@ -2210,6 +2282,31 @@
   ]
  },
  {
+  "id": "CT-ed3610423c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BE 439.179-1 Art. 1 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 Abs. 2 gives the agreement priority over the Interkantonale Fachschulvereinbarung of 27 August 1998 (BSG 439.17), which is no longer in force: BE approved its repeal as of 31 December 2016 (BSG 435.111 Art. 153). The priority rule over a repealed agreement is spent; stale label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BE",
+    "sn": "439.179-1",
+    "unit": "Art. 1 Abs. 2",
+    "text": "Die Regelungen dieser Vereinbarung gehen der Interkantonalen Fachschulvereinbarung vom 27. August 1998 (FSV)"
+   },
+   {
+    "source": "cantonal",
+    "canton": "BE",
+    "sn": "435.111",
+    "unit": "Art. 153 Abs. 1",
+    "text": "Der Kanton Bern genehmigt die Aufhebung der Interkantonalen Fachschulvereinbarung auf den 31. Dezember 2016."
+   }
+  ]
+ },
+ {
   "id": "CT-4b250e7281",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "BE 439.54 Ingress",
@@ -2880,6 +2977,24 @@
   ]
  },
  {
+  "id": "CT-85bfc2773c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BL 146.551 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites § 7 of the Dienstordnung vom 10. April 2018 der Dienststelle BMH (SGS 146.55); no act holds that number and no BMH Dienstordnung is in the BL collection (the current BKSD Dienstordnung is SGS 146.11), so it was most likely repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BL",
+    "sn": "146.551",
+    "unit": "Ingress",
+    "text": "gestützt auf § 7 Abs. 1 Bst. g der Dienstordnung vom 10. April 2018"
+   }
+  ]
+ },
+ {
   "id": "CT-b373c18a2d",
   "kind": "cantonalOwnPredecessorAct",
   "site": "BL 153.11 Ingress",
@@ -3402,6 +3517,42 @@
   ]
  },
  {
+  "id": "CT-225ef59d55",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BL 790.401 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites § 9 of the Verordnung vom 30. April 1964 betreffend den Natur- und Heimatschutz (SGS 790.1); no act holds that number and no act of that title is in force (790.11 is the 2009 species protection ordinance), so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BL",
+    "sn": "790.401",
+    "unit": "Ingress",
+    "text": "gestützt auf § 9 der Verordnung vom 30. April 1964"
+   }
+  ]
+ },
+ {
+  "id": "CT-62526a9162",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BL 790.402 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites § 9 of the Verordnung vom 30. April 1964 betreffend den Natur- und Heimatschutz (SGS 790.1); no act holds that number and no act of that title is in force (790.11 is the 2009 species protection ordinance), so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BL",
+    "sn": "790.402",
+    "unit": "Ingress",
+    "text": "gestützt auf § 9 der Verordnungvom 30. April 1964"
+   }
+  ]
+ },
+ {
   "id": "CT-fc8882bede",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "BL 834 § 12 Abs. 2",
@@ -3434,6 +3585,24 @@
     "sn": "834",
     "unit": "§ 19 Abs. 1",
     "text": "Die Amtsdauer des gemäss Dekret vom 22. April 2004"
+   }
+  ]
+ },
+ {
+  "id": "CT-7a567d4bcb",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BL 836.1 § 2 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "§ 2 Abs. 1 assigns competence for decisions under Art. 86 UVG to the organs designated in § 1 of the Verordnung vom 14. November 1966 zum eidgenössischen Arbeitsgesetz (SGS 822.1), which is no longer in force; the enforcement organs are now set by the Verordnung zum Vollzug des eidgenössischen Arbeitsgesetzes of 5 April 2005 (SGS 822.10). A competence rule that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BL",
+    "sn": "836.1",
+    "unit": "§ 2 Abs. 1",
+    "text": "über die Unfallversicherung (UVG) sind die Durchführungsorgane des Arbeitsgesetzes gemäss § 1 der Verordnung vom 14. November 1966"
    }
   ]
  },
@@ -3650,6 +3819,24 @@
     "sn": "961.121",
     "unit": "Ingress",
     "text": "Die Volkswirtschafts- und Sanitätsdirektion, gestützt auf § 47d Absatz 3 des Gesundheitsgesetzes vom 10. Dezember 1973"
+   }
+  ]
+ },
+ {
+  "id": "CT-9c1791bacc",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "BL 961.121 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites § 2 of the Epidemienverordnung vom 23. Juni 1983 (SGS 961.1); no act holds that number and no Epidemienverordnung is in the BL collection, so it was most likely repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "BL",
+    "sn": "961.121",
+    "unit": "Ingress",
+    "text": "und auf § 2 Absatz 1 der Epidemienverordnung vom 23. Juni 1983"
    }
   ]
  },
@@ -7195,6 +7382,31 @@
   ]
  },
  {
+  "id": "CT-34dd2697df",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "JU 170.511 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 1, 6 and 13 of the Loi sur les publications officielles (RSJU 170.51); Art. 6 lies in the range 'Art. 6 à 8' repealed by the law of 30 October 2013. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "170.511",
+    "unit": "Ingress",
+    "text": "L'Assemblée constituante de la République et Canton du Jura, vu les articles 1, 6 et 13 de la loi concernant les publications officielles"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "170.51",
+    "unit": "footnote:7",
+    "text": "Abrogé(e)(s) par le ch. l de la loi du 30 octobre 2013"
+   }
+  ]
+ },
+ {
   "id": "CT-a38945aaca",
   "kind": "cantonalOwnDanglingRef",
   "site": "JU 170.513 Art. 3",
@@ -7227,6 +7439,24 @@
     "sn": "170.514",
     "unit": "Ingress",
     "text": "l'article 13 de la loi"
+   }
+  ]
+ },
+ {
+  "id": "CT-23fdc345eb",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 170.812 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the ordonnance du 31 octobre 1995 sur l'information du public (RSJU 170.81); no act holds that number or title in the JU collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "170.812",
+    "unit": "Ingress",
+    "text": "vu l’ordonnance du 31 octobre 1995 sur l’information du public"
    }
   ]
  },
@@ -7317,6 +7547,24 @@
     "sn": "173.461.751",
     "unit": "Ingress",
     "text": "1978 concernant le traitement des magistrats, fonctionnaires et employés de la République et Canton du Jura"
+   }
+  ]
+ },
+ {
+  "id": "CT-6b3d9cbb0e",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 175.1 Art. 170",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 170 reserves the competences of the arbitral tribunals instituted by the law introducing the federal KUVG of 1911 (RSJU 832.01); that law is no longer in force (the KVG introduction law is now RSJU 832.10, LiLAMal of 1996). A reservation of court competence that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "175.1",
+    "unit": "Art. 170",
+    "text": "Sont réservées les compétences des Tribunaux arbitraux institués par la loi"
    }
   ]
  },
@@ -8419,6 +8667,24 @@
   ]
  },
  {
+  "id": "CT-a3026a7a91",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 282.311 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 6 décembre 1978 concernant les agents de poursuites (RSJU 282.31); no act holds that number or title in the JU collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "282.311",
+    "unit": "Ingress",
+    "text": "11 avril 1889 sur la poursuite pour dettes et la faillite, vu l'article 6 du décret du 6 décembre 1978 concernant les agents de poursuites"
+   }
+  ]
+ },
+ {
   "id": "CT-2b0b3f9edb",
   "kind": "cantonalOwnRefToRepealed",
   "site": "JU 324.111 Annexe 2",
@@ -8473,6 +8739,31 @@
   ]
  },
  {
+  "id": "CT-0fbe9f4540",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "JU 410.111.4 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 60 al. 1 and 66 al. 2 of the ordonnance portant exécution de la loi scolaire (RSJU 410.111); those articles lie in the ranges 'Art. 60 et 61' and 'Art. 66 et 67', repealed by the ordonnance of 30 April 2024 on special education. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "410.111.4",
+    "unit": "Ingress",
+    "text": "2, 60, alinéa 1, 61, alinéas 2 à 4, 64, 66, alinéa 2, 99, 220 et 272 de l’ordonnance du 29 juin 1993 portant exécution de la loi scolaire"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "410.111",
+    "unit": "footnote:81",
+    "text": "Abrogé(e)(s) par l'article 74 de l'ordonnance du 30 avril 2024 concernant la pédagogie spécialisée"
+   }
+  ]
+ },
+ {
   "id": "CT-1778717cea",
   "kind": "cantonalOwnRefToRepealed",
   "site": "JU 410.111.4 Ingress",
@@ -8487,6 +8778,31 @@
     "sn": "410.111.4",
     "unit": "Ingress",
     "text": "2 à 4, 64, 66, alinéa 2, 99, 220 et 272 de l’ordonnance du 29 juin 1993 portant exécution de la loi scolaire"
+   }
+  ]
+ },
+ {
+  "id": "CT-5e8388c0a7",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "JU 410.111.4 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 60 al. 1 and 66 al. 2 of the ordonnance portant exécution de la loi scolaire (RSJU 410.111); those articles lie in the ranges 'Art. 60 et 61' and 'Art. 66 et 67', repealed by the ordonnance of 30 April 2024 on special education. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "410.111.4",
+    "unit": "Ingress",
+    "text": "2, 60, alinéa 1, 61, alinéas 2 à 4, 64, 66, alinéa 2, 99, 220 et 272 de l’ordonnance du 29 juin 1993 portant exécution de la loi scolaire"
+   },
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "410.111",
+    "unit": "footnote:81",
+    "text": "Abrogé(e)(s) par l'article 74 de l'ordonnance du 30 avril 2024 concernant la pédagogie spécialisée"
    }
   ]
  },
@@ -8617,6 +8933,24 @@
   ]
  },
  {
+  "id": "CT-5471a872e4",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 412.011 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 24 mai 2006 sur l'organisation de l'enseignement et de la formation des niveaux secondaire II et tertiaire (RSJU 412.01); it is no longer in force, replaced by the loi of 1 October 2008 (RSJU 412.11). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "412.011",
+    "unit": "Ingress",
+    "text": "4, 15, alinéa 3, et 21 de la loi 24 mai 2006 sur l'organisation de l'enseignement et de la formation des niveaux secondaire II et tertiaire"
+   }
+  ]
+ },
+ {
   "id": "CT-8935bb5375",
   "kind": "cantonalOwnDanglingRef",
   "site": "JU 412.11 Art. 125 al. 1",
@@ -8653,6 +8987,24 @@
   ]
  },
  {
+  "id": "CT-cf8913e66f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 412.513.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the arrêté du 19 avril 1988 créant un cycle de promotion à l'Ecole de culture générale (RSJU 412.513); no act holds that number or title, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "412.513.1",
+    "unit": "Ingress",
+    "text": "vu l'arrêté du Gouvernement du 19 avril 1988 créant un cycle de promotion à l'Ecole de culture générale"
+   }
+  ]
+ },
+ {
   "id": "CT-ab99ad0681",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 413.124 Ingress",
@@ -8667,6 +9019,42 @@
     "sn": "413.124",
     "unit": "Ingress",
     "text": "cantonale, vu les articles 58 et 59 de la loi du 9 novembre 1978 sur la formation professionnelle"
+   }
+  ]
+ },
+ {
+  "id": "CT-574ae5cc76",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 413.161.1 Art. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 3 lit. a refers in parentheses to art. 4 lit. g of the règlement du Fonds cantonal pour le développement de la formation professionnelle (RSJU 413.161), which is not in the JU collection (repealed). The criterion itself ('particulièrement bons') is stated in the text; stale citation.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "413.161.1",
+    "unit": "Art. 3",
+    "text": ": a) être particulièrement bons (art. 4, lettre g, du règlement du Fonds cantonal pour le développement de la formation professionnelle"
+   }
+  ]
+ },
+ {
+  "id": "CT-7067bf9df0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 413.161.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the règlement du Fonds cantonal pour le développement de la formation professionnelle (RSJU 413.161), which is not in the JU collection (repealed). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "413.161.1",
+    "unit": "Ingress",
+    "text": "du Jura, vu les articles 4, lettres g et n, et 5 du règlement du Fonds cantonal pour le développement de la formation professionnelle"
    }
   ]
  },
@@ -8703,6 +9091,24 @@
     "sn": "413.241.1",
     "unit": "Ingress",
     "text": "les articles 35, alinéa 2, 38, alinéa 3, et 98 de la loi du 13 décembre 1990 sur la formation professionnelle"
+   }
+  ]
+ },
+ {
+  "id": "CT-bd0a5d5972",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 413.241.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 30 juin 1993 on the commission cantonale d'apprentissage et des surveillants (RSJU 413.241); no act holds that number or title, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "413.241.1",
+    "unit": "Ingress",
+    "text": "l’article 16 du décret du 30 juin 1993 fixant le mandat et les compétences de la commission cantonale d’apprentissage et des surveillants"
    }
   ]
  },
@@ -8779,6 +9185,24 @@
   ]
  },
  {
+  "id": "CT-5b2eb303ce",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 413.322 Art. 3 al. 2",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The commission de surveillance designates the experts 'conformément à l'article 7' of the ordonnance du 17 décembre 1991 sur les commissions de surveillance (RSJU 413.251); no act holds that number or title in the JU collection (413.251.1 is the règlement général des écoles), so it was repealed. An appointment procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "413.322",
+    "unit": "Art. 3 al. 2",
+    "text": "de surveillance des écoles et des centres professionnels et sur la commission cantonale de coordination de la formation professionnelle"
+   }
+  ]
+ },
+ {
   "id": "CT-3c555fd6c3",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 413.322 Ingress",
@@ -8797,6 +9221,24 @@
   ]
  },
  {
+  "id": "CT-d4b5ea246a",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 413.323 Art. 4 al. 2",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The commission de surveillance designates the experts 'conformément à l'article 7' of the ordonnance du 17 décembre 1991 sur les commissions de surveillance (RSJU 413.251); no act holds that number or title in the JU collection (413.251.1 is the règlement général des écoles), so it was repealed. An appointment procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "413.323",
+    "unit": "Art. 4 al. 2",
+    "text": "de surveillance des école et centres professionnels et sur la commission cantonale de coordination de la formation professionnelle"
+   }
+  ]
+ },
+ {
   "id": "CT-26dc4a7421",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 413.323 Ingress",
@@ -8811,6 +9253,42 @@
     "sn": "413.323",
     "unit": "Ingress",
     "text": "et Canton du Jura, vu l’article 81, alinéa 1, de la loi du 13 décembre 1990 sur la formation professionnelle"
+   }
+  ]
+ },
+ {
+  "id": "CT-85fdd91360",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 441.21 Art. 21",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The archives law applies the loi sur l'information et l'accès aux documents officiels (RSJU 170.801) to public access to archives; that law is not in the JU collection (repealed; public access and data protection are now governed by the JU-NE convention CPDT-JUNE, joined by RSJU 170.41). Access rights operate through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "441.21",
+    "unit": "Art. 21",
+    "text": "étaient destinés à être publiés ou étaient accessibles au public conformément à la loi sur l’information et l’accès aux documents officiels"
+   }
+  ]
+ },
+ {
+  "id": "CT-699ab80c05",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 441.21 Art. 25",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The archives law applies the loi sur l'information et l'accès aux documents officiels (RSJU 170.801) to public access to archives; that law is not in the JU collection (repealed; public access and data protection are now governed by the JU-NE convention CPDT-JUNE, joined by RSJU 170.41). Access rights operate through a repealed act. The parse merged Art. 26 into the unit labelled Art. 25; the clause is Art. 26.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "441.21",
+    "unit": "Art. 25",
+    "text": "peut être restreint si des motifs liés à leur conservation l'exigent. Art 26 La loi sur l'information et l'accès aux documents officiels"
    }
   ]
  },
@@ -8851,6 +9329,24 @@
   ]
  },
  {
+  "id": "CT-e752d65974",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 474.11 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 6 décembre 1978 sur les impôts ecclésiastiques (RSJU 474.1); no act holds that number or title in the JU collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "474.11",
+    "unit": "Ingress",
+    "text": "et transitoires de la Constitution cantonale, vu l'article 33, alinéa 1, du décret du 6 décembre 1978 sur les impôts ecclésiastiques"
+   }
+  ]
+ },
+ {
   "id": "CT-83d2ba5d2e",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 521.3 Ingress",
@@ -8887,6 +9383,24 @@
   ]
  },
  {
+  "id": "CT-3992dbad32",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 559.21 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress footnote 1 (used both for the concordat of 15 November 2007 and for the arrêté d'adhésion of 16 June 2010) gives RSJU 559.1, which holds no act; the arrêté d'adhésion is RSJU 559.2. Wrong number in an Ingress.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "559.21",
+    "unit": "Ingress",
+    "text": "vu l'article 13, alinéa 1, du concordat du 15 novembre 2007 instituant des mesures contre la violence lors de manifestations sportives"
+   }
+  ]
+ },
+ {
   "id": "CT-ed41484eb7",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 641.611 Art. 33",
@@ -8901,6 +9415,24 @@
     "sn": "641.611",
     "unit": "Art. 33",
     "text": "au décret fixant les émoluments de la Commission cantonale des recours en matière d'impôts"
+   }
+  ]
+ },
+ {
+  "id": "CT-290effc0ed",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 641.91 Art. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 2 of this rabais fiscal law for 1983/1984 cites the loi du 26 octobre 1978 sur les impôts directs (RSJU 641.1), which was replaced by the Loi d'impôt of 26 May 1988 (RSJU 641.11). The provision is spent (it only applied to those tax years), so the stale citation has no effect today.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "641.91",
+    "unit": "Art. 2",
+    "text": "50 francs pour les contribuables mariés (art. 55, al. 2, de la loi du 26 octobre 1978 sur les impôts directs de l'Etat et des communes (LI)"
    }
   ]
  },
@@ -9164,6 +9696,24 @@
   ]
  },
  {
+  "id": "CT-5da924a046",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 814.015.61 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 24 mars 1999 sur le financement de la gestion des déchets (RSJU 814.015.6); it is not in the JU collection (repealed; the LDSP of 2020 is RSJU 814.015). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "814.015.61",
+    "unit": "Ingress",
+    "text": "vu les articles 5 à 7 du décret du 24 mars 1999 sur le financement de la gestion des déchets"
+   }
+  ]
+ },
+ {
   "id": "CT-3c8a95c375",
   "kind": "cantonalOwnRefToRepealed",
   "site": "JU 814.22 Ingress",
@@ -9218,6 +9768,96 @@
   ]
  },
  {
+  "id": "CT-747ae610d4",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 823.12 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 9 novembre 1978 sur le service de l'emploi (RSJU 823.11); it is no longer in force (the employment service introduction law is now RSJU 837.0 of 6 December 2000). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "823.12",
+    "unit": "Ingress",
+    "text": "vu l'article 20, alinéas 1 et 2, de la loi du 9 novembre 1978 sur le service de l'emploi"
+   }
+  ]
+ },
+ {
+  "id": "CT-45ab287ddc",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 823.130 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 6 décembre 1978 sur le secours de crise en faveur de chômeurs assurés (RSJU 823.13); no act holds that number (only the implementing acts 823.130–823.132 remain listed), so the decree was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "823.130",
+    "unit": "Ingress",
+    "text": "vu le décret du 6 décembre 1978 sur le secours de crise en faveur de chômeurs assurés"
+   }
+  ]
+ },
+ {
+  "id": "CT-fd71430a58",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 823.130 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 9 novembre 1978 sur le service de l'emploi (RSJU 823.11); it is no longer in force (the employment service introduction law is now RSJU 837.0 of 6 December 2000). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "823.130",
+    "unit": "Ingress",
+    "text": "1989 Le Gouvernement de la République et Canton du Jura, vu les articles 19 et 20 de la loi du 9 novembre 1978 sur le service de l'emploi"
+   }
+  ]
+ },
+ {
+  "id": "CT-5b0664c030",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 823.131 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 6 décembre 1978 sur le secours de crise en faveur de chômeurs assurés (RSJU 823.13); no act holds that number (only the implementing acts 823.130–823.132 remain listed), so the decree was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "823.131",
+    "unit": "Ingress",
+    "text": "cantonale, vu l'article 15 du décret du 6 décembre 1978 sur le secours de crise en faveur de chômeurs assurés (dénommé ci-après \"décret\")"
+   }
+  ]
+ },
+ {
+  "id": "CT-f938a694b4",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 823.132 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 6 décembre 1978 sur le secours de crise en faveur de chômeurs assurés (RSJU 823.13); no act holds that number (only the implementing acts 823.130–823.132 remain listed), so the decree was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "823.132",
+    "unit": "Ingress",
+    "text": "de la République et Canton du Jura, vu l'article 15 du décret du 6 décembre 1978 sur le secours de crise en faveur de chômeurs assurés"
+   }
+  ]
+ },
+ {
   "id": "CT-aba0779ff2",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 832.041.5 Ingress",
@@ -9254,6 +9894,42 @@
   ]
  },
  {
+  "id": "CT-1272d08720",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 837.021 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 23 février 1996 portant création d'offices régionaux de placement (RSJU 837.02); no act holds that number or title in the JU collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "837.021",
+    "unit": "Ingress",
+    "text": "vu les articles 5 à 7 du décret du 23 février 1996 portant création d'offices régionaux de placement"
+   }
+  ]
+ },
+ {
+  "id": "CT-b798582912",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 837.041 Art. 7 al. 2",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 7 al. 2 indexes remunerations 'selon la pratique découlant du décret' on the adaptation of salaries to the cost of living (RSJU 173.413); that decree is not in the JU collection (only arrêtés 173.413.201–204 remain; salaries are now governed by the décret RSJU 173.411). An amount rule that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "837.041",
+    "unit": "Art. 7 al. 2",
+    "text": "du traitement des magistrats, fonctionnaires, enseignants et employés de la République et Canton du Jura à l’évolution du coût de la vie"
+   }
+  ]
+ },
+ {
   "id": "CT-2928dc5109",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 841.41 Art. 9 al. 3",
@@ -9272,6 +9948,42 @@
   ]
  },
  {
+  "id": "CT-e9794f37d9",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 843.11 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 9 novembre 1978 sur le maintien de locaux d'habitation (RSJU 843.1); no act holds that number or title in the JU collection, so it was repealed (only its ordonnance 843.11 remains listed). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "843.11",
+    "unit": "Ingress",
+    "text": "la Constitution cantonale, vu l'article 13 de la loi du 9 novembre 1978 sur le maintien de locaux d'habitation (dénommée ci-après : \"loi\")"
+   }
+  ]
+ },
+ {
+  "id": "CT-cb91e325b1",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 844.1 Art. 3 al. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 3 al. 2 lit. h lists 'les mesures prévues par la loi sur le maintien de locaux d'habitation' (RSJU 843.1) among possible housing measures; that law is not in the JU collection (repealed). A stale item in an enumeration of possible measures.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "844.1",
+    "unit": "Art. 3 al. 2",
+    "text": "apte à favoriser la réalisation des buts de la présente loi; h) les mesures prévues par la loi sur le maintien de locaux d’habitation"
+   }
+  ]
+ },
+ {
   "id": "CT-0963b0134d",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "JU 853.21 Ingress",
@@ -9286,6 +9998,24 @@
     "sn": "853.21",
     "unit": "Ingress",
     "text": "vu les articles premier et 12 de la loi du 13 décembre 1990 sur la formation professionnelle"
+   }
+  ]
+ },
+ {
+  "id": "CT-a8aef9857c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 856.911 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the arrêté du 6 décembre 1978 portant création d'une fondation 'Œuvre jurassienne de secours' (RSJU 856.91); no act holds that number or title, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "856.911",
+    "unit": "Ingress",
+    "text": "de la Constitution cantonale, vu l'article 4 de l'arrêté du 6 décembre 1978 portant création d'une fondation \"Œuvre jurassienne de secours\""
    }
   ]
  },
@@ -9394,6 +10124,42 @@
     "sn": "901.811",
     "unit": "Art. 3 al. 1",
     "text": "elle s’engage, conformément à l’article 12a, alinéa 1, de la loi sur le développement de l’économie cantonale"
+   }
+  ]
+ },
+ {
+  "id": "CT-e5483996d8",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 902.111 Art. 1 al. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 al. 2 places the directives within the cantonal provisions (RSJU 902.1, the loi du 17 décembre 1999 portant introduction à la LIM); that law is not in the JU collection (repealed with the federal LIM). Stale descriptive reference.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "902.111",
+    "unit": "Art. 1 al. 2",
+    "text": "et cantonales"
+   }
+  ]
+ },
+ {
+  "id": "CT-bdfe0384ba",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "JU 902.111 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 17 décembre 1999 portant introduction à la loi fédérale sur l'aide aux investissements dans les régions de montagne (RSJU 902.1); it is not in the JU collection (repealed). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "JU",
+    "sn": "902.111",
+    "unit": "Ingress",
+    "text": "lettre c, de la loi du 17 décembre 1999 portant introduction à la loi fédérale sur l'aide aux investissements dans les régions de montagne"
    }
   ]
  },
@@ -11431,6 +12197,24 @@
   ]
  },
  {
+  "id": "CT-9682fe7bfd",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 152.100.06 Art. 2 al. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Footnote ftn4 to the loi d'organisation du Grand Conseil (OGC) du 30 octobre 2012 gives RSN 152.10 (verified in the source), which holds no act; the OGC is RSN 151.10. Wrong number in a footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "152.100.06",
+    "unit": "Art. 2 al. 3",
+    "text": "d’État et de l’administration cantonale (LCE), du 22 mars 1983, et par la loi d’organisation du Grand Conseil (OGC), du 30 octobre 2012"
+   }
+  ]
+ },
+ {
   "id": "CT-598b30ebdb",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 152.511 Art. 12",
@@ -11477,6 +12261,24 @@
     "sn": "162.104",
     "unit": "footnote:ftn4",
     "text": "RSN 162.102"
+   }
+  ]
+ },
+ {
+  "id": "CT-159de74690",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 171.16 Art. 30",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision for the years 1999 and 2000 that deliberately names the tax laws then in force, including the loi du 3 octobre 1994 on legal persons (RSN 631.3). Correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "171.16",
+    "unit": "Art. 30",
+    "text": "et de la loi sur les contributions directes dues par les personnes morales et instituant un impôt à la source, du 3 octobre 1994"
    }
   ]
  },
@@ -11881,6 +12683,114 @@
   ]
  },
  {
+  "id": "CT-5025a8bbf3",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 416.101.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi sur l'Université du 5 novembre 2002 (RSN 416.10, as in the source); it was replaced by the Loi sur l'Université de Neuchâtel (LUNE) of 2 November 2016, RSN 416.100. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "416.101.1",
+    "unit": "Ingress",
+    "text": "2025 Le Conseil d'Etat de la République et Canton de Neuchâtel, vu l'article 65, alinéa 6, de la loi sur l'Université, du 5 novembre 2002"
+   }
+  ]
+ },
+ {
+  "id": "CT-7f68cc988a",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 416.101.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the règlement général de l'Université du 10 septembre 1997 (RSN 416.101); no act holds that number or title in the NE collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "416.101.1",
+    "unit": "Ingress",
+    "text": "vu le procès-verbal de la séance du rectorat, du 28 octobre 2002; vu le règlement général de l'Université, du 10 septembre 1997"
+   }
+  ]
+ },
+ {
+  "id": "CT-b1fc68a152",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 416.103.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi sur l'Université du 5 novembre 2002 (RSN 416.10, as in the source); it was replaced by the Loi sur l'Université de Neuchâtel (LUNE) of 2 November 2016, RSN 416.100. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "416.103.1",
+    "unit": "Ingress",
+    "text": "vu la loi sur l'Université, du 5 novembre 2002"
+   }
+  ]
+ },
+ {
+  "id": "CT-9699f6c609",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 416.110 Art. 20 al. 2",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision: appeals pending when the règlement entered into force are handled under the procedure of the loi sur l'Université du 5 novembre 2002 (RSN 416.10). It deliberately names the law in force at the time; correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "416.110",
+    "unit": "Art. 20 al. 2",
+    "text": "de l’entrée en vigueur du présent règlement sont traités selon la procédure définie par la loi sur l’Université (LU), du 5 novembre 2002"
+   }
+  ]
+ },
+ {
+  "id": "CT-edbc9985cb",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 416.192 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi sur l'Université du 5 novembre 2002 (RSN 416.10, as in the source); it was replaced by the Loi sur l'Université de Neuchâtel (LUNE) of 2 November 2016, RSN 416.100. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "416.192",
+    "unit": "Ingress",
+    "text": "janvier 2026 Le Conseil d’Etat de la République et Canton de Neuchâtel, vu l'article 74 de la loi sur l'Université (LU), du 5 novembre 2002"
+   }
+  ]
+ },
+ {
+  "id": "CT-6f6a4cc6c2",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 416.634 Art. 62",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision of the HES-SO convention: the implementing legislation of the former Concordat HES-SO and of the Convention HES-S2 of 6 July 2001 (RSN 416.65) is taken over. It deliberately names the old convention; correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "416.634",
+    "unit": "Art. 62",
+    "text": "créant une Haute Ecole Spécialisée de Suisse occidentale (HES-SO) et de la Convention intercantonale du 6 juillet 2001"
+   }
+  ]
+ },
+ {
   "id": "CT-d448712fd2",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 416.634 Art. 62",
@@ -12031,6 +12941,24 @@
   ]
  },
  {
+  "id": "CT-b560fd8b17",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 461.031 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the arrêté d'exécution du 10 juin 1992 of the law on the fonds cantonal pour la promotion de l'environnement naturel (RSN 461.03); no act holds that number or title in the NE collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "461.031",
+    "unit": "Ingress",
+    "text": "vu la loi instituant un fonds cantonal pour la promotion de l'environnement naturel, du 11 février 1992"
+   }
+  ]
+ },
+ {
   "id": "CT-322997922f",
   "kind": "cantonalOwnDanglingRef",
   "site": "NE 503.1 Art. 6",
@@ -12127,6 +13055,24 @@
     "sn": "561.160",
     "unit": "footnote:ftn2",
     "text": "RSN 560.160.0"
+   }
+  ]
+ },
+ {
+  "id": "CT-b61fd57e0d",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 568.100 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 3 février 1998 portant adhésion au concordat sur les entreprises de sécurité (RSN 568.1); no act holds that number (the concordat is 568.10), so the decree is no longer listed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "568.100",
+    "unit": "Ingress",
+    "text": "vu le décret du 3 février 1998, portant adhésion au concordat du 18 octobre 1996"
    }
   ]
  },
@@ -12581,6 +13527,24 @@
   ]
  },
  {
+  "id": "CT-1f5445facf",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 766.35 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the règlement intercantonal concernant la police de la navigation sur les lacs de Neuchâtel, Bienne et Morat (RSN 766.12); no act holds that number or title in the NE collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "766.35",
+    "unit": "Ingress",
+    "text": "au contrôle et à la police de la navigation sur les lacs de Neuchâtel, Bienne et Morat et sur les canaux de la Thielle et de la Broye"
+   }
+  ]
+ },
+ {
   "id": "CT-3407b20ddd",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 766.35 Ingress",
@@ -12627,6 +13591,42 @@
     "sn": "766.35",
     "unit": "footnote:ftn4",
     "text": "RSN 766.121"
+   }
+  ]
+ },
+ {
+  "id": "CT-6562fdadb0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 800.101 Art. 58 al. 2",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The clause is the annex 'Modification du droit en vigueur (art. 56)', which amends the LAIS of 25 March 1996 (RSN 802.10); the parse attached the annex to Art. 58 al. 2. An amending provision that our filter missed (mislabelled unit).",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "800.101",
+    "unit": "Art. 58 al. 2",
+    "text": "2. Loi sur l'aide aux institutions de santé (LAIS), du 25 mars 1996"
+   }
+  ]
+ },
+ {
+  "id": "CT-438f786ced",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 800.5 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress footnote to the loi de santé (LS) du 6 février 1995 gives RSN 801.1, which holds no act; the LS of 6 February 1995 is RSN 800.1. Wrong number in an Ingress.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "800.5",
+    "unit": "Ingress",
+    "text": "vu la loi de santé (LS), du 6 février 1995"
    }
   ]
  },
@@ -13106,6 +14106,24 @@
   ]
  },
  {
+  "id": "CT-45b7c3375a",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 841.110 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 26 novembre 1947 on the fourth housing credit (RSN 841.11); no act holds that number, so it is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "841.110",
+    "unit": "Ingress",
+    "text": "Grand Conseil concernant l'octroi d'un quatrième crédit pour la participation de l'Etat à la construction de logements, du 26 novembre 1947"
+   }
+  ]
+ },
+ {
   "id": "CT-0ba43179dd",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 841.300 Ingress",
@@ -13281,6 +14299,42 @@
   ]
  },
  {
+  "id": "CT-acb3af73b0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 843.101 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 23 février 1976 on the modernisation of old dwellings (RSN 843.10); no act holds that number or title, so it is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "843.101",
+    "unit": "Ingress",
+    "text": "de Neuchâtel, vu le décret concernant l'encouragement à la transformation et à la modernisation de logement anciens, du 23 février 1976"
+   }
+  ]
+ },
+ {
+  "id": "CT-a268c20f4e",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 843.121 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the décret du 20 juin 1994 on the modernisation of old dwellings (RSN 843.12); no act holds that number or title, so it is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "843.121",
+    "unit": "Ingress",
+    "text": "de Neuchâtel, vu le décret concernant l'encouragement à la transformation et à la modernisation de logements anciens, du 20 juin 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-071f5ebce8",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 846.01 Art. 8",
@@ -13406,6 +14460,24 @@
   ]
  },
  {
+  "id": "CT-5f2b2e14d7",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 916.421 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi cantonale sur la lutte contre les épizooties du 13 décembre 1971 (RSN 916.420); no act holds that number or title in the NE collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "916.421",
+    "unit": "Ingress",
+    "text": "vu la loi cantonale sur la lutte contre les épizooties, du 13 décembre 1971"
+   }
+  ]
+ },
+ {
   "id": "CT-e6d2db2461",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 923.10 Art. 20 al. 1",
@@ -13452,6 +14524,24 @@
     "sn": "923.10",
     "unit": "footnote:ftn14",
     "text": "RSN 731.101"
+   }
+  ]
+ },
+ {
+  "id": "CT-8a5c48912b",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NE 941.011 Art. 8 al. 3",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 8 al. 3 refers to 'la législation cantonale d'introduction de la LTr' with footnote RSN 811.10; no act holds that number (the current act is the Règlement d'application de la loi fédérale sur le travail, RSN 811.101), so the cited introduction law is no longer in force. The rule's meaning stays clear; stale footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NE",
+    "sn": "941.011",
+    "unit": "Art. 8 al. 3",
+    "text": "et à la législation cantonale d'introduction de la LTr"
    }
   ]
  },
@@ -13852,6 +14942,42 @@
     "sn": "165.211",
     "unit": "footnote:structured_documentingress_foundation_fn_148_2_1_c",
     "text": "NG 165.2"
+   }
+  ]
+ },
+ {
+  "id": "CT-7fd6a080f0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NW 165.211 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites § 85 of the Pensionskassenverordnung vom 25. Oktober 1995 (NG 165.21); no act holds that number (the Pensionskassengesetz of 2013 is NG 165.2), so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "165.211",
+    "unit": "Ingress",
+    "text": "sowie von § 85 der Vollziehungsverordnung vom 25. Oktober 1995 zum Gesetz über die kantonale Pensionskasse (Pensionskassenverordnung)"
+   }
+  ]
+ },
+ {
+  "id": "CT-fb1731263c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NW 171.1 Art. 127 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 127 Abs. 1 delegates the regulation of Urnenabstimmungen to a Vollzugsverordnung, footnoted NG 133.2; no act holds that number, the current one is the Vollzugsverordnung über Urnenabstimmungen in kommunalen Angelegenheiten (NG 133.12). Outdated footnote number; the delegation is clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "171.1",
+    "unit": "Art. 127 Abs. 1",
+    "text": "Der Regierungsrat ordnet das Urnenabstimmungsverfahren in einer Vollzugsverordnung"
    }
   ]
  },
@@ -14831,6 +15957,24 @@
   ]
  },
  {
+  "id": "CT-c0026b6d56",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NW 714.153 Ingress",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnote itself says the Spitalverordnung (NG 714.11) is 'heute aufgehoben'. Correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "714.153",
+    "unit": "Ingress",
+    "text": "sowie auf § 8 Abs. 4 der Vollziehungsverordnung zum Gesetz über das Kantonsspital (Spitalverordnung)"
+   }
+  ]
+ },
+ {
   "id": "CT-29133fad8d",
   "kind": "cantonalOwnDanglingRef",
   "site": "NW 721.11 § 20 Abs. 1",
@@ -14927,6 +16071,42 @@
     "sn": "761.11",
     "unit": "footnote:structured_documentingress_foundation_fn_5836_2_1_c",
     "text": "NG 711.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-25ed8257fa",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NW 826.126 Ziff. 8 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The appeal clause rests on Art. 9 of the Gesetz über das Veterinärwesen (NG 826.1); no act holds that number and the law was replaced by the Lebensmittel- und Veterinärgesetz of 2011 (NG 717.1). A legal-remedy provision that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "826.126",
+    "unit": "Ziff. 8 Abs. 1",
+    "text": "Gegen diese Verfügung kann gemäss Art. 9 des Gesetzes über das Veterinärwesen"
+   }
+  ]
+ },
+ {
+  "id": "CT-775d124263",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "NW 826.128 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 3 of the Gesetz vom 27. April 1969 über das Veterinärwesen (NG 826.1), replaced by the Lebensmittel- und Veterinärgesetz of 2011 (NG 717.1). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "826.128",
+    "unit": "Ingress",
+    "text": "gestützt auf Art. 3 des Gesetzes vom 27. April 1969 über das Veterinärwesen"
    }
   ]
  },
@@ -15152,6 +16332,24 @@
     "sn": "130.4",
     "unit": "footnote:structured_documentingress_foundation_fn_9372_2_2_c",
     "text": "GDB 134.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-89c3613b67",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 131.511 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 17b of the Verordnung über das Grundbuch vom 29. Februar 1980 (GDB 213.41); no act holds that number (213.410 is the Ausführungsbestimmungen über das Grundbuch of 2017, a different instrument), so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "131.511",
+    "unit": "Ingress",
+    "text": "und Artikel 17b Absatz 2 der Verordnung über das Grundbuch vom 29. Februar 1980"
    }
   ]
  },
@@ -15606,6 +16804,24 @@
   ]
  },
  {
+  "id": "CT-940712bc78",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 546.211 Art. 1 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 defines the tariff's scope by the cleaning duties assigned by the Feuerpolizeiverordnung (GDB 546.21); no act holds that number or title (fire protection is now governed by the Feuerwehrgesetz, GDB 546.1). The scope of the fee tariff operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "546.211",
+    "unit": "Art. 1 Abs. 1",
+    "text": "Dieser Tarif ordnet die Entschädigung für die dem Kaminfeger durch die Feuerpolizeiverordnung"
+   }
+  ]
+ },
+ {
   "id": "CT-0c419fdb1f",
   "kind": "cantonalOwnDanglingRef",
   "site": "OW 641.111 Art. 3 Abs. 2",
@@ -15756,6 +16972,60 @@
   ]
  },
  {
+  "id": "CT-ecd2c61ffc",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 651.150 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "651.150",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
+  "id": "CT-fc40fcd250",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 710.111 Art. 2 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The provision applies the procedure of the Verordnung zum Baugesetz (GDB 710.11) by reference; no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. A procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "710.111",
+    "unit": "Art. 2 Abs. 1",
+    "text": "); b. Materialabbauvorhaben (Art. 24 Abs. 1 und Abs. 2 Bst. c BauV"
+   }
+  ]
+ },
+ {
+  "id": "CT-38dc7df7af",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 710.111 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "710.111",
+    "unit": "Ingress",
+    "text": "Artikel 36 Absatz 8 der Verordnung zum Baugesetz vom 12. Juni 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-f54c579c6d",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 710.112 Ingress",
@@ -15856,6 +17126,24 @@
   ]
  },
  {
+  "id": "CT-428c89a4c3",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 710.52 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "710.52",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-64269becdd",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 710.52 Ingress",
@@ -15906,6 +17194,24 @@
   ]
  },
  {
+  "id": "CT-5dd48294a7",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 710.53 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "710.53",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-032b5eb3a0",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 710.54 Ingress",
@@ -15927,6 +17233,24 @@
     "sn": "710.54",
     "unit": "footnote:structured_documentingress_foundation_fn_8955_2_1_c",
     "text": "GDB 710.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-b00670f014",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 710.54 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "710.54",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
    }
   ]
  },
@@ -15956,6 +17280,24 @@
   ]
  },
  {
+  "id": "CT-241ea58f4c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 720.725 Art. 1 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The provision applies the procedure of the Verordnung zum Baugesetz (GDB 710.11) by reference; no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. A procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "720.725",
+    "unit": "Art. 1 Abs. 1",
+    "text": "Mountainbikewegnetz gilt sinngemäss das Verfahren für den Erlass des kantonalen Richtplans gemäss Art. 1 bis 3 der Verordnung zum Baugesetz"
+   }
+  ]
+ },
+ {
   "id": "CT-1c5f2227c3",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 774.111 Ingress",
@@ -15977,6 +17319,60 @@
     "sn": "774.111",
     "unit": "footnote:structured_documentingress_foundation_fn_8283_2_1_c",
     "text": "GDB 774.11"
+   }
+  ]
+ },
+ {
+  "id": "CT-08856cb79c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 783.112 Art. 3 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The provision applies the procedure of the Verordnung zum Baugesetz (GDB 710.11) by reference; no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. A procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "783.112",
+    "unit": "Art. 3 Abs. 2",
+    "text": "sich, soweit in diesen Ausführungsbestimmungen nichts anderes geregelt ist, sinngemäss nach Art. 4 und 5 der Verordnung zum Baugesetz"
+   }
+  ]
+ },
+ {
+  "id": "CT-6258e8906f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 783.113 Art. 2 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The provision applies the procedure of the Verordnung zum Baugesetz (GDB 710.11) by reference; no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. A procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "783.113",
+    "unit": "Art. 2 Abs. 1",
+    "text": "sich, soweit in diesen Ausführungsbestimmungen nichts anderes geregelt ist, sinngemäss nach Art. 4 und 5 der Verordnung zum Baugesetz"
+   }
+  ]
+ },
+ {
+  "id": "CT-22156ff9a0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 783.114 Art. 3 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The provision applies the procedure of the Verordnung zum Baugesetz (GDB 710.11) by reference; no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. A procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "783.114",
+    "unit": "Art. 3 Abs. 2",
+    "text": "sich, soweit in diesen Ausführungsbestimmungen nichts anderes geregelt ist, sinngemäss nach Art. 4 und 5 der Verordnung zum Baugesetz"
    }
   ]
  },
@@ -16006,6 +17402,42 @@
   ]
  },
  {
+  "id": "CT-a0cdf0202f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.42 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.42",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
+  "id": "CT-bd1fa0b95d",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.47 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.47",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-e9e6fdf62e",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 786.47 Ingress",
@@ -16027,6 +17459,24 @@
     "sn": "786.47",
     "unit": "footnote:structured_documentingress_foundation_fn_3574_2_2_c",
     "text": "GDB 710.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-a8a3049682",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.49 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.49",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
    }
   ]
  },
@@ -16056,6 +17506,24 @@
   ]
  },
  {
+  "id": "CT-0ddc2380f5",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.52 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.52",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-41a5242ec3",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 786.52 Ingress",
@@ -16077,6 +17545,24 @@
     "sn": "786.52",
     "unit": "footnote:structured_documentingress_foundation_fn_8945_2_2_c",
     "text": "GDB 710.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-544e7b065c",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.57 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.57",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
    }
   ]
  },
@@ -16106,6 +17592,24 @@
   ]
  },
  {
+  "id": "CT-35a9746787",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.58 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.58",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
+   }
+  ]
+ },
+ {
   "id": "CT-65b28a0f8a",
   "kind": "cantonalOwnPredecessorAct",
   "site": "OW 786.58 Ingress",
@@ -16127,6 +17631,24 @@
     "sn": "786.58",
     "unit": "footnote:structured_documentingress_foundation_fn_7293_2_2_c",
     "text": "GDB 710.1"
+   }
+  ]
+ },
+ {
+  "id": "CT-60cc3426f2",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 786.59 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 4 Abs. 5 (or Art. 36) of the Verordnung zum Baugesetz vom 7. Juli 1994 (GDB 710.11); no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "786.59",
+    "unit": "Ingress",
+    "text": "sowie Artikel 4 Absatz 5 der Verordnung zum Baugesetz vom 7. Juli 1994"
    }
   ]
  },
@@ -16181,6 +17703,24 @@
   ]
  },
  {
+  "id": "CT-486fcab572",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 830.115 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 8 of the Spitalverordnung vom 24. Oktober 1991 (GDB 830.11); no act holds that number or title in the OW collection, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "830.115",
+    "unit": "Ingress",
+    "text": "gestützt auf Artikel 8 Buchstabe a der Spitalverordnung vom 24. Oktober 1991"
+   }
+  ]
+ },
+ {
   "id": "CT-b35eb030e6",
   "kind": "cantonalOwnRefToRepealed",
   "site": "OW 880.11 Ingress",
@@ -16231,6 +17771,24 @@
   ]
  },
  {
+  "id": "CT-9fb5f5eb96",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 921.1 Art. 4 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 4 Abs. 1 lit. b lets the department set contributions within the 'frei bestimmbaren Ausgaben nach der Finanzhaushaltsverordnung' (GDB 610.11); no act holds that number, the finance law is now the Finanzhaushaltsgesetz (GDB 610.1). A spending competence defined through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "921.1",
+    "unit": "Art. 4 Abs. 1",
+    "text": "sowie dieses Gesetzes; b. setzt im Rahmen des Staatsvoranschlags und der frei bestimmbaren Ausgaben nach der Finanzhaushaltsverordnung"
+   }
+  ]
+ },
+ {
   "id": "CT-2fb5875fb5",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "OW 921.112 Art. 4 Abs. 2a",
@@ -16252,6 +17810,24 @@
     "sn": "921.112",
     "unit": "footnote:paragraphtext_content_fn_490173_2_2_c",
     "text": "GDB 710.212"
+   }
+  ]
+ },
+ {
+  "id": "CT-653f630c13",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "OW 930.318 Art. 4 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The provision applies the procedure of the Verordnung zum Baugesetz (GDB 710.11) by reference; no act holds that number and the Baugesetz of 1994 was replaced by the Planungs- und Baugesetz of 4 December 2025 (GDB 710.1), so the ordinance is no longer in force. A procedure that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "OW",
+    "sn": "930.318",
+    "unit": "Art. 4 Abs. 1",
+    "text": "Ausführungsbestimmungen nichts anderes geregelt ist, sinngemäss nach den Bestimmungen von Art. 4 Abs. 1 bis 5 der Verordnung zum Baugesetz"
    }
   ]
  },
@@ -16547,6 +18123,24 @@
     "sn": "143.4",
     "unit": "Art. 11 Abs. 3",
     "text": "Vorbehalten bleibt Art. 71 der Personalverordnung vom 13. Dezember 2011."
+   }
+  ]
+ },
+ {
+  "id": "CT-5bdc184b09",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 143.7 Art. 13 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The insured salary is capped at the top class of Annex A of the Besoldungsverordnung vom 27. Februar 1996 (sGS 143.2); no act holds that number (only the Magistrates' ordinance 143.210 and others remain), so it was repealed. An amount rule that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "143.7",
+    "unit": "Art. 13 Abs. 1",
+    "text": "A der Besoldungsverordnung vom 27. Februar 1996, mit Ausnahme der Sozial- und Inkonvenienzzulagen, vermindert um den Koordinationsabzug."
    }
   ]
  },
@@ -16911,6 +18505,24 @@
   ]
  },
  {
+  "id": "CT-13d6207c13",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 213.550 Art. 11 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The insured salary of kindergarten teachers is computed from lessons under Art. 28ter of the Kindergartengesetz vom 23. Juni 1974 (sGS 212.1); no act holds that number or title, so the law was repealed. An amount rule that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "213.550",
+    "unit": "Art. 11 Abs. 1",
+    "text": "1 lit. a zuzüglich die auf wöchentliche Lektionen umgerechnete Präsenz nach Art. 28 ter Abs. 2 des Kindergartengesetzes vom 23. Juni 1974"
+   }
+  ]
+ },
+ {
   "id": "CT-e111953968",
   "kind": "cantonalOwnRefToRepealed",
   "site": "SG 213.550 Art. 11 Abs. 1",
@@ -16947,6 +18559,24 @@
   ]
  },
  {
+  "id": "CT-abea349b08",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 213.551 Art. 7 Abs. 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnote itself marks the cited regulation as repealed ('sGS 213.55 (aufgehoben)'). Correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "213.551",
+    "unit": "Art. 7 Abs. 1",
+    "text": "Die Vorschriften über die kantonale Lehrerversicherungskasse"
+   }
+  ]
+ },
+ {
   "id": "CT-0d0effe8c6",
   "kind": "cantonalOwnPredecessorAct",
   "site": "SG 213.551 Ingress",
@@ -16979,6 +18609,24 @@
     "sn": "215.1",
     "unit": "Art. 89 Abs. 1",
     "text": "Dieses Gesetz wird gleichzeitig mit dem Gesetz über die Pädagogische Hochschule"
+   }
+  ]
+ },
+ {
+  "id": "CT-334cb8c98f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 215.353 Art. 2 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 2 Abs. 2 of the 1991 agreement reserves changes under Art. 51 of the Dienst- und Besoldungsordnung (sGS 143.2), which is no longer in force; the reservation concerned the transition until the end of the teachers' term of office and is spent. Stale label.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "215.353",
+    "unit": "Art. 2 Abs. 2",
+    "text": "Grundsatz der Besitzstandswahrung. Vorbehalten bleiben Änderungen aufgrund Art. 51 der Dienst- und Besoldungsordnung für das Staatspersonal"
    }
   ]
  },
@@ -17703,6 +19351,24 @@
   ]
  },
  {
+  "id": "CT-8b6c91ace0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 218.21 Art. 54 Abs. 2",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision stating that the repeal of the Vereinbarung über die Hochschule für Technik Buchs of 20 June 1968 (sGS 234.111) is the object of a separate agreement; it deliberately names the old agreement. Correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "218.21",
+    "unit": "Art. 54 Abs. 2",
+    "text": "Die Aufhebung der Vereinbarung über die Hochschule für Technik Buchs vom 20. Juni 1968"
+   }
+  ]
+ },
+ {
   "id": "CT-9b85436170",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SG 218.311 Art. 61 Abs. 1",
@@ -18117,6 +19783,24 @@
   ]
  },
  {
+  "id": "CT-c86de666c2",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 351.53 Art. 9b Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The footnote to the Ergänzungsleistungsgesetz vom 22. September 1991 gives sGS 351.1, which holds no act; the same law is sGS 351.5 and has Art. 4ter. Wrong number; the meaning stays clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "351.53",
+    "unit": "Art. 9b Abs. 1",
+    "text": "Als anrechenbare Mietzinsen nach Art. 4 ter des Ergänzungsleistungsgesetzes vom 22. September 1991"
+   }
+  ]
+ },
+ {
   "id": "CT-5a12b066d1",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SG 353.91 Ingress",
@@ -18149,6 +19833,24 @@
     "sn": "353.92",
     "unit": "Ingress",
     "text": "Kenntnis genommen und erlässt in Anwendung des Gesetzes über die Staatsbeiträge an die Invalidenhilfe vom 30. März 1971"
+   }
+  ]
+ },
+ {
+  "id": "CT-431189ada6",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 371.151 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites Art. 7 of the Reglement der kantonalen Familienausgleichskasse vom 14. Februar 1967 (sGS 371.15); no act holds that number, so it was repealed. Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "371.151",
+    "unit": "Ingress",
+    "text": "und Art. 7 Abs. 1 des Reglementes der kantonalen Familienausgleichskasse vom 14. Februar 1967"
    }
   ]
  },
@@ -19067,6 +20769,24 @@
     "sn": "731.1",
     "unit": "Art. 174 Abs. 1",
     "text": "bei Vollzugsbeginn dieses Erlasses nach Art. 29 des Gesetzes über die Raumplanung und das öffentliche Baurecht (Baugesetz) vom 6. Juni 1972"
+   }
+  ]
+ },
+ {
+  "id": "CT-b85e6acd0f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SG 731.12 Art. 2 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The footnote to the Verordnung über das Grundbuch vom 7. Januar 2014 gives sGS 914.3, which holds no act; that ordinance is sGS 914.13. Wrong number (typo); the meaning stays clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SG",
+    "sn": "731.12",
+    "unit": "Art. 2 Abs. 1",
+    "text": "innert 30 Tagen mit den Daten nach Art. 23 Abs. 1 der Verordnung über das Grundbuch vom 7. Januar 2014"
    }
   ]
  },
@@ -20968,6 +22688,24 @@
   ]
  },
  {
+  "id": "CT-9a7fd643f0",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SH 813.500 Art. 2 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The footnote to the federal KVG gives 'SHR 832.10', a number of the cantonal collection that holds no act (the cantonal Krankenversicherungsgesetz is SHR 832.100); the federal KVG is SR 832.10. Wrong collection label in a footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SH",
+    "sn": "813.500",
+    "unit": "Art. 2 Abs. 2",
+    "text": "Er bezeichnet die im Sinne des Bundesgesetzes über die Krankenversicherung (KVG)"
+   }
+  ]
+ },
+ {
   "id": "CT-ea10f2846f",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SH 813.501 § 5 Abs. 1",
@@ -22372,6 +24110,24 @@
   ]
  },
  {
+  "id": "CT-56be99c605",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SO 416.113.1 § 26 Abs. 2",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision that deliberately keeps sections of the 'alten Verordnung über die Berufsmaturität vom 7. Juli 2000' (BGS 416.113) for courses begun before 1 August 2015. Correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "416.113.1",
+    "unit": "§ 26 Abs. 2",
+    "text": "gelten noch die §§ 1 Absätze 1 und 2, 2, 7, 14 Absätze 1 und 2 sowie 15–28 der alten Verordnung über die Berufsmaturität vom 7. Juli 2000"
+   }
+  ]
+ },
+ {
   "id": "CT-857bd001b4",
   "kind": "cantonalOwnPredecessorAct",
   "site": "SO 416.114.1 § 9 Abs. 3",
@@ -22440,6 +24196,60 @@
     "sn": "416.353.652",
     "unit": "Ingress",
     "text": ", § 83 des Gesetzes über die Berufsbildung vom 6. Juni 1971"
+   }
+  ]
+ },
+ {
+  "id": "CT-13fabcdb68",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SO 435.141 § 1 Abs. 2",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnotes in § 1 Abs. 2 name subject areas ('Gewässerschutzgesetzgebung', 'Bestimmungen über Tierschutz', 'Gesetzgebung über die Jagd'), not one act; BGS 712.9, 435.148 and 626.1 are group numbers of those areas (cf. siblings 'BGS 712 ff.', 'BGS 812 ff.' in the same paragraph). Not a citation of a single act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "435.141",
+    "unit": "§ 1 Abs. 2",
+    "text": "die Gewässerschutz-"
+   }
+  ]
+ },
+ {
+  "id": "CT-40ddb732d8",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SO 435.141 § 1 Abs. 2",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnotes in § 1 Abs. 2 name subject areas ('Gewässerschutzgesetzgebung', 'Bestimmungen über Tierschutz', 'Gesetzgebung über die Jagd'), not one act; BGS 712.9, 435.148 and 626.1 are group numbers of those areas (cf. siblings 'BGS 712 ff.', 'BGS 812 ff.' in the same paragraph). Not a citation of a single act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "435.141",
+    "unit": "§ 1 Abs. 2",
+    "text": "und die Gesetzgebung über die Jagd"
+   }
+  ]
+ },
+ {
+  "id": "CT-74c6e5f98f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SO 435.141 § 1 Abs. 2",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnotes in § 1 Abs. 2 name subject areas ('Gewässerschutzgesetzgebung', 'Bestimmungen über Tierschutz', 'Gesetzgebung über die Jagd'), not one act; BGS 712.9, 435.148 and 626.1 are group numbers of those areas (cf. siblings 'BGS 712 ff.', 'BGS 812 ff.' in the same paragraph). Not a citation of a single act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "435.141",
+    "unit": "§ 1 Abs. 2",
+    "text": "und Tierschutz"
    }
   ]
  },
@@ -22984,6 +24794,24 @@
   ]
  },
  {
+  "id": "CT-5bcf6eba7f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SO 733.11 § 6 Abs. 3",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnote names a group of acts ('Interkantonale Vereinbarungen gestützt auf Artikel 57bis SVG'); BGS 511.55 is the group number of the agreements 511.551.1, 511.552.1 and others, which are in force. Not a citation of a single act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "733.11",
+    "unit": "§ 6 Abs. 3",
+    "text": "Interkantonale Vereinbarungen gestützt auf Artikel 57 bis SVG (Polizei auf Autobahnen)"
+   }
+  ]
+ },
+ {
   "id": "CT-021470c7ba",
   "kind": "cantonalOwnPredecessorAct",
   "site": "SO 734.432 Ingress",
@@ -23304,6 +25132,24 @@
     "sn": "837.534",
     "unit": "Ingress",
     "text": "ie Bewilligung und Ertragsverwendung von interkantonal oder gesamtschweizerisch durchgeführten Wetten vom 7. Januar 2005"
+   }
+  ]
+ },
+ {
+  "id": "CT-e0615fe023",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "SO 837.534 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress footnote to the Sozialgesetz des Kantons Solothurn gives BGS 811.1, which holds no act (811.1x are health acts); the Sozialgesetz is BGS 831.1. Wrong number in an Ingress.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "SO",
+    "sn": "837.534",
+    "unit": "Ingress",
+    "text": "und auf §§ 135 und 137 des Sozialgesetzes des Kantons Solothurn"
    }
   ]
  },
@@ -24784,6 +26630,24 @@
   ]
  },
  {
+  "id": "CT-609c15070a",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "TG 922.1 § 18 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "§ 18 Abs. 2 delegates the regulation of the hunting exam to the Regierungsrat by Verordnung, footnoted RB 922.13; no act holds that number (the current Verordnung des Regierungsrates zum Jagdgesetz is RB 922.11). Outdated footnote; the delegation itself is clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "TG",
+    "sn": "922.1",
+    "unit": "§ 18 Abs. 2",
+    "text": "Der Regierungsrat regelt im Übrigen die Prüfung durch Verordnung"
+   }
+  ]
+ },
+ {
   "id": "CT-f5ccbf356c",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "TG 935.5 Art. 69 Abs. 3",
@@ -25075,6 +26939,24 @@
     "sn": "173.32.5",
     "unit": "Art. 1 al. 2",
     "text": "relatives à la validité d'une initiative populaire ou en cas d'application de l'article 121a, alinéa 2 LEDP"
+   }
+  ]
+ },
+ {
+  "id": "CT-44803ca560",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 175.11 Art. 182 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The VD comment gives the Loi du 12.11.2001 sur le personnel de l'Etat de Vaud as BLV 173.31, which holds no act; that law is BLV 172.31. Wrong number in a comment; the title and date keep the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "175.11",
+    "unit": "Art. 182 al. 1",
+    "text": "et de la loi sur le personnel de l'Etat de Vaud"
    }
   ]
  },
@@ -26101,6 +27983,42 @@
   ]
  },
  {
+  "id": "CT-b61c52d0de",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 685.21.1.1 Art. 1 al. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 sets the royalties due 'en conformité de l'article 39 de la loi du 26 novembre 1957 sur les hydrocarbures' (BLV 685.21); that law is not in the VD collection, replaced by the Loi sur les ressources naturelles du sous-sol of 11 December 2018 (BLV 730.02). An amount rule that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "685.21.1.1",
+    "unit": "Art. 1 al. 1",
+    "text": "Le barème des redevances dues à l'Etat en conformité de l'article 39 de la loi du 26 novembre 1957 sur les hydrocarbures"
+   }
+  ]
+ },
+ {
+  "id": "CT-ce4e563512",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 685.21.1.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 26 novembre 1957 sur les hydrocarbures (BLV 685.21), replaced by the Loi sur les ressources naturelles du sous-sol of 11 December 2018 (BLV 730.02). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "685.21.1.1",
+    "unit": "Ingress",
+    "text": "LE CONSEIL D'ÉTAT DU CANTON DE VAUD vu la loi du 26 novembre 1957 sur les hydrocarbures"
+   }
+  ]
+ },
+ {
   "id": "CT-a7cf848467",
   "kind": "cantonalOwnDanglingRef",
   "site": "VD 701.43 Art. 5 al. 2",
@@ -26533,6 +28451,60 @@
   ]
  },
  {
+  "id": "CT-2bb9f54b29",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 811.13.1 Art. 10 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The VD comment gives the Loi du 12.11.2001 sur le personnel de l'Etat de Vaud as BLV 173.31, which holds no act; that law is BLV 172.31. Wrong number in a comment; the title and date keep the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "811.13.1",
+    "unit": "Art. 10 al. 1",
+    "text": "temporis. En cas d'activité à temps partiel, la base salariale est calculée proprata. Elle est adaptée conformément à l'article 25 LPers-VD"
+   }
+  ]
+ },
+ {
+  "id": "CT-9a6eab6a46",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 811.13.1 Art. 11 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The VD comment gives the Loi du 12.11.2001 sur le personnel de l'Etat de Vaud as BLV 173.31, which holds no act; that law is BLV 172.31. Wrong number in a comment; the title and date keep the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "811.13.1",
+    "unit": "Art. 11 al. 1",
+    "text": "médecins chefs de département, des médecins chefs de service et des médecins cadres ne peut être inférieur à celui prévu par la LPers-VD"
+   }
+  ]
+ },
+ {
+  "id": "CT-9caae6b4da",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 811.13.1 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The VD comment gives the Loi du 12.11.2001 sur le personnel de l'Etat de Vaud as BLV 173.31, which holds no act; that law is BLV 172.31. Wrong number in a comment; the title and date keep the meaning clear.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "811.13.1",
+    "unit": "Ingress",
+    "text": "vu la loi du 12 novembre 2001 sur le personnel de l'Etat de Vaud (ci-après : LPers-VD)"
+   }
+  ]
+ },
+ {
   "id": "CT-8eecdd6412",
   "kind": "cantonalOwnDanglingRef",
   "site": "VD 814.31 Art. 63 al. 6",
@@ -26817,6 +28789,24 @@
     "sn": "850.41.1",
     "unit": "Art. 45 al. 1",
     "text": "soit un classement de la procédure en application de l'article 319, alinéa 2, du Code de procédure pénale"
+   }
+  ]
+ },
+ {
+  "id": "CT-3a5ea4b31a",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 850.41.5 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 17 novembre 1924 applying the federal lottery law of 1923 (BLV 935.53); it is not in the VD collection (repealed with the federal law). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "850.41.5",
+    "unit": "Ingress",
+    "text": "du 17 novembre 1924 relative à la mise en vigueur dans le canton de la loi fédérale du 8 juin 1923 sur les loteries et paris professionnels"
    }
   ]
  },
@@ -27127,6 +29117,24 @@
   ]
  },
  {
+  "id": "CT-1a3548b4b5",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 931.15 Art. 1 al. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Art. 1 excludes from the quarries law substances classified in the laws on mines or hydrocarbons; the hydrocarbons law of 1957 (BLV 685.21) was replaced by the Loi sur les ressources naturelles du sous-sol of 2018 (BLV 730.02). The exclusion's meaning stays clear; stale comment.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "931.15",
+    "unit": "Art. 1 al. 1",
+    "text": "ou les hydrocarbures"
+   }
+  ]
+ },
+ {
   "id": "CT-280255c655",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "VD 931.15 Art. 1 al. 1",
@@ -27177,6 +29185,24 @@
     "sn": "935.61.1",
     "unit": "Art. 12 al. 1",
     "text": "Conformément à l'article 28 du règlement d'exécution de la loi sur le tourisme"
+   }
+  ]
+ },
+ {
+  "id": "CT-27c1bfd630",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "VD 935.96 Ingress",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "Ingress cites the loi du 17 novembre 1924 applying the federal lottery law of 1923 (BLV 935.53); it is not in the VD collection (repealed with the federal law). Stale Ingress basis.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "VD",
+    "sn": "935.96",
+    "unit": "Ingress",
+    "text": "vu les législations cantonales d'application de la loi fédérale"
    }
   ]
  },
@@ -27955,6 +29981,42 @@
   ]
  },
  {
+  "id": "CT-71dfd3a484",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "ZG 161.76 § 6 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "§ 6 Abs. 1 applies the Verordnung des Regierungsrates vom 20. November 2007 über die Zeichnungs- und Anweisungsberechtigung (BGS 153.7) by analogy; no act holds that number or title in the ZG collection (153.7x are directorate delegation orders), so it was repealed. Signing authority operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZG",
+    "sn": "161.76",
+    "unit": "§ 6 Abs. 1",
+    "text": "nichts Abweichendes regelt, ist die Verordnung des Regierungsrates vom 20. November 2007 über die Zeichnungs- und Anweisungsberechtigung"
+   }
+  ]
+ },
+ {
+  "id": "CT-408133799f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "ZG 171.4 § 10 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Commission members are compensated under the Gesetz über die Besoldung der Behörden … im Nebenamt vom 2. Oktober 1975 (BGS 154.22); no act holds that number, compensation is now governed by the Gesetz über die Entschädigung der nebenamtlichen Behördenmitglieder of 27 January 1994 (BGS 154.25). An amount rule that operates through a repealed act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZG",
+    "sn": "171.4",
+    "unit": "§ 10 Abs. 1",
+    "text": "werden gemäss den Bestimmungen des Gesetzes über die Besoldung der Behörden, Beamten und Angestellten im Nebenamt vom 2. Oktober 1975"
+   }
+  ]
+ },
+ {
   "id": "CT-771a3b5260",
   "kind": "cantonalOwnPredecessorAct",
   "site": "ZG 213.41 Ingress",
@@ -28333,6 +30395,24 @@
   ]
  },
  {
+  "id": "CT-3ba49b252f",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "ZG 416.311 § 2 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "The third of three footnotes on the Schulkommission's competence (Gymnasien, WMS, FMS) gives BGS 414.19, which holds no act (only the FMS regulations 414.191 and 414.192 are in force, and the companion numbers 414.111/414.112 are also gone); most likely a repealed FMS regulation. The rule itself is stated in the text; stale footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZG",
+    "sn": "416.311",
+    "unit": "§ 2 Abs. 1",
+    "text": ""
+   }
+  ]
+ },
+ {
   "id": "CT-6683958da9",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "ZG 416.311 § 2 Abs. 1",
@@ -28549,6 +30629,31 @@
   ]
  },
  {
+  "id": "CT-9381babd5e",
+  "kind": "cantonalOwnDanglingRef",
+  "site": "ZG 721.6 § 7 Abs. 3",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "§ 7 Abs. 3 applies 'sinngemäss das offene Verfahren nach der Submissionsverordnung', footnoted 'BGS 721.53, § 10 ff.'; the current Submissionsverordnung of 20 February 2024 has only §§ 1–7 and no longer regulates the open procedure (now in the IVöB, BGS 721.52). A procedure reference that points to sections that no longer exist.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZG",
+    "sn": "721.6",
+    "unit": "§ 7 Abs. 3",
+    "text": "Im Übrigen gilt sinngemäss das offene Verfahren nach der Submissionsverordnung"
+   },
+   {
+    "source": "cantonal",
+    "canton": "ZG",
+    "sn": "721.53",
+    "unit": "Ingress",
+    "text": "gestützt auf § 6 Abs. 3 des Submissionsgesetzes vom 30. November 2023"
+   }
+  ]
+ },
+ {
   "id": "CT-1bf37ad46f",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "ZG 722.111 § 17 Abs. 1",
@@ -28617,6 +30722,24 @@
     "sn": "732.2",
     "unit": "§ 15 Abs. 2",
     "text": "Die Revisionsstelle nimmt ihre Aufgabe im Sinne von § 44 Finanzhaushaltgesetz"
+   }
+  ]
+ },
+ {
+  "id": "CT-f50c8754a1",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "ZG 732.2 § 18 Abs. 1",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "The footnote is attached to 'das kantonale Submissionsrecht', a subject area; BGS 721.5 is the group number of the Submissionsgesetz (721.51), the IVöB (721.52) and the Submissionsverordnung (721.53), all in force. Not a citation of a single act.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZG",
+    "sn": "732.2",
+    "unit": "§ 18 Abs. 1",
+    "text": "Der Verband wendet für Lieferungen und Arbeiten das kantonale Submissionsrecht an"
    }
   ]
  },
@@ -29323,6 +31446,31 @@
   ]
  },
  {
+  "id": "CT-b135fbdbe9",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "ZH 211.1 § 47",
+  "verdict": "false_positive",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "'§§ 29 und 33' refer to the GOG itself (§ 29 and § 33 GOG make the Bezirksgericht single judge Zwangsmassnahmengericht and Haftrichter), not to the Polizeiorganisationsgesetz named after them; our grammar attributed the sections to the next act with a footnote.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "211.1",
+    "unit": "§ 47",
+    "text": "Vorbehalt der Zuständigkeit von §§ 29 und 33 Zwangsmassnahmengericht gemäss StPO, JStPO, Polizeiorganisationsgesetz vom 29. November 2004"
+   },
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "211.1",
+    "unit": "§ 29 Abs. 1",
+    "text": "ist Zwangsmassnahmengericht gemäss StPO und JStPO"
+   }
+  ]
+ },
+ {
   "id": "CT-2b915eb64b",
   "kind": "cantonalOwnDanglingRef",
   "site": "ZH 230 § 183quater Abs. 4",
@@ -29481,6 +31629,24 @@
     "sn": "414.153",
     "unit": "§ 1 Abs. 1",
     "text": "für die interkantonale Zusammenarbeit mit Lastenausgleich (Rahmenvereinbarung, IRV) vom 24. Juni 2005"
+   }
+  ]
+ },
+ {
+  "id": "CT-788f420edf",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "ZH 414.41 § 2 Abs. 2",
+  "verdict": "confirmed",
+  "significance": "minor",
+  "fixed_in_newer_version": false,
+  "note": "§ 2 Abs. 2 applies 'das Fachhochschulgesetz' subsidiarily, footnoted LS 414.11, which holds no act; the current Fachhochschulgesetz is LS 414.10. The name keeps the meaning clear; outdated footnote number.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "414.41",
+    "unit": "§ 2 Abs. 2",
+    "text": "Enthält dieses Gesetz keine ausdrückliche Regelung, gilt das Fachhochschulgesetz"
    }
   ]
  },
@@ -29661,6 +31827,24 @@
     "sn": "415.423.13",
     "unit": "§ 32 Abs. 4",
     "text": "Fakultät gemäss Rahmenordnung für den Master of Arts in Wirtschaftswissenschaften vom 10. April 2006"
+   }
+  ]
+ },
+ {
+  "id": "CT-4cb9592b88",
+  "kind": "cantonalOwnRefToMissingAct",
+  "site": "ZH 415.423.23 § 54 Abs. 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision that deliberately names the PPO 2001 (LS 415.423.2) for doctoral candidates who began under it. Correct as written.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "415.423.23",
+    "unit": "§ 54 Abs. 1",
+    "text": "und das Doktorat in Informatik an der Wirtschaftswissenschaftlichen Fakultät der Universität Zürich vom 26. Februar 2001 (PPO 2001)"
    }
   ]
  },
@@ -30021,6 +32205,31 @@
     "sn": "710.31",
     "unit": "§ 23 Abs. 2",
     "text": "1. Juni 1968 zu befristen. III. Bezug neuerstellter Wohn- und Arbeitsräume (§§ 47 und 48 der Verordnung"
+   }
+  ]
+ },
+ {
+  "id": "CT-fb40f49eef",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "ZH 710.5 Anhang",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "The UVP annex designates for oil, gas and coal extraction the 'Konzessionsverfahren des Regierungsrates aufgrund des Bergwerkregals (§ 148 Einführungsgesetz zum Schweizerischen Zivilgesetzbuch)'; § 148 EG ZGB lies in the range §§ 148–150 repealed by the Gesetz über die Nutzung des Untergrundes of 25 May 2020 (in force 1 July 2023). The designated procedure operates through a repealed provision.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "710.5",
+    "unit": "Anhang",
+    "text": "Kohle Konzessionsverfahren des Regierungsrates aufgrund des Bergwerkregals (§ 148 Einführungsgesetz zum Schweizerischen Zivilgesetzbuch"
+   },
+   {
+    "source": "cantonal",
+    "canton": "ZH",
+    "sn": "230",
+    "unit": "footnote:84",
+    "text": "Aufgehoben durch Gesetz über die Nutzung des Untergrundes vom 25. Mai 2020"
    }
   ]
  },

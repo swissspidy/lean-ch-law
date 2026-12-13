@@ -8,7 +8,7 @@
   "article_refs": 19837,
   "ok": 19257,
   "repealed_article": 143,
-  "amending_provision": 825,
+  "amending_provision": 826,
   "acts_without_text": 614,
   "missing_act": 1217,
   "no_target_text": 97,
@@ -27,7 +27,7 @@
  "by_kind": {
   "cantonalOwnDanglingRef": 316,
   "cantonalOwnPredecessorAct": 448,
-  "cantonalOwnRefToMissingAct": 780,
+  "cantonalOwnRefToMissingAct": 779,
   "cantonalOwnRefToRepealed": 111
  },
  "by_canton": {
@@ -223,13 +223,13 @@
    "missing_act": 114,
    "date_of_other_instrument": 1,
    "outside_main": 1,
-   "amending_provision": 40,
+   "amending_provision": 41,
    "dangling": 26,
    "repealed_article": 3,
    "collection_footnote_not_single": 3,
    "fetched_at": "2026-12-13T11:01:06.891104+00:00",
    "complete": true,
-   "findings": 103
+   "findings": 102
   },
   "NW": {
    "acts": 401,
@@ -11650,23 +11650,6 @@
    "detail": "RSN 416.634.1 is not in the NE collection in force",
    "clause": "; désireux d'instaurer sur la HES-SO créée par concordat intercantonal, du 9 janvier 1997",
    "link": "https://rsn.ne.ch/DATA/program/books/rsne/htm/416.634.200.htm",
-   "version_id": null
-  },
-  {
-   "id": "CT-21b7fde362",
-   "kind": "cantonalOwnRefToMissingAct",
-   "canton": "NE",
-   "sn": "418.10",
-   "act_title": "Loi sur les aides à la formation",
-   "site": "NE 418.10 Art. 38 al. 2",
-   "unit": "Art. 38 al. 2",
-   "transitional": true,
-   "target_sr": "418.11",
-   "target": "RSN 418.11",
-   "target_title": "",
-   "detail": "RSN 418.11 is not in the NE collection in force",
-   "clause": ", et le terme \"loi sur les bourses d'études et d'apprentissage\" aux articles 2, lettre b, 4, alinéa 1, et 7 du décret sur le fonds pour l'encouragement des études et de la formation professionnelle, du 3 février 1993",
-   "link": "https://rsn.ne.ch/DATA/program/books/rsne/htm/418.10.htm",
    "version_id": null
   },
   {

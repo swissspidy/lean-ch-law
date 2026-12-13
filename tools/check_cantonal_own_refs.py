@@ -79,7 +79,7 @@ AMENDING_PROVISION_RE = re.compile(
     r"\bAufhebung\s+(?:bisherigen|des\s+bisherigen|von)\b|\b(?:Änderung|Aufhebung)\s+(?:bisherigen\s+)?(?:Rechts|anderer\s+(?:Erlasse|Gesetze)|von\s+Erlassen)\b|"
     r"^\s*Änderung\s+(?:des|der|von)\b|"
     r"\b(?:est|sont)\s+(?:modifiée?s?|abrogée?s?|complétée?s?)\b|\bmodifiée?s?\s+comme\s+suit\b|\babrogation\b|"
-    r"\b(?:est|sont)\s+remplacée?s?\s+par\b|\b(?:[Ll]a\s+présente\s+(?:loi|ordonnance)|[Ll]e\s+présent\s+(?:décret|arrêté|règlement))\s+abroge\b|"
+    r"\b(?:[Ee]st|[Ss]ont)\s+remplacée?s?\s+par\b|\b(?:[Ll]a\s+présente\s+(?:loi|ordonnance)|[Ll]e\s+présent\s+(?:décret|arrêté|règlement))\s+abroge\b|"
     r"\b(?:è|sono)\s+(?:modificat[oaie]|abrogat[oaie])\b")
 # the footnoted words name a federal code: VD comments link 'CPP' to the cantonal law implementing it
 FEDERAL_CODE_TAIL_RE = re.compile(
