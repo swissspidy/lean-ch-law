@@ -530,7 +530,7 @@ def test_t3_top_broken_targets_consistent_with_faults_json(summary_data, faults_
 def test_t3_readme_and_summary_and_future_counts_synchronized(
     readme_text, summary_data, future_amendments, featured_data
 ):
-    """F16 x F18: README.md key corpus numbers (acts with XML / 2,130 / 214 upcoming / showcase count) match live JSONs."""
+    """F16 x F18: README.md key corpus numbers (acts with XML / 2,130 / upcoming count / showcase count) match live JSONs."""
     assert summary_data is not None and future_amendments is not None
     acts = summary_data["acts_de"]
     assert f"{acts:,}" in readme_text or str(acts) in readme_text
