@@ -116,21 +116,21 @@ def lintBillRefs (ops : List BillOp) (arts : List Art) (refs : List BillRef) :
   let allRefs := applyBillRefs ops refs
   let findArt (sr part num : String) (lang : Lang) :=
     after.find? (fun a => a.sr == sr && a.part == part && a.num == num && a.lang == lang)
-  -- 1. Check duplicate subdivisions created by addSub (only when parsedSubs = true)
+  -- 1. Check duplicate subdivisions created by addSub (only when inForce and parsedSubs = true)
   let dupFaults := after.foldl (fun acc a =>
-    if !a.parsedSubs then acc
+    if a.status != .inForce || !a.parsedSubs then acc
     else
       let dups := a.subs.foldl (fun dacc (p, _) =>
         if p != "" && a.count p >= 2 && !dacc.any (fun x => x == p) then dacc ++ [p] else dacc
       ) []
       acc ++ dups.map (fun p => (.duplicateDesignation, s!"{fmtArtKey a.sr a.part a.num} ({p})"))
   ) []
-  -- 2. Check duplicate articles created by insertArt (within the same language)
-  let artCounts := after.foldl (fun acc a =>
+  -- 2. Check duplicate articles created by insertArt (within the same language; dedup per (lang, key))
+  let artCounts := (after.foldl (fun acc a =>
     let c := (after.filter (fun b => b.sr == a.sr && b.part == a.part && b.num == a.num && b.lang == a.lang)).length
     let key := fmtArtKey a.sr a.part a.num
-    if c >= 2 && !acc.any (fun x => x.2 == key) then acc ++ [(.duplicateDesignation, key)] else acc
-  ) []
+    if c >= 2 && !acc.any (fun x => x.1 == a.lang && x.2 == key) then acc ++ [(a.lang, key)] else acc
+  ) []).map (fun (_, key) => (.duplicateDesignation, key))
   -- 3. Check every existing or added cross-reference
   let refFaults := allRefs.foldl (fun acc r =>
     match findArt r.srcSr r.srcPart r.srcArt r.lang with
@@ -143,9 +143,10 @@ def lintBillRefs (ops : List BillOp) (arts : List Art) (refs : List BillRef) :
         | some da =>
           if da.status.isInactive then
             acc ++ [(.refToInactive, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> repealed {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
-          else if da.parsedSubs && !da.has r.dstPath then
+          else if da.status == .inForce && da.parsedSubs && isCanonicalSubPath r.dstPath && !da.has r.dstPath then
             acc ++ [(.danglingRef, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> missing {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
-          else if da.parsedSubs && da.isInactive r.dstPath && !da.live r.dstPath then
+          else if da.parsedSubs && da.isInactive r.dstPath && !da.live r.dstPath &&
+                  da.subs.all (fun x => x.1 != r.dstPath || x.2.isInactive) then
             acc ++ [(.refToInactive, s!"{fmtArtKey r.srcSr r.srcPart r.srcArt} ({r.srcPath}) -> repealed {fmtArtKey r.dstSr r.dstPart r.dstArt} ({r.dstPath})")]
           else acc
     | none => acc

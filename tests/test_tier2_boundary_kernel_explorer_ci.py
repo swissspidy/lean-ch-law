@@ -348,9 +348,65 @@ theorem t_sub_rej :
     (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .unknown)]) "1").check = false ∧
     (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .notYetInForce []) "1").check = false ∧
     (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .unknown []) "1").check = false ∧
-    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .repealed), ("1", .inForce)]) "1").check = false := by decide
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .repealed), ("1", .inForce)]) "1").check = false ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .repealed), ("1", .notYetInForce)]) "1").check = false ∧
+    (Evidence.langSubMismatch .de .fr deLive (mkArt .fr .inForce [("1", .repealed), ("1", .unknown)]) "1").check = false := by decide
 """,
         "langArtMismatch and langSubMismatch reject .notYetInForce and .unknown",
+    )
+
+
+def test_t2_lean_fault_and_norm_soundness_hardening():
+    """Fault.lean binds DE-only evidence to .de/.inForce, rejects truncated short quotes and malformed sites; Norm.lean aligns."""
+    assert_lean_proves(
+        """
+import ChLaw.Kernel.Fault
+import ChLaw.Kernel.Norm
+open ChLaw
+def mkArt (l : Lang) (st : Status) (subs : List (String × Status)) : Art :=
+  { id := "SR 100 Art. 1", sr := "100", num := "1", status := st, subs := subs, lang := l, part := "", parsedSubs := true }
+def deLive := mkArt .de .inForce [("1", .inForce), ("3", .inForce)]
+def deRep  := mkArt .de .repealed [("1", .repealed), ("1", .repealed), ("3", .repealed)]
+def frLive := mkArt .fr .inForce [("1", .inForce), ("1", .inForce), ("3", .inForce)]
+def deMix  := mkArt .de .inForce [("1", .repealed), ("1", .notYetInForce)]
+theorem t_status_and_lang :
+    (Evidence.missingSub deRep "2").check = false ∧
+    (Evidence.missingSub frLive "2").check = false ∧
+    (Evidence.inactiveSub (mkArt .fr .repealed []) "").check = false ∧
+    (Evidence.inactiveSub deMix "1").check = false ∧
+    (Evidence.duplicate deRep "1").check = false ∧
+    (Evidence.duplicate frLive "1").check = false ∧
+    (Evidence.gap deRep "1" "2" "3").check = false ∧
+    (Evidence.gap frLive "1" "2" "3").check = false ∧
+    (Evidence.parens frLive ['(']).check = false ∧
+    (Evidence.guillemets frLive ['«']).check = false := by decide
+theorem t_site_kind :
+    Fault.siteMatchesKind .brokenIngress "101" "SR 101 Ingress" = true ∧
+    Fault.siteMatchesKind .brokenIngress "101" "SR 101 Ingress bogus" = false ∧
+    Fault.siteMatchesKind .danglingRef "200" "SR 200 Art. " = false ∧
+    Fault.siteMatchesKind .danglingRef "200" "SR 200 Art.  1" = false ∧
+    Fault.siteMatchesKind .danglingRef "200" "SR 200 Art. 1" = true := by decide
+theorem t_quote_trunc :
+    (Evidence.parens deLive ['a', '(']).matchesQuote "a" = false ∧
+    (Evidence.parens deLive ['a', '(']).matchesQuote "a(" = true ∧
+    matchesTruncatedQuote ['a', 'b', 'c'] ['a', 'b', 'c', 'd'] 3 = true ∧
+    matchesTruncatedQuote ['a', 'b'] ['a', 'b', 'c', 'd'] 3 = false ∧
+    matchesTruncatedQuote ['a', 'b', 'c', 'd'] ['a', 'b', 'c', 'd'] 3 = false := by decide
+def aSrc : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [], lang := .de, part := "", parsedSubs := true }
+def aDst : Art := { id := "SR 100 Art. 2", sr := "100", num := "2", status := .inForce, subs := [("1", .repealed), ("1", .notYetInForce)], lang := .de, part := "", parsedSubs := true }
+def aPend : Art := { id := "SR 100 Art. 3", sr := "100", num := "3", status := .notYetInForce, subs := [], lang := .de, part := "", parsedSubs := true }
+def a1fr : Art := { id := "SR 100 Art. 1", sr := "100", num := "1", status := .inForce, subs := [], lang := .fr, part := "", parsedSubs := true }
+theorem t_norm :
+    -- Non-canonical dstPath, pending article, and mixed repealed+notYetInForce sub are not flagged.
+    (lintBillRefs [] [aSrc, aDst, aPend] [
+      { srcSr := "100", srcArt := "1", srcPath := "", dstSr := "100", dstArt := "2", dstPath := "01", lang := .de },
+      { srcSr := "100", srcArt := "1", srcPath := "", dstSr := "100", dstArt := "2", dstPath := "1", lang := .de },
+      { srcSr := "100", srcArt := "1", srcPath := "", dstSr := "100", dstArt := "3", dstPath := "1", lang := .de }
+    ]).filter (fun x => x.1 != .duplicateDesignation) = [] ∧
+    -- Duplicate articles in both DE and FR are both reported (not collapsed by omitting lang).
+    (lintBillRefs [] [aSrc, aSrc, a1fr, a1fr] []).length = 2 := by decide
+""",
+        "Fault.lean and Norm.lean soundness hardening",
     )
 
 

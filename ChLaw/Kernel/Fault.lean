@@ -305,22 +305,29 @@ inductive Evidence where
   deriving DecidableEq, Repr, Inhabited
 
 /-- Whether subdivision `p` is definitively absent or repealed/vacant in `a`, excluding articles
-or subdivisions whose status is `.notYetInForce` or `.unknown`. -/
+or subdivisions whose status is `.notYetInForce` or `.unknown` (including mixed duplicate entries
+such as `[("1", .repealed), ("1", .notYetInForce)]`). -/
 def subAbsentOrInactive (a : Art) (p : String) : Bool :=
-  (a.status == .inForce || a.status.isInactive) && (!a.has p || a.isInactive p) && !a.live p
+  (a.status == .inForce || a.status.isInactive) &&
+  (!a.has p || a.subs.all (fun x => x.1 != p || x.2.isInactive))
 
 /-- Kernel-decidable proof checker. Returns `false` for non-structural evidence (`mechanical`,
 `reading`, `langRefMismatch`, `langNumMismatch`) so only genuine structural proofs pass `Fault.all_ok`. -/
 def Evidence.check : Evidence → Bool
-  | .missingSub a p => a.parsedSubs && (p != "") && isCanonicalSubPath p && !a.has p
-  | .inactiveSub a p => (p == "" || a.parsedSubs) && a.isInactive p && !a.live p
+  | .missingSub a p =>
+      a.lang == .de && a.status == .inForce && a.parsedSubs && (p != "") && isCanonicalSubPath p && !a.has p
+  | .inactiveSub a p =>
+      a.lang == .de && (p == "" || a.parsedSubs) && a.isInactive p && !a.live p &&
+      (p == "" || a.subs.all (fun x => x.1 != p || x.2.isInactive))
   | .missingArt num idx => (num != "") && idx.lacks num
   | .repealedSr sr cat => (sr != "") && cat.isRepealed sr
   | .missingSr sr cat => (sr != "") && cat.lacks sr
-  | .duplicate a p => a.parsedSubs && (p != "") && a.count p >= 2
-  | .gap a b s af => a.parsedSubs && isGapSuccessor b s af && a.has b && a.has af && !a.has s
-  | .parens a cs => a.status == .inForce && parensUnbalanced cs
-  | .guillemets a cs => a.status == .inForce && guillemetsUnbalanced cs
+  | .duplicate a p =>
+      a.lang == .de && a.status == .inForce && a.parsedSubs && (p != "") && a.count p >= 2
+  | .gap a b s af =>
+      a.lang == .de && a.status == .inForce && a.parsedSubs && isGapSuccessor b s af && a.has b && a.has af && !a.has s
+  | .parens a cs => a.lang == .de && a.status == .inForce && parensUnbalanced cs
+  | .guillemets a cs => a.lang == .de && a.status == .inForce && guillemetsUnbalanced cs
   | .langArtMismatch l1 l2 a1 a2 =>
       l1 != l2 && a1.lang == l1 && a2.lang == l2 &&
       a1.sr == a2.sr && a1.part == a2.part && a1.num == a2.num &&
@@ -377,21 +384,33 @@ def Evidence.matchesSite (ev : Evidence) (sr dstSr site : String) : Bool :=
     | .langSubMismatch _ _ a1 a2 p => dstSr == sr && a1.sr == sr && a2.sr == sr && siteMatchesArtSub sr a1.part a1.num p site
     | _ => false
 
-/-- Bind punctuation quotes (`Fault.quote`) to the actual character stream checked by `.parens`
-and `.guillemets` so the quote cannot be forged independently of `chars`. -/
+/-- Check that `qs` equals `cs.take cap` without scanning `cs` past `cap` (structural recursion on `qs`
+for fast kernel reduction by `decide`). -/
+def matchesTruncatedQuote : List Char → List Char → Nat → Bool
+  | [], [], _ => true
+  | [], _ :: _, rem => rem == 0
+  | _ :: _, [], _ => false
+  | q :: qs, c :: cs, rem => rem != 0 && q == c && matchesTruncatedQuote qs cs (rem - 1)
+
+/-- Bind punctuation quotes (`Fault.quote`) to the exact 200-character prefix (or full string when
+shorter) of the character stream checked by `.parens` and `.guillemets`, matching `emit_lean.py`. -/
 def Evidence.matchesQuote : Evidence → String → Bool
-  | .parens _ cs, q => (q != "") && listHasPrefix q.toList cs
-  | .guillemets _ cs, q => (q != "") && listHasPrefix q.toList cs
+  | .parens _ cs, q => (q != "") && matchesTruncatedQuote q.toList cs 200
+  | .guillemets _ cs, q => (q != "") && matchesTruncatedQuote q.toList cs 200
   | _, _ => true
 
-/-- Bind `Fault.site` format to `Fault.kind`: `.brokenIngress` requires `"SR <sr> Ingress"`,
-all other proved faults require `"SR <sr> Art. "`. -/
+/-- Bind `Fault.site` format to `Fault.kind`: `.brokenIngress` requires exact `"SR <sr> Ingress"`,
+all other proved faults require `"SR <sr> Art. "` followed by a non-space character. -/
 def Fault.siteMatchesKind (kind : FaultKind) (sr site : String) : Bool :=
   match kind with
   | .brokenIngress =>
-      site == "SR " ++ sr ++ " Ingress" || listHasPrefix ("SR " ++ sr ++ " Ingress ").toList site.toList
+      site == "SR " ++ sr ++ " Ingress"
   | _ =>
-      listHasPrefix ("SR " ++ sr ++ " Art. ").toList site.toList
+      let pref := ("SR " ++ sr ++ " Art. ").toList
+      let s := site.toList
+      listHasPrefix pref s && match s.drop pref.length with
+        | c :: _ => c != ' '
+        | [] => false
 
 def Evidence.isProved : Evidence → Bool
   | .langRefMismatch _ _ _ _ | .langNumMismatch _ _ _ _ | .mechanical _ | .reading _ => false
@@ -402,8 +421,13 @@ theorem Evidence.check_imp_isProved {ev : Evidence} (h : ev.check = true) : ev.i
 
 /-- Semantic proposition established by a valid kernel-checked `Evidence` certificate. -/
 def Evidence.Holds : Evidence → Prop
-  | .missingSub a p => a.parsedSubs = true ∧ p ≠ "" ∧ isCanonicalSubPath p = true ∧ a.has p = false
-  | .inactiveSub a p => (p = "" ∨ a.parsedSubs = true) ∧ a.has p = true ∧ a.isInactive p = true ∧ a.live p = false
+  | .missingSub a p =>
+      a.lang = .de ∧ a.status = .inForce ∧ a.parsedSubs = true ∧ p ≠ "" ∧
+      isCanonicalSubPath p = true ∧ a.has p = false
+  | .inactiveSub a p =>
+      a.lang = .de ∧ (p = "" ∨ a.parsedSubs = true) ∧ a.has p = true ∧
+      a.isInactive p = true ∧ a.live p = false ∧
+      (p = "" ∨ a.subs.all (fun x => x.1 != p || x.2.isInactive) = true)
   | .missingArt num idx => num ≠ "" ∧ isCanonicalArtNum num = true ∧ num ∉ idx.articles
   | .repealedSr sr cat =>
       sr ≠ "" ∧ isCanonicalSr sr = true ∧ cat.bucket ≠ "" ∧ srBucket sr = cat.bucket ∧
@@ -411,12 +435,13 @@ def Evidence.Holds : Evidence → Prop
   | .missingSr sr cat =>
       sr ≠ "" ∧ isCanonicalSr sr = true ∧ cat.bucket ≠ "" ∧ srBucket sr = cat.bucket ∧
       sr ∉ cat.active ∧ sr ∉ cat.otherKnown ∧ sr ∉ cat.repealed
-  | .duplicate a p => a.parsedSubs = true ∧ p ≠ "" ∧ a.count p ≥ 2
+  | .duplicate a p =>
+      a.lang = .de ∧ a.status = .inForce ∧ a.parsedSubs = true ∧ p ≠ "" ∧ a.count p ≥ 2
   | .gap a b s af =>
-      a.parsedSubs = true ∧ isGapSuccessor b s af = true ∧
+      a.lang = .de ∧ a.status = .inForce ∧ a.parsedSubs = true ∧ isGapSuccessor b s af = true ∧
       a.has b = true ∧ a.has af = true ∧ a.has s = false
-  | .parens a cs => a.status = .inForce ∧ parensUnbalanced cs = true
-  | .guillemets a cs => a.status = .inForce ∧ guillemetsUnbalanced cs = true
+  | .parens a cs => a.lang = .de ∧ a.status = .inForce ∧ parensUnbalanced cs = true
+  | .guillemets a cs => a.lang = .de ∧ a.status = .inForce ∧ guillemetsUnbalanced cs = true
   | .langArtMismatch l1 l2 a1 a2 =>
       l1 ≠ l2 ∧ a1.lang = l1 ∧ a2.lang = l2 ∧
       a1.sr = a2.sr ∧ a1.part = a2.part ∧ a1.num = a2.num ∧
@@ -434,11 +459,11 @@ def Evidence.Holds : Evidence → Prop
 theorem Evidence.check_sound {ev : Evidence} (h : ev.check = true) : ev.Holds := by
   cases ev with
   | missingSub a p =>
-    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true', bne_iff_ne] at h ⊢
-    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true', bne_iff_ne, beq_iff_eq] at h ⊢
+    exact ⟨h.1.1.1.1.1, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
   | inactiveSub a p =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', beq_iff_eq] at h ⊢
-    exact ⟨h.1.1, Art.isInactive_has h.1.2, h.1.2, h.2⟩
+    exact ⟨h.1.1.1.1, h.1.1.1.2, Art.isInactive_has h.1.1.2, h.1.1.2, h.1.2, h.2⟩
   | missingArt num idx =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne] at h ⊢
     obtain ⟨hcan, hnotmem⟩ := ActIndex.lacks_sound h.2
@@ -452,17 +477,17 @@ theorem Evidence.check_sound {ev : Evidence} (h : ev.check = true) : ev.Holds :=
     obtain ⟨hcan, hb1, hb2, ha, ho, hr⟩ := SrCatalog.lacks_sound h.2
     exact ⟨h.1, hcan, hb1, hb2, ha, ho, hr⟩
   | duplicate a p =>
-    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] at h ⊢
-    exact ⟨h.1.1, h.1.2, h.2⟩
-  | gap a b s af =>
-    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true'] at h ⊢
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, bne_iff_ne, beq_iff_eq, decide_eq_true_eq] at h ⊢
     exact ⟨h.1.1.1.1, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
+  | gap a b s af =>
+    simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq] at h ⊢
+    exact ⟨h.1.1.1.1.1.1, h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
   | parens a cs =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, beq_iff_eq] at h ⊢
-    exact h
+    exact ⟨h.1.1, h.1.2, h.2⟩
   | guillemets a cs =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, beq_iff_eq] at h ⊢
-    exact h
+    exact ⟨h.1.1, h.1.2, h.2⟩
   | langArtMismatch l1 l2 a1 a2 =>
     simp only [Evidence.check, Evidence.Holds, Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, beq_iff_eq] at h ⊢
     exact ⟨h.1.1.1.1.1.1, h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2, h.2⟩
