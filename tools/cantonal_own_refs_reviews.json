@@ -7177,13 +7177,13 @@
   ]
  },
  {
-  "id": "CT-698abb8289",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-5408aeaefc",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "JU 161.1 Art. 111 al. 1",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Art. 111 al. 1 reserves 'l'article 58, alinéa 1, de la loi sur les communes' (RSJU 190.11). LCom art. 57 to 60 were repealed by the law of 9 December 2015 (in force 1 March 2016) and appear only as 'Art. 57 à 60' with that note. The operative rule on the right of appeal reserves a repealed article.",
+  "note": "Art. 111 al. 1 reserves 'l'article 58, alinéa 1, de la loi sur les communes' (RSJU 190.11). LCom art. 57 to 60 were repealed by the law of 9 December 2015 (in force 1 March 2016) and appear only as 'Art. 57 à 60' with that note. The operative rule on the right of appeal reserves a repealed article. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8113,13 +8113,13 @@
   ]
  },
  {
-  "id": "CT-0a7bceaa5c",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-a5ebf6cb69",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "JU 186.1 Art. 5 al. 2",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "Art. 5 al. 2 grants allowances to members of 'la commission spécialisée au sens de l'article 33' of the LiCPP (RSJU 321.1). LiCPP art. 31 to 35 were repealed by art. 46 of the law of 2 October 2013 on the execution of sentences (RSJU 341.1). The operative provision defines its beneficiaries by a repealed article.",
+  "note": "Art. 5 al. 2 grants allowances to members of 'la commission spécialisée au sens de l'article 33' of the LiCPP (RSJU 321.1). LiCPP art. 31 to 35 were repealed by art. 46 of the law of 2 October 2013 on the execution of sentences (RSJU 341.1). The operative provision defines its beneficiaries by a repealed article. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8455,13 +8455,13 @@
   ]
  },
  {
-  "id": "CT-e0208937fd",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-23ee67585c",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "JU 349.12 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The Ingress cites LiCPP art. 57 (RSJU 321.1); LiCPP art. 56 and 57 were repealed by art. 46 of the law of 2 October 2013 on the execution of sentences (RSJU 341.1). Stale Ingress basis.",
+  "note": "The Ingress cites LiCPP art. 57 (RSJU 321.1); LiCPP art. 56 and 57 were repealed by art. 46 of the law of 2 October 2013 on the execution of sentences (RSJU 341.1). Stale Ingress basis. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8473,13 +8473,13 @@
   ]
  },
  {
-  "id": "CT-26e0659494",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-1778717cea",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "JU 410.111.4 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 57 of the ordonnance scolaire of 29 June 1993 (RSJU 410.111). That article is repealed in the current text (art. 56 to 61 repealed by art. 74 of the ordinance of 30 April 2024 on special education, RSJU 410.114). Stale Ingress basis.",
+  "note": "The Ingress cites art. 61 of the ordonnance scolaire of 29 June 1993 (RSJU 410.111). That article is repealed in the current text (art. 56 to 61 repealed by art. 74 of the ordinance of 30 April 2024 on special education, RSJU 410.114). Stale Ingress basis. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8491,13 +8491,13 @@
   ]
  },
  {
-  "id": "CT-3e4842a200",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-d0e178a3bb",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "JU 410.111.4 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 58 of the ordonnance scolaire of 29 June 1993 (RSJU 410.111). That article is repealed in the current text (art. 56 to 61 repealed by art. 74 of the ordinance of 30 April 2024 on special education, RSJU 410.114). Stale Ingress basis.",
+  "note": "The Ingress cites art. 57 of the ordonnance scolaire of 29 June 1993 (RSJU 410.111). That article is repealed in the current text (art. 56 to 61 repealed by art. 74 of the ordinance of 30 April 2024 on special education, RSJU 410.114). Stale Ingress basis. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -8509,13 +8509,13 @@
   ]
  },
  {
-  "id": "CT-fa26d9f350",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-e38966b555",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "JU 410.111.4 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The Ingress cites art. 61 of the ordonnance scolaire of 29 June 1993 (RSJU 410.111). That article is repealed in the current text (art. 56 to 61 repealed by art. 74 of the ordinance of 30 April 2024 on special education, RSJU 410.114). Stale Ingress basis.",
+  "note": "The Ingress cites art. 58 of the ordonnance scolaire of 29 June 1993 (RSJU 410.111). That article is repealed in the current text (art. 56 to 61 repealed by art. 74 of the ordinance of 30 April 2024 on special education, RSJU 410.114). Stale Ingress basis. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -9776,13 +9776,31 @@
   ]
  },
  {
-  "id": "CT-3d2c2940a9",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-5eba19de95",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "LU 135 Art. 70 Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "LU",
+    "sn": "135",
+    "unit": "Art. 70 Abs. 1",
+    "text": "3 wiedergegebenen §§ 65 bis 67 und 70 bis 72c der Verordnung über die Luzerner Pensionskasse vom 11. Mai 1999"
+   }
+  ]
+ },
+ {
+  "id": "CT-672d40a6f1",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "LU 135 Art. 70 Abs. 1",
+  "verdict": "not_an_error",
+  "significance": null,
+  "fixed_in_newer_version": false,
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -9800,25 +9818,7 @@
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the LexWork parser now keeps the article's '…' placeholder, so this is reported as a repealed article rather than a missing one.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "LU",
-    "sn": "135",
-    "unit": "Art. 70 Abs. 1",
-    "text": "3 wiedergegebenen §§ 65 bis 67 und 70 bis 72c der Verordnung über die Luzerner Pensionskasse vom 11. Mai 1999"
-   }
-  ]
- },
- {
-  "id": "CT-ede48727f5",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "LU 135 Art. 70 Abs. 1",
-  "verdict": "not_an_error",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -10164,13 +10164,13 @@
   ]
  },
  {
-  "id": "CT-2175374aba",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-1ea58e76b0",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "LU 51 § 81a Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -10200,13 +10200,13 @@
   ]
  },
  {
-  "id": "CT-d25cee51d0",
+  "id": "CT-c86ce3214c",
   "kind": "cantonalOwnRefToRepealed",
   "site": "LU 51 § 81a Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the LexWork parser now keeps the article's '…' placeholder, so this is reported as a repealed article rather than a missing one.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -10218,13 +10218,13 @@
   ]
  },
  {
-  "id": "CT-e7eb29f993",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-d25cee51d0",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "LU 51 § 81a Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -11456,31 +11456,6 @@
   ]
  },
  {
-  "id": "CT-f317b9098b",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 152.550 Art. 5",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Annex II of the LCPFPub: 'La loi concernant les mesures de prévoyance en faveur des magistrats de l'ordre judiciaire, du 20 mars 1990, est modifiée comme suit'. Spent amending provision; the parser also merged the annex and table of contents into the unit 'Art. 5', so the filter saw it as part of Art. 5.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "152.550",
-    "unit": "Art. 5",
-    "text": "La loi concernant les mesures de prévoyance en faveur des magistrats de l'ordre judiciaire, du 20 mars 1990"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "152.550",
-    "unit": "footnote:ftn51",
-    "text": "RSN 162.612"
-   }
-  ]
- },
- {
   "id": "CT-2ed04d9fff",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 162.104 Art. 31",
@@ -12152,31 +12127,6 @@
     "sn": "561.160",
     "unit": "footnote:ftn2",
     "text": "RSN 560.160.0"
-   }
-  ]
- },
- {
-  "id": "CT-8109b492ef",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "NE 601.3 Art. 27 al. 3",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Annex 'Modification du droit en vigueur': 'Le terme \"inspection des finances\" est remplacé par celui de \"contrôle cantonal des finances\" dans les textes suivants: a) article 33, alinéa 2, de la loi sur la viticulture'. A spent amending provision; the filter does not know 'est remplacé ... dans les textes suivants'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "601.3",
-    "unit": "Art. 27 al. 3",
-    "text": "t remplacé par celui de \"contrôle cantonal des finances\" dans les textes suivants: a) article 33, alinéa 2, de la loi sur la viticulture (LVit), du 30 juin 1976"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "601.3",
-    "unit": "footnote:ftn41",
-    "text": "RSN 916.120"
    }
   ]
  },
@@ -13406,31 +13356,6 @@
   ]
  },
  {
-  "id": "CT-3799addcf4",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 910.10 Art. 62 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Amending provision (Art. 62 al. 2 lists acts in which 'l'expression «service de ...» est remplacée par ...'). It names each act as it stood when amended and is spent; the amending-provision filter does not catch 'est remplacée par'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "Art. 62 al. 2",
-    "text": "cée par l’expression «service de l'agriculture». 7. Arrêté relatif à l'inventaire annuel des stocks de vins dans les encavages neuchâtelois, du 17 décembre 2003"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "footnote:ftn62",
-    "text": "RSN 916.120.4"
-   }
-  ]
- },
- {
   "id": "CT-4abd809109",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NE 910.10 Art. 62 al. 2",
@@ -13452,131 +13377,6 @@
     "sn": "910.10",
     "unit": "footnote:ftn60",
     "text": "RSN 916.120.10"
-   }
-  ]
- },
- {
-  "id": "CT-5fa792cdf5",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 910.10 Art. 62 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Amending provision (Art. 62 al. 2 lists acts in which 'l'expression «service de ...» est remplacée par ...'). It names each act as it stood when amended and is spent; the amending-provision filter does not catch 'est remplacée par'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "Art. 62 al. 2",
-    "text": "«service de l'agriculture». 10. Arrêté concernant les mesures de lutte contre les campagnols terrestres devenant envahissants ou calamiteux, du 27 novembre 2002"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "footnote:ftn65",
-    "text": "RSN 916.201.1"
-   }
-  ]
- },
- {
-  "id": "CT-813d324b07",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 910.10 Art. 62 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Amending provision (Art. 62 al. 2 lists acts in which 'l'expression «service de ...» est remplacée par ...'). It names each act as it stood when amended and is spent; the amending-provision filter does not catch 'est remplacée par'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "Art. 62 al. 2",
-    "text": ". 12. Barème pour le calcul de l'indemnité due par l'Etat en cas de dommages causés aux cultures et aux pâturages par certaines espèces de gibier, du 5 mai 1997"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "footnote:ftn67",
-    "text": "RSN 922.105"
-   }
-  ]
- },
- {
-  "id": "CT-bae0e8ed47",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 910.10 Art. 62 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Amending provision (Art. 62 al. 2 lists acts in which 'l'expression «service de ...» est remplacée par ...'). It names each act as it stood when amended and is spent; the amending-provision filter does not catch 'est remplacée par'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "Art. 62 al. 2",
-    "text": "'expression «service de la viticulture» est remplacée par l’expression «service de l'agriculture». 6. Arrêté relatif aux règles d'encépagement, du 30 avril 1997"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "footnote:ftn61",
-    "text": "RSN 916.120.3"
-   }
-  ]
- },
- {
-  "id": "CT-c0e9017c92",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 910.10 Art. 62 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Amending provision (Art. 62 al. 2 lists acts in which 'l'expression «service de ...» est remplacée par ...'). It names each act as it stood when amended and is spent; the amending-provision filter does not catch 'est remplacée par'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "Art. 62 al. 2",
-    "text": "ole» est remplacée par l’expression «de l'agriculture». 4. Règlement organique de l'Ecole cantonale des métiers de la terre et de la nature, du 13 décembre 1995"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "footnote:ftn58",
-    "text": "RSN 915.25"
-   }
-  ]
- },
- {
-  "id": "CT-d7c7e694aa",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "NE 910.10 Art. 62 al. 2",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Amending provision (Art. 62 al. 2 lists acts in which 'l'expression «service de ...» est remplacée par ...'). It names each act as it stood when amended and is spent; the amending-provision filter does not catch 'est remplacée par'.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "Art. 62 al. 2",
-    "text": "ion et des affaires vétérinaires». 8. Arrêté sur l'organisation et le fonctionnement d'une commission d'experts en matière de cadastre viticole, du 21 juin 1999"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NE",
-    "sn": "910.10",
-    "unit": "footnote:ftn63",
-    "text": "RSN 916.120.5"
    }
   ]
  },
@@ -14381,31 +14181,6 @@
   ]
  },
  {
-  "id": "CT-50b4047fee",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "NW 421.11 § 15 Abs. 1",
-  "verdict": "confirmed",
-  "significance": "substantive",
-  "fixed_in_newer_version": false,
-  "note": "Earmarked municipal funds are to bear interest 'gemäss Art. 181 Abs. 4 des Gemeindegesetzes'; Art. 181 GemG (NG 171.1) was repealed on 1 January 2010. The operative interest rule refers to a repealed article.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "NW",
-    "sn": "421.11",
-    "unit": "§ 15 Abs. 1",
-    "text": "der Gemeinden betreffend Ersatzbeiträge für Schutzräume sind gemäss Art. 181 Abs. 4 des Gemeindegesetzes"
-   },
-   {
-    "source": "cantonal",
-    "canton": "NW",
-    "sn": "421.11",
-    "unit": "footnote:paragraphtext_content_fn_683355_2_9_c",
-    "text": "NG 171.1"
-   }
-  ]
- },
- {
   "id": "CT-6bc5ff08f1",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "NW 421.11 § 15 Abs. 1",
@@ -14427,6 +14202,31 @@
     "sn": "421.11",
     "unit": "footnote:paragraphtext_content_fn_683355_2_10_c",
     "text": "NG 171.15"
+   }
+  ]
+ },
+ {
+  "id": "CT-a35460db6d",
+  "kind": "cantonalOwnRefToRepealed",
+  "site": "NW 421.11 § 15 Abs. 1",
+  "verdict": "confirmed",
+  "significance": "substantive",
+  "fixed_in_newer_version": false,
+  "note": "Earmarked municipal funds are to bear interest 'gemäss Art. 181 Abs. 4 des Gemeindegesetzes'; Art. 181 GemG (NG 171.1) was repealed on 1 January 2010. The operative interest rule refers to a repealed article. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
+  "quotes": [
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "421.11",
+    "unit": "§ 15 Abs. 1",
+    "text": "der Gemeinden betreffend Ersatzbeiträge für Schutzräume sind gemäss Art. 181 Abs. 4 des Gemeindegesetzes"
+   },
+   {
+    "source": "cantonal",
+    "canton": "NW",
+    "sn": "421.11",
+    "unit": "footnote:paragraphtext_content_fn_683355_2_9_c",
+    "text": "NG 171.1"
    }
   ]
  },
@@ -14531,13 +14331,13 @@
   ]
  },
  {
-  "id": "CT-5fb2eb8ff2",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-bc05b2dfda",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "NW 611.113 Ziff. 1 Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "The decree deliberately applies Art. 118, 121 and 122 'der letzten vor der Änderung vom 29. Mai 2024 geltenden Fassung' of the PBG; citing the earlier version is the point.",
+  "note": "The decree deliberately applies Art. 118, 121 and 122 'der letzten vor der Änderung vom 29. Mai 2024 geltenden Fassung' of the PBG; citing the earlier version is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -14562,7 +14362,7 @@
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "The decree deliberately applies Art. 118, 121 and 122 'der letzten vor der Änderung vom 29. Mai 2024 geltenden Fassung' of the PBG; citing the earlier version is the point. Re-run: the LexWork parser now keeps the article's '…' placeholder, so this is reported as a repealed article rather than a missing one.",
+  "note": "The decree deliberately applies Art. 118, 121 and 122 'der letzten vor der Änderung vom 29. Mai 2024 geltenden Fassung' of the PBG; citing the earlier version is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -15406,13 +15206,13 @@
   ]
  },
  {
-  "id": "CT-48296fabe4",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-67109b3675",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "OW 410.13 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "The Ingress cites Art. 78 of the Bildungsgesetz of 16 March 2006 (GDB 410.1); Art. 78 was repealed with effect from 1 August 2026. Stale Ingress basis.",
+  "note": "The Ingress cites Art. 78 of the Bildungsgesetz of 16 March 2006 (GDB 410.1); Art. 78 was repealed with effect from 1 August 2026. Stale Ingress basis. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -20783,13 +20583,13 @@
   ]
  },
  {
-  "id": "CT-e647c97a26",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-40abc11a74",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "SH 120.100 Art. 6 Abs. 1",
   "verdict": "false_positive",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "'unter Vorbehalt von Art. 36' refers to Art. 36 of the Gemeindegesetz itself (absolute majority in assemblies); the footnote SHR 160.100 belongs to the Wahlgesetz named afterwards. The checker paired the article with the wrong act.",
+  "note": "'unter Vorbehalt von Art. 36' refers to Art. 36 of the Gemeindegesetz itself (absolute majority in assemblies); the footnote SHR 160.100 belongs to the Wahlgesetz named afterwards. The checker paired the article with the wrong act. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -23742,24 +23542,6 @@
   ]
  },
  {
-  "id": "CT-78bf520aa8",
-  "kind": "cantonalOwnRefToMissingAct",
-  "site": "SZ 144.111 § 62 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "This unit belongs to the act's list of amendments to other acts ('Änderung bisherigen Rechts'). The footnote SRSZ 681.111 identifies an act that was amended then and has since been repealed. An amending provision correctly names the act it amended; our filter for amending provisions missed it.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SZ",
-    "sn": "144.111",
-    "unit": "§ 62 Abs. 1",
-    "text": "betreffend den Vollzug der Bundesgesetzgebung über Turnen und Sport vom 4. August 1975"
-   }
-  ]
- },
- {
   "id": "CT-3bbc374056",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "SZ 145.111 § 79 Abs. 2",
@@ -24642,13 +24424,13 @@
   ]
  },
  {
-  "id": "CT-568e124429",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-771cfe5d7e",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "TG 187.172 § 7a Abs. 1",
   "verdict": "confirmed",
   "significance": "substantive",
   "fixed_in_newer_version": false,
-  "note": "The provision assigns the assessment of building grants to the commission 'gemäss § 8 Abs. 3' of the Synod ordinance RB 187.171. The source shows §§ 5–8 as '…', repealed with effect from 1 January 2024, so the commission's basis is gone. The operative rule points to a repealed provision.",
+  "note": "The provision assigns the assessment of building grants to the commission 'gemäss § 8 Abs. 3' of the Synod ordinance RB 187.171. The source shows §§ 5–8 as '…', repealed with effect from 1 January 2024, so the commission's basis is gone. The operative rule points to a repealed provision. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -24984,13 +24766,13 @@
   ]
  },
  {
-  "id": "CT-d6c819f2ca",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-ea171271f5",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "TG 910.1 § 21 Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional rule that transfers the former fund for cockchafer-grub damage under § 28 of the Gesetz über Flur und Garten into the plant-protection fund. It names the old provision, since repealed, on purpose.",
+  "note": "Transitional rule that transfers the former fund for cockchafer-grub damage under § 28 of the Gesetz über Flur und Garten into the plant-protection fund. It names the old provision, since repealed, on purpose. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -30293,24 +30075,6 @@
     "sn": "722.21",
     "unit": "§ 23 Abs. 1",
     "text": "Die Durchführung von Landumlegungen im Sinne des § 9 des Einführungsgesetzes zum Nationalstrassengesetz"
-   }
-  ]
- },
- {
-  "id": "CT-07c3b840a6",
-  "kind": "cantonalOwnDanglingRef",
-  "site": "ZH 781.2 § 1",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The procedure follows §§ 37–45 of the Abtretungsgesetz (LS 781). §§ 43–45 were repealed by the Verwaltungsrechtspflegegesetz of 8 June 1997 (in force since 1998), so the end of the range is stale; §§ 37–42 remain.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "ZH",
-    "sn": "781.2",
-    "unit": "§ 1",
-    "text": "richtet sich nach den §§ 37–45 des Gesetzes betreffend die Abtretung von Privatrechten (Abtretungsgesetz)"
    }
   ]
  },

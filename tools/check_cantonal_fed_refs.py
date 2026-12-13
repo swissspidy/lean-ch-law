@@ -571,12 +571,13 @@ def header_year(act: dict, g: Grammar = DE) -> int | None:
     if not m:
         return None
     head = FN_RE.sub("", ingress[:m.start()])
-    dates = act_dates(head, g)
-    if dates:
-        return dates[-1][1][0]
-    # NE prints the date before the title: '701.05 27 juin 1990 Décret concernant …'
+    # NE prints the date before the title ('701.05 27 juin 2007 Loi d'introduction à la loi fédérale du 18 mars
+    # 1994'): that leading date is the act's own, whatever the title dates after it
     bare = re.match(rf"^\s*[\d.]*\s*\d{{1,2}}(?:er|\.)?\s*(?:{'|'.join(g.months)})\s+(\d{{4}})\b", head)
-    return int(bare.group(1)) if bare else None
+    if bare:
+        return int(bare.group(1))
+    dates = act_dates(head, g)
+    return dates[-1][1][0] if dates else None
 
 
 class FederalModel:
@@ -796,14 +797,15 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                         continue  # 'Verordnung vom … zum … Abkommen vom …', '… modifiée par la loi du …'
                     dates.append(d)
             fed_date = fed.act_date(sr) if hasattr(fed, "act_date") else title_date(fed.title(sr))
+            date_ctx = tail[dates[-1][0]:] if dates else ""
             if not dates and note and hasattr(fed, "note_date"):
                 nd = fed.note_date(note, g)  # 'Loi du 25.11.1987 sur l'état civil (BLV 211.11)'
                 if nd:
-                    dates = [(len(tail), nd)]
+                    dates, date_ctx = [(len(tail), nd)], note  # 'Loi du 29.6.1995 / 25.6.1996 …': both dates
             if dates and fed_date and dates[-1][1] != fed_date and dates[-1][1] == getattr(fed, "entry_date", lambda _: None)(sr):
                 stats["entry_into_force_date"] += 1  # 'VMob vom 1. Januar 2018': dated by its entry into force
             elif dates and fed_date and dates[-1][1] != fed_date and \
-                    getattr(fed, "date_differs", lambda _sr, _d, _t: True)(sr, dates[-1][1], tail[dates[-1][0]:]):
+                    getattr(fed, "date_differs", lambda _sr, _d, _t: True)(sr, dates[-1][1], date_ctx):
                 cited = "%02d.%02d.%04d" % dates[-1][1][::-1]
                 have = "%02d.%02d.%04d" % fed_date[::-1]
                 stats["predecessor"] += 1

@@ -943,6 +943,10 @@ def test_header_year_for_acts_without_decision_date():
     assert cf.header_year(act, cf.FR) == 1990
     act = _plain_act([("Ingress", "Loi sur l'hôtellerie du 18 mars 1998 Le Parlement de la République et Canton du Jura, vu …")], {})
     assert cf.header_year(act, cf.FR) == 1998
+    # the leading date is the act's own, not the federal act's in its title
+    act = _plain_act([("Ingress", "701.05 27 juin 2007 Loi d'introduction à la loi fédérale du 18 mars 1994 "
+                                  "Le Grand Conseil de la République et Canton de Neuchâtel, vu …")], {})
+    assert cf.header_year(act, cf.FR) == 2007
     assert cf.header_year(_plain_act([("Art. 1", "Texte.")], {}), cf.FR) is None
 
 

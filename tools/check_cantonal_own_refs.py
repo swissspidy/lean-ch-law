@@ -132,6 +132,8 @@ def own_grammar(g: cf.Grammar) -> cf.Grammar:
     if g is cf.DE:
         other = other.replace(r"\bArt(?:ikel|\.)|§|", r"\bArt(?:ikel|\.)|", 1)  # '§ 5 und § 7' joins like 'Art.'
     repl["other_instrument_re"] = re.compile(other)
+    if g is cf.DE:
+        repl["note_article_re"] = re.compile(r"^(?:Art(?:ikel[ns]?|\.)|Artt\.|§§?)")  # 'SG 640.100, § 14'
     repl["cantonal_date_re"] = re.compile(r"(?!)")
     repl["nested_date_re"] = re.compile(f"(?:{g.nested_date_re.pattern})|(?:{FEDERAL_IN_TITLE_RE.pattern})")
     return dataclasses.replace(g, **repl)
@@ -143,6 +145,9 @@ OWN_GRAMMARS = {k: own_grammar(g) for k, g in cf.GRAMMARS.items()}
 STAT_NAMES = {"sr_footnotes": "collection_footnotes", "sr_footnote_not_single": "collection_footnote_not_single",
               "unknown_sr": "missing_act", "sr_chapter": "collection_chapter", "no_federal_text": "no_target_text",
               "inactive": "repealed_article"}
+
+
+RANGE_SITE_RE = re.compile(r"^(?:Art\.|§)\s*(\d+)\s*[–-]\s*(\d+)(?![\d.])")
 
 
 def article_key(site: str) -> str | None:
@@ -163,9 +168,12 @@ class CantonalModel:
         self.acts = acts
         self.status = {sn: "inForce" for sn in acts}
         # systematic chapters ('151' in sGS 151.2): a footnote may name a whole field of law
-        self.chapters = {k[:i] for k in self.status for i in range(1, len(k)) if k[i - 1] != "."} - set(self.status)
+        # ('151', '15'), not '151.2' because 151.21 is in force: a dotted number names an act
+        self.chapters = {k[:i] for k in self.status for i in range(1, len(k))
+                         if k[i - 1] != "." and "." not in k[:i]} - set(self.status)
         prefix, num = COLLECTIONS[canton]
         self.prefix = prefix
+        self.num = num
         self.fn_re = re.compile(rf"^\s*(?:{prefix})\s*({num})(?![\w/])\.?\s*(.*)$", re.S)
         self.any_re = re.compile(rf"(?<![\w])(?:{prefix})\s*({num})(?![\w/])")
         self.vd_re = re.compile(rf"\(\s*(?:{prefix})\s*({num})\s*\)\s*\.?\s*$")
@@ -194,7 +202,10 @@ class CantonalModel:
         next to the canton's accession: cantons cite acts by any of these)."""
         a = self.acts.get(sn) or {}
         out = {d for d in [self.act_date(sn)] if d}
-        out |= all_dates(a.get("title", ""))
+        title = a.get("title", "")
+        # not the date of a federal act named in the title ('Einführungsgesetz zum ZGB vom 10. Dezember 1907')
+        out |= {d for m in ANY_DATE_RE.finditer(title) if not FEDERAL_IN_TITLE_RE.search(title[:m.start()])
+                for d in all_dates(m.group(0))}
         ingress = next((u["text"] for u in a.get("units", []) if u["site"] == "Ingress"), "")
         m = cf.ENACTING_RE.search(ingress)
         out |= all_dates(cf.FN_RE.sub("", ingress[:m.start()] if m else ingress[:200]))
@@ -207,7 +218,11 @@ class CantonalModel:
     def date_differs(self, sn: str, cited: tuple[int, int, int], after: str) -> bool:
         """'vom 29. Juni 1995 / 25. Juni 1996': a second date right after the first counts too."""
         known = self.known_dates(sn)
-        second = all_dates(after[:60])
+        first = ANY_DATE_RE.search(after)
+        rest = after[first.end():] if first else ""
+        # only a date joined to the first ('/ 25. Juni 1996', 'bzw. 3. Mai'), not 'in Kraft seit 1. Januar 2010'
+        alt = re.match(r"\s*(?:/|bzw\.|beziehungsweise|resp\.|und|et|ou|,)\s*(?=\d)", rest)
+        second = all_dates(rest[alt.end():alt.end() + 30]) if alt else set()
         return cited not in known and not (second & known)
 
     def note_date(self, note: str, g: cf.Grammar) -> tuple[int, int, int] | None:
@@ -228,9 +243,9 @@ class CantonalModel:
             # 'SGS 782, SR 814.20' names a federal act too; 'SG 730.150, Nr. 82a' an item of a compilation
             # 'GS I A/1/1 ; VII E/1/1' gives the next numbers without the label
             if self.any_re.search(note) or re.search(r"\b(?:SR|RS)\s*\d|^,?\s*Nr\.", note) or \
-                    (self.canton == "GL" and re.match(rf"\s*[;,]\s*{GL_NUM}", note)):
-                return "multi"
-            return num, note
+                    re.match(rf"\s*(?:[;,/]|und|et|e|bzw\.)\s*(?:{self.num})(?![\w/])", note):
+                return "multi"  # 'GS I A/1/1 ; VII E/1/1', 'sGS 151.2 und 151.3'
+            return num, re.sub(r"^[\s,;:]+", "", note)  # 'sGS 151.2, Art. 4' names Art. 4
         if self.canton == "VD":
             v = self.vd_re.search(text)
             if v and VD_ACT_NOTE_RE.match(text):
@@ -252,6 +267,14 @@ class CantonalModel:
             units = list(a["units"]) + list((self.acts.get(f"{sn}-1") or {}).get("units", []))
             annex: set[str] = set()
             for u in units:
+                rng = RANGE_SITE_RE.match(u["site"])
+                if rng and int(rng.group(2)) > int(rng.group(1)):
+                    # a consolidated text prints only repealed provisions as a range ('§ 18–24', 'Art. 5–8 …')
+                    for n in range(int(rng.group(1)), int(rng.group(2)) + 1):
+                        if str(n) not in arts:
+                            arts[str(n)] = ["…"]
+                            order.append(str(n))
+                    continue
                 k = article_key(u["site"])
                 if k is None:
                     # an act of accession reproduces the concordat as its annex ('Annexe Art. 12')
@@ -281,6 +304,16 @@ class CantonalModel:
         return d
 
 
+def citing_unit(act: dict, f: dict) -> str:
+    """The text of the unit that holds the finding's footnote marker. Several units can share a site (an
+    article's heading and its first paragraph), so it is the one whose text holds the clause. The amending test
+    reads the whole unit, not the sentence: amendment lists put each act in an item of its own ('a) Gesetz vom
+    21. November 1994.', 'b) …') under one 'werden gemäss Anhang geändert'."""
+    clause = f.get("clause", "")
+    units = [u["text"] for u in act["units"] if u["site"] == f["unit"]]
+    return next((t for t in units if clause and clause in t), units[0] if units else "")
+
+
 def check_canton(canton: str, acts: list[dict], stats: Counter) -> list[dict]:
     model = CantonalModel(canton, {a["sn"]: a for a in acts})
     findings = []
@@ -290,8 +323,7 @@ def check_canton(canton: str, acts: list[dict], stats: Counter) -> list[dict]:
             stats["acts_without_text"] += 1
             continue
         for f in cf.check_act(act, model, stats):
-            unit = next(u for u in act["units"] if u["site"] == f["unit"])
-            if AMENDING_PROVISION_RE.search(cf.FN_RE.sub("", unit["text"])):
+            if AMENDING_PROVISION_RE.search(cf.FN_RE.sub("", citing_unit(act, f))):
                 stats["amending_provision"] += 1
                 continue
             if canton == "VD" and FEDERAL_CODE_TAIL_RE.search(f["clause"]):
@@ -317,7 +349,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data-dir", default=str(repo_root / "data"), help="holds cantonal/parsed/")
     ap.add_argument("--cantons", default="all", help="'all' (the default) or comma-separated canton codes")
-    ap.add_argument("--out", default=str(repo_root / "results" / "cantonal_own_refs.json"))
+    ap.add_argument("--out", help="default: results/cantonal_own_refs.json, for --cantons all only")
     args = ap.parse_args()
     known = set(LEXWORK_HOSTS) | set(OTHER_CANTONS)
     key = args.cantons.strip().lower()
@@ -325,6 +357,10 @@ def main() -> int:
     unknown = sorted(only - known)
     if not only or unknown:
         ap.error(f"--cantons: unknown canton code(s): {', '.join(unknown) or '(none given)'}")
+    if args.out is None:
+        if key != "all":
+            ap.error("--out is required with --cantons other than 'all': the default file holds every canton")
+        args.out = str(repo_root / "results" / "cantonal_own_refs.json")
     parsed_root = Path(args.data_dir) / "cantonal" / "parsed"
     findings: list[dict] = []
     per_canton: dict[str, Counter] = {}

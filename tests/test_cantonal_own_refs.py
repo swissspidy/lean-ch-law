@@ -180,3 +180,61 @@ def test_more_amending_wordings_and_gl_number_lists():
                   {"f1": "RSN 171.1", "f2": "RSN 721.10"}, lang="fr")
     assert co.check_canton("NE", [citing], Counter()) == []
     assert co.CantonalModel("GL", {}).parse_footnote("GS I A/1/1 ; VII E/1/1 ; VII E/1/2", {}) == "multi"
+
+
+def test_amending_test_reads_the_unit_that_holds_the_marker():
+    # an article heading and its first paragraph share the site; only the heading amends another act
+    citing = _act("SG", "213.1", [("Art. 9", "Änderung des Gemeindegesetzes⟦fn:f1⟧"),
+                                  ("Art. 9", "Es gilt Art. 4 des Gemeindegesetzes⟦fn:f2⟧.")],
+                  {"f1": "sGS 151.2", "f2": "sGS 151.2"})
+    got = [(f["unit"], f["target"]) for f in _run("SG", citing, TARGET_SG)]
+    assert got == [("Art. 9", "Art. 4")]
+
+
+def test_footnote_notes_section_lists_and_separators():
+    bs = co.CantonalModel("BS", {})
+    assert bs.parse_footnote("SG 640.100, § 14", {}) == ("640.100", "§ 14")
+    assert co.CantonalModel("SG", {}).parse_footnote("sGS 151.2 und 151.3", {}) == "multi"
+    assert co.CantonalModel("SG", {}).parse_footnote("sGS 151.2, Art. 4", {}) == ("151.2", "Art. 4")
+    # the note's section is checked when the clause names only the act
+    target = _act("BS", "640.100", [("§ 12 Abs. 1", "Text.")], title="Steuergesetz")
+    citing = _act("BS", "641.1", [("§ 1", "Es gilt das Steuergesetz⟦fn:f1⟧.")], {"f1": "SG 640.100, § 14"})
+    assert [(f["kind"], f["target"]) for f in _run("BS", citing, target)] == [("cantonalOwnDanglingRef", "Art. 14")]
+
+
+def test_dotted_prefix_of_an_act_is_no_chapter():
+    other = _act("SG", "151.21", [("Art. 1", "Text.")])
+    citing = _act("SG", "213.1", [("Art. 1", "Nach Art. 4 des Gemeindegesetzes⟦fn:f1⟧ und dem Recht⟦fn:f2⟧.")],
+                  {"f1": "sGS 151.2", "f2": "sGS 151"})
+    got = [(f["kind"], f["target"]) for f in _run("SG", citing, other)]
+    assert got == [("cantonalOwnRefToMissingAct", "sGS 151.2")]
+
+
+def test_alternate_date_needs_a_joining_word():
+    target = _act("SG", "151.2", [("Art. 1", "Text.")], title="Gemeindegesetz", date="2010-01-01")
+    citing = _act("SG", "213.1", [
+        ("Art. 1", "Nach Art. 1 des Gemeindegesetzes vom 1. Januar 1999 / 1. Januar 2010⟦fn:f1⟧."),
+        ("Art. 2", "Nach Art. 1 des Gemeindegesetzes vom 1. Januar 1999, in Kraft seit 1. Januar 2010⟦fn:f1⟧."),
+    ], {"f1": "sGS 151.2"})
+    assert [(f["unit"], f["kind"]) for f in _run("SG", citing, target)] == [("Art. 2", "cantonalOwnPredecessorAct")]
+
+
+def test_range_of_repealed_provisions_counts_each_member():
+    target = _act("ZH", "230", [("§ 17", "Text."), ("§ 18–24", "§§ 18–24.⟦fn:n⟧"), ("§ 25", "Text.")],
+                  {"n": "Aufgehoben durch G vom 1. Januar 2000."})
+    citing = _act("ZH", "100", [("§ 1", "Nach § 18 EG⟦fn:f1⟧ und § 21 EG⟦fn:f2⟧.")], {"f1": "LS 230", "f2": "LS 230"})
+    got = {(f["kind"], f["target"]) for f in _run("ZH", citing, target)}
+    assert got == {("cantonalOwnRefToRepealed", "Art. 18"), ("cantonalOwnRefToRepealed", "Art. 21")}
+
+
+def test_cli_needs_out_for_a_subset(tmp_path):
+    r = subprocess.run([sys.executable, str(TOOLS / "check_cantonal_own_refs.py"), "--data-dir", str(tmp_path),
+                        "--cantons", "SG"], capture_output=True, text=True)
+    assert r.returncode != 0 and "--out is required" in r.stderr
+
+
+def test_vd_comment_with_two_dates():
+    target = _act("VD", "123.1", [("Art. 3 al. 1", "Texte.")], title="Loi sur les tests", date="1996-06-25", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1", "L'office applique la loi sur les tests⟦fn:c1⟧.")],
+                  {"c1": "Loi du 29.6.1995 / 25.6.1996 sur les tests (BLV 123.1)"}, lang="fr")
+    assert _run("VD", citing, target) == []
