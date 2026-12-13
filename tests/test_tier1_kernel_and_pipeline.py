@@ -721,6 +721,10 @@ def test_fetch_fedlex_curl_quote_and_emit_lean_publish_hardening(tmp_path: Path,
     import fetch_fedlex as ff
 
     assert ff._curl_quote('a\\b"c') == 'a\\\\b\\"c'
+    raw = "a" * 50 + "\r\x00\t" + "b" * 200
+    assert len(el._lean_norm(raw)[:200]) == 200
+    assert el.lean_str(el._lean_norm(raw)[:200]) == '"' + "a" * 50 + " " + "b" * 149 + '"'
+    assert el.lean_char_list("x\r\ty\x01\nz") == "['x', ' ', 'y', '\\n', 'z']"
 
     # Non-UTF-8 existing file is overwritten cleanly instead of raising UnicodeDecodeError.
     el._PENDING_WRITES.clear()

@@ -13,21 +13,20 @@ from collections import defaultdict
 from pathlib import Path
 
 
+def _lean_norm(s: str) -> str:
+    """Drop CR and other control chars (keeping LF) and fold TAB to space to match Lean literals."""
+    return "".join(" " if ch == "\t" else ch for ch in s if ch == "\n" or ch == "\t" or ord(ch) >= 32)
+
+
 def lean_str(s: str) -> str:
     out = []
-    for ch in s:
+    for ch in _lean_norm(s):
         if ch == "\\":
             out.append("\\\\")
         elif ch == '"':
             out.append('\\"')
         elif ch == "\n":
             out.append("\\n")
-        elif ch == "\r":
-            continue
-        elif ch == "\t":
-            out.append(" ")
-        elif ord(ch) < 32:
-            continue
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'
@@ -35,17 +34,13 @@ def lean_str(s: str) -> str:
 
 def lean_char_list(s: str) -> str:
     chars = []
-    for ch in s:
+    for ch in _lean_norm(s):
         if ch == "\\":
             chars.append("'\\\\'")
         elif ch == "'":
             chars.append("'\\''")
         elif ch == "\n":
             chars.append("'\\n'")
-        elif ch == "\t":
-            chars.append("' '")
-        elif ch == "\r" or ord(ch) < 32:
-            continue
         else:
             chars.append(f"'{ch}'")
     return "[" + ", ".join(chars) + "]"
@@ -682,11 +677,16 @@ def main():
                 dropped_faults.append(f)
                 continue
 
+            norm_quote = _lean_norm(f["quote"])[:200]
+            if et in ("parens", "guillemets") and norm_quote != _lean_norm(ev["chars"])[:200]:
+                dropped_faults.append(f)
+                continue
+
             # a label defect keeps its whole detail: its closing sentence says the text match is a heuristic and
             # the certificate proves only the label difference
             entry = (
                 f"  {{ kind := .{f['kind']}, sr := {lean_str(f['sr'])}, dstSr := {lean_str(dst_sr)}, "
-                f"site := {lean_str(f['site'])}, quote := {lean_str(f['quote'][:200])}, "
+                f"site := {lean_str(f['site'])}, quote := {lean_str(norm_quote)}, "
                 f"detail := {lean_str(f['detail'] if f['kind'] == 'labelMarkupDefect' else f['detail'][:200])}, evidence := {ev_lean} }}"
             )
             prepared.append((f_buckets, f_cat, f_pl, entry))
