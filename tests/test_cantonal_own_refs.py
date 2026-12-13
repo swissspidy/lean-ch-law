@@ -299,3 +299,12 @@ def test_vd_comment_date_of_a_federal_code_is_not_the_acts():
     citing = _act("VD", "123.2", [("Art. 1 al. 1", "L'eau est fournie par la commune⟦fn:c1⟧.")],
                   {"c1": "Voir art. 1 de la loi d'introduction du code civil suisse du 10.12.1907 (BLV 123.1)"}, lang="fr")
     assert _run("VD", citing, target) == []
+
+
+def test_date_of_federal_act_in_the_cited_acts_title_is_not_its_own():
+    # the cited act is titled after the federal code it implements: 1907 is the ZGB's date, not the act's
+    eg = _act("SG", "911.1", [("Art. 1", "Text.")], title="Einführungsgesetz zum ZGB vom 10. Dezember 1907",
+              date="2018-06-05")
+    citing = _act("SG", "911.11", [("Art. 1", "Nach Art. 1 des Einführungsgesetzes vom 10. Dezember 1907⟦fn:f1⟧.")],
+                  {"f1": "sGS 911.1"})
+    assert [f["kind"] for f in _run("SG", citing, eg)] == ["cantonalOwnPredecessorAct"]
