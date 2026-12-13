@@ -856,6 +856,7 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
     ahead: list[tuple[int, str, int]] = []  # (body index, symbol, number)
     scope = 0  # an annex numbers its articles afresh: its labels say nothing about the main text's
     scope_at: list[int] = []
+    embeds: list[int] = []  # lines that end in 'folgenden Wortlaut:': a quoted agreement follows
     prev_pi = -1
     for bi, (pi0, l) in enumerate(body):
         if CHANGE_TABLE_RE.match(" ".join(w[4] for w in l[:3])):
@@ -867,6 +868,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
             scope += 1
         prev_pi = pi0
         scope_at.append(scope)
+        if EMBEDDED_TEXT_RE.search(text):
+            embeds.append(bi)
         lm0 = ART_LABEL_RE.match(text)
         if lm0 and not lm0.group("prem") and not re.match(r"^\s*Artikel", text) \
                 and not CITATION_TAIL_RE.match(text[lm0.end():].strip()):
@@ -881,8 +884,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
                 continue
             if bi < len(scope_at) and scope_at[bj] != scope_at[bi]:
                 break  # an annex starts before it: its articles are numbered afresh
-            if m <= min(3, last):
-                break  # the numbering starts again (an embedded agreement's § 1): it says nothing of ours
+            if m <= min(3, last) and any(bi <= be < bj for be in embeds):
+                break  # an agreement quoted in full numbers afresh from its § 1: it says nothing of ours
             if last < m < n:
                 return False  # the labels go on from `last`: n was cited at the start of a line
             if n < m <= n + 30:
