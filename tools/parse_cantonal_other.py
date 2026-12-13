@@ -644,8 +644,10 @@ def page_lines(pg: dict, bh: float) -> list[list[tuple]]:
         xs0 = sorted(w[0] for w in full)
         xs1 = sorted(w[2] for w in full)
         lo, hi = xs0[len(xs0) // 50], xs1[-1 - len(xs1) // 50]
-        words = [w for w in words if not ((w[3] - w[1]) <= 0.88 * bh and not FN_NUM_RE.match(w[4])
-                                          and (w[0] >= hi - 1 or w[2] <= lo + 1))]
+        # left of the column, any type below body size counts: an accent makes a margin word's box nearly
+        # as tall as body text ('d’utilité' 10.0 against 11.1 beside 'Art. 21' in JU 935.52)
+        words = [w for w in words if not (not FN_NUM_RE.match(w[4]) and (
+            ((w[3] - w[1]) <= 0.88 * bh and w[0] >= hi - 1) or ((w[3] - w[1]) < 0.95 * bh and w[2] <= lo + 1)))]
     # lines: words whose vertical centres lie within half a body line of each other
     words.sort(key=lambda w: ((w[1] + w[3]) / 2, w[0]))
     lines: list[list[tuple]] = []
