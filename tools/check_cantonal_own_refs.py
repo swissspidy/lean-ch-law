@@ -155,6 +155,12 @@ def article_key(site: str) -> str | None:
     return cf.norm_num(m.group(1)) if m else None
 
 
+def vd_note_date(note: str) -> re.Match | None:
+    """The date of the act a VD comment names, not that of a federal act it names on the way ('Voir art. 1 de la
+    loi d'introduction du code civil suisse du 10.12.1907')."""
+    return next((m for m in VD_NOTE_DATE_RE.finditer(note) if not FEDERAL_IN_TITLE_RE.search(note[:m.start()])), None)
+
+
 class CantonalModel:
     """One canton's collection in force, in the shape check_cantonal_fed_refs.check_act reads."""
 
@@ -230,7 +236,7 @@ class CantonalModel:
         note = re.sub(r"^\s*(?=art\.)", "Voir ", note)
         if self.canton != "VD" or not VD_ACT_NOTE_RE.match(note):
             return None
-        m = VD_NOTE_DATE_RE.search(note)
+        m = vd_note_date(note)
         return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
 
     def grammar(self, lang: str) -> cf.Grammar | None:
@@ -326,7 +332,7 @@ def names_article(f: dict) -> bool:
         return False
     if f["kind"] != "cantonalOwnPredecessorAct":
         return True
-    m = VD_NOTE_DATE_RE.search(note)
+    m = vd_note_date(note)
     return bool(m and f.get("cited_date") == "%02d.%02d.%s" % (int(m.group(1)), int(m.group(2)), m.group(3)))
 
 

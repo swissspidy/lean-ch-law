@@ -291,3 +291,11 @@ def test_voir_comment_date_kept_after_a_federal_code():
     citing = _act("VD", "123.2", [("Art. 1 al. 1", "Les sûretés sont réglées (art. 125 CPP⟦fn:c1⟧).")],
                   {"c1": "Voir art. 1 de la loi du 12.03.1950 sur les tests (BLV 123.1)"}, lang="fr")
     assert [f["kind"] for f in _run("VD", citing, target)] == ["cantonalOwnPredecessorAct"]
+
+
+def test_vd_comment_date_of_a_federal_code_is_not_the_acts():
+    target = _act("VD", "123.1", [("Art. 1 al. 1", "Texte.")], title="Loi d'introduction du code civil suisse",
+                  date="1987-11-25", lang="fr")
+    citing = _act("VD", "123.2", [("Art. 1 al. 1", "L'eau est fournie par la commune⟦fn:c1⟧.")],
+                  {"c1": "Voir art. 1 de la loi d'introduction du code civil suisse du 10.12.1907 (BLV 123.1)"}, lang="fr")
+    assert _run("VD", citing, target) == []
