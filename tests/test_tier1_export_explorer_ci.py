@@ -784,3 +784,43 @@ def test_f16_write_json_atomic_creates_parent_and_cleans_on_error(tmp_path: Path
     with pytest.raises(OSError, match="simulated replace failure"):
         export_results.write_json_atomic(target, {"ok": False})
     assert list((tmp_path / "nested").glob("*.tmp")) == []
+
+
+def test_explorer_cantonal_tab_matches_the_reviewed_results(explorer_html, repo_root: Path):
+    """The Cantonal law tab serves every cantonal candidate with its review, in step with results/ and tools/."""
+    import build_explorer
+
+    assert 'id="tabbtn-cantonal"' in explorer_html and 'aria-controls="tab-cantonal"' in explorer_html
+    assert 'id="tab-cantonal" role="tabpanel"' in explorer_html
+    assert build_explorer.CANTONAL_INLINE in explorer_html, "the page fetches the cantonal data; only the single-file copy embeds it"
+    assert f'href="{build_explorer.CANTONAL_DATA}" download' in explorer_html
+
+    served = json.loads((repo_root / "docs" / build_explorer.CANTONAL_DATA).read_text(encoding="utf-8"))
+    assert served == build_explorer.cantonal_findings(repo_root), "docs/data/cantonal_findings.json is stale: rerun build_explorer.py"
+    ids = [r["id"] for r in served]
+    assert len(ids) == len(set(ids))
+    expected = set()
+    for _check, result, reviews in build_explorer.CANTONAL_SOURCES:
+        expected |= {f["id"] for f in json.loads((repo_root / result).read_text(encoding="utf-8"))["findings"]}
+        verdicts = {r["id"]: r["verdict"] for r in json.loads((repo_root / reviews).read_text(encoding="utf-8"))}
+        assert all(r["verdict"] == verdicts[r["id"]] for r in served if r["id"] in verdicts)
+    assert set(ids) == expected
+    assert all(r["verdict"] != "lead" for r in served), "every cantonal candidate has a review"
+    n_conf = sum(r["verdict"] == "confirmed" for r in served)
+    assert f"Cantonal law ({n_conf:,} confirmed)" in explorer_html
+    # confirmed first, substantive before minor
+    rank = [(build_explorer.REVIEW_RANK[r["verdict"]], build_explorer.SIG_RANK.get(r["significance"], 3)) for r in served]
+    assert rank == sorted(rank)
+    # bilingual sites carry canton and act like the others; links are web links (OW publishes over http)
+    assert all(re.match(r"[A-Z]{2} \S+ ", r["site"]) for r in served)
+    assert all(re.match(r"https?://", r["link"]) for r in served)
+
+
+def test_explorer_inline_cantonal_for_the_single_file_copy():
+    import build_explorer
+
+    page = f"<script>{build_explorer.CANTONAL_INLINE}</script>"
+    out = build_explorer.inline_cantonal(page, [{"note": "</script><b>"}])
+    assert build_explorer.CANTONAL_INLINE not in out and "</script><b>" not in out
+    with pytest.raises(ValueError):
+        build_explorer.inline_cantonal("<html></html>", [])

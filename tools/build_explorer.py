@@ -71,6 +71,62 @@ def inline_stylesheet(html: str, css: str) -> str:
     return html.replace(STYLESHEET_LINK, f"<style>\n{css}\n</style>", 1)
 
 
+# Cantonal results and the review files that hold their verdicts, by check. The two federal-reference files
+# (17 LexWork cantons, nine others) are one check.
+CANTONAL_SOURCES = (
+    ("federal", "results/cantonal_fed_refs.json", "tools/cantonal_fed_refs_reviews.json"),
+    ("federal", "results/cantonal_other_fed_refs.json", "tools/cantonal_other_fed_refs_reviews.json"),
+    ("own", "results/cantonal_own_refs.json", "tools/cantonal_own_refs_reviews.json"),
+    ("bilingual", "results/cantonal_bilingual.json", "tools/cantonal_bilingual_reviews.json"),
+)
+CANTONAL_DATA = "data/cantonal_findings.json"
+CANTONAL_INLINE = "const CANTONAL_INLINE = null;"
+REVIEW_RANK = {t: i for i, t in enumerate(("confirmed", "known", "not_an_error", "false_positive", "editorial", "lead"))}
+SIG_RANK = {"substantive": 0, "minor": 1, "editorial": 2}
+
+
+def cantonal_findings(root: Path = ROOT) -> list[dict]:
+    """Every cantonal candidate with its review: confirmed first, then by significance, canton and site.
+    A candidate without a review is listed as `lead` (awaiting review)."""
+    rows = []
+    for check, result, reviews in CANTONAL_SOURCES:
+        by_id = {r["id"]: r for r in json.loads((root / reviews).read_text(encoding="utf-8"))}
+        for f in json.loads((root / result).read_text(encoding="utf-8"))["findings"]:
+            rev = by_id.get(f["id"], {})
+            # the bilingual check records the provision only; the other checks prefix canton and act
+            site = f["site"] if check != "bilingual" else f"{f['canton']} {f['sn']} {f['site']}"
+            row = {
+                "id": f["id"],
+                "check": check,
+                "canton": f["canton"],
+                "sn": f["sn"],
+                "act_title": f.get("act_title", ""),
+                "site": site,
+                "kind": f["kind"],
+                "detail": f["detail"],
+                "clause": f.get("clause") or "",
+                "link": f.get("link", ""),
+                "verdict": rev.get("verdict", "lead"),
+                "significance": rev.get("significance") or "",
+                "note": rev.get("note", ""),
+            }
+            if check == "bilingual":
+                row["de"], row["fr"] = f.get("de", ""), f.get("fr", "")
+                row["wrong_version"] = rev.get("wrong_version", "")
+            if rev.get("fixed_in_newer_version"):
+                row["fixed_in_newer_version"] = True
+            rows.append(row)
+    rows.sort(key=lambda r: (REVIEW_RANK.get(r["verdict"], 9), SIG_RANK.get(r["significance"], 3), r["canton"], r["site"]))
+    return rows
+
+
+def inline_cantonal(html: str, rows: list[dict]) -> str:
+    """Embed the cantonal findings in the page, for a single-file copy that cannot fetch docs/data/."""
+    if CANTONAL_INLINE not in html:
+        raise ValueError("explorer HTML has no cantonal placeholder")
+    return html.replace(CANTONAL_INLINE, f"const CANTONAL_INLINE = {js_json(rows)};", 1)
+
+
 def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -263,6 +319,19 @@ def main(args: argparse.Namespace) -> None:
     n_upcoming = sum(item.get("where") == "upcoming" for item in featured)
     ref_date = html_lib.escape(str(summary.get("ref_date", catalog.get("ref_date", ""))))
 
+    # Cantonal findings: served as docs/data/cantonal_findings.json and fetched when the tab opens
+    cantonal = cantonal_findings()
+    ct_conf = [r for r in cantonal if r["verdict"] == "confirmed"]
+    ct_n = {t: sum(r["verdict"] == t for r in cantonal) for t in ("confirmed", "not_an_error", "false_positive", "lead")}
+    ct_sub = sum(r["significance"] == "substantive" for r in ct_conf)
+    ct_check = {c: sum(r["check"] == c for r in cantonal) for c in ("federal", "own", "bilingual")}
+    ct_check_conf = {c: sum(r["check"] == c for r in ct_conf) for c in ("federal", "own", "bilingual")}
+    ct_cantons = sorted({r["canton"] for r in cantonal})
+    ct_canton_opts = "".join(
+        f'<option value="{html_lib.escape(c)}">{html_lib.escape(c)} ({sum(r["canton"] == c for r in ct_conf):,} confirmed)</option>'
+        for c in ct_cantons
+    )
+
     review_rows = "".join(
         f'<tr><td class="py-1.5 pr-3 font-mono">{html_lib.escape(str(k))}</td>'
         f'<td class="py-1.5 pr-3 text-right tabular-nums">{c["confirmed"]:,}</td>'
@@ -316,6 +385,7 @@ def main(args: argparse.Namespace) -> None:
         <a href="data/summary.json" download>Summary (JSON)</a>
         <a href="data/featured.json" download>Verified cases (JSON)</a>
         <a href="data/future_amendments.json" download>Upcoming (JSON)</a>
+        <a href="{CANTONAL_DATA}" download>Cantonal findings (JSON)</a>
         <button id="theme-toggle" type="button" class="theme-toggle">
           Dark theme
         </button>
@@ -365,6 +435,9 @@ def main(args: argparse.Namespace) -> None:
       </button>
       <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-controls="tab-allfaults" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         All findings ({n_conf:,} confirmed)
+      </button>
+      <button data-tab="cantonal" id="tabbtn-cantonal" role="tab" aria-controls="tab-cantonal" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
+        Cantonal law ({ct_n["confirmed"]:,} confirmed)
       </button>
       <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Upcoming changes
@@ -466,6 +539,67 @@ def main(args: argparse.Namespace) -> None:
               </tr>
             </thead>
             <tbody id="all-faults-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Cantonal law (experimental) -->
+    <section id="tab-cantonal" role="tabpanel" aria-labelledby="tabbtn-cantonal" tabindex="0" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
+        <p><strong class="text-[var(--foreground)]">Experimental.</strong> Three checks of the cantonal laws in force, read from the cantons' own law collections: <strong class="text-[var(--foreground)]">citations of federal law</strong> whose footnote gives the SR number, resolved against the federal model ({ct_check["federal"]:,} candidates, {ct_check_conf["federal"]:,} confirmed); <strong class="text-[var(--foreground)]">citations of the canton's own law</strong> whose footnote gives the number in the canton's collection ({ct_check["own"]:,} candidates, {ct_check_conf["own"]:,} confirmed); and <strong class="text-[var(--foreground)]">numbers that differ between the German and French texts</strong> of Fribourg and Valais, which are equally binding ({ct_check["bilingual"]:,} candidates, {ct_check_conf["bilingual"]:,} confirmed).</p>
+        <p>Every candidate was reviewed one by one, with an AI assistant, against the cantonal text (and the federal act it cites), and carries a one-line note: <strong class="text-[var(--foreground)]">confirmed</strong> ({ct_n["confirmed"]:,}: {ct_sub:,} substantive, {len(ct_conf) - ct_sub:,} minor), <strong class="text-[var(--foreground)]">not an error</strong> ({ct_n["not_an_error"]:,}, e.g. a transitional provision that names the old act on purpose) or <strong class="text-[var(--foreground)]">false positive</strong> ({ct_n["false_positive"]:,}).{f" {ct_n['lead']:,} candidates still await review." if ct_n["lead"] else ""} None of them is kernel-checked, and only each canton's official publication is legally binding. Sources and method: <a href="https://github.com/swissspidy/lean-ch-law#cantonal-law-experimental" target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline">README</a>.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 space-y-3">
+        <div class="space-y-2 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-2">
+            <select id="ct-review-select" aria-label="Verdict (cantonal)" class="ui-select">
+              <option value="confirmed" selected>Confirmed ({ct_n["confirmed"]:,})</option>
+              <option value="not_an_error">Not an error ({ct_n["not_an_error"]:,})</option>
+              <option value="false_positive">False positive ({ct_n["false_positive"]:,})</option>{f'<option value="lead">Awaiting review ({ct_n["lead"]:,})</option>' if ct_n["lead"] else ""}
+              <option value="all">All ({len(cantonal):,})</option>
+            </select>
+            <select id="ct-sig-select" aria-label="Significance (confirmed cantonal findings)" class="ui-select">
+              <option value="all">Any significance</option>
+              <option value="substantive">Substantive ({ct_sub:,})</option>
+              <option value="minor">Minor ({len(ct_conf) - ct_sub:,})</option>
+            </select>
+            <select id="ct-check-select" aria-label="Check" class="ui-select">
+              <option value="all">All checks</option>
+              <option value="federal">Citations of federal law ({ct_check["federal"]:,})</option>
+              <option value="own">Citations of cantonal law ({ct_check["own"]:,})</option>
+              <option value="bilingual">German and French texts ({ct_check["bilingual"]:,})</option>
+            </select>
+            <select id="ct-canton-select" aria-label="Canton" class="ui-select">
+              <option value="all">All cantons</option>
+              {ct_canton_opts}
+            </select>
+            <select id="ct-kind-select" aria-label="Detector kind (cantonal)" class="ui-select">
+              <option value="all">All kinds</option>
+            </select>
+          </div>
+          <input id="ct-search-input" type="search" aria-label="Filter cantonal findings" placeholder="Filter by act number (e.g. 150.700), act title, clause, or note..."
+                 class="w-full px-3 py-1.5 rounded-[var(--radius)] text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
+        </div>
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span id="ct-count-label" aria-live="polite">Loading cantonal findings…</span>
+          <div class="flex items-center gap-2">
+            <button id="ct-prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">← Prev</button>
+            <span id="ct-page-label" class="font-mono whitespace-nowrap">1 / 1</span>
+            <button id="ct-next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">Next →</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Verdict</th>
+                <th class="py-2 pr-3 font-medium">Kind</th>
+                <th class="py-2 pr-3 font-medium">Site</th>
+                <th class="py-2 font-medium">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="ct-body" class="divide-y divide-[var(--border)]"></tbody>
           </table>
         </div>
       </div>
@@ -801,6 +935,7 @@ def main(args: argparse.Namespace) -> None:
       document.querySelectorAll(".tab-panel").forEach(p => {{
         p.classList.toggle("hidden", p.id !== "tab-" + t);
       }});
+      if (t === "cantonal") loadCantonal();
       if (opts && opts.updateHash && location.hash !== "#tab-" + t) {{
         history.replaceState(null, "", "#tab-" + t);
       }}
@@ -1027,6 +1162,91 @@ def main(args: argparse.Namespace) -> None:
     document.getElementById("all-prev").addEventListener("click", () => {{ if (allPage > 1) {{ allPage--; renderAllFaults(); }} }});
     document.getElementById("all-next").addEventListener("click", () => {{ allPage++; renderAllFaults(); }});
 
+    // Cantonal law: the findings are fetched when the tab first opens (the single-file copy embeds them)
+    {CANTONAL_INLINE}
+    let CANTONAL = null;
+    let ctPage = 1;
+    let ctLoading = false;
+    const WRONG_VERSION = {{ de: "German text wrong", fr: "French text wrong", both: "both texts wrong", unclear: "which text is wrong is unclear" }};
+    function loadCantonal() {{
+      if (CANTONAL || ctLoading) return;
+      if (CANTONAL_INLINE) {{ initCantonal(CANTONAL_INLINE); return; }}
+      ctLoading = true;
+      fetch("{CANTONAL_DATA}")
+        .then(r => {{ if (!r.ok) throw new Error(r.status); return r.json(); }})
+        .then(initCantonal)
+        .catch(() => {{
+          document.getElementById("ct-count-label").textContent = "The cantonal findings could not be loaded.";
+        }})
+        .finally(() => {{ ctLoading = false; }});
+    }}
+    function initCantonal(rows) {{
+      CANTONAL = rows;
+      const sel = document.getElementById("ct-kind-select");
+      const counts = {{}};
+      rows.forEach(f => counts[f.kind] = (counts[f.kind] || 0) + 1);
+      Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {{
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${{k}} (${{v.toLocaleString()}})`;
+        sel.appendChild(opt);
+      }});
+      renderCantonal();
+    }}
+    function renderCantonal() {{
+      if (!CANTONAL) return;
+      const review = document.getElementById("ct-review-select").value;
+      const sigSel = document.getElementById("ct-sig-select");
+      const sigActive = review === "confirmed" || review === "all";
+      sigSel.disabled = !sigActive;
+      if (!sigActive) sigSel.value = "all";
+      const sig = sigSel.value;
+      const check = document.getElementById("ct-check-select").value;
+      const canton = document.getElementById("ct-canton-select").value;
+      const kind = document.getElementById("ct-kind-select").value;
+      const q = document.getElementById("ct-search-input").value.trim().toLowerCase();
+      const matched = CANTONAL.filter(f => {{
+        if (review !== "all" && f.verdict !== review) return false;
+        if (sig !== "all" && (f.verdict !== "confirmed" || f.significance !== sig)) return false;
+        if (check !== "all" && f.check !== check) return false;
+        if (canton !== "all" && f.canton !== canton) return false;
+        if (kind !== "all" && f.kind !== kind) return false;
+        if (q && ![f.id, f.site, f.act_title, f.detail, f.clause, f.note, f.de, f.fr].join(" ").toLowerCase().includes(q)) return false;
+        return true;
+      }});
+      const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+      if (ctPage > totalPages) ctPage = totalPages;
+      const start = (ctPage - 1) * PAGE_SIZE;
+      const slice = matched.slice(start, start + PAGE_SIZE);
+      document.getElementById("ct-count-label").textContent =
+        `Showing ${{matched.length ? start + 1 : 0}}–${{start + slice.length}} of ${{matched.length.toLocaleString()}} matching findings`;
+      document.getElementById("ct-page-label").textContent = `${{ctPage}} / ${{totalPages}}`;
+      document.getElementById("ct-prev").disabled = ctPage <= 1;
+      document.getElementById("ct-next").disabled = ctPage >= totalPages;
+      document.getElementById("ct-body").innerHTML = slice.map(f => {{
+        const href = safeHref(f.link);
+        const siteHtml = href
+          ? `<a href="${{href}}" target="_blank" rel="noopener" class="font-mono hover:underline text-[var(--primary)]">${{esc(f.site)}}</a>`
+          : `<span class="font-mono">${{esc(f.site)}}</span>`;
+        const sig = f.verdict === "confirmed" && f.significance ? `<div class="mt-0.5 text-[10px] text-[var(--muted-foreground)]">${{esc(f.significance)}}</div>` : "";
+        const [label, cls] = VERDICT_LABEL[f.verdict] || VERDICT_LABEL.lead;
+        const wrong = f.verdict === "confirmed" && WRONG_VERSION[f.wrong_version] ? ` <span class="text-[var(--foreground)]">(${{esc(WRONG_VERSION[f.wrong_version])}})</span>` : "";
+        const fixed = f.fixed_in_newer_version ? `<div class="mt-1">Already fixed in a version the canton has published but not yet put in force.</div>` : "";
+        return `<tr>
+          <td class="py-2 pr-3 align-top"><span class="px-1.5 py-0.5 rounded font-mono whitespace-nowrap ${{cls}}">${{label}}</span>${{sig}}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap align-top">${{esc(f.kind)}}</td>
+          <td class="py-2 pr-3 align-top"><div class="whitespace-nowrap">${{siteHtml}}</div><div class="mt-0.5 text-[10px] text-[var(--muted-foreground)] max-w-[16rem]">${{esc(f.act_title)}}</div></td>
+          <td class="py-2 text-[var(--muted-foreground)]">${{esc(f.detail)}}${{wrong}}${{noteHtml(f.note)}}${{fixed}}</td>
+        </tr>`;
+      }}).join("") || `<tr><td colspan="4" class="py-6 text-center text-[var(--muted-foreground)]">No findings match.</td></tr>`;
+    }}
+    ["ct-review-select", "ct-sig-select", "ct-check-select", "ct-canton-select", "ct-kind-select"].forEach(id =>
+      document.getElementById(id).addEventListener("change", () => {{ ctPage = 1; renderCantonal(); }})
+    );
+    document.getElementById("ct-search-input").addEventListener("input", () => {{ ctPage = 1; renderCantonal(); }});
+    document.getElementById("ct-prev").addEventListener("click", () => {{ if (ctPage > 1) {{ ctPage--; renderCantonal(); }} }});
+    document.getElementById("ct-next").addEventListener("click", () => {{ ctPage++; renderCantonal(); }});
+
     // TAB 3: Upcoming consolidations
     function renderFutureIntro() {{
       const q = document.getElementById("fut-fault-search").value.trim().toLowerCase();
@@ -1194,6 +1414,7 @@ def main(args: argparse.Namespace) -> None:
         if not STYLESHEET_PATH.exists():
             raise SystemExit(f"{STYLESHEET_PATH} is missing; run `npm ci && npm run build:css` first.")
         standalone = inline_stylesheet(html, STYLESHEET_PATH.read_text(encoding="utf-8"))
+        standalone = inline_cantonal(standalone, cantonal)
 
     DOCS.mkdir(parents=True, exist_ok=True)
     (DOCS / "data").mkdir(parents=True, exist_ok=True)
@@ -1202,6 +1423,7 @@ def main(args: argparse.Namespace) -> None:
     shutil.copyfile(ROOT / "results/summary.json", DOCS / "data/summary.json")
     shutil.copyfile(ROOT / "results/featured.json", DOCS / "data/featured.json")
     shutil.copyfile(ROOT / "results/future_amendments.json", DOCS / "data/future_amendments.json")
+    (DOCS / CANTONAL_DATA).write_text(json.dumps(cantonal, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
     extra = ""
     if args.artifact_out is not None:

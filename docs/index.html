@@ -38,6 +38,7 @@
         <a href="data/summary.json" download>Summary (JSON)</a>
         <a href="data/featured.json" download>Verified cases (JSON)</a>
         <a href="data/future_amendments.json" download>Upcoming (JSON)</a>
+        <a href="data/cantonal_findings.json" download>Cantonal findings (JSON)</a>
         <button id="theme-toggle" type="button" class="theme-toggle">
           Dark theme
         </button>
@@ -87,6 +88,9 @@
       </button>
       <button data-tab="allfaults" id="tabbtn-allfaults" role="tab" aria-controls="tab-allfaults" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         All findings (391 confirmed)
+      </button>
+      <button data-tab="cantonal" id="tabbtn-cantonal" role="tab" aria-controls="tab-cantonal" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
+        Cantonal law (2,656 confirmed)
       </button>
       <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Upcoming changes
@@ -188,6 +192,67 @@
               </tr>
             </thead>
             <tbody id="all-faults-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Cantonal law (experimental) -->
+    <section id="tab-cantonal" role="tabpanel" aria-labelledby="tabbtn-cantonal" tabindex="0" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
+        <p><strong class="text-[var(--foreground)]">Experimental.</strong> Three checks of the cantonal laws in force, read from the cantons' own law collections: <strong class="text-[var(--foreground)]">citations of federal law</strong> whose footnote gives the SR number, resolved against the federal model (1,422 candidates, 1,272 confirmed); <strong class="text-[var(--foreground)]">citations of the canton's own law</strong> whose footnote gives the number in the canton's collection (1,656 candidates, 1,275 confirmed); and <strong class="text-[var(--foreground)]">numbers that differ between the German and French texts</strong> of Fribourg and Valais, which are equally binding (154 candidates, 109 confirmed).</p>
+        <p>Every candidate was reviewed one by one, with an AI assistant, against the cantonal text (and the federal act it cites), and carries a one-line note: <strong class="text-[var(--foreground)]">confirmed</strong> (2,656: 438 substantive, 2,218 minor), <strong class="text-[var(--foreground)]">not an error</strong> (412, e.g. a transitional provision that names the old act on purpose) or <strong class="text-[var(--foreground)]">false positive</strong> (164). None of them is kernel-checked, and only each canton's official publication is legally binding. Sources and method: <a href="https://github.com/swissspidy/lean-ch-law#cantonal-law-experimental" target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline">README</a>.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 space-y-3">
+        <div class="space-y-2 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-2">
+            <select id="ct-review-select" aria-label="Verdict (cantonal)" class="ui-select">
+              <option value="confirmed" selected>Confirmed (2,656)</option>
+              <option value="not_an_error">Not an error (412)</option>
+              <option value="false_positive">False positive (164)</option>
+              <option value="all">All (3,232)</option>
+            </select>
+            <select id="ct-sig-select" aria-label="Significance (confirmed cantonal findings)" class="ui-select">
+              <option value="all">Any significance</option>
+              <option value="substantive">Substantive (438)</option>
+              <option value="minor">Minor (2,218)</option>
+            </select>
+            <select id="ct-check-select" aria-label="Check" class="ui-select">
+              <option value="all">All checks</option>
+              <option value="federal">Citations of federal law (1,422)</option>
+              <option value="own">Citations of cantonal law (1,656)</option>
+              <option value="bilingual">German and French texts (154)</option>
+            </select>
+            <select id="ct-canton-select" aria-label="Canton" class="ui-select">
+              <option value="all">All cantons</option>
+              <option value="AG">AG (78 confirmed)</option><option value="AI">AI (1 confirmed)</option><option value="AR">AR (42 confirmed)</option><option value="BE">BE (95 confirmed)</option><option value="BL">BL (99 confirmed)</option><option value="BS">BS (75 confirmed)</option><option value="FR">FR (78 confirmed)</option><option value="GL">GL (29 confirmed)</option><option value="GR">GR (44 confirmed)</option><option value="JU">JU (262 confirmed)</option><option value="LU">LU (119 confirmed)</option><option value="NE">NE (223 confirmed)</option><option value="NW">NW (130 confirmed)</option><option value="OW">OW (128 confirmed)</option><option value="SG">SG (222 confirmed)</option><option value="SH">SH (78 confirmed)</option><option value="SO">SO (179 confirmed)</option><option value="SZ">SZ (67 confirmed)</option><option value="TG">TG (30 confirmed)</option><option value="TI">TI (6 confirmed)</option><option value="VD">VD (310 confirmed)</option><option value="VS">VS (89 confirmed)</option><option value="ZG">ZG (162 confirmed)</option><option value="ZH">ZH (110 confirmed)</option>
+            </select>
+            <select id="ct-kind-select" aria-label="Detector kind (cantonal)" class="ui-select">
+              <option value="all">All kinds</option>
+            </select>
+          </div>
+          <input id="ct-search-input" type="search" aria-label="Filter cantonal findings" placeholder="Filter by act number (e.g. 150.700), act title, clause, or note..."
+                 class="w-full px-3 py-1.5 rounded-[var(--radius)] text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:border-[var(--primary)]" />
+        </div>
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span id="ct-count-label" aria-live="polite">Loading cantonal findings…</span>
+          <div class="flex items-center gap-2">
+            <button id="ct-prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">← Prev</button>
+            <span id="ct-page-label" class="font-mono whitespace-nowrap">1 / 1</span>
+            <button id="ct-next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer whitespace-nowrap">Next →</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Verdict</th>
+                <th class="py-2 pr-3 font-medium">Kind</th>
+                <th class="py-2 pr-3 font-medium">Site</th>
+                <th class="py-2 font-medium">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="ct-body" class="divide-y divide-[var(--border)]"></tbody>
           </table>
         </div>
       </div>
@@ -523,6 +588,7 @@
       document.querySelectorAll(".tab-panel").forEach(p => {
         p.classList.toggle("hidden", p.id !== "tab-" + t);
       });
+      if (t === "cantonal") loadCantonal();
       if (opts && opts.updateHash && location.hash !== "#tab-" + t) {
         history.replaceState(null, "", "#tab-" + t);
       }
@@ -748,6 +814,91 @@
     document.getElementById("all-search-input").addEventListener("input", () => { allPage = 1; renderAllFaults(); });
     document.getElementById("all-prev").addEventListener("click", () => { if (allPage > 1) { allPage--; renderAllFaults(); } });
     document.getElementById("all-next").addEventListener("click", () => { allPage++; renderAllFaults(); });
+
+    // Cantonal law: the findings are fetched when the tab first opens (the single-file copy embeds them)
+    const CANTONAL_INLINE = null;
+    let CANTONAL = null;
+    let ctPage = 1;
+    let ctLoading = false;
+    const WRONG_VERSION = { de: "German text wrong", fr: "French text wrong", both: "both texts wrong", unclear: "which text is wrong is unclear" };
+    function loadCantonal() {
+      if (CANTONAL || ctLoading) return;
+      if (CANTONAL_INLINE) { initCantonal(CANTONAL_INLINE); return; }
+      ctLoading = true;
+      fetch("data/cantonal_findings.json")
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(initCantonal)
+        .catch(() => {
+          document.getElementById("ct-count-label").textContent = "The cantonal findings could not be loaded.";
+        })
+        .finally(() => { ctLoading = false; });
+    }
+    function initCantonal(rows) {
+      CANTONAL = rows;
+      const sel = document.getElementById("ct-kind-select");
+      const counts = {};
+      rows.forEach(f => counts[f.kind] = (counts[f.kind] || 0) + 1);
+      Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${k} (${v.toLocaleString()})`;
+        sel.appendChild(opt);
+      });
+      renderCantonal();
+    }
+    function renderCantonal() {
+      if (!CANTONAL) return;
+      const review = document.getElementById("ct-review-select").value;
+      const sigSel = document.getElementById("ct-sig-select");
+      const sigActive = review === "confirmed" || review === "all";
+      sigSel.disabled = !sigActive;
+      if (!sigActive) sigSel.value = "all";
+      const sig = sigSel.value;
+      const check = document.getElementById("ct-check-select").value;
+      const canton = document.getElementById("ct-canton-select").value;
+      const kind = document.getElementById("ct-kind-select").value;
+      const q = document.getElementById("ct-search-input").value.trim().toLowerCase();
+      const matched = CANTONAL.filter(f => {
+        if (review !== "all" && f.verdict !== review) return false;
+        if (sig !== "all" && (f.verdict !== "confirmed" || f.significance !== sig)) return false;
+        if (check !== "all" && f.check !== check) return false;
+        if (canton !== "all" && f.canton !== canton) return false;
+        if (kind !== "all" && f.kind !== kind) return false;
+        if (q && ![f.id, f.site, f.act_title, f.detail, f.clause, f.note, f.de, f.fr].join(" ").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+      if (ctPage > totalPages) ctPage = totalPages;
+      const start = (ctPage - 1) * PAGE_SIZE;
+      const slice = matched.slice(start, start + PAGE_SIZE);
+      document.getElementById("ct-count-label").textContent =
+        `Showing ${matched.length ? start + 1 : 0}–${start + slice.length} of ${matched.length.toLocaleString()} matching findings`;
+      document.getElementById("ct-page-label").textContent = `${ctPage} / ${totalPages}`;
+      document.getElementById("ct-prev").disabled = ctPage <= 1;
+      document.getElementById("ct-next").disabled = ctPage >= totalPages;
+      document.getElementById("ct-body").innerHTML = slice.map(f => {
+        const href = safeHref(f.link);
+        const siteHtml = href
+          ? `<a href="${href}" target="_blank" rel="noopener" class="font-mono hover:underline text-[var(--primary)]">${esc(f.site)}</a>`
+          : `<span class="font-mono">${esc(f.site)}</span>`;
+        const sig = f.verdict === "confirmed" && f.significance ? `<div class="mt-0.5 text-[10px] text-[var(--muted-foreground)]">${esc(f.significance)}</div>` : "";
+        const [label, cls] = VERDICT_LABEL[f.verdict] || VERDICT_LABEL.lead;
+        const wrong = f.verdict === "confirmed" && WRONG_VERSION[f.wrong_version] ? ` <span class="text-[var(--foreground)]">(${esc(WRONG_VERSION[f.wrong_version])})</span>` : "";
+        const fixed = f.fixed_in_newer_version ? `<div class="mt-1">Already fixed in a version the canton has published but not yet put in force.</div>` : "";
+        return `<tr>
+          <td class="py-2 pr-3 align-top"><span class="px-1.5 py-0.5 rounded font-mono whitespace-nowrap ${cls}">${label}</span>${sig}</td>
+          <td class="py-2 pr-3 font-mono whitespace-nowrap align-top">${esc(f.kind)}</td>
+          <td class="py-2 pr-3 align-top"><div class="whitespace-nowrap">${siteHtml}</div><div class="mt-0.5 text-[10px] text-[var(--muted-foreground)] max-w-[16rem]">${esc(f.act_title)}</div></td>
+          <td class="py-2 text-[var(--muted-foreground)]">${esc(f.detail)}${wrong}${noteHtml(f.note)}${fixed}</td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="4" class="py-6 text-center text-[var(--muted-foreground)]">No findings match.</td></tr>`;
+    }
+    ["ct-review-select", "ct-sig-select", "ct-check-select", "ct-canton-select", "ct-kind-select"].forEach(id =>
+      document.getElementById(id).addEventListener("change", () => { ctPage = 1; renderCantonal(); })
+    );
+    document.getElementById("ct-search-input").addEventListener("input", () => { ctPage = 1; renderCantonal(); });
+    document.getElementById("ct-prev").addEventListener("click", () => { if (ctPage > 1) { ctPage--; renderCantonal(); } });
+    document.getElementById("ct-next").addEventListener("click", () => { ctPage++; renderCantonal(); });
 
     // TAB 3: Upcoming consolidations
     function renderFutureIntro() {
