@@ -12,7 +12,7 @@ Three kinds of quotation are checked against the Akoma Ntoso XML (data/xml, data
   Every confirmed substantive finding in these four files needs such evidence: its own `quotes`, or the quotes of the verified case
   that lists it (tests/test_quotes.py);
 * the `source == "federal"` entries in the `quotes` lists of the cantonal review files (tools/cantonal_fed_refs_reviews.json,
-  tools/cantonal_other_fed_refs_reviews.json): {"source": "federal", "sr", "eid", "text"} with an optional `"lang"`
+  tools/cantonal_other_fed_refs_reviews.json, tools/cantonal_bilingual_reviews.json): {"source": "federal", "sr", "eid", "text"} with an optional `"lang"`
   (defaulting to `"de"`). Cantonal-text quotes (`source == "cantonal"`) live outside Fedlex and are not checked here,
   and `--harvest` and the federal `confirmed_substantive` counts stay scoped to the four federal review files.
 
@@ -64,6 +64,7 @@ REVIEW_FILES = (
 CANTONAL_REVIEW_FILES = (
     "tools/cantonal_fed_refs_reviews.json",
     "tools/cantonal_other_fed_refs_reviews.json",
+    "tools/cantonal_bilingual_reviews.json",
 )
 FEATURED_FILE = "tools/featured_cases.json"
 RESULT_FILE = ROOT / "results" / "quote_check.json"

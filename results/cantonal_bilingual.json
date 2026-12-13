@@ -5,9 +5,9 @@
   "acts_without_text": 94,
   "nodes_compared": 199901,
   "nodes_one_language_only": 55,
-  "number_conflict": 166,
-  "quantity_omitted": 38,
-  "reference_in_one_version": 355
+  "number_conflict": 129,
+  "quantity_omitted": 28,
+  "reference_in_one_version": 352
  },
  "by_canton": {
   "FR": {
@@ -15,43 +15,24 @@
    "acts_without_text": 94,
    "nodes_compared": 96279,
    "nodes_one_language_only": 16,
-   "number_conflict": 45,
-   "quantity_omitted": 12,
-   "reference_in_one_version": 188
+   "number_conflict": 35,
+   "quantity_omitted": 7,
+   "reference_in_one_version": 185
   },
   "VS": {
    "acts": 693,
    "nodes_compared": 103622,
    "nodes_one_language_only": 39,
-   "number_conflict": 121,
-   "quantity_omitted": 26,
+   "number_conflict": 94,
+   "quantity_omitted": 21,
    "reference_in_one_version": 167
   }
  },
  "by_kind": {
-  "bilingualNumberConflict": 166,
-  "bilingualQuantityOmitted": 38
+  "bilingualNumberConflict": 129,
+  "bilingualQuantityOmitted": 28
  },
  "findings": [
-  {
-   "id": "BI-0dfdb9c19b",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "FR",
-   "sn": "122.0.17",
-   "act_title": "Verordnung über die Staatsratssitzungen",
-   "site": "Art. 14 Abs. 1",
-   "uid": "t-0--t-2--t-2‐2--a-14--p-1",
-   "transitional": false,
-   "only_de": [
-    "14"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 14",
-   "de": "Die Entwürfe von Antworten auf Vernehmlassungen des Bundes werden dem Staatsrat grundsätzlich 14 Tage vor dem Schluss der Vernehmlassung unterbreitet; begründete Ausnahmen bleiben vorbehalten. Den Entwürfen liegen die Unterlagen bei, die vom Organ, das für die Vernehmlassung zuständig ist, geliefert werden, oder es wird der Link zur Internet-Adresse angegeben, unter der diese Unterlagen abgerufen werden können.",
-   "fr": "Les projets de réponse aux consultations fédérales sont soumis au Conseil d'Etat en principe quinze jours avant l'échéance de la consultation, sauf exception motivée. Ils sont accompagnés de la documentation fournie par l'organe consultant ou du lien électronique vers l'adresse Internet où cette documentation peut être consultée.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.0.17",
-   "version_id": 37637
-  },
   {
    "id": "BI-a493e572c1",
    "kind": "bilingualNumberConflict",
@@ -72,27 +53,6 @@
    "fr": "L'ordonnance du 13 mai 2009 sur l'organisation et le fonctionnement du Conseil des jeunes (RSF 122.21.411) est abrogée.",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.24.411",
    "version_id": 37936
-  },
-  {
-   "id": "BI-956eb657c9",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "122.70.1",
-   "act_title": "Gesetz über das Staatspersonal",
-   "site": "Art. 91 Abs. 1",
-   "uid": "t-0--t-8--t-8‐6--a-91--p-1",
-   "transitional": false,
-   "only_de": [
-    "59"
-   ],
-   "only_fr": [
-    "59a"
-   ],
-   "detail": "German 59; French 59a",
-   "de": "Mitarbeiterinnen und Mitarbeiter, die Überstunden leisten, die nicht nach Artikel 59 ausgeglichen werden können, haben unter Vorbehalt von Absatz 2 Anspruch auf deren Vergütung zum Stundenansatz und auf eine zusätzliche Entschädigung. In der Nacht oder an einem dienstfreien Tag geleistete Überstunden berechtigen ebenfalls zu einer zusätzlichen Entschädigung, selbst wenn sie ausgeglichen worden sind.",
-   "fr": "Sous réserve de l'alinéa 2, le collaborateur ou la collaboratrice qui accomplit des heures supplémentaires qui ne peuvent être compensées conformément à l'article 59 a droit à leur rémunération au taux horaire majoré d'une rétribution supplémentaire. Les heures supplémentaires accomplies la nuit ou un jour chômé donnent également droit à une rétribution supplémentaire, même si elles ont été compensées.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/122.70.1",
-   "version_id": 34974
   },
   {
    "id": "BI-b22d34b6ad",
@@ -177,27 +137,6 @@
    "version_id": 36264
   },
   {
-   "id": "BI-9d88c482b2",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "130.11",
-   "act_title": "Justizreglement",
-   "site": "Art. 78 Abs. 1",
-   "uid": "t-0--t-2--t-2‐6--a-78--p-1",
-   "transitional": false,
-   "only_de": [
-    "61"
-   ],
-   "only_fr": [
-    "61e"
-   ],
-   "detail": "German 61; French 61e",
-   "de": "Entschädigt der Staat eine amtliche Rechtsbeiständin oder einen amtlichen Rechtsbeistand, so ist Artikel 77 dieses Reglements anwendbar. Die Entschädigung entspricht bei Reisen ausserhalb des Kantons ab dem 61. Kilometer dem Bahnbillett erster Klasse zuzüglich 160 Franken für jeden halben Tag und 90 Franken je Nacht.",
-   "fr": "Lorsque l'Etat indemnise un ou une défenseur-e d'office, l'article 77 du présent règlement est applicable. Toutefois, lors de déplacements hors du canton, dès le 61e kilomètre, l'indemnité correspond au prix du billet de chemin de fer de première classe, plus un montant de 160 francs par demi-journée et de 90 francs par nuit.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/130.11",
-   "version_id": 34427
-  },
-  {
    "id": "BI-4db540da05",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
@@ -207,19 +146,14 @@
    "uid": "t-0--a-3--p-1",
    "transitional": false,
    "only_de": [
-    "11:15",
     "8.3",
     "8.45"
    ],
    "only_fr": [
-    "11",
-    "15",
-    "30",
-    "45",
-    "8",
-    "8"
+    "8:30",
+    "8:45"
    ],
-   "detail": "German 11:15, 8.3, 8.45; French 11, 15, 30, 45, 8, 8",
+   "detail": "German 8.3, 8.45; French 8:30, 8:45",
    "de": "Um die Unterhaltspflicht auf die Stiftung zu übertragen und um der Stiftung zu ermöglichen, ihrer Unterhaltspflicht nachzukommen, hat der Grosse Rat des Kantons Freiburg ihr anlässlich ihrer Errichtung die Liegenschaften übertragen, die laut den vom Büro des 1. Grundbuchkreises ausgestellten Auszügen vom 14. April 1966, 8.30, 8.45, 9.00 und 10.00 Uhr, vom 15. April 1966, 8.00 Uhr, und vom 12. Dezember 1966, 11.15 Uhr, im Grundbuch der Gemeinden Posieux und Arconciel wie folgt eingetragen sind⟦fn:paragraphtext_content_fn_2162577_2_1_c⟧:",
    "fr": "Pour transférer dite obligation d'entretien à la Fondation, tout en lui permettant en même temps d'y faire financièrement face, le Grand Conseil du canton de Fribourg a affecté à sa constitution les biens-fonds désignés au registre foncier des communes de Posieux et d'Arconciel, selon extraits du registre foncier délivrés par le bureau du 1 er arrondissement le 14 avril 1966, à 8 h. 30, 8 h. 45, 9 h. et 10 h., le 15 avril 1966, à 8 h. et le 12 décembre 1966, à 11 h. 15, extraits ci-annexés⟦fn:paragraphtext_content_fn_2162577_3_1_c⟧, ainsi qui suit:",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/191.23.31",
@@ -451,69 +385,6 @@
    "version_id": 35372
   },
   {
-   "id": "BI-a2702b84b8",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "44.11",
-   "act_title": "Reglement über die Stipendien und Studiendarlehen",
-   "site": "Art. 17",
-   "uid": "t-0--t-4--t-4‐2--a-17--p-1--l-a‐--sl-1‐",
-   "transitional": false,
-   "only_de": [
-    "3b"
-   ],
-   "only_fr": [
-    "3"
-   ],
-   "detail": "German 3b; French 3",
-   "de": "1. andere Prämien und Beiträge (Säule 3b) gemäss Steuerveranlagung",
-   "fr": "1. les autres primes et cotisations (3 e pilier b), selon l'avis de taxation",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/44.11",
-   "version_id": 36847
-  },
-  {
-   "id": "BI-d4103e0f4a",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "44.11",
-   "act_title": "Reglement über die Stipendien und Studiendarlehen",
-   "site": "Art. 17",
-   "uid": "t-0--t-4--t-4‐2--a-17--p-1--l-a‐--sl-2‐",
-   "transitional": false,
-   "only_de": [
-    "3a"
-   ],
-   "only_fr": [
-    "3"
-   ],
-   "detail": "German 3a; French 3",
-   "de": "2. Beiträge an anerkannte Formen der gebundenen Selbstvorsorge (Säule 3a)",
-   "fr": "2. les primes pour les formes reconnues de prévoyance individuelle liée (3 e pilier a)",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/44.11",
-   "version_id": 36847
-  },
-  {
-   "id": "BI-76733285bf",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "44.11",
-   "act_title": "Reglement über die Stipendien und Studiendarlehen",
-   "site": "Art. 17",
-   "uid": "t-0--t-4--t-4‐2--a-17--p-1--l-b‐--sl-1‐",
-   "transitional": false,
-   "only_de": [
-    "3b"
-   ],
-   "only_fr": [
-    "3"
-   ],
-   "detail": "German 3b; French 3",
-   "de": "1. andere Prämien und Beiträge (Säule 3b) gemäss Steuerveranlagung",
-   "fr": "1. les autres primes et cotisations (3 e pilier b), selon l'avis de taxation",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/44.11",
-   "version_id": 36847
-  },
-  {
    "id": "BI-8afd72f960",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
@@ -659,27 +530,6 @@
    "version_id": 36887
   },
   {
-   "id": "BI-909d53c7b1",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "631.33",
-   "act_title": "Beschluss über die Besteuerung der nichtlandwirtschaftlichen Liegenschaften",
-   "site": "Art. 2 Abs. 2",
-   "uid": "t-0--t-1--a-2--p-2",
-   "transitional": false,
-   "only_de": [
-    "1.5"
-   ],
-   "only_fr": [
-    "50"
-   ],
-   "detail": "German 1.5; French 50",
-   "de": "Für die Ermittlung der Anzahl Einheiten werden die Zimmer, Küchen, geheizten Wintergärten und die Schwimmbäder im Haus in Betracht gezogen. Im Untergeschoss werden einzig die Zimmer mit normalen Fenstern berücksichtigt. Bei den Mansarden wird die Fläche ab einer Höhe von 1.50 m berechnet (SIA-Normen).",
-   "fr": "Pour le calcul du nombre d'unités, les chambres, cuisines, jardins d'hiver chauffés et piscines intérieures sont pris en considération. En sous-sol, seules les chambres disposant d'une fenêtre normale sont retenues. La surface des mansardes est calculée à partir d'une hauteur de 1 m 50 (normes SIA).",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/631.33",
-   "version_id": 35402
-  },
-  {
    "id": "BI-1787ca9411",
    "kind": "bilingualQuantityOmitted",
    "canton": "FR",
@@ -697,69 +547,6 @@
    "fr": "Le détenteur ou la détentrice habituel‑le du chien a l'obligation d'annoncer à la banque de données, dans les quinze jours, tout changement d'adresse ainsi que la mort de l'animal.",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/725.31",
    "version_id": 26154
-  },
-  {
-   "id": "BI-e3fa5776a9",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "76.1",
-   "act_title": "Gesetz über die Enteignung",
-   "site": "Art. 57 Abs. 2",
-   "uid": "t-0--t-2--t-2‐2--t-2‐2‐5--a-57--p-2",
-   "transitional": false,
-   "only_de": [
-    "39"
-   ],
-   "only_fr": [
-    "39a"
-   ],
-   "detail": "German 39; French 39a",
-   "de": "Der Enteigner, die Enteigneten und die anderen Urheber von Eingaben werden zudem durch eine persönliche Anzeige benachrichtigt; sind sie jedoch sehr zahlreich, so kann von einer persönlichen Anzeige abgesehen werden, wenn die in Artikel 39 vorgeschriebene Anzeige diese Möglichkeit vorbehalten hat.",
-   "fr": "L'expropriant, les expropriés et les autres auteurs de productions reçoivent en outre un avis personnel; lorsqu'ils sont très nombreux, l'avis personnel peut être toutefois supprimé si l'avis prescrit par l'article 39 a réservé cette possibilité.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/76.1",
-   "version_id": 20256
-  },
-  {
-   "id": "BI-7b5a61a352",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "FR",
-   "sn": "76.1",
-   "act_title": "Gesetz über die Enteignung",
-   "site": "Art. 86 Abs. 3",
-   "uid": "t-0--t-2--t-2‐2--t-2‐2‐10--a-86--p-3",
-   "transitional": false,
-   "only_de": [
-    "90"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 90",
-   "de": "Ist eine endgültige Vermessung der enteigneten Grundfläche im Zeitpunkt der Fälligkeit noch nicht möglich, so hat der Enteigner 90 Prozent der Entschädigung, berechnet nach den im Enteignungsplan angegebenen Massen, auszuzahlen. Vorbehalten bleibt eine spätere Nach- oder Rückforderung.",
-   "fr": "Si le mesurage définitif de la surface expropriée n'est pas encore possible à l'échéance, l'expropriant doit payer quatre-vingt-dix pour cent de l'indemnité calculée sur la base des mesures indiquées dans le plan d'expropriation, sous réserve de versement complémentaire ou de restitution partielle.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/76.1",
-   "version_id": 20256
-  },
-  {
-   "id": "BI-0bd10dbbb8",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "780.1",
-   "act_title": "Mobilitätsgesetz",
-   "site": "Art. 138 Abs. 1",
-   "uid": "t-0--t-4--t-4‐3--t-4‐3‐2--a-138--p-1",
-   "transitional": false,
-   "only_de": [
-    "0.6",
-    "0.9"
-   ],
-   "only_fr": [
-    "60",
-    "90"
-   ],
-   "detail": "German 0.6, 0.9; French 60, 90",
-   "de": "Landwirtschaftliche Anpflanzungen mit einer maximalen Höhe von 0,60 Meter über dem Niveau der Fahrbahn und Hecken mit einer maximalen Höhe von 0,90 Meter sind innerhalb des Bauabstands zulässig:",
-   "fr": "Les plantations agricoles d'une hauteur maximale de 60 centimètres par rapport au niveau de la chaussée et les haies vives d'une hauteur maximale de 90 centimètres sont autorisées dans les limites de la distance de construction:",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/780.1",
-   "version_id": 34970
   },
   {
    "id": "BI-815b421cb0",
@@ -845,28 +632,6 @@
    "version_id": 37367
   },
   {
-   "id": "BI-5df1923f13",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "781.16",
-   "act_title": "Beschluss über die Strassenverkehrsgebühren",
-   "site": "Art. 10",
-   "uid": "t-0--a-10--p-1--l-1",
-   "transitional": false,
-   "only_de": [
-    "2.3"
-   ],
-   "only_fr": [
-    "2",
-    "30"
-   ],
-   "detail": "German 2.3; French 2, 30",
-   "de": "Bewilligung 1 Tag 1 Mt 12 Mte 24 Mte 36 Mte a) für Fahrten an Sonn- und Feiertagen oder in der Nacht für Fahrzeuge oder Lastenzüge Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 b) für die Benützung eines nicht bewilligten Fahrzeuges auf Strassen, die für Fahrzeuge mit mehr als 2,30 m Breite gesperrt sind Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 c) für den industriellen Gebrauch eines Landwirtschaftsfahrzeuges – Fr. 80 Fr. 100 Fr. 150 Fr. 200 d) für das Fahren mit einem haftpflichtversicherten Fahrzeug ohne Kontrollschilder im werkinternen Verkehr auf einer beschränkten Strecke – Fr. 80 Fr. 100 Fr. 150 Fr",
-   "fr": "Autorisation 1 jour 1 mois 12 mois 24 mois 36 mois a) pour la circulation de nuit, le dimanche et les jours fériés, pour un véhicule ou un train routier Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 b) pour l'utilisation d'un véhicule non autorisé sur les routes interdites aux véhicules de plus de 2 m 30 Fr. 30 Fr. 80 Fr. 100 Fr. 150 Fr. 200 c) pour l'utilisation industrielle d'un véhicule agricole – Fr. 80 Fr. 100 Fr. 150 Fr. 200 d) pour l'utilisation d'un véhicule dépourvu de plaques, mais au bénéfice d'une assurance responsabilité civile, affecté au trafic interne d'une entreprise sur un parcours l",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/781.16",
-   "version_id": 32948
-  },
-  {
    "id": "BI-d301dff99e",
    "kind": "bilingualNumberConflict",
    "canton": "FR",
@@ -876,14 +641,13 @@
    "uid": "t-0--a-2--p-1--l-i‐",
    "transitional": false,
    "only_de": [
-    "2020",
     "3",
-    "3"
+    "32020"
    ],
    "only_fr": [
     "03.06.2020"
    ],
-   "detail": "German 2020, 3, 3; French 03.06.2020",
+   "detail": "German 3, 32020; French 03.06.2020",
    "de": "i) Verordnung über die wirtschaftlichen Massnahmen zur Abfederung der Auswirkungen des Coronavirus durch die Unterstützung der Berufsberatung und der Berufsbildung vom 3. Juni 3 2020 (WMV-Bildung-COVID-19) (SGF 821.40.66);",
    "fr": "i) ordonnance du 3 juin 2020 sur les mesures économiques destinées à lutter contre les effets du coronavirus par un soutien à l'orientation et à la formation professionnelle (OMEF COVID-19) (RSF 821.40.66);",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/821.40.11",
@@ -930,47 +694,6 @@
    "fr": "La loi du 16 novembre 1999 sur la santé (RSF 821.0.1) est modifiée comme il suit: ...",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/822.2.1",
    "version_id": 2438
-  },
-  {
-   "id": "BI-2a5ebb5952",
-   "kind": "bilingualNumberConflict",
-   "canton": "FR",
-   "sn": "823.16",
-   "act_title": "Beschluss über die Tarife der Familienhilfe",
-   "site": "Art. 1",
-   "uid": "t-0--a-1--p-1--l-1",
-   "transitional": false,
-   "only_de": [
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.01",
-    "0.02",
-    "0.02",
-    "0.02",
-    "0.02",
-    "0.02",
-    "0.03"
-   ],
-   "only_fr": [
-    "2",
-    "2",
-    "2",
-    "2",
-    "2",
-    "3"
-   ],
-   "detail": "German 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.02, 0.02, 0.03; French 2, 2, 2, 2, 2, 3",
-   "de": "Steuerbares Einkommen Stundentarif Vermögen ab 30'000 Franken bis Fr. 5000 Fr. 5.00 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 5001 bis 10'000 Fr. 5.95 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 10'001 bis 15000 Fr. 6.90 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 15'001 bis 20'000 Fr. 7.85 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 20'001 bis 25'000 Fr. 8.80 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 25'001 bis 30'000 Fr. 9.75 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr. 30'001 bis 35'000 Fr. 10.70 + 1 Rappen/Stunde pro weitere 1000 Franken von Fr.",
-   "fr": "Revenu imposable Tarif horaire Fortune dès 30'000 francs jusqu'à Fr. 5000 Fr. 5.00 + 1 ct./heure par tranche de 1000 francs de Fr. 5001 à 10'000 Fr. 5.95 + 1 ct./heure par tranche de 1000 francs de Fr. 10'001 à 15'000 Fr. 6.90 + 1 ct./heure par tranche de 1000 francs de Fr. 15'001 à 20'000 Fr. 7.85 + 1 ct./heure par tranche de 1000 francs de Fr. 20'001 à 25'000 Fr. 8.80 + 1 ct./heure par tranche de 1000 francs de Fr. 25'001 à 30'000 Fr. 9.75 + 1 ct./heure par tranche de 1000 francs de Fr. 30'001 à 35'000 Fr. 10.70 + 1 ct./heure par tranche de 1000 francs de Fr. 35'001 à 40'000 Fr. 11.65 + 1 ct",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/823.16",
-   "version_id": 1263
   },
   {
    "id": "BI-c464ba117e",
@@ -1034,25 +757,6 @@
    "fr": "d) la loi complémentaire du 15 février 1868 sur la sanctification des dimanches et fêtes (RSF 865.10).",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/866.1.1",
    "version_id": 31427
-  },
-  {
-   "id": "BI-bcd55a54f5",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "FR",
-   "sn": "866.1.11",
-   "act_title": "Reglement über die Beschäftigung und den Arbeitsmarkt",
-   "site": "Art. 25",
-   "uid": "t-0--t-3--a-25--p-1--l-a‐",
-   "transitional": false,
-   "only_de": [
-    "14"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 14",
-   "de": "a) bei einem RAV angemeldet sind; eine Unterbrechung der Anmeldung für 14 Tage ist jedoch zulässig;",
-   "fr": "a) sont inscrits auprès d'un ORP, une interruption de l'inscription d'une durée de quinze jours pouvant toutefois être tolérée;",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/866.1.11",
-   "version_id": 22698
   },
   {
    "id": "BI-cccec25c67",
@@ -1200,44 +904,6 @@
    "fr": "L'ordonnance du 16 avril 2013 fixant les primes et les taxes pour l'élimination des déchets animaux (RSF 914.10.66) est abrogée.",
    "link": "https://bdlf.fr.ch/app/de/texts_of_law/914.10.66",
    "version_id": 25280
-  },
-  {
-   "id": "BI-dac14e3590",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "FR",
-   "sn": "917.1",
-   "act_title": "Gesetz über die Bodenverbesserungen",
-   "site": "Art. 150 Abs. 1",
-   "uid": "t-0--t-3--t-3‐6--a-150--p-1",
-   "transitional": false,
-   "only_de": [],
-   "only_fr": [
-    "10000"
-   ],
-   "detail": "only the French text has 10000",
-   "de": "Der Grundbuchverwalter kann öffentliche Urkunden für die im Artikel 147 Bst. c vorgesehenen Operationen ausfertigen, sofern die Gesamtfläche der auszutauschenden Grundstücke vier Hektaren und die allfällige Ausgleichszahlung zehntausend Franken nicht übersteigen. Dieser Betrag kann vom Staatsrat angepasst werden.",
-   "fr": "Les actes authentiques relatifs aux opérations visées à l'article 147 let. c peuvent être reçus par le conservateur du registre foncier si la surface totale des parcelles à échanger ne dépasse pas quatre hectares et la soulte éventuelle 10'000 francs. Ce montant peut être adapté par le Conseil d'Etat.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/917.1",
-   "version_id": 34667
-  },
-  {
-   "id": "BI-60712023a7",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "FR",
-   "sn": "931.1",
-   "act_title": "Gesetz über den Betrieb der Minen",
-   "site": "Art. 35 Abs. 2",
-   "uid": "t-0--a-35--p-2",
-   "transitional": false,
-   "only_de": [],
-   "only_fr": [
-    "200"
-   ],
-   "detail": "only the French text has 200",
-   "de": "Das Material dieser Werke darf ohne Genehmigung des Staatsrats weder verrückt noch hinweggenommen werden, bei Vermeidung einer Geldbusse von zweihundert Franken und der Pflicht zum Schadenersatz.",
-   "fr": "Le matériel de ces ouvrages ne peut être déplacé ni enlevé sans l'autorisation du Conseil d'Etat, sous peine de 200 francs d'amende et des dommages-intérêts.",
-   "link": "https://bdlf.fr.ch/app/de/texts_of_law/931.1",
-   "version_id": 18397
   },
   {
    "id": "BI-e16c0ab8ab",
@@ -1850,71 +1516,6 @@
    "version_id": 1043
   },
   {
-   "id": "BI-95423ac5ed",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "221.400",
-   "act_title": "Beschluss über die Organisation der Handelsregisterämter, das Statut und die Entlöhnung des Personals",
-   "site": "Art. 2 Abs. 2",
-   "uid": "t-0--a-2--p-2",
-   "transitional": false,
-   "only_de": [
-    "601"
-   ],
-   "only_fr": [
-    "601e"
-   ],
-   "detail": "German 601; French 601e",
-   "de": "Das Mindesteinkommen des Vorstehers wird ab der 601. jährlich vorgenommenen Eintragung im Tagebuch um 50 Franken pro Eintragung und um 35 Prozent der gemäss den Artikeln 7 und 9 bis 12 des Bundestarifs erhobenen Gebühren erhöht.",
-   "fr": "Le revenu minimal du préposé est majoré d'un montant de 50 francs par inscription, à compter de la 601e inscription opérée annuellement au journal et de 35 pour cent des émoluments perçus en application des articles 7 et 9 à 12 du tarif fédéral.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/221.400",
-   "version_id": 17720
-  },
-  {
-   "id": "BI-027f153149",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "221.602",
-   "act_title": "Beschluss betreffend den Erlass eines Normalarbeitsvertrags für hauswirtschaftliche Arbeitnehmer",
-   "site": "Art. 8 Abs. 2",
-   "uid": "t-0--t-4--a-8--p-2",
-   "transitional": false,
-   "only_de": [
-    "12:30"
-   ],
-   "only_fr": [
-    "12",
-    "30"
-   ],
-   "detail": "German 12:30; French 12, 30",
-   "de": "Die maximale tägliche Arbeitszeit beträgt 12 Stunden und 30 Minuten, Pausen am Morgen und am Nachmittag von je 15 Minuten inbegriffen.",
-   "fr": "La durée journalière maximale du travail est de 12 heures 30, y compris les pauses du matin et de l'après-midi de 15 minutes chacune.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/221.602",
-   "version_id": 22924
-  },
-  {
-   "id": "BI-97424d6853",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "221.608",
-   "act_title": "Beschluss über den Erlass eines Normalarbeitsvertrags für die Landwirtschaft",
-   "site": "Art. 9 Abs. 1",
-   "uid": "t-0--t-4--a-9--p-1",
-   "transitional": false,
-   "only_de": [
-    "53:45"
-   ],
-   "only_fr": [
-    "45",
-    "53"
-   ],
-   "detail": "German 53:45; French 45, 53",
-   "de": "Die wöchentliche Arbeitszeit beträgt im Jahresdurchschnitt 48 Stunden. Sie beträgt 53 Stunden und 45 Minuten für Arbeitnehmende, die hauptsächlich mit der Aufsicht des Viehs beschäftigt sind, und 55 Stunden für Arbeitsverträge die nicht länger als 4 Monate pro Jahr dauern.",
-   "fr": "La durée hebdomadaire du travail est de 48 heures en moyenne annuelle. Elle est de 53 heures et 45 minutes pour les travailleurs principalement préposés à la garde du bétail et de 55 heures pour ceux dont le contrat de travail ne dépasse pas 4 mois par année.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/221.608",
-   "version_id": 20055
-  },
-  {
    "id": "BI-4f9e9597e1",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
@@ -1955,25 +1556,6 @@
    "fr": "La loi sur le notariat du 15 décembre 2004 est modifiée.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/270.1",
    "version_id": 18751
-  },
-  {
-   "id": "BI-ba05f9547d",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "340.100",
-   "act_title": "Verordnung über die Rechte und Pflichten von inhaftierten Personen",
-   "site": "Art. 37 Abs. 1",
-   "uid": "t-0--t-3--a-37--p-1",
-   "transitional": false,
-   "only_de": [
-    "14"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 14",
-   "de": "Jeder inhaftierte Person muss über ein Einzelbett verfügen, das höher als das Bodenniveau angebracht ist, und über persönliche Bettwäsche, die mindestens alle 14 Tage zu wechseln ist. *",
-   "fr": "Chaque détenu doit disposer d'un lit individuel, surélevé par rapport au niveau du sol, et d'une literie individuelle changée tous les quinze jours au moins. *",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/340.100",
-   "version_id": 11287
   },
   {
    "id": "BI-48d2ae1202",
@@ -2204,28 +1786,6 @@
    "fr": "Le personnel enseignant assurant les mesures d’aide au cycle d’orientation (études dirigées, soutien hors classe, soutien pédagogique pour élèves allophones) doit être au bénéfice d’un titre d’enseignement du degré secondaire I, tel que défini à l’article 16 de la loi sur le personnel de la scolarité obligatoire et de l’enseignement secondaire du deuxième degré général et professionnel du 14 décembre 2011.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/411.300",
    "version_id": 1610
-  },
-  {
-   "id": "BI-f0fb57c2d2",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "412.6",
-   "act_title": "Interkantonale Vereinbarung über die Beiträge an die Ausbildungskosten in der beruflichen Grundbildung",
-   "site": "Art. 2 Abs. 1",
-   "uid": "t-0--t-1--a-2--p-1",
-   "transitional": false,
-   "only_de": [
-    "13",
-    "2002"
-   ],
-   "only_fr": [
-    "13.12.2002"
-   ],
-   "detail": "German 13, 2002; French 13.12.2002",
-   "de": "Die Vereinbarung gilt für den Bereich der beruflichen Grundbildung gemäss Artikel 12 bis 25 des Bundesgesetzes über die Berufsbildung vom 13. Dezem-ber 2002 (Berufsbildungsgesetz, BBG).",
-   "fr": "L'accord est valable pour la formation professionnelle initiale conformément aux art. 12 à 25 de la loi fédérale sur la formation professionnelle du 13 décembre 2002 (LFPr).",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/412.6",
-   "version_id": 1329
   },
   {
    "id": "BI-69b22ece50",
@@ -2477,28 +2037,6 @@
    "version_id": 14501
   },
   {
-   "id": "BI-91814b761a",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "520.300",
-   "act_title": "Beschluss betreffend die Bezeichnung der Kulturgüter von nationaler (A) und regionaler Bedeutung (B), in Anwendung des Bundesgesetzes über den Schutz der Kulturgüter bei bewaffneten Konflikten",
-   "site": "Art. A1-2",
-   "uid": "t-0--t-A1--a-A1‐2--p-3--l-1",
-   "transitional": false,
-   "only_de": [
-    "106.650",
-    "638.700"
-   ],
-   "only_fr": [
-    "106.650638.700"
-   ],
-   "detail": "German 106.650, 638.700; French 106.650638.700",
-   "de": "Gemeinde Objekt Koordination Saint-Maurice Grand-Rue (ensemble) 566.500/118.700 Saint-Maurice Eglise Saint-Sigismond et cure 566.380/118.530 Saint-Maurice Couvent et église des capucins 566.580/118.770 Saint-Maurice Hospice et chapelle Saint-Jacques 566.510/118.500 Saint-Maurice Ermitage Notre-Dame-du-Sex 565.960/118.410 Saint-Maurice Véro liiez, chapelle Saint-Maurice (champ des Martyrs) 566.410/117.190 Saint-Maurice Hôtel de ville (env. 1730) avec archives 566.500/118.800 Saint-Maurice Maison de Bons 566.530/118.730 Saint-Maurice La Gloriette 566.660/118.560 Saint-Maurice Gare et rotonde pou",
-   "fr": "Commune Objet Coordonnées Saint-Maurice Grand-Rue (ensemble) 566.500/118.700 Saint-Maurice Eglise Saint-Sigismond et cure 566.380/118.530 Saint-Maurice Couvent et église des capucins 566.580/118.770 Saint-Maurice Hospice et chapelle Saint-Jacques 566.510/118.500 Saint-Maurice Ermitage Notre-Dame-du-Sex 565.960/118.410 Saint-Maurice Véro liiez, chapelle Saint-Maurice (champ des Martyrs) 566.410/117.190 Saint-Maurice Hôtel de ville (env. 1730) avec archives 566.500/118.800 Saint-Maurice Maison de Bons 566.530/118.730 Saint-Maurice La Gloriette 566.660/118.560 Saint-Maurice Gare et rotonde pour l",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/520.300",
-   "version_id": 641
-  },
-  {
    "id": "BI-6c7ef4cf7b",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
@@ -2516,27 +2054,6 @@
    "detail": "German 100; French 105.5",
    "de": "Für die im Rahmen des Kaminfegerdienstes durchgeführten Arbeiten wird der Preis pro Arbeitsminute auf 1,45 Franken (exkl. MWST) festgelegt. Dieser Preis basiert auf dem Index vom November 2024 mit einem Wert von 107.8 Punkten (Basis 100=Juli 2024). *",
    "fr": "Pour les travaux effectués dans le cadre du service de ramonage le prix de la minute de travail est fixé à 1,45 francs (TVA non comprise). L'indice de référence est celui de novembre 2024, soit 107.8 (base 105.5=juillet 2024). *",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/540.101",
-   "version_id": 20929
-  },
-  {
-   "id": "BI-d88b51c6ce",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "540.101",
-   "act_title": "Verordnung betreffend den Unterhalt, die Reinigung und die Kontrolle der Feuerungs- und Rauchabzugsanlagen",
-   "site": "Art. A2-2",
-   "uid": "t-0--t-A2--a-A2‐2--p-2--l-1",
-   "transitional": false,
-   "only_de": [
-    "1000"
-   ],
-   "only_fr": [
-    "000"
-   ],
-   "detail": "German 1000; French 000",
-   "de": "Pos. Bezeichnung Minuten Franken 1.1 Grundtaxe (einschliesslich der Überprüfung der nichtbenutzten Kamine) 17 24,65 * 2.1 Zuschläge für entlegene Gebäude 3 4,35 * 3.1 Kamine bis zu 3 Stockwerken 12 17,40 * 3.2 Kamine bis zu 5 Stockwerken 16 23,20 * 3.3 Kamine mehr als 5 Stockwerke 20 29,00 * 3.4 Industrielle Kamine oder Zentralheizungen In Regie 3.5 Steigbare Kamine (Gr. Sektion mit Ummantelung, abgeschlossen) In Regie 4.1 Cheminées bis zu 3 Stockwerke, mit Herd und einfachem Rauchfang 35 50,75 * 4.2 Cheminées bis zu 5 Stockwerke, mit Herd und einfachem Rauchfang 39 56,55 * 4.3 Cheminées mit m",
-   "fr": "Pos. Libellés Minutes Francs 1.1 Taxe de base (y compris la vérification des cheminées non utilisées) 17 24,65 * 2.1 Supplément pour bâtiment hors agglomération 3 4,35 * 3.1 Cheminées jusqu'à 3 niveaux 12 17,40 * 3.2 Cheminées jusqu'à 5 niveaux 16 23,20 * 3.3 Cheminées de plus de 5 niveaux 20 29,00 * 3.4 Cheminées industrielles ou centrale de chauffe En régie 3.5 Cheminées pénétrables (Gd. Section avec manteau, borne) En régie 4.1 Cheminées de salon jusqu'à 3 niveaux avec foyer et hotte simple 35 50,75 * 4.2 Cheminées de salon jusqu'à 5 niveaux avec foyer et hotte simple 39 56,55 * 4.3 Cheminé",
    "link": "https://lex.vs.ch/app/de/texts_of_law/540.101",
    "version_id": 20929
   },
@@ -2648,64 +2165,6 @@
    "version_id": 16891
   },
   {
-   "id": "BI-8f7520fbe0",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "642.1",
-   "act_title": "Steuergesetz",
-   "site": "Art. 32",
-   "uid": "t-0--t-1--t-1‐1--t-1‐1‐2--a-32--p-1--l-1",
-   "transitional": false,
-   "only_de": [
-    "13203.95101700",
-    "15200.65114400",
-    "17144.00127100",
-    "18929.05139800",
-    "20726.10152500",
-    "22535.65165200",
-    "24358.05177900",
-    "26193.20190600",
-    "28041.00203300",
-    "29901.50216000",
-    "31789.30228800",
-    "33675.30241500",
-    "35574.00254200"
-   ],
-   "only_fr": [
-    "101700",
-    "114400",
-    "127100",
-    "13203.95",
-    "139800",
-    "15200.65",
-    "152500",
-    "165200",
-    "17144",
-    "177900",
-    "18929.05",
-    "190600",
-    "203300",
-    "20726.1",
-    "216000",
-    "22535.65",
-    "228800",
-    "241500",
-    "24358.05",
-    "254200",
-    "26193.2",
-    "28041",
-    "29901.5",
-    "31789.3",
-    "33675.3",
-    "35574"
-   ],
-   "detail": "German 13203.95101700, 15200.65114400, 17144.00127100, 18929.05139800, 20726.10152500, 22535.65165200, 24358.05177900, 26193.20190600, 28041.00203300, 29901.50216000, 31789.30228800, 33675.30241500, 35574.00254200; French 101700, 114400, 127100, 13203.95, 139800, 15200.65, 152500, 165200, 17144, 177900, 18929.05, 190600, 203300, 20726.1, 216000, 22535.65, 228800, 241500, 24358.05, 254200, 26193.2, 28041, 29901.5, 31789.3, 33675.3, 35574",
-   "de": "Klassen Steuersatz in Prozent Steuerbetrag 500 bis 6'300 2.0000 126.00 6'400 bis 12'700 2.7992 355.50 12'800 bis 19'000 3.6915 701.40 19'100 bis 25'400 4.5982 1'167.95 25'500 bis 38'100 6.2978 2'399.45 38'200 bis 50'800 7.6975 3'910.35 50'900 bis 63'500 8.9974 5'713.35 63'600 bis 76'200 10.4963 7'998.20 76'300 bis 88'900 11.7962 10'486.80 89'000 bis 101'600 12.9960 13'203.95 101'700 bis 114'300 13.2989 15'200.65 114'400 bis 127'000 13.4992 17'144.00 127'100 bis 139'700 13.5498 18'929.05 139'800 bis 152'400 13.5998 20'726.10 152'500 bis 165'100 13.6497 22'535.65 165'200 bis 177'800 13.6997 24'3",
-   "fr": "Classes de revenu imposable Taux en pour cent Produit de l'impôt Fr. 500 à 6'300 2.0000 Fr. 126.00 Fr. 6'400 à 12'700 2.7992 Fr. 355.50 Fr. 12'800 à 19'000 3.6915 Fr. 701.40 Fr. 19'100 à 25'400 4.5982 Fr. 1'167.95 Fr. 25'500 à 38'100 6.2978 Fr. 2'399.45 Fr. 38'200 à 50'800 7.6975 Fr. 3'910.35 Fr. 50'900 à 63'500 8.9974 Fr. 5'713.35 Fr. 63'600 à 76'200 10.4963 Fr. 7'998.20 Fr. 76'300 à 88'900 11.7962 Fr. 10'486.80 Fr. 89'000 à 101'600 12.9960 Fr. 13'203.95 Fr. 101'700 à 114'300 13.2989 Fr. 15'200.65 Fr. 114'400 à 127'000 13.4992 Fr. 17'144.00 Fr. 127'100 à 139'700 13.5498 Fr. 18'929.05 Fr. 139'",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
-   "version_id": 19582
-  },
-  {
    "id": "BI-9812303fc1",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
@@ -2715,28 +2174,24 @@
    "uid": "t-0--t-1--t-1‐1--t-1‐1‐5--a-60--p-1--l-1",
    "transitional": false,
    "only_de": [
-    "1.7170101000",
-    "1.9380201000",
     "1100501000",
     "1356601000",
     "1624701000",
+    "170101000",
     "1904801000",
-    "2.0600301000",
-    "2.1840401000",
     "2.85",
-    "2196901000"
+    "2196901000",
+    "380201000",
+    "600301000",
+    "840401000"
    ],
    "only_fr": [
-    "1.7",
-    "1.9",
     "101000",
     "1100",
     "1356",
     "1624",
     "170",
     "1904",
-    "2",
-    "2.1",
     "2.8",
     "201000",
     "2196",
@@ -2751,7 +2206,7 @@
     "840",
     "901000"
    ],
-   "detail": "German 1.7170101000, 1.9380201000, 1100501000, 1356601000, 1624701000, 1904801000, 2.0600301000, 2.1840401000, 2.85, 2196901000; French 1.7, 1.9, 101000, 1100, 1356, 1624, 170, 1904, 2, 2.1, 2.8, 201000, 2196, 301000, 380, 401000, 501000, 600, 601000, 701000, 801000, 840, 901000",
+   "detail": "German 1100501000, 1356601000, 1624701000, 170101000, 1904801000, 2.85, 2196901000, 380201000, 600301000, 840401000; French 101000, 1100, 1356, 1624, 170, 1904, 2.8, 201000, 2196, 301000, 380, 401000, 501000, 600, 601000, 701000, 801000, 840, 901000",
    "de": "Klassen Steuersatz in Promille Steuer 1'000 bis 10'000 1.0 10 11'000 bis 20'000 1.2 24 21'000 bis 30'000 1.3 39 31'000 bis 50'000 1.5 75 51'000 bis 100'000 1.7 170 101'000 bis 200'000 1.9 380 201'000 bis 300'000 2.0 600 301'000 bis 400'000 2.1 840 401'000 bis 500'000 2.2 1'100 501'000 bis 600'000 2.26 1'356 601'000 bis 700'000 2.32 1'624 701'000 bis 800'000 2.38 1'904 801'000 bis 900'000 2.44 2'196 901'000 bis 1'000'000 2.5 2'500 1'001'000 bis 1'100'000 2,55 2'805 1'101'000 bis 1'200'000 2.6 3'120 1'201'000 bis 1'300'000 2.65 3'445 1'301'000 bis 1'400'000 2.7 3'780 1'401'000 bis 1'500'000 2.75",
    "fr": "Classes de fortune imposable Taux en pour mille Produit de l'impôt Fr. 1'000 à 10'000 1.0 Fr. 10 Fr. 11'000 à 20'000 1.2 Fr. 24 Fr. 21'000 à 30'000 1.3 Fr. 39 Fr. 31'000 à 50'000 1.5 Fr. 75 Fr. 51'000 à 100'000 1.7 Fr. 170 Fr. 101'000 à 200'000 1.9 Fr. 380 Fr. 201'000 à 300'000 2.0 Fr. 600 Fr. 301'000 à 400'000 2.1 Fr. 840 Fr. 401'000 à 500'000 2.2 Fr. 1'100 Fr. 501'000 à 600'000 2.26 Fr. 1'356 Fr. 601'000 à 700'000 2.32 Fr. 1'624 Fr. 701'000 à 800'000 2.38 Fr. 1'904 Fr. 801'000 à 900'000 2.44 Fr. 2'196 Fr. 901'000 à 1'000'000 2.5 Fr. 2'500 Fr. 1'001'000 à 1'100'000 2.55 Fr. 2'805 Fr. 1'101'00",
    "link": "https://lex.vs.ch/app/de/texts_of_law/642.1",
@@ -2882,44 +2337,6 @@
    "version_id": 535
   },
   {
-   "id": "BI-e257c63db4",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "643.1",
-   "act_title": "Gesetz über die Handänderungssteuer",
-   "site": "Art. 14 Abs. 2",
-   "uid": "t-0--t-5--a-14--p-2",
-   "transitional": false,
-   "only_de": [
-    "100"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 100",
-   "de": "Jeder Wert wird auf 100 Franken aufgerundet.",
-   "fr": "Chaque valeur est arrondie à la centaine de francs supérieure.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/643.1",
-   "version_id": 523
-  },
-  {
-   "id": "BI-6c19125d9d",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "643.1",
-   "act_title": "Gesetz über die Handänderungssteuer",
-   "site": "Art. 16 Abs. 2",
-   "uid": "t-0--t-5--a-16--p-2",
-   "transitional": false,
-   "only_de": [
-    "100"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 100",
-   "de": "Jeder Wert wird auf 100 Franken aufgerundet.",
-   "fr": "Chaque valeur est arrondie à la centaine de francs supérieure.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/643.1",
-   "version_id": 523
-  },
-  {
    "id": "BI-19c4fabc72",
    "kind": "bilingualQuantityOmitted",
    "canton": "VS",
@@ -2938,27 +2355,6 @@
    "fr": "Les frais des experts seront supportés pour 50 pour cent par l'Etat et pour 50 pour cent par les communes intéressées.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/645.100",
    "version_id": 1517
-  },
-  {
-   "id": "BI-ef0ac1f48a",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "701.6",
-   "act_title": "Gesetz über die Erhebung von Grundeigentümerbeiträgen an die Erschliessungskosten und an weitere öffentliche Werke",
-   "site": "Art. 3",
-   "uid": "t-0--t-1--a-3--p-1--l-d‐",
-   "transitional": false,
-   "only_de": [
-    "985"
-   ],
-   "only_fr": [
-    "01.02.1985"
-   ],
-   "detail": "German 985; French 01.02.1985",
-   "de": "d) Forstgesetz vom 1. Februar l985 an die Kosten der Waldverbesserungen (Art. 34);",
-   "fr": "d) la loi forestière du 1 er février 1985, aux frais d'améliorations forestières (art. 34);",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/701.6",
-   "version_id": 4481
   },
   {
    "id": "BI-8eb20d45dd",
@@ -3025,27 +2421,6 @@
    "version_id": 19325
   },
   {
-   "id": "BI-3ccb549f98",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "721.8",
-   "act_title": "Gesetz über die Nutzbarmachung der Wasserkräfte",
-   "site": "Art. 68 Abs. 1",
-   "uid": "t-0--t-2--t-2‐4--a-68--p-1",
-   "transitional": false,
-   "only_de": [
-    "0.0.15"
-   ],
-   "only_fr": [
-    "0.15"
-   ],
-   "detail": "German 0.0.15; French 0.15",
-   "de": "Die Gemeinwesen sind ermächtigt, für den Betrieb von Pumpwerken auf ihren Territorien eine Pumpwerkabgabe von 0.15 Rappen pro aufgewendete Kilowattstunde Pumpenergie, mindestens jedoch zwei Franken pro Kilowatt für Werke mit 50 und mehr Megawatt installierte Pumpenleistung und 0.50 Franken pro Kilowatt für kleinere Pumpwerke zu erheben.",
-   "fr": "Les communautés sont autorisées à prélever, pour l'exploitation d'installations de pompage sur leurs territoires, une taxe de pompage-turbinage de 0.15 centime par kilowattheure employé d'énergie de pompage, mais au moins de 2 francs par kilowatt pour les installations dont la puissance des pompes est supérieure à 50 mégawatts ou de 0.50 franc par kilowatt pour les installations de pompage plus petites.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/721.8",
-   "version_id": 19325
-  },
-  {
    "id": "BI-207e43452e",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
@@ -3105,28 +2480,6 @@
    "fr": "Les décisions du département compétent et celles du conseil municipal sur les oppositions peuvent faire l'objet d'un recours au Conseil d'Etat qui statue de manière définitive.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/725.1",
    "version_id": 18028
-  },
-  {
-   "id": "BI-860c6918b0",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "725.109",
-   "act_title": "Reglement über die Gebühren für den Sondergebrauch des öffentlichen Eigentums auf kantonalen Verkehrswegen, an der Rhone und am Genfersee",
-   "site": "Art. 3",
-   "uid": "t-0--a-3--p-4--l-l‐",
-   "transitional": false,
-   "only_de": [
-    "30000"
-   ],
-   "only_fr": [
-    "000",
-    "30"
-   ],
-   "detail": "German 30000; French 000, 30",
-   "de": "l) Nutzung des Wasserabflusses bis zu 30'000 l/Min. 0,10 Franken/l pro Min. (Ausbauwassermenge)",
-   "fr": "l) utilisation de l'eau débit jusqu'à 30'000l/min 0,10 francs/l par min (débit équipé)",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/725.109",
-   "version_id": 22427
   },
   {
    "id": "BI-556b249b5d",
@@ -3289,27 +2642,6 @@
    "fr": "Toutes les dispositions contraires à la présente loi, en particulier le règlement intercantonal concernant la police de la navigation du 16 mai 1968, sont abrogées.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/747.2",
    "version_id": 383
-  },
-  {
-   "id": "BI-4df82cf7b9",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "747.204",
-   "act_title": "Reglement über den Tarif der Gebühren und Kosten in der Binnenschifffahrt",
-   "site": "Art. 9 Abs. 2",
-   "uid": "t-0--t-4--a-9--p-2",
-   "transitional": true,
-   "only_de": [
-    "2016"
-   ],
-   "only_fr": [
-    "01.07.2016"
-   ],
-   "detail": "German 2016; French 01.07.2016",
-   "de": "Das vorliegende Reglement wird im Amtsblatt veröffentlicht und tritt am 1. Juli.2016 in Kraft.",
-   "fr": "Le présent règlement sera publié au Bulletin officiel pour entrer en vigueur le 1 er juillet 2016.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/747.204",
-   "version_id": 379
   },
   {
    "id": "BI-bca104eea0",
@@ -3560,50 +2892,6 @@
    "version_id": 6100
   },
   {
-   "id": "BI-8d2ee20bda",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "822.20",
-   "act_title": "Gesetz betreffend die Ladenöffnung",
-   "site": "Art. 3 Abs. 1",
-   "uid": "t-0--t-1--a-3--p-1",
-   "transitional": false,
-   "only_de": [
-    "18:30"
-   ],
-   "only_fr": [
-    "18",
-    "30"
-   ],
-   "detail": "German 18:30; French 18, 30",
-   "de": "Die Läden können von Montag bis Freitag bis 18.30 Uhr geöffnet bleiben.",
-   "fr": "Les magasins peuvent être ouverts du lundi au vendredi jusqu'à 18 heures 30.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/822.20",
-   "version_id": 3316
-  },
-  {
-   "id": "BI-bc63e17153",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "822.20",
-   "act_title": "Gesetz betreffend die Ladenöffnung",
-   "site": "Art. 6 Abs. 1",
-   "uid": "t-0--t-2--a-6--p-1",
-   "transitional": false,
-   "only_de": [
-    "18:30"
-   ],
-   "only_fr": [
-    "18",
-    "30"
-   ],
-   "detail": "German 18:30; French 18, 30",
-   "de": "Bäckereien, Konditoreien, Molkereien, Blumengeschäfte, Kioske, Tabak- und Zeitungsläden können an Sonn- und Feiertagen bis 18.30 Uhr geöffnet sein, unter Vorbehalt dass sie nicht Teil eines Einkaufszentrums bilden.",
-   "fr": "Les boulangeries, pâtisseries, confiseries, laiteries, magasins de fleurs, kiosques, magasins de tabac et de journaux peuvent être ouverts jusqu'à 18 heures 30 les dimanches et les jours fériés, pour autant qu'ils ne fassent pas partie de centres commerciaux.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/822.20",
-   "version_id": 3316
-  },
-  {
    "id": "BI-2db9826f67",
    "kind": "bilingualQuantityOmitted",
    "canton": "VS",
@@ -3682,28 +2970,6 @@
    "fr": "a) * s'ajoutent les 5 pour cent de la fortune revalorisée nette, les cotisations à des formes reconnues de prévoyance individuelle liée (pilier 3a) jusqu'à concurrence du montant maximal admis pour les salariés, les éléments de revenus et de fortune acquis à l'étranger, les revenus de la fortune immobilière négatifs ainsi que les pertes commerciales non absorbées d’une activité indépendante;",
    "link": "https://lex.vs.ch/app/de/texts_of_law/832.105",
    "version_id": 23526
-  },
-  {
-   "id": "BI-11695db788",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "836.1",
-   "act_title": "Ausführungsgesetz zum Bundesgesetz über die Familienzulagen",
-   "site": "Art. 60 Abs. 2",
-   "uid": "t-0--t-7--a-60--p-2",
-   "transitional": true,
-   "only_de": [
-    "11.05.1983"
-   ],
-   "only_fr": [
-    "11",
-    "1983"
-   ],
-   "detail": "German 11.05.1983; French 11, 1983",
-   "de": "Das Gesetz betreffend das Dienstverhältnis der Beamten und Angestelltendes Staates Wallis vom 11. Mai 1983 wird geändert.",
-   "fr": "La loi fixant le statut des fonctionnaires et employés de l'Etat du Valais du 11mai 1983 est modifiée.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/836.1",
-   "version_id": 18588
   },
   {
    "id": "BI-b686d39fea",
@@ -3892,149 +3158,6 @@
    "version_id": 23122
   },
   {
-   "id": "BI-825fe74fd3",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "910.1",
-   "act_title": "Gesetz über die Landwirtschaft und die Entwicklung des ländlichen Raumes",
-   "site": "Art. 16",
-   "uid": "t-0--t-3--t-3‐2--a-16--p-2--l-2‐--sl-2‐2‐",
-   "transitional": false,
-   "only_de": [
-    "0.01"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 0.01",
-   "de": "2.2. von 0.8 bis 1 Rappen pro Kilo vermarktetes oder verarbeitetes Obst und Gemüse,",
-   "fr": "2.2. de 0.8 à 1 centime par kilo de fruits et légumes commercialisés ou transformés,",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.1",
-   "version_id": 19712
-  },
-  {
-   "id": "BI-2c78229ec9",
-   "kind": "bilingualQuantityOmitted",
-   "canton": "VS",
-   "sn": "910.1",
-   "act_title": "Gesetz über die Landwirtschaft und die Entwicklung des ländlichen Raumes",
-   "site": "Art. 20c",
-   "uid": "t-0--t-3--t-3‐3--a-20c--p-2--l-b‐",
-   "transitional": false,
-   "only_de": [
-    "0.01"
-   ],
-   "only_fr": [],
-   "detail": "only the German text has 0.01",
-   "de": "b) 5 Rappen pro Kilo eingekellerter Weinernte, 1 Rappen pro Kilo vermarkteten oder verarbeiteten Obsts und Gemüses, bzw. 5 Rappen pro Kilo anderer vermarkteter oder verarbeiteter landwirtschaftlicher Erzeugnisse.",
-   "fr": "b) 5 centimes par kilo de vendange encavée, 1 centime par kilo de fruits et légumes commercialisés ou transformés, respectivement 5 centimes par kilo d'autres produits agricoles commercialisés ou transformés.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.1",
-   "version_id": 19712
-  },
-  {
-   "id": "BI-42e3ecd25b",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "910.110",
-   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
-   "site": "Art. 5",
-   "uid": "t-0--t-2--a-5--p-1--l-a‐--sl-3‐",
-   "transitional": false,
-   "only_de": [
-    "0.0.05"
-   ],
-   "only_fr": [
-    "0.5"
-   ],
-   "detail": "German 0.0.05; French 0.5",
-   "de": "3. 0,5 Rappen pro Kilogramm vermarktete oder verarbeitete Aprikosen;",
-   "fr": "3. 0,5 centime par kilo d'abricots commercialisés ou transformés;",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
-   "version_id": 17674
-  },
-  {
-   "id": "BI-2fe98fc879",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "910.110",
-   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
-   "site": "Art. 5",
-   "uid": "t-0--t-2--a-5--p-1--l-b‐--sl-1‐",
-   "transitional": false,
-   "only_de": [
-    "1.0.05"
-   ],
-   "only_fr": [
-    "1.5"
-   ],
-   "detail": "German 1.0.05; French 1.5",
-   "de": "1. 1,5 Rappen pro Quadratmeter Anbaufläche für Kernobst,",
-   "fr": "1. 1,5 centime par mètre carré de culture de fruits à pépins,",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
-   "version_id": 17674
-  },
-  {
-   "id": "BI-37a66497d0",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "910.110",
-   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
-   "site": "Art. 5",
-   "uid": "t-0--t-2--a-5--p-1--l-b‐--sl-2‐",
-   "transitional": false,
-   "only_de": [
-    "0.0.15"
-   ],
-   "only_fr": [
-    "0.15"
-   ],
-   "detail": "German 0.0.15; French 0.15",
-   "de": "2. 0,15 Rappen pro Kilogramm vermarktetes oder verarbeitetes Kernobst;",
-   "fr": "2. 0,15 centime par kilo de fruits à pépins commercialisés ou transformés;",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
-   "version_id": 17674
-  },
-  {
-   "id": "BI-eaf7b0ca3f",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "910.110",
-   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
-   "site": "Art. 5",
-   "uid": "t-0--t-2--a-5--p-1--l-c‐--sl-1‐",
-   "transitional": false,
-   "only_de": [
-    "1.0.05"
-   ],
-   "only_fr": [
-    "1.5"
-   ],
-   "detail": "German 1.0.05; French 1.5",
-   "de": "1. 1,5 Rappen pro Quadratmeter Anbaufläche für Kirschen, Pflaumen oder Zwetschgen,",
-   "fr": "1. 1,5 centime par mètre carré de culture de cerises, de prunes ou de pruneaux,",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
-   "version_id": 17674
-  },
-  {
-   "id": "BI-f9d57cc578",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "910.110",
-   "act_title": "Reglement über die Spezialfinanzierung für meteorologische oder phytosanitäre Risiken im Bereich der Landwirtschaft",
-   "site": "Art. 5",
-   "uid": "t-0--t-2--a-5--p-1--l-c‐--sl-2‐",
-   "transitional": false,
-   "only_de": [
-    "0.0.03"
-   ],
-   "only_fr": [
-    "0.3"
-   ],
-   "detail": "German 0.0.03; French 0.3",
-   "de": "2. 0,3 Rappen pro Kilogramm vermarktete oder verarbeitete Kir-schen, Pflaumen oder Zwetschgen.",
-   "fr": "2. 0,3 centime par kilo de cerises, de prunes ou de pruneaux commercialisés ou transformés.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/910.110",
-   "version_id": 17674
-  },
-  {
    "id": "BI-24e474b883",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
@@ -4054,90 +3177,6 @@
    "fr": "g) l'arrêté relatif à l'application de l'ordonnance du Conseil fédéral sur le commerce des vins du 12 mai 1959;",
    "link": "https://lex.vs.ch/app/de/texts_of_law/916.142",
    "version_id": 22873
-  },
-  {
-   "id": "BI-59e4453eb6",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "916.472",
-   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
-   "site": "Art. 7",
-   "uid": "t-0--t-3--a-7--p-1--l-b‐",
-   "transitional": false,
-   "only_de": [
-    "4.15"
-   ],
-   "only_fr": [
-    "4:15"
-   ],
-   "detail": "German 4.15; French 4:15",
-   "de": "b) pro halben Tag (< 4.15 Stunden) 210 Pkt.",
-   "fr": "b) par demi-journée (<4h15) 210 pts.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
-   "version_id": 13910
-  },
-  {
-   "id": "BI-6c0b8f62c8",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "916.472",
-   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
-   "site": "Art. 7",
-   "uid": "t-0--t-3--a-7--p-1--l-c‐",
-   "transitional": false,
-   "only_de": [
-    "8.3"
-   ],
-   "only_fr": [
-    "8:30"
-   ],
-   "detail": "German 8.3; French 8:30",
-   "de": "c) pro ganzen Tag (8.30 Stunden) 390 Pkt.",
-   "fr": "c) par journée entière (8h30) 390 pts.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
-   "version_id": 13910
-  },
-  {
-   "id": "BI-d41cb49aeb",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "916.472",
-   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
-   "site": "Art. 7",
-   "uid": "t-0--t-3--a-7--p-2--l-a‐",
-   "transitional": false,
-   "only_de": [
-    "4.15"
-   ],
-   "only_fr": [
-    "4:15"
-   ],
-   "detail": "German 4.15; French 4:15",
-   "de": "a) pro halben Tag (<4.15 Stunden) 120 Pkt.",
-   "fr": "a) par demi-journée (<4h15) 120 pts.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
-   "version_id": 13910
-  },
-  {
-   "id": "BI-02d54b5ac8",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "916.472",
-   "act_title": "Reglement über die Kosten und Entschädigungen im Bereich Veterinärwesen",
-   "site": "Art. 7",
-   "uid": "t-0--t-3--a-7--p-2--l-b‐",
-   "transitional": false,
-   "only_de": [
-    "8.3"
-   ],
-   "only_fr": [
-    "8:30"
-   ],
-   "detail": "German 8.3; French 8:30",
-   "de": "b) pro ganzen Tag (8.30 Stunden) 200 Pkt.",
-   "fr": "b) par journée entière (8h30) 200 pts.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/916.472",
-   "version_id": 13910
   },
   {
    "id": "BI-33fc682460",
@@ -4194,57 +3233,13 @@
     "2656295"
    ],
    "only_fr": [
-    "2656",
-    "2950"
+    "26562950"
    ],
-   "detail": "German 2656295; French 2656, 2950",
+   "detail": "German 2656295; French 26562950",
    "de": "7. Ernen; Forststrasse Ernen – Rappental (2'654'515/1'138'900 bis 2'656'295/1'138'490),",
    "fr": "7. Ernen: route forestière Ernen – Rappental (2'654'515/1'138'900 à 2'656'2950/1'138'490),",
    "link": "https://lex.vs.ch/app/de/texts_of_law/922.110",
    "version_id": 23870
-  },
-  {
-   "id": "BI-fb858c033c",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "922.110",
-   "act_title": "Beschluss über die Ausübung der Jagd im Wallis 2026-2027",
-   "site": "Art. A5-2",
-   "uid": "t-0--t-5--a-A5‐2--p-1--l-a‐",
-   "transitional": true,
-   "only_de": [
-    "2"
-   ],
-   "only_fr": [
-    "2e"
-   ],
-   "detail": "German 2; French 2e",
-   "de": "Gemeinde(n) Strasse(n) Anniviers, Ayer Forststrasse Morasses: vom Dorf Mottec bis Biolec Anniviers, Ayer Strasse von Nava, von der Kantonsstrasse Ayer St.Luc bis zum Stall Tsahélet (P. 2523) Anniviers, Ayer Strasse von Petit-Mountet: von der Brücke Arpitetta (Höhenlinie 1900m) bis zur Hütte Petit Mountet Anniviers, Ayer Strasse Singline, von der Brücke Singline bis zum Bergrestaurant Sorebois Anniviers, Chandolin Strasse Step, vom Ort \"Sempelet\" bis zur interkommunalen Kläranlage Anniviers, Chandolin Strasse Gozan, von der Talstation des Sesselliftes Chandolin/Le Tsapé bis zu Verzweigung mit d",
-   "fr": "Commune(s) Rue(s) Anniviers, Ayer route forestière des Morasses: du village de Mottec jusqu’au Biolec Anniviers, Ayer route de Nava, de la route cantonale Ayer St.Luc jusqu’à l’étable de Tsahélet (pt 2523) Anniviers, Ayer route du Petit-Mountet: du pont de l’Arpitetta (cote 1900m) jusqu’à la cabane du Petit Mountet Anniviers, Ayer route de Singline, du pont de Singline jusqu’au restaurant d’altitude de Sorebois Anniviers, Chandolin route de la Step, du lieu-dit \"Sempelet\" jusqu’à la Step inter communale Anniviers, Chandolin route de Gozan, depuis le départ du télésiège Chandolin/Le Tsapé jusqu",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/922.110",
-   "version_id": 23870
-  },
-  {
-   "id": "BI-48715647df",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "931.1",
-   "act_title": "Gesetz über die Bergwerke und Steinbrüche",
-   "site": "Art. 54 Abs. 2",
-   "uid": "t-0--t-4--a-54--p-2",
-   "transitional": true,
-   "only_de": [
-    "1828",
-    "6"
-   ],
-   "only_fr": [
-    "06.12.1828"
-   ],
-   "detail": "German 1828, 6; French 06.12.1828",
-   "de": "Dem Concessionären, so vorzieht, unter dem Gesetze vom 6. December 1828 zu bleiben, wird es gestattet wenn er diese seine Absicht innert den drei auf die Inkrafttretung gegenwärtigen Gesetzes folgenden Monaten dem Verwaltungsrath durch ein schriftliches Verlangen erklärt.",
-   "fr": "Le concessionnaire qui préférerait être régi par la loi du 6 décembre 1828, y sera admis, moyennant qu'il déclare son intention, par une demande adressée à l'administration des mines, dans les trois mois dès la mise en vigueur de la présente loi.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/931.1",
-   "version_id": 65
   },
   {
    "id": "BI-03aabf8560",
@@ -4268,28 +3263,6 @@
    "version_id": 65
   },
   {
-   "id": "BI-9c30d94c5d",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "931.1",
-   "act_title": "Gesetz über die Bergwerke und Steinbrüche",
-   "site": "Art. 62 Abs. 1",
-   "uid": "t-0--t-5--a-62--p-1",
-   "transitional": false,
-   "only_de": [
-    "1841",
-    "22"
-   ],
-   "only_fr": [
-    "22.11.1841"
-   ],
-   "detail": "German 1841, 22; French 22.11.1841",
-   "de": "Die in Vollziehung gegenwärtigen Gesetzes vorzunehmenden Besichtigungen durch Sachkundige haben gemäss dem Gesetze des 22. Wintermonats 1841 zu geschehen.",
-   "fr": "Les expertises à opérer en exécution de la présente loi, auront lieu conformément à la loi du 22 novembre 1841.",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/931.1",
-   "version_id": 65
-  },
-  {
    "id": "BI-63681e8a64",
    "kind": "bilingualNumberConflict",
    "canton": "VS",
@@ -4309,27 +3282,6 @@
    "fr": "La loi concernant les dossiers de police judiciaire du 26 juin1984 est modifiée.",
    "link": "https://lex.vs.ch/app/de/texts_of_law/932.1",
    "version_id": 63
-  },
-  {
-   "id": "BI-0f84fe07ab",
-   "kind": "bilingualNumberConflict",
-   "canton": "VS",
-   "sn": "935.53",
-   "act_title": "Gesamtschweizerisches Geldspielkonkordat",
-   "site": "Art. 56 Abs. 1",
-   "uid": "t-0--t-7--t-7‐2--a-56--p-1",
-   "transitional": false,
-   "only_de": [
-    "54"
-   ],
-   "only_fr": [
-    "54s"
-   ],
-   "detail": "German 54; French 54s",
-   "de": "Die GESPA kann Zuschläge bis zu 50 Prozent der Gebühren gemäss Artikel 54 ff. erheben für Dienstleistungen oder Verfügungen, die:",
-   "fr": "La GESPA peut percevoir des suppléments de 50 pour cent au plus aux émoluments prévus aux article 54 s pour les prestations ou les décisions:",
-   "link": "https://lex.vs.ch/app/de/texts_of_law/935.53",
-   "version_id": 19944
   },
   {
    "id": "BI-db3ca9301d",

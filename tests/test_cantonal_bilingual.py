@@ -6,6 +6,7 @@ Synthetic LexWork acts, so no network or corpus is needed.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -73,6 +74,45 @@ def _run(paras, **kw) -> list[dict]:
     ("Das Reglement (SGF114.21.12) gilt.", "Le règlement (RSF 114.21.12) s'applique."),
     ("Die 300-m-Anlage.", "L'installation à 300 m."),
     ("Nach Absatz 1 gilt dies.", "Selon l'alinéa précédent, cela s'applique."),
+    # patterns behind the false positives of the review
+    ("Nach Artikel 54 ff.", "Selon l'article 54 s."),
+    ("Nach Artikel 54 ff.", "Selon l'article 54 s"),
+    ("Nach den Artikeln 25 ff.", "Selon les articles 25ss"),
+    ("Nach den Artikeln 653s ff. OR.", "Au sens des articles 653s ss CO."),
+    ("Nach Artikel 16n bis 16s EOG.", "Selon les articles 16n à 16s LAPG."),
+    ("Wie Artikel 59 bestimmt.", "Comme l'article 59 a droit de le prévoir."),
+    ("Nach Art. 13a Abs. 2.", "Selon l'art. 13 a alinéa 2."),
+    ("Das Gesetz vom 13. Dezem-ber 2002.", "La loi du 13 décembre 2002."),
+    ("Das Gesetz vom 6. December 1828.", "La loi du 6 décembre 1828."),
+    ("Das Gesetz vom 22. Wintermonats 1841.", "La loi du 22 novembre 1841."),
+    ("Ab 1. Juli.2016.", "Dès le 1er juillet 2016."),
+    ("Das Gesetz vom 11. Mai 1983.", "La loi du 11mai 1983."),
+    ("Das Forstgesetz von l985.", "La loi forestière de 1985."),
+    ("Höchstens 12 Stunden und 30 Minuten.", "Au maximum 12 heures 30."),
+    ("Höchstens 53 Stunden und 45 Minuten.", "Au maximum 53 heures et 45 minutes."),
+    ("Ein Tag zählt 8.30 Stunden.", "Une journée compte 8h30."),
+    ("Bis 18.30 Uhr.", "Jusqu'à 18 heures 30."),
+    ("Um 8.30 Uhr.", "A 8 h. 30."),
+    ("Von 8 Uhr 30 bis 11 Uhr 30.", "De 8 heures 30 à 11 heures 30."),
+    ("Zwischen 8 Uhr und 12 Uhr.", "Entre 8 heures et 12 heures."),
+    ("Anlagen über 1'000 kW.", "Installations de plus de 1'000kW."),
+    ("Bis zu 30'000 l/min.", "Jusqu'à 30'000l/min."),
+    ("Busse bis zehntausend Franken.", "Amende jusqu'à 10'000 francs."),
+    ("Busse von zweihundert Franken.", "Amende de 200 francs."),
+    ("Auf 100 Franken aufgerundet.", "Arrondi à la centaine de francs supérieure."),
+    ("90 Prozent der Kosten.", "Quatre-vingt-dix pour cent des frais."),
+    ("Eine Höhe von 0.60 m.", "Une hauteur de 60 cm."),
+    ("Weniger als 50 cm.", "Moins de 50 centimètres."),
+    ("Eine Höhe von 1.50 m.", "Une hauteur de 1 m 50."),
+    ("Säule 3a und 3b.", "3 e pilier a et 3 e pilier b."),
+    ("13'203.95 101'700 bis 114'300", "Fr. 13'203.95 Fr. 101'700 à 114'300"),
+    ("Fr. 119'408 Fr. 173'141", "Fr .119'408 Fr .173'141"),
+    ("0.05 Rappen pro kWh.", "0.05 centime par kWh."),
+    ("1 Rappen pro Kilo.", "1 centime par kilo."),
+    ("2 Rappen pro Stunde.", "2 ct. par heure."),
+    ("Ab dem 61. Kilometer.", "Dès le 61e kilomètre."),
+    ("Innert 14 Tagen.", "Dans les quinze jours."),
+    ("Innert 7 Tagen.", "Dans les huit jours."),
 ])
 def test_equivalent_versions_give_nothing(de, fr):
     assert _run([("1", de, fr)]) == []
@@ -113,6 +153,42 @@ def test_article_number_and_heading_compared_and_only_bilingual_acts():
     stats = Counter()
     assert bi.check_act(_act([("1", "Frist 5 Tage.", "Délai 4 jours.")], langs=("de",)), "FR", stats) == []
     assert stats["acts_not_bilingual"] == 1
+
+
+def test_quinze_jours_still_explains_15_days():
+    assert _run([("1", "Innert 15 Tagen.", "Dans les quinze jours.")]) == []
+    assert _run([("1", "Innert 21 Tagen.", "Dans les quinze jours.")])  # not a wildcard
+
+
+def test_glued_s_after_a_number_is_an_article_letter():
+    """'Art. 16s' is an article, so only 's' after a space, or 'ss', means 'and following'."""
+    f = _run([("1", "Nach Artikel 16s EOG.", "Selon l'article 16 LAPG.")])
+    assert f and f[0]["only_de"] == ["16s"] and f[0]["only_fr"] == ["16"]
+
+
+def test_reviews_cover_every_candidate():
+    """tools/cantonal_bilingual_reviews.json has one well-formed review per candidate in the committed results."""
+    root = TOOLS.parent
+    findings = json.loads((root / "results" / "cantonal_bilingual.json").read_text(encoding="utf-8"))["findings"]
+    reviews = json.loads((TOOLS / "cantonal_bilingual_reviews.json").read_text(encoding="utf-8"))
+    by_id = {f["id"]: f for f in findings}
+    ids = [r["id"] for r in reviews]
+    assert len(ids) == len(set(ids)) and set(ids) == set(by_id)
+    for r in reviews:
+        f = by_id[r["id"]]
+        assert r["kind"] == f["kind"] and r["site"] == f"{f['canton']} {f['sn']} {f['site']}", r["id"]
+        assert r["verdict"] in ("confirmed", "not_an_error", "false_positive") and r["note"].strip(), r["id"]
+        if r["verdict"] == "confirmed":
+            assert r["significance"] in ("substantive", "minor"), r["id"]
+            assert r["wrong_version"] in ("de", "fr", "both", "unclear"), r["id"]
+        else:
+            assert "significance" not in r and "wrong_version" not in r, r["id"]
+        for q in r["quotes"]:
+            assert q["source"] in ("cantonal", "federal") and q["text"].strip(), r["id"]
+            if q["source"] == "cantonal":
+                assert re.fullmatch(r"[A-Z]{2}", q["canton"]) and q["sn"] and q["lang"] in ("de", "fr"), r["id"]  # may cite a related act
+    confirmed = [r for r in reviews if r["verdict"] == "confirmed" and r["significance"] == "substantive"]
+    assert all(r["quotes"] for r in confirmed)
 
 
 def test_finding_id_is_stable_and_cli_writes_results(tmp_path):

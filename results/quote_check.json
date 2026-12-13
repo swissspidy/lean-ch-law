@@ -1,6 +1,6 @@
 {
-  "quotes": 717,
-  "verbatim": 714,
+  "quotes": 725,
+  "verbatim": 722,
   "marked": 3,
   "by_source": {
     "tools/featured_cases.json": {
@@ -35,6 +35,10 @@
     "tools/cantonal_other_fed_refs_reviews.json": {
       "quotes": 82,
       "verbatim": 82
+    },
+    "tools/cantonal_bilingual_reviews.json": {
+      "quotes": 8,
+      "verbatim": 8
     }
   },
   "reviews": 708,
