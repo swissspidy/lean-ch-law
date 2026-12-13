@@ -562,6 +562,23 @@ def decision_year(s: str | None) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def header_year(act: dict, g: Grammar = DE) -> int | None:
+    """The year of the act's own date in its header, for an act without `date_of_decision` (ZH, BE, SZ, GR, TI,
+    NE, GE, JU, whose texts begin 'Loi … du 18 mars 1998 Le Parlement …, vu …'): the last act date before the
+    enacting authority in the Ingress."""
+    ingress = next((u["text"] for u in act.get("units", []) if u.get("site") == "Ingress"), "")
+    m = ENACTING_RE.search(ingress)
+    if not m:
+        return None
+    head = FN_RE.sub("", ingress[:m.start()])
+    dates = act_dates(head, g)
+    if dates:
+        return dates[-1][1][0]
+    # NE prints the date before the title: '701.05 27 juin 1990 Décret concernant …'
+    bare = re.match(rf"^\s*[\d.]*\s*\d{{1,2}}(?:er|\.)?\s*(?:{'|'.join(g.months)})\s+(\d{{4}})\b", head)
+    return int(bare.group(1)) if bare else None
+
+
 class FederalModel:
     def __init__(self, data_dir: Path):
         cat = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
@@ -686,8 +703,9 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
                     continue
                 if art is None:
                     # the 1874 constitution also had SR 101: a pre-2000 cantonal act may cite it
-                    yr = decision_year(act.get("date_of_decision"))
-                    if sr == old_constitution_sr and yr is not None and yr < 2000:
+                    yr = decision_year(act.get("date_of_decision")) or header_year(act, g)
+                    # (its articles ran to 123: 'Art. 724' after 'SR 101' is a wrong SR number, not the old constitution)
+                    if sr == old_constitution_sr and yr is not None and yr < 2000 and int(re.match(r"\d+", num).group()) <= 123:
                         stats["old_constitution"] += 1
                         continue
                     stats["dangling"] += 1

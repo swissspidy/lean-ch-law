@@ -71,7 +71,7 @@ REPEALED_TEXT_RE = re.compile(r"^\s*(?:…|\.\.\.|\*|(?:Aufgehoben|aufgehoben|Ab
 AMENDING_PROVISION_RE = re.compile(
     r"\b(?:[Aa]ufgehoben|[Gg]eändert)\s+(?:werden|wird)\b|\b(?:[Aa]brogée?s?|[Mm]odifiée?s?|[Aa]brogat[oaie]|[Mm]odificat[oaie])\s*:|"
     r"\b(?:[Ss]ont|[Ee]st)\s+abrogée?s?\b|\b(?:[Ss]ono|[Èè])\s+abrogat[oaie]\b|"
-    r"\b(?:wird|werden)\s+(?:wie\s+folgt\s+|gemäss\s+Anhang\s+(?:⟦fn:[^⟧]+⟧\s*)?)?(?:geändert|aufgehoben|ergänzt)\b|"
+    r"\b(?:wird|werden|sind|ist)\b[^.;:]{0,80}?\b(?:geändert|aufgehoben|ergänzt)\b|"
     r"\bAufhebung\s+(?:bisherigen|des\s+bisherigen|von)\b|\b(?:Änderung|Aufhebung)\s+(?:bisherigen\s+)?(?:Rechts|anderer\s+Erlasse)\b|"
     r"\b(?:est|sont)\s+(?:modifiée?s?|abrogée?s?|complétée?s?)\b|\bmodifiée?s?\s+comme\s+suit\b|\babrogation\b|"
     r"\b(?:è|sono)\s+(?:modificat[oaie]|abrogat[oaie])\b")
@@ -100,6 +100,11 @@ def own_grammar(g: cf.Grammar) -> cf.Grammar:
 
 
 OWN_GRAMMARS = {k: own_grammar(g) for k, g in cf.GRAMMARS.items()}
+
+
+STAT_NAMES = {"sr_footnotes": "collection_footnotes", "sr_footnote_not_single": "collection_footnote_not_single",
+              "unknown_sr": "missing_act", "sr_chapter": "collection_chapter", "no_federal_text": "no_target_text",
+              "inactive": "repealed_article"}
 
 
 def article_key(site: str) -> str | None:
@@ -241,6 +246,9 @@ def main() -> int:
         acts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(cdir.glob("*.json"))] if cdir.is_dir() else []
         findings.extend(check_canton(c, acts, stats))
     findings.sort(key=lambda x: (x["canton"], x["sn"], x["unit"], x["kind"], x["target"], x["target_sr"]))
+    # check_act counts in the federal check's terms
+    for c, st in per_canton.items():
+        per_canton[c] = Counter({STAT_NAMES.get(k, k): v for k, v in st.items()})
     parsed_counts = {c: s.get("acts", 0) for c, s in per_canton.items()}
     fetch = cf.fetch_records([parsed_root.parent / "raw" / "_fetch.json", parsed_root.parent / "raw_other" / "_fetch.json"],
                              per_canton, parsed_counts=parsed_counts)

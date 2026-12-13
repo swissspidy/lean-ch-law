@@ -922,3 +922,36 @@ def test_cantonal_checker_and_lexwork_bug_fixes(tmp_path, monkeypatch):
     assert s1["complete"] is True and s1["fetched"] == 1 and s1["failed"] == []
     s2 = fc.fetch_canton("OW", tmp_path, 0.0, None)
     assert s2["complete"] is True and s2["cached"] == 0 and s2["fetched"] == 1 and s2["failed"] == []
+
+
+def _plain_act(units, footnotes, date="", lang="fr"):
+    return {"canton": "XX", "sn": "1.1", "title": "Décret", "abbr": "", "date_of_decision": date, "version_id": 1,
+            "link": "https://example.invalid", "has_text": True, "lang": lang,
+            "units": [{"site": s, "text": t, "transitional": False} for s, t in units], "footnotes": footnotes}
+
+
+def test_header_year_for_acts_without_decision_date():
+    act = _plain_act([("Ingress", "701.05 27 juin 1990 Décret concernant les marais Etat au 1 er janvier 2007 "
+                                  "Le Grand Conseil de la République et Canton de Neuchâtel, vu …")], {})
+    assert cf.header_year(act, cf.FR) == 1990
+    act = _plain_act([("Ingress", "Loi sur l'hôtellerie du 18 mars 1998 Le Parlement de la République et Canton du Jura, vu …")], {})
+    assert cf.header_year(act, cf.FR) == 1998
+    assert cf.header_year(_plain_act([("Art. 1", "Texte.")], {}), cf.FR) is None
+
+
+def test_old_constitution_only_for_its_article_range(tmp_path):
+    cat = {"ref_date": "2026-12-11", "active_by_sr": {"101": {"titles": {"de": "Bundesverfassung vom 18. April 1999"}}},
+           "repealed_only_srs": [], "not_yet_in_force_srs": [], "other_known_srs": []}
+    (tmp_path / "catalog.json").write_text(json.dumps(cat))
+    (tmp_path / "parsed" / "de").mkdir(parents=True)
+    arts = [{"part": "", "num": "1", "expanded_nums": ["1"], "raw_num": "Art. 1", "status": "inForce", "parsed_subs": False, "subs": []}]
+    (tmp_path / "parsed" / "de" / "101.json").write_text(json.dumps({"sr": "101", "articles": arts}))
+    model = cf.FederalModel(tmp_path)
+    head = "Décret du 27 juin 1990 Le Grand Conseil de la République et Canton de Neuchâtel, "
+    act = _plain_act([("Ingress", head + "vu l'article 24 sexies, alinéa 5, de la Constitution fédérale⟦fn:f1⟧"),
+                      ("Art. 2", "Les trouvailles au sens de l'article 724 de la Constitution fédérale⟦fn:f2⟧ appartiennent à l'Etat.")],
+                     {"f1": "RS 101", "f2": "SR 101"})
+    act["footnotes"]["f1"] = "SR 101"
+    found = {(f["unit"], f["target"]) for f in cf.check_act(act, model, Counter())}
+    # the 1874 constitution's Art. 24sexies in a 1990 act is not reported; an Art. 724 is a wrong SR number
+    assert found == {("Art. 2", "Art. 724")}

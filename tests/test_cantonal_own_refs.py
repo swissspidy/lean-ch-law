@@ -125,3 +125,10 @@ def test_cli_writes_results(tmp_path):
     with pytest.raises(subprocess.CalledProcessError):
         subprocess.run([sys.executable, str(TOOLS / "check_cantonal_own_refs.py"), "--data-dir", str(tmp_path),
                         "--cantons", "XX", "--out", str(out)], check=True, capture_output=True)
+
+
+def test_repeal_list_with_words_between():
+    citing = _act("AR", "822.11", [("Art. 11 Abs. 2", "Mit Inkrafttreten des Arbeitsgesetzes sind folgende kantonale Erlasse "
+                                                    "aufgehoben: 6. Art. 29–36 der Submissionsordnung⟦fn:f1⟧.")], {"f1": "bGS 712.1"})
+    target = _act("AR", "712.1", [("Art. 1", "Text.")], date="2021-01-01")
+    assert co.check_canton("AR", [citing, target], Counter()) == []
