@@ -85,6 +85,7 @@ ART_LABEL_RE = re.compile(
     rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+{_ART_SFX}?)(?:(?<=\d)(?:er|e))?(?![\w])\.?)|"
     rf"(?P<prem>Article\s+premier|Articolo\s+unico|Article\s+unique|Einziger\s+Artikel)|"
     rf"(?:§\s*(?P<p>\d+{_ART_SFX}?)(?![\w])\.?))")
+ART_NODOT_RE = re.compile(r"^\s*Art\s+(?P<n>\d+)(?P<p>)?(?P<prem>)?(?![\w.,])")
 PARA_NUM_RE = re.compile(rf"^\d{{1,3}}[a-z]?(?:\s?{LATIN})?$")
 SR_IN_TEXT_RE = re.compile(r"\((?:SR|RS)\s*(\d{1,3}(?:\.\d+)+|\d{3})\)")
 RS_NUM_RE = re.compile(r"\b(?:RS|SR)\s*(\d{1,3}(?:\.\d+)+|\d{3})\b")
@@ -953,6 +954,11 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
                 label_sym = rsym
                 cur_unit = None
         lm = None if (am or rm) else ART_LABEL_RE.match(line)
+        if lm is None and not (am or rm) and label_sym in ("", "Art.") and last_art_int >= 0:
+            # 'Art 26 La loi …' (JU 441.21): a label without its period, taken only as the next number
+            nm = ART_NODOT_RE.match(line)
+            if nm and int(nm.group("n")) == last_art_int + 1 and not CITATION_TAIL_RE.match(line[nm.end():].strip()):
+                lm = nm
         if lm and not re.match(r"^\s*Artikel", line):  # 'Artikel 5 Absatz 3 …' in a recital: no label
             num = "1" if lm.group("prem") else norm_art(lm.group("n") or lm.group("p") or "")
             n_int = int(re.match(r"\d+", num).group()) if re.match(r"\d+", num) else 0

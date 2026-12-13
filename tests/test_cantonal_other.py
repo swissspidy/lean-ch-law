@@ -1156,3 +1156,53 @@ def test_vd_date_norm_and_parser_state_machine_fixes(monkeypatch):
     ] + _filler(220, 12)
     a_ret, _ = _parse_pdf(monkeypatch, [p_ret], canton="ZH")
     assert [u["site"] for u in a_ret["units"]] == ["§ 1", "§ 2", "Art. 1", "§ 3–5", "§ 6"]
+
+
+def test_pdf_label_that_skips_ahead_must_be_followed(monkeypatch):
+    """A line that opens with a cited article ('Art. 30. Pour autoriser …' in a list of Civil Code articles
+    after Art. 2) is no label when the labels go on from the number before it (JU 211.1, CT-46bbc5894e, whose
+    Art. 21 was filed under 'Art. 30 al. 1'); a label that skips repealed articles still counts."""
+    p0 = [_line(100, ["Loi", "sur", "les", "tests"]),
+          _line(130, ["Art.", "1", "Le", "juge", "est", "compétent", "dans", "les", "cas", "suivants", ":"]),
+          _line(144, ["Art.", "30.", "Pour", "autoriser", "les", "changements", "de", "nom", "."]),
+          _line(158, ["Art.", "78.", "Pour", "dissoudre", "une", "association", "."]),
+          _line(180, ["Art.", "2", "Le", "notaire", "reçoit", "les", "testaments", "."]),
+          _line(200, ["Art.", "5", "Les", "corporations", "sont", "reconnues", "."]),
+          _line(220, ["Art.", "6", "Le", "Gouvernement", "édicte", "."])] + _filler(250, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
+    assert "Art. 30. Pour autoriser" in sites["Art. 1"] and "Art. 78." in sites["Art. 1"]
+    assert sites["Art. 2"] == "Le notaire reçoit les testaments ."
+    assert sites["Art. 5"] == "Les corporations sont reconnues ."  # Art. 3–4 repealed: the skip holds
+    assert not any(s.startswith(("Art. 30", "Art. 78")) for s in sites)
+
+
+def test_pdf_change_table_does_not_veto_a_label(monkeypatch):
+    """The table of amendments at the end lists a repealed article again ('Art. 11'); it does not make the
+    label after a repealed 'Art. 10–11' a citation (BE 762.415, here numbered 2–4)."""
+    p0 = [_line(100, ["Verordnung", "über", "Tests"]),
+          _line(130, ["Art.", "1", "Verteilung"]),
+          _line(144, [("1", SMALL), "Das", "Amt", "berechnet", "das", "Angebot", "."]),
+          _line(166, ["Art.", "2", "–3", "…"]),
+          _line(188, ["Art.", "4", "Inkrafttreten"]),
+          _line(202, [("1", SMALL), "Diese", "Verordnung", "tritt", "in", "Kraft", "."]),
+          _line(230, ["Änderungstabelle", "-", "Nach", "Beschluss"]),
+          _line(244, ["Art.", "3", "aufgehoben"])] + _filler(270, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0])
+    assert sites["Art. 4 Abs. 1"] == "Diese Verordnung tritt in Kraft ."
+
+
+def test_pdf_label_without_period_and_accented_margin_word(monkeypatch):
+    """'Art 26' without its period is the next label (JU 441.21, CT-699ab80c05; here 'Art 2'); a margin word
+    whose accent makes its box nearly body height ('d’utilité' beside 'Art. 21', JU 935.52) does not hide the
+    label."""
+    margin = 0.9 * BODY
+    p0 = [_line(100, ["Loi", "sur", "les", "archives"]),
+          _line(130, ["Art.", "1", "L'accès", "peut", "être", "restreint", "."]),
+          _line(150, ["Art", "2", "La", "loi", "sur", "l'information", "est", "applicable", "."]),
+          _line(170, ["Art.", "3", "Les", "données", "sont", "conservées", "."])] + _filler(200, 12)
+    left = _line(170, [("d’utilité", margin)], x=10.0)
+    p0[3] = left + p0[3]
+    act, sites = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
+    assert sites["Art. 2"] == "La loi sur l'information est applicable ."
+    assert "Art 2" not in sites["Art. 1"]
+    assert sites["Art. 3"].startswith("Les données sont conservées .")  # (the filler lines follow)
