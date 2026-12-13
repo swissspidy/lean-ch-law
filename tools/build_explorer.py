@@ -93,6 +93,8 @@ def cantonal_findings(root: Path = ROOT) -> list[dict]:
         by_id = {r["id"]: r for r in json.loads((root / reviews).read_text(encoding="utf-8"))}
         for f in json.loads((root / result).read_text(encoding="utf-8"))["findings"]:
             rev = by_id.get(f["id"], {})
+            if check == "bilingual" and rev and (rev.get("only_de"), rev.get("only_fr")) != (f["only_de"], f["only_fr"]):
+                rev = {}  # the id keeps its uid but the numbers changed: the verdict judged other numbers
             # the bilingual check records the provision only; the other checks prefix canton and act
             site = f["site"] if check != "bilingual" else f"{f['canton']} {f['sn']} {f['site']}"
             row = {
@@ -377,7 +379,7 @@ def main(args: argparse.Namespace) -> None:
       </p>
       <h1 class="masthead-title">Errors in Swiss Federal Law</h1>
       <p class="masthead-deck">
-        An automated audit of {acts_de:,} of {active_total:,} active federal acts in all three official languages, read from the official Fedlex XML: {arts_de:,} articles and {valid_refs:,} resolved cross-references, with every finding reviewed one by one.
+        An automated audit of {acts_de:,} of {active_total:,} active federal acts in all three official languages, read from the official Fedlex XML: {arts_de:,} articles and {valid_refs:,} resolved cross-references, with every finding reviewed one by one. An experimental <a href="#tab-cantonal">Cantonal law</a> tab adds {ct_n["confirmed"]:,} confirmed findings in the laws of the cantons.
       </p>
       <nav class="masthead-links" aria-label="Project and downloads">
         <a href="https://github.com/swissspidy/lean-ch-law" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
@@ -547,7 +549,7 @@ def main(args: argparse.Namespace) -> None:
     <!-- TAB: Cantonal law (experimental) -->
     <section id="tab-cantonal" role="tabpanel" aria-labelledby="tabbtn-cantonal" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
-        <p><strong class="text-[var(--foreground)]">Experimental.</strong> Three checks of the cantonal laws in force, read from the cantons' own law collections: <strong class="text-[var(--foreground)]">citations of federal law</strong> whose footnote gives the SR number, resolved against the federal model ({ct_check["federal"]:,} candidates, {ct_check_conf["federal"]:,} confirmed); <strong class="text-[var(--foreground)]">citations of the canton's own law</strong> whose footnote gives the number in the canton's collection ({ct_check["own"]:,} candidates, {ct_check_conf["own"]:,} confirmed); and <strong class="text-[var(--foreground)]">numbers that differ between the German and French texts</strong> of Fribourg and Valais, which are equally binding ({ct_check["bilingual"]:,} candidates, {ct_check_conf["bilingual"]:,} confirmed).</p>
+        <p><strong class="text-[var(--foreground)]">Experimental.</strong> Three checks of the cantonal laws in force, read from the cantons' law collections (for ZH, SZ and JU, and BE and GR where their collection cannot be reached, from the PDF copies on LexFind): <strong class="text-[var(--foreground)]">citations of federal law</strong> whose footnote gives the SR number, resolved against the federal model ({ct_check["federal"]:,} candidates, {ct_check_conf["federal"]:,} confirmed); <strong class="text-[var(--foreground)]">citations of the canton's own law</strong> whose footnote gives the number in the canton's collection ({ct_check["own"]:,} candidates, {ct_check_conf["own"]:,} confirmed); and <strong class="text-[var(--foreground)]">numbers that differ between the German and French texts</strong> of Fribourg and Valais, which are equally binding ({ct_check["bilingual"]:,} candidates, {ct_check_conf["bilingual"]:,} confirmed).</p>
         <p>Every candidate was reviewed one by one, with an AI assistant, against the cantonal text (and the federal act it cites), and carries a one-line note: <strong class="text-[var(--foreground)]">confirmed</strong> ({ct_n["confirmed"]:,}: {ct_sub:,} substantive, {len(ct_conf) - ct_sub:,} minor), <strong class="text-[var(--foreground)]">not an error</strong> ({ct_n["not_an_error"]:,}, e.g. a transitional provision that names the old act on purpose) or <strong class="text-[var(--foreground)]">false positive</strong> ({ct_n["false_positive"]:,}).{f" {ct_n['lead']:,} candidates still await review." if ct_n["lead"] else ""} None of them is kernel-checked, and only each canton's official publication is legally binding. Sources and method: <a href="https://github.com/swissspidy/lean-ch-law#cantonal-law-experimental" target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline">README</a>.</p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 space-y-3">
