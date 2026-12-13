@@ -881,6 +881,8 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
                 continue
             if bi < len(scope_at) and scope_at[bj] != scope_at[bi]:
                 break  # an annex starts before it: its articles are numbered afresh
+            if m <= min(3, last):
+                break  # the numbering starts again (an embedded agreement's § 1): it says nothing of ours
             if last < m < n:
                 return False  # the labels go on from `last`: n was cited at the start of a line
             if n < m <= n + 30:

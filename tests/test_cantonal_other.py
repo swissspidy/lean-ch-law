@@ -1244,3 +1244,16 @@ def test_pdf_label_without_period_is_no_law_citation(monkeypatch):
     act, sites = _parse_pdf(monkeypatch, [p0], canton="JU", lang="fr")
     assert "LAMal" in sites["Art. 1"]
     assert sites["Art. 2"].startswith("Le Gouvernement édicte .")
+
+
+def test_pdf_embedded_agreement_does_not_veto_the_outer_label(monkeypatch):
+    """An agreement quoted in full ('folgenden Wortlaut:') numbers its §§ afresh: its § 2 does not make the
+    act's own § 5 (after repealed §§ 2–4) a citation."""
+    p0 = [_line(100, ["Gesetz", "über", "Tests"]),
+          _line(130, ["§", "1", "Der", "Kanton", "tritt", "bei", "."]),
+          _line(160, ["§", "5", "Die", "Vereinbarung", "hat", "folgenden", "Wortlaut", ":"]),
+          _line(190, ["§", "1", "Die", "Parteien", "vereinbaren", "."]),
+          _line(210, ["§", "2", "Die", "Vereinbarung", "gilt", "."])] + _filler(240, 12)
+    act, sites = _parse_pdf(monkeypatch, [p0], canton="ZH")
+    assert any(s.startswith("§ 5") for s in sites)
+    assert "folgenden Wortlaut" not in sites["§ 1"]
