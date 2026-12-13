@@ -180,6 +180,11 @@ def test_shares_in_words_explain_only_percentages():
         assert [x["kind"] for x in _run([("1", de, fr)])] == ["bilingualQuantityOmitted"], (de, fr)
 
 
+def test_a_percentage_a_share_explains_is_no_quantity_left_over():
+    f = _run([("1", "Die Kosten werden zur Hälfte getragen.", "Les frais sont pris en charge à 50 % (art. 50).")])
+    assert f == []  # the leftover 50 is an article reference, counted but not reported
+
+
 def test_number_and_heading_of_an_article_get_their_own_ids():
     act = _act([("1", "Frist.", "Délai.")])
     art = act["text_of_law"]["selected_version"]["json_content"]["document"]["content"]["children"][0]

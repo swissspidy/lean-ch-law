@@ -242,7 +242,7 @@ def _canon(v: str) -> str:
     return v
 
 
-def features(text: str, lang: str) -> tuple[collections.Counter, collections.Counter, set[str], collections.Counter, collections.Counter]:
+def features(text: str, lang: str) -> tuple[collections.Counter, collections.Counter, collections.Counter, collections.Counter, collections.Counter]:
     """(numbers and dates in digits, numbers in words, quantities, shares in words, percentages) of one version
     of a node."""
     t = normalize(text, lang)
@@ -258,7 +258,7 @@ def features(text: str, lang: str) -> tuple[collections.Counter, collections.Cou
     t = THOUSANDS_RE.sub(lambda m: re.sub(SEP, "", m.group(0)), t)
     t = re.sub(r"\b(\d+)\s?er\b", r"\1", t)
     words = word_numbers(t, lang)
-    quantities = {_canon(next(g for g in m.groups() if g)) for m in QUANTITY_RE.finditer(t.replace(",", "."))}
+    quantities = collections.Counter(_canon(next(g for g in m.groups() if g)) for m in QUANTITY_RE.finditer(t.replace(",", ".")))
     shares = collections.Counter(v for w in WORD_RE.findall(t) if (v := SHARE_WORDS[lang].get(w.lower())))
     percents = collections.Counter(_canon(m.group(1)) for m in PERCENT_RE.finditer(t.replace(",", ".")))
     for m in TIME_RE.finditer(t):
@@ -279,7 +279,7 @@ def compare(de: str, fr: str) -> tuple[list[str], list[str], set[str], set[str]]
     only_de, only_fr = a - b, b - a
     # a number in digits on one side may be written in words on the other ('30 Tagen' / 'trente jours'); a share
     # in words explains a percentage only ('zur Hälfte' / '50 %')
-    for only, percents, words, shares in ((only_de, pa, wb, sb), (only_fr, pb, wa, sa)):
+    for only, percents, quantities, words, shares in ((only_de, pa, qa, wb, sb), (only_fr, pb, qb, wa, sa)):
         for v in list(only):
             if not v.isdigit():
                 continue
@@ -287,11 +287,12 @@ def compare(de: str, fr: str) -> tuple[list[str], list[str], set[str], set[str]]
                 del only[v]
             elif shares[int(v)] and percents[v]:  # a share explains the percentages, not '50 francs' besides
                 only[v] -= percents[v]
+                quantities[v] -= percents[v]  # what is left of v is no percentage: '(art. 50)' or '50 francs'
                 if only[v] <= 0:
                     del only[v]
     # a quantity counts as omitted only when the other version does not have the number at all
-    qa = {v for v in qa if v in only_de and v not in b}
-    qb = {v for v in qb if v in only_fr and v not in a}
+    qa = {v for v in qa if qa[v] > 0 and v in only_de and v not in b}
+    qb = {v for v in qb if qb[v] > 0 and v in only_fr and v not in a}
     return sorted(only_de.elements()), sorted(only_fr.elements()), qa, qb
 
 
