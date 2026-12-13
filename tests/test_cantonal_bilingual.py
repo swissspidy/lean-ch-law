@@ -171,9 +171,12 @@ def test_quantities_the_review_of_the_code_found_unreported():
 
 
 def test_shares_in_words_explain_only_percentages():
-    """'halben Jahr' and 'volle Betrag' do not explain an amount in francs (code review)."""
+    """'halben Jahr' and 'volle Betrag' do not explain an amount in francs, nor 'Hälfte' a per-mille rate or the
+    francs besides a percentage (code review)."""
     for de, fr in (("Nach einem halben Jahr erfolgt die Zahlung.", "Le paiement de 50 francs intervient après un semestre."),
-                   ("Der volle Betrag wird erstattet.", "Le montant plus 100 francs est remboursé.")):
+                   ("Der volle Betrag wird erstattet.", "Le montant plus 100 francs est remboursé."),
+                   ("Die Kosten werden zur Hälfte getragen.", "Les frais sont pris en charge à 50 ‰."),
+                   ("Die Kosten werden zur Hälfte getragen.", "Les frais sont pris en charge à 50 % avec 50 francs en plus.")):
         assert [x["kind"] for x in _run([("1", de, fr)])] == ["bilingualQuantityOmitted"], (de, fr)
 
 
