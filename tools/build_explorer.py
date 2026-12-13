@@ -385,7 +385,7 @@ def main(args: argparse.Namespace) -> None:
         <a href="data/summary.json" download>Summary (JSON)</a>
         <a href="data/featured.json" download>Verified cases (JSON)</a>
         <a href="data/future_amendments.json" download>Upcoming (JSON)</a>
-        <a href="{CANTONAL_DATA}" download>Cantonal findings (JSON)</a>
+        <a id="ct-download" href="{CANTONAL_DATA}" download>Cantonal findings (JSON)</a>
         <button id="theme-toggle" type="button" class="theme-toggle">
           Dark theme
         </button>
@@ -1164,6 +1164,12 @@ def main(args: argparse.Namespace) -> None:
 
     // Cantonal law: the findings are fetched when the tab first opens (the single-file copy embeds them)
     {CANTONAL_INLINE}
+    if (CANTONAL_INLINE) {{
+      // the single-file copy has no data/ folder beside it: download the embedded findings instead
+      const a = document.getElementById("ct-download");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(CANTONAL_INLINE, null, 0)], {{ type: "application/json" }}));
+      a.download = "cantonal_findings.json";
+    }}
     let CANTONAL = null;
     let ctPage = 1;
     let ctLoading = false;

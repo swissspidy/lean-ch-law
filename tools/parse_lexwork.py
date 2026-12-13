@@ -86,7 +86,8 @@ def parse_act(raw: dict, canton: str) -> dict | None:
         "date_of_decision": tol.get("date_of_decision") or "",
         "version_id": sv.get("structured_document_id"),
         "version_dates": sv.get("version_dates_str") or "",
-        "link": tol.get("canonical_link") or "",
+        # OW's API gives http:// links; every collection is served over https (http:// only redirects)
+        "link": re.sub(r"^http://", "https://", tol.get("canonical_link") or ""),
         "langs": [l["language"]["iso639_1_code"] for l in sv.get("available_languages") or []],
         "has_text": bool(doc),
         "units": [],

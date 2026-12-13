@@ -230,7 +230,7 @@ def normalize(text: str, lang: str) -> str:
     t = re.sub(r"\b(\d+[a-z]?)(?:bis|ter|quater)\b", r"\1", t)
     # 'art. 13 a', not 'l'article 59 a droit' (has)
     t = re.sub(r"\b([Aa]rt\.|Artikel\w*|articles?)\s+(\d+)\s([a-z])\b(?!['’])(?!\s+(?!alinéa)[a-zéèà]{3,})", r"\1 \2\3", t)
-    t = re.sub(r"\b((?:19|20)\d{2})\s*[/–-]\s*(\d{2})\b(?!\d)", lambda m: f"{m.group(1)}/{m.group(1)[:2]}{m.group(2)}", t)
+    t = re.sub(r"\b((?:19|20)\d{2})\s*[/–-]\s*(\d{2})\b(?!\d|[.,]\d)", lambda m: f"{m.group(1)}/{m.group(1)[:2]}{m.group(2)}", t)
     return t
 
 
@@ -296,6 +296,27 @@ def compare(de: str, fr: str) -> tuple[list[str], list[str], set[str], set[str]]
     return sorted(only_de.elements()), sorted(only_fr.elements()), qa, qb
 
 
+EXCERPT = 600
+
+
+def excerpt(text: str, values: list[str]) -> str:
+    """At most EXCERPT characters of a node's text, from 200 characters before the first value the version
+    has alone (normalized, so it is looked up digit by digit, separators allowed), or from the start."""
+    if len(text) <= EXCERPT:
+        return text
+    pos = None
+    for v in values:
+        digits = re.sub(r"\D", "", v)
+        if not digits:
+            continue
+        m = re.search(r"(?<!\d)" + r"[\s'’.,]?".join(digits) + r"(?!\d)", text)
+        if m and (pos is None or m.start() < pos):
+            pos = m.start()
+    start = 0 if pos is None else max(0, min(pos - 200, len(text) - EXCERPT))
+    out = text[start:start + EXCERPT]
+    return ("…" if start else "") + out + ("…" if start + EXCERPT < len(text) else "")
+
+
 def finding_id(*parts: str) -> str:
     return "BI-" + hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()[:10]
 
@@ -326,7 +347,7 @@ def check_act(raw: dict, canton: str, stats: collections.Counter) -> list[dict]:
             "id": finding_id(canton, sn, uid, kind, *(["heading"] if part == "heading" else [])),
             "kind": kind, "canton": canton, "sn": sn, "act_title": tol.get("title", ""), "site": site, "uid": uid,
             "transitional": transitional, "only_de": only_de, "only_fr": only_fr, "detail": detail,
-            "de": de[:600], "fr": fr[:600], "link": tol.get("canonical_link") or "",
+            "de": excerpt(de, only_de), "fr": excerpt(fr, only_fr), "link": re.sub(r"^http://", "https://", tol.get("canonical_link") or ""),
             "version_id": sv.get("structured_document_id"),
         })
 

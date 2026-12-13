@@ -793,7 +793,7 @@ def test_explorer_cantonal_tab_matches_the_reviewed_results(explorer_html, repo_
     assert 'id="tabbtn-cantonal"' in explorer_html and 'aria-controls="tab-cantonal"' in explorer_html
     assert 'id="tab-cantonal" role="tabpanel"' in explorer_html
     assert build_explorer.CANTONAL_INLINE in explorer_html, "the page fetches the cantonal data; only the single-file copy embeds it"
-    assert f'href="{build_explorer.CANTONAL_DATA}" download' in explorer_html
+    assert f'id="ct-download" href="{build_explorer.CANTONAL_DATA}" download' in explorer_html
 
     served = json.loads((repo_root / "docs" / build_explorer.CANTONAL_DATA).read_text(encoding="utf-8"))
     assert served == build_explorer.cantonal_findings(repo_root), "docs/data/cantonal_findings.json is stale: rerun build_explorer.py"

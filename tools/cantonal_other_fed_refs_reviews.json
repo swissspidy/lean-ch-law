@@ -7888,19 +7888,19 @@
   ]
  },
  {
-  "id": "CT-1f2dccd3ac",
+  "id": "CT-2e89330a14",
   "kind": "cantonalRefToInactive",
-  "site": "SZ 620.110.1 Art. 12t Abs. 5",
+  "site": "SZ 620.110.1 Art. 12ter Abs. 5",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Art. 12t Abs. 5 of the intercantonal diploma agreement requires systematic use of the AHV number 'gemäss Artikel 50e Abs. 3' AHVG. Art. 50d-50g AHVG were repealed on 1 Jan 2022; systematic use of the AHV number by cantonal and other bodies is now governed by Art. 153b ff. AHVG (authorisation in Art. 153c). [Carried over from CT-1f2dccd3ac: unit label 'Art. 12t Abs. 5' -> 'Art. 12ter Abs. 5' (parser fix).]",
+  "note": "Art. 12ter Abs. 5 of the intercantonal diploma agreement requires systematic use of the AHV number 'gemäss Artikel 50e Abs. 3' AHVG. Art. 50d-50g AHVG were repealed on 1 Jan 2022; systematic use of the AHV number by cantonal and other bodies is now governed by Art. 153b ff. AHVG (authorisation in Art. 153c). [Carried over from CT-1f2dccd3ac: unit label 'Art. 12t Abs. 5' -> 'Art. 12ter Abs. 5' (parser fix).]",
   "quotes": [
    {
     "source": "cantonal",
     "canton": "SZ",
     "sn": "620.110.1",
-    "unit": "Art. 12t Abs. 5",
+    "unit": "Art. 12ter Abs. 5",
     "text": "Im Register wird ebenfalls die Versichertennummer gemäss Artikel 50e Abs. 3 des Bundesgesetzes vom 20. Dezember 1946"
    },
    {

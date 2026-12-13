@@ -252,3 +252,24 @@ def test_cli_fails_without_acts(tmp_path):
     r = subprocess.run([sys.executable, str(TOOLS / "check_cantonal_bilingual.py"), "--data-dir", str(tmp_path),
                         "--out", str(tmp_path / "out.json")], capture_output=True, text=True)
     assert r.returncode == 1 and "no LexWork acts" in r.stderr
+
+
+def test_date_range_is_not_read_as_a_year_range():
+    """'01.10.2026 - 30.01.2027' is two dates; '2026 - 30' must not become the years 2026/2030."""
+    assert bi.normalize("01.10.2026 - 30.01.2027", "de") == "01.10.2026 - 30.01.2027"
+    assert bi.normalize("die Jahre 2019-20.", "de") == "die Jahre 2019/2020."
+    assert bi.normalize("l'année 2026/27, la", "fr") == "l'année 2026/2027, la"
+
+
+def test_excerpt_shows_the_disputed_number():
+    text = "x " * 400 + "bis 30.01.2027 Mo - Sa" + " y" * 400
+    out = bi.excerpt(text, ["30.01.2027"])
+    assert "30.01.2027" in out and out.startswith("…") and out.endswith("…")
+    assert len(out) <= bi.EXCERPT + 2
+    assert bi.excerpt("short 1'200", ["1200"]) == "short 1'200"
+    assert bi.excerpt(text, ["99999"]) == text[: bi.EXCERPT] + "…"
+
+
+def test_links_use_https():
+    data = json.loads((TOOLS.parent / "results" / "cantonal_bilingual.json").read_text(encoding="utf-8"))
+    assert all(f["link"].startswith("https://") for f in data["findings"])

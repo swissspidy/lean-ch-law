@@ -4899,10 +4899,10 @@
   "kind": "bilingualNumberConflict",
   "site": "VS 922.110 Art. A1-1",
   "only_de": [
-   "2030.01.2027"
+   "30.01.2027"
   ],
   "only_fr": [
-   "2031.01.2027"
+   "31.01.2027"
   ],
   "verdict": "confirmed",
   "significance": "minor",
