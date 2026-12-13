@@ -52,8 +52,10 @@ import parse_lexwork  # noqa: E402
 
 FN = "⟦fn:{}⟧"
 WS_RE = re.compile(r"\s+")
-LATIN = (r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
-         r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|bis|ter)")
+LATIN_NON_BIS = (r"(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|noviesdecies|octiesdecies|"
+                 r"tredecies|terdecies|duodecies|undecies|quinquies|septies|quater|sexies|octies|novies|nonies|decies|ter)")
+LATIN = rf"(?:{LATIN_NON_BIS}|bis)"
+_SPACED_LATIN = rf"(?:{LATIN_NON_BIS}|bis(?!\s+\d))"
 PARA_LABEL = {"de": "Abs.", "fr": "al.", "it": "cpv."}
 # headings under which provisions are transitional, final or commencement clauses
 TRANSITIONAL_RE = re.compile(
@@ -72,14 +74,15 @@ CHAPTER_HEADING_RE = re.compile(
     r"^(?:(?:Chapitre|Titre|Section|Capitolo|Titolo|Sezione|Kapitel|Abschnitt|Teil|Partie|Parte)\b|"
     r"[IVXLC]+\.?\s|[A-Z]\.\s|\d+(?:\.\d+)*\.?\s+[A-ZÄÖÜÉÈ])")
 # an article label at the start of a paragraph or line; guard spaced 'bis'/'e'/'a' before digits so
-# 'Art. 8 bis 12', 'Art. 3 e 36', and 'Art. 3 a 5' are not misread as '8bis', '3e', or '3a'.
+# 'Art. 8 bis 12', 'Art. 3 e 36', and 'Art. 3 a 5' are not misread as '8bis', '3e', or '3a',
+# while keeping spaced non-'bis' ordinals like 'Art. 12 ter 2' intact.
 _ART_SFX = (
-    rf"(?:{LATIN}|\s{LATIN}(?!\s+\d)|"
-    rf"[a-z](?:{LATIN}|\s{LATIN}(?!\s+\d))?|"
-    rf"\s(?!(?:e|a)\s+\d)[a-z](?:{LATIN}|\s{LATIN}(?!\s+\d))?)"
+    rf"(?:{LATIN}|\s{_SPACED_LATIN}|"
+    rf"[a-z](?:{LATIN}|\s{_SPACED_LATIN})?|"
+    rf"\s(?!(?:e|a)\s+\d)[a-z](?:{LATIN}|\s{_SPACED_LATIN})?)"
 )
 ART_LABEL_RE = re.compile(
-    rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+{_ART_SFX}?)(?:er|e)?(?![\w])\.?)|"
+    rf"^\s*(?:(?:Art(?:\.|icle|icolo|ikel)\s*(?P<n>\d+{_ART_SFX}?)(?:(?<=\d)(?:er|e))?(?![\w])\.?)|"
     rf"(?P<prem>Article\s+premier|Articolo\s+unico|Article\s+unique|Einziger\s+Artikel)|"
     rf"(?:§\s*(?P<p>\d+{_ART_SFX}?)(?![\w])\.?))")
 PARA_NUM_RE = re.compile(rf"^\d{{1,3}}[a-z]?(?:\s?{LATIN})?$")
@@ -460,6 +463,7 @@ def parse_word_html(raw: bytes, meta: dict, eli_map: dict[str, str] | None = Non
         cls = p.cls().lower()
         am = ANNEX_RE.match(plain)
         if am and len(plain.split()) <= 8 and not re.search(r"[.,;:]$", plain):
+            art, para, trans = am.group(0).strip(), "", False
             last_art_int = -1
         # a bold label ends where the bold run ends ('Art. 4' + 'Le autorità …' in TI)
         lead = clean(re.sub(r"⟦fn:[^⟧]*⟧|⟦b⟧", "", s).replace(BOLD_CLOSE, " "))
@@ -569,12 +573,12 @@ ANNEX_RE = re.compile(r"^(?:Anhang|Anhänge|Annexe|Annexes|Allegato|Allegati)(?:
 CITATION_TAIL_RE = re.compile(
     r"^(?:des|der|dem|den|und|bis|ff?\.|Abs\.|Absatz|Absätze|Bst\.|Buchstabe|lit\.|Ziff\.|Ziffer|Satz|al\.|alinéa|"
     r"let\.|lettre|ch\.|chiffre|cpv\.|capoverso|lett\.|lettera|n\.|de|du|des|della|del|LS|SR|RS)(?![\w])")
-LABEL_ONLY_RE = re.compile(rf"^(?:Art(?:\.|icle|icolo)?\s*\d+\s?[a-z]?(?:\s?{LATIN})?(?:er)?|§\s*\d+[a-z]?|Article premier)\.?$")
+LABEL_ONLY_RE = re.compile(rf"^(?:Art(?:\.|icle|icolo)?\s*\d+\s?[a-z]?(?:\s?{LATIN})?(?:er)?|§\s*\d+\s?[a-z]?(?:\s?{LATIN})?|Article premier)\.?$")
 # Standalone repealed/grouped article-range line ('§§ 1–17.', '§§ 39–40 a.', '§§ 45 a und 46.'):
 # advances last_art_int so an act whose opening articles are repealed (e.g. ZH 230) is not stuck in Ingress.
 REPEALED_RANGE_RE = re.compile(
     rf"^(?P<sym>§§|Artt?\.|Articles?|Articol[oi])\s*"
-    rf"(?P<n1>\d+){_ART_SFX}?\s*(?:[–—-]|bis|und|et|e|à|a)\s*(?P<n2>\d+){_ART_SFX}?"
+    rf"(?P<n1>\d+){_ART_SFX}?(?:\s*[–—-]\s*|\s+(?:bis|und|et|e|à|a)\s+)(?P<n2>\d+){_ART_SFX}?"
     rf"\.?(?:\s*(?:…|\.\.\.|aufgehoben|abrog\w*)\.?)?$", re.I)
 # Introduces an embedded agreement/text whose own articles restart at Art. 1 (e.g. ZH 410.4 § 2).
 EMBEDDED_TEXT_RE = re.compile(
@@ -906,8 +910,15 @@ def parse_pdf(pdf: Path, meta: dict) -> dict:
         if rm:
             rsym = "§" if rm.group("sym").startswith("§") else "Art."
             r1, r2 = int(rm.group("n1")), int(rm.group("n2"))
-            rok = (r1 <= 3 if last_art_int < 0 else last_art_int <= r1 <= last_art_int + 30) and r1 <= r2
-            if rok and (not label_sym or rsym == label_sym):
+            span_ok = r1 <= r2 and r2 - r1 <= 200
+            rok = (r1 <= 3 if last_art_int < 0 else last_art_int <= r1 <= last_art_int + 30) and span_ok
+            rsym_ok = not label_sym or rsym == label_sym
+            if (not rok or not rsym_ok) and span_ok and outer_state is not None and rsym == outer_state[0] \
+                    and outer_state[1] <= r1 <= outer_state[1] + 30:
+                label_sym, last_art_int = outer_state
+                outer_state = None
+                rok = rsym_ok = True
+            if rok and rsym_ok:
                 art = f"{annex} {rsym} {r1}–{r2}".strip()
                 para = ""
                 last_art_int = r2

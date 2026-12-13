@@ -124,7 +124,10 @@ class Http:
 
 def safe_name(sn: str) -> str:
     """A file name stem for a systematic number ('D 1 05.15' -> 'D_1_05.15')."""
-    return re.sub(r"[^\w.-]+", "_", sn.strip())
+    stem = re.sub(r"[^\w.-]+", "_", sn.strip())
+    if not stem or stem in (".", "..") or stem.startswith("_"):
+        raise ValueError(f"unsafe systematic number stem: {sn!r}")
+    return stem
 
 
 # --- listings ---------------------------------------------------------------------------------------
@@ -200,7 +203,7 @@ def source_url(canton: str, platform: str, act: dict, lang: str) -> str:
     if platform == "word_htm" and canton == "NE":
         return f"https://rsn.ne.ch/DATA/program/books/rsne/htm/{urllib.parse.quote(act['sn'], safe='')}.htm"
     if platform == "word_htm" and canton == "GE":
-        return f"https://silgeneve.ch/legis/program/books/rsg/htm/{ge_file(act['sn'])}.htm"
+        return f"https://silgeneve.ch/legis/program/books/rsg/htm/{urllib.parse.quote(ge_file(act['sn']), safe='')}.htm"
     raise ValueError(f"no source URL for {canton}/{platform}")
 
 
