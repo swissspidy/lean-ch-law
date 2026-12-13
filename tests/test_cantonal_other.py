@@ -986,7 +986,8 @@ def test_parse_cantonal_other_regex_and_safety_hardening(tmp_path, monkeypatch):
 def test_fetch_cantonal_other_url_encoding_and_vd_validation(tmp_path):
     assert fco.source_url("NE", "word_htm", {"sn": "10/1"}, "fr").endswith("/10%2F1.htm")
     assert fco.source_url("GE", "word_htm", {"sn": "D 1 05/1"}, "fr").endswith("/rsg_d1_05%2F1.htm")
-    for bad_sn in ("", "_index", "_fetch", ".", ".."):
+    assert fco.public_link("GE", "word_htm", {"sn": "D 1 05#1"}, "fr").endswith("/rsg_d1_05%231.htm")
+    for bad_sn in ("", "_index", "_fetch", ".", "..", "! 1"):
         with pytest.raises(ValueError):
             fco.safe_name(bad_sn)
     assert "/10%2F1?" in fco.public_link("VD", "vd_blv", {"sn": "10/1", "vd_id": "9"}, "fr")
@@ -1005,6 +1006,30 @@ def test_fetch_cantonal_other_url_encoding_and_vd_validation(tmp_path):
     assert stats["complete"] is True
     assert (be_dir / "1.1.json").exists() and not (be_dir / "1.1.pdf").exists()
     assert (be_dir / "stray_dir").is_dir()
+    # Unsafe stems are recorded per act without aborting subsequent acts in either fetch loop.
+    bad_lw_index = {"1": [
+        {"systematic_number": "! 1", "title": "Bad", "structured_document_id": 1},
+        {"systematic_number": "1.2", "title": "Good", "structured_document_id": 8},
+    ]}
+    http3 = _FakeHttp({"lightweight_index": bad_lw_index, "show_as_json":
+                       {"text_of_law": {"systematic_number": "1.2", "selected_version": {"structured_document_id": 8}}}})
+    stats_lw = fco.fetch_canton(http3, "BE", tmp_path / "lw", None, False)
+    assert stats_lw["complete"] is False and stats_lw["fetched"] == 1
+    assert [sn for sn, _ in stats_lw["failed"]] == ["! 1"]
+    assert (tmp_path / "lw" / "BE" / "1.2.json").exists()
+    http4 = _FakeHttp({
+        "recueil-systematique?": [
+            {"typeElement": "ACTE", "atelierId": "1", "code": "! 1", "libelle": "Bad"},
+            {"typeElement": "ACTE", "atelierId": "2", "code": "10.1", "libelle": "Good"},
+        ],
+        "recueil-systematique": [{"code": "1"}],
+        "CONSOLIDE": [{"versionType": "ACTUELLE", "htmlId": "h2", "titre": "Good"}],
+        "/html": b'<div class="akn-act">ok</div>',
+    })
+    stats_vd = fco.fetch_canton(http4, "VD", tmp_path / "vd", None, False)
+    assert stats_vd["complete"] is False and stats_vd["fetched"] == 1
+    assert [sn for sn, _ in stats_vd["failed"]] == ["! 1"]
+    assert (tmp_path / "vd" / "VD" / "10.1.html").exists()
 
 
 def test_fetch_canton_keeps_old_format_body_on_failed_replacement(tmp_path, monkeypatch):

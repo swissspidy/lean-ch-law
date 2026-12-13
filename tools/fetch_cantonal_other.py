@@ -216,8 +216,6 @@ def public_link(canton: str, platform: str, act: dict, lang: str) -> str:
                 + urllib.parse.urlencode({"id": act["vd_id"]}))
     if platform == "ti_rl":
         return f"{TI_BASE}/legge/num/{act['ti_num']}"
-    if platform == "word_htm" and canton == "GE":
-        return f"https://silgeneve.ch/legis/program/books/rsg/htm/{ge_file(act['sn'])}.htm"
     return source_url(canton, platform, act, lang)
 
 
@@ -271,7 +269,11 @@ def fetch_lexwork_canton(http: Http, canton: str, out: Path, limit: int | None, 
     keep = []
     for a in acts:
         sn = a["systematic_number"]
-        stem = safe_name(sn)
+        try:
+            stem = safe_name(sn)
+        except ValueError as e:
+            stats["failed"].append([sn, str(e)[:200]])
+            continue
         meta_path, raw_path = out / f"{stem}.meta.json", out / f"{stem}.json"
         keep.append(meta_path.name)
         old = read_meta(meta_path)
@@ -369,7 +371,11 @@ def fetch_canton(http: Http, canton: str, out_root: Path, limit: int | None, ref
         ext = ".pdf" if platform == "lexfind_pdf" else ".html"
         keep = []
         for a in acts:
-            stem = safe_name(a["sn"])
+            try:
+                stem = safe_name(a["sn"])
+            except ValueError as e:
+                stats["failed"].append([a["sn"], str(e)[:200]])
+                continue
             meta_path, raw_path = out / f"{stem}.meta.json", out / f"{stem}{ext}"
             keep.append(meta_path.name)
             old = read_meta(meta_path)
