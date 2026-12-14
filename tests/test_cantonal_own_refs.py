@@ -375,3 +375,28 @@ def test_section_sign_preserved_in_detail_while_target_keeps_art():
         ("cantonalOwnDanglingRef", "Art. 14", "SG 640.100 has no § 14"),
     }
 
+
+def test_attached_f_abbreviation_and_suffixed_lower_endpoint_order():
+    # 1. Attached 'Art. 517f.' inside a repealed block is still skipped as 'f.' abbreviation,
+    #    while an explicit repealed 'Art. 518f' keeps precedence and is reported.
+    t_block = _act("OW", "130.2", [("Art. 510–520", "…"), ("Art. 518f", "…")], date="2000-01-01")
+    c_block = _act("OW", "921.2", [
+        ("Art. 1", "Nach Art. 517f. des Gesetzes⟦fn:f1⟧."),
+        ("Art. 2", "Nach Art. 518f. des Gesetzes⟦fn:f1⟧."),
+    ], {"f1": "GDB 130.2"})
+    stats = Counter()
+    got = [(f["unit"], f["kind"], f["target"]) for f in co.check_canton("OW", [c_block, t_block], stats)]
+    assert got == [("Art. 2", "cantonalOwnRefToRepealed", "Art. 518f")]
+    assert stats["f_suffix"] == 1
+
+    # 2. A suffixed lower endpoint ('Art. 51a–53') is placed before interior integers in _order,
+    #    so span_has_live_other sees live Art. 52 between 51a and 53.
+    t_order = _act("OW", "130.3", [("Art. 51a–53", "…"), ("Art. 52", "Re-enacted live text.")], date="2000-01-01")
+    model = co.CantonalModel("OW", {"130.3": t_order})
+    assert [k for k, _ in model.doc("130.3")["_order"]] == ["51a", "52", "53"]
+    c_order = _act("OW", "921.3", [("Art. 1", "Nach Art. 51a–53 des Gesetzes⟦fn:f1⟧.")], {"f1": "GDB 130.3"})
+    stats2 = Counter()
+    assert co.check_canton("OW", [c_order, t_order], stats2) == []
+    assert stats2["range_partly_live"] == 2
+
+

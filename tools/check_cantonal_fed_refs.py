@@ -747,7 +747,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter, ti_titles: TicinoTit
                     stats["range_partly_live"] += 1
                     continue
                 target = f"Art. {num}" + (f" ({path})" if path else "")
-                if (lang == "de" and not path and art is None and re.fullmatch(r"\d+f", num)
+                if (lang == "de" and not path and (art is None or art.get("inferred")) and re.fullmatch(r"\d+f", num)
                         and num[:-1] in doc["_lookup"] and re.search(rf"\b{re.escape(num)}\.", src_text)):
                     # 'Art. 517f.' is mostly 'Art. 517 f.' (and the following one), not an Art. 517f
                     stats["f_suffix"] += 1

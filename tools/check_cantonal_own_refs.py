@@ -190,7 +190,8 @@ class _RangeLookup(dict):
             return None
         for lo, hi, sym in self._repealed_ranges:
             if lo <= kt <= hi:
-                return {"status": "repealed", "raw_num": f"{sym} {key}", "parsed_subs": False, "subs": []}
+                return {"status": "repealed", "raw_num": f"{sym} {key}", "parsed_subs": False, "subs": [],
+                        "inferred": True}
         return None
 
     def get(self, key, default=None):
@@ -356,16 +357,12 @@ class CantonalModel:
                             sym = "§" if u["site"].startswith("§") else "Art."
                             repealed_ranges.append((t1, t2, sym))
                             # a consolidated text prints only repealed provisions as a range ('§ 18–24', 'Art. 175–176a')
-                            for n in range(t1[0], t2[0] + 1):
-                                if t1 <= (n, "", 0) <= t2 and str(n) not in arts:
-                                    arts[str(n)] = ["…"]
-                                    syms[str(n)] = sym
-                                    order.append(str(n))
-                            for k_end in (k1, k2):
-                                if k_end not in arts:
-                                    arts[k_end] = ["…"]
-                                    syms[k_end] = sym
-                                    order.append(k_end)
+                            members = [k1] + [str(n) for n in range(t1[0], t2[0] + 1) if t1 <= (n, "", 0) <= t2] + [k2]
+                            for km in members:
+                                if km not in arts:
+                                    arts[km] = ["…"]
+                                    syms[km] = sym
+                                    order.append(km)
                             continue
                 k = article_key(u["site"])
                 if k is None:
