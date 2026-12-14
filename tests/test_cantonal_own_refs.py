@@ -308,3 +308,104 @@ def test_date_of_federal_act_in_the_cited_acts_title_is_not_its_own():
     citing = _act("SG", "911.11", [("Art. 1", "Nach Art. 1 des Einführungsgesetzes vom 10. Dezember 1907⟦fn:f1⟧.")],
                   {"f1": "sGS 911.1"})
     assert [f["kind"] for f in _run("SG", citing, eg)] == ["cantonalOwnPredecessorAct"]
+
+
+def test_entry_date_and_legacy_dmy_act_date():
+    target = _act("SO", "614.159.23", [("§ 18 Abs. 2", "Text.")],
+                  title="Steuerverordnung Nr. 23: Einheitsbezug", date="2022-08-23")
+    target["date_entry"] = "2022-09-01"
+    citing = _act("SO", "614.159.03", [
+        ("§ 17 Abs. 5", "gemäss § 18 Absatz 2 der Steuerverordnung Nr. 23: Einheitsbezug vom 1. September 2022⟦fn:f1⟧."),
+        ("§ 17 Abs. 6", "gemäss § 18 Absatz 2 der Steuerverordnung Nr. 23 vom 1. Januar 2000 / 1. September 2022⟦fn:f1⟧."),
+        ("§ 17 Abs. 7", "gemäss § 18 Absatz 2 der Steuerverordnung Nr. 23 vom 1. Januar 2000⟦fn:f1⟧."),
+    ], {"f1": "BGS 614.159.23"})
+    stats = Counter()
+    got = co.check_canton("SO", [citing, target], stats)
+    assert [(f["unit"], f["kind"]) for f in got] == [("§ 17 Abs. 7", "cantonalOwnPredecessorAct")]
+    assert stats["entry_into_force_date"] == 1
+    # Legacy DD.MM.YYYY date_of_decision / date_entry (as cached for VD) parses cleanly too
+    vd_target = _act("VD", "211.11", [("Art. 1 al. 1", "Texte.")], title="Loi sur l'état civil",
+                     date="24.03.2009", lang="fr")
+    vd_target["date_entry"] = "01.07.2009"
+    vd_citing = _act("VD", "211.12", [("Art. 1 al. 1", "L'office applique la loi⟦fn:c1⟧ et celle-ci⟦fn:c2⟧.")],
+                     {"c1": "Loi du 25.11.1987 sur l’état civil (BLV 211.11)",
+                      "c2": "Loi du 01.07.2009 sur l’état civil (BLV 211.11)"}, lang="fr")
+    assert [(f["kind"], f["cited_date"]) for f in _run("VD", vd_citing, vd_target)] == [
+        ("cantonalOwnPredecessorAct", "25.11.1987")]
+
+
+def test_suffixed_repealed_ranges_and_live_hyphenated_articles():
+    target = _act("OW", "130.1", [
+        ("Art. 1-2 Abs. 1", "Live hyphenated article text."),
+        ("Art. 1-2", "Another live hyphenated sentence."),
+        ("Art. 12bis–12quater", "…"),
+        ("Art. 26–31", "…"),
+        ("Art. 28a", "Re-enacted live article."),
+        ("Art. 51a–51c", "…"),
+        ("Art. 175–176a", "…"),
+    ], title="Staatsverwaltungsgesetz", date="2000-01-01")
+    model = co.CantonalModel("OW", {"130.1": target})
+    lookup = model.doc("130.1")["_lookup"]
+    assert "27a" in lookup and lookup["27a"]["status"] == "repealed"
+    assert "12ter" in lookup and lookup["12ter"]["status"] == "repealed"
+    assert "176a" in lookup and lookup["176a"]["status"] == "repealed"
+    assert "51b" in lookup and lookup["51b"]["status"] == "repealed"
+    assert "28a" in lookup and lookup["28a"]["status"] == "inForce"
+    # Outside bounds or live hyphenated articles must not be treated as repealed
+    assert "51" not in lookup and "31a" not in lookup and "176b" not in lookup
+    assert lookup.get("1", {}).get("status") != "repealed" and "2" not in lookup
+    citing = _act("OW", "921.1", [
+        ("Art. 1", "Nach Art. 27a, Art. 28a, Art. 31a, Art. 176a und Art. 51 des Gesetzes⟦fn:f1⟧."),
+    ], {"f1": "GDB 130.1"})
+    got = {(f["kind"], f["target"]) for f in _run("OW", citing, target)}
+    assert got == {
+        ("cantonalOwnRefToRepealed", "Art. 27a"),
+        ("cantonalOwnRefToRepealed", "Art. 176a"),
+        ("cantonalOwnDanglingRef", "Art. 31a"),
+        ("cantonalOwnDanglingRef", "Art. 51"),
+    }
+
+
+def test_section_sign_preserved_in_detail_while_target_keeps_art():
+    target = _act("BS", "640.100", [("§ 12", "…"), ("§ 13", "Text.")], title="Steuergesetz", date="2000-04-12")
+    citing = _act("BS", "641.1", [("§ 1", "Nach § 12 und § 14 des Steuergesetzes⟦fn:f1⟧.")], {"f1": "SG 640.100"})
+    got = {(f["kind"], f["target"], f["detail"]) for f in _run("BS", citing, target)}
+    assert got == {
+        ("cantonalOwnRefToRepealed", "Art. 12", "SG 640.100 § 12 is repealed"),
+        ("cantonalOwnDanglingRef", "Art. 14", "SG 640.100 has no § 14"),
+    }
+
+
+def test_attached_f_abbreviation_and_suffixed_lower_endpoint_order():
+    # 1. Attached 'Art. 517f.' inside a repealed block is still skipped as 'f.' abbreviation,
+    #    while an explicit repealed 'Art. 518f' keeps precedence and is reported.
+    t_block = _act("OW", "130.2", [("Art. 510–520", "…"), ("Art. 518f", "…")], date="2000-01-01")
+    c_block = _act("OW", "921.2", [
+        ("Art. 1", "Nach Art. 517f. des Gesetzes⟦fn:f1⟧."),
+        ("Art. 2", "Nach Art. 518f. des Gesetzes⟦fn:f1⟧."),
+    ], {"f1": "GDB 130.2"})
+    stats = Counter()
+    got = [(f["unit"], f["kind"], f["target"]) for f in co.check_canton("OW", [c_block, t_block], stats)]
+    assert got == [("Art. 2", "cantonalOwnRefToRepealed", "Art. 518f")]
+    assert stats["f_suffix"] == 1
+
+    # 2. A suffixed lower endpoint ('Art. 51a–53') is placed before interior integers in _order,
+    #    and explicit suffixed interior articles (Art. 52a) sit between the endpoints too.
+    t_order = _act("OW", "130.3", [("Art. 51a–53", "…"), ("Art. 52", "Re-enacted live text.")], date="2000-01-01")
+    model = co.CantonalModel("OW", {"130.3": t_order})
+    assert [k for k, _ in model.doc("130.3")["_order"]] == ["51a", "52", "53"]
+    c_order = _act("OW", "921.3", [("Art. 1", "Nach Art. 51a–53 des Gesetzes⟦fn:f1⟧.")], {"f1": "GDB 130.3"})
+    stats2 = Counter()
+    assert co.check_canton("OW", [c_order, t_order], stats2) == []
+    assert stats2["range_partly_live"] == 2
+
+    t_suf = _act("OW", "130.4", [("Art. 51a–53", "…"), ("Art. 52a", "Re-enacted live text."), ("Art. 53", "…")],
+                 date="2000-01-01")
+    model3 = co.CantonalModel("OW", {"130.4": t_suf})
+    assert [k for k, _ in model3.doc("130.4")["_order"]] == ["51a", "52", "52a", "53"]
+    c_suf = _act("OW", "921.4", [("Art. 1", "Nach Art. 51a–53 des Gesetzes⟦fn:f1⟧.")], {"f1": "GDB 130.4"})
+    stats3 = Counter()
+    assert co.check_canton("OW", [c_suf, t_suf], stats3) == []
+    assert stats3["range_partly_live"] == 2
+
+

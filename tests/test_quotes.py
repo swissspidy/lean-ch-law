@@ -135,6 +135,7 @@ def test_review_quotes_are_well_formed():
 @pytest.mark.corpus_free
 def test_cantonal_federal_quotes_are_well_formed():
     """Every `source == 'federal'` entry in a cantonal review file names an act, eId and non-empty text."""
+    assert "tools/cantonal_own_refs_reviews.json" in cq.CANTONAL_REVIEW_FILES
     for path in CANTONAL_REVIEW_FILES:
         for r in json.loads(path.read_text(encoding="utf-8")):
             qs = r.get("quotes", [])

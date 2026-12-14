@@ -966,3 +966,31 @@ def test_old_constitution_only_for_its_article_range(tmp_path):
     found = {(f["unit"], f["target"]) for f in cf.check_act(act, model, Counter())}
     # the 1874 constitution's Art. 24sexies in a 1990 act is not reported; an Art. 724 is a wrong SR number
     assert found == {("Art. 2", "Art. 724")}
+
+
+def test_parse_lexwork_enactment_and_childless_articles():
+    raw = {"text_of_law": {
+        "systematic_number": "410.100", "title": "Schulgesetz",
+        "date_of_decision": "1929-04-04", "enactment": "1929-05-01",
+        "selected_version": {"structured_document_id": 1, "json_content": {"document": {"content": {
+            "type": "root", "children": [
+                {"type": "article", "number": {"de": "§ 129 *"}, "text": {"de": "Geschäftsordnung"},
+                 "html_content": {"de": ""}, "children": []},
+                {"type": "article", "number": {"de": "§ 130 *"}, "text": {"de": "..."},
+                 "html_content": {"de": ""}, "children": []},
+                {"type": "article", "number": {"de": "§ 131"}, "text": {"de": "Dieses Gesetz gilt ab sofort."},
+                 "html_content": {"de": ""}, "children": []},
+                {"type": "article", "number": {"de": "§ 132"}, "text": {"de": "Der Stiftungsrat"},
+                 "html_content": {"de": ""}, "children": []},
+            ],
+        }}}},
+    }}
+    act = pl.parse_act(raw, "BS")
+    assert act["date_of_decision"] == "1929-04-04"
+    assert act["date_entry"] == "1929-05-01"
+    assert [(u["site"], u["text"]) for u in act["units"]] == [
+        ("§ 129", "…"),
+        ("§ 130", "…"),
+        ("§ 131", "Dieses Gesetz gilt ab sofort."),
+    ]
+

@@ -747,7 +747,7 @@ def check_act(act: dict, fed: FederalModel, stats: Counter, ti_titles: TicinoTit
                     stats["range_partly_live"] += 1
                     continue
                 target = f"Art. {num}" + (f" ({path})" if path else "")
-                if (lang == "de" and not path and art is None and re.fullmatch(r"\d+f", num)
+                if (lang == "de" and not path and (art is None or art.get("inferred")) and re.fullmatch(r"\d+f", num)
                         and num[:-1] in doc["_lookup"] and re.search(rf"\b{re.escape(num)}\.", src_text)):
                     # 'Art. 517f.' is mostly 'Art. 517 f.' (and the following one), not an Art. 517f
                     stats["f_suffix"] += 1
@@ -760,8 +760,9 @@ def check_act(act: dict, fed: FederalModel, stats: Counter, ti_titles: TicinoTit
                         stats["old_constitution"] += 1
                         continue
                     stats["dangling"] += 1
+                    art_lbl = getattr(fed, "art_label", lambda _sr, n: f"Art. {n}")(sr, num)
                     report(K["cantonalDanglingRef"], unit, sr, target, clause,
-                           f"{label(sr)} has no Art. {num}", range_endpoint=in_range, **ack)
+                           f"{label(sr)} has no {art_lbl}", range_endpoint=in_range, **ack)
                     continue
                 if art["status"] == "notYetInForce":
                     stats["target_not_yet_in_force"] += 1  # mostly a version scheduled to replace a live one
@@ -780,8 +781,9 @@ def check_act(act: dict, fed: FederalModel, stats: Counter, ti_titles: TicinoTit
                         exists, live, sub_idx = sub_status(art, f"{pm.group(1)}/{pm.group(2)}")
                 if not exists:
                     stats["dangling"] += 1
+                    art_lbl = getattr(fed, "art_label", lambda _sr, n: f"Art. {n}")(sr, num)
                     report(K["cantonalDanglingRef"], unit, sr, target, clause,
-                           f"{label(sr)} Art. {num} has no subdivision {path}", **ack)
+                           f"{label(sr)} {art_lbl} has no subdivision {path}", **ack)
                 elif not live and sub_idx is not None and art["subs"][sub_idx][1] == "notYetInForce":
                     stats["target_not_yet_in_force"] += 1
                 elif not live:

@@ -3661,24 +3661,6 @@
   ]
  },
  {
-  "id": "CT-b9234cdaf5",
-  "kind": "cantonalOwnPredecessorAct",
-  "site": "BL 915.11 Ingress",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "Ingress dates the EG Pflege '1. Juli 2024'; the act under SGS 915 is dated 27 June 2024. Date discrepancy.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "BL",
-    "sn": "915.11",
-    "unit": "Ingress",
-    "text": "sowie das Einführungsgesetz zum Bundesgesetz über die Förderung der Ausbildung im Bereich der Pflege vom 1. Juli 2024"
-   }
-  ]
- },
- {
   "id": "CT-14b79a9472",
   "kind": "cantonalOwnRefToMissingAct",
   "site": "BL 921.14 § 1 Abs. 1",
@@ -4071,13 +4053,13 @@
   ]
  },
  {
-  "id": "CT-ab23a2412d",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-4c1010acd4",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "BS 411.100 Ingress",
   "verdict": "confirmed",
   "significance": "minor",
   "fixed_in_newer_version": false,
-  "note": "Ingress cites § 129 of the Schulgesetz of 4 April 1929 (SG 410.100); the current Schulgesetz has no § 129 (it runs § 128, § 130), so the cited basis was repealed and dropped. Stale Ingress basis.",
+  "note": "Ingress cites § 129 of the Schulgesetz of 4 April 1929 (SG 410.100); § 129 of the Schulgesetz is repealed (heading-only placeholder '§ 129 * Geschäftsordnung' in LexWork). Stale Ingress basis.",
   "quotes": [
    {
     "source": "cantonal",
@@ -6557,8 +6539,8 @@
   ]
  },
  {
-  "id": "CT-09b9115429",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-3f3987037d",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "GL VII B/532/6 Art. 9 Abs. 1",
   "verdict": "confirmed",
   "significance": "substantive",
@@ -10218,13 +10200,13 @@
   ]
  },
  {
-  "id": "CT-201929a993",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-67716bda18",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "LU 135 Art. 70 Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -10642,13 +10624,13 @@
   ]
  },
  {
-  "id": "CT-a54521063e",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-193f43f193",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "LU 51 § 81a Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
   "fixed_in_newer_version": false,
-  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point.",
+  "note": "Transitional provision: §§ 65–67 and 70–72c of the repealed Pensionskasse ordinance of 11 May 1999 (in force until 31 December 2013, reproduced in an annex) deliberately continue for existing claims; that the current SRL Nr. 131 no longer contains them is the point. Re-run: the target's range of repealed provisions now counts each of them, so this is reported as a repealed article.",
   "quotes": [
    {
     "source": "cantonal",
@@ -15051,8 +15033,8 @@
   ]
  },
  {
-  "id": "CT-1374ff2987",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-4e8c1ab463",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "NW 611.011 § 97 Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
@@ -15076,8 +15058,8 @@
   ]
  },
  {
-  "id": "CT-9f6513e4bb",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-39851b563a",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "NW 611.011 § 97 Abs. 1",
   "verdict": "not_an_error",
   "significance": null,
@@ -15101,8 +15083,8 @@
   ]
  },
  {
-  "id": "CT-d3b40ae550",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-d2dc1a999e",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "NW 611.011 § 97 Abs. 2",
   "verdict": "not_an_error",
   "significance": null,
@@ -17440,8 +17422,8 @@
   ]
  },
  {
-  "id": "CT-480e0831bf",
-  "kind": "cantonalOwnDanglingRef",
+  "id": "CT-4a39dbc188",
+  "kind": "cantonalOwnRefToRepealed",
   "site": "OW 921.1 Art. 3 Abs. 1",
   "verdict": "confirmed",
   "significance": "minor",
@@ -18339,78 +18321,6 @@
     "sn": "216.0",
     "unit": "Art. 25 Abs. 2",
     "text": "Für das Disziplinarrecht gilt sachgemäss das Gesetz über die Universität St.Gallen vom 26. Mai 1988."
-   }
-  ]
- },
- {
-  "id": "CT-3ed2af8644",
-  "kind": "cantonalOwnPredecessorAct",
-  "site": "SG 216.14 Art. 24 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Cites the Gesetz über die Pädagogische Hochschule 'vom 1. April 2006', the act's commencement date per its own enactment note (enacted 22 February 2006, valid 19 April 2006, in force 1 April 2006). Same act, not a predecessor; the checker only compares date_of_decision.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SG",
-    "sn": "216.14",
-    "unit": "Art. 24 Abs. 1",
-    "text": "Die Rechtspflege richtet sich nach Art. 26 bis 29 des Gesetzes über die Pädagogische Hochschule St.Gallen vom 1. April 2006"
-   }
-  ]
- },
- {
-  "id": "CT-6c04b5b2df",
-  "kind": "cantonalOwnPredecessorAct",
-  "site": "SG 216.14 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Cites the Gesetz über die Pädagogische Hochschule 'vom 1. April 2006', the act's commencement date per its own enactment note (enacted 22 February 2006, valid 19 April 2006, in force 1 April 2006). Same act, not a predecessor; the checker only compares date_of_decision.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SG",
-    "sn": "216.14",
-    "unit": "Ingress",
-    "text": "erlässt gestützt auf Art. 14 Abs. 2 Bst. a des Gesetzes über die Pädagogische Hochschule des Kantons St.Gallen vom 1. April 2006"
-   }
-  ]
- },
- {
-  "id": "CT-3ab8221812",
-  "kind": "cantonalOwnPredecessorAct",
-  "site": "SG 216.15 Art. 72 Abs. 1",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Cites the Gesetz über die Pädagogische Hochschule 'vom 1. April 2006', the act's commencement date per its own enactment note (enacted 22 February 2006, valid 19 April 2006, in force 1 April 2006). Same act, not a predecessor; the checker only compares date_of_decision.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SG",
-    "sn": "216.15",
-    "unit": "Art. 72 Abs. 1",
-    "text": "Das Rekursverfahren richtet sich nach Art. 26 bis 29 des Gesetzes über die Pädagogische Hochschule St.Gallen vom 1. April 2006"
-   }
-  ]
- },
- {
-  "id": "CT-bfd770499b",
-  "kind": "cantonalOwnPredecessorAct",
-  "site": "SG 216.15 Ingress",
-  "verdict": "false_positive",
-  "significance": null,
-  "fixed_in_newer_version": false,
-  "note": "Cites the Gesetz über die Pädagogische Hochschule 'vom 1. April 2006', the act's commencement date per its own enactment note (enacted 22 February 2006, valid 19 April 2006, in force 1 April 2006). Same act, not a predecessor; the checker only compares date_of_decision.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SG",
-    "sn": "216.15",
-    "unit": "Ingress",
-    "text": "erlässt gestützt auf Art. 14 Abs. 2 Bst. a des Gesetzes über die Pädagogische Hochschule des Kantons St.Gallen vom 1. April 2006"
    }
   ]
  },
@@ -24106,24 +24016,6 @@
     "sn": "614.159.03",
     "unit": "§ 1 Abs. 6",
     "text": "Ehegatten je eine halbe Feuerwehrersatzabgabe im Sinne von § 78 des Gebäudeversicherungsgesetzes vom 24. September 1972"
-   }
-  ]
- },
- {
-  "id": "CT-8345a81b3e",
-  "kind": "cantonalOwnPredecessorAct",
-  "site": "SO 614.159.03 § 17 Abs. 5",
-  "verdict": "confirmed",
-  "significance": "minor",
-  "fixed_in_newer_version": false,
-  "note": "The provision cites the 'Steuerverordnung Nr. 23: Einheitsbezug vom 1. September 2022'. BGS 614.159.23 was decided on 23 August 2022 and entered into force on 1 September 2022, so the clause dates the act by its entry into force. A wrong date for the right act.",
-  "quotes": [
-   {
-    "source": "cantonal",
-    "canton": "SO",
-    "sn": "614.159.03",
-    "unit": "§ 17 Abs. 5",
-    "text": "n eine Entschädigung gemäss § 18 Absatz 2 der Steuerverordnung Nr. 23: Einheitsbezug vom 1. September 2022 zu entrichten"
    }
   ]
  },
