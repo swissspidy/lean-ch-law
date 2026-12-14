@@ -635,6 +635,40 @@ def test_check_act_italian_and_ack():
     assert f[0]["acknowledged"] is True
 
 
+def test_ticino_dated_titles_without_rs():
+    law = {"titles": {"it": "Legge federale del 20 marzo 1981 sull'assicurazione contro gli infortuni (LAINF)"},
+           "abbrs": {"it": "LAINF"}}
+    titles = cf.TicinoTitles({"999.1": law})
+    # TI 856.110 Art. 23 and Art. 43c place the acronym on opposite sides of the date.
+    name = "legge federale sull’assicurazione contro gli infortuni"
+    for title in (name + " (LAINF) del 20 marzo 1981", name + " del 20 marzo 1981 (LAINF)"):
+        act = _act("it", "art. 99 della legge cantonale e art. 12 della " + title + ";", {}, "TI")
+        assert not cf.check_act(act, _Fed(), Counter())  # opt-in
+        findings = cf.check_act(act, _Fed(), Counter(), titles)
+        assert [(x["target_sr"], x["target"], x["matched_title"]) for x in findings] == [("999.1", "Art. 12", title)]
+
+    # The OCRDPP reference in TI 704.120 has an elided connector.
+    ordinance = {"titles": {"it": "Ordinanza del 2 settembre 2009 sul Catasto (OC)"}, "abbrs": {"it": "OC"}}
+    act = _act("it", "visti gli articoli 8, 14 dell’ordinanza sul Catasto del 2 settembre 2009 (OC),", {}, "TI")
+    hits = cf.check_act(act, _Fed(), Counter(), cf.TicinoTitles({"999.1": ordinance}))
+    assert [x["target"] for x in hits] == ["Art. 14"]
+
+    dated = name + " del 20 marzo 1981"
+    for other in (name, dated + " (LAI)", dated + "⟦fn:1⟧", dated + ".⟦fn:1⟧", dated.replace("1981", "1980")):
+        assert not list(titles.matches(other))
+    assert not list(cf.TicinoTitles({"999.1": law, "999.2": law}).matches(dated))
+
+    # Catalogue spacing can differ from the normalized Ticino text (e.g. SR 741.811).
+    extra_space = {"titles": {"it": law["titles"]["it"].replace("1981 ", "1981  ")}}
+    assert list(cf.TicinoTitles({"999.1": extra_space}).matches(dated)) == [(0, len(dated), "999.1")]
+
+    for text in ("abrogazione⟦fn:ftn1⟧ degli articoli 12 della " + dated,
+                 "art. 12 della " + dated + ", nel tenore del 1 gennaio 2000⟦fn:1⟧",
+                 "art. 12 della " + dated + " (nella versione del 1 gennaio 2000)"):
+        act = _act("it", text, {"ftn1": "RU 2001 123", "1": "RS 999.1"}, "TI")
+        assert not cf.check_act(act, _Fed(), Counter(), titles)
+
+
 # --- checker: fetch records and canton filter ------------------------------------------------------------
 
 def test_fetch_records_merges_both_sources(tmp_path):

@@ -28,7 +28,9 @@ tools/parse_akn.py --langs de). An act is read with the citation grammar of its 
 French 'art. 12, al. 2, let. a … du 18 mars 1994' and Italian 'art. 12 cpv. 2 lett. a … del 18 marzo 1994'
 for the acts tools/parse_cantonal_other.py marks so). `--cantons` picks the cantons: `lexwork` (the default;
 writes results/cantonal_fed_refs.json), `other` (writes results/cantonal_other_fed_refs.json), `all` or a list
-such as `ZH,BE` (these two need `--out`).
+such as `ZH,BE` (these two need `--out`). With `--ti-titles`, Ticino also uses exact dated Italian titles
+from the active catalog. This can check directly preceding article numbers but cannot detect an obsolete
+title, and makes no inference from undated names or abbreviations alone.
 """
 
 from __future__ import annotations
@@ -580,6 +582,54 @@ def header_year(act: dict, g: Grammar = DE) -> int | None:
     return dates[-1][1][0] if dates else None
 
 
+class TicinoTitles:
+    """Resolve a complete, dated federal title. Never guess from an acronym or a date alone."""
+
+    def __init__(self, active: dict):
+        self.by_date: dict[str, dict[str, set[str]]] = {}
+        for sr, meta in active.items():
+            # Mirror the TI parser's whitespace normalization (e.g. SR 741.811).
+            raw = (meta.get("titles") or {}).get("it", "")
+            title = " ".join(raw.split()).replace("’", "'").lower()
+            # The catalog puts the date after the type of instrument. TI also puts it
+            # after the title, on either side of the parenthesised abbreviation.
+            head = re.match(r"(legge(?: federale)?|ordinanza) ", title)
+            date = IT.date_re.match(title, head.end()) if head else None
+            if not date or not title[date.end():].strip():
+                continue
+            tail = re.sub(r" \([^()]+\)$", "", title[date.end():])
+            abbr = (meta.get("abbrs") or {}).get("it", "").lower()
+            # Require an explicit federal qualifier for laws (Fedlex sometimes omits it).
+            name = "legge federale" if head[1] == "legge" else head[1]
+            day = date[0]
+            aliases = self.by_date.setdefault(day, {})
+            for suffix in ("", f" ({abbr})") if abbr else ("",):
+                for phrase in (f"{name} {day}{tail}{suffix}", f"{name}{tail}{suffix} {day}",
+                               f"{name}{tail} {day}{suffix}"):
+                    aliases.setdefault(phrase, set()).add(sr)
+
+    def matches(self, text: str):
+        # Keep the original text for evidence. Require a boundary after the whole
+        # title, so a longer title, conflicting abbreviation or RS marker wins.
+        normalized = text.replace("’", "'").lower()
+        if len(normalized) != len(text):  # Unicode lowercasing expanded a character, offsets no longer match
+            return
+        for date in IT.date_re.finditer(normalized):
+            for phrase, srs in self.by_date.get(date[0], {}).items():
+                if len(srs) != 1:
+                    continue
+                start = date.start() - phrase.index(date[0])
+                end = start + len(phrase)
+                if start < 0 or normalized[start:end] != phrase or (start and normalized[start - 1].isalnum()):
+                    continue
+                # TI 405.500 puts the RS marker after the full stop. Leave this
+                # occurrence to the existing footnote path, including its evidence.
+                if re.match(r"[\s.,;:)]*⟦fn:", text[end:]) or not re.match(r"\s*(?:$|[.,;:)])", text[end:]):
+                    continue
+                yield start, end, next(iter(srs))
+                break
+
+
 class FederalModel:
     def __init__(self, data_dir: Path):
         cat = json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
@@ -655,7 +705,7 @@ def finding_id(*parts: str) -> str:
     return "CT-" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:10]
 
 
-def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
+def check_act(act: dict, fed: FederalModel, stats: Counter, ti_titles: TicinoTitles | None = None) -> list[dict]:
     findings: list[dict] = []
     fns = act["footnotes"]
     lang = act.get("lang") or "de"
@@ -743,6 +793,29 @@ def check_act(act: dict, fed: FederalModel, stats: Counter) -> list[dict]:
 
     for unit in act["units"]:
         text = unit["text"]
+        if ti_titles is not None and act["canton"] == "TI" and lang == "it":
+            for start, end, sr in ti_titles.matches(text):
+                stats["title_refs"] += 1
+                # Only a direct "art. 12 cpv. 1 della <full title>". An earlier
+                # article in the same unit can refer to a different instrument.
+                before = text[:start]
+                groups = attributed_groups(before, IT)
+                if not groups or not re.fullmatch(r"\s+(?:della\s+|dell['’]\s*)", before[groups[-1].end():], re.I):
+                    continue
+                first = groups[0].start()
+                # A version qualifier can trail the date. Limit it to the immediate
+                # suffix so another citation in the same unit cannot suppress this one.
+                prefix = FN_RE.sub("", before[:first])
+                if (CITES_REPEAL_RE.search(prefix[-80:])
+                        or HISTORICAL_VERSION_RE.search(before[first:])
+                        or HISTORICAL_VERSION_RE.match(text[end:].lstrip(" ,("))):
+                    stats["historical_version"] += 1
+                    continue
+                if IT.outside_main_re.search(before[first:]):
+                    stats["outside_main"] += 1
+                    continue
+                check_articles(unit, sr, text[first:end], [grp[1] for grp in groups],
+                               {"matched_title": text[start:end]})
         prev_end, prev_sr_end, prev_names_act = 0, 0, False
         for m in FN_RE.finditer(text):
             # 'StPO[1], insbesondere Artikel 69 …, die JStPO[2]': only a previous footnote that names an act
@@ -874,6 +947,7 @@ def main() -> int:
     ap.add_argument("--cantons", default="lexwork",
                     help="'lexwork' (the 17 LexWork cantons, the default), 'other' (the 9 cantons of "
                          "fetch_cantonal_other.py), 'all', or comma-separated canton codes")
+    ap.add_argument("--ti-titles", action="store_true", help="also check dated federal titles in Ticino without an RS marker")
     ap.add_argument("--out", help="default: results/cantonal_fed_refs.json for 'lexwork', "
                                   "results/cantonal_other_fed_refs.json for 'other'")
     args = ap.parse_args()
@@ -885,6 +959,8 @@ def main() -> int:
         unknown = sorted(only - set(LEXWORK_HOSTS) - set(OTHER_CANTONS))
         if not only or unknown:
             ap.error(f"--cantons: unknown canton code(s): {', '.join(unknown) or '(none given)'}")
+    if args.ti_titles and ("TI" not in only or not args.out):
+        ap.error("--ti-titles requires TI in --cantons and an explicit --out")
     if args.out is None:
         if key not in ("lexwork", "other"):
             ap.error("--out is required unless --cantons is 'lexwork' or 'other'")
@@ -892,6 +968,7 @@ def main() -> int:
                                                  else "cantonal_other_fed_refs.json"))
     data_dir = Path(args.data_dir)
     fed = FederalModel(Path(args.federal_data_dir))
+    ti_titles = TicinoTitles(fed.active) if args.ti_titles else None
     parsed_root = data_dir / "cantonal" / "parsed"
     findings: list[dict] = []
     per_canton: dict[str, Counter] = {}
@@ -907,7 +984,7 @@ def main() -> int:
             if not act["has_text"]:
                 stats["acts_without_text"] += 1
                 continue
-            findings.extend(check_act(act, fed, stats))
+            findings.extend(check_act(act, fed, stats, ti_titles))
     # a requested canton with no parsed acts (no directory, or an empty one) is reported, and incomplete, rather than left out
     missing = sorted(c for c in only if not per_canton.get(c, {}).get("acts"))
     for c in missing:
