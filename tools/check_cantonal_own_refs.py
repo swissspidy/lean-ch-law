@@ -147,7 +147,69 @@ STAT_NAMES = {"sr_footnotes": "collection_footnotes", "sr_footnote_not_single": 
               "inactive": "repealed_article"}
 
 
-RANGE_SITE_RE = re.compile(r"^(?:Art\.|§)\s*(\d+)\s*[–-]\s*(\d+)(?![\d.])")
+RANGE_SITE_RE = re.compile(
+    rf"^(?:Art\.|§§?)\s*(\d+[a-z]?(?:\s?{cf.LATIN})?)\s*[–-]\s*(\d+[a-z]?(?:\s?{cf.LATIN})?)(?:\s*(?:…|\.\.\.|\*|\.))?\s*$"
+)
+RANGE_TEXT_RE = re.compile(
+    rf"^(?:Art\.|§§?)\s*\d+[a-z]?(?:\s?{cf.LATIN})?\s*[–-]\s*\d+[a-z]?(?:\s?{cf.LATIN})?"
+    r"[\s.*…]*(?:(?:Aufgehoben|aufgehoben|Abrogée?s?|abrogée?s?|Abrogato|abrogato)\.?)?\s*$"
+)
+_ART_KEY_TUPLE_RE = re.compile(rf"^(\d+)(?:({cf.LATIN})|([a-z])({cf.LATIN})?)?$")
+
+
+def _parse_iso_or_dmy(s: str | None) -> tuple[int, int, int] | None:
+    s = (s or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", s)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+    return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
+
+
+def _art_key_tuple(k: str) -> tuple[int, str, int] | None:
+    m = _ART_KEY_TUPLE_RE.match(k)
+    if not m:
+        return None
+    lat = m.group(2) or m.group(4)
+    return (int(m.group(1)), m.group(3) or "", cf._LATIN_INDEX[lat] + 1 if lat else 0)
+
+
+class _RangeLookup(dict):
+    """Article lookup dict that also resolves suffixed articles falling inside repealed ranges
+    (e.g. '27a' inside 'Art. 26–31', '176a' inside 'Art. 175–176a', '12ter' inside 'Art. 12bis–12quater') as repealed."""
+
+    def __init__(self, mapping: dict, repealed_ranges: list[tuple[tuple[int, str, int], tuple[int, str, int], str]]):
+        super().__init__(mapping)
+        self._repealed_ranges = repealed_ranges
+
+    def _range_entry(self, key: str) -> dict | None:
+        if not isinstance(key, str) or not self._repealed_ranges:
+            return None
+        kt = _art_key_tuple(key)
+        if kt is None:
+            return None
+        for lo, hi, sym in self._repealed_ranges:
+            if lo <= kt <= hi:
+                return {"status": "repealed", "raw_num": f"{sym} {key}", "parsed_subs": False, "subs": []}
+        return None
+
+    def get(self, key, default=None):
+        v = super().get(key)
+        if v is not None:
+            return v
+        r = self._range_entry(key)
+        return r if r is not None else default
+
+    def __contains__(self, key) -> bool:
+        return super().__contains__(key) or self._range_entry(key) is not None
+
+    def __getitem__(self, key):
+        if super().__contains__(key):
+            return super().__getitem__(key)
+        r = self._range_entry(key)
+        if r is not None:
+            return r
+        raise KeyError(key)
 
 
 def article_key(site: str) -> str | None:
@@ -191,6 +253,10 @@ class CantonalModel:
     def label(self, sn: str) -> str:
         return f"{LABELS.get(self.canton, self.prefix)} {sn}"
 
+    def art_label(self, sn: str, num: str) -> str:
+        d = self.doc(sn) or {}
+        return f"{d.get('_sym', 'Art.')} {num}"
+
     def title(self, sn: str) -> str:
         return (self.acts.get(sn) or {}).get("title", "")
 
@@ -199,15 +265,18 @@ class CantonalModel:
 
     def act_date(self, sn: str) -> tuple[int, int, int] | None:
         a = self.acts.get(sn) or {}
-        m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)", a.get("date_of_decision") or "")
-        return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+        return _parse_iso_or_dmy(a.get("date_of_decision"))
+
+    def entry_date(self, sn: str) -> tuple[int, int, int] | None:
+        a = self.acts.get(sn) or {}
+        return _parse_iso_or_dmy(a.get("date_entry"))
 
     def known_dates(self, sn: str) -> set[tuple[int, int, int]]:
-        """Every date the act goes by: its decision date, and the dates in its title and in the header and notes
-        of its Ingress (the parliament's enactment, the popular vote, the commencement, a concordat's own date
-        next to the canton's accession: cantons cite acts by any of these)."""
+        """Every date the act goes by: its decision date, its entry-into-force date, and the dates in its title and
+        in the header and notes of its Ingress (the parliament's enactment, the popular vote, the commencement, a
+        concordat's own date next to the canton's accession: cantons cite acts by any of these)."""
         a = self.acts.get(sn) or {}
-        out = {d for d in [self.act_date(sn)] if d}
+        out = {d for d in (self.act_date(sn), self.entry_date(sn)) if d}
         title = a.get("title", "")
         # not the date of a federal act named in the title ('Einführungsgesetz zum ZGB vom 10. Dezember 1907')
         out |= {d for m in ANY_DATE_RE.finditer(title) if not FEDERAL_IN_TITLE_RE.search(title[:m.start()])
@@ -270,42 +339,65 @@ class CantonalModel:
         d = None
         if a is not None and a.get("has_text"):
             arts: dict[str, list[str]] = {}
+            syms: dict[str, str] = {}
             order: list[str] = []
+            repealed_ranges: list[tuple[tuple[int, str, int], tuple[int, str, int], str]] = []
             # BE files a concordat's text under '<number>-1', next to the decree of accession that footnotes cite
             units = list(a["units"]) + list((self.acts.get(f"{sn}-1") or {}).get("units", []))
-            annex: set[str] = set()
+            annex: dict[str, str] = {}
             for u in units:
                 rng = RANGE_SITE_RE.match(u["site"])
-                if rng and int(rng.group(2)) > int(rng.group(1)):
-                    # a consolidated text prints only repealed provisions as a range ('§ 18–24', 'Art. 5–8 …')
-                    for n in range(int(rng.group(1)), int(rng.group(2)) + 1):
-                        if str(n) not in arts:
-                            arts[str(n)] = ["…"]
-                            order.append(str(n))
-                    continue
+                if rng:
+                    clean_t = cf.FN_RE.sub("", u["text"]).strip()
+                    if not clean_t or REPEALED_TEXT_RE.match(clean_t) or RANGE_TEXT_RE.match(clean_t):
+                        k1, k2 = cf.norm_num(rng.group(1)), cf.norm_num(rng.group(2))
+                        t1, t2 = _art_key_tuple(k1), _art_key_tuple(k2)
+                        if t1 and t2 and t2 > t1 and t2[0] - t1[0] <= 500:
+                            sym = "§" if u["site"].startswith("§") else "Art."
+                            repealed_ranges.append((t1, t2, sym))
+                            # a consolidated text prints only repealed provisions as a range ('§ 18–24', 'Art. 175–176a')
+                            for n in range(t1[0], t2[0] + 1):
+                                if t1 <= (n, "", 0) <= t2 and str(n) not in arts:
+                                    arts[str(n)] = ["…"]
+                                    syms[str(n)] = sym
+                                    order.append(str(n))
+                            for k_end in (k1, k2):
+                                if k_end not in arts:
+                                    arts[k_end] = ["…"]
+                                    syms[k_end] = sym
+                                    order.append(k_end)
+                            continue
                 k = article_key(u["site"])
                 if k is None:
                     # an act of accession reproduces the concordat as its annex ('Annexe Art. 12')
-                    ak = article_key(re.sub(r"^(?:Annexe|Anhang|Allegato)\s+", "", u["site"]))
+                    stripped = re.sub(r"^(?:Annexe|Anhang|Allegato)\s+", "", u["site"])
+                    ak = article_key(stripped)
                     if ak and ak != article_key(u["site"]):
-                        annex.add(ak)
+                        annex.setdefault(ak, "§" if stripped.startswith("§") else "Art.")
                     continue  # Ingress, numbered items
                 if k not in arts:
                     arts[k] = []
+                    syms[k] = "§" if u["site"].startswith("§") else "Art."
                     order.append(k)
                 arts[k].append(cf.FN_RE.sub("", u["text"]))
             lookup = {}
             for k, texts in arts.items():
                 repealed = all(REPEALED_TEXT_RE.match(t) or not t.strip() for t in texts)
-                lookup[k] = {"status": "repealed" if repealed else "inForce", "raw_num": f"Art. {k}",
+                lookup[k] = {"status": "repealed" if repealed else "inForce", "raw_num": f"{syms[k]} {k}",
                              "parsed_subs": False, "subs": []}
-            for k in annex - set(lookup):
-                lookup[k] = {"status": "inForce", "raw_num": f"Art. {k}", "parsed_subs": False, "subs": []}
+            for k, sym in annex.items():
+                if k not in lookup:
+                    lookup[k] = {"status": "inForce", "raw_num": f"{sym} {k}", "parsed_subs": False, "subs": []}
             if lookup:
                 nums = [int(m.group()) for k in order if (m := re.match(r"\d+", k))]
                 last = max(nums, default=0)
                 ints = {int(k) for k in order if k.isdigit()}
-                d = {"_lookup": lookup, "_order": [(k, lookup[k]["status"]) for k in order],
+                sym_counts = Counter(syms.values())
+                doc_sym = sym_counts.most_common(1)[0][0] if sym_counts else (
+                    Counter(annex.values()).most_common(1)[0][0] if annex else "Art.")
+                d = {"_lookup": _RangeLookup(lookup, repealed_ranges),
+                     "_order": [(k, lookup[k]["status"]) for k in order],
+                     "_sym": doc_sym,
                      "_pdf": a.get("platform") == "lexfind_pdf", "_last": last,
                      "_coverage": len(ints & set(range(1, last + 1))) / last if last else 1.0}
         self._docs[sn] = d

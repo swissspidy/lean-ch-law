@@ -30,7 +30,7 @@
       </p>
       <h1 class="masthead-title">Errors in Swiss Federal Law</h1>
       <p class="masthead-deck">
-        An automated audit of 2,129 of 2,130 active federal acts in all three official languages, read from the official Fedlex XML: 74,423 articles and 52,321 resolved cross-references, with every finding reviewed one by one. An experimental <a href="#tab-cantonal">Cantonal law</a> tab adds 2,652 confirmed findings in the laws of the cantons.
+        An automated audit of 2,129 of 2,130 active federal acts in all three official languages, read from the official Fedlex XML: 74,423 articles and 52,321 resolved cross-references, with every finding reviewed one by one. An experimental <a href="#tab-cantonal">Cantonal law</a> tab adds 2,650 confirmed findings in the laws of the cantons.
       </p>
       <nav class="masthead-links" aria-label="Project and downloads">
         <a href="https://github.com/swissspidy/lean-ch-law" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
@@ -90,7 +90,7 @@
         All findings (391 confirmed)
       </button>
       <button data-tab="cantonal" id="tabbtn-cantonal" role="tab" aria-controls="tab-cantonal" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
-        Cantonal law (2,652 confirmed)
+        Cantonal law (2,650 confirmed)
       </button>
       <button data-tab="linter" id="tabbtn-linter" role="tab" aria-controls="tab-linter" aria-selected="false" tabindex="-1" type="button" class="tab-btn">
         Upcoming changes
@@ -200,32 +200,32 @@
     <!-- TAB: Cantonal law (experimental) -->
     <section id="tab-cantonal" role="tabpanel" aria-labelledby="tabbtn-cantonal" tabindex="0" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] space-y-1.5">
-        <p><strong class="text-[var(--foreground)]">Experimental.</strong> Three checks of the cantonal laws in force, read from the cantons' law collections (for ZH, SZ and JU, and BE and GR where their collection cannot be reached, from the PDF copies on LexFind): <strong class="text-[var(--foreground)]">citations of federal law</strong> whose footnote gives the SR number, resolved against the federal model (1,422 candidates, 1,272 confirmed); <strong class="text-[var(--foreground)]">citations of the canton's own law</strong> whose footnote gives the number in the canton's collection (1,618 candidates, 1,271 confirmed); and <strong class="text-[var(--foreground)]">numbers that differ between the German and French texts</strong> of Fribourg and Valais, which are equally binding (154 candidates, 109 confirmed).</p>
-        <p>Every candidate was reviewed one by one, with an AI assistant, against the cantonal text (and the federal act it cites), and carries a one-line note: <strong class="text-[var(--foreground)]">confirmed</strong> (2,652: 438 substantive, 2,214 minor), <strong class="text-[var(--foreground)]">not an error</strong> (412, e.g. a transitional provision that names the old act on purpose) or <strong class="text-[var(--foreground)]">false positive</strong> (130). None of them is kernel-checked, and only each canton's official publication is legally binding. Sources and method: <a href="https://github.com/swissspidy/lean-ch-law#cantonal-law-experimental" target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline">README</a>.</p>
+        <p><strong class="text-[var(--foreground)]">Experimental.</strong> Three checks of the cantonal laws in force, read from the cantons' law collections (for ZH, SZ and JU, and BE and GR where their collection cannot be reached, from the PDF copies on LexFind): <strong class="text-[var(--foreground)]">citations of federal law</strong> whose footnote gives the SR number, resolved against the federal model (1,422 candidates, 1,272 confirmed); <strong class="text-[var(--foreground)]">citations of the canton's own law</strong> whose footnote gives the number in the canton's collection (1,612 candidates, 1,269 confirmed); and <strong class="text-[var(--foreground)]">numbers that differ between the German and French texts</strong> of Fribourg and Valais, which are equally binding (154 candidates, 109 confirmed).</p>
+        <p>Every candidate was reviewed one by one, with an AI assistant, against the cantonal text (and the federal act it cites), and carries a one-line note: <strong class="text-[var(--foreground)]">confirmed</strong> (2,650: 438 substantive, 2,212 minor), <strong class="text-[var(--foreground)]">not an error</strong> (412, e.g. a transitional provision that names the old act on purpose) or <strong class="text-[var(--foreground)]">false positive</strong> (126). None of them is kernel-checked, and only each canton's official publication is legally binding. Sources and method: <a href="https://github.com/swissspidy/lean-ch-law#cantonal-law-experimental" target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline">README</a>.</p>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-[var(--radius)] p-4 space-y-3">
         <div class="space-y-2 text-xs">
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-2">
             <select id="ct-review-select" aria-label="Verdict (cantonal)" class="ui-select">
-              <option value="confirmed" selected>Confirmed (2,652)</option>
+              <option value="confirmed" selected>Confirmed (2,650)</option>
               <option value="not_an_error">Not an error (412)</option>
-              <option value="false_positive">False positive (130)</option>
-              <option value="all">All (3,194)</option>
+              <option value="false_positive">False positive (126)</option>
+              <option value="all">All (3,188)</option>
             </select>
             <select id="ct-sig-select" aria-label="Significance (confirmed cantonal findings)" class="ui-select">
               <option value="all">Any significance</option>
               <option value="substantive">Substantive (438)</option>
-              <option value="minor">Minor (2,214)</option>
+              <option value="minor">Minor (2,212)</option>
             </select>
             <select id="ct-check-select" aria-label="Check" class="ui-select">
               <option value="all">All checks</option>
               <option value="federal">Citations of federal law (1,422)</option>
-              <option value="own">Citations of cantonal law (1,618)</option>
+              <option value="own">Citations of cantonal law (1,612)</option>
               <option value="bilingual">German and French texts (154)</option>
             </select>
             <select id="ct-canton-select" aria-label="Canton" class="ui-select">
               <option value="all">All cantons</option>
-              <option value="AG">AG (78 confirmed)</option><option value="AI">AI (1 confirmed)</option><option value="AR">AR (42 confirmed)</option><option value="BE">BE (95 confirmed)</option><option value="BL">BL (99 confirmed)</option><option value="BS">BS (75 confirmed)</option><option value="FR">FR (78 confirmed)</option><option value="GL">GL (29 confirmed)</option><option value="GR">GR (44 confirmed)</option><option value="JU">JU (258 confirmed)</option><option value="LU">LU (119 confirmed)</option><option value="NE">NE (223 confirmed)</option><option value="NW">NW (130 confirmed)</option><option value="OW">OW (128 confirmed)</option><option value="SG">SG (222 confirmed)</option><option value="SH">SH (78 confirmed)</option><option value="SO">SO (179 confirmed)</option><option value="SZ">SZ (67 confirmed)</option><option value="TG">TG (30 confirmed)</option><option value="TI">TI (6 confirmed)</option><option value="VD">VD (310 confirmed)</option><option value="VS">VS (89 confirmed)</option><option value="ZG">ZG (162 confirmed)</option><option value="ZH">ZH (110 confirmed)</option>
+              <option value="AG">AG (78 confirmed)</option><option value="AI">AI (1 confirmed)</option><option value="AR">AR (42 confirmed)</option><option value="BE">BE (95 confirmed)</option><option value="BL">BL (98 confirmed)</option><option value="BS">BS (75 confirmed)</option><option value="FR">FR (78 confirmed)</option><option value="GL">GL (29 confirmed)</option><option value="GR">GR (44 confirmed)</option><option value="JU">JU (258 confirmed)</option><option value="LU">LU (119 confirmed)</option><option value="NE">NE (223 confirmed)</option><option value="NW">NW (130 confirmed)</option><option value="OW">OW (128 confirmed)</option><option value="SG">SG (222 confirmed)</option><option value="SH">SH (78 confirmed)</option><option value="SO">SO (178 confirmed)</option><option value="SZ">SZ (67 confirmed)</option><option value="TG">TG (30 confirmed)</option><option value="TI">TI (6 confirmed)</option><option value="VD">VD (310 confirmed)</option><option value="VS">VS (89 confirmed)</option><option value="ZG">ZG (162 confirmed)</option><option value="ZH">ZH (110 confirmed)</option>
             </select>
             <select id="ct-kind-select" aria-label="Detector kind (cantonal)" class="ui-select">
               <option value="all">All kinds</option>

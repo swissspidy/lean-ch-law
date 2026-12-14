@@ -84,6 +84,7 @@ def parse_act(raw: dict, canton: str) -> dict | None:
         "title": tol.get("title", ""),
         "abbr": tol.get("abbreviation") or "",
         "date_of_decision": tol.get("date_of_decision") or "",
+        "date_entry": tol.get("enactment") or "",
         "version_id": sv.get("structured_document_id"),
         "version_dates": sv.get("version_dates_str") or "",
         # OW's API gives http:// links; every collection is served over https (http:// only redirects)
@@ -114,7 +115,8 @@ def parse_act(raw: dict, canton: str) -> dict | None:
                 units.append({"site": art or "Titel", "text": plain(h), "transitional": trans})
         elif kind == "article":
             # LexWork marks amended provisions with '*' ('§ 1a *'), which is not part of the number
-            art = CHANGE_MARK_RE.sub("", plain(_de(node.get("number")))) or art
+            raw_num = plain(_de(node.get("number")))
+            art = CHANGE_MARK_RE.sub("", raw_num) or art
             heading = _de(node.get("text"))
             if TRANSITIONAL_RE.search(heading):
                 trans = True
@@ -124,10 +126,20 @@ def parse_act(raw: dict, canton: str) -> dict | None:
             if MARKER_RE.search(h):
                 # the heading only: the article's own number ('Art. 6a') is not a citation
                 units.append({"site": art, "text": plain(ARTICLE_NUMBER_RE.sub("", h)), "transitional": trans})
-            elif not node.get("children") and plain(heading) in ("…", "...", ""):
-                # a repealed article stays in the text as its number and '…': keep it, so that a citation of it
-                # reads as one of a repealed article rather than of one that does not exist
-                units.append({"site": art, "text": "…", "transitional": trans})
+            elif not node.get("children"):
+                raw_hd = plain(heading)
+                ht = CHANGE_MARK_RE.sub("", raw_hd)
+                if raw_hd in ("", "*") or raw_hd.startswith(("…", "...")):
+                    # a repealed article stays in the text as its number and '…'/'*': keep it, so that a
+                    # citation of it reads as one of a repealed article rather than of one that does not exist
+                    units.append({"site": art, "text": "…", "transitional": trans})
+                elif ht.endswith("."):
+                    # a rare childless single-sentence article (e.g. UR 40.1215 Art. 2, AG 585.115 Ziff. 1)
+                    units.append({"site": art, "text": ht, "transitional": trans})
+                elif CHANGE_MARK_RE.search(raw_num) or CHANGE_MARK_RE.search(raw_hd):
+                    # a repealed article that kept its old marginal heading alongside the '*' change mark
+                    # (e.g. BS 410.100 § 129 * 'Geschäftsordnung'); bare unmarked headings stay dropped
+                    units.append({"site": art, "text": "…", "transitional": trans})
         elif kind == "paragraph":
             nm = NUMBER_SPAN_RE.search(h)
             para = CHANGE_MARK_RE.sub("", WS_RE.sub(" ", html.unescape(TAG_RE.sub("", nm.group(1)))).strip()) if nm else ""
