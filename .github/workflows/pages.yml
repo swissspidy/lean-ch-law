@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/**"
       - ".github/workflows/pages.yml"
+      - "tools/check_pages.sh"
   workflow_dispatch:
 
 permissions:
@@ -40,3 +41,19 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      # GitHub Pages has served 0-byte copies of some files to browsers that ask
+      # for gzip (the Cantonal tab stayed empty). Check every file, and deploy
+      # once more if any comes back incomplete.
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check the deployed files
+        id: check
+        continue-on-error: true
+        run: tools/check_pages.sh "${{ steps.deployment.outputs.page_url }}" docs
+      - name: Deploy to GitHub Pages again
+        if: steps.check.outcome == 'failure'
+        id: redeploy
+        uses: actions/deploy-pages@v5
+      - name: Check the deployed files again
+        if: steps.check.outcome == 'failure'
+        run: tools/check_pages.sh "${{ steps.redeploy.outputs.page_url }}" docs
