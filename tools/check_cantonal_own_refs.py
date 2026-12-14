@@ -341,7 +341,7 @@ class CantonalModel:
         if a is not None and a.get("has_text"):
             arts: dict[str, list[str]] = {}
             syms: dict[str, str] = {}
-            order: list[str] = []
+            raw_order: list[str | tuple[tuple[int, str, int], tuple[int, str, int], str, str, str]] = []
             repealed_ranges: list[tuple[tuple[int, str, int], tuple[int, str, int], str]] = []
             # BE files a concordat's text under '<number>-1', next to the decree of accession that footnotes cite
             units = list(a["units"]) + list((self.acts.get(f"{sn}-1") or {}).get("units", []))
@@ -356,13 +356,7 @@ class CantonalModel:
                         if t1 and t2 and t2 > t1 and t2[0] - t1[0] <= 500:
                             sym = "§" if u["site"].startswith("§") else "Art."
                             repealed_ranges.append((t1, t2, sym))
-                            # a consolidated text prints only repealed provisions as a range ('§ 18–24', 'Art. 175–176a')
-                            members = [k1] + [str(n) for n in range(t1[0], t2[0] + 1) if t1 <= (n, "", 0) <= t2] + [k2]
-                            for km in members:
-                                if km not in arts:
-                                    arts[km] = ["…"]
-                                    syms[km] = sym
-                                    order.append(km)
+                            raw_order.append((t1, t2, k1, k2, sym))
                             continue
                 k = article_key(u["site"])
                 if k is None:
@@ -375,8 +369,38 @@ class CantonalModel:
                 if k not in arts:
                     arts[k] = []
                     syms[k] = "§" if u["site"].startswith("§") else "Art."
-                    order.append(k)
+                    raw_order.append(k)
                 arts[k].append(cf.FN_RE.sub("", u["text"]))
+            # Expand repealed ranges after collecting explicit articles so explicit interior articles
+            # (including suffixed ones such as Art. 52a inside Art. 51a–53) sit in order between endpoints.
+            in_any_range: set[str] = set()
+            if repealed_ranges:
+                for k in arts:
+                    kt = _art_key_tuple(k)
+                    if kt is not None and any(lo <= kt <= hi for lo, hi, _ in repealed_ranges):
+                        in_any_range.add(k)
+            order: list[str] = []
+            seen_order: set[str] = set()
+            for item in raw_order:
+                if isinstance(item, str):
+                    if item not in in_any_range and item not in seen_order:
+                        order.append(item)
+                        seen_order.add(item)
+                else:
+                    t1, t2, k1, k2, sym = item
+                    members = {k1, k2} | {str(n) for n in range(t1[0], t2[0] + 1) if t1 <= (n, "", 0) <= t2}
+                    for km in members:
+                        if km not in arts:
+                            arts[km] = ["…"]
+                            syms[km] = sym
+                    for k in in_any_range:
+                        kt = _art_key_tuple(k)
+                        if kt is not None and t1 <= kt <= t2:
+                            members.add(k)
+                    for km in sorted(members, key=lambda x: _art_key_tuple(x) or (0, x, 0)):
+                        if km not in seen_order:
+                            order.append(km)
+                            seen_order.add(km)
             lookup = {}
             for k, texts in arts.items():
                 repealed = all(REPEALED_TEXT_RE.match(t) or not t.strip() for t in texts)

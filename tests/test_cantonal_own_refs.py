@@ -390,7 +390,7 @@ def test_attached_f_abbreviation_and_suffixed_lower_endpoint_order():
     assert stats["f_suffix"] == 1
 
     # 2. A suffixed lower endpoint ('Art. 51a–53') is placed before interior integers in _order,
-    #    so span_has_live_other sees live Art. 52 between 51a and 53.
+    #    and explicit suffixed interior articles (Art. 52a) sit between the endpoints too.
     t_order = _act("OW", "130.3", [("Art. 51a–53", "…"), ("Art. 52", "Re-enacted live text.")], date="2000-01-01")
     model = co.CantonalModel("OW", {"130.3": t_order})
     assert [k for k, _ in model.doc("130.3")["_order"]] == ["51a", "52", "53"]
@@ -398,5 +398,14 @@ def test_attached_f_abbreviation_and_suffixed_lower_endpoint_order():
     stats2 = Counter()
     assert co.check_canton("OW", [c_order, t_order], stats2) == []
     assert stats2["range_partly_live"] == 2
+
+    t_suf = _act("OW", "130.4", [("Art. 51a–53", "…"), ("Art. 52a", "Re-enacted live text."), ("Art. 53", "…")],
+                 date="2000-01-01")
+    model3 = co.CantonalModel("OW", {"130.4": t_suf})
+    assert [k for k, _ in model3.doc("130.4")["_order"]] == ["51a", "52", "52a", "53"]
+    c_suf = _act("OW", "921.4", [("Art. 1", "Nach Art. 51a–53 des Gesetzes⟦fn:f1⟧.")], {"f1": "GDB 130.4"})
+    stats3 = Counter()
+    assert co.check_canton("OW", [c_suf, t_suf], stats3) == []
+    assert stats3["range_partly_live"] == 2
 
 
